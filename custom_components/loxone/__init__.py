@@ -86,8 +86,6 @@ _UNDEF: dict = {}
 # from an error ``run()`` does not retry itself.
 UNEXPECTED_FAILURE_RELOAD_DELAY = 30
 
-# TODO: get version and check for updates https://update.loxone.com/updatecheck.xml?serial=xxxxxxxxx
-
 
 async def _async_handle_refresh_token(hass: HomeAssistant, call) -> None:
     """Refresh the token for exactly the selected Loxone entry."""

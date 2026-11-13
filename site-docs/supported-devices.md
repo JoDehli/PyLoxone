@@ -76,6 +76,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
 | Message Center / System Status | `sensor`, repairs | ✅ Supported | See [Message Center and repairs](message-center.md) and the [blueprints](blueprints.md). |
+| Miniserver firmware | `update` | ✅ Supported | Notification only, no install. See [Miniserver firmware update](setup.md#miniserver-firmware-update). |
 | `AlarmChain`, `AlarmClock` | – | ❌ Not supported | |
 
 ## Energy

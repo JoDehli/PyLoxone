@@ -64,6 +64,14 @@ With the integration option **"Generate scenes"** turned on, the integration cre
 
 The option is set per Miniserver: each integration entry creates scenes only for the light controllers of its own Miniserver. Controllers with the same name on different Miniservers get separate scenes with the same name, so rename them if you expose them to a voice assistant.
 
+## Miniserver firmware update
+
+The Miniserver's device has a **Firmware** update entity. It shows the installed firmware and the latest release Loxone has published, and turns on when a newer one is available.
+
+It is notification only: updates are installed with Loxone Config or the Loxone app, so Home Assistant offers no "Update" button.
+
+The latest version is read from Loxone's public update check (`https://update.loxone.com/updatecheck.xml`) every 6 hours. The check lists a release for each kind of Miniserver. Loxone does not document which entry belongs to which hardware, so the entity assumes they are for Gen 1, Gen 2 and Compact and uses the one for your Miniserver's type; if the type is not known, it uses the lowest of them. The request carries no serial number or any other information about your Miniserver. If you do not want Home Assistant to contact Loxone, disable the entity: a disabled entity never makes the request.
+
 ## Log Configuration
 Use the following settings if you paste a log into a issue:
 
