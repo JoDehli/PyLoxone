@@ -90,6 +90,9 @@
           "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
           "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
           "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden"
+        },
+        "data_description": {
+          "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect."
         }
       },
       "reauth_confirm": {
@@ -120,7 +123,10 @@
           "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden"
         },
         "description": "PyLoxone Einstellungen editieren:",
-        "title": "PyLoxone Einstellungen"
+        "title": "PyLoxone Einstellungen",
+        "data_description": {
+          "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect."
+        }
       }
     }
   },
@@ -212,6 +218,18 @@
     "loxone_device_status": {
       "title": "{title}: {name}",
       "description": "{description}"
+    },
+    "https_available": {
+      "title": "Loxone Miniserver unterstützt HTTPS ({title})",
+      "description": "Der Miniserver unterstützt verschlüsselte HTTPS/WSS-Verbindungen, die Integration verbindet sich aber über unverschlüsseltes HTTP. Für TLS den Host in den Optionen der Integration auf `https://{hostname}` ändern."
+    },
+    "certificate_expired": {
+      "title": "Zertifikat des Loxone Miniservers abgelaufen ({title})",
+      "description": "Das TLS-Zertifikat des Miniservers ist abgelaufen. Verbinde den Miniserver mit dem Internet, damit er das Zertifikat erneuern kann, oder aktualisiere seine Firmware."
+    },
+    "remote_connect_denied": {
+      "title": "Loxone Remote Connect hat die Verbindung abgelehnt ({title})",
+      "description": "Loxone Remote Connect hat die Adresse des Miniservers nicht herausgegeben (Status {code}):\n\n> {message}\n\nDie Integration verbindet sich nicht mehr. Verbinde dich über das lokale Netzwerk (Host = lokale IP-Adresse des Miniservers) oder über ein VPN in sein Netzwerk und lade die Integration neu."
     }
   }
 }
