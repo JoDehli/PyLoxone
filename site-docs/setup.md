@@ -57,6 +57,9 @@ The Loxone communication lives in the [pyloxone-api](https://github.com/JoDehli/
 
 After a successful login the integration saves the Loxone token in its config entry (`.storage/core.config_entries` in your Home Assistant config folder). The token is bound to the host, port and user of the entry. It is used for later starts so that no password login is needed. A token for a different host, port or user is ignored.
 
-- After updating from an older version, the first start performs one password login. This is expected.
+- The password is only needed for the first login. Once the token is stored, the password is removed from the config entry. This also happens on update from an older version, if a token exists.
+- Without a token, the integration asks for the password again (reauth). This happens after the token was rejected, or after a host, port or user change.
+- The token lifetime is set by the Miniserver; the integration does not store an expiry of its own. After a long downtime the token may have expired, and then the reauth prompt appears.
+- The password is kept in the config entry only until the first successful login. The `password` line in `configuration.yaml` (YAML import) is not affected by this and is still plain text.
 - Treat the `.storage` folder as sensitive: the stored token logs in as your Loxone user.
 - Removing the integration tries to invalidate the token on the Miniserver. This only works while the connection is still open; otherwise the token expires on its own.

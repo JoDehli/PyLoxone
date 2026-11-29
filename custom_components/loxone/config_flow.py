@@ -83,11 +83,10 @@ DATA_SCHEMA_SETUP = vol.Schema(
 
 DATA_SCHEMA_OPTIONS = vol.Schema(
     {
+        # No password here: it is only entered at setup or reauth and is
+        # not kept once a token exists.
         vol.Required(CONF_USERNAME, default=""): TextSelector(
             TextSelectorConfig(type=TextSelectorType.TEXT)
-        ),
-        vol.Required(CONF_PASSWORD, default=""): TextSelector(
-            TextSelectorConfig(type=TextSelectorType.PASSWORD)
         ),
         vol.Required(CONF_HOST, default=DEFAULT_IP): TextSelector(
             TextSelectorConfig(type=TextSelectorType.TEXT)
@@ -138,7 +137,7 @@ OPTIONS_FLOW = {
 class LoxoneFlowHandler(SchemaConfigFlowHandler, domain=DOMAIN):
     """Handle Loxone config flow."""
 
-    VERSION = 4
+    VERSION = 5
     config_flow = CONFIG_FLOW
     options_flow = OPTIONS_FLOW
 

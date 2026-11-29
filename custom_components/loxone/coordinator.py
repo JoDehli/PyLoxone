@@ -33,8 +33,10 @@ class _ConfigEntryTokenStore:
         self._entry = config_entry
 
     def load(self) -> dict | None:
+        # Also returned without a token: the library reads the public key
+        # pin and client uuid from it and ignores an empty token itself.
         data = self._entry.data
-        if not data.get("token"):
+        if not data:
             return None
         return dict(data)
 
@@ -52,10 +54,15 @@ class _ConfigEntryTokenStore:
             else:
                 # token, valid_until, hash_alg, unsecure_password, binding
                 new_data = {**self._entry.data, **token}
+            # The password is only needed for the first login. Once a token
+            # is stored, it leaves the options in the same update.
+            new_options = dict(self._entry.options)
+            if token is not None:
+                new_options.pop(CONF_PASSWORD, None)
             # ``async_update_entry`` is the supported way to mutate a
             # ConfigEntry's data from a coordinator.
             self._hass.config_entries.async_update_entry(
-                self._entry, data=new_data
+                self._entry, data=new_data, options=new_options
             )
             _LOGGER.info(
                 "Persisted Loxone token for config entry %s (valid until %s)",
@@ -97,7 +104,8 @@ class LoxoneCoordinator(DataUpdateCoordinator):
             update_method=None,  # Not polling!
         )
         self._username = config_entry.options[CONF_USERNAME]
-        self._password = config_entry.options[CONF_PASSWORD]
+        # Empty once the token is stored (see ``_ConfigEntryTokenStore.save``).
+        self._password = config_entry.options.get(CONF_PASSWORD, "")
         self._host = config_entry.options[CONF_HOST]
         self._port = config_entry.options[CONF_PORT]
         self._verify_ssl = config_entry.options.get(

@@ -23,7 +23,7 @@ With bounded exponential backoff (`_get_with_retry`, 5 attempts):
 1. `GET /jdev/cfg/apiKey` → version, SNR, `local`.
    - If `local == false`, adjust the URL via Cloud-DNS redirect (`_apply_url`).
 2. `GET /data/LoxAPP3.json` → structure file into `structure_file`.
-3. `GET /jdev/sys/getPublicKey` → certificate → RSA public key.
+3. `GET /jdev/sys/getPublicKey` → certificate → RSA public key. The key is checked against the pin `public_key_pin` (`sha256:` + SHA-256 of the DER-encoded key): the first key seen is pinned (trust on first use) and saved with the token; a different key later raises `LoxonePublicKeyMismatchError`.
 4. Build the session key: encrypt the payload `"{aes_key_hex}:{iv_hex}"` with RSA PKCS#1 v1.5, Base64 → `_session_key`.
 5. Generate the salt (`_generate_salt`).
 
@@ -42,6 +42,7 @@ Branching:
 
 - **Token still valid** (> 100 s remaining lifetime): hash over the token → `authwithtoken/{token_hash}/{user}`.
 - **Token missing/expired**: password hash → `jdev/sys/gettoken/{hash}/...` (or `getjwt` from FW 10.2). The response provides `token`, `validUntil`, `key`.
+- **Integration**: the password is only used for this login. The token store saves the token and removes the password from the config entry in the same update. Without token and password, setup raises `ConfigEntryAuthFailed` (reauth). With a token and no password, the library runs on the token alone (`authwithtoken`, empty password allowed). If the token is rejected, a token request without password is refused locally and the entry is reloaded into reauth.
 
 Completion: `_authenticated_event.set()`, token-change callback, `jdev/sps/enablebinstatusupdate`.
 
@@ -58,6 +59,7 @@ Completion: `_authenticated_event.set()`, token-change callback, `jdev/sps/enabl
 - Loop over `open()`/`start_listening()`.
 - Retryable errors → `close()`, backoff ±20 % jitter, retry.
 - Auth errors → pass on to the integration (delete token / reload).
+- Public key mismatch (`LoxonePublicKeyMismatchError`) → final, not retried. The Miniserver was replaced/reset or someone answers in its place; the user has to check and reconnect with the new pin.
 - `close()` sets the shutdown event and terminates.
 
 ## Flow diagram
@@ -82,6 +84,7 @@ sequenceDiagram
     HTTP-->>C: structure file
     C->>HTTP: GET /jdev/sys/getPublicKey
     HTTP-->>C: certificate → RSA public key
+    C->>C: check public key against pin (TOFU)
     C->>C: encrypt AES key:iv with RSA
     C->>C: generate salt
 

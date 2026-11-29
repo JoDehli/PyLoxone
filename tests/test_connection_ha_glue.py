@@ -215,13 +215,15 @@ class TestTokenChangeCallback:
             entry_id="entry-a",
             title="Test Miniserver",
             data={"existing_setting": "preserved"},
+            options={"host": "192.0.2.1"},
         )
         saved: list[dict] = []
 
         class _ConfigEntries:
-            def async_update_entry(self, config_entry, *, data):
+            def async_update_entry(self, config_entry, *, data, options):
                 saved.append(data)
                 config_entry.data = data
+                config_entry.options = options
 
         hass = SimpleNamespace(config_entries=_ConfigEntries())
         store = _ConfigEntryTokenStore(hass, entry)

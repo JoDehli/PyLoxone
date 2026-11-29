@@ -10,7 +10,7 @@ Miniserver:
                           that structure file instead of talking to the network,
                           records every outbound command, and lets a test push a
                           state message to the entities with ``feed(uuid, value)``
-* ``mock_entry``       -- a config entry shaped like a real one (version 4,
+* ``mock_entry``       -- a config entry shaped like a real one (version 5,
                           connection settings in ``options``)
 
 ``enable_custom_integrations`` is re-defined here so that ``custom_components``
@@ -141,7 +141,7 @@ def mock_entry() -> MockConfigEntry:
     """
     return MockConfigEntry(
         domain="loxone",
-        version=4,
+        version=5,
         data={},
         options={
             "host": "miniserver.test",

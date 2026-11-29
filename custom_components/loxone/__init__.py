@@ -397,6 +397,14 @@ async def async_migrate_entry(hass, config_entry):
         version = 4
         _LOGGER.info("Migration to version %s successful", 4)
 
+    if version == 4:
+        # A stored token replaces the password. Entries without a token
+        # keep it until the first login succeeds.
+        if config_entry.data.get("token"):
+            options.pop(CONF_PASSWORD, None)
+        version = 5
+        _LOGGER.info("Migration to version %s successful", 5)
+
     if version != old_version:
         hass.config_entries.async_update_entry(
             config_entry, options=options, version=version
@@ -423,6 +431,10 @@ async def async_set_options(hass, config_entry):
     )
 
 
+def _without_password(options) -> dict:
+    return {k: v for k, v in options.items() if k != CONF_PASSWORD}
+
+
 def _reload_on_options_change(config_entry: ConfigEntry):
     """Update listener that reloads the entry when its *options* changed.
 
@@ -432,10 +444,12 @@ def _reload_on_options_change(config_entry: ConfigEntry):
     written to ``data``), so only an options change triggers the reload.
     (``options_flow_reloads`` would do this too, but needs HA 2025.10.)
     """
-    options_at_setup = dict(config_entry.options)
+    options_at_setup = _without_password(config_entry.options)
 
     async def _listener(hass: HomeAssistant, entry: ConfigEntry) -> None:
-        if dict(entry.options) != options_at_setup:
+        # Dropping the password after the first login is not a change the
+        # user made; it must not restart the connection.
+        if _without_password(entry.options) != options_at_setup:
             _LOGGER.info("Loxone options changed; reloading %s", entry.title)
             hass.config_entries.async_schedule_reload(entry.entry_id)
 
@@ -481,6 +495,15 @@ async def async_setup_entry(hass, config_entry):
     if not config_entry.options:
         await async_set_options(hass, config_entry)
 
+    # Without a stored token the password is the only way to log in, and
+    # it is not kept after the first login. Ask for it again.
+    if not config_entry.data.get("token") and not config_entry.options.get(
+        CONF_PASSWORD
+    ):
+        raise ConfigEntryAuthFailed(
+            "No stored Loxone token and no password; enter the credentials again"
+        )
+
     coordinator = LoxoneCoordinator(hass, config_entry)
     host = config_entry.options.get(CONF_HOST)
 
@@ -499,14 +522,16 @@ async def async_setup_entry(hass, config_entry):
         )
         raise ConfigEntryNotReady from err
     except LoxoneUnauthorisedError as err:
-        await coordinator.api.close()
+        if coordinator.api is not None:
+            await coordinator.api.close()
         # HA starts a reauth flow: the user can enter new credentials
         # instead of deleting and re-adding the integration.
         raise ConfigEntryAuthFailed(
             "Loxone Miniserver rejected the username or password"
         ) from err
     except OSError as err:
-        await coordinator.api.close()
+        if coordinator.api is not None:
+            await coordinator.api.close()
         _LOGGER.warning(
             "Network error connecting to Loxone Miniserver at %s: %s. Will retry automatically",
             host,
@@ -519,7 +544,8 @@ async def async_setup_entry(hass, config_entry):
         TimeoutError,
         ConnectionError,
     ) as err:
-        await coordinator.api.close()
+        if coordinator.api is not None:
+            await coordinator.api.close()
         _LOGGER.warning(
             "Could not connect to Loxone Miniserver at %s: %s. Will retry automatically",
             host,
@@ -527,7 +553,8 @@ async def async_setup_entry(hass, config_entry):
         )
         raise ConfigEntryNotReady from err
     except Exception as err:
-        await coordinator.api.close()
+        if coordinator.api is not None:
+            await coordinator.api.close()
         _LOGGER.warning(
             "Unexpected error connecting to Loxone Miniserver at %s: %s. Will retry automatically",
             host,
@@ -596,7 +623,10 @@ async def async_setup_entry(hass, config_entry):
             # First we delete the invalid token then try to reload
             hass.config_entries.async_update_entry(
                 config_entry,
+                # Merge, not replace: the public key pin and client uuid
+                # belong to the Miniserver and must survive a token reset.
                 data={
+                    **config_entry.data,
                     "token": "",
                     "hash_alg": "",
                     "valid_until": "",
@@ -622,7 +652,10 @@ async def async_setup_entry(hass, config_entry):
             )
             hass.config_entries.async_update_entry(
                 config_entry,
+                # Merge, not replace: the public key pin and client uuid
+                # belong to the Miniserver and must survive a token reset.
                 data={
+                    **config_entry.data,
                     "token": "",
                     "hash_alg": "",
                     "valid_until": "",
