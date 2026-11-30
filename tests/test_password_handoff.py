@@ -144,3 +144,18 @@ def test_load_keeps_pin_when_token_is_empty() -> None:
 
     assert loaded is not None
     assert loaded["public_key_pin"] == "sha256:" + "ab" * 32
+
+
+def test_library_ignores_token_stored_before_binding() -> None:
+    # The premise of the 4 -> 5 migration: a token without the ``binding``
+    # written by this version is unusable, so the password must be kept.
+    import time
+
+    from pyloxone_api.token_store import make_binding, token_from_store
+
+    # Not expired, so only the missing binding can make the token unusable.
+    data = {"token": "t", "valid_until": time.time() + 86400, "hash_alg": "SHA256"}
+    binding = make_binding("192.0.2.1", 80, "admin")
+
+    assert token_from_store(data, binding) is None
+    assert token_from_store({**data, "binding": binding}, binding) is not None

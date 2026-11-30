@@ -57,7 +57,12 @@ def test_version_four_with_token_drops_stored_password() -> None:
     entry = SimpleNamespace(
         version=4,
         options={"host": "192.0.2.1", "username": "admin", "password": "secret"},
-        data={"token": "t", "valid_until": 1, "hash_alg": "SHA256"},
+        data={
+            "token": "t",
+            "valid_until": 1,
+            "hash_alg": "SHA256",
+            "binding": {"url": "192.0.2.1", "port": 80, "user": "admin"},
+        },
     )
 
     assert asyncio.run(async_migrate_entry(hass, entry)) is True
@@ -65,6 +70,23 @@ def test_version_four_with_token_drops_stored_password() -> None:
     assert entry.version == 5
     assert "password" not in entry.options
     assert entry.options["username"] == "admin"
+
+
+def test_version_four_with_unbound_token_keeps_password() -> None:
+    # Tokens stored before 0.12 have no binding. The library ignores them,
+    # so the password must stay for the login that follows.
+    config_entries = _ConfigEntries()
+    hass = SimpleNamespace(config_entries=config_entries)
+    entry = SimpleNamespace(
+        version=4,
+        options={"host": "192.0.2.1", "username": "admin", "password": "secret"},
+        data={"token": "t", "valid_until": 1, "hash_alg": "SHA256"},
+    )
+
+    assert asyncio.run(async_migrate_entry(hass, entry)) is True
+
+    assert entry.version == 5
+    assert entry.options["password"] == "secret"
 
 
 def test_version_four_without_token_keeps_password_until_first_login() -> None:
