@@ -6,7 +6,7 @@ https://github.com/JoDehli/PyLoxone
 """
 
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from enum import Enum
 import json
 import logging
@@ -91,6 +91,36 @@ AUTO_OPERATING_MODES = (
 # starts, so an end time is always sent.
 IRC_OVERRIDE_MANUAL_MODE_ID = 3
 LOXONE_EPOCH = datetime(2009, 1, 1)  # naive, UTC based
+
+
+def override_end_from_entries(raw) -> datetime | None:
+    """Return the end (UTC, aware) of the running manual override timer.
+
+    The state ``overrideEntries`` is a JSON list, e.g.
+    ``[{"start": 565296777, "end": 565298575, "reason": 11, "isTimer": true}]``
+    with seconds since 2009-01-01 UTC. Entries without a timer (``isTimer``
+    false, end 0) are ignored. Returns None if there is no running timer.
+    """
+    if not isinstance(raw, str) or not raw:
+        return None
+    try:
+        entries = json.loads(raw)
+    except ValueError:
+        return None
+    if not isinstance(entries, list):
+        return None
+    ends = [
+        entry["end"]
+        for entry in entries
+        if isinstance(entry, dict)
+        and entry.get("isTimer") is True
+        and isinstance(entry.get("end"), (int, float))
+        and entry["end"] > 0
+    ]
+    if not ends:
+        return None
+    return datetime(2009, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=max(ends))
+
 
 PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend(
     {
@@ -514,6 +544,11 @@ class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
             return default
         return self._state_attr_values.get(uuid, default)
 
+    def _override_until_local(self) -> str | None:
+        """Return the end of a running override timer in local time, or None."""
+        end = override_end_from_entries(self.get_state_value("overrideEntries"))
+        return dt_util.as_local(end).isoformat() if end else None
+
     @property
     def extra_state_attributes(self):
         """Return device specific state attributes."""
@@ -523,6 +558,7 @@ class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
         attrs = {
             **self._attr_extra_state_attributes,
             "is_overridden": self.is_overridden,
+            "override_until": self._override_until_local(),
             "demand": self._demand,
             "operating_mode": self.get_state_value("operatingMode"),
             "active_mode": self.get_state_value("activeMode"),

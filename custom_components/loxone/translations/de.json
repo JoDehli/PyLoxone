@@ -3,6 +3,36 @@
     "climate": {
       "room_controller_v2": {
         "state_attributes": {
+          "active_mode": {
+            "name": "Aktiver Modus (Loxone)"
+          },
+          "active_state": {
+            "name": "Aktiver Zustand"
+          },
+          "co2": {
+            "name": "CO2"
+          },
+          "co2_target": {
+            "name": "CO2-Ziel"
+          },
+          "current_mode": {
+            "name": "Aktueller Modus"
+          },
+          "demand": {
+            "name": "Bedarf"
+          },
+          "is_overridden": {
+            "name": "Übersteuert"
+          },
+          "op_mode": {
+            "name": "Betriebsart"
+          },
+          "operating_mode": {
+            "name": "Betriebsart (Loxone)"
+          },
+          "override_until": {
+            "name": "Übersteuert bis"
+          },
           "preset_mode": {
             "state": {
               "schedule": "Zeitplan",

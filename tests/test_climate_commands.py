@@ -394,3 +394,60 @@ def test_manual_override_end_is_based_on_utc_not_local_time(fixed_now):
     rc = _override_rc(sent, OperatingMode.AUTO_HEAT, ActiveMode.COMFORT, hours=0.5)
     rc.set_temperature(temperature=22.0)
     assert sent == [f"override/3/{_until(0.5)}/22.0"]
+
+
+# --- override end time from the state "overrideEntries" ----------------------
+# Real value from a Miniserver (Europe/Berlin, UTC+1): one running timer
+# (reason 11, end 19:22:55 UTC) and one entry without a timer (reason 13).
+
+OVERRIDE_ENTRIES = (
+    '[{"start":565296777,"end":565298575,"reason":11,"level":-1,"isTimer":true,"source":null},'
+    '{"start":0,"end":0,"reason":13,"level":1,"severity":3,"isTimer":false,"source":null}]'
+)
+
+
+def test_override_end_is_read_from_the_running_timer():
+    from custom_components.loxone.climate import override_end_from_entries
+
+    end = override_end_from_entries(OVERRIDE_ENTRIES)
+    assert end == datetime(2026, 11, 30, 19, 22, 55, tzinfo=timezone.utc)
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        None,
+        "",
+        "not json",
+        '{"end": 565298575}',
+        '[{"start":0,"end":0,"reason":13,"isTimer":false}]',
+        '[{"start":565296777,"end":565298575,"reason":11,"isTimer":false}]',
+    ],
+)
+def test_override_end_is_none_without_a_running_timer(raw):
+    from custom_components.loxone.climate import override_end_from_entries
+
+    assert override_end_from_entries(raw) is None
+
+
+def test_override_until_attribute_shows_the_end_of_the_timer():
+    sent: list = []
+    rc = _room_controller_v2(
+        sent, OperatingMode.AUTO_HEAT_COOL, ActiveMode.MANUAL,
+        overrideReason=11, overrideEntries=OVERRIDE_ENTRIES,
+    )
+    rc._attr_extra_state_attributes = {}
+    rc._demand = 0
+    until = rc.extra_state_attributes["override_until"]
+    assert datetime.fromisoformat(until) == datetime(2026, 11, 30, 19, 22, 55, tzinfo=timezone.utc)
+
+
+def test_override_until_attribute_is_none_without_override():
+    sent: list = []
+    rc = _room_controller_v2(
+        sent, OperatingMode.AUTO_HEAT_COOL, ActiveMode.COMFORT,
+        overrideReason=0, overrideEntries="[]",
+    )
+    rc._attr_extra_state_attributes = {}
+    rc._demand = 0
+    assert rc.extra_state_attributes["override_until"] is None
