@@ -398,9 +398,11 @@ async def async_migrate_entry(hass, config_entry):
         _LOGGER.info("Migration to version %s successful", 4)
 
     if version == 4:
-        # A stored token replaces the password. Entries without a token
-        # keep it until the first login succeeds.
-        if config_entry.data.get("token"):
+        # A stored token replaces the password, but only a token the library
+        # accepts: it must carry the ``binding`` written by the token store.
+        # Tokens from before 0.12 have none and are ignored, so their entry
+        # keeps the password until the first login succeeds.
+        if config_entry.data.get("token") and config_entry.data.get("binding"):
             options.pop(CONF_PASSWORD, None)
         version = 5
         _LOGGER.info("Migration to version %s successful", 5)
