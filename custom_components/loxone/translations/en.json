@@ -3,6 +3,36 @@
     "climate": {
       "room_controller_v2": {
         "state_attributes": {
+          "active_mode": {
+            "name": "Active mode (Loxone)"
+          },
+          "active_state": {
+            "name": "Active state"
+          },
+          "co2": {
+            "name": "CO2"
+          },
+          "co2_target": {
+            "name": "CO2 target"
+          },
+          "current_mode": {
+            "name": "Current mode"
+          },
+          "demand": {
+            "name": "Demand"
+          },
+          "is_overridden": {
+            "name": "Overridden"
+          },
+          "op_mode": {
+            "name": "Operating mode"
+          },
+          "operating_mode": {
+            "name": "Operating mode (Loxone)"
+          },
+          "override_until": {
+            "name": "Override until"
+          },
           "preset_mode": {
             "state": {
               "schedule": "Schedule",
@@ -57,7 +87,9 @@
           "verify_ssl": "Verify the Miniserver TLS certificate",
           "generate_scenes": "generate scenes",
           "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
-          "generate_scenes_delay": "Delay for the scene generation if enabled"
+          "generate_scenes_delay": "Delay for the scene generation if enabled",
+          "irc_setpoint_mode": "Room controller: set temperature as",
+          "irc_override_hours": "Room controller: manual override length in hours"
         }
       },
       "reauth_confirm": {
@@ -83,10 +115,20 @@
           "verify_ssl": "Verify the Miniserver TLS certificate",
           "generate_scenes": "Generate scenes",
           "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
-          "generate_scenes_delay": "Delay for the scene generation if enabled"
+          "generate_scenes_delay": "Delay for the scene generation if enabled",
+          "irc_setpoint_mode": "Room controller: set temperature as",
+          "irc_override_hours": "Room controller: manual override length in hours"
         },
         "description": "PyLoxone edit settings:",
         "title": "PyLoxone settings"
+      }
+    }
+  },
+  "selector": {
+    "irc_setpoint_mode": {
+      "options": {
+        "comfort_offset": "Comfort temperature adjustment (until the comfort period ends)",
+        "manual_override": "Manual override (fixed setpoint)"
       }
     }
   },

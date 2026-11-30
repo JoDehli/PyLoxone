@@ -8,6 +8,36 @@
               "schedule": "Časový plán",
               "paused_door_window": "Pozastaveno (Dveře/Okno)"
             }
+          },
+          "active_mode": {
+            "name": "Aktivní režim (Loxone)"
+          },
+          "active_state": {
+            "name": "Aktivní stav"
+          },
+          "co2": {
+            "name": "CO2"
+          },
+          "co2_target": {
+            "name": "Cílová hodnota CO2"
+          },
+          "current_mode": {
+            "name": "Aktuální režim"
+          },
+          "demand": {
+            "name": "Požadavek"
+          },
+          "is_overridden": {
+            "name": "Přepsáno"
+          },
+          "op_mode": {
+            "name": "Provozní režim"
+          },
+          "operating_mode": {
+            "name": "Provozní režim (Loxone)"
+          },
+          "override_until": {
+            "name": "Přepsáno do"
           }
         }
       }
@@ -46,6 +76,34 @@
     "loxone_device_status": {
       "title": "{title}: {name}",
       "description": "{description}"
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "irc_setpoint_mode": "Regulátor místnosti: nastavit teplotu jako",
+          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "irc_setpoint_mode": "Regulátor místnosti: nastavit teplotu jako",
+          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách"
+        }
+      }
+    }
+  },
+  "selector": {
+    "irc_setpoint_mode": {
+      "options": {
+        "comfort_offset": "Úprava komfortní teploty (do konce komfortního období)",
+        "manual_override": "Ruční přepsání (pevná žádaná hodnota)"
+      }
     }
   }
 }

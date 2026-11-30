@@ -3,6 +3,36 @@
     "climate": {
       "room_controller_v2": {
         "state_attributes": {
+          "active_mode": {
+            "name": "Aktiver Modus (Loxone)"
+          },
+          "active_state": {
+            "name": "Aktiver Zustand"
+          },
+          "co2": {
+            "name": "CO2"
+          },
+          "co2_target": {
+            "name": "CO2-Ziel"
+          },
+          "current_mode": {
+            "name": "Aktueller Modus"
+          },
+          "demand": {
+            "name": "Bedarf"
+          },
+          "is_overridden": {
+            "name": "Übersteuert"
+          },
+          "op_mode": {
+            "name": "Betriebsart"
+          },
+          "operating_mode": {
+            "name": "Betriebsart (Loxone)"
+          },
+          "override_until": {
+            "name": "Übersteuert bis"
+          },
           "preset_mode": {
             "state": {
               "schedule": "Zeitplan",
@@ -57,7 +87,9 @@
           "verify_ssl": "TLS-Zertifikat des Miniservers prüfen",
           "generate_scenes": "Scenen generieren",
           "generate_lightcontroller_subcontrols": "LightControllerV2-Subcontrols standardmäßig aktivieren",
-          "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)"
+          "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
+          "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
+          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden"
         }
       },
       "reauth_confirm": {
@@ -83,10 +115,20 @@
           "verify_ssl": "TLS-Zertifikat des Miniservers prüfen",
           "generate_scenes": "Scenen generieren",
           "generate_lightcontroller_subcontrols": "LightControllerV2-Subcontrols standardmäßig aktivieren",
-          "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)"
+          "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
+          "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
+          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden"
         },
         "description": "PyLoxone Einstellungen editieren:",
         "title": "PyLoxone Einstellungen"
+      }
+    }
+  },
+  "selector": {
+    "irc_setpoint_mode": {
+      "options": {
+        "comfort_offset": "Anpassung der Komforttemperatur (bis zum Ende der Komfortzeit)",
+        "manual_override": "Manuelle Übersteuerung (fester Sollwert)"
       }
     }
   },
