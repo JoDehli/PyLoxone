@@ -18,6 +18,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
+from homeassistant.const import Platform
 
 from . import LoxoneEntity
 from .const import CONF_ACTIONID, DOMAIN, SENDDOMAIN
@@ -28,6 +29,7 @@ from .load_manager import build_binary_sensors as load_manager_binary_sensors
 from .miniserver import get_miniserver_from_hass
 from .wallbox2 import build_binary_sensors
 from .window_monitor import LoxoneWindowContactSensor, window_contacts
+from .controls import async_setup_controls
 
 _LOGGER = logging.getLogger(__name__)
 NEW_SENSOR = "binairy_sensors"
@@ -109,6 +111,12 @@ async def async_setup_entry(
         entities.extend(intercom_binary_sensors(hass, config_entry))
     except Exception:
         _LOGGER.exception("Skipping IntercomV2 controls")
+    # Control types of the ``controls`` package (one module per group).
+    entities.extend(
+        async_setup_controls(
+            Platform.BINARY_SENSOR, hass, config_entry, loxconfig, async_add_entities
+        )
+    )
     async_add_entities(entities)
 
 

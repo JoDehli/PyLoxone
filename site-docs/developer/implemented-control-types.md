@@ -72,6 +72,14 @@ Status: **implemented** = covers the Structure File spec, **partial** = works, w
 | `Intercom` | `switch.py` | partial | V1 sub-controls as switches only. The doorbell (`bell` state) and `answer` are not visible; `securedDetails` unused |
 | `IntercomV2` (Gen 2) | `intercom/` → `binary_sensor.py`, `switch.py`, `button`, `sensor`, `text` | partial | No camera or two-way audio. Intercoms of a trust member and custom devices are skipped. Secured Intercoms and outputs get no entities. The output buttons send `pulse`, which is not documented for Intercom subcontrols, and are untested on hardware |
 
+## Timers, central objects and other blocks
+
+These types live in the `controls/` package, one module per group.
+
+| Control type | File | Status | Open gaps |
+|---|---|---|---|
+| `CentralLightController` | `controls/central.py` → `sensor`, `button` | partial | No states in the spec: no live value, the sensor counts the members. Commands not verified on hardware |
+
 ## Not implemented
 
 `AlarmChain`, `AlarmClock`, `LightController`.
