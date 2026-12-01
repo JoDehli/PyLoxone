@@ -200,7 +200,7 @@ async def _async_handle_websocket_command(hass: HomeAssistant, call) -> None:
     """Handle websocket command services."""
     value = call.data.get(ATTR_VALUE, DEFAULT)
     coordinator, entity_uuid = _resolve_command_target(hass, call)
-    await coordinator.api.send_websocket_command(entity_uuid, value)
+    await coordinator.async_send_command(entity_uuid, value)
 
 
 async def _async_handle_secured_websocket_command(
@@ -499,6 +499,21 @@ async def create_group_for_loxone_entities(hass, entities, name, object_id):
 
 
 async def async_setup_entry(hass, config_entry):
+    """Retire this entry's partial acquisitions on failed or cancelled setup."""
+    try:
+        return await _async_setup_entry(hass, config_entry)
+    except (Exception, asyncio.CancelledError):
+        if hass.data.get(DOMAIN, {}).get(config_entry.entry_id) is not None:
+            try:
+                await async_unload_entry(hass, config_entry)
+            except (Exception, asyncio.CancelledError) as cleanup_err:
+                _LOGGER.warning("Partial entry cleanup failed (%s)", type(cleanup_err).__name__)
+            finally:
+                hass.data.get(DOMAIN, {}).pop(config_entry.entry_id, None)
+        raise
+
+
+async def _async_setup_entry(hass, config_entry):
     if DOMAIN not in hass.data:
         hass.data[DOMAIN] = {}
 
@@ -525,6 +540,11 @@ async def async_setup_entry(hass, config_entry):
 
     try:
         await coordinator.async_config_entry_first_refresh()
+    except asyncio.CancelledError:
+        # This local owner is not published in hass.data until refresh succeeds.
+        # The outer setup fallback cannot discover it yet.
+        await coordinator.async_cleanup()
+        raise
     except LoxoneServiceUnAvailableError as err:
         _LOGGER.warning(
             "Loxone Miniserver at %s is unavailable (service restarting?). Will retry automatically",
@@ -593,6 +613,28 @@ async def async_setup_entry(hass, config_entry):
             _LOGGER.warning("Could not update the Miniserver device: %s", err)
 
     _update_miniserver_device()
+
+    # Optional evidence belongs to this entry; retain B's native device owner.
+    from .audio_diagnostics import EntryAudioDiagnostics, async_diagnostic_dispatch
+    coordinator.audio_diagnostics = None
+    diagnostics = None
+    try:
+        diagnostics = EntryAudioDiagnostics(
+            hass, config_entry, coordinator.miniserver.lox_config.json)
+        # Entry cleanup must see this exact partial owner before startup yields.
+        coordinator.audio_diagnostics = diagnostics
+        await diagnostics.async_start()
+    except Exception as err:
+        _LOGGER.warning("Optional audio diagnostics unavailable (%s)", type(err).__name__)
+        if diagnostics is not None:
+            try:
+                await diagnostics.async_close()
+            except Exception as cleanup_err:
+                _LOGGER.warning("Partial audio diagnostics cleanup failed (%s)", type(cleanup_err).__name__)
+        coordinator.audio_diagnostics = None
+    else:
+        coordinator.audio_diagnostics = diagnostics
+
 
     # Config-entry platforms only. The extra ``async_load_platform``
     # per platform (with the ConfigEntry passed as ``hass_config``) ran
@@ -719,7 +761,17 @@ async def async_setup_entry(hass, config_entry):
             _schedule_reload(UNEXPECTED_FAILURE_RELOAD_DELAY)
 
     async def message_callback(message):
-        """Fire message on HomeAssistant Bus."""
+        """Observe optional audio before the unchanged native event path."""
+        if grouping := getattr(coordinator, "audio_grouping", None):
+            try:
+                grouping.observe(message)
+            except Exception as err:
+                _LOGGER.warning("Audio group observation failed (%s)", type(err).__name__)
+        try:
+            if coordinator.audio_diagnostics is not None and coordinator.audio_diagnostics.enabled:
+                coordinator.audio_diagnostics.miniserver_feedback(message)
+        except Exception:
+            pass
         # Lazy %-args — this runs for every Miniserver event, so the dict
         # must not be stringified unless DEBUG is enabled. G004 already
         # bans the f-string variant; do not "simplify" it back.
@@ -908,6 +960,11 @@ async def async_setup_entry(hass, config_entry):
         if not coordinator.connection_available:
             # Never show Intercom values of a session that is gone.
             coordinator.intercom_state_values.clear()
+        if grouping := getattr(coordinator, "audio_grouping", None):
+            try:
+                grouping.connection_state(state)
+            except Exception as err:
+                _LOGGER.warning("Audio group state observation failed (%s)", type(err).__name__)
         _LOGGER.debug("Loxone connection state: %s", state)
         # A reconnect re-reads the structure file, e.g. after the Miniserver
         # rebooted into a new firmware: let the device follow.
@@ -965,10 +1022,18 @@ async def async_setup_entry(hass, config_entry):
                 if device_uuid is None:
                     device_uuid = DEFAULT
 
-                _send_in_background(
-                    device_uuid,
-                    coordinator.api.send_websocket_command(device_uuid, value),
-                )
+                # Preserve the existing audio event's operation across HA's
+                # deferred entry task, before the supported API captures it.
+                # This is the owned source-A dispatch helper, not a new bus.
+                operation = event.data.get("_audio_diagnostic_operation")
+                if operation is not None and getattr(coordinator.audio_diagnostics, "enabled", False):
+                    from .audio_diagnostics import async_diagnostic_dispatch
+                    send = async_diagnostic_dispatch(
+                        coordinator.async_send_command, operation, device_uuid, value
+                    )
+                else:
+                    send = coordinator.async_send_command(device_uuid, value)
+                _send_in_background(device_uuid, send)
 
             elif event.event_type == SECUREDSENDDOMAIN and isinstance(event.data, dict):
                 value = event.data.get(ATTR_VALUE, DEFAULT)

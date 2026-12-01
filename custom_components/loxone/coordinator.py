@@ -28,9 +28,10 @@ class _ConfigEntryTokenStore:
     the live websocket path.
     """
 
-    def __init__(self, hass: HomeAssistant, config_entry: ConfigEntry) -> None:
+    def __init__(self, hass: HomeAssistant, config_entry: ConfigEntry, before_save=None) -> None:
         self._hass = hass
         self._entry = config_entry
+        self._before_save = before_save
 
     def load(self) -> dict | None:
         # Also returned without a token: the library reads the public key
@@ -41,6 +42,10 @@ class _ConfigEntryTokenStore:
         return dict(data)
 
     def save(self, token: dict | None) -> None:
+        # The API has already updated its live token, including reset(None).
+        # No await: obsolete audio must be revoked before HA persistence runs.
+        if self._before_save is not None:
+            self._before_save()
         try:
             if token is None:
                 new_data = {
@@ -49,7 +54,9 @@ class _ConfigEntryTokenStore:
                     "hash_alg": "",
                     "valid_until": "",
                 }
-                new_data.pop("binding", None)
+                # Reset token authority, not server/client identity. The API
+                # validates this existing binding before reusing pin or UUID.
+                # Never synthesize a binding from potentially changed options.
                 new_data.pop("unsecure_password", None)
             else:
                 # token, valid_until, hash_alg, unsecure_password, binding
@@ -71,7 +78,7 @@ class _ConfigEntryTokenStore:
             )
         except Exception as e:
             _LOGGER.warning(
-                "Failed to persist Loxone token: %s", e, exc_info=True
+                "Failed to persist Loxone token (%s)", type(e).__name__
             )
 
 
@@ -122,6 +129,12 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         )
 
         self.api: LoxoneConnection | None = None
+        self.audio_metadata = None
+        self.audio_entities = []
+        self.audio_commands = None
+        self.audio_grouping = None
+        self.audio_diagnostics = None
+        self._audio_authentication_failed = False
         self.miniserver: MiniServer | None = None
         self.listeners = []
         # Control and subcontrol UUIDs from the structure file; filled
@@ -145,6 +158,50 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         self.intercom_state_values: dict[str, object] = {}
         self._intercom_state_uuids: frozenset[str] = frozenset()
 
+    def audio_credentials(self):
+        """Read current entry/API authority; never retain a second token."""
+        if self._audio_authentication_failed or self.api is None:
+            raise RuntimeError("Audio authentication authority unavailable; fresh setup required")
+        return (self.config_entry.options.get("username", ""),
+                self.api.get_token_dict().get("token", ""))
+
+    async def async_send_command(self, device_uuid, value, *, is_current=None):
+        """Public API caller; optional diagnostics never own the transport."""
+        kwargs = {} if is_current is None else {"is_current": is_current}
+        collector = self.audio_diagnostics
+        try:
+            if collector is not None and collector.enabled:
+                observer = collector.prepare_send_observer(device_uuid, value)
+                if observer is not None:
+                    kwargs["send_observer"] = observer
+        except Exception:
+            # Optional evidence must never suppress, change or replay a command.
+            # Do not log exception text or the raw control/value.
+            pass
+        return await self.api.send_websocket_command(device_uuid, value, **kwargs)
+
+    def _observe_audio_authentication(self) -> None:
+        """Synchronous, owner-bound and independently contained pre-save hook."""
+        if self.audio_commands is not None:
+            try:
+                self.audio_commands.observe_authentication()
+            except Exception as err:
+                # Poison the live provider permanently; even A→B→A cannot revive
+                # existing public authentication guards after failed observation.
+                self._audio_authentication_failed = True
+                _LOGGER.warning("Audio authentication observation failed (%s)", type(err).__name__)
+        if self.audio_grouping is not None:
+            try:
+                self.audio_grouping.native.observe_current()
+            except Exception as err:
+                self._audio_authentication_failed = True
+                self.audio_grouping.disabled = True
+                try:
+                    self.audio_grouping.native.invalidate()
+                except Exception:
+                    pass
+                _LOGGER.warning("Audio grouping token observation failed (%s)", type(err).__name__)
+
     async def async_config_entry_first_refresh(self) -> None:
         _LOGGER.debug("async_config_entry_first_refresh")
         if self.api and self.api.connection:
@@ -163,7 +220,7 @@ class LoxoneCoordinator(DataUpdateCoordinator):
             executor=self.hass.async_add_executor_job,
             # The library loads the stored token (if it matches this
             # connection) and saves every new token through the store.
-            token_store=_ConfigEntryTokenStore(self.hass, self.config_entry),
+            token_store=_ConfigEntryTokenStore(self.hass, self.config_entry, self._observe_audio_authentication),
         )
         try:
             session = async_get_clientsession(self.hass)
@@ -255,6 +312,11 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         for good invalidates it on the Miniserver (see
         ``async_remove_entry`` in ``__init__.py``).
         """
+        # Revoke entity guards synchronously before any socket cleanup can yield.
+        # HA's real platform unload still owns request cancellation/removal later.
+        for entity in getattr(self, "audio_entities", ()):
+            entity._audio_removed = True
+        self.audio_entities = []
         if hasattr(self, "listeners"):
             # Clean up all event listeners. One bad unsubscribe must
             # not prevent the rest (or api.close() below) from running.
@@ -270,6 +332,25 @@ class LoxoneCoordinator(DataUpdateCoordinator):
                             exc_info=True,
                         )
             self.listeners = []
+
+        # Optional owners are independently contained, including cancellation.
+        # Commands/grouping must retire before metadata and the native token owner.
+        cancellation = None
+        for name, method in (("audio_grouping", "async_close"),
+                             ("audio_commands", "async_close"),
+                             ("audio_metadata", "async_stop"),
+                             ("audio_diagnostics", "async_close")):
+            owner = getattr(self, name, None)
+            if owner is None:
+                continue
+            try:
+                await getattr(owner, method)()
+            except asyncio.CancelledError as err:
+                cancellation = err
+            except Exception as err:
+                _LOGGER.warning("Optional %s cleanup failed (%s)", name, type(err).__name__)
+            finally:
+                setattr(self, name, None)
 
         # Close API connection.
         if hasattr(self, "api") and self.api is not None:

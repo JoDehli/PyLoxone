@@ -1,14 +1,17 @@
 {
   "domain": "loxone",
   "name": "PyLoxone",
-  "codeowners": ["@JoDehli"],
+  "codeowners": [
+    "@JoDehli"
+  ],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/JoDehli/PyLoxone",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/JoDehli/PyLoxone/issues",
   "requirements": [
-    "pyloxone-api==0.6.1"
+    "pyloxone-api==0.6.1",
+    "PyLoxone-Audio==0.2.0"
   ],
   "version": "0.12.1"
 }

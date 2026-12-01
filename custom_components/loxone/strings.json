@@ -1,0 +1,278 @@
+{
+  "entity": {
+    "climate": {
+      "room_controller_v2": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "schedule": "Schedule",
+              "paused_door_window": "Paused (Door/Window)"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "override_reason": {
+        "state": {
+          "none": "None",
+          "presence": "Presence",
+          "window_open": "Window Open",
+          "comfort_override": "Comfort Override",
+          "eco_override": "Eco Override",
+          "eco_plus_override": "Eco+ Override",
+          "prepare_heat_up": "Prepare State Heat Up",
+          "prepare_cool_down": "Prepare State Cool Down",
+          "overridden_by_source": "Overridden by source",
+          "fixed": "Fixed Setpoint"
+        }
+      },
+      "window_state": {
+        "state": {
+          "closed": "Closed",
+          "tilted": "Tilted",
+          "open": "Open",
+          "locked": "Locked",
+          "unlocked": "Unlocked"
+        }
+      }
+    },
+    "switch": {
+      "audio_diagnostics": {
+        "name": "Audio diagnostics"
+      }
+    }
+  },
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Already configured. Only a single configuration possible.",
+      "already_configured": "This Miniserver is already configured.",
+      "invalid_import": "The loxone: configuration in configuration.yaml could not be imported: username and password must be latin-1 compatible.",
+      "reauth_successful": "The credentials were updated."
+    },
+    "step": {
+      "user": {
+        "title": "Set up Loxone",
+        "description": "Configure your Loxone Miniserver connection",
+        "data": {
+          "username": "User",
+          "port": "Port",
+          "host": "Miniserver Ip",
+          "password": "Password",
+          "verify_ssl": "Verify the Miniserver TLS certificate",
+          "generate_scenes": "generate scenes",
+          "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
+          "generate_scenes_delay": "Delay for the scene generation if enabled",
+          "audioserver_host": "Audioserver host (optional; port 7091)",
+          "audioserver_playback": "Use Audio Server player play/pause (experimental; off by default)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Loxone",
+        "description": "The Miniserver rejected the username or password. Enter the current credentials.",
+        "data": {
+          "username": "User",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_credentials_encoding": "Username and password must be latin-1 compatible.",
+      "invalid_audioserver_host": "Enter a bare Audioserver hostname or IP address without a port, URL, path or credentials.",
+      "audioserver_playback_requires_host": "Set the Audioserver host before enabling player play/pause."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "username": "User",
+          "port": "Port",
+          "host": "Miniserver Ip",
+          "password": "Password",
+          "verify_ssl": "Verify the Miniserver TLS certificate",
+          "generate_scenes": "Generate scenes",
+          "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
+          "generate_scenes_delay": "Delay for the scene generation if enabled",
+          "audioserver_host": "Audioserver host (optional; port 7091)",
+          "audioserver_playback": "Use Audio Server player play/pause (experimental; off by default)"
+        },
+        "description": "PyLoxone edit settings:",
+        "title": "PyLoxone settings"
+      }
+    },
+    "error": {
+      "invalid_audioserver_host": "Enter a bare Audioserver hostname or IP address without a port, URL, path or credentials.",
+      "audioserver_playback_requires_host": "Set the Audioserver host before enabling player play/pause."
+    }
+  },
+  "services": {
+    "reload": {
+      "name": "Pyloxone Reload",
+      "description": "Reloads the Loxone integration by reconnecting to the Miniserver and refreshing all entities. This is useful after making configuration changes in Loxone Config or when connection issues occur. All current entity states will be re\\-synchronized from the Miniserver."
+    },
+    "refresh_token": {
+      "name": "Refresh Miniserver token",
+      "description": "Immediately refreshes the authentication token for the selected Loxone config entry and waits for the Miniserver to confirm the new token.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Loxone config entry",
+          "description": "Select which configured Miniserver should refresh its token."
+        }
+      }
+    },
+    "event_websocket_command": {
+      "name": "Send Websocket command",
+      "description": "Send websocket commands to the loxone server. You can send a command to the Miniserver using an entity or using a UUID. If you specify both, the command will be sent to the Entity. More info and commands can be found on the Loxone Website",
+      "fields": {
+        "uuid": {
+          "name": "UUID",
+          "description": "Uuid for entity which you want to send a command."
+        },
+        "device": {
+          "name": "Entity",
+          "description": "Device which you want to send a command"
+        },
+        "value": {
+          "name": "Command",
+          "description": "Command which you want to send"
+        }
+      }
+    },
+    "event_secured_websocket_command": {
+      "name": "Send secured websocket command",
+      "description": "Send websocket commands to the loxone server. You can send a command to the Miniserver using an entity or using a UUID. If you specify both, the command will be sent to the Entity. More info and commands can be found on the Loxone Website",
+      "fields": {
+        "uuid": {
+          "name": "UUID",
+          "description": "Uuid for entity which you want to send a command."
+        },
+        "device": {
+          "name": "Entity",
+          "description": "Device which you want to send a command"
+        },
+        "value": {
+          "name": "Command",
+          "description": "Command which you want to send"
+        },
+        "code": {
+          "name": "Password",
+          "description": "Visual password for this entity."
+        }
+      }
+    },
+    "sync_areas": {
+      "name": "Sync areas",
+      "description": "Applies areas to the loxone entites based on the room from loxone. If area not exists entites will not be changed",
+      "fields": {
+        "create_areas": {
+          "name": "Create areas",
+          "description": "Force to create areas when they not exist in HA"
+        }
+      }
+    },
+    "enable_sun_automation": {
+      "name": "Enable sun automation",
+      "description": "Enable Sun automation for Loxone Jalousie"
+    },
+    "disable_sun_automation": {
+      "name": "Disable sun automation",
+      "description": "Disable Sun automation for Loxone Jalousie"
+    },
+    "quick_shade": {
+      "name": "Quick shade",
+      "description": "Move Loxone Jalousie to shade position. Position is set by Loxone depends on multiple values."
+    },
+    "audio_group_volume": {
+      "name": "Set audio group volume",
+      "description": "Adjust the confirmed group average while preserving room balance. Standard media player volume changes only its room.",
+      "fields": {
+        "volume_percent": {
+          "name": "Group volume"
+        }
+      }
+    },
+    "audio_room_transport": {
+      "name": "Play or pause one audio room",
+      "description": "Resume or pause only the selected room, including a room in a dynamic group. Does not change membership, volume or source. Standard media player play/pause controls the whole group.",
+      "fields": {
+        "action": {
+          "name": "Action",
+          "description": "Resume the current session (play) or pause this room only."
+        }
+      }
+    },
+    "audio_group_manage": {
+      "name": "Manage an audio group",
+      "description": "Create an exact group using the selected target as leader, add rooms to an existing group, remove the selected room, or destroy its whole group. Native group identity and stale-state guards are resolved automatically. Only currently confirmed Loxone-managed audio rooms are supported.\n"
+    },
+    "audio_group_presentation": {
+      "name": "Name or restore an audio group",
+      "description": "Names and group templates are local to this Home Assistant installation. Rename or save the target's confirmed group without sending audio commands. Restore uses the template leader and every template room. Explicitly acknowledged saved levels are applied with selected-room pause; source/track is not restored. Select one target; Restore must target the template's currently registered leader.\n"
+    },
+    "audio_room_volume": {
+      "name": "Set one audio room volume",
+      "description": "Set only the selected room, including a group leader or follower, just like its standard media player volume control."
+    },
+    "audio_preset_edit": {
+      "name": "Edit a Group Template offline",
+      "description": "Create, update or delete a template definition without changing live playback, volume or grouping. Use exact entry, owner, inventory and record revisions from loxone_group_presentation. Restore is a separate explicit action.\n"
+    },
+    "audio_transport": {
+      "name": "Play or pause audio with a command response",
+      "description": "Resume or pause the selected native room or its captured group. The response identifies completed commands, not proof of sound. Does not start a new source or change volume or membership.",
+      "fields": {
+        "action": {
+          "name": "Action",
+          "description": "Resume the current session (play) or pause it."
+        },
+        "scope": {
+          "name": "Scope",
+          "description": "Control only the selected room, or its captured current group."
+        }
+      }
+    }
+  },
+  "issues": {
+    "loxone_status": {
+      "title": "{title}",
+      "description": "{description}"
+    },
+    "loxone_device_status": {
+      "title": "{title}: {name}",
+      "description": "{description}"
+    }
+  },
+  "exceptions": {
+    "audioserver_grouping_unavailable": {
+      "message": "Grouping is unavailable. Wait for current native group state and select supported rooms from this Loxone entry."
+    },
+    "audioserver_grouping_failed": {
+      "message": "The native group change was not confirmed. Check the current groups before trying again."
+    },
+    "audioserver_grouping_busy": {
+      "message": "This room has a group change in progress. Wait for it to finish."
+    },
+    "audioserver_announcement_unavailable": {
+      "message": "Audio Server announcements are unavailable or a previous request is still unresolved. No new announcement was sent."
+    },
+    "audioserver_announcement_failed": {
+      "message": "The Audio Server announcement did not complete reliably. Playback may have occurred. No automatic retry was sent."
+    },
+    "audioserver_seek_unavailable": {
+      "message": "Seeking is unavailable for this track or position."
+    },
+    "audioserver_seek_failed": {
+      "message": "The seek was not confirmed for the current track. No retry or playback start was sent."
+    },
+    "audioserver_volume_failed": {
+      "message": "The volume change was not confirmed or was superseded. No automatic retry or undo was sent."
+    },
+    "audioserver_playback_failed": {
+      "message": "Audio Server playback was not confirmed. No fallback or automatic retry was sent."
+    },
+    "audioserver_playback_unavailable": {
+      "message": "Audio Server playback is unavailable. No room-start fallback was sent."
+    }
+  }
+}
