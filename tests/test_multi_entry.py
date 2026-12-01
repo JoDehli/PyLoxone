@@ -304,3 +304,23 @@ def test_system_health_lists_every_miniserver():
 
     none_loaded = SimpleNamespace(data={DOMAIN: {}})
     assert asyncio.run(system_health_info(none_loaded))["Project Name"] == "Unavailable"
+
+
+def test_collect_control_uuids_includes_the_message_center():
+    """The message center lives in ``messageCenter``, not in ``controls``."""
+    uuids = _collect_control_uuids(
+        {
+            "controls": {"ctrl-a": {"uuidAction": "ctrl-a"}},
+            "messageCenter": {"mc-a": {"uuidAction": "mc-a", "name": "Message center"}},
+        }
+    )
+    assert uuids == {"ctrl-a", "mc-a"}
+
+
+def test_message_center_command_is_routed_to_its_miniserver():
+    a = _coordinator("a", {"ctrl-a": {}})
+    b = _coordinator("b", {"ctrl-b": {}})
+    b._control_uuids = _collect_control_uuids(
+        {"controls": {"ctrl-b": {}}, "messageCenter": {"mc-b": {"uuidAction": "mc-b"}}}
+    )
+    assert _coordinator_for_uuid(_hass(a, b), "mc-b") is b

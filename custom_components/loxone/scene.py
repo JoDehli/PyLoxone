@@ -66,6 +66,13 @@ async def async_setup_entry(
             if not entity or entity.device_class != "LightControllerV2":
                 continue
 
+            # With several Miniservers every entry runs this generation:
+            # only use the light controllers of this entry, otherwise each
+            # entry would add the same scenes again ("does not generate
+            # unique IDs ... already exists").
+            if not _belongs_to_entry(entity, config_entry):
+                continue
+
             for effect in entity.effect_list:
                 mood_id = entity.get_id_by_moodname(effect)
                 uuid = entity.uuidAction
@@ -92,6 +99,13 @@ async def async_setup_entry(
     hass.loop.call_later(delay_scene, lambda: hass.async_create_task(gen_scenes()))
 
     return True
+
+
+def _belongs_to_entry(entity, config_entry: ConfigEntry) -> bool:
+    """Return True if ``entity`` was added by ``config_entry``."""
+    platform = getattr(entity, "platform", None)
+    entry = getattr(platform, "config_entry", None)
+    return entry is not None and entry.entry_id == config_entry.entry_id
 
 
 class Loxonelightscene(Scene):
