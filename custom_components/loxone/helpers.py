@@ -220,7 +220,9 @@ def clean_unit(lox_format):
         return unit
     return lox_format
 
-LOXONE_EPOCH = dt_util.parse_datetime("2009-01-01T00:00:00.000")
+# The Loxone epoch is UTC. It must be timezone-aware: a naive datetime's
+# .timestamp() uses the host's local time zone.
+LOXONE_EPOCH = datetime.datetime(2009, 1, 1, tzinfo=datetime.timezone.utc)
 
 def get_datetime_from_loxone(timestamp: float):
     timestamp /= 1000
