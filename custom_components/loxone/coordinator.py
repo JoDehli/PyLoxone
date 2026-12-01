@@ -76,8 +76,17 @@ class _ConfigEntryTokenStore:
 
 
 def _collect_control_uuids(structure_file: dict) -> frozenset[str]:
-    """Collect the UUIDs of all controls and subcontrols (``uuidAction``)."""
+    """Collect the UUIDs of all controls and subcontrols (``uuidAction``).
+
+    The message center is not in ``controls`` but in its own top-level
+    ``messageCenter`` section; its UUIDs are included so that its commands
+    (``getEntries/2``) are routed when several Miniservers are set up.
+    """
     uuids: set[str] = set()
+    for key, entry in (structure_file.get("messageCenter") or {}).items():
+        uuids.add(key)
+        if isinstance(entry, dict) and entry.get("uuidAction"):
+            uuids.add(entry["uuidAction"])
     for key, control in (structure_file.get("controls") or {}).items():
         uuids.add(key)
         if not isinstance(control, dict):
