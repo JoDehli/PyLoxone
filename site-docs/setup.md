@@ -50,6 +50,12 @@ These two integration options control what happens when a temperature is set on 
 
 Manual operating modes and heat/cool ranges are not affected by these options. Voice assistants cannot pass a duration with the temperature, so voice commands always use the configured length.
 
+## Mood scenes
+
+With the integration option **"Generate scenes"** turned on, the integration creates a scene for every mood of every `LightControllerV2`, named `<controller>-<mood>` (for example `Kitchen-Evening`). Activating the scene switches the controller to that mood. The scenes are created after a short delay, set by **"Delay for the scene generation if enabled"**, so that the light entities exist first.
+
+The option is set per Miniserver: each integration entry creates scenes only for the light controllers of its own Miniserver. Controllers with the same name on different Miniservers get separate scenes with the same name, so rename them if you expose them to a voice assistant.
+
 ## Log Configuration
 Use the following settings if you paste a log into a issue:
 
