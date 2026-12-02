@@ -6,7 +6,7 @@ import pytest
 from homeassistant.components import websocket_api
 from homeassistant.exceptions import Unauthorized
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 class Connection:
     def __init__(self,admin=True):self.user=SimpleNamespace(is_admin=admin);self.messages=[];self.done=asyncio.Event()

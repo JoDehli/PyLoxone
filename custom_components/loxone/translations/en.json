@@ -249,11 +249,11 @@
     },
     "audio_group_manage": {
       "name": "Manage an audio group",
-      "description": "Create an exact group using the selected target as leader, add rooms to an existing group, remove the selected room, or destroy its whole group. Native group identity and stale-state guards are resolved automatically. Only currently confirmed Loxone-managed audio rooms are supported.\n"
+      "description": "Create an exact group using the selected target as leader, add rooms to an existing group, remove the selected room, or destroy its whole group. Native group identity and stale-state guards are resolved automatically. Only currently confirmed Loxone-managed audio rooms are supported."
     },
     "audio_group_presentation": {
       "name": "Name or restore an audio group",
-      "description": "Names and group templates are local to this Home Assistant installation. Rename or save the target's confirmed group without sending audio commands. Restore uses the template leader and every template room. Explicitly acknowledged saved levels are applied with selected-room pause; source/track is not restored. Select one target; Restore must target the template's currently registered leader.\n"
+      "description": "Names and group templates are local to this Home Assistant installation. Rename or save the target's confirmed group without sending audio commands. Restore uses the template leader and every template room. Explicitly acknowledged saved levels are applied with selected-room pause; source/track is not restored. Select one target; Restore must target the template's currently registered leader."
     },
     "audio_room_volume": {
       "name": "Set one audio room volume",
@@ -261,7 +261,7 @@
     },
     "audio_preset_edit": {
       "name": "Edit a Group Template offline",
-      "description": "Create, update or delete a template definition without changing live playback, volume or grouping. Use exact entry, owner, inventory and record revisions from loxone_group_presentation. Restore is a separate explicit action.\n"
+      "description": "Create, update or delete a template definition without changing live playback, volume or grouping. Use exact entry, owner, inventory and record revisions from loxone_group_presentation. Restore is a separate explicit action."
     },
     "audio_transport": {
       "name": "Play or pause audio with a command response",

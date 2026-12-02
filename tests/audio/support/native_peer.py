@@ -160,7 +160,7 @@ class MiniserverPeer:
 
 
 async def setup_host(hass, monkeypatch, aioclient_mock, *, audio_host='', playback=False, grouping=False):
-    from pytest_homeassistant.common import MockConfigEntry
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
     from homeassistant.helpers import entity_registry as er
     from custom_components import loxone
     connection=importlib.import_module('pyloxone_api.connection')

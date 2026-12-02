@@ -3,3 +3,4 @@
 # Keep in lock-step with `requirements` in custom_components/loxone/manifest.json.
 # Development and test dependencies live in requirements-dev.txt.
 pyloxone-api==0.6.1
+PyLoxone-Audio==0.2.0
