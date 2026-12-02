@@ -139,6 +139,7 @@ def child_environment(work):
         "PIP_CONFIG_FILE": os.devnull, "PIP_INDEX_URL": "https://pypi.org/simple",
         "PIP_DISABLE_PIP_VERSION_CHECK": "1", "GIT_CONFIG_GLOBAL": os.devnull,
         "GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0", "SOURCE_DATE_EPOCH": "1792886400",
+        "GIT_CEILING_DIRECTORIES": str(Path(work).resolve()),
     }
 
 

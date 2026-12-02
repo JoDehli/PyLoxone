@@ -89,6 +89,15 @@ class GateContract(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             gate.ensure_clean(self.repo)
 
+    def test_child_builds_cannot_discover_the_parent_git_metadata(self):
+        work = self.repo / ".git/preflight/synthetic-run"
+        work.mkdir(parents=True)
+        env = gate.child_environment(work)
+        package = Path(env["TMPDIR"]) / "unpacked-sdist"
+        package.mkdir()
+        result = subprocess.run(["git", "rev-parse", "--git-dir"], cwd=package, env=env, capture_output=True)
+        self.assertNotEqual(result.returncode, 0, "Build tools must not mistake the parent metadata directory for their own Git checkout")
+
     def hook_source(self):
         folder = self.repo / ".githooks"
         folder.mkdir()
