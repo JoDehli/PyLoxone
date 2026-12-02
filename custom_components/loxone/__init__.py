@@ -40,7 +40,8 @@ from .const import (ATTR_AREA_CREATE, ATTR_CODE, ATTR_COMMAND, ATTR_DEVICE,
                     DOMAIN, DOMAIN_DEVICES, ERROR_VALUE, EVENT, LOXONE_PLATFORMS,
                     SECUREDSENDDOMAIN, SENDDOMAIN, SERVICE_REFRESH_TOKEN, cfmt)
 from .coordinator import LoxoneCoordinator, clear_stored_token
-from .issues import (create_remote_connect_issue, delete_all_issues,
+from .issues import (create_public_key_issue, create_remote_connect_issue,
+                     delete_all_issues, delete_public_key_issue,
                      delete_remote_connect_issue, update_https_issues)
 from .helpers import get_miniserver_type
 from .miniserver import MiniServer, get_miniserver_from_hass
@@ -49,6 +50,7 @@ from pyloxone_api.exceptions import (LoxoneAuthEscalatedError,
                                       LoxoneConnectionClosedOk,
                                       LoxoneConnectionError, LoxoneException,
                                       LoxoneOutOfServiceException,
+                                      LoxonePublicKeyMismatchError,
                                       LoxoneRemoteConnectDeniedError,
                                       LoxoneServiceUnAvailableError,
                                       LoxoneTokenError,
@@ -543,6 +545,20 @@ async def async_setup_entry(hass, config_entry):
         )
         create_remote_connect_issue(hass, config_entry, err)
         raise ConfigEntryError(f"Loxone Remote Connect refused: {err}") from err
+    except LoxonePublicKeyMismatchError as err:
+        if coordinator.api is not None:
+            await coordinator.api.close()
+        # Final: retrying would only hit the same key again. A repair
+        # issue lets the user accept the new key after checking it.
+        _LOGGER.error(
+            "Loxone Miniserver at %s presented a different public key than "
+            "the pinned one. Not connecting; see Settings > Repairs",
+            host,
+        )
+        create_public_key_issue(hass, config_entry, err)
+        raise ConfigEntryError(
+            "The Miniserver presented a different public key than the pinned one"
+        ) from err
     except LoxoneServiceUnAvailableError as err:
         _LOGGER.warning(
             "Loxone Miniserver at %s is unavailable (service restarting?). Will retry automatically",
@@ -595,6 +611,7 @@ async def async_setup_entry(hass, config_entry):
         host,
     )
     delete_remote_connect_issue(hass, config_entry)
+    delete_public_key_issue(hass, config_entry)
     update_https_issues(hass, config_entry, coordinator.api)
 
     hass.data.setdefault(DOMAIN, {})[config_entry.entry_id] = coordinator
@@ -679,6 +696,16 @@ async def async_setup_entry(hass, config_entry):
             _LOGGER.error("Loxone Remote Connect refused the address: %s", e)
             coordinator.connection_available = False
             create_remote_connect_issue(hass, config_entry, e)
+        except LoxonePublicKeyMismatchError as e:
+            # Final (run() does not retry it): no reload loop, the user
+            # decides in Settings > Repairs.
+            _LOGGER.error(
+                "Loxone Miniserver presented a different public key than the "
+                "pinned one (%s). Connection stopped; see Settings > Repairs",
+                e,
+            )
+            coordinator.connection_available = False
+            create_public_key_issue(hass, config_entry, e)
         except LoxoneOutOfServiceException as e:
             _LOGGER.warning(
                 "Loxone out of service (%s). Reloading Loxone integration.",

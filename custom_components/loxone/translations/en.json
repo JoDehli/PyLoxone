@@ -240,6 +240,17 @@
     "remote_connect_denied": {
       "title": "Loxone Remote Connect refused the connection ({title})",
       "description": "Loxone Remote Connect did not give out the address of the Miniserver (status {code}):\n\n> {message}\n\nThe integration stopped connecting. Connect over the local network (host = local IP address of the Miniserver) or through a VPN into its network, then reload the integration."
+    },
+    "public_key_changed": {
+      "title": "Loxone Miniserver presented a different public key ({title})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Accept the new public key?",
+            "description": "On the first connection the integration pinned the public key of the Miniserver. It now presents a different key, so the integration stopped connecting:\n\n> {message}\n\nThis is expected after the Miniserver was replaced or reset. Otherwise another device in the network may be answering in its place.\n\nConfirm only if you know why the key changed: the integration then forgets the old key and pins the one the Miniserver presents on the next connection."
+          }
+        }
+      }
     }
   }
 }

@@ -1,5 +1,5 @@
 """Use of the pyloxone-api options: client identity, token store,
-HTTPS status, Remote Connect."""
+HTTPS status, Remote Connect, public key pinning."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from custom_components.loxone.coordinator import (
     cleared_token_data,
 )
 from pyloxone_api.connection import LoxoneConnection
-from pyloxone_api.exceptions import LoxoneTokenError
+from pyloxone_api.exceptions import LoxonePublicKeyMismatchError, LoxoneTokenError
 
 CLIENT_UUID = "0e1d2c3b-4a59-6878-ffff112233445566"
 PIN = "sha256:" + "ab" * 32
@@ -174,7 +174,13 @@ def test_translations_cover_the_issues():
     for lang in ("en", "de", "cs"):
         path = Path(__file__).parents[1] / "custom_components" / "loxone" / "translations" / f"{lang}.json"
         issues = json.loads(path.read_text())["issues"]
-        assert {"https_available", "certificate_expired", "remote_connect_denied"} <= set(issues)
+        assert {
+            "https_available",
+            "certificate_expired",
+            "remote_connect_denied",
+            "public_key_changed",
+        } <= set(issues)
+        assert "{message}" in issues["public_key_changed"]["fix_flow"]["step"]["confirm"]["description"]
 
 
 # --- Remote Connect --------------------------------------------------------------
@@ -239,3 +245,71 @@ async def test_remote_connect_denied_while_running(hass, mock_connection, mock_e
         await hass.async_block_till_done()
         assert _issue(hass, "remote_connect_denied", mock_entry) is not None
         reload.assert_not_called()
+
+
+# --- public key pinning ----------------------------------------------------------
+
+
+async def test_public_key_mismatch_stops_setup_and_offers_repair(hass, mock_connection, mock_entry):
+    mock_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(mock_entry, data={**STORED})
+
+    async def mismatch(self, session=None, *, connect_websocket=True):
+        raise LoxonePublicKeyMismatchError("got sha256:cd, pinned sha256:ab")
+
+    with patch.object(LoxoneConnection, "open", new=mismatch):
+        await hass.config_entries.async_setup(mock_entry.entry_id)
+        await hass.async_block_till_done()
+
+    # Final: no retry loop.
+    assert mock_entry.state is ConfigEntryState.SETUP_ERROR
+    issue = _issue(hass, "public_key_changed", mock_entry)
+    assert issue is not None
+    assert issue.is_fixable
+    assert issue.severity is ir.IssueSeverity.ERROR
+    assert "sha256:cd" in issue.translation_placeholders["message"]
+
+    # The repair flow forgets the pin (token, binding and client uuid stay)
+    # and reloads; this time the Miniserver answers and the issue is gone.
+    from homeassistant.components.repairs import DOMAIN as REPAIRS_DOMAIN
+    from homeassistant.setup import async_setup_component
+
+    from custom_components.loxone.repairs import async_create_fix_flow
+
+    assert await async_setup_component(hass, REPAIRS_DOMAIN, {})
+    flow = await async_create_fix_flow(hass, issue.issue_id, issue.data)
+    flow.hass = hass
+    form = await flow.async_step_init()
+    assert form["step_id"] == "confirm"
+    result = await flow.async_step_confirm({})
+    assert result["type"] == "create_entry"
+    await hass.async_block_till_done()
+
+    assert "public_key_pin" not in mock_entry.data
+    assert mock_entry.data["client_uuid"] == CLIENT_UUID
+    assert mock_entry.data["binding"] == BINDING
+    assert mock_entry.state is ConfigEntryState.LOADED
+    assert _issue(hass, "public_key_changed", mock_entry) is None
+
+
+async def test_public_key_mismatch_while_running_creates_issue_without_reload(
+    hass, mock_connection, mock_entry, setup_loxone_entry
+):
+    async def run_mismatch(self, on_state=None, callback=None, **kwargs):
+        raise LoxonePublicKeyMismatchError("different key")
+
+    with (
+        patch.object(LoxoneConnection, "run", new=run_mismatch),
+        patch.object(hass.config_entries, "async_schedule_reload") as reload,
+    ):
+        await setup_loxone_entry(mock_entry)
+        await hass.async_block_till_done()
+        assert _issue(hass, "public_key_changed", mock_entry) is not None
+        reload.assert_not_called()
+
+
+async def test_unknown_repair_issue_is_rejected(hass):
+    from custom_components.loxone.repairs import async_create_fix_flow
+
+    with pytest.raises(ValueError):
+        await async_create_fix_flow(hass, "something_else", None)

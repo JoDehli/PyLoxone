@@ -230,6 +230,17 @@
     "remote_connect_denied": {
       "title": "Loxone Remote Connect hat die Verbindung abgelehnt ({title})",
       "description": "Loxone Remote Connect hat die Adresse des Miniservers nicht herausgegeben (Status {code}):\n\n> {message}\n\nDie Integration verbindet sich nicht mehr. Verbinde dich über das lokale Netzwerk (Host = lokale IP-Adresse des Miniservers) oder über ein VPN in sein Netzwerk und lade die Integration neu."
+    },
+    "public_key_changed": {
+      "title": "Loxone Miniserver meldet einen anderen öffentlichen Schlüssel ({title})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Neuen öffentlichen Schlüssel akzeptieren?",
+            "description": "Bei der ersten Verbindung hat die Integration den öffentlichen Schlüssel des Miniservers gespeichert. Jetzt meldet er einen anderen Schlüssel, deshalb verbindet sich die Integration nicht mehr:\n\n> {message}\n\nDas ist nach einem Austausch oder Zurücksetzen des Miniservers zu erwarten. Andernfalls antwortet möglicherweise ein anderes Gerät im Netzwerk an seiner Stelle.\n\nBestätige nur, wenn du weißt, warum sich der Schlüssel geändert hat: Die Integration vergisst dann den alten Schlüssel und speichert den, den der Miniserver bei der nächsten Verbindung meldet."
+          }
+        }
+      }
     }
   }
 }
