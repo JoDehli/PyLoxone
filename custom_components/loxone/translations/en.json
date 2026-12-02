@@ -90,6 +90,9 @@
           "generate_scenes_delay": "Delay for the scene generation if enabled",
           "irc_setpoint_mode": "Room controller: set temperature as",
           "irc_override_hours": "Room controller: manual override length in hours"
+        },
+        "data_description": {
+          "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect."
         }
       },
       "reauth_confirm": {
@@ -120,7 +123,10 @@
           "irc_override_hours": "Room controller: manual override length in hours"
         },
         "description": "PyLoxone edit settings:",
-        "title": "PyLoxone settings"
+        "title": "PyLoxone settings",
+        "data_description": {
+          "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect."
+        }
       }
     }
   },
@@ -222,6 +228,18 @@
     "loxone_device_status": {
       "title": "{title}: {name}",
       "description": "{description}"
+    },
+    "https_available": {
+      "title": "Loxone Miniserver supports HTTPS ({title})",
+      "description": "The Miniserver supports encrypted HTTPS/WSS connections, but the integration connects over plain HTTP. To use TLS, change the host in the integration's options to `https://{hostname}`."
+    },
+    "certificate_expired": {
+      "title": "Loxone Miniserver certificate expired ({title})",
+      "description": "The TLS certificate of the Miniserver has expired. Connect the Miniserver to the internet so it can renew the certificate, or update its firmware."
+    },
+    "remote_connect_denied": {
+      "title": "Loxone Remote Connect refused the connection ({title})",
+      "description": "Loxone Remote Connect did not give out the address of the Miniserver (status {code}):\n\n> {message}\n\nThe integration stopped connecting. Connect over the local network (host = local IP address of the Miniserver) or through a VPN into its network, then reload the integration."
     }
   }
 }
