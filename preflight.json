@@ -1,0 +1,6 @@
+{
+  "profile": "host",
+  "python": "3.14",
+  "hassfest_image": "ghcr.io/home-assistant/hassfest@sha256:82cc3e9cd1a5f12c3fbf075125272d644dc666f98012c0651582003c6c62e259",
+  "ci_only_api_prerequisite": "pyloxone-api @ git+https://github.com/davehocking/pyloxone-api.git@13d4f8c3dcebdcfe9c7c7f57f988b6aad4ecd13f"
+}

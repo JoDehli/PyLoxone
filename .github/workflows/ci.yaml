@@ -23,18 +23,8 @@ jobs:
           cache-dependency-path: |
             requirements.txt
             requirements-dev.txt
-      - name: Install
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt -r requirements-dev.txt
-      # CI-only prerequisite from JoDehli/pyloxone-api#31, not a public release.
-      # Keep the host PR draft until a compatible released API pin is agreed.
-      - name: Install exact audio API prerequisite
-        run: >-
-          pip install --no-deps --force-reinstall
-          "pyloxone-api @ git+https://github.com/davehocking/pyloxone-api.git@13d4f8c3dcebdcfe9c7c7f57f988b6aad4ecd13f"
-      - name: Run tests
-        run: pytest -q
+      - name: Rehearse the exact clean publication candidate
+        run: python tools/preflight.py check
 
   # Advisory for now: the tree is not yet `ruff format` clean and the
   # `ruff check` backlog is large. Once scripts/lint has been run over the

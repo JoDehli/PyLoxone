@@ -12,4 +12,5 @@ jobs:
     runs-on: "ubuntu-latest"
     steps:
       - uses: "actions/checkout@v3"
-      - uses: home-assistant/actions/hassfest@master
+      - name: Validate with the same pinned local metadata command
+        run: python3 tools/preflight.py metadata
