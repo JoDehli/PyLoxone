@@ -88,6 +88,7 @@ After a successful login the integration saves the Loxone token in its config en
 - The token lifetime is set by the Miniserver; the integration does not store an expiry of its own. After a long downtime the token may have expired, and then the reauth prompt appears.
 - The password is kept in the config entry only until the first successful login. The `password` line in `configuration.yaml` (YAML import) is not affected by this and is still plain text.
 - A token reset keeps the host/port/user binding, the pinned public key and the client id. The integration stays the same client ("Home Assistant") in the Miniserver's token list.
+- If the Miniserver later presents a different public key (for example after it was replaced or reset), the integration stops connecting and shows a repair issue under **Settings > System > Repairs**. Confirm it only if you know why the key changed: the integration then forgets the old key, reloads and pins the new one. Token, binding and client id stay.
 - Treat the `.storage` folder as sensitive: the stored token logs in as your Loxone user.
 - Downgrading is not supported: once an entry has been migrated to version 5 by this version, older releases (0.10.2 and before) refuse it with `migration_error`. Take a Home Assistant backup before you update if you may need to go back.
 - Removing the integration tries to invalidate the token on the Miniserver. This only works while the connection is still open; otherwise the token expires on its own.

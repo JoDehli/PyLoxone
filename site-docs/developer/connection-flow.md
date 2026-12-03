@@ -59,7 +59,7 @@ Completion: `_authenticated_event.set()`, token-change callback, `jdev/sps/enabl
 - Loop over `open()`/`start_listening()`.
 - Retryable errors → `close()`, backoff ±20 % jitter, retry.
 - Auth errors → pass on to the integration (delete token / reload).
-- Public key mismatch (`LoxonePublicKeyMismatchError`) → final, not retried. The Miniserver was replaced/reset or someone answers in its place; the user has to check and reconnect with the new pin.
+- Public key mismatch (`LoxonePublicKeyMismatchError`) → final, not retried. The Miniserver was replaced/reset or someone answers in its place; the integration stops with `ConfigEntryError` (in setup) or marks the connection unavailable (while running) and raises the fixable repair issue `public_key_changed`. Confirming it drops `public_key_pin` from the entry data and reloads, so the next connection pins the new key.
 - `close()` sets the shutdown event and terminates.
 
 ## Flow diagram

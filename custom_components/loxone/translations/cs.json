@@ -88,6 +88,17 @@
     "remote_connect_denied": {
       "title": "Loxone Remote Connect odmítl spojení ({title})",
       "description": "Loxone Remote Connect nevydal adresu Miniserveru (stav {code}):\n\n> {message}\n\nIntegrace se přestala připojovat. Připoj se po místní síti (host = místní IP adresa Miniserveru) nebo přes VPN do jeho sítě a integraci znovu načti."
+    },
+    "public_key_changed": {
+      "title": "Loxone Miniserver ukazuje jiný veřejný klíč ({title})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Přijmout nový veřejný klíč?",
+            "description": "Při prvním připojení si integrace uložila veřejný klíč Miniserveru. Teď Miniserver ukazuje jiný klíč, a proto se integrace přestala připojovat:\n\n> {message}\n\nTo je v pořádku po výměně nebo resetu Miniserveru. Jinak se za Miniserver může vydávat jiné zařízení v síti.\n\nPotvrď jen tehdy, když víš, proč se klíč změnil: integrace pak starý klíč zapomene a uloží si ten, který Miniserver ukáže při příštím připojení."
+          }
+        }
+      }
     }
   },
   "config": {

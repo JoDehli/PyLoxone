@@ -1,5 +1,9 @@
 """Repair issues of the Loxone integration.
 
+* ``public_key_changed``: the Miniserver presented another public key than
+  the one pinned on the first connection (pyloxone-api raises
+  ``LoxonePublicKeyMismatchError``). Fixable: after the user confirmed the
+  change, the pin is dropped and the next connection pins the new key.
 * ``https_available``: the Miniserver supports HTTPS/WSS (``httpsStatus`` 1
   in its apiKey reply), but the entry connects over plain HTTP.
 * ``certificate_expired``: the Miniserver's TLS certificate has expired
@@ -19,6 +23,7 @@ from homeassistant.helpers import issue_registry as ir
 
 from .const import DOMAIN
 
+ISSUE_PUBLIC_KEY_CHANGED = "public_key_changed"
 ISSUE_HTTPS_AVAILABLE = "https_available"
 ISSUE_CERTIFICATE_EXPIRED = "certificate_expired"
 ISSUE_REMOTE_CONNECT_DENIED = "remote_connect_denied"
@@ -33,6 +38,24 @@ def issue_id(kind: str, entry: ConfigEntry) -> str:
 
 def _placeholders(entry: ConfigEntry, **extra: str) -> dict[str, str]:
     return {"title": entry.title, **extra}
+
+
+def create_public_key_issue(hass: HomeAssistant, entry: ConfigEntry, err: Exception) -> None:
+    ir.async_create_issue(
+        hass,
+        DOMAIN,
+        issue_id(ISSUE_PUBLIC_KEY_CHANGED, entry),
+        is_fixable=True,
+        is_persistent=True,
+        severity=ir.IssueSeverity.ERROR,
+        translation_key=ISSUE_PUBLIC_KEY_CHANGED,
+        translation_placeholders=_placeholders(entry, message=str(err) or "-"),
+        data={"entry_id": entry.entry_id},
+    )
+
+
+def delete_public_key_issue(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    ir.async_delete_issue(hass, DOMAIN, issue_id(ISSUE_PUBLIC_KEY_CHANGED, entry))
 
 
 def update_https_issues(hass: HomeAssistant, entry: ConfigEntry, api: Any) -> None:
@@ -90,6 +113,7 @@ def delete_remote_connect_issue(hass: HomeAssistant, entry: ConfigEntry) -> None
 
 def delete_all_issues(hass: HomeAssistant, entry: ConfigEntry) -> None:
     for kind in (
+        ISSUE_PUBLIC_KEY_CHANGED,
         ISSUE_HTTPS_AVAILABLE,
         ISSUE_CERTIFICATE_EXPIRED,
         ISSUE_REMOTE_CONNECT_DENIED,
