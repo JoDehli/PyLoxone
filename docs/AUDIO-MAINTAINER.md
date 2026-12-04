@@ -59,12 +59,18 @@ with enhanced playback disabled. See [the user guide](AUDIO.md) for practical li
    the explicit CI-only API override, `pip check`, offline pytest and blocking Ruff.
    Docker must be available for hassfest. Keep `preflight.json`, its source protections
    and the pre-push hook intact; do not use `--no-verify`.
-4. The ordinary pinned test plugin resolves **HA 2026.10.4**. The separate exact-wheel
-   compatibility track is **HA 2026.11.3 / Python 3.14**, with actual host/API/library
-   module paths and hashes checked before collection and after execution. These are
-   different qualification contexts, not universal future-version guarantees. The
-   engineering receipts retain full case IDs, exits, inherited xfail/warnings and
-   failed setup/oracle probes. Offline tests are not new physical or browser tests.
+4. The ordinary pinned test plugin resolves **HA 2026.10.4**. A separate exact-wheel
+   compatibility track uses **HA 2026.11.3 / Python 3.14**. The current-version track
+   uses **Core 2026.12.0 / frontend 20261125.4 / Python 3.14.9** with the matching
+   official `pytest-homeassistant==2026.12.0` fixtures. Actual host/API/library
+   paths and hashes are checked before collection and after execution. The Core12
+   owning selection passed 168 cases; separately selected group services passed 54,
+   and the matched current-upstream + API prerequisite control passed 74. These are
+   selected software checks, not a fresh full-host Core12 sweep or universal future
+   compatibility. Ordinary 10.4 and earlier 11.3 receipts retain their own identities,
+   inherited xfail/warnings and failed setup/oracle probes. Offline registration
+   tests are not new compiled-browser or physical playback tests. See the
+   [current-version qualification details](#current-version-qualification) below.
 5. Keep the draft blocker until Jo accepts the API prerequisite, chooses and
    publishes its compatible release identity. Update BOTH manifest and requirements
    to that actual version; remove `ci_only_api_prerequisite`; repeat clean normal-index
@@ -147,3 +153,53 @@ is included.
   reproduction, not suppressed or described as warning-free.
 - Software qualification here neither updates the old public preview ZIP nor
   establishes physical playback, new browser acceptance or live installation.
+
+## Current-version qualification
+
+The additional 4 December 2026 track uses an isolated, normally resolved
+`homeassistant==2026.12.0`, its exact `home-assistant-frontend==20261125.4`,
+`pytest-homeassistant==2026.12.0`, public `PyLoxone-Audio==0.2.1`, and the immutable
+API prerequisite in the input table. `pip check` passes. The ordinary maintainer
+lockfile is unchanged. Only test-helper imports are aliased from
+`pytest_homeassistant_custom_component.common` to the installed version-matched
+`pytest_homeassistant.common`; no product import or behavioral assertion is changed.
+The existing exact-import runner supplies early native plugin admission, offline
+socket restrictions, separate config directories and pre/post input inventories.
+
+| Core12 context | Executed result | Boundary |
+|---|---|---|
+| Current candidate owning selection | 168 passed | Full `tests/audio` ordinary collection plus API options, setup, password handoff, connection glue, unload, config migration and multi-entry |
+| Explicit support selection | 54 passed | `test_audio_grouping_ha`, `test_fixed_groups`, `test_guarded`; not inferred from ignored support files being present |
+| Current upstream + same API prerequisite | 74 passed | The identical selected native-host files, separate source root; same Core/frontend/Python/dependencies |
+| Retained legacy host724 / private645 / private700 | 44 passed after one version-expectation-only successor | Separate matched source, wheels and environment; bounded setup/unload/migration/activation/guarded-service checks, not the current candidate |
+
+The candidate cases cover initial enable/disable combinations, Options, existing
+entry reload/upgrade, multiple entries and final unload, cancelled partial UI setup,
+terminal storage failure with an old live token, observer failures, unrelated-entry
+isolation, healthy refresh, reset/pre-save/ABA guards, exact pause/no-op participants,
+closed/busy/stale refusal and cleanup, plus registered fixed/dynamic group services.
+Inspect actual case IDs in the engineering receipts rather than treating case counts
+as independent functions or as coverage of every optional feature.
+
+The legacy source was matched using its complete retained 88-member production
+manifest, recomputed 47-file backend fingerprint, matching live manifest/build
+hashes and exact recorded wheel identities. It is a different build, not a public
+0.2.1 installation. The first legacy run (43 passed / 1 failed) is preserved: its
+About test still expected Core11.3. A separate test-copy successor changes only
+that version literal to12.0; all remaining assertions and product bytes survive.
+This is not a product RED-to-GREEN correction or live-process introspection.
+
+The new owning runs retain four runner-only pytest rewrite warnings; the selected
+connection-glue cases also retain two unawaited-coroutine warnings reproduced in
+the matched current-upstream control. No warnings are suppressed. The local Python
+is3.14.9; the read-only home inventory reports3.14.10, so exact appliance-image
+or Python-patch equivalence is not claimed. The compiled UI bytes are unchanged,
+but no new Core12 compiled-browser replay, household playback, installation,
+restart or deployment is claimed. API release/pin/no-override checks above remain
+a separate mandatory adoption gate.
+
+For review, require the versioned Core12 qualification/freeze/handoff, verify the
+unchanged runtime and asset hashes, reproduce the owning and explicitly selected
+support cases in the recorded version-matched environment, and retain the legacy
+and earlier10.4/11.3 contexts separately. A fresh independent reviewer must approve
+the final freeze before the originating primary updates the existing public PR.
