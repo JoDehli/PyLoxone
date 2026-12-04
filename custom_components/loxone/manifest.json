@@ -1,6 +1,10 @@
 {
   "domain": "loxone",
   "name": "PyLoxone",
+  "after_dependencies": [
+    "http",
+    "lovelace"
+  ],
   "codeowners": [
     "@JoDehli"
   ],

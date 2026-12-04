@@ -348,6 +348,10 @@ async def async_unload_entry(hass, config_entry):
     unload_ok = await hass.config_entries.async_unload_platforms(
         config_entry, LOXONE_PLATFORMS
     )
+    if unload_ok:
+        from .audio_frontend import async_release
+
+        await async_release(hass, config_entry)
     return unload_ok
 
 
@@ -1117,6 +1121,9 @@ async def _async_setup_entry(hass, config_entry):
 
     await start_event()
 
+    from .audio_frontend import async_acquire
+
+    await async_acquire(hass, config_entry)
     return True
 
 
