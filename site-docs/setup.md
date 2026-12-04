@@ -58,6 +58,21 @@ These two integration options control what happens when a temperature is set on 
 
 Manual operating modes and heat/cool ranges are not affected by these options. Voice assistants cannot pass a duration with the temperature, so voice commands always use the configured length.
 
+### Temporary temperature for a chosen time
+
+The service `loxone.set_temporary_temperature` holds an `IRoomControllerV2` at a fixed temperature for a duration you choose, for automations and scripts. It starts the same Loxone manual override timer (`override/3/{until}/{temp}`), whatever the option above is set to. When the time is up, the Miniserver itself returns the room controller to the mode its schedule asks for, so this also works if Home Assistant restarts in between. A new call while an override runs replaces it; the **Schedule** preset ends it early.
+
+```yaml
+action: loxone.set_temporary_temperature
+target:
+  entity_id: climate.kitchen
+data:
+  temperature: 23
+  duration: "01:30:00"  # optional, default: the override length option above
+```
+
+The room controller must be in an automatic operating mode; in a manual mode or when it is off there is no schedule to return to, and the call fails. The duration must be at least one minute.
+
 ## Mood scenes
 
 With the integration option **"Generate scenes"** turned on, the integration creates a scene for every mood of every `LightControllerV2`, named `<controller>-<mood>` (for example `Kitchen-Evening`). Activating the scene switches the controller to that mood. The scenes are created after a short delay, set by **"Delay for the scene generation if enabled"**, so that the light entities exist first.

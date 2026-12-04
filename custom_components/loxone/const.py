@@ -73,6 +73,7 @@ SERVICE_DISABLE_SUN_AUTOMATION = "disable_sun_automation"
 SERVICE_QUICK_SHADE = "quick_shade"
 SERVICE_WINDOW_SLIGHTLY_OPEN = "window_slightly_open"
 SERVICE_REFRESH_TOKEN = "refresh_token"
+SERVICE_SET_TEMPORARY_TEMPERATURE = "set_temporary_temperature"
 
 CONF_HVAC_AUTO_MODE = "hvac_auto_mode"
 
