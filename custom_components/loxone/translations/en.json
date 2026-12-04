@@ -97,6 +97,9 @@
           "irc_override_hours": "Room controller: manual override length in hours",
           "audioserver_host": "Audioserver host (optional; port 7091)",
           "audioserver_playback": "Use Audio Server player play/pause (experimental; off by default)"
+        },
+        "data_description": {
+          "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect."
         }
       },
       "reauth_confirm": {
@@ -131,7 +134,10 @@
           "audioserver_playback": "Use Audio Server player play/pause (experimental; off by default)"
         },
         "description": "PyLoxone edit settings:",
-        "title": "PyLoxone settings"
+        "title": "PyLoxone settings",
+        "data_description": {
+          "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect."
+        }
       }
     },
     "error": {
@@ -286,6 +292,29 @@
     "loxone_device_status": {
       "title": "{title}: {name}",
       "description": "{description}"
+    },
+    "https_available": {
+      "title": "Loxone Miniserver supports HTTPS ({title})",
+      "description": "The Miniserver supports encrypted HTTPS/WSS connections, but the integration connects over plain HTTP. To use TLS, change the host in the integration's options to `https://{hostname}`."
+    },
+    "certificate_expired": {
+      "title": "Loxone Miniserver certificate expired ({title})",
+      "description": "The TLS certificate of the Miniserver has expired. Connect the Miniserver to the internet so it can renew the certificate, or update its firmware."
+    },
+    "remote_connect_denied": {
+      "title": "Loxone Remote Connect refused the connection ({title})",
+      "description": "Loxone Remote Connect did not give out the address of the Miniserver (status {code}):\n\n> {message}\n\nThe integration stopped connecting. Connect over the local network (host = local IP address of the Miniserver) or through a VPN into its network, then reload the integration."
+    },
+    "public_key_changed": {
+      "title": "Loxone Miniserver presented a different public key ({title})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Accept the new public key?",
+            "description": "On the first connection the integration pinned the public key of the Miniserver. It now presents a different key, so the integration stopped connecting:\n\n> {message}\n\nThis is expected after the Miniserver was replaced or reset. Otherwise another device in the network may be answering in its place.\n\nConfirm only if you know why the key changed: the integration then forgets the old key and pins the one the Miniserver presents on the next connection."
+          }
+        }
+      }
     }
   },
   "exceptions": {

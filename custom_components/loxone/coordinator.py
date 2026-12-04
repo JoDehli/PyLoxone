@@ -15,6 +15,33 @@ from pyloxone_api.connection import LoxoneConnection, LoxoneException
 
 _LOGGER = logging.getLogger(__name__)
 
+# Sent as client info with the token request; shown in the Miniserver's
+# list of tokens.
+CLIENT_INFO = "Home Assistant"
+
+# The token itself. ``binding``, ``public_key_pin`` and ``client_uuid``
+# describe the Miniserver and this client, not the token: they must survive
+# a token reset. The library reads the pin and the uuid only for a matching
+# ``binding``; without it a reset would drop the pin and register a new
+# client on the Miniserver.
+_EMPTY_TOKEN_FIELDS = {"token": "", "hash_alg": "", "valid_until": ""}
+_TOKEN_ONLY_FIELDS = ("unsecure_password",)
+
+
+def cleared_token_data(data: dict) -> dict:
+    """``data`` without the token, keeping the binding, pin and client uuid."""
+    new_data = {**data, **_EMPTY_TOKEN_FIELDS}
+    for key in _TOKEN_ONLY_FIELDS:
+        new_data.pop(key, None)
+    return new_data
+
+
+def clear_stored_token(hass: HomeAssistant, config_entry: ConfigEntry) -> None:
+    """Drop the stored token of ``config_entry`` (see ``cleared_token_data``)."""
+    hass.config_entries.async_update_entry(
+        config_entry, data=cleared_token_data(dict(config_entry.data))
+    )
+
 
 class _ConfigEntryTokenStore:
     """Persist the Loxone token in the ConfigEntry (``TokenStore`` protocol).
@@ -48,16 +75,7 @@ class _ConfigEntryTokenStore:
             self._before_save()
         try:
             if token is None:
-                new_data = {
-                    **self._entry.data,
-                    "token": "",
-                    "hash_alg": "",
-                    "valid_until": "",
-                }
-                # Reset token authority, not server/client identity. The API
-                # validates this existing binding before reusing pin or UUID.
-                # Never synthesize a binding from potentially changed options.
-                new_data.pop("unsecure_password", None)
+                new_data = cleared_token_data(dict(self._entry.data))
             else:
                 # token, valid_until, hash_alg, unsecure_password, binding
                 new_data = {**self._entry.data, **token}
@@ -221,6 +239,7 @@ class LoxoneCoordinator(DataUpdateCoordinator):
             # The library loads the stored token (if it matches this
             # connection) and saves every new token through the store.
             token_store=_ConfigEntryTokenStore(self.hass, self.config_entry, self._observe_audio_authentication),
+            client_info=CLIENT_INFO,
         )
         try:
             session = async_get_clientsession(self.hass)
