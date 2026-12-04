@@ -166,7 +166,11 @@ def firmware(hass, mock_entry, setup_loxone_entry, aioclient_mock, miniserver_17
     the same without registering an answer; ``requests`` is the aiohttp mock.
     """
 
-    async def start():
+    async def start(*, enabled=True):
+        if enabled:
+            # The entity is disabled by default; enable it as a user would.
+            mock_entry.add_to_hass(hass)
+            er.async_get(hass).async_get_or_create("update", "loxone", UNIQUE_ID, config_entry=mock_entry)
         await setup_loxone_entry(mock_entry)
         await _settle(hass)
         return hass.states.get(_entity_id(hass))
@@ -285,6 +289,17 @@ async def test_unreadable_answer_is_a_failed_check(firmware):
     state = await firmware.setup(body=b"<html>maintenance</html>")
 
     assert state.state == "unknown"
+
+
+async def test_entity_is_disabled_by_default_and_never_contacts_loxone(hass, firmware):
+    firmware.requests.get(UPDATE_CHECK_URL, content=make_xml())
+
+    assert await firmware.start(enabled=False) is None
+    await _fire(hass, hours=7)
+
+    entity = er.async_get(hass).async_get(_entity_id(hass))
+    assert entity.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+    assert firmware.requests.call_count == 0
 
 
 async def test_a_disabled_entity_never_contacts_loxone(hass, firmware):

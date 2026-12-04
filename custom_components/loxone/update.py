@@ -26,15 +26,12 @@ from homeassistant.components.update import (
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
-from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.update_coordinator import (
     CoordinatorEntity,
     DataUpdateCoordinator,
 )
 
 from . import connection_state_signal
-from .const import DOMAIN
-from .helpers import get_miniserver_type
 from .miniserver import get_miniserver_from_hass
 
 if TYPE_CHECKING:
@@ -217,6 +214,8 @@ class LoxoneMiniserverFirmwareUpdate(CoordinatorEntity[LoxoneFirmwareCoordinator
     _attr_device_class = UpdateDeviceClass.FIRMWARE
     _attr_supported_features = UpdateEntityFeature(0)  # notify only
     _attr_release_url = CHANGELOG_URL
+    # Opt-in: an enabled entity asks update.loxone.com every few hours.
+    _attr_entity_registry_enabled_default = False
 
     def __init__(self, coordinator: LoxoneFirmwareCoordinator, miniserver: MiniServer) -> None:
         """Initialise the entity on the Miniserver's device."""
@@ -224,12 +223,7 @@ class LoxoneMiniserverFirmwareUpdate(CoordinatorEntity[LoxoneFirmwareCoordinator
         self._miniserver = miniserver
         identifier = miniserver.serial or miniserver.miniserver_id
         self._attr_unique_id = f"{identifier}-firmware-update"
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, identifier)},
-            name=miniserver.name,
-            manufacturer="Loxone",
-            model=get_miniserver_type(miniserver.miniserver_type),
-        )
+        self._attr_device_info = miniserver.device_info
 
     @property
     def installed_version(self) -> str | None:
@@ -259,8 +253,8 @@ class LoxoneMiniserverFirmwareUpdate(CoordinatorEntity[LoxoneFirmwareCoordinator
                 self._async_connection_state_changed,
             )
         )
-        # Only reached for an enabled entity, so a disabled one never contacts
-        # Loxone. In the background: a slow server must not delay the setup.
+        # Only reached for an enabled entity (it is disabled by default), so a
+        # disabled one never contacts Loxone. In the background: a slow server must not delay the setup.
         self.coordinator.config_entry.async_create_background_task(
             self.hass,
             self.coordinator.async_refresh(),

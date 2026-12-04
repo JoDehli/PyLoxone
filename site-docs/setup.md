@@ -66,11 +66,11 @@ The option is set per Miniserver: each integration entry creates scenes only for
 
 ## Miniserver firmware update
 
-The Miniserver's device has a **Firmware** update entity. It shows the installed firmware and the latest release Loxone has published, and turns on when a newer one is available.
+The Miniserver's device has a **Firmware** update entity. It is **disabled by default**: enable it under **Settings → Devices & services → Entities** (show disabled entities) if you want the check. Once enabled, the entity shows the installed firmware and the latest release Loxone has published.
 
-It is notification only: updates are installed with Loxone Config or the Loxone app, so Home Assistant offers no "Update" button.
+If the available version is newer than the installed one, the update is listed under **Settings → System → Updates**, next to updates from other integrations.  Open it to see the installed and the latest version and a **Release notes** link to Loxone's changelog. There is no  "Update" button, because updates have to be installed with Loxone Config or the Loxone app.
 
-The latest version is read from Loxone's public update check (`https://update.loxone.com/updatecheck.xml`) every 6 hours. The check lists a release for each kind of Miniserver. Loxone does not document which entry belongs to which hardware, so the entity assumes they are for Gen 1, Gen 2 and Compact and uses the one for your Miniserver's type; if the type is not known, it uses the lowest of them. The request carries no serial number or any other information about your Miniserver. If you do not want Home Assistant to contact Loxone, disable the entity: a disabled entity never makes the request.
+The latest version is read from Loxone's public update check (`https://update.loxone.com/updatecheck.xml`) every 6 hours, and only while the entity is enabled. The check lists a release for each kind of Miniserver. Loxone does not document which entry belongs to which hardware, so the entity assumes they are for Gen 1, Gen 2 and Compact and uses the one for your Miniserver's type; if the type is not known, it uses the lowest of them. The request carries no serial number or any other information about your Miniserver. As long as the entity stays disabled, Home Assistant never contacts Loxone; disabling it again stops the check.
 
 ## Log Configuration
 Use the following settings if you paste a log into a issue:
