@@ -987,6 +987,20 @@ class AudioGroupingOwner:
         async def prepare(players, is_current):
             await preparation(is_current)
         try:
+            if (action == "pause" and not self.native._closed and not self.native.commands._closed
+                and not set(initial_players).intersection(self.native._scope) and early_current()):
+                from pyloxone_audio.pause import pause_already_satisfied
+                from homeassistant.util import dt as dt_util
+                now = dt_util.utcnow()
+                if all(
+                    e.available and not e._audio_source_uncertain(ignore_group_reservation=True)
+                    and pause_already_satisfied(
+                        e._audio_metadata.get(e._audio_player_id) if e._audio_metadata is not None else None,
+                        e._audio_player_id, now,
+                    )
+                    for e in initial_entities
+                ):
+                    return True
             if room_only:
                 await self.native.async_room_transport(target, action, reserve)
             else:

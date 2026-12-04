@@ -198,6 +198,11 @@ class LoxoneCoordinator(DataUpdateCoordinator):
             pass
         return await self.api.send_websocket_command(device_uuid, value, **kwargs)
 
+    def revoke_audio_authentication(self) -> None:
+        """Retire this terminally failed owner's authority before storage or repair."""
+        self._audio_authentication_failed = True
+        self._observe_audio_authentication()
+
     def _observe_audio_authentication(self) -> None:
         """Synchronous, owner-bound and independently contained pre-save hook."""
         if self.audio_commands is not None:

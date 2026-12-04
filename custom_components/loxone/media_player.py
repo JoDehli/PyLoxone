@@ -1876,6 +1876,10 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
         task = asyncio.current_task()
         self._transport_tasks.add(task)
         try:
+            if action == "pause" and self.available and not self._audio_commands._closed and not self._audio_source_uncertain():
+                from pyloxone_audio.pause import pause_already_satisfied
+                if is_current() and pause_already_satisfied(original, self._audio_player_id, dt_util.utcnow()):
+                    return True
             await self._audio_commands.async_execute(self._audio_player_id, action, is_current=is_current)
         except (AudioCommandError, ValueError):
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="audioserver_playback_failed") from None

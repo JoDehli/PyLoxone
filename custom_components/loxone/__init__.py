@@ -711,6 +711,7 @@ async def _async_setup_entry(hass, config_entry):
             )
             # First we delete the invalid token then try to reload
             # Keeps the binding, the public key pin and the client uuid.
+            coordinator.revoke_audio_authentication()
             clear_stored_token(hass, config_entry)
             # Loxone-Integration neu laden
             _schedule_reload()
@@ -731,16 +732,19 @@ async def _async_setup_entry(hass, config_entry):
                 exc_info=True,
             )
             # Keeps the binding, the public key pin and the client uuid.
+            coordinator.revoke_audio_authentication()
             clear_stored_token(hass, config_entry)
             _schedule_reload()
         except LoxoneRemoteConnectDeniedError as e:
             # Final (run() does not retry it): no reload loop.
+            coordinator.revoke_audio_authentication()
             _LOGGER.error("Loxone Remote Connect refused the address: %s", e)
             coordinator.connection_available = False
             create_remote_connect_issue(hass, config_entry, e)
         except LoxonePublicKeyMismatchError as e:
             # Final (run() does not retry it): no reload loop, the user
             # decides in Settings > Repairs.
+            coordinator.revoke_audio_authentication()
             _LOGGER.error(
                 "Loxone Miniserver presented a different public key than the "
                 "pinned one (%s). Connection stopped; see Settings > Repairs",

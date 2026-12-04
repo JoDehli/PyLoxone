@@ -11,7 +11,7 @@
   "issue_tracker": "https://github.com/JoDehli/PyLoxone/issues",
   "requirements": [
     "pyloxone-api==0.6.1",
-    "PyLoxone-Audio==0.2.0"
+    "PyLoxone-Audio==0.2.1"
   ],
   "version": "0.13.0"
 }

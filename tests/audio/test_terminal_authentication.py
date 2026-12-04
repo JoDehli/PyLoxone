@@ -56,24 +56,28 @@ async def test_terminal_task_error_revokes_pending_audio_before_storage(
     other = LoxoneCoordinator(hass, other_entry)
     other.api = SimpleNamespace(get_token_dict=lambda: {"token": "other-synthetic-token"})
     waiting = asyncio.Event()
-    release = asyncio.Event()
     guards = []
-    sent = []
+    commands = co.audio_commands
+    capture = commands.authentication_guard
 
-    async def request(command, key, *, is_current=lambda: True, on_send=None, **kwargs):
-        guards.append(is_current)
+    def authentication_guard():
+        pending = capture()
+        guards.append(pending)
         if len(guards) == 2:
             waiting.set()
-        await release.wait()
-        if not is_current():
-            from pyloxone_audio.native import AudioCommandError
-            raise AudioCommandError("synthetic obsolete pending request")
-        sent.append(command)
-        if on_send:
-            on_send()
-        return True
+        return pending
 
-    monkeypatch.setattr(co.audio_commands, "_async_request", request)
+    # The real request owns an authentication guard BEFORE awaiting its lock.
+    # A caller's is_current is only the source/intent guard, not this authority.
+    monkeypatch.setattr(commands, "authentication_guard", authentication_guard)
+    connection_attempts = []
+
+    def unexpected_connection():
+        connection_attempts.append(True)
+        raise AssertionError("obsolete queued work reached connection acquisition")
+
+    monkeypatch.setattr(commands, "_connection", unexpected_connection)
+    await commands._lock.acquire()
     writes = []
     callback_errors = []
     monkeypatch.setattr(hass.loop, "call_exception_handler", callback_errors.append)
@@ -108,10 +112,10 @@ async def test_terminal_task_error_revokes_pending_audio_before_storage(
             assert str(callback_errors[0]["exception"]) == "synthetic failed terminal storage"
         assert not guard()
     finally:
-        release.set()
+        commands._lock.release()
         outcomes = await asyncio.gather(*tasks, return_exceptions=True)
     assert all(isinstance(result, HomeAssistantError) for result in outcomes)
-    assert sent == []
+    assert connection_attempts == []
     assert not co.audio_grouping.native._tasks
     assert not co.audio_grouping.native._scope
     assert all(not e._transport_tasks for e in grouped_setup.entities.values())
