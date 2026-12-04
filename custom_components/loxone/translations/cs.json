@@ -111,7 +111,9 @@
       "user": {
         "data": {
           "audioserver_host": "Hostitel Audioserveru (volitelné; port 7091)",
-          "audioserver_playback": "Použít play/pause přehrávače Audio Server (experimentální; ve výchozím nastavení vypnuto)"
+          "audioserver_playback": "Použít play/pause přehrávače Audio Server (experimentální; ve výchozím nastavení vypnuto)",
+          "irc_setpoint_mode": "Regulátor místnosti: nastavit teplotu jako",
+          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách"
         }
       }
     },
@@ -125,7 +127,9 @@
       "init": {
         "data": {
           "audioserver_host": "Hostitel Audioserveru (volitelné; port 7091)",
-          "audioserver_playback": "Použít play/pause přehrávače Audio Server (experimentální; ve výchozím nastavení vypnuto)"
+          "audioserver_playback": "Použít play/pause přehrávače Audio Server (experimentální; ve výchozím nastavení vypnuto)",
+          "irc_setpoint_mode": "Regulátor místnosti: nastavit teplotu jako",
+          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách"
         }
       }
     },

@@ -24,8 +24,9 @@ from test_pause_all import prepared
 
 @pytest.mark.parametrize("error", [LoxoneTokenError, LoxoneUnauthorisedError, LoxoneAuthEscalatedError])
 @pytest.mark.parametrize("storage_failure", [False, True])
+@pytest.mark.parametrize("observer_failure", [None, "command", "group"])
 async def test_terminal_task_error_revokes_pending_audio_before_storage(
-    hass, grouped_setup, audio_setup, monkeypatch, error, storage_failure
+    hass, grouped_setup, audio_setup, monkeypatch, error, storage_failure, observer_failure
 ):
     failed = asyncio.Event()
     refresh = LoxoneCoordinator.async_config_entry_first_refresh
@@ -100,6 +101,16 @@ async def test_terminal_task_error_revokes_pending_audio_before_storage(
         async with asyncio.timeout(5):
             await waiting.wait()
         assert all(g() for g in guards)
+        if observer_failure:
+            target = commands if observer_failure == "command" else co.audio_grouping.native
+            method = "observe_authentication" if observer_failure == "command" else "observe_current"
+            original_observer = getattr(target, method)
+            def broken_observer():
+                # Inject at the pre-storage observer boundary only; request
+                # cleanup and entity unload are independent observation sites.
+                setattr(target, method, original_observer)
+                raise RuntimeError("synthetic terminal observer failure")
+            monkeypatch.setattr(target, method, broken_observer)
         failed.set()
         async with asyncio.timeout(5):
             await asyncio.gather(co._listening_task, return_exceptions=True)
@@ -114,13 +125,28 @@ async def test_terminal_task_error_revokes_pending_audio_before_storage(
     finally:
         commands._lock.release()
         outcomes = await asyncio.gather(*tasks, return_exceptions=True)
-    assert all(isinstance(result, HomeAssistantError) for result in outcomes)
+    if observer_failure == "group":
+        # Existing disabled-group notify invalidates membership and cancels the
+        # sibling room task; neither cancellation nor rejection is success.
+        assert isinstance(outcomes[0], HomeAssistantError)
+        assert isinstance(outcomes[1], asyncio.CancelledError)
+    else:
+        assert all(isinstance(result, HomeAssistantError) for result in outcomes), [type(result).__name__ for result in outcomes]
     assert connection_attempts == []
     assert not co.audio_grouping.native._tasks
     assert not co.audio_grouping.native._scope
     assert all(not e._transport_tasks for e in grouped_setup.entities.values())
     assert co.api.get_token_dict()["token"] == old_live
     assert other.audio_credentials() == ("other", "other-synthetic-token")
+    # Late connected callbacks and A→B→A token saves cannot revive a terminal owner.
+    monkeypatch.setattr(hass.config_entries, "async_update_entry", update)
+    grouped_setup.callbacks[entry.entry_id]["on_state"]("connected")
+    for token in ("synthetic-later-token", old_live):
+        _ConfigEntryTokenStore(hass, entry, co._observe_audio_authentication).save({"token": token})
+        assert co._audio_authentication_failed
+        with pytest.raises(RuntimeError, match="fresh setup required"):
+            commands.authentication_guard()
+        assert not guard()
 
 
 @pytest.mark.parametrize("error", [LoxoneRemoteConnectDeniedError, LoxonePublicKeyMismatchError])
@@ -169,3 +195,34 @@ async def test_healthy_refresh_does_not_terminally_poison_audio(hass, grouped_se
     grouped_setup.callbacks[entry.entry_id]["on_state"]("connected")
     assert not co._audio_authentication_failed
     assert co.audio_commands.authentication_guard()()
+
+
+@pytest.mark.parametrize("error", [LoxoneTokenError, LoxoneUnauthorisedError, LoxoneAuthEscalatedError,
+                                  LoxoneRemoteConnectDeniedError, LoxonePublicKeyMismatchError])
+async def test_terminal_no_audio_entry_retains_native_error_policy(
+    hass, mock_connection, mock_entry, setup_loxone_entry, monkeypatch, error
+):
+    from pyloxone_api.connection import LoxoneConnection
+
+    async def run(self, **kwargs):
+        self._token.token = "synthetic-old-live-token"
+        raise error("synthetic no-audio terminal failure")
+
+    reloads = []
+    monkeypatch.setattr(hass.config_entries, "async_schedule_reload", reloads.append)
+    from unittest.mock import patch
+    # Nest inside mock_connection's own patch scope; a later monkeypatch
+    # restoration would otherwise resurrect its temporary run on the class.
+    with patch.object(LoxoneConnection, "run", new=run):
+        await setup_loxone_entry(mock_entry)
+    co = hass.data["loxone"][mock_entry.entry_id]
+    assert co.audio_commands is None and co.audio_grouping is None
+    assert co._audio_authentication_failed
+    assert co.api.get_token_dict()["token"] == "synthetic-old-live-token"
+    if error in (LoxoneRemoteConnectDeniedError, LoxonePublicKeyMismatchError):
+        assert co.connection_available is False
+        assert not reloads
+    else:
+        assert mock_entry.data["token"] == ""
+    assert await hass.config_entries.async_unload(mock_entry.entry_id)
+    assert co.api.get_token_dict()["token"] == "synthetic-old-live-token"

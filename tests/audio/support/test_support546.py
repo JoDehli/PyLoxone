@@ -95,5 +95,6 @@ async def test_snapshot_not_fresh_disk_metadata(owner,hass,monkeypatch):
     import importlib.metadata
     monkeypatch.setattr(importlib.metadata,'version',lambda name:'999.999.999')
     second=(await command(hass,owner))['result']['versions'];assert first==second
-    assert first['audio_package']=='0.2.0' and first['audio_code']=='0.2.0'
-    assert first['api_code']=='0.6.1' and first['home_assistant']=='2026.11.3'
+    assert first['audio_package']=='0.2.1' and first['audio_code']=='0.2.1'
+    from homeassistant.const import __version__ as ha_version
+    assert first['api_code']=='0.6.1' and first['home_assistant']==ha_version
