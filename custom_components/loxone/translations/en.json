@@ -218,6 +218,20 @@
     "window_slightly_open": {
       "name": "Window slightly open",
       "description": "Move a Loxone Window to its partially open (ventilation) position."
+    },
+    "set_temporary_temperature": {
+      "name": "Set temporary temperature",
+      "description": "Holds an Intelligent Room Controller V2 at a fixed temperature for a period using the Loxone manual override timer. When the time is up, the Miniserver returns the room controller to its schedule. Only works in an automatic operating mode.",
+      "fields": {
+        "temperature": {
+          "name": "Temperature",
+          "description": "Fixed target temperature while the override runs."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "How long the temperature is held (at least one minute, at most 24 hours). Defaults to the integration option \"Room controller: manual override length in hours\"."
+        }
+      }
     }
   },
   "issues": {

@@ -52,7 +52,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `IRoomControllerV2` | `controls/hvac.py` → `climate.py`, `switch.py`, `sensor.py` | partial | A single target in an automatic mode sends `setComfortModeTemp` (the offset) by default, or, with the option *Room controller: set temperature as* = manual override, `override/3/{until}/{temp}`. `until` is seconds since 2009-01-01 UTC and is required: without it no override starts. `setecoplus*` commands are undocumented but accepted by the Miniserver |
+| `IRoomControllerV2` | `controls/hvac.py` → `climate.py`, `switch.py`, `sensor.py` | partial | A single target in an automatic mode sends `setComfortModeTemp` (the offset) by default, or, with the option *Room controller: set temperature as* = manual override, `override/3/{until}/{temp}`; the service `loxone.set_temporary_temperature` sends the same command with a chosen duration. `until` is seconds since 2009-01-01 UTC and is required: without it no override starts. `setecoplus*` commands are undocumented but accepted by the Miniserver |
 | `IRoomController` | `controls/hvac.py` → `climate.py` | partial | Timer commands, `stop` / `error` / `manualMode` missing; undocumented valve/prepare states to verify |
 | `AcControl` | `controls/hvac.py` → `climate.py` | partial | Direct state access, `minTemp` / `maxTemp` ignored, stray `setMode` on power-off; no real instance tested |
 | `ClimateController`, `ClimateControllerUS` | `controls/hvac.py` → `sensor.py` | partial | Only the request/demand relay. The mode numbering differs between the two types |

@@ -39,8 +39,9 @@ from .const import (ATTR_AREA_CREATE, ATTR_CODE, ATTR_DEVICE,
                     DEFAULT_IRC_SETPOINT_MODE, DEFAULT_PORT, DEFAULT_VERIFY_SSL,
                     DOMAIN, EVENT, LOXONE_PLATFORMS,
                     SECUREDSENDDOMAIN, SENDDOMAIN, SERVICE_REFRESH_TOKEN, cfmt)
-from .coordinator import (USER_BLOCK_RETRY_DELAY, LoxoneCoordinator,
-                          clear_stored_token, is_user_blocked)
+from .coordinator import (LoxoneCoordinator, clear_stored_token,
+                          is_user_blocked, is_user_disabled,
+                          user_block_retry_delay)
 from .issues import (create_public_key_issue, create_remote_connect_issue,
                      delete_all_issues, delete_public_key_issue,
                      delete_remote_connect_issue, update_https_issues)
@@ -115,6 +116,16 @@ async def _async_handle_refresh_token(hass: HomeAssistant, call) -> None:
 def connection_state_signal(entry_id: str) -> str:
     """Dispatcher signal sent when the entry's connection goes up or down."""
     return f"{DOMAIN}_connection_state_{entry_id}"
+
+
+# Consecutive 4003 blocks per entry (entry_id -> count). Kept in hass.data
+# outside DOMAIN: every retry reloads the entry, which builds a new
+# coordinator, so a counter on the coordinator would be lost.
+USER_BLOCK_ATTEMPTS_KEY = f"{DOMAIN}_user_block_attempts"
+
+
+def _user_block_attempts(hass: HomeAssistant) -> dict[str, int]:
+    return hass.data.setdefault(USER_BLOCK_ATTEMPTS_KEY, {})
 
 
 def intercom_state_signal(entry_id: str) -> str:
@@ -673,17 +684,32 @@ async def async_setup_entry(hass, config_entry):
             LoxoneUnauthorisedError,
             LoxoneAuthEscalatedError,
         ) as e:
+            if is_user_disabled(e):
+                # 4006: the administrator disabled this user. Neither a
+                # new password nor a reload helps, so stop here (run()
+                # does not retry it either). The token is kept.
+                _LOGGER.error(
+                    "Loxone user is disabled in the Miniserver (close code "
+                    "4006). Enable the user there and reload the integration."
+                )
+                coordinator.connection_available = False
+                return
             if is_user_blocked(e):
                 # Temporary block after failed logins (4003): the token and
                 # the password are still right. Keep them and try again
-                # after a delay instead of asking for credentials.
+                # after a delay that doubles with each consecutive block.
+                attempts = _user_block_attempts(hass)
+                attempt = attempts.get(config_entry.entry_id, 0)
+                attempts[config_entry.entry_id] = attempt + 1
+                delay = user_block_retry_delay(attempt)
                 _LOGGER.warning(
                     "Loxone user is blocked after too many failed login "
                     "attempts (close code 4003). Keeping the stored token; "
-                    "retrying in %d seconds.",
-                    USER_BLOCK_RETRY_DELAY,
+                    "retry %d in %d seconds.",
+                    attempt + 1,
+                    delay,
                 )
-                _schedule_reload(USER_BLOCK_RETRY_DELAY)
+                _schedule_reload(delay)
                 return
             # Hard credential rejection (401/4003 in an auth response)
             # or a token refresh that failed TOKEN_REFRESH_MAX_FAILURES
@@ -948,6 +974,9 @@ async def async_setup_entry(hass, config_entry):
         the change would only be written with the next value update.
         """
         coordinator.connection_available = state == "connected"
+        if state == "connected":
+            # Authenticated, so the user is not blocked (any more).
+            _user_block_attempts(hass).pop(config_entry.entry_id, None)
         if not coordinator.connection_available:
             # Never show Intercom values of a session that is gone.
             coordinator.intercom_state_values.clear()

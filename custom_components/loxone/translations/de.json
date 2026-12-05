@@ -208,6 +208,20 @@
     "window_slightly_open": {
       "name": "Fenster leicht öffnen",
       "description": "Loxone Fenster in die teilweise geöffnete (Lüftungs-)Position bringen."
+    },
+    "set_temporary_temperature": {
+      "name": "Temperatur vorübergehend festlegen",
+      "description": "Hält einen Intelligenten Raumregler V2 mit dem manuellen Übersteuerungs-Timer von Loxone für eine bestimmte Zeit auf einer festen Temperatur. Nach Ablauf kehrt der Miniserver zum Zeitplan zurück. Nur in einer automatischen Betriebsart möglich.",
+      "fields": {
+        "temperature": {
+          "name": "Temperatur",
+          "description": "Feste Solltemperatur während der Übersteuerung."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Temperatur gehalten wird (mindestens eine Minute, höchstens 24 Stunden). Standard ist die Integrationsoption „Raumregler: Dauer der manuellen Übersteuerung in Stunden“."
+        }
+      }
     }
   },
   "issues": {

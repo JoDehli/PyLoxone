@@ -16,17 +16,22 @@ from homeassistant.components.climate import PLATFORM_SCHEMA, ClimateEntity
 from homeassistant.components.climate.const import ClimateEntityFeature, HVACAction, HVACMode
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform, UnitOfTemperature
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import entity_platform
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 from homeassistant.util import dt as dt_util
+import voluptuous as vol
 from voluptuous import All, Optional, Range
 
 from . import LoxoneEntity
 from .const import (CLIMATE_EVENT, CONF_HVAC_AUTO_MODE, CONF_IRC_OVERRIDE_HOURS,
                     CONF_IRC_SETPOINT_MODE, DEFAULT_IRC_OVERRIDE_HOURS,
                     DEFAULT_IRC_SETPOINT_MODE, IRC_SETPOINT_MANUAL_OVERRIDE,
-                    PRESET_PAUSED_WINDOW, PRESET_SCHEDULE, SENDDOMAIN)
+                    PRESET_PAUSED_WINDOW, PRESET_SCHEDULE, SENDDOMAIN,
+                    SERVICE_SET_TEMPORARY_TEMPERATURE)
 from .controls import SetupContext, build_control_entities
 from .helpers import get_or_create_device
 from .miniserver import get_miniserver_from_hass
@@ -163,6 +168,43 @@ async def async_setup_entry(
         )
     )
     async_add_entities(entities)
+
+    platform = entity_platform.async_get_current_platform()
+    platform.async_register_entity_service(
+        SERVICE_SET_TEMPORARY_TEMPERATURE,
+        SET_TEMPORARY_TEMPERATURE_SCHEMA,
+        _async_set_temporary_temperature,
+    )
+
+
+ATTR_TEMPERATURE = "temperature"
+ATTR_DURATION = "duration"
+# The Miniserver counts ``until`` in whole seconds; shorter overrides make no sense.
+MIN_OVERRIDE_DURATION = timedelta(minutes=1)
+# Longer holds are refused: the service is meant for short, deliberate overrides.
+MAX_OVERRIDE_DURATION = timedelta(hours=24)
+
+SET_TEMPORARY_TEMPERATURE_SCHEMA = {
+    vol.Required(ATTR_TEMPERATURE): vol.Coerce(float),
+    vol.Optional(ATTR_DURATION): cv.positive_time_period,
+}
+
+
+async def _async_set_temporary_temperature(entity, call: ServiceCall) -> None:
+    """Service handler: fixed temperature for a period on an IRCv2.
+
+    Registered for the whole climate platform, so legacy room controllers
+    and AC controls are rejected with a clear error instead of failing on a
+    missing method.
+    """
+    if not isinstance(entity, LoxoneRoomControllerV2):
+        raise ServiceValidationError(
+            f"{entity.entity_id} is not a Loxone Intelligent Room Controller V2; "
+            "a temporary temperature is only supported there"
+        )
+    entity.set_temporary_temperature(
+        call.data[ATTR_TEMPERATURE], call.data.get(ATTR_DURATION)
+    )
 
 
 # IRoomController (legacy, V1) per the structure file spec. "mode" state and
@@ -731,20 +773,60 @@ class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
 
         self.schedule_update_ha_state()
 
-    def _manual_override_command(self, temperature) -> str:
+    def set_temporary_temperature(
+        self, temperature: float, duration: timedelta | None = None
+    ) -> None:
+        """Hold ``temperature`` for ``duration``, then return to the schedule.
+
+        Starts (or replaces) the Loxone manual override timer, as the Loxone
+        app's fixed temperature does. When the timer ends, the Miniserver
+        itself returns the controller to the mode its schedule asks for, so
+        nothing has to run in Home Assistant at that time and a restart of
+        Home Assistant does not leave the room stuck at the fixed value.
+        Without ``duration`` the configured override length is used.
+
+        The override timer only exists in the automatic operating modes; in
+        a manual mode or with the controller off there is no schedule to
+        return to, so the call is rejected.
+        """
+        if self.operating_mode not in AUTO_OPERATING_MODES:
+            raise ServiceValidationError(
+                f"{self.entity_id} is not in an automatic operating mode; a "
+                "temporary temperature needs a schedule to return to"
+            )
+        if not self.min_temp <= temperature <= self.max_temp:
+            raise ServiceValidationError(
+                f"Temperature {temperature} is outside {self.min_temp}-{self.max_temp}"
+            )
+        if duration is not None and duration < MIN_OVERRIDE_DURATION:
+            raise ServiceValidationError("Duration must be at least one minute")
+        if duration is not None and duration > MAX_OVERRIDE_DURATION:
+            raise ServiceValidationError("Duration must be at most 24 hours")
+        hours = duration.total_seconds() / 3600 if duration is not None else None
+        self.hass.bus.fire(
+            SENDDOMAIN,
+            dict(
+                uuid=self.uuidAction,
+                value=self._manual_override_command(temperature, hours),
+            ),
+        )
+        self.schedule_update_ha_state()
+
+    def _manual_override_command(self, temperature, hours: float | None = None) -> str:
         """Return the command that starts a manual override at ``temperature``.
 
         ``override/3/{until}/{temp}`` with ``until`` the end of the override
         in seconds since 2009. The Miniserver ignores the override without an
-        end time, so one is always sent (the configured length, at least
-        0.5 h).
+        end time, so one is always sent (``hours`` if given, else the
+        configured length, at least 0.5 h).
 
         ``until`` is counted from 2009-01-01 00:00 UTC, so it is computed from
         UTC and not from the local time. Checked on a Miniserver in
         Europe/Berlin (UTC+1): a local-time ``until`` ended the override one
         hour late, while the Miniserver's own clock was correct.
         """
-        hours = float(self._override_hours or DEFAULT_IRC_OVERRIDE_HOURS)
+        if hours is None:
+            hours = float(self._override_hours or DEFAULT_IRC_OVERRIDE_HOURS)
         end = dt_util.utcnow().replace(tzinfo=None) + timedelta(hours=hours)
         until = int((end - LOXONE_EPOCH).total_seconds())
         return f"override/{IRC_OVERRIDE_MANUAL_MODE_ID}/{until}/{temperature}"
