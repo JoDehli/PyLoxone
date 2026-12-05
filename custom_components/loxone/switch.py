@@ -50,7 +50,7 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    for switch_entity in get_all(loxconfig, ["Intercom", "LightControllerV2"]):
+    for switch_entity in get_all(loxconfig, ["Intercom"]):
         switch_entity = add_room_and_cat_to_value_values(loxconfig, switch_entity)
 
         if switch_entity["type"] == "Intercom":
@@ -70,10 +70,6 @@ async def async_setup_entry(
 
                     new_switch = LoxoneIntercomSubControl(**_)
                     entities.append(new_switch)
-        elif switch_entity["type"] == "LightControllerV2":
-            if switch_entity.get("presence", None):
-                override_kwargs = {**switch_entity, "type": "PresenceDetectionSwitch"}
-                entities.append(LoxoneLightPresenceSwitch(**override_kwargs))
     entities.extend(build_switches(loxconfig))
     # #466: Intercom Gen 2 bell mute.
     try:
