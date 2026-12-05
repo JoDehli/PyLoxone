@@ -62,7 +62,6 @@ async def async_setup_entry(
     )
     loxconfig = miniserver.lox_config.json
     entities = []
-    dimmers_without_light_controller = get_all(loxconfig, ["Dimmer", "EIBDimmer"])
 
     switches = []
     dimmers = []
@@ -113,15 +112,8 @@ async def async_setup_entry(
         new_switch = LoxoneLightSwitch(**switch)
         entities.append(new_switch)
 
-    for dimmer in dimmers + dimmers_without_light_controller:
-        if "async_add_devices" not in dimmer:
-            dimmer = add_room_and_cat_to_value_values(loxconfig, dimmer)
-            dimmer.update(
-                {
-                    "async_add_devices": async_add_entities,
-                }
-            )
-
+    # Dimmers of light controllers only; top-level dimmers are in controls/dimmers.py.
+    for dimmer in dimmers:
         if dimmer["type"] == DimmerTypes.DIMMER:
             new_dimmer = LoxoneDimmer(**dimmer)
             entities.append(new_dimmer)
