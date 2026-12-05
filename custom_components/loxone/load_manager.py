@@ -49,8 +49,7 @@ from homeassistant.components.sensor import (SensorDeviceClass, SensorEntity,
 from homeassistant.const import EntityCategory, UnitOfPower
 
 from . import LoxoneEntity
-from .helpers import (add_room_and_cat_to_value_values, get_all,
-                      get_or_create_device)
+from .helpers import (get_or_create_device)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -72,18 +71,6 @@ def _bitmask(value) -> int | None:
     if number is None or number < 0:
         return None
     return int(number)
-
-
-def get_load_manager_controls(loxconfig: dict) -> list[dict]:
-    """Return copies of all LoadManager controls, room and category resolved.
-
-    ``add_room_and_cat_to_value_values`` returns a converted copy and leaves
-    the structure unchanged, so every platform gets the same resolved names.
-    """
-    return [
-        add_room_and_cat_to_value_values(loxconfig, dict(control))
-        for control in get_all(loxconfig, [LOAD_MANAGER_TYPE])
-    ]
 
 
 def get_loads(control: dict) -> list[dict]:
@@ -356,15 +343,11 @@ def _binary_sensors(control: dict) -> list:
     return entities
 
 
-def build_sensors(loxconfig: dict) -> list[SensorEntity]:
-    entities = []
-    for control in get_load_manager_controls(loxconfig):
-        entities += _build(_sensors, control)
-    return entities
+def sensors_for(control: dict) -> list[SensorEntity]:
+    """Entities of one LoadManager control (the control is already resolved)."""
+    return _build(_sensors, control)
 
 
-def build_binary_sensors(loxconfig: dict) -> list[LoxoneLoadManagerBinarySensor]:
-    entities = []
-    for control in get_load_manager_controls(loxconfig):
-        entities += _build(_binary_sensors, control)
-    return entities
+def binary_sensors_for(control: dict) -> list[LoxoneLoadManagerBinarySensor]:
+    """Binary sensors of one LoadManager control (the control is already resolved)."""
+    return _build(_binary_sensors, control)

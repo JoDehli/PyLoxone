@@ -15,7 +15,7 @@ from typing import Any
 from homeassistant.const import Platform
 
 from ..helpers import add_room_and_cat_to_value_values, get_all
-from . import alarm_media, basic, central, covers, dimmers, fans, hvac, intercoms, lights, meters, radio
+from . import alarm_media, basic, central, covers, dimmers, fans, hvac, intercoms, lights, load_manager, meters, radio
 from .base import CommandSpec, ControlDef, SetupContext
 
 __all__ = [
@@ -29,7 +29,9 @@ __all__ = [
 ]
 
 # Control modules, listed explicitly. Add a module here when it is implemented.
-MODULES: tuple[ModuleType, ...] = (alarm_media, basic, central, covers, dimmers, fans, hvac, intercoms, lights, meters, radio)
+MODULES: tuple[ModuleType, ...] = (
+    alarm_media, basic, central, covers, dimmers, fans, hvac, intercoms, lights, load_manager, meters, radio,
+)
 
 
 def build_index(
