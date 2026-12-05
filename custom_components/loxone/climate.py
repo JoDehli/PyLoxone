@@ -15,7 +15,7 @@ from abc import ABC
 from homeassistant.components.climate import PLATFORM_SCHEMA, ClimateEntity
 from homeassistant.components.climate.const import ClimateEntityFeature, HVACAction, HVACMode
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import UnitOfTemperature
+from homeassistant.const import Platform, UnitOfTemperature
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
@@ -27,6 +27,7 @@ from .const import (CLIMATE_EVENT, CONF_HVAC_AUTO_MODE, CONF_IRC_OVERRIDE_HOURS,
                     CONF_IRC_SETPOINT_MODE, DEFAULT_IRC_OVERRIDE_HOURS,
                     DEFAULT_IRC_SETPOINT_MODE, IRC_SETPOINT_MANUAL_OVERRIDE,
                     PRESET_PAUSED_WINDOW, PRESET_SCHEDULE, SENDDOMAIN)
+from .controls import SetupContext, build_control_entities
 from .helpers import add_room_and_cat_to_value_values, get_all, get_or_create_device
 from .miniserver import get_miniserver_from_hass
 
@@ -172,25 +173,12 @@ async def async_setup_entry(
         )
         entities.append(LoxoneRoomControllerV2(**climate))
 
-    for climate in get_all(loxconfig, "IRoomController"):
-        climate = add_room_and_cat_to_value_values(loxconfig, climate)
-        climate.update(
-            {
-                "hass": hass,
-                CONF_HVAC_AUTO_MODE: 0,
-            }
+    entities.extend(
+        build_control_entities(
+            Platform.CLIMATE,
+            SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
         )
-        entities.append(LoxoneRoomController(**climate))
-
-    for accontrol in get_all(loxconfig, "AcControl"):
-        accontrol = add_room_and_cat_to_value_values(loxconfig, accontrol)
-        accontrol.update(
-            {
-                "hass": hass,
-            }
-        )
-        entities.append(LoxoneAcControl(**accontrol))
-
+    )
     async_add_entities(entities)
 
 
