@@ -1,0 +1,6 @@
+#!/bin/sh
+# pyloxone-preflight-v1
+set -eu
+root=$(git rev-parse --show-toplevel)
+python=$(git config --get preflight.python)
+exec "$python" "$root/tools/preflight.py" push "$@"

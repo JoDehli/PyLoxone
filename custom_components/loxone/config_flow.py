@@ -6,6 +6,7 @@ https://github.com/JoDehli/PyLoxone
 """
 
 from typing import Any, Mapping, cast
+from pyloxone_audio import audioserver_uri
 
 import voluptuous as vol
 from homeassistant.config_entries import ConfigFlowResult
@@ -22,7 +23,8 @@ from homeassistant.helpers.selector import (BooleanSelector, NumberSelector,
                                             TextSelectorConfig,
                                             TextSelectorType)
 
-from .const import (CONF_IRC_OVERRIDE_HOURS, CONF_IRC_SETPOINT_MODE,
+from .const import (CONF_AUDIOSERVER_HOST, CONF_AUDIOSERVER_PLAYBACK,
+                    CONF_IRC_OVERRIDE_HOURS, CONF_IRC_SETPOINT_MODE,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
                     CONF_SCENE_GEN_DELAY, CONF_VERIFY_SSL,
                     DEFAULT_DELAY_SCENE, DEFAULT_IP,
@@ -60,6 +62,13 @@ async def validate_loxone_setup(
     if CONF_IRC_OVERRIDE_HOURS in user_input:
         user_input[CONF_IRC_OVERRIDE_HOURS] = float(user_input[CONF_IRC_OVERRIDE_HOURS])
 
+    if host := user_input.get(CONF_AUDIOSERVER_HOST):
+        try:
+            audioserver_uri(host)
+        except ValueError as err:
+            raise SchemaFlowError("invalid_audioserver_host") from err
+    if user_input.get(CONF_AUDIOSERVER_PLAYBACK) and not user_input.get(CONF_AUDIOSERVER_HOST):
+        raise SchemaFlowError("audioserver_playback_requires_host")
     return user_input
 
 
@@ -78,6 +87,8 @@ DATA_SCHEMA_SETUP = vol.Schema(
             NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=1, max=65535)
         ),
         vol.Required(CONF_VERIFY_SSL, default=DEFAULT_VERIFY_SSL): BooleanSelector(),
+        vol.Optional(CONF_AUDIOSERVER_HOST, default=""): TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT)),
+        vol.Optional(CONF_AUDIOSERVER_PLAYBACK, default=False): BooleanSelector(),
         vol.Required(CONF_SCENE_GEN, default=True): BooleanSelector(),
         vol.Optional(CONF_SCENE_GEN_DELAY, default=DEFAULT_DELAY_SCENE): NumberSelector(
             NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=3)
@@ -116,6 +127,8 @@ DATA_SCHEMA_OPTIONS = vol.Schema(
             NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=1, max=65535)
         ),
         vol.Required(CONF_VERIFY_SSL, default=DEFAULT_VERIFY_SSL): BooleanSelector(),
+        vol.Optional(CONF_AUDIOSERVER_HOST, default=""): TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT)),
+        vol.Optional(CONF_AUDIOSERVER_PLAYBACK, default=False): BooleanSelector(),
         vol.Required(CONF_SCENE_GEN, default=True): BooleanSelector(),
         vol.Optional(CONF_SCENE_GEN_DELAY, default=DEFAULT_DELAY_SCENE): NumberSelector(
             NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=3)

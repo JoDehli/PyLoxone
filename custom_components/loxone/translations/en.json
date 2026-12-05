@@ -66,6 +66,11 @@
           "unlocked": "Unlocked"
         }
       }
+    },
+    "switch": {
+      "audio_diagnostics": {
+        "name": "Audio diagnostics"
+      }
     }
   },
   "config": {
@@ -89,7 +94,9 @@
           "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
           "generate_scenes_delay": "Delay for the scene generation if enabled",
           "irc_setpoint_mode": "Room controller: set temperature as",
-          "irc_override_hours": "Room controller: manual override length in hours"
+          "irc_override_hours": "Room controller: manual override length in hours",
+          "audioserver_host": "Audioserver host (optional; port 7091)",
+          "audioserver_playback": "Use Audio Server player play/pause (experimental; off by default)"
         },
         "data_description": {
           "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect."
@@ -105,7 +112,9 @@
       }
     },
     "error": {
-      "invalid_credentials_encoding": "Username and password must be latin-1 compatible."
+      "invalid_credentials_encoding": "Username and password must be latin-1 compatible.",
+      "invalid_audioserver_host": "Enter a bare Audioserver hostname or IP address without a port, URL, path or credentials.",
+      "audioserver_playback_requires_host": "Set the Audioserver host before enabling player play/pause."
     }
   },
   "options": {
@@ -120,7 +129,9 @@
           "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
           "generate_scenes_delay": "Delay for the scene generation if enabled",
           "irc_setpoint_mode": "Room controller: set temperature as",
-          "irc_override_hours": "Room controller: manual override length in hours"
+          "irc_override_hours": "Room controller: manual override length in hours",
+          "audioserver_host": "Audioserver host (optional; port 7091)",
+          "audioserver_playback": "Use Audio Server player play/pause (experimental; off by default)"
         },
         "description": "PyLoxone edit settings:",
         "title": "PyLoxone settings",
@@ -128,6 +139,10 @@
           "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect."
         }
       }
+    },
+    "error": {
+      "invalid_audioserver_host": "Enter a bare Audioserver hostname or IP address without a port, URL, path or credentials.",
+      "audioserver_playback_requires_host": "Set the Audioserver host before enabling player play/pause."
     }
   },
   "selector": {
@@ -218,6 +233,55 @@
     "window_slightly_open": {
       "name": "Window slightly open",
       "description": "Move a Loxone Window to its partially open (ventilation) position."
+    },
+    "audio_group_volume": {
+      "name": "Set audio group volume",
+      "description": "Adjust the confirmed group average while preserving room balance. Standard media player volume changes only its room.",
+      "fields": {
+        "volume_percent": {
+          "name": "Group volume"
+        }
+      }
+    },
+    "audio_room_transport": {
+      "name": "Play or pause one audio room",
+      "description": "Resume or pause only the selected room, including a room in a dynamic group. Does not change membership, volume or source. Standard media player play/pause controls the whole group.",
+      "fields": {
+        "action": {
+          "name": "Action",
+          "description": "Resume the current session (play) or pause this room only."
+        }
+      }
+    },
+    "audio_group_manage": {
+      "name": "Manage an audio group",
+      "description": "Create an exact group using the selected target as leader, add rooms to an existing group, remove the selected room, or destroy its whole group. Native group identity and stale-state guards are resolved automatically. Only currently confirmed Loxone-managed audio rooms are supported."
+    },
+    "audio_group_presentation": {
+      "name": "Name or restore an audio group",
+      "description": "Names and group templates are local to this Home Assistant installation. Rename or save the target's confirmed group without sending audio commands. Restore uses the template leader and every template room. Explicitly acknowledged saved levels are applied with selected-room pause; source/track is not restored. Select one target; Restore must target the template's currently registered leader."
+    },
+    "audio_room_volume": {
+      "name": "Set one audio room volume",
+      "description": "Set only the selected room, including a group leader or follower, just like its standard media player volume control."
+    },
+    "audio_preset_edit": {
+      "name": "Edit a Group Template offline",
+      "description": "Create, update or delete a template definition without changing live playback, volume or grouping. Use exact entry, owner, inventory and record revisions from loxone_group_presentation. Restore is a separate explicit action."
+    },
+    "audio_transport": {
+      "name": "Play or pause audio with a command response",
+      "description": "Resume or pause the selected native room or its captured group. The response identifies completed commands, not proof of sound. Does not start a new source or change volume or membership.",
+      "fields": {
+        "action": {
+          "name": "Action",
+          "description": "Resume the current session (play) or pause it."
+        },
+        "scope": {
+          "name": "Scope",
+          "description": "Control only the selected room, or its captured current group."
+        }
+      }
     }
   },
   "issues": {
@@ -251,6 +315,38 @@
           }
         }
       }
+    }
+  },
+  "exceptions": {
+    "audioserver_grouping_unavailable": {
+      "message": "Grouping is unavailable. Wait for current native group state and select supported rooms from this Loxone entry."
+    },
+    "audioserver_grouping_failed": {
+      "message": "The native group change was not confirmed. Check the current groups before trying again."
+    },
+    "audioserver_grouping_busy": {
+      "message": "This room has a group change in progress. Wait for it to finish."
+    },
+    "audioserver_announcement_unavailable": {
+      "message": "Audio Server announcements are unavailable or a previous request is still unresolved. No new announcement was sent."
+    },
+    "audioserver_announcement_failed": {
+      "message": "The Audio Server announcement did not complete reliably. Playback may have occurred. No automatic retry was sent."
+    },
+    "audioserver_seek_unavailable": {
+      "message": "Seeking is unavailable for this track or position."
+    },
+    "audioserver_seek_failed": {
+      "message": "The seek was not confirmed for the current track. No retry or playback start was sent."
+    },
+    "audioserver_volume_failed": {
+      "message": "The volume change was not confirmed or was superseded. No automatic retry or undo was sent."
+    },
+    "audioserver_playback_failed": {
+      "message": "Audio Server playback was not confirmed. No fallback or automatic retry was sent."
+    },
+    "audioserver_playback_unavailable": {
+      "message": "Audio Server playback is unavailable. No room-start fallback was sent."
     }
   }
 }

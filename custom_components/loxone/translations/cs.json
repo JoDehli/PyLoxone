@@ -66,6 +66,11 @@
           "unlocked": "Odemčeno"
         }
       }
+    },
+    "switch": {
+      "audio_diagnostics": {
+        "name": "Diagnostika zvuku"
+      }
     }
   },
   "issues": {
@@ -105,20 +110,32 @@
     "step": {
       "user": {
         "data": {
+          "audioserver_host": "Hostitel Audioserveru (volitelné; port 7091)",
+          "audioserver_playback": "Použít play/pause přehrávače Audio Server (experimentální; ve výchozím nastavení vypnuto)",
           "irc_setpoint_mode": "Regulátor místnosti: nastavit teplotu jako",
           "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách"
         }
       }
+    },
+    "error": {
+      "invalid_audioserver_host": "Zadejte název hostitele nebo IP adresu Audioserveru bez portu, URL, cesty nebo přihlašovacích údajů.",
+      "audioserver_playback_requires_host": "Před povolením play/pause přehrávače nastavte hostitele Audioserveru."
     }
   },
   "options": {
     "step": {
       "init": {
         "data": {
+          "audioserver_host": "Hostitel Audioserveru (volitelné; port 7091)",
+          "audioserver_playback": "Použít play/pause přehrávače Audio Server (experimentální; ve výchozím nastavení vypnuto)",
           "irc_setpoint_mode": "Regulátor místnosti: nastavit teplotu jako",
           "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách"
         }
       }
+    },
+    "error": {
+      "invalid_audioserver_host": "Zadejte název hostitele nebo IP adresu Audioserveru bez portu, URL, cesty nebo přihlašovacích údajů.",
+      "audioserver_playback_requires_host": "Před povolením play/pause přehrávače nastavte hostitele Audioserveru."
     }
   },
   "selector": {
@@ -127,6 +144,49 @@
         "comfort_offset": "Úprava komfortní teploty (do konce komfortního období)",
         "manual_override": "Ruční přepsání (pevná žádaná hodnota)"
       }
+    }
+  },
+  "services": {
+    "audio_group_volume": {
+      "name": "Nastavit hlasitost zvukové skupiny",
+      "description": "Upraví průměr potvrzené skupiny při zachování rozdílů mezi místnostmi. Běžné ovládání hlasitosti mění jen vlastní místnost.",
+      "fields": {
+        "volume_percent": {
+          "name": "Hlasitost skupiny"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "audioserver_grouping_unavailable": {
+      "message": "Seskupování není dostupné. Počkejte na aktuální stav skupin a vyberte podporované místnosti z této konfigurace Loxone."
+    },
+    "audioserver_grouping_failed": {
+      "message": "Změna skupiny nebyla potvrzena. Před dalším pokusem zkontrolujte aktuální skupiny."
+    },
+    "audioserver_grouping_busy": {
+      "message": "Pro tuto místnost probíhá změna skupiny. Počkejte na dokončení."
+    },
+    "audioserver_announcement_unavailable": {
+      "message": "Hlášení Audio Server nejsou dostupná nebo předchozí požadavek není vyřešen. Nové hlášení nebylo odesláno."
+    },
+    "audioserver_announcement_failed": {
+      "message": "Hlášení Audio Server nebylo spolehlivě dokončeno. Zvuk mohl být přehrán. Automatické opakování nebylo odesláno."
+    },
+    "audioserver_seek_unavailable": {
+      "message": "Posun není pro tuto stopu nebo pozici dostupný."
+    },
+    "audioserver_seek_failed": {
+      "message": "Nová pozice aktuální stopy nebyla potvrzena. Nebyl odeslán další pokus ani spuštění přehrávání."
+    },
+    "audioserver_volume_failed": {
+      "message": "Změna hlasitosti nebyla potvrzena nebo byla překonána novější změnou. Nebyl odeslán automatický opakovaný pokus ani vrácení změny."
+    },
+    "audioserver_playback_failed": {
+      "message": "Přehrávání přes Audio Server nebylo potvrzeno. Nebyl spuštěn náhradní zdroj ani odeslán automatický opakovaný pokus."
+    },
+    "audioserver_playback_unavailable": {
+      "message": "Přehrávání přes Audio Server není dostupné. Nebyl odeslán příkaz ke spuštění výchozího zdroje místnosti."
     }
   }
 }
