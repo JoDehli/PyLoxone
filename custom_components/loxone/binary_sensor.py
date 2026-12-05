@@ -22,7 +22,7 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 from homeassistant.const import Platform
 from . import LoxoneEntity
 from .const import CONF_ACTIONID, DOMAIN, SENDDOMAIN
-from .controls import build_control_entities
+from .controls import SetupContext, build_control_entities
 from .helpers import (add_room_and_cat_to_value_values, get_all,
                       get_or_create_device)
 from .intercom.entities import intercom_binary_sensors
@@ -71,11 +71,6 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    for sensor in get_all(loxconfig, "InfoOnlyDigital"):
-        sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
-        sensor.update({"type": "digital"})
-        entities.append(LoxoneDigitalSensor(**sensor))
-
     for sensor in get_all(loxconfig, "PresenceDetector"):
         sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
         sensor.update({"type": "presence"})
@@ -111,7 +106,12 @@ async def async_setup_entry(
         entities.extend(intercom_binary_sensors(hass, config_entry))
     except Exception:
         _LOGGER.exception("Skipping IntercomV2 controls")
-    entities.extend(build_control_entities(Platform.BINARY_SENSOR, loxconfig))
+    entities.extend(
+        build_control_entities(
+            Platform.BINARY_SENSOR,
+            SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
+        )
+    )
     async_add_entities(entities)
 
 

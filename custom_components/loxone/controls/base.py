@@ -14,11 +14,25 @@ from functools import cached_property
 from typing import Any
 
 from homeassistant.components.button import ButtonEntity
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.const import Platform
 
 from .. import LoxoneEntity
 from ..const import SENDDOMAIN
 from ..helpers import get_or_create_device
+
+
+@dataclass(frozen=True)
+class SetupContext:
+    """What a platform's ``async_setup_entry`` has, handed to control factories."""
+
+    hass: HomeAssistant
+    config_entry: ConfigEntry
+    miniserver: Any
+    loxconfig: dict
+    async_add_entities: AddEntitiesCallback
 
 
 @dataclass(frozen=True)
@@ -48,7 +62,8 @@ class ControlDef:
     platform: Platform
     states: tuple[StateSpec, ...] = ()
     commands: tuple[CommandSpec, ...] = ()
-    factory: Callable[..., Sequence[Any]] | None = field(default=None, compare=False)
+    # factory(control, ctx) -> entities; ctx is a SetupContext.
+    factory: Callable[[dict, SetupContext], Sequence[Any]] | None = field(default=None, compare=False)
 
 
 class ControlEntity(LoxoneEntity):

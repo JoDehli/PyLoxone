@@ -20,7 +20,7 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 from homeassistant.const import Platform
 from . import LoxoneEntity
 from .const import SENDDOMAIN
-from .controls import build_control_entities
+from .controls import SetupContext, build_control_entities
 from .helpers import (add_room_and_cat_to_value_values, get_all,
                       get_or_create_device)
 from .intercom.entities import intercom_switches
@@ -50,14 +50,10 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    for switch_entity in get_all(loxconfig, ["Switch", "TimedSwitch", "Intercom", "IRoomControllerV2", "LightControllerV2"]):
+    for switch_entity in get_all(loxconfig, ["TimedSwitch", "Intercom", "IRoomControllerV2", "LightControllerV2"]):
         switch_entity = add_room_and_cat_to_value_values(loxconfig, switch_entity)
 
-        if switch_entity["type"] in ["Switch"]:
-            new_switch = LoxoneSwitch(**switch_entity)
-            entities.append(new_switch)
-
-        elif switch_entity["type"] == "TimedSwitch":
+        if switch_entity["type"] == "TimedSwitch":
             new_switch = LoxoneTimedSwitch(**switch_entity)
             entities.append(new_switch)
 
@@ -93,7 +89,12 @@ async def async_setup_entry(
         entities.extend(intercom_switches(hass, config_entry))
     except Exception:
         _LOGGER.exception("Skipping IntercomV2 controls")
-    entities.extend(build_control_entities(Platform.SWITCH, loxconfig))
+    entities.extend(
+        build_control_entities(
+            Platform.SWITCH,
+            SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
+        )
+    )
     async_add_entities(entities)
 
 

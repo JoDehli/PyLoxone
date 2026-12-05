@@ -6,7 +6,7 @@ from unittest.mock import MagicMock
 from homeassistant.const import Platform
 
 from custom_components.loxone.const import SENDDOMAIN
-from custom_components.loxone.controls import build_control_entities
+from custom_components.loxone.controls import SetupContext, build_control_entities
 from custom_components.loxone.controls.central import member_names
 
 LOXCONFIG = {
@@ -26,8 +26,12 @@ LOXCONFIG = {
 }
 
 
+def _ctx(loxconfig=LOXCONFIG):
+    return SetupContext(hass=None, config_entry=None, miniserver=None, loxconfig=loxconfig, async_add_entities=None)
+
+
 def _entities(platform):
-    return build_control_entities(platform, LOXCONFIG)
+    return build_control_entities(platform, _ctx())
 
 
 def test_member_names_use_structure_names_and_fall_back_to_uuid():

@@ -15,21 +15,22 @@ from typing import Any
 from homeassistant.const import Platform
 
 from ..helpers import add_room_and_cat_to_value_values, get_all
-from . import central
-from .base import CommandSpec, ControlDef, StateSpec
+from . import basic, central
+from .base import CommandSpec, ControlDef, SetupContext, StateSpec
 
 __all__ = [
     "INDEX",
     "MODULES",
     "CommandSpec",
     "ControlDef",
+    "SetupContext",
     "StateSpec",
     "build_control_entities",
     "build_index",
 ]
 
 # Control modules, listed explicitly. Add a module here when it is implemented.
-MODULES: tuple[ModuleType, ...] = (central,)
+MODULES: tuple[ModuleType, ...] = (basic, central)
 
 
 def build_index(
@@ -56,7 +57,7 @@ def build_index(
 INDEX: Mapping[tuple[Platform, str], ControlDef] = build_index(MODULES)
 
 
-def build_control_entities(platform: Platform, loxconfig: dict) -> list[Any]:
+def build_control_entities(platform: Platform, ctx: SetupContext) -> list[Any]:
     """Create entities for all controls of ``platform`` that have a factory.
 
     Each control is deep-copied before use, so the shared structure dict is
@@ -68,7 +69,7 @@ def build_control_entities(platform: Platform, loxconfig: dict) -> list[Any]:
         if plat is not platform or definition.factory is None or id(definition) in seen:
             continue
         seen.add(id(definition))
-        for raw in get_all(loxconfig, list(definition.types)):
-            control = add_room_and_cat_to_value_values(loxconfig, copy.deepcopy(raw))
-            entities.extend(definition.factory(control, loxconfig))
+        for raw in get_all(ctx.loxconfig, list(definition.types)):
+            control = add_room_and_cat_to_value_values(ctx.loxconfig, copy.deepcopy(raw))
+            entities.extend(definition.factory(control, ctx))
     return entities

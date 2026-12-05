@@ -12,7 +12,7 @@ from typing import Any
 from homeassistant.components.sensor import SensorEntity
 from homeassistant.const import Platform
 
-from .base import CommandSpec, ControlButton, ControlDef, ControlEntity
+from .base import CommandSpec, ControlButton, ControlDef, ControlEntity, SetupContext
 
 CENTRAL_LIGHT_CONTROLLER = "CentralLightController"
 
@@ -49,15 +49,15 @@ class CentralMembersSensor(ControlEntity, SensorEntity):
         return {"controls": self.members}
 
 
-def _buttons(control: dict, loxconfig: dict) -> list[ControlButton]:
+def _buttons(control: dict, ctx: SetupContext) -> list[ControlButton]:
     return [
         ControlButton(control, spec.command, spec.name, key=f"cmd-{spec.key}", icon=spec.icon)
         for spec in _BUTTON_COMMANDS
     ]
 
 
-def _members(control: dict, loxconfig: dict) -> list[CentralMembersSensor]:
-    return [CentralMembersSensor(control, member_names(loxconfig, control))]
+def _members(control: dict, ctx: SetupContext) -> list[CentralMembersSensor]:
+    return [CentralMembersSensor(control, member_names(ctx.loxconfig, control))]
 
 
 CONTROLS = (

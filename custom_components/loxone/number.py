@@ -17,7 +17,7 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 from homeassistant.const import Platform
 from . import LoxoneEntity
 from .const import SENDDOMAIN
-from .controls import build_control_entities
+from .controls import SetupContext, build_control_entities
 from .helpers import (add_room_and_cat_to_value_values, clean_unit, get_all,
                       get_or_create_device)
 from .miniserver import get_miniserver_from_hass
@@ -46,13 +46,13 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    for number_entity in get_all(loxconfig, ["Slider", "ValueSelector"]):
-        number_entity = add_room_and_cat_to_value_values(loxconfig, number_entity)
-        new_number = LoxoneNumber(**number_entity)
-        entities.append(new_number)
-
     entities.extend(build_numbers(loxconfig))
-    entities.extend(build_control_entities(Platform.NUMBER, loxconfig))
+    entities.extend(
+        build_control_entities(
+            Platform.NUMBER,
+            SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
+        )
+    )
     async_add_entities(entities)
 
 

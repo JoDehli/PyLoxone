@@ -34,7 +34,7 @@ from homeassistant.util import dt as dt_util
 
 from homeassistant.const import Platform
 from .const import CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, THROTTLE_KEEP_ALIVE_TIME
-from .controls import build_control_entities
+from .controls import SetupContext, build_control_entities
 from .helpers import (add_room_and_cat_to_value_values, clean_unit, get_all, get_datetime_from_loxone, get_device,
                       get_or_create_device)
 from .intercom.entities import intercom_sensors
@@ -244,15 +244,6 @@ async def async_setup_entry(
     if "softwareVersion" in loxconfig:
         entities.append(LoxoneVersionSensor(miniserver.serial, loxconfig["softwareVersion"], miniserver))
 
-    for sensor in get_all(loxconfig, "InfoOnlyAnalog"):
-        sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
-        sensor.update({"type": "analog"})
-        entities.append(LoxoneSensor(**sensor))
-
-    for sensor in get_all(loxconfig, "TextInput"):
-        sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
-        entities.append(LoxoneTextSensor(**sensor))
-
     # #529: text memory flags and other text values with "Use" ticked in
     # Loxone Config arrive as InfoOnlyText (state "text", like TextInput).
     for sensor in get_all(loxconfig, "InfoOnlyText"):
@@ -369,7 +360,12 @@ async def async_setup_entry(
         async_dispatcher_connect(hass, miniserver.async_signal_new_device(NEW_SENSOR), async_add_sensors)
     )
 
-    entities.extend(build_control_entities(Platform.SENSOR, loxconfig))
+    entities.extend(
+        build_control_entities(
+            Platform.SENSOR,
+            SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
+        )
+    )
     async_add_entities(entities, update_before_add=True)
 
 

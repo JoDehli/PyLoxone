@@ -16,9 +16,9 @@ def _module(name, *definitions):
 
 
 def test_modules_are_listed_explicitly_and_indexed():
-    from custom_components.loxone.controls import central
+    from custom_components.loxone.controls import basic, central
 
-    assert MODULES == (central,)
+    assert MODULES == (basic, central)
     assert (Platform.BUTTON, "CentralLightController") in INDEX
     assert (Platform.SENSOR, "CentralLightController") in INDEX
 
@@ -72,7 +72,7 @@ def test_build_control_entities_uses_factory_on_copies(monkeypatch):
 
     seen = []
 
-    def factory(control, loxconfig):
+    def factory(control, ctx):
         seen.append(control)
         return [("entity", control["uuidAction"])]
 
@@ -85,9 +85,12 @@ def test_build_control_entities_uses_factory_on_copies(monkeypatch):
         "controls": {"u1": {"type": "Foo", "uuidAction": "u1", "room": "r1"}},
     }
 
-    entities = controls.build_control_entities(_Platform.SENSOR, loxconfig)
+    def ctx():
+        return controls.SetupContext(None, None, None, loxconfig, None)
+
+    entities = controls.build_control_entities(_Platform.SENSOR, ctx())
 
     assert entities == [("entity", "u1")]
     assert seen[0]["room"] == "Kitchen"
     assert loxconfig["controls"]["u1"]["room"] == "r1"  # original untouched
-    assert controls.build_control_entities(_Platform.BUTTON, loxconfig) == []
+    assert controls.build_control_entities(_Platform.BUTTON, ctx()) == []
