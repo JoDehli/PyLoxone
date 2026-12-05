@@ -2,7 +2,7 @@
 
 Control types are described in the `custom_components/loxone/controls/` package. Each module exports `CONTROLS`, a tuple of `ControlDef`. The package builds an immutable index from the modules listed in `MODULES` (`controls/__init__.py`). Platform setup asks the index for the controls of its platform.
 
-Some types still have their entity loops in the platform modules. Move one type at a time (see below).
+Every control type of the Loxone structure that the integration supports is registered here, except IntercomV2 (the `intercom/` package), which still builds its entities per platform. New types follow the steps below.
 
 ## Steps
 
