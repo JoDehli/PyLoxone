@@ -1,4 +1,5 @@
-"""Room and air-conditioning controllers: IRoomController (V1) and AcControl.
+"""Room and air-conditioning controllers: IRoomController (V1), AcControl and the
+climate controllers (demand sensors).
 
 IRoomControllerV2 is still created by climate.py and by the sensor and switch
 platforms (its sub-entities), so it is not part of this module yet.
@@ -25,7 +26,18 @@ def _ac_control(control: dict, ctx: SetupContext) -> list:
     return [LoxoneAcControl(**{**control, "hass": ctx.hass})]
 
 
+def _climate_controller(control: dict, ctx: SetupContext) -> list:
+    from ..sensor import LoxoneClimateController
+
+    return [LoxoneClimateController(**{**control, "type": "climate_controller", "hass": ctx.hass})]
+
+
 CONTROLS = (
     ControlDef(types=("IRoomController",), platform=Platform.CLIMATE, factory=_irc_v1),
     ControlDef(types=("AcControl",), platform=Platform.CLIMATE, factory=_ac_control),
+    ControlDef(
+        types=("ClimateController", "ClimateControllerUS"),
+        platform=Platform.SENSOR,
+        factory=_climate_controller,
+    ),
 )

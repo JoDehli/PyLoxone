@@ -248,12 +248,7 @@ async def async_setup_entry(
     # Loxone Config arrive as InfoOnlyText (state "text", like TextInput).
     # #529 (TextState) and text memory flags (InfoOnlyText): see controls/basic.py.
 
-    # Climate controller demand sensors
-    for ctrl_type in ("ClimateController", "ClimateControllerUS"):
-        for ctrl in get_all(loxconfig, ctrl_type):
-            ctrl = add_room_and_cat_to_value_values(loxconfig, ctrl)
-            ctrl_kwargs = {**ctrl, "type": "climate_controller", "hass": hass}
-            entities.append(LoxoneClimateController(**ctrl_kwargs))
+    # Climate controller demand sensors: see controls/hvac.py.
 
     # IRoomControllerV2 sub-sensors: override reason + comfort temperatures
     for irc in get_all(loxconfig, "IRoomControllerV2"):

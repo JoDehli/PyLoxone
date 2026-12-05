@@ -63,4 +63,4 @@ def test_the_scan_resolves_constants_and_loop_tuples():
     assert "Wallbox2" in found["wallbox2.py"]  # via WALLBOX2_TYPE
     assert "LoadManager" in found["load_manager.py"]  # via LOAD_MANAGER_TYPE
     assert "WindowMonitor" in found["window_monitor.py"]  # via WINDOW_MONITOR_TYPE
-    assert "ClimateController" in found["sensor.py"]  # via the ctrl_type loop
+    assert "IRoomControllerV2" in found["sensor.py"]  # still a legacy get_all loop
