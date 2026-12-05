@@ -56,23 +56,6 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    for cover in get_all(loxconfig, ["Jalousie", "Gate", "Window"]):
-        cover = add_room_and_cat_to_value_values(loxconfig, cover)
-        cover.update(
-            {
-                "hass": hass,
-            }
-        )
-        if cover["type"] == "Gate":
-            new_gate = LoxoneGate(**cover)
-            entities.append(new_gate)
-        elif cover["type"] == "Window":
-            new_window = LoxoneWindow(**cover)
-            entities.append(new_window)
-        else:
-            new_jalousie = LoxoneJalousie(**cover)
-            entities.append(new_jalousie)
-
     @callback
     def async_add_covers(_):
         async_add_entities(_)

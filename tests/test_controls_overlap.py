@@ -59,7 +59,7 @@ def test_legacy_loops_do_not_handle_registered_types():
 def test_the_scan_resolves_constants_and_loop_tuples():
     # Guards the scanner: if it stops finding these, the check above passes vacuously.
     found = _legacy_types()
-    assert "Jalousie" in found["cover.py"]
+    assert "Intercom" in found["switch.py"]
     assert "Wallbox2" in found["wallbox2.py"]  # via WALLBOX2_TYPE
     assert "LoadManager" in found["load_manager.py"]  # via LOAD_MANAGER_TYPE
     assert "WindowMonitor" in found["window_monitor.py"]  # via WINDOW_MONITOR_TYPE
