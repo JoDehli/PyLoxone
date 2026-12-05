@@ -75,7 +75,7 @@ def test_scanner_resolves_constants_and_loop_tuples():
     assert "b.py" not in found  # a loop tuple without get_all is not a legacy loop
 
 
-def test_scanner_sees_legacy_loops_in_the_package():
-    # Guards the scanner on the real package: a vacuous pass would hide clashes.
-    found = scan(_package_sources())
-    assert "WindowMonitor" in found["window_monitor.py"]
+def test_no_legacy_get_all_loop_is_left_in_the_package():
+    """Every legacy loop has moved, so the package scan must be empty. A new
+    legacy loop shows up here (and in the clash test), in the same change."""
+    assert scan(_package_sources()) == {}

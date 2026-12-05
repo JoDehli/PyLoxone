@@ -22,7 +22,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Jalousie` | `controls/covers.py` → `cover.py` | implemented | Commands `up`/`UpOff`, `down`/`DownOff`, `manualPosBlind`, `setAdjustingEndPos`, `endPosAdjustment` not used |
 | `Window` | `controls/covers.py` → `cover.py` | implemented | Commands `open/on`, `open/off`, `close/on`, `close/off` not used. `slightlyOpen/` is exposed as the service `loxone.window_slightly_open`; `lockedReason` and the window type are read as attributes |
 | `Gate` | `controls/covers.py` → `cover.py` | implemented | Commands `forceOpen`, `forceClose`, `PartiallyOpen`, `getState`, `stop` not used |
-| `WindowMonitor` | `window_monitor.py` → `binary_sensor.py`, `sensor.py` | implemented | |
+| `WindowMonitor` | `controls/window_monitor.py` → `binary_sensor.py`, `sensor.py` | implemented | |
 
 ## Switches and inputs
 

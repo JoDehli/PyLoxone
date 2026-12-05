@@ -20,7 +20,6 @@ from .controls import SetupContext, build_control_entities
 from .helpers import (get_or_create_device)
 from .intercom.entities import intercom_binary_sensors
 from .miniserver import get_miniserver_from_hass
-from .window_monitor import LoxoneWindowContactSensor, window_contacts
 
 _LOGGER = logging.getLogger(__name__)
 NEW_SENSOR = "binairy_sensors"
@@ -62,12 +61,7 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    # #524: one window binary sensor per WindowMonitor contact (the lock
-    # state is part of the contact's enum sensor, see window_monitor.py).
-    try:
-        entities.extend(LoxoneWindowContactSensor(contact) for contact in window_contacts(loxconfig))
-    except Exception:
-        _LOGGER.exception("Skipping WindowMonitor controls")
+    # #524 WindowMonitor contact sensors: see controls/window_monitor.py.
 
     @callback
     def async_add_binary_sensors(_):

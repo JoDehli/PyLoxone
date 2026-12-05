@@ -52,7 +52,7 @@ from homeassistant.helpers.entity import EntityCategory
 
 from . import LoxoneEntity
 from .const import DOMAIN
-from .helpers import get_all, get_or_create_device, get_room_name_from_room_uuid
+from .helpers import get_or_create_device, get_room_name_from_room_uuid
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -251,27 +251,43 @@ def _known_controls(loxconfig: dict) -> dict[str, dict]:
     return known
 
 
-def window_monitor_controls(loxconfig: Any) -> list[WindowMonitorControl]:
-    """Every ``WindowMonitor`` in the structure file (guarded lookups)."""
-    if not isinstance(loxconfig, dict):
+def monitor_for(control: dict) -> WindowMonitorControl | None:
+    """The ``WindowMonitorControl`` for one control, or None without a uuid.
+
+    The control comes from the registry, so its room is already a name."""
+    uuid = control.get("uuidAction")
+    if not isinstance(uuid, str) or not uuid:
+        return None
+    states = control.get("states")
+    return WindowMonitorControl(
+        uuid=uuid,
+        name=str(control.get("name") or ""),
+        room=control.get("room", "") or "",
+        states={k: v for k, v in states.items() if isinstance(v, str) and v}
+        if isinstance(states, dict)
+        else {},
+    )
+
+
+def contacts_fed_by(loxconfig: Any, control: dict) -> list[WindowContact]:
+    """The contacts this monitor feeds: the ones ``window_contacts`` assigns to its
+    ``windowStates``. A contact listed by an earlier monitor is fed by that one."""
+    states = control.get("states")
+    own = states.get("windowStates") if isinstance(states, dict) else None
+    if not isinstance(own, str) or not own:
         return []
-    monitors = []
-    for control in get_all(loxconfig, WINDOW_MONITOR_TYPE):
-        uuid = control.get("uuidAction")
-        if not isinstance(uuid, str) or not uuid:
-            continue
-        states = control.get("states")
-        monitors.append(
-            WindowMonitorControl(
-                uuid=uuid,
-                name=str(control.get("name") or ""),
-                room=get_room_name_from_room_uuid(loxconfig, control.get("room", "")),
-                states={k: v for k, v in states.items() if isinstance(v, str) and v}
-                if isinstance(states, dict)
-                else {},
-            )
-        )
-    return monitors
+    return [contact for contact in window_contacts(loxconfig) if contact.feed.states_uuid == own]
+
+
+def _monitor_lookup(loxconfig: dict) -> list[dict]:
+    """Every WindowMonitor control, in structure order. A lookup only: entities
+    are created per control by controls/window_monitor.py."""
+    controls = loxconfig.get("controls") or {}
+    return [
+        control
+        for control in controls.values()
+        if isinstance(control, dict) and control.get("type") == WINDOW_MONITOR_TYPE
+    ]
 
 
 def window_contacts(loxconfig: Any) -> list[WindowContact]:
@@ -287,7 +303,7 @@ def window_contacts(loxconfig: Any) -> list[WindowContact]:
     known = _known_controls(loxconfig)
     contacts: list[WindowContact] = []
     seen: set[str] = set()
-    for control in get_all(loxconfig, WINDOW_MONITOR_TYPE):
+    for control in _monitor_lookup(loxconfig):
         details = control.get("details")
         windows = details.get("windows") if isinstance(details, dict) else None
         states = control.get("states")

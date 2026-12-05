@@ -40,9 +40,6 @@ from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
 from .intercom.entities import intercom_sensors
 from .miniserver import get_miniserver_from_hass
 from custom_components.loxone import LoxoneEntity, miniserver
-from .window_monitor import (LoxoneWindowPositionSensor,
-                             window_contacts, window_monitor_controls,
-                             window_monitor_count_sensors)
 
 NEW_SENSOR = "sensors"
 
@@ -257,14 +254,7 @@ async def async_setup_entry(
     for key in messageCenter.keys():
         sensor = messageCenter.get(key)
         entities.append(LoxoneMessageCenterSensor(miniserver, **sensor))
-    # #524: WindowMonitor — a three-way position sensor per contact and the
-    # monitor's counters (the window/lock binary sensors live on the
-    # binary_sensor platform).
-    try:
-        entities.extend(LoxoneWindowPositionSensor(contact) for contact in window_contacts(loxconfig))
-        entities.extend(window_monitor_count_sensors(window_monitor_controls(loxconfig)))
-    except Exception:
-        _LOGGER.exception("Skipping WindowMonitor controls")
+    # #524 WindowMonitor sensors: see controls/window_monitor.py.
 
     # LoadManager: power values and the number of locked loads (the
     # per-load flags live on the binary_sensor platform).
