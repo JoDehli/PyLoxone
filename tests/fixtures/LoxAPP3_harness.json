@@ -133,6 +133,29 @@
     }
   },
   "controls": {
+    "5e1ec704-0001-4a7b-9c3d-1a2b3c4d5e91": {
+      "name": "Window Monitor",
+      "type": "WindowMonitor",
+      "uuidAction": "5e1ec704-0001-4a7b-9c3d-1a2b3c4d5e91",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0169-96d6-ffff-f72746361743000105",
+      "details": {
+        "windows": [
+          {
+            "uuid": "5e1ec704-0002-4a7b-9c3d-1a2b3c4d5e92",
+            "name": "Test Window",
+            "installPlace": "Window",
+            "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001"
+          }
+        ]
+      },
+      "states": {
+        "windowStates": "5e1ec704-0003-4a7b-9c3d-1a2b3c4d5e93"
+      },
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false
+    },
     "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81": {
       "name": "Load Manager",
       "type": "LoadManager",

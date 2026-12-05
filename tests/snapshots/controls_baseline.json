@@ -299,6 +299,30 @@
   },
   {
     "attributes": {
+      "device_class": "window",
+      "device_type": "WindowMonitor",
+      "friendly_name": "Test Window",
+      "install_place": "Window",
+      "monitor": "Window Monitor",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec704-0003-4a7b-9c3d-1a2b3c4d5e93",
+      "uuid": "5e1ec704-0002-4a7b-9c3d-1a2b3c4d5e92"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0002-4a7b-9c3d-1a2b3c4d5e92",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.parlour_test_window",
+    "original_name": null,
+    "unique_id": "5e1ec704-0002-4a7b-9c3d-1a2b3c4d5e92-window"
+  },
+  {
+    "attributes": {
       "category": "Energy",
       "device_type": "digital",
       "friendly_name": "Breaker 1",
@@ -1279,6 +1303,37 @@
     "entity_id": "sensor.parlour_load_manager_current_power",
     "original_name": "Load Manager Current power",
     "unique_id": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81-peak-overload-power"
+  },
+  {
+    "attributes": {
+      "device_class": "enum",
+      "device_type": "WindowMonitor",
+      "friendly_name": "Test Window State",
+      "install_place": "Window",
+      "monitor": "Window Monitor",
+      "options": [
+        "closed",
+        "tilted",
+        "open",
+        "locked",
+        "unlocked"
+      ],
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec704-0003-4a7b-9c3d-1a2b3c4d5e93",
+      "uuid": "5e1ec704-0002-4a7b-9c3d-1a2b3c4d5e92"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0002-4a7b-9c3d-1a2b3c4d5e92",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_test_window_state",
+    "original_name": "State",
+    "unique_id": "5e1ec704-0002-4a7b-9c3d-1a2b3c4d5e92-state"
   },
   {
     "attributes": {
