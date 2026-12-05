@@ -18,9 +18,11 @@ import pytest
 import websockets.exceptions
 from websockets.frames import Close
 
+from custom_components.loxone import USER_BLOCK_ATTEMPTS_KEY
 from custom_components.loxone.coordinator import (USER_BLOCK_RETRY_DELAY,
                                                   USER_BLOCKED_CLOSE_CODE,
-                                                  is_user_blocked)
+                                                  is_user_blocked,
+                                                  user_block_retry_delay)
 from pyloxone_api.connection import LoxoneConnection, _raise_if_fatal_close
 from pyloxone_api.exceptions import LoxoneUnauthorisedError
 
@@ -133,6 +135,31 @@ async def test_user_block_keeps_token_and_schedules_retry(hass, mock_connection,
     assert mock_entry.data["token"] == "jwt"
     assert mock_entry.data["client_uuid"] == STORED_TOKEN["client_uuid"]
     assert scheduled == [USER_BLOCK_RETRY_DELAY]
+
+
+@pytest.mark.parametrize(
+    ("attempt", "expected"),
+    [(0, 600), (1, 1200), (2, 2400), (3, 3600), (4, 3600), (1000, 3600)],
+)
+def test_block_retry_delay_doubles_and_is_capped(attempt, expected):
+    assert user_block_retry_delay(attempt) == expected
+
+
+async def test_repeated_block_waits_longer(hass, mock_connection, mock_entry):
+    """The counter lives in hass.data, so it survives the reload of the entry."""
+    hass.data[USER_BLOCK_ATTEMPTS_KEY] = {mock_entry.entry_id: 2}
+
+    scheduled = await _setup_with_run_error(hass, mock_entry, _closed_with(4003))
+
+    assert scheduled == [2400]
+    assert hass.data[USER_BLOCK_ATTEMPTS_KEY][mock_entry.entry_id] == 3
+
+
+async def test_user_disabled_is_not_retried(hass, mock_connection, mock_entry):
+    scheduled = await _setup_with_run_error(hass, mock_entry, _closed_with(4006))
+
+    assert scheduled == []
+    assert mock_entry.data["token"] == "jwt"
 
 
 async def test_credential_rejection_still_clears_token(hass, mock_connection, mock_entry):

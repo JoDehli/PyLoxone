@@ -122,7 +122,8 @@ sequenceDiagram
 
 ## Error codes (from the docs)
 
-- `401` / `4003`: unauthorized / too many failed attempts (close 4003).
+- `401` / `4003`: unauthorized / too many failed attempts (close 4003). Temporary block: retried with a doubling delay (10 → 60 min), token kept.
+- `4006`: the user is disabled in the Miniserver. Final; no retry.
 - `420`: not authenticated within the first seconds.
 - `400`: another command before auth.
 - Further CloudDNS codes see the docs (403, 405, 409, 412, 418, 481–483).
