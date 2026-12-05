@@ -40,6 +40,7 @@ recorder:
 
 - [Supported devices](https://jodehli.github.io/PyLoxone/supported-devices/): which Loxone controls become which Home Assistant entities
 - [Setup and configuration](https://jodehli.github.io/PyLoxone/setup/): local or cloud connection, options, logging
+- [Miniserver firmware update](https://jodehli.github.io/PyLoxone/setup/#miniserver-firmware-update): optional update entity, off by default
 - [Sensors](https://jodehli.github.io/PyLoxone/sensors/): device class detection
 - [Message Center and repairs](https://jodehli.github.io/PyLoxone/message-center/): system status sensor, repair issues, automations
 - [Intercom Gen 2](https://jodehli.github.io/PyLoxone/intercom-gen2/) (experimental)
