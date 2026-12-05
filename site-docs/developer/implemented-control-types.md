@@ -4,6 +4,8 @@ Current state of the Loxone control types from the [Loxone Structure File](https
 
 Status: **implemented** = covers the Structure File spec, **partial** = works, with the gaps listed, **missing** = no entity.
 
+Types marked `controls/…` are registered in the `controls/` package (see [Adding a control type](adding-a-control-type.md)). The File column names the registry module first, then the platform module that holds the entity class.
+
 ## Lighting
 
 | Control type | File | Status | Open gaps |
@@ -26,20 +28,20 @@ Status: **implemented** = covers the Structure File spec, **partial** = works, w
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `Switch` | `switch.py` | implemented | States `lockedOn`, `jLocked` not used |
+| `Switch` | `controls/basic.py` → `switch.py` | implemented | States `lockedOn`, `jLocked` not used |
 | `TimedSwitch` | `switch.py` | implemented | `turn_on` only sends `pulse`; the permanent `on` command is missing |
-| `Pushbutton` | `button.py` | implemented | Only `pulse`; `on` / `off` missing |
-| `Slider` | `number.py` | implemented | States `error`, `jLocked` not used |
-| `ValueSelector` | `number.py` | implemented | States `increaseOnly`, `jLocked` not used |
-| `TextInput` | `sensor.py`, `text.py` | implemented | `jLocked` and limits not used |
+| `Pushbutton` | `controls/basic.py` → `button.py` | implemented | Only `pulse`; `on` / `off` missing |
+| `Slider` | `controls/basic.py` → `number.py` | implemented | States `error`, `jLocked` not used |
+| `ValueSelector` | `controls/basic.py` → `number.py` | implemented | States `increaseOnly`, `jLocked` not used |
+| `TextInput` | `controls/basic.py` → `sensor.py`, `text.py` | implemented | `jLocked` and limits not used |
 | `Radio` | `select.py` | implemented | `jLocked` is decoded and a locked block rejects selections. Commands `next` / `prev` missing |
 
 ## Sensors
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `InfoOnlyAnalog` | `sensor.py` | implemented | State `error` not used. The JSON sometimes uses the type name `analog` |
-| `InfoOnlyDigital` | `binary_sensor.py` | implemented | `text` / `image` / `color` not used. The JSON sometimes uses the type name `digital`. Reports `unknown` until the first event |
+| `InfoOnlyAnalog` | `controls/basic.py` → `sensor.py` | implemented | State `error` not used. The JSON sometimes uses the type name `analog` |
+| `InfoOnlyDigital` | `controls/basic.py` → `binary_sensor.py` | implemented | `text` / `image` / `color` not used. The JSON sometimes uses the type name `digital`. Reports `unknown` until the first event |
 | `InfoOnlyText` | `sensor.py` | implemented | `details.format` ignored; no 255-character cap |
 | `TextState` | `sensor.py` | implemented | Read-only. State capped at 255 characters, full text in the `text` attribute. `textAndIcon` is treated as plain text and not yet verified against a live event |
 | `Meter` | `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |
@@ -74,7 +76,7 @@ Status: **implemented** = covers the Structure File spec, **partial** = works, w
 
 ## Timers, central objects and other blocks
 
-These types live in the `controls/` package, one module per group.
+Central objects and other blocks registered in the `controls/` package.
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
