@@ -246,14 +246,7 @@ async def async_setup_entry(
 
     # #529: text memory flags and other text values with "Use" ticked in
     # Loxone Config arrive as InfoOnlyText (state "text", like TextInput).
-    for sensor in get_all(loxconfig, "InfoOnlyText"):
-        sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
-        entities.append(LoxoneTextSensor(**sensor))
-
-    # #529: the "Status" block (TextState) - read-only text with icon/colour.
-    for sensor in get_all(loxconfig, "TextState"):
-        sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
-        entities.append(LoxoneTextStateSensor(**sensor))
+    # #529 (TextState) and text memory flags (InfoOnlyText): see controls/basic.py.
 
     for sensor in get_all(loxconfig, "Meter"):
         _LOGGER.debug("Found Meter: %s", sensor)

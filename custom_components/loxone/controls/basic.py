@@ -41,6 +41,18 @@ def _text_sensor(control: dict, ctx: SetupContext) -> list:
     return [LoxoneTextSensor(**control)]
 
 
+def _info_only_text(control: dict, ctx: SetupContext) -> list:
+    from ..sensor import LoxoneTextSensor
+
+    return [LoxoneTextSensor(**control)]
+
+
+def _text_state(control: dict, ctx: SetupContext) -> list:
+    from ..sensor import LoxoneTextStateSensor
+
+    return [LoxoneTextStateSensor(**control)]
+
+
 def _text(control: dict, ctx: SetupContext) -> list:
     from ..text import LoxoneText
 
@@ -77,6 +89,8 @@ CONTROLS = (
     ControlDef(types=("PresenceDetector",), platform=Platform.BINARY_SENSOR, factory=_presence),
     ControlDef(types=("SmokeAlarm",), platform=Platform.BINARY_SENSOR, factory=_smoke),
     ControlDef(types=("TextInput",), platform=Platform.SENSOR, factory=_text_sensor),
+    ControlDef(types=("InfoOnlyText",), platform=Platform.SENSOR, factory=_info_only_text),
+    ControlDef(types=("TextState",), platform=Platform.SENSOR, factory=_text_state),
     ControlDef(types=("TextInput",), platform=Platform.TEXT, factory=_text),
     ControlDef(types=("Switch",), platform=Platform.SWITCH, factory=_switch),
     ControlDef(types=("TimedSwitch",), platform=Platform.SWITCH, factory=_timed_switch),
