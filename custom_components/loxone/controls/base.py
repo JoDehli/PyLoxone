@@ -1,4 +1,4 @@
-"""Declarative description of a Loxone control type.
+"""Declarative description of a Loxone control type, and shared entity base.
 
 A control module exports ``CONTROLS``: a tuple of :class:`ControlDef`. Each
 definition names the Loxone control types it handles, the HA platform it
@@ -10,9 +10,15 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
+from functools import cached_property
 from typing import Any
 
+from homeassistant.components.button import ButtonEntity
 from homeassistant.const import Platform
+
+from .. import LoxoneEntity
+from ..const import SENDDOMAIN
+from ..helpers import get_or_create_device
 
 
 @dataclass(frozen=True)
@@ -31,6 +37,7 @@ class CommandSpec:
     key: str
     name: str
     command: str
+    icon: str | None = None
 
 
 @dataclass(frozen=True)
@@ -42,3 +49,72 @@ class ControlDef:
     states: tuple[StateSpec, ...] = ()
     commands: tuple[CommandSpec, ...] = ()
     factory: Callable[..., Sequence[Any]] | None = field(default=None, compare=False)
+
+
+class ControlEntity(LoxoneEntity):
+    """Base for all entities of one control.
+
+    ``key`` makes the unique ID ``{uuidAction}-{key}``; without it the unique ID
+    is the plain ``uuidAction`` (the main entity of a control).
+    """
+
+    _attr_should_poll = False
+
+    def __init__(
+        self,
+        control: dict,
+        *,
+        key: str | None = None,
+        suffix: str | None = None,
+        icon: str | None = None,
+    ) -> None:
+        name = control.get("name", "")
+        super().__init__(
+            uuidAction=control["uuidAction"],
+            name=f"{name} {suffix}" if suffix else name,
+            room=control.get("room", ""),
+            cat=control.get("cat", ""),
+        )
+        self.control = control
+        self.type = control.get("type", "")
+        self._unique = control["uuidAction"] if key is None else f"{control['uuidAction']}-{key}"
+        if icon:
+            self._attr_icon = icon
+        self._attr_device_info = get_or_create_device(
+            control["uuidAction"], name, self.type, control.get("room", "")
+        )
+
+    @cached_property
+    def unique_id(self) -> str:
+        return self._unique
+
+    @property
+    def details(self) -> dict:
+        return self.control.get("details") or {}
+
+    def send(self, command: str) -> None:
+        """Send ``command`` to the control (``jdev/sps/io/{uuid}/{command}``)."""
+        self.hass.bus.async_fire(SENDDOMAIN, {"uuid": self.uuidAction, "value": command})
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        return {
+            **self._attr_extra_state_attributes,
+            "device_type": self.type,
+            **self._extra_attributes(),
+        }
+
+    def _extra_attributes(self) -> dict[str, Any]:
+        return {}
+
+
+class ControlButton(ControlEntity, ButtonEntity):
+    """A button sending one fixed command."""
+
+    def __init__(self, control: dict, command: str, suffix: str, *, key: str | None = None, **kwargs: Any) -> None:
+        super().__init__(control, key=key or f"cmd-{command}", suffix=suffix, **kwargs)
+        self.command = command
+
+    async def async_press(self) -> None:
+        self.send(self.command)
+

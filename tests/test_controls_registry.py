@@ -15,9 +15,12 @@ def _module(name, *definitions):
     return module
 
 
-def test_empty_modules_give_empty_index():
-    assert MODULES == ()
-    assert len(INDEX) == 0
+def test_modules_are_listed_explicitly_and_indexed():
+    from custom_components.loxone.controls import central
+
+    assert MODULES == (central,)
+    assert (Platform.BUTTON, "CentralLightController") in INDEX
+    assert (Platform.SENSOR, "CentralLightController") in INDEX
 
 
 def test_index_maps_platform_and_type_to_definition():
