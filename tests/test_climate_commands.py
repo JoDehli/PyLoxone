@@ -7,7 +7,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from custom_components.loxone.climate import (ActiveMode, ActiveState, HVACMode,
+from homeassistant.exceptions import ServiceValidationError
+
+from custom_components.loxone.climate import (AUTO_OPERATING_MODES, ActiveMode,
+                                              ActiveState, HVACMode,
                                               LoxoneRoomController,
                                               LoxoneRoomControllerV2,
                                               OperatingMode)
@@ -395,6 +398,105 @@ def test_manual_override_end_is_based_on_utc_not_local_time(fixed_now):
     rc.set_temperature(temperature=22.0)
     assert sent == [f"override/3/{_until(0.5)}/22.0"]
 
+
+
+# --- service loxone.set_temporary_temperature --------------------------------
+
+
+def _service_rc(sent, operating_mode, active_mode=ActiveMode.COMFORT, hours=4):
+    rc = _override_rc(sent, operating_mode, active_mode, hours=hours)
+    # The service works regardless of the "set temperature as" option.
+    rc._setpoint_mode = IRC_SETPOINT_COMFORT_OFFSET
+    rc.entity_id = "climate.kitchen"
+    rc._attr_min_temp = 5
+    rc._attr_max_temp = 40
+    return rc
+
+
+@pytest.mark.parametrize("operating_mode", list(AUTO_OPERATING_MODES))
+def test_temporary_temperature_starts_override_for_duration(fixed_now, operating_mode):
+    """The Miniserver's override timer returns the controller to its
+    schedule at ``until``; nothing has to run in HA at that time."""
+    sent: list = []
+    rc = _service_rc(sent, operating_mode)
+    rc.set_temporary_temperature(23.5, timedelta(hours=1, minutes=30))
+    assert sent == [f"override/3/{_until(1.5)}/23.5"]
+
+
+def test_temporary_temperature_accepts_24_hours(fixed_now):
+    sent: list = []
+    rc = _service_rc(sent, OperatingMode.AUTO_HEAT)
+    rc.set_temporary_temperature(22.0, timedelta(hours=24))
+    assert sent == [f"override/3/{_until(24)}/22.0"]
+
+
+def test_temporary_temperature_defaults_to_configured_length(fixed_now):
+    sent: list = []
+    rc = _service_rc(sent, OperatingMode.AUTO_HEAT, hours=2)
+    rc.set_temporary_temperature(21.0)
+    assert sent == [f"override/3/{_until(2)}/21.0"]
+
+
+def test_temporary_temperature_replaces_running_override(fixed_now):
+    sent: list = []
+    rc = _service_rc(sent, OperatingMode.AUTO_HEAT, ActiveMode.MANUAL)
+    rc.set_temporary_temperature(19.0, timedelta(minutes=20))
+    assert sent == [f"override/3/{_until(20 / 60)}/19.0"]
+
+
+@pytest.mark.parametrize(
+    "operating_mode",
+    [
+        OperatingMode.OFF,
+        OperatingMode.MANUAL_HEAT,
+        OperatingMode.MANUAL_COOL,
+        OperatingMode.MANUAL_HEAT_COOL,
+    ],
+)
+def test_temporary_temperature_needs_an_automatic_mode(operating_mode):
+    """Without a schedule there is nothing to return to."""
+    sent: list = []
+    rc = _service_rc(sent, operating_mode)
+    with pytest.raises(ServiceValidationError):
+        rc.set_temporary_temperature(22.0, timedelta(hours=1))
+    assert sent == []
+
+
+@pytest.mark.parametrize(
+    ("temperature", "duration"),
+    [
+        (4.5, timedelta(hours=1)),
+        (40.5, timedelta(hours=1)),
+        (22.0, timedelta(seconds=30)),
+        (22.0, timedelta(hours=24, minutes=1)),
+    ],
+)
+def test_temporary_temperature_rejects_invalid_values(temperature, duration):
+    sent: list = []
+    rc = _service_rc(sent, OperatingMode.AUTO_HEAT)
+    with pytest.raises(ServiceValidationError):
+        rc.set_temporary_temperature(temperature, duration)
+    assert sent == []
+
+
+async def test_temporary_temperature_service_rejects_other_climates():
+    from custom_components.loxone.climate import _async_set_temporary_temperature
+
+    other = LoxoneRoomController.__new__(LoxoneRoomController)
+    other.entity_id = "climate.legacy"
+    call = SimpleNamespace(data={"temperature": 22.0})
+    with pytest.raises(ServiceValidationError):
+        await _async_set_temporary_temperature(other, call)
+
+
+async def test_temporary_temperature_service_calls_the_entity(fixed_now):
+    from custom_components.loxone.climate import _async_set_temporary_temperature
+
+    sent: list = []
+    rc = _service_rc(sent, OperatingMode.AUTO_HEAT)
+    call = SimpleNamespace(data={"temperature": 22.0, "duration": timedelta(hours=3)})
+    await _async_set_temporary_temperature(rc, call)
+    assert sent == [f"override/3/{_until(3)}/22.0"]
 
 # --- override end time from the state "overrideEntries" ----------------------
 # Real value from a Miniserver (Europe/Berlin, UTC+1): one running timer

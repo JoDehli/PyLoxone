@@ -12,5 +12,10 @@
         }
       }
     }
+  },
+  "services": {
+    "set_temporary_temperature": {
+      "service": "mdi:thermometer-auto"
+    }
   }
 }
