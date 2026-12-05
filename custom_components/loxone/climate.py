@@ -28,7 +28,7 @@ from .const import (CLIMATE_EVENT, CONF_HVAC_AUTO_MODE, CONF_IRC_OVERRIDE_HOURS,
                     DEFAULT_IRC_SETPOINT_MODE, IRC_SETPOINT_MANUAL_OVERRIDE,
                     PRESET_PAUSED_WINDOW, PRESET_SCHEDULE, SENDDOMAIN)
 from .controls import SetupContext, build_control_entities
-from .helpers import add_room_and_cat_to_value_values, get_all, get_or_create_device
+from .helpers import get_or_create_device
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -155,23 +155,6 @@ async def async_setup_entry(
     miniserver = get_miniserver_from_hass(hass, config_entry)
     loxconfig = miniserver.lox_config.json
     entities = []
-
-    options = config_entry.options
-    for climate in get_all(loxconfig, "IRoomControllerV2"):
-        climate = add_room_and_cat_to_value_values(loxconfig, climate)
-        climate.update(
-            {
-                "hass": hass,
-                CONF_HVAC_AUTO_MODE: 0,
-                CONF_IRC_SETPOINT_MODE: options.get(
-                    CONF_IRC_SETPOINT_MODE, DEFAULT_IRC_SETPOINT_MODE
-                ),
-                CONF_IRC_OVERRIDE_HOURS: options.get(
-                    CONF_IRC_OVERRIDE_HOURS, DEFAULT_IRC_OVERRIDE_HOURS
-                ),
-            }
-        )
-        entities.append(LoxoneRoomControllerV2(**climate))
 
     entities.extend(
         build_control_entities(

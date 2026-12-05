@@ -35,7 +35,7 @@ from homeassistant.util import dt as dt_util
 from homeassistant.const import Platform
 from .const import CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, THROTTLE_KEEP_ALIVE_TIME
 from .controls import SetupContext, build_control_entities
-from .helpers import (add_room_and_cat_to_value_values, clean_unit, get_all, get_datetime_from_loxone, get_device,
+from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
                       get_or_create_device)
 from .intercom.entities import intercom_sensors
 from .load_manager import build_sensors as load_manager_sensors
@@ -249,38 +249,6 @@ async def async_setup_entry(
     # #529 (TextState) and text memory flags (InfoOnlyText): see controls/basic.py.
 
     # Climate controller demand sensors: see controls/hvac.py.
-
-    # IRoomControllerV2 sub-sensors: override reason + comfort temperatures
-    for irc in get_all(loxconfig, "IRoomControllerV2"):
-        irc = add_room_and_cat_to_value_values(loxconfig, irc)
-        states = irc.get("states", {})
-        device_info = get_or_create_device(
-            irc["uuidAction"], irc["name"], "RoomControllerV2", irc.get("room", "")
-        )
-
-        if "overrideReason" in states:
-            entities.append(LoxoneRoomControllerOverrideSensor(
-                name=f"{irc['name']} Override Reason",
-                uuid=states["overrideReason"],
-                device_info=device_info,
-                parent_uuid=irc["uuidAction"],
-            ))
-
-        if "comfortTemperature" in states:
-            entities.append(LoxoneRoomControllerTemperatureSensor(
-                name=f"{irc['name']} Comfort Temperature",
-                uuid=states["comfortTemperature"],
-                device_info=device_info,
-                parent_uuid=irc["uuidAction"],
-            ))
-
-        if "comfortTemperatureCool" in states:
-            entities.append(LoxoneRoomControllerTemperatureSensor(
-                name=f"{irc['name']} Comfort Temperature Cool",
-                uuid=states["comfortTemperatureCool"],
-                device_info=device_info,
-                parent_uuid=irc["uuidAction"],
-            ))
 
     if "globalStates" in loxconfig:
         global_states = loxconfig.get("globalStates")

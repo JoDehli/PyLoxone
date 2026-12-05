@@ -1,17 +1,85 @@
-"""Room and air-conditioning controllers: IRoomController (V1), AcControl and the
-climate controllers (demand sensors).
+"""Room and air-conditioning controllers: IRoomController (V1), IRoomControllerV2
+(with its sensor and override switch), AcControl and the climate controllers
+(demand sensors).
 
-IRoomControllerV2 is still created by climate.py and by the sensor and switch
-platforms (its sub-entities), so it is not part of this module yet.
-The entity classes stay in climate.py; the factories import them lazily.
+The entity classes stay in their platform modules; the factories import them
+lazily.
 """
 
 from __future__ import annotations
 
 from homeassistant.const import Platform
 
-from ..const import CONF_HVAC_AUTO_MODE
+from ..const import (
+    CONF_HVAC_AUTO_MODE,
+    CONF_IRC_OVERRIDE_HOURS,
+    CONF_IRC_SETPOINT_MODE,
+    DEFAULT_IRC_OVERRIDE_HOURS,
+    DEFAULT_IRC_SETPOINT_MODE,
+)
+from ..helpers import get_or_create_device
 from .base import ControlDef, SetupContext
+
+
+def _irc_v2(control: dict, ctx: SetupContext) -> list:
+    from ..climate import LoxoneRoomControllerV2
+
+    options = ctx.config_entry.options
+    return [
+        LoxoneRoomControllerV2(
+            **{
+                **control,
+                "hass": ctx.hass,
+                CONF_HVAC_AUTO_MODE: 0,
+                CONF_IRC_SETPOINT_MODE: options.get(CONF_IRC_SETPOINT_MODE, DEFAULT_IRC_SETPOINT_MODE),
+                CONF_IRC_OVERRIDE_HOURS: options.get(CONF_IRC_OVERRIDE_HOURS, DEFAULT_IRC_OVERRIDE_HOURS),
+            }
+        )
+    ]
+
+
+def _irc_v2_sensors(control: dict, ctx: SetupContext) -> list:
+    from ..sensor import LoxoneRoomControllerOverrideSensor, LoxoneRoomControllerTemperatureSensor
+
+    irc = control
+    states = irc.get("states", {})
+    device_info = get_or_create_device(
+        irc["uuidAction"], irc["name"], "RoomControllerV2", irc.get("room", "")
+    )
+    entities = []
+
+    if "overrideReason" in states:
+        entities.append(LoxoneRoomControllerOverrideSensor(
+            name=f"{irc['name']} Override Reason",
+            uuid=states["overrideReason"],
+            device_info=device_info,
+            parent_uuid=irc["uuidAction"],
+        ))
+
+    if "comfortTemperature" in states:
+        entities.append(LoxoneRoomControllerTemperatureSensor(
+            name=f"{irc['name']} Comfort Temperature",
+            uuid=states["comfortTemperature"],
+            device_info=device_info,
+            parent_uuid=irc["uuidAction"],
+        ))
+
+    if "comfortTemperatureCool" in states:
+        entities.append(LoxoneRoomControllerTemperatureSensor(
+            name=f"{irc['name']} Comfort Temperature Cool",
+            uuid=states["comfortTemperatureCool"],
+            device_info=device_info,
+            parent_uuid=irc["uuidAction"],
+        ))
+    return entities
+
+
+def _irc_v2_override(control: dict, ctx: SetupContext) -> list:
+    from ..switch import LoxoneRoomControllerOverride
+
+    if "overrideEntries" not in control.get("states", {}):
+        return []
+    return [LoxoneRoomControllerOverride(**{**control, "type": "RoomControllerOverride"})]
 
 
 def _irc_v1(control: dict, ctx: SetupContext) -> list:
@@ -33,6 +101,9 @@ def _climate_controller(control: dict, ctx: SetupContext) -> list:
 
 
 CONTROLS = (
+    ControlDef(types=("IRoomControllerV2",), platform=Platform.CLIMATE, factory=_irc_v2),
+    ControlDef(types=("IRoomControllerV2",), platform=Platform.SENSOR, factory=_irc_v2_sensors),
+    ControlDef(types=("IRoomControllerV2",), platform=Platform.SWITCH, factory=_irc_v2_override),
     ControlDef(types=("IRoomController",), platform=Platform.CLIMATE, factory=_irc_v1),
     ControlDef(types=("AcControl",), platform=Platform.CLIMATE, factory=_ac_control),
     ControlDef(

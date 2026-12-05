@@ -50,7 +50,7 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    for switch_entity in get_all(loxconfig, ["Intercom", "IRoomControllerV2", "LightControllerV2"]):
+    for switch_entity in get_all(loxconfig, ["Intercom", "LightControllerV2"]):
         switch_entity = add_room_and_cat_to_value_values(loxconfig, switch_entity)
 
         if switch_entity["type"] == "Intercom":
@@ -70,11 +70,6 @@ async def async_setup_entry(
 
                     new_switch = LoxoneIntercomSubControl(**_)
                     entities.append(new_switch)
-        elif switch_entity["type"] == "IRoomControllerV2":
-            states = switch_entity.get("states", {})
-            if "overrideEntries" in states:
-                override_kwargs = {**switch_entity, "type": "RoomControllerOverride"}
-                entities.append(LoxoneRoomControllerOverride(**override_kwargs))
         elif switch_entity["type"] == "LightControllerV2":
             if switch_entity.get("presence", None):
                 override_kwargs = {**switch_entity, "type": "PresenceDetectionSwitch"}
