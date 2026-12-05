@@ -133,6 +133,21 @@
     }
   },
   "controls": {
+    "5e1ec705-0001-4a7b-9c3d-1a2b3c4d5ea1": {
+      "name": "Status Text",
+      "type": "TextState",
+      "uuidAction": "5e1ec705-0001-4a7b-9c3d-1a2b3c4d5ea1",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0169-96d6-ffff-f72746361743000105",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {},
+      "states": {
+        "textAndIcon": "5e1ec705-0002-4a7b-9c3d-1a2b3c4d5ea2",
+        "iconAndColor": "5e1ec705-0003-4a7b-9c3d-1a2b3c4d5ea3"
+      }
+    },
     "5e1ec704-0001-4a7b-9c3d-1a2b3c4d5e91": {
       "name": "Window Monitor",
       "type": "WindowMonitor",

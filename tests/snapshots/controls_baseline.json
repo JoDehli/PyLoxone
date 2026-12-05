@@ -1337,6 +1337,29 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_class": "TextState",
+      "device_type": "TextState",
+      "friendly_name": "Status Text",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec705-0002-4a7b-9c3d-1a2b3c4d5ea2",
+      "uuid": "5e1ec705-0001-4a7b-9c3d-1a2b3c4d5ea1"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec705-0001-4a7b-9c3d-1a2b3c4d5ea1",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_status_text",
+    "original_name": "Status Text",
+    "unique_id": "5e1ec705-0001-4a7b-9c3d-1a2b3c4d5ea1"
+  },
+  {
+    "attributes": {
       "device_class": "temperature",
       "friendly_name": "Temperature Parlour",
       "state_class": "measurement",
