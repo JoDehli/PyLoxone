@@ -65,16 +65,6 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    for sensor in get_all(loxconfig, "PresenceDetector"):
-        sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
-        sensor.update({"type": "presence"})
-        entities.append(LoxoneDigitalSensor(**sensor))
-
-    for sensor in get_all(loxconfig, "SmokeAlarm"):
-        sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
-        sensor.update({"type": "smoke"})
-        entities.append(LoxoneDigitalSensor(**sensor))
-
     # #524: one window binary sensor per WindowMonitor contact (the lock
     # state is part of the contact's enum sensor, see window_monitor.py).
     try:

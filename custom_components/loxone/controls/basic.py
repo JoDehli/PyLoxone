@@ -23,6 +23,18 @@ def _info_only_digital(control: dict, ctx: SetupContext) -> list:
     return [LoxoneDigitalSensor(**{**control, "type": "digital"})]
 
 
+def _presence(control: dict, ctx: SetupContext) -> list:
+    from ..binary_sensor import LoxoneDigitalSensor
+
+    return [LoxoneDigitalSensor(**{**control, "type": "presence"})]
+
+
+def _smoke(control: dict, ctx: SetupContext) -> list:
+    from ..binary_sensor import LoxoneDigitalSensor
+
+    return [LoxoneDigitalSensor(**{**control, "type": "smoke"})]
+
+
 def _text_sensor(control: dict, ctx: SetupContext) -> list:
     from ..sensor import LoxoneTextSensor
 
@@ -56,6 +68,8 @@ def _number(control: dict, ctx: SetupContext) -> list:
 CONTROLS = (
     ControlDef(types=("InfoOnlyAnalog",), platform=Platform.SENSOR, factory=_info_only_analog),
     ControlDef(types=("InfoOnlyDigital",), platform=Platform.BINARY_SENSOR, factory=_info_only_digital),
+    ControlDef(types=("PresenceDetector",), platform=Platform.BINARY_SENSOR, factory=_presence),
+    ControlDef(types=("SmokeAlarm",), platform=Platform.BINARY_SENSOR, factory=_smoke),
     ControlDef(types=("TextInput",), platform=Platform.SENSOR, factory=_text_sensor),
     ControlDef(types=("TextInput",), platform=Platform.TEXT, factory=_text),
     ControlDef(types=("Switch",), platform=Platform.SWITCH, factory=_switch),
