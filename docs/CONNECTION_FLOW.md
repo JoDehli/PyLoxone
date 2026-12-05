@@ -4,10 +4,11 @@ Source: `docs/CommunicatingWithMiniserver.pdf` and `pyloxone_api` (`src/pyloxone
 
 ## Quick overview
 
-1. **HTTP bootstrap (`open()`)**: check reachability, load the structure file + public key, RSA-encrypt the AES session key, open the WebSocket.
-2. **WebSocket authentication (`start_listening()` / `_websocket_event()`)**: key exchange → `getkey2` → token auth or token acquisition → enable updates.
-3. **Operation**: receive loop, keepalive (30 s), token refresh, encrypted/secured commands.
-4. **Supervision (`run()`)**: reconnect/backoff, escalation on auth errors.
+1. **HTTP bootstrap (`open()`)**: check reachability, fetch the public key, RSA-encrypt the AES session key. No credentials and no structure file over HTTP.
+2. **Structure load (`open()`)**: a short WebSocket session logs in and loads `data/LoxAPP3.json` over the WebSocket, then closes.
+3. **WebSocket authentication (`start_listening()` / `_websocket_event()`)**: open the WebSocket, key exchange → `getkey2` → token auth or token acquisition → enable updates.
+4. **Operation**: receive loop, keepalive (30 s), token refresh, encrypted/secured commands.
+5. **Supervision (`run()`)**: reconnect/backoff, escalation on auth errors.
 
 ## Phase 0 – Preparation (constructor)
 
@@ -22,13 +23,22 @@ With bounded exponential backoff (`_get_with_retry`, 5 attempts):
 
 1. `GET /jdev/cfg/apiKey` → version, SNR, `local`.
    - If `local == false`, adjust the URL via Cloud-DNS redirect (`_apply_url`).
-2. `GET /data/LoxAPP3.json` → structure file into `structure_file`.
-3. `GET /jdev/sys/getPublicKey` → certificate → RSA public key. The key is checked against the pin `public_key_pin` (`sha256:` + SHA-256 of the DER-encoded key): the first key seen is pinned (trust on first use) and saved with the token; a different key later raises `LoxonePublicKeyMismatchError`.
-4. Build the session key: encrypt the payload `"{aes_key_hex}:{iv_hex}"` with RSA PKCS#1 v1.5, Base64 → `_session_key`.
-5. Generate the salt (`_generate_salt`).
+2. `GET /jdev/sys/getPublicKey` → certificate → RSA public key. The key is checked against the pin `public_key_pin` (`sha256:` + SHA-256 of the DER-encoded key): the first key seen is pinned (trust on first use) and saved with the token; a different key later raises `LoxonePublicKeyMismatchError`.
+3. Build the session key: encrypt the payload `"{aes_key_hex}:{iv_hex}"` with RSA PKCS#1 v1.5, Base64 → `_session_key`.
+4. Generate the salt (`_generate_salt`).
 
-## Phase 2 – Open WebSocket
+The Integration calls `open(session, connect_websocket=False)` (`coordinator.py`). `open()` then continues with Phase 2a and stops before the listening WebSocket.
 
+## Phase 2a – Structure load over WebSocket (`_load_structure_via_session()`)
+
+- A short WebSocket session runs the normal login (Phase 3) in bootstrap mode.
+- After login, `data/LoxAPP3.json` is requested over the WebSocket (`STRUCTURE_FILE_TIMEOUT`, 60 s) and parsed into `structure_file`. The file is not fetched over HTTP, and login data is not sent in plain text.
+- The session is closed without reporting "connected". The file is marked fresh (`_structure_fresh`), so the next listening session skips the download.
+- A rejected stored token ends the first session with `LoxoneTokenError` after the token is dropped; one more session then logs in with the password.
+
+## Phase 2b – Open listening WebSocket
+
+- `start_listening()` opens the WebSocket right before its key exchange. The Miniserver closes a WebSocket that is not authenticated within a few seconds (JoDehli/PyLoxone#527).
 - URL `ws(s)://{host}/ws/rfc6455` (`build_loxone_url`), subprotocol `remotecontrol`.
 - `ping_interval=None` (the Loxone keepalive is the liveness channel).
 
@@ -82,15 +92,21 @@ sequenceDiagram
     opt not local
         C->>C: adjust URL via Cloud-DNS redirect
     end
-    C->>HTTP: GET /data/LoxAPP3.json
-    HTTP-->>C: structure file
     C->>HTTP: GET /jdev/sys/getPublicKey
     HTTP-->>C: certificate → RSA public key
     C->>C: check public key against pin (TOFU)
     C->>C: encrypt AES key:iv with RSA
     C->>C: generate salt
 
-    note over C,WS: Phase 2 – WebSocket
+    note over C,WS: Phase 2a – Structure load (short session, open())
+    C->>WS: ws(s)://host/ws/rfc6455 (remotecontrol)
+    C->>WS: keyexchange, getkey2, authwithtoken / gettoken (Phase 3)
+    WS-->>C: logged in
+    C->>WS: data/LoxAPP3.json
+    WS-->>C: structure file
+    C->>WS: close (no "connected")
+
+    note over C,WS: Phase 2b – Listening WebSocket (start_listening())
     C->>WS: ws(s)://host/ws/rfc6455 (remotecontrol)
     WS-->>C: connection open
 
