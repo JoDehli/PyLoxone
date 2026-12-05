@@ -596,6 +596,32 @@
   {
     "attributes": {
       "category": "Comfort",
+      "device_type": "ValueSelector",
+      "friendly_name": "Up-Down Value",
+      "max": 100,
+      "min": 0,
+      "mode": "auto",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec701-0002-4a7b-9c3d-1a2b3c4d5e62",
+      "step": 1,
+      "uuid": "5e1ec701-0001-4a7b-9c3d-1a2b3c4d5e61"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec701-0001-4a7b-9c3d-1a2b3c4d5e61",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.parlour_up_down_value",
+    "original_name": "Up-Down Value",
+    "unique_id": "5e1ec701-0001-4a7b-9c3d-1a2b3c4d5e61"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "device_type": "Slider",
       "friendly_name": "Brightness Slider",
       "max": 100.0,

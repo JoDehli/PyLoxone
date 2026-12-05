@@ -133,6 +133,26 @@
     }
   },
   "controls": {
+    "5e1ec701-0001-4a7b-9c3d-1a2b3c4d5e61": {
+      "name": "Up-Down Value",
+      "type": "ValueSelector",
+      "uuidAction": "5e1ec701-0001-4a7b-9c3d-1a2b3c4d5e61",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0169-96d6-ffff-f72746361743000105",
+      "details": {
+        "format": "%.0f"
+      },
+      "states": {
+        "value": "5e1ec701-0002-4a7b-9c3d-1a2b3c4d5e62",
+        "active": "5e1ec701-0003-4a7b-9c3d-1a2b3c4d5e63",
+        "min": "5e1ec701-0004-4a7b-9c3d-1a2b3c4d5e64",
+        "max": "5e1ec701-0005-4a7b-9c3d-1a2b3c4d5e65",
+        "step": "5e1ec701-0006-4a7b-9c3d-1a2b3c4d5e66"
+      },
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false
+    },
     "63746c3a-0109-96d7-ffff-572617475726000009": {
       "name": "Temperature Parlour",
       "type": "InfoOnlyAnalog",
