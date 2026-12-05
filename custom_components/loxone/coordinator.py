@@ -19,6 +19,25 @@ _LOGGER = logging.getLogger(__name__)
 # list of tokens.
 CLIENT_INFO = "Home Assistant"
 
+# Websocket close code the Miniserver sends right after opening the socket
+# while this user is blocked after too many failed logins. The block is
+# temporary: the stored token is still valid and must be kept.
+USER_BLOCKED_CLOSE_CODE = 4003
+# Seconds to wait before the next connection attempt after such a block.
+# Attempts during the block can extend it, so this is deliberately long.
+USER_BLOCK_RETRY_DELAY = 600
+
+
+def is_user_blocked(err: BaseException) -> bool:
+    """True if ``err`` was raised for a 4003 close (temporary user block).
+
+    pyloxone-api raises ``LoxoneUnauthorisedError`` ``from`` the websocket
+    ``ConnectionClosed``, so the close code is read from the cause.
+    """
+    rcvd = getattr(err.__cause__, "rcvd", None)
+    return getattr(rcvd, "code", None) == USER_BLOCKED_CLOSE_CODE
+
+
 # The token itself. ``binding``, ``public_key_pin`` and ``client_uuid``
 # describe the Miniserver and this client, not the token: they must survive
 # a token reset. The library reads the pin and the uuid only for a matching
