@@ -23,19 +23,38 @@ CLIENT_INFO = "Home Assistant"
 # while this user is blocked after too many failed logins. The block is
 # temporary: the stored token is still valid and must be kept.
 USER_BLOCKED_CLOSE_CODE = 4003
-# Seconds to wait before the next connection attempt after such a block.
-# Attempts during the block can extend it, so this is deliberately long.
+# Websocket close code for a user that the Miniserver has disabled. Retrying
+# cannot succeed until an administrator enables the user again.
+USER_DISABLED_CLOSE_CODE = 4006
+# Seconds to wait before the first retry after a block. Attempts during the
+# block can extend it, so the delay doubles with every consecutive block up
+# to USER_BLOCK_RETRY_MAX_DELAY (10, 20, 40, then 60 min).
 USER_BLOCK_RETRY_DELAY = 600
+USER_BLOCK_RETRY_MAX_DELAY = 3600
 
 
-def is_user_blocked(err: BaseException) -> bool:
-    """True if ``err`` was raised for a 4003 close (temporary user block).
+def user_block_retry_delay(attempt: int) -> int:
+    """Seconds to wait after the ``attempt``-th consecutive block (0-based)."""
+    return min(USER_BLOCK_RETRY_DELAY * 2 ** min(attempt, 16), USER_BLOCK_RETRY_MAX_DELAY)
+
+
+def _close_code(err: BaseException) -> int | None:
+    """Websocket close code behind ``err``, if the library raised it for one.
 
     pyloxone-api raises ``LoxoneUnauthorisedError`` ``from`` the websocket
     ``ConnectionClosed``, so the close code is read from the cause.
     """
-    rcvd = getattr(err.__cause__, "rcvd", None)
-    return getattr(rcvd, "code", None) == USER_BLOCKED_CLOSE_CODE
+    return getattr(getattr(err.__cause__, "rcvd", None), "code", None)
+
+
+def is_user_blocked(err: BaseException) -> bool:
+    """True if ``err`` was raised for a 4003 close (temporary user block)."""
+    return _close_code(err) == USER_BLOCKED_CLOSE_CODE
+
+
+def is_user_disabled(err: BaseException) -> bool:
+    """True if ``err`` was raised for a 4006 close (user disabled)."""
+    return _close_code(err) == USER_DISABLED_CLOSE_CODE
 
 
 # The token itself. ``binding``, ``public_key_pin`` and ``client_uuid``
