@@ -71,7 +71,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 |---|---|---|---|
 | `Alarm` | `controls/alarm_media.py` → `alarm_control_panel.py` | implemented | |
 | `AudioZoneV2` | `controls/alarm_media.py` → `media_player.py` | partial | Transport only (play, pause, next, previous, volume, step; stop maps to pause). Missing: `tts`, favorites, presence/bluetooth, availability from `serverState`. Zones with `volumeModes: 2` get wrong absolute-volume commands |
-| `Intercom` | `switch.py` | partial | V1 sub-controls as switches only. The doorbell (`bell` state) and `answer` are not visible; `securedDetails` unused |
+| `Intercom` | `controls/intercoms.py` → `switch.py` | partial | V1 sub-controls as switches only. The doorbell (`bell` state) and `answer` are not visible; `securedDetails` unused |
 | `IntercomV2` (Gen 2) | `intercom/` → `binary_sensor.py`, `switch.py`, `button`, `sensor`, `text` | partial | No camera or two-way audio. Intercoms of a trust member and custom devices are skipped. Secured Intercoms and outputs get no entities. The output buttons send `pulse`, which is not documented for Intercom subcontrols, and are untested on hardware |
 
 ## Timers, central objects and other blocks

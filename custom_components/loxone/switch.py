@@ -21,8 +21,7 @@ from homeassistant.const import Platform
 from . import LoxoneEntity
 from .const import SENDDOMAIN
 from .controls import SetupContext, build_control_entities
-from .helpers import (add_room_and_cat_to_value_values, get_all,
-                      get_or_create_device)
+from .helpers import (get_or_create_device)
 from .intercom.entities import intercom_switches
 from .miniserver import get_miniserver_from_hass
 from .wallbox2 import build_switches
@@ -50,26 +49,6 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    for switch_entity in get_all(loxconfig, ["Intercom"]):
-        switch_entity = add_room_and_cat_to_value_values(loxconfig, switch_entity)
-
-        if switch_entity["type"] == "Intercom":
-            if "subControls" in switch_entity:
-                for sub_name in switch_entity["subControls"]:
-                    subcontol = switch_entity["subControls"][sub_name]
-
-                    _ = subcontol
-                    _ = add_room_and_cat_to_value_values(loxconfig, _)
-                    _.update(
-                        {
-                            "name": "{} - {}".format(
-                                switch_entity["name"], subcontol["name"]
-                            )
-                        }
-                    )
-
-                    new_switch = LoxoneIntercomSubControl(**_)
-                    entities.append(new_switch)
     entities.extend(build_switches(loxconfig))
     # #466: Intercom Gen 2 bell mute.
     try:
