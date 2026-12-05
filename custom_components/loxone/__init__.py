@@ -39,7 +39,8 @@ from .const import (ATTR_AREA_CREATE, ATTR_CODE, ATTR_COMMAND, ATTR_DEVICE,
                     DEFAULT_IRC_SETPOINT_MODE, DEFAULT_PORT, DEFAULT_VERIFY_SSL,
                     DOMAIN, DOMAIN_DEVICES, ERROR_VALUE, EVENT, LOXONE_PLATFORMS,
                     SECUREDSENDDOMAIN, SENDDOMAIN, SERVICE_REFRESH_TOKEN, cfmt)
-from .coordinator import LoxoneCoordinator, clear_stored_token
+from .coordinator import (USER_BLOCK_RETRY_DELAY, LoxoneCoordinator,
+                          clear_stored_token, is_user_blocked)
 from .issues import (create_public_key_issue, create_remote_connect_issue,
                      delete_all_issues, delete_public_key_issue,
                      delete_remote_connect_issue, update_https_issues)
@@ -674,6 +675,18 @@ async def async_setup_entry(hass, config_entry):
             LoxoneUnauthorisedError,
             LoxoneAuthEscalatedError,
         ) as e:
+            if is_user_blocked(e):
+                # Temporary block after failed logins (4003): the token and
+                # the password are still right. Keep them and try again
+                # after a delay instead of asking for credentials.
+                _LOGGER.warning(
+                    "Loxone user is blocked after too many failed login "
+                    "attempts (close code 4003). Keeping the stored token; "
+                    "retrying in %d seconds.",
+                    USER_BLOCK_RETRY_DELAY,
+                )
+                _schedule_reload(USER_BLOCK_RETRY_DELAY)
+                return
             # Hard credential rejection (401/4003 in an auth response)
             # or a token refresh that failed TOKEN_REFRESH_MAX_FAILURES
             # times in a row. Both mean: the cached state is unusable —
