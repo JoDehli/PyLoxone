@@ -1337,6 +1337,28 @@
   },
   {
     "attributes": {
+      "device_type": "WindowMonitor",
+      "friendly_name": "Second Window Monitor Open",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_class": "measurement",
+      "state_uuid": "5e1ec704-0007-4a7b-9c3d-1a2b3c4d5ea7",
+      "uuid": "5e1ec704-0005-4a7b-9c3d-1a2b3c4d5ea5"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0005-4a7b-9c3d-1a2b3c4d5ea5",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_second_window_monitor_open",
+    "original_name": "Open",
+    "unique_id": "5e1ec704-0007-4a7b-9c3d-1a2b3c4d5ea7"
+  },
+  {
+    "attributes": {
       "category": "Comfort",
       "device_class": "TextState",
       "device_type": "TextState",

@@ -1321,6 +1321,30 @@
         "blue": "1d6c95a2-00b6-e47a-ffff0d3a09848c7c",
         "color": "1d6c95a2-00b6-e47c-ffff0d3a09848c7c"
       }
+    },
+    "5e1ec704-0005-4a7b-9c3d-1a2b3c4d5ea5": {
+      "name": "Second Window Monitor",
+      "type": "WindowMonitor",
+      "uuidAction": "5e1ec704-0005-4a7b-9c3d-1a2b3c4d5ea5",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0169-96d6-ffff-f72746361743000105",
+      "details": {
+        "windows": [
+          {
+            "uuid": "5e1ec704-0002-4a7b-9c3d-1a2b3c4d5e92",
+            "name": "Test Window",
+            "installPlace": "Window",
+            "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001"
+          }
+        ]
+      },
+      "states": {
+        "windowStates": "5e1ec704-0006-4a7b-9c3d-1a2b3c4d5ea6",
+        "numOpen": "5e1ec704-0007-4a7b-9c3d-1a2b3c4d5ea7"
+      },
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false
     }
   }
 }
