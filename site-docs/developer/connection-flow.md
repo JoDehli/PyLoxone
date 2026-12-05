@@ -74,7 +74,8 @@ Completion: `_authenticated_event.set()`, token-change callback, `jdev/sps/enabl
 
 ## Flow diagram
 
-![Sequence diagram of the connection flow](connection-flow-diagram.svg)
+![Sequence diagram of the connection flow](connection-flow-light.svg#only-light)
+![Sequence diagram of the connection flow](connection-flow-dark.svg#only-dark)
 
 The diagram is rendered from the Mermaid source in `docs/CONNECTION_FLOW.md` during the docs build (`.github/workflows/docs.yaml`).
 
