@@ -50,14 +50,10 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    for switch_entity in get_all(loxconfig, ["TimedSwitch", "Intercom", "IRoomControllerV2", "LightControllerV2"]):
+    for switch_entity in get_all(loxconfig, ["Intercom", "IRoomControllerV2", "LightControllerV2"]):
         switch_entity = add_room_and_cat_to_value_values(loxconfig, switch_entity)
 
-        if switch_entity["type"] == "TimedSwitch":
-            new_switch = LoxoneTimedSwitch(**switch_entity)
-            entities.append(new_switch)
-
-        elif switch_entity["type"] == "Intercom":
+        if switch_entity["type"] == "Intercom":
             if "subControls" in switch_entity:
                 for sub_name in switch_entity["subControls"]:
                     subcontol = switch_entity["subControls"][sub_name]

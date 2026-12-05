@@ -17,8 +17,7 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 from homeassistant.const import Platform
 from . import LoxoneEntity
 from .controls import SetupContext, build_control_entities
-from .helpers import (add_room_and_cat_to_value_values, get_all,
-                      get_or_create_device)
+from .helpers import (get_or_create_device)
 from .intercom.entities import intercom_binary_sensors
 from .load_manager import build_binary_sensors as load_manager_binary_sensors
 from .miniserver import get_miniserver_from_hass

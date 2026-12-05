@@ -53,6 +53,12 @@ def _switch(control: dict, ctx: SetupContext) -> list:
     return [LoxoneSwitch(**control)]
 
 
+def _timed_switch(control: dict, ctx: SetupContext) -> list:
+    from ..switch import LoxoneTimedSwitch
+
+    return [LoxoneTimedSwitch(**control)]
+
+
 def _button(control: dict, ctx: SetupContext) -> list:
     from ..button import LoxoneButton
 
@@ -73,6 +79,7 @@ CONTROLS = (
     ControlDef(types=("TextInput",), platform=Platform.SENSOR, factory=_text_sensor),
     ControlDef(types=("TextInput",), platform=Platform.TEXT, factory=_text),
     ControlDef(types=("Switch",), platform=Platform.SWITCH, factory=_switch),
+    ControlDef(types=("TimedSwitch",), platform=Platform.SWITCH, factory=_timed_switch),
     ControlDef(types=("Pushbutton",), platform=Platform.BUTTON, factory=_button),
     ControlDef(types=("Slider", "ValueSelector"), platform=Platform.NUMBER, factory=_number),
 )
