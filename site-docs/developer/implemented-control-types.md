@@ -34,7 +34,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Slider` | `controls/basic.py` → `number.py` | implemented | States `error`, `jLocked` not used |
 | `ValueSelector` | `controls/basic.py` → `number.py` | implemented | States `increaseOnly`, `jLocked` not used |
 | `TextInput` | `controls/basic.py` → `sensor.py`, `text.py` | implemented | `jLocked` and limits not used |
-| `Radio` | `select.py` | implemented | `jLocked` is decoded and a locked block rejects selections. Commands `next` / `prev` missing |
+| `Radio` | `controls/radio.py` → `select.py` | implemented | `jLocked` is decoded and a locked block rejects selections. Commands `next` / `prev` missing |
 
 ## Sensors
 
