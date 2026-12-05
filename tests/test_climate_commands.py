@@ -423,6 +423,13 @@ def test_temporary_temperature_starts_override_for_duration(fixed_now, operating
     assert sent == [f"override/3/{_until(1.5)}/23.5"]
 
 
+def test_temporary_temperature_accepts_24_hours(fixed_now):
+    sent: list = []
+    rc = _service_rc(sent, OperatingMode.AUTO_HEAT)
+    rc.set_temporary_temperature(22.0, timedelta(hours=24))
+    assert sent == [f"override/3/{_until(24)}/22.0"]
+
+
 def test_temporary_temperature_defaults_to_configured_length(fixed_now):
     sent: list = []
     rc = _service_rc(sent, OperatingMode.AUTO_HEAT, hours=2)
@@ -457,7 +464,12 @@ def test_temporary_temperature_needs_an_automatic_mode(operating_mode):
 
 @pytest.mark.parametrize(
     ("temperature", "duration"),
-    [(4.5, timedelta(hours=1)), (40.5, timedelta(hours=1)), (22.0, timedelta(seconds=30))],
+    [
+        (4.5, timedelta(hours=1)),
+        (40.5, timedelta(hours=1)),
+        (22.0, timedelta(seconds=30)),
+        (22.0, timedelta(hours=24, minutes=1)),
+    ],
 )
 def test_temporary_temperature_rejects_invalid_values(temperature, duration):
     sent: list = []

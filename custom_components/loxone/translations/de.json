@@ -219,7 +219,7 @@
         },
         "duration": {
           "name": "Dauer",
-          "description": "Wie lange die Temperatur gehalten wird (mindestens eine Minute). Standard ist die Integrationsoption „Raumregler: Dauer der manuellen Übersteuerung in Stunden“."
+          "description": "Wie lange die Temperatur gehalten wird (mindestens eine Minute, höchstens 24 Stunden). Standard ist die Integrationsoption „Raumregler: Dauer der manuellen Übersteuerung in Stunden“."
         }
       }
     }

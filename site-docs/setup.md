@@ -71,7 +71,7 @@ data:
   duration: "01:30:00"  # optional, default: the override length option above
 ```
 
-The room controller must be in an automatic operating mode; in a manual mode or when it is off there is no schedule to return to, and the call fails. The duration must be at least one minute.
+The room controller must be in an automatic operating mode; in a manual mode or when it is off there is no schedule to return to, and the call fails. The duration must be between one minute and 24 hours.
 
 ## Mood scenes
 

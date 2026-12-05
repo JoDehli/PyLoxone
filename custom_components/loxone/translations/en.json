@@ -229,7 +229,7 @@
         },
         "duration": {
           "name": "Duration",
-          "description": "How long the temperature is held (at least one minute). Defaults to the integration option \"Room controller: manual override length in hours\"."
+          "description": "How long the temperature is held (at least one minute, at most 24 hours). Defaults to the integration option \"Room controller: manual override length in hours\"."
         }
       }
     }

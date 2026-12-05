@@ -210,6 +210,8 @@ ATTR_TEMPERATURE = "temperature"
 ATTR_DURATION = "duration"
 # The Miniserver counts ``until`` in whole seconds; shorter overrides make no sense.
 MIN_OVERRIDE_DURATION = timedelta(minutes=1)
+# Longer holds are refused: the service is meant for short, deliberate overrides.
+MAX_OVERRIDE_DURATION = timedelta(hours=24)
 
 SET_TEMPORARY_TEMPERATURE_SCHEMA = {
     vol.Required(ATTR_TEMPERATURE): vol.Coerce(float),
@@ -827,6 +829,8 @@ class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
             )
         if duration is not None and duration < MIN_OVERRIDE_DURATION:
             raise ServiceValidationError("Duration must be at least one minute")
+        if duration is not None and duration > MAX_OVERRIDE_DURATION:
+            raise ServiceValidationError("Duration must be at most 24 hours")
         hours = duration.total_seconds() / 3600 if duration is not None else None
         self.hass.bus.fire(
             SENDDOMAIN,
