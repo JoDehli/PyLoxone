@@ -18,7 +18,7 @@ from homeassistant.const import Platform
 from . import LoxoneEntity
 from .const import SENDDOMAIN
 from .controls import SetupContext, build_control_entities
-from .helpers import (add_room_and_cat_to_value_values, get_all, get_or_create_device,
+from .helpers import (get_or_create_device,
                       parse_control_lock)
 from .miniserver import get_miniserver_from_hass
 from .wallbox2 import build_selects

@@ -17,8 +17,7 @@ from . import LoxoneEntity
 from .const import SENDDOMAIN
 from homeassistant.const import Platform
 from .controls import SetupContext, build_control_entities
-from .helpers import (add_room_and_cat_to_value_values, get_all,
-                      get_or_create_device)
+from .helpers import (get_or_create_device)
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)

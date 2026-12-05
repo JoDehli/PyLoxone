@@ -27,8 +27,7 @@ from .const import (SENDDOMAIN, SERVICE_DISABLE_SUN_AUTOMATION,
                     SERVICE_WINDOW_SLIGHTLY_OPEN, SUPPORT_QUICK_SHADE,
                     SUPPORT_SLIGHTLY_OPEN, SUPPORT_SUN_AUTOMATION)
 from .controls import SetupContext, build_control_entities
-from .helpers import (add_room_and_cat_to_value_values, get_all,
-                      get_or_create_device, map_range)
+from .helpers import (get_or_create_device, map_range)
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)

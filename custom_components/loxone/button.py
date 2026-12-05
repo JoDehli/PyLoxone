@@ -21,7 +21,6 @@ from homeassistant.const import Platform
 from . import LoxoneEntity
 from .const import DOMAIN, SENDDOMAIN
 from .controls import SetupContext, build_control_entities
-from .helpers import add_room_and_cat_to_value_values, get_all
 from .intercom.entities import intercom_buttons
 from .miniserver import get_miniserver_from_hass
 
