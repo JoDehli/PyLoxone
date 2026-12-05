@@ -303,7 +303,7 @@ class LoxoneWallbox2Number(LoxoneWallbox2Entity, NumberEntity):
         super().__init__(**kwargs)
         details = kwargs.get("details") or {}
         low, high = float(details["min"]), float(details["max"])
-        if not (math.isfinite(low) and math.isfinite(high)) or not 0 < low <= high:
+        if not (math.isfinite(low) and math.isfinite(high)) or not 0 <= low <= high:
             raise ValueError(f"invalid wallbox power range {low}..{high}")
         self._attr_native_min_value = low
         self._attr_native_max_value = high

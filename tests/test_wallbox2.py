@@ -308,8 +308,15 @@ def test_number_ignores_non_finite_values():
     assert _commands(sent) == []
 
 
+def test_number_accepts_zero_minimum():
+    # Some installs use min = 0 kW (charge only from PV surplus, see issue #596).
+    number = build_numbers(_loxconfig(_control(details={"min": 0.0, "max": 3.7})))[0]
+    assert number.native_min_value == 0.0
+    assert number.native_max_value == 3.7
+
+
 def test_number_not_created_without_valid_range():
-    for details in ({}, {"min": 1.4}, {"min": 0, "max": 11}, {"min": 12, "max": 11},
+    for details in ({}, {"min": 1.4}, {"min": -1, "max": 11}, {"min": 12, "max": 11},
                     {"min": "x", "max": 11}, {"min": None, "max": 11}):
         cfg = _loxconfig(_control(details=details))
         assert build_numbers(cfg) == [], details
