@@ -248,37 +248,6 @@ async def async_setup_entry(
     # Loxone Config arrive as InfoOnlyText (state "text", like TextInput).
     # #529 (TextState) and text memory flags (InfoOnlyText): see controls/basic.py.
 
-    for sensor in get_all(loxconfig, "Meter"):
-        _LOGGER.debug("Found Meter: %s", sensor)
-        sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
-        device_info = LoxoneMeterSensor.create_device_info_from_sensor(sensor)
-
-        for state_key, name_suffix, format_key in [
-            ("actual", "Actual", "actualFormat"),
-            ("total", "Total", "totalFormat"),
-            # Spec (Structure File, Meter): "totalFormatNeg" - unavailable for
-            # unidirectional meters, "available since 13.01". Fall back to
-            # "totalFormat" for structures where the detail is missing.
-            ("totalNeg", "Total Neg", "totalFormatNeg"),
-            ("storage", "Level", "storageFormat"),
-        ]:
-            if state_key in sensor["states"]:
-                subsensor = {
-                    "device_info": device_info,
-                    "parent_id": sensor["uuidAction"],
-                    "uuidAction": sensor["states"][state_key],
-                    "type": "analog",
-                    "room": sensor.get("room", ""),
-                    "cat": sensor.get("cat", ""),
-                    "name": f"{sensor['name']} {name_suffix}",
-                    "details": {"format": sensor["details"].get(
-                        format_key, sensor["details"].get("totalFormat"))
-                    },
-                    "async_add_devices": async_add_entities,
-                    "config_entry": config_entry,
-                }
-                entities.append(LoxoneMeterSensor(**subsensor))
-
     # Climate controller demand sensors
     for ctrl_type in ("ClimateController", "ClimateControllerUS"):
         for ctrl in get_all(loxconfig, ctrl_type):
