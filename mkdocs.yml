@@ -49,6 +49,7 @@ nav:
       - pyloxone-api: developer/pyloxone-api.md
       - Connection flow: developer/connection-flow.md
       - Implemented control types: developer/implemented-control-types.md
+      - Adding a control type: developer/adding-a-control-type.md
 
 markdown_extensions:
   - tables

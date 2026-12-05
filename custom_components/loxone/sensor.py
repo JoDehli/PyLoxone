@@ -32,16 +32,13 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 from homeassistant.util import dt as dt_util
 
+from homeassistant.const import Platform
 from .const import CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, THROTTLE_KEEP_ALIVE_TIME
-from .helpers import (add_room_and_cat_to_value_values, clean_unit, get_all, get_datetime_from_loxone, get_device,
+from .controls import SetupContext, build_control_entities
+from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
                       get_or_create_device)
-from .intercom.entities import intercom_sensors
-from .load_manager import build_sensors as load_manager_sensors
 from .miniserver import get_miniserver_from_hass
 from custom_components.loxone import LoxoneEntity, miniserver
-from .window_monitor import (LoxoneWindowPositionSensor,
-                             window_contacts, window_monitor_controls,
-                             window_monitor_count_sensors)
 
 NEW_SENSOR = "sensors"
 
@@ -242,95 +239,11 @@ async def async_setup_entry(
     if "softwareVersion" in loxconfig:
         entities.append(LoxoneVersionSensor(miniserver.serial, loxconfig["softwareVersion"], miniserver))
 
-    for sensor in get_all(loxconfig, "InfoOnlyAnalog"):
-        sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
-        sensor.update({"type": "analog"})
-        entities.append(LoxoneSensor(**sensor))
-
-    for sensor in get_all(loxconfig, "TextInput"):
-        sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
-        entities.append(LoxoneTextSensor(**sensor))
-
     # #529: text memory flags and other text values with "Use" ticked in
     # Loxone Config arrive as InfoOnlyText (state "text", like TextInput).
-    for sensor in get_all(loxconfig, "InfoOnlyText"):
-        sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
-        entities.append(LoxoneTextSensor(**sensor))
+    # #529 (TextState) and text memory flags (InfoOnlyText): see controls/basic.py.
 
-    # #529: the "Status" block (TextState) - read-only text with icon/colour.
-    for sensor in get_all(loxconfig, "TextState"):
-        sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
-        entities.append(LoxoneTextStateSensor(**sensor))
-
-    for sensor in get_all(loxconfig, "Meter"):
-        _LOGGER.debug("Found Meter: %s", sensor)
-        sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
-        device_info = LoxoneMeterSensor.create_device_info_from_sensor(sensor)
-
-        for state_key, name_suffix, format_key in [
-            ("actual", "Actual", "actualFormat"),
-            ("total", "Total", "totalFormat"),
-            # Spec (Structure File, Meter): "totalFormatNeg" - unavailable for
-            # unidirectional meters, "available since 13.01". Fall back to
-            # "totalFormat" for structures where the detail is missing.
-            ("totalNeg", "Total Neg", "totalFormatNeg"),
-            ("storage", "Level", "storageFormat"),
-        ]:
-            if state_key in sensor["states"]:
-                subsensor = {
-                    "device_info": device_info,
-                    "parent_id": sensor["uuidAction"],
-                    "uuidAction": sensor["states"][state_key],
-                    "type": "analog",
-                    "room": sensor.get("room", ""),
-                    "cat": sensor.get("cat", ""),
-                    "name": f"{sensor['name']} {name_suffix}",
-                    "details": {"format": sensor["details"].get(
-                        format_key, sensor["details"].get("totalFormat"))
-                    },
-                    "async_add_devices": async_add_entities,
-                    "config_entry": config_entry,
-                }
-                entities.append(LoxoneMeterSensor(**subsensor))
-
-    # Climate controller demand sensors
-    for ctrl_type in ("ClimateController", "ClimateControllerUS"):
-        for ctrl in get_all(loxconfig, ctrl_type):
-            ctrl = add_room_and_cat_to_value_values(loxconfig, ctrl)
-            ctrl_kwargs = {**ctrl, "type": "climate_controller", "hass": hass}
-            entities.append(LoxoneClimateController(**ctrl_kwargs))
-
-    # IRoomControllerV2 sub-sensors: override reason + comfort temperatures
-    for irc in get_all(loxconfig, "IRoomControllerV2"):
-        irc = add_room_and_cat_to_value_values(loxconfig, irc)
-        states = irc.get("states", {})
-        device_info = get_or_create_device(
-            irc["uuidAction"], irc["name"], "RoomControllerV2", irc.get("room", "")
-        )
-
-        if "overrideReason" in states:
-            entities.append(LoxoneRoomControllerOverrideSensor(
-                name=f"{irc['name']} Override Reason",
-                uuid=states["overrideReason"],
-                device_info=device_info,
-                parent_uuid=irc["uuidAction"],
-            ))
-
-        if "comfortTemperature" in states:
-            entities.append(LoxoneRoomControllerTemperatureSensor(
-                name=f"{irc['name']} Comfort Temperature",
-                uuid=states["comfortTemperature"],
-                device_info=device_info,
-                parent_uuid=irc["uuidAction"],
-            ))
-
-        if "comfortTemperatureCool" in states:
-            entities.append(LoxoneRoomControllerTemperatureSensor(
-                name=f"{irc['name']} Comfort Temperature Cool",
-                uuid=states["comfortTemperatureCool"],
-                device_info=device_info,
-                parent_uuid=irc["uuidAction"],
-            ))
+    # Climate controller demand sensors: see controls/hvac.py.
 
     if "globalStates" in loxconfig:
         global_states = loxconfig.get("globalStates")
@@ -340,24 +253,11 @@ async def async_setup_entry(
     for key in messageCenter.keys():
         sensor = messageCenter.get(key)
         entities.append(LoxoneMessageCenterSensor(miniserver, **sensor))
-    # #524: WindowMonitor — a three-way position sensor per contact and the
-    # monitor's counters (the window/lock binary sensors live on the
-    # binary_sensor platform).
-    try:
-        entities.extend(LoxoneWindowPositionSensor(contact) for contact in window_contacts(loxconfig))
-        entities.extend(window_monitor_count_sensors(window_monitor_controls(loxconfig)))
-    except Exception:
-        _LOGGER.exception("Skipping WindowMonitor controls")
+    # #524 WindowMonitor sensors: see controls/window_monitor.py.
 
     # LoadManager: power values and the number of locked loads (the
     # per-load flags live on the binary_sensor platform).
-    entities.extend(load_manager_sensors(loxconfig))
 
-    # #466: Intercom Gen 2 device status and firmware.
-    try:
-        entities.extend(intercom_sensors(hass, config_entry))
-    except Exception:
-        _LOGGER.exception("Skipping IntercomV2 controls")
 
     @callback
     def async_add_sensors(_):
@@ -367,6 +267,12 @@ async def async_setup_entry(
         async_dispatcher_connect(hass, miniserver.async_signal_new_device(NEW_SENSOR), async_add_sensors)
     )
 
+    entities.extend(
+        build_control_entities(
+            Platform.SENSOR,
+            SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
+        )
+    )
     async_add_entities(entities, update_before_add=True)
 
 

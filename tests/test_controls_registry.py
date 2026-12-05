@@ -1,0 +1,128 @@
+"""The control registry is explicit, read-only and rejects duplicate types."""
+
+import types
+
+import pytest
+from homeassistant.const import Platform
+
+from custom_components.loxone.controls import INDEX, MODULES, build_index
+from custom_components.loxone.controls.base import ControlDef
+
+
+def _noop(control, ctx):
+    return []
+
+
+def _module(name, *definitions):
+    module = types.ModuleType(name)
+    module.CONTROLS = tuple(definitions)
+    return module
+
+
+def test_modules_are_listed_explicitly_and_indexed():
+    from custom_components.loxone.controls import alarm_media, basic, central, covers, dimmers, fans, hvac, intercom_v2, intercoms, lights, load_manager, meters, radio, wallbox2, window_monitor
+
+    assert MODULES == (alarm_media, basic, central, covers, dimmers, fans, hvac, intercom_v2, intercoms, lights, load_manager, meters, radio, wallbox2, window_monitor)
+    assert (Platform.BUTTON, "CentralLightController") in INDEX
+    assert (Platform.SENSOR, "CentralLightController") in INDEX
+
+
+def test_index_maps_platform_and_type_to_definition():
+    definition = ControlDef(types=("Foo", "Bar"), platform=Platform.SENSOR, factory=_noop)
+    index = build_index([_module("fake", definition)])
+
+    assert index[(Platform.SENSOR, "Foo")] is definition
+    assert index[(Platform.SENSOR, "Bar")] is definition
+    assert (Platform.BUTTON, "Foo") not in index
+
+
+def test_same_type_on_different_platforms_is_allowed():
+    sensor = ControlDef(types=("Foo",), platform=Platform.SENSOR, factory=_noop)
+    button = ControlDef(types=("Foo",), platform=Platform.BUTTON, factory=_noop)
+    index = build_index([_module("fake", sensor, button)])
+
+    assert index[(Platform.SENSOR, "Foo")] is sensor
+    assert index[(Platform.BUTTON, "Foo")] is button
+
+
+def test_duplicate_type_on_same_platform_raises():
+    first = ControlDef(types=("Foo",), platform=Platform.SENSOR, factory=_noop)
+    second = ControlDef(types=("Foo",), platform=Platform.SENSOR, factory=_noop)
+
+    with pytest.raises(ValueError, match="'Foo'"):
+        build_index([_module("a", first), _module("b", second)])
+
+
+def test_index_is_read_only():
+    index = build_index([])
+    with pytest.raises(TypeError):
+        index[(Platform.SENSOR, "Foo")] = None  # type: ignore[index]
+
+
+def test_control_def_is_frozen():
+    definition = ControlDef(types=("Foo",), platform=Platform.SENSOR, factory=_noop)
+    with pytest.raises(AttributeError):
+        definition.platform = Platform.BUTTON  # type: ignore[misc]
+
+
+def test_build_control_entities_uses_factory_on_copies(monkeypatch):
+    from homeassistant.const import Platform as Platform
+
+    from custom_components.loxone import controls
+
+    seen = []
+
+    def factory(control, ctx):
+        seen.append(control)
+        return [("entity", control["uuidAction"])]
+
+    definition = ControlDef(types=("Foo",), platform=Platform.SENSOR, factory=factory)
+    monkeypatch.setattr(controls, "INDEX", build_index([_module("fake", definition)]))
+
+    loxconfig = {
+        "rooms": {"r1": {"name": "Kitchen"}},
+        "cats": {},
+        "controls": {"u1": {"type": "Foo", "uuidAction": "u1", "room": "r1"}},
+    }
+
+    def ctx():
+        return controls.SetupContext(None, None, None, loxconfig, None)
+
+    entities = controls.build_control_entities(Platform.SENSOR, ctx())
+
+    assert entities == [("entity", "u1")]
+    assert seen[0]["room"] == "Kitchen"
+    assert loxconfig["controls"]["u1"]["room"] == "r1"  # original untouched
+    assert controls.build_control_entities(Platform.BUTTON, ctx()) == []
+
+
+def test_definition_without_factory_is_refused():
+    """A definition without a factory would create nothing and fail silently."""
+    definition = ControlDef(types=("Foo",), platform=Platform.SENSOR)
+    with pytest.raises(ValueError, match="no factory"):
+        build_index([_module("fake", definition)])
+
+
+def test_identity_creates_entities_once_and_skips_none(monkeypatch):
+    """Controls with the same identity share one set of entities; None skips."""
+    from custom_components.loxone import controls
+
+    calls = []
+
+    def factory(control, ctx):
+        calls.append(control["uuidAction"])
+        return [control["uuidAction"]]
+
+    def identity(control, ctx):
+        return {"a": "device-1", "b": "device-1", "c": None}[control["uuidAction"]]
+
+    definition = ControlDef(types=("Foo",), platform=Platform.SENSOR, factory=factory, identity=identity)
+    monkeypatch.setattr(controls, "INDEX", build_index([_module("fake", definition)]))
+    loxconfig = {"controls": {
+        "1": {"type": "Foo", "uuidAction": "a"},
+        "2": {"type": "Foo", "uuidAction": "b"},
+        "3": {"type": "Foo", "uuidAction": "c"},
+    }}
+    entities = controls.build_control_entities(Platform.SENSOR, controls.SetupContext(None, None, None, loxconfig, None))
+    assert entities == ["a"]
+    assert calls == ["a"]

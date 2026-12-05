@@ -133,6 +133,161 @@
     }
   },
   "controls": {
+    "5e1ec706-0001-4a7b-9c3d-1a2b3c4d5eb1": {
+      "name": "Climate Controller US",
+      "type": "ClimateControllerUS",
+      "uuidAction": "5e1ec706-0001-4a7b-9c3d-1a2b3c4d5eb1",
+      "room": "726f6f6d-0106-9617-ffff-4656e726f6f6000006",
+      "cat": "6361743a-0120-9657-ffff-7796361743a4000032",
+      "details": {
+        "connectedInputs": 1
+      },
+      "states": {
+        "active": "5e1ec706-0002-4a7b-9c3d-1a2b3c4d5eb2",
+        "command": "5e1ec706-0003-4a7b-9c3d-1a2b3c4d5eb3",
+        "temperatureOutdoor": "5e1ec706-0004-4a7b-9c3d-1a2b3c4d5eb4"
+      },
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false
+    },
+    "5e1ec705-0001-4a7b-9c3d-1a2b3c4d5ea1": {
+      "name": "Status Text",
+      "type": "TextState",
+      "uuidAction": "5e1ec705-0001-4a7b-9c3d-1a2b3c4d5ea1",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0169-96d6-ffff-f72746361743000105",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {},
+      "states": {
+        "textAndIcon": "5e1ec705-0002-4a7b-9c3d-1a2b3c4d5ea2",
+        "iconAndColor": "5e1ec705-0003-4a7b-9c3d-1a2b3c4d5ea3"
+      }
+    },
+    "5e1ec704-0001-4a7b-9c3d-1a2b3c4d5e91": {
+      "name": "Window Monitor",
+      "type": "WindowMonitor",
+      "uuidAction": "5e1ec704-0001-4a7b-9c3d-1a2b3c4d5e91",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0169-96d6-ffff-f72746361743000105",
+      "details": {
+        "windows": [
+          {
+            "uuid": "5e1ec704-0002-4a7b-9c3d-1a2b3c4d5e92",
+            "name": "Test Window",
+            "installPlace": "Window",
+            "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001"
+          }
+        ]
+      },
+      "states": {
+        "windowStates": "5e1ec704-0003-4a7b-9c3d-1a2b3c4d5e93"
+      },
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false
+    },
+    "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81": {
+      "name": "Load Manager",
+      "type": "LoadManager",
+      "uuidAction": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0169-96d6-ffff-f72746361743000105",
+      "details": {
+        "mode": 2,
+        "loads": [
+          {
+            "id": 0,
+            "name": "Car",
+            "power": 5.7,
+            "isAnalog": true,
+            "hasStatus": true
+          },
+          {
+            "id": 1,
+            "name": "Water heater",
+            "power": 3,
+            "isAnalog": false,
+            "hasStatus": true
+          }
+        ]
+      },
+      "states": {
+        "currentPower": "5e1ec703-0002-4a7b-9c3d-1a2b3c4d5e82",
+        "availablePower": "5e1ec703-0003-4a7b-9c3d-1a2b3c4d5e83",
+        "availablePowerPeak": "5e1ec703-0004-4a7b-9c3d-1a2b3c4d5e84",
+        "peakOverloadPower": "5e1ec703-0005-4a7b-9c3d-1a2b3c4d5e85",
+        "maxPower": "5e1ec703-0006-4a7b-9c3d-1a2b3c4d5e86",
+        "maxTp": "5e1ec703-0007-4a7b-9c3d-1a2b3c4d5e87",
+        "maxPowerExceeded": "5e1ec703-0008-4a7b-9c3d-1a2b3c4d5e88",
+        "lockedLoads": "5e1ec703-0009-4a7b-9c3d-1a2b3c4d5e89",
+        "statusLoads": "5e1ec703-0010-4a7b-9c3d-1a2b3c4d5e90",
+        "reducedLoads": "5e1ec703-0011-4a7b-9c3d-1a2b3c4d5e91"
+      },
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false
+    },
+    "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71": {
+      "name": "Wallbox",
+      "type": "Wallbox2",
+      "uuidAction": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0169-96d6-ffff-f72746361743000105",
+      "details": {
+        "min": 1.4,
+        "max": 11.0,
+        "modes": [
+          {
+            "id": 1,
+            "setByLogic": true
+          },
+          {
+            "id": 2,
+            "setByLogic": false
+          },
+          {
+            "id": 3,
+            "name": "Eco",
+            "setByLogic": false
+          }
+        ]
+      },
+      "states": {
+        "enabled": "5e1ec702-0002-4a7b-9c3d-1a2b3c4d5e72",
+        "connected": "5e1ec702-0003-4a7b-9c3d-1a2b3c4d5e73",
+        "active": "5e1ec702-0004-4a7b-9c3d-1a2b3c4d5e74",
+        "loadshed": "5e1ec702-0005-4a7b-9c3d-1a2b3c4d5e75",
+        "phaseSwitching": "5e1ec702-0006-4a7b-9c3d-1a2b3c4d5e76",
+        "mode": "5e1ec702-0007-4a7b-9c3d-1a2b3c4d5e77",
+        "limit": "5e1ec702-0008-4a7b-9c3d-1a2b3c4d5e78"
+      },
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false
+    },
+    "5e1ec701-0001-4a7b-9c3d-1a2b3c4d5e61": {
+      "name": "Up-Down Value",
+      "type": "ValueSelector",
+      "uuidAction": "5e1ec701-0001-4a7b-9c3d-1a2b3c4d5e61",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0169-96d6-ffff-f72746361743000105",
+      "details": {
+        "format": "%.0f"
+      },
+      "states": {
+        "value": "5e1ec701-0002-4a7b-9c3d-1a2b3c4d5e62",
+        "active": "5e1ec701-0003-4a7b-9c3d-1a2b3c4d5e63",
+        "min": "5e1ec701-0004-4a7b-9c3d-1a2b3c4d5e64",
+        "max": "5e1ec701-0005-4a7b-9c3d-1a2b3c4d5e65",
+        "step": "5e1ec701-0006-4a7b-9c3d-1a2b3c4d5e66"
+      },
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false
+    },
     "63746c3a-0109-96d7-ffff-572617475726000009": {
       "name": "Temperature Parlour",
       "type": "InfoOnlyAnalog",
@@ -1166,6 +1321,30 @@
         "blue": "1d6c95a2-00b6-e47a-ffff0d3a09848c7c",
         "color": "1d6c95a2-00b6-e47c-ffff0d3a09848c7c"
       }
+    },
+    "5e1ec704-0005-4a7b-9c3d-1a2b3c4d5ea5": {
+      "name": "Second Window Monitor",
+      "type": "WindowMonitor",
+      "uuidAction": "5e1ec704-0005-4a7b-9c3d-1a2b3c4d5ea5",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0169-96d6-ffff-f72746361743000105",
+      "details": {
+        "windows": [
+          {
+            "uuid": "5e1ec704-0002-4a7b-9c3d-1a2b3c4d5e92",
+            "name": "Test Window",
+            "installPlace": "Window",
+            "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001"
+          }
+        ]
+      },
+      "states": {
+        "windowStates": "5e1ec704-0006-4a7b-9c3d-1a2b3c4d5ea6",
+        "numOpen": "5e1ec704-0007-4a7b-9c3d-1a2b3c4d5ea7"
+      },
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false
     }
   }
 }
