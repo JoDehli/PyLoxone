@@ -17,7 +17,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `LightControllerV2` | `light`, `switch` | 🟡 Partial | Moods are exposed as light effects, plus master brightness. Sub-controls (dimmers, color pickers, switches) are created but **disabled by default**. Favorite and additional moods are not used. |
 | `Dimmer`, `EIBDimmer` | `light` | ✅ Supported | |
 | `ColorPickerV2` | `light` | 🟡 Partial | HSV and color temperature work as a sub-control. Sequences and favorites are missing. The old `ColorPicker` is not supported. |
-| `LightController` (V1) | – | ❌ Not supported | |
+| `LightController` (V1) | `select` | 🟡 Partial | Scenes are select options, named from the Miniserver. Only the scenes and their names; no `plus` / `minus`. No real instance to test with. |
 
 ## Blinds, windows and gates
 

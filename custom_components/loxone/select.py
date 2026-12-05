@@ -18,7 +18,7 @@ from homeassistant.const import Platform
 from . import LoxoneEntity
 from .const import SENDDOMAIN
 from .controls import SetupContext, build_control_entities
-from .helpers import (get_or_create_device,
+from .helpers import (get_all, get_or_create_device,
                       parse_control_lock)
 from .miniserver import get_miniserver_from_hass
 from .wallbox2 import build_selects
@@ -107,6 +107,7 @@ async def async_setup_entry(
     entities = []
 
     entities.extend(build_selects(loxconfig))
+    entities.extend(light_controller_v1_entities(loxconfig))
     entities.extend(
         build_control_entities(
             Platform.SELECT,
@@ -219,3 +220,117 @@ class LoxoneSelect(LoxoneEntity, SelectEntity):
             "platform": "loxone",
             "locked": self._locked,
         }
+
+
+# Light controller V1 (spec V17, "LightController"): scenes 0 to 9.
+# Scene 0 is "off" and scene 9 is "on" (all on). The other scenes are sent by number.
+LIGHT_CONTROLLER_V1_OFF = 0
+LIGHT_CONTROLLER_V1_ALL_ON = 9
+_V1_DEFAULT_LABELS = {LIGHT_CONTROLLER_V1_OFF: "Off", LIGHT_CONTROLLER_V1_ALL_ON: "All on"}
+
+
+def parse_scene_list(text: str) -> dict[int, str]:
+    """Scene names from the ``sceneList`` state, e.g. ``1="Dinner",2="TV"``.
+
+    Entries that do not look like ``number=name`` are skipped. Names containing
+    a comma cannot be told apart from the separator and are cut there.
+    """
+    scenes: dict[int, str] = {}
+    for part in text.split(","):
+        number, sep, name = part.replace('"', "").partition("=")
+        number = number.strip()
+        if sep and number.isdigit() and name.strip():
+            scenes[int(number)] = name.strip()
+    return scenes
+
+
+def light_controller_v1_labels(scenes: dict[int, str]) -> dict[int, str]:
+    """Option label per scene number (0 to 9), unique within the result."""
+    labels: dict[int, str] = {}
+    used: set[str] = set()
+    for number in range(LIGHT_CONTROLLER_V1_ALL_ON + 1):
+        label = scenes.get(number) or _V1_DEFAULT_LABELS.get(number, f"Scene {number}")
+        labels[number] = _dedupe_label(label, used)
+    return labels
+
+
+class LoxoneLightControllerV1Select(LoxoneEntity, SelectEntity):
+    """Scene selection of a LightController V1 as a select entity.
+
+    The scene names come from the ``sceneList`` state, which arrives as an
+    event after setup. The options are updated then; no entity is added later.
+    """
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.type = "LightController"
+        self._scenes: dict[int, str] = {}
+        self._set_labels({})
+        self._attr_current_option = None
+        self._attr_device_info = get_or_create_device(self.unique_id, self.name, self.type, self.room)
+
+    @property
+    def should_poll(self):
+        """No polling needed for a Loxone select."""
+        return False
+
+    def _set_labels(self, scenes: dict[int, str]) -> None:
+        self._num_to_option = light_controller_v1_labels(scenes)
+        self._option_to_num = {label: number for number, label in self._num_to_option.items()}
+        self._attr_options = list(self._num_to_option.values())
+
+    async def event_handler(self, e):
+        request_update = False
+
+        scene_list_uuid = self.states.get("sceneList")
+        if scene_list_uuid and scene_list_uuid in e.data:
+            value = e.data[scene_list_uuid]
+            if isinstance(value, dict):
+                value = value.get("text", "")
+            if isinstance(value, str):
+                self._scenes = parse_scene_list(value)
+                self._set_labels(self._scenes)
+                request_update = True
+
+        active_uuid = self.states.get("activeScene")
+        if active_uuid and active_uuid in e.data:
+            try:
+                number = int(float(e.data[active_uuid]))
+            except (TypeError, ValueError):
+                number = None
+            self._attr_current_option = self._num_to_option.get(number)
+            request_update = True
+
+        if request_update:
+            self.async_schedule_update_ha_state()
+
+    async def async_select_option(self, option: str) -> None:
+        """Send the scene that belongs to ``option``."""
+        number = self._option_to_num.get(option)
+        if number is None:
+            _LOGGER.warning("Unknown option '%s' for Loxone select %s", option, self.name)
+            return
+        if number == LIGHT_CONTROLLER_V1_OFF:
+            command = "off"
+        elif number == LIGHT_CONTROLLER_V1_ALL_ON:
+            command = "on"
+        else:
+            command = str(number)
+        self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=command))
+        self.async_schedule_update_ha_state()
+
+    @property
+    def extra_state_attributes(self):
+        """Return device specific state attributes."""
+        return {
+            **self._attr_extra_state_attributes,
+            "state_uuid": self.states.get("activeScene"),
+            "device_type": self.type,
+            "platform": "loxone",
+            "scene_numbers": {label: number for number, label in self._num_to_option.items()},
+        }
+
+
+def light_controller_v1_entities(loxconfig: dict) -> list:
+    """One select per LightController V1 control."""
+    return [LoxoneLightControllerV1Select(**control) for control in get_all(loxconfig, "LightController")]

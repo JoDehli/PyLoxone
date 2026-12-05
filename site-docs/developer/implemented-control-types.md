@@ -13,7 +13,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `LightControllerV2` | `light.py`, `switch.py` | partial | Moods as effects, master brightness, on/off from moods and master value. `favoriteMoods` / `additionalMoods` unused; mood-maintenance commands missing |
 | `Dimmer`, `EIBDimmer` | `controls/dimmers.py` → `light.py` (classes in `lights/dimmer.py`) | implemented | Cosmetic only: no min/max/step attributes |
 | `ColorPickerV2` (also `ColorPicker`) | `light.py` (sub-control) | partial | HSV and color temperature work. Sequences and favorites missing; V1 `ColorPicker` unsupported |
-| `LightController` | – | missing | |
+| `LightController` | `select.py` (legacy, outside the registry) | partial | Scenes as select options, names from `sceneList`. `plus` / `minus`, `learn` / `delete` and the `movementScene` detail missing. No real instance |
 
 ## Blinds, windows, gates
 
@@ -88,7 +88,7 @@ Central objects and other blocks registered in the `controls/` package.
 
 ## Not implemented
 
-`AlarmChain`, `AlarmClock`, `LightController`.
+`AlarmChain`, `AlarmClock`.
 
 ## Sources
 
