@@ -20,7 +20,6 @@ from .const import SENDDOMAIN
 from .controls import SetupContext, build_control_entities
 from .helpers import (clean_unit, get_or_create_device)
 from .miniserver import get_miniserver_from_hass
-from .wallbox2 import build_numbers
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -45,7 +44,6 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    entities.extend(build_numbers(loxconfig))
     entities.extend(
         build_control_entities(
             Platform.NUMBER,

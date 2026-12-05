@@ -20,9 +20,9 @@ def _module(name, *definitions):
 
 
 def test_modules_are_listed_explicitly_and_indexed():
-    from custom_components.loxone.controls import alarm_media, basic, central, covers, dimmers, fans, hvac, intercoms, lights, load_manager, meters, radio
+    from custom_components.loxone.controls import alarm_media, basic, central, covers, dimmers, fans, hvac, intercoms, lights, load_manager, meters, radio, wallbox2
 
-    assert MODULES == (alarm_media, basic, central, covers, dimmers, fans, hvac, intercoms, lights, load_manager, meters, radio)
+    assert MODULES == (alarm_media, basic, central, covers, dimmers, fans, hvac, intercoms, lights, load_manager, meters, radio, wallbox2)
     assert (Platform.BUTTON, "CentralLightController") in INDEX
     assert (Platform.SENSOR, "CentralLightController") in INDEX
 

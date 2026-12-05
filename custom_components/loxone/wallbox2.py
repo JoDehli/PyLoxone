@@ -36,8 +36,7 @@ from homeassistant.const import EntityCategory, UnitOfPower
 
 from . import LoxoneEntity
 from .const import SENDDOMAIN
-from .helpers import (add_room_and_cat_to_value_values, get_all,
-                      get_or_create_device)
+from .helpers import (get_or_create_device)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -64,18 +63,6 @@ def _truthy(value) -> bool | None:
     except (TypeError, ValueError):
         return None
     return None if math.isnan(number) else number > 0
-
-
-def get_wallbox2_controls(loxconfig: dict) -> list[dict]:
-    """Return copies of all Wallbox2 controls, room and category resolved.
-
-    ``add_room_and_cat_to_value_values`` returns a converted copy and leaves
-    the structure unchanged, so every platform gets the same resolved names.
-    """
-    return [
-        add_room_and_cat_to_value_values(loxconfig, dict(control))
-        for control in get_all(loxconfig, [WALLBOX2_TYPE])
-    ]
 
 
 def build_mode_options(details: dict) -> tuple[list[str], dict[int, str], dict[str, int]]:
@@ -367,41 +354,37 @@ def _build(factory, control: dict) -> list:
         return []
 
 
-def build_switches(loxconfig: dict) -> list[LoxoneWallbox2Switch]:
-    entities = []
-    for control in get_wallbox2_controls(loxconfig):
-        if "enabled" in (control.get("states") or {}):
-            entities += _build(lambda c: [LoxoneWallbox2Switch(**c)], control)
-    return entities
+def switches_for(control: dict) -> list[LoxoneWallbox2Switch]:
+    """The charging-allowed switch of one Wallbox2 (the control is already resolved)."""
+    if "enabled" not in (control.get("states") or {}):
+        return []
+    return _build(lambda c: [LoxoneWallbox2Switch(**c)], control)
 
 
-def build_selects(loxconfig: dict) -> list[LoxoneWallbox2Select]:
-    entities = []
-    for control in get_wallbox2_controls(loxconfig):
-        if "mode" in (control.get("states") or {}):
-            entities += _build(lambda c: [LoxoneWallbox2Select(**c)], control)
-    return entities
+def selects_for(control: dict) -> list[LoxoneWallbox2Select]:
+    """The charging-mode select of one Wallbox2."""
+    if "mode" not in (control.get("states") or {}):
+        return []
+    return _build(lambda c: [LoxoneWallbox2Select(**c)], control)
 
 
-def build_numbers(loxconfig: dict) -> list[LoxoneWallbox2Number]:
+def numbers_for(control: dict) -> list[LoxoneWallbox2Number]:
     """The limit entity needs the wallbox's own min/max; without a valid range
     it is not created, so no value can be sent that the wallbox never allowed."""
-    entities = []
-    for control in get_wallbox2_controls(loxconfig):
-        if "limit" in (control.get("states") or {}):
-            entities += _build(lambda c: [LoxoneWallbox2Number(**c)], control)
-    return entities
+    if "limit" not in (control.get("states") or {}):
+        return []
+    return _build(lambda c: [LoxoneWallbox2Number(**c)], control)
 
 
-def build_binary_sensors(loxconfig: dict) -> list[LoxoneWallbox2BinarySensor]:
-    entities = []
-    for control in get_wallbox2_controls(loxconfig):
-        states = control.get("states") or {}
-        for state_key, suffix, label, device_class, diagnostic in BINARY_SENSORS:
-            if state_key in states:
-                entities += _build(
-                    lambda c, a=(state_key, suffix, label, device_class, diagnostic):
-                    [LoxoneWallbox2BinarySensor(*a, **c)],
-                    control,
-                )
+def binary_sensors_for(control: dict) -> list[LoxoneWallbox2BinarySensor]:
+    """The state binary sensors of one Wallbox2."""
+    states = control.get("states") or {}
+    entities: list[LoxoneWallbox2BinarySensor] = []
+    for state_key, suffix, label, device_class, diagnostic in BINARY_SENSORS:
+        if state_key in states:
+            entities += _build(
+                lambda c, a=(state_key, suffix, label, device_class, diagnostic):
+                [LoxoneWallbox2BinarySensor(*a, **c)],
+                control,
+            )
     return entities

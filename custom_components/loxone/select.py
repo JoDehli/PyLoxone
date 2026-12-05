@@ -21,7 +21,6 @@ from .controls import SetupContext, build_control_entities
 from .helpers import (get_or_create_device,
                       parse_control_lock)
 from .miniserver import get_miniserver_from_hass
-from .wallbox2 import build_selects
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -106,7 +105,6 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    entities.extend(build_selects(loxconfig))
     entities.extend(
         build_control_entities(
             Platform.SELECT,

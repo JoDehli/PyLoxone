@@ -78,5 +78,4 @@ def test_scanner_resolves_constants_and_loop_tuples():
 def test_scanner_sees_legacy_loops_in_the_package():
     # Guards the scanner on the real package: a vacuous pass would hide clashes.
     found = scan(_package_sources())
-    assert "Wallbox2" in found["wallbox2.py"]
     assert "WindowMonitor" in found["window_monitor.py"]
