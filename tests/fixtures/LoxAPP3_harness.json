@@ -133,6 +133,47 @@
     }
   },
   "controls": {
+    "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81": {
+      "name": "Load Manager",
+      "type": "LoadManager",
+      "uuidAction": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0169-96d6-ffff-f72746361743000105",
+      "details": {
+        "mode": 2,
+        "loads": [
+          {
+            "id": 0,
+            "name": "Car",
+            "power": 5.7,
+            "isAnalog": true,
+            "hasStatus": true
+          },
+          {
+            "id": 1,
+            "name": "Water heater",
+            "power": 3,
+            "isAnalog": false,
+            "hasStatus": true
+          }
+        ]
+      },
+      "states": {
+        "currentPower": "5e1ec703-0002-4a7b-9c3d-1a2b3c4d5e82",
+        "availablePower": "5e1ec703-0003-4a7b-9c3d-1a2b3c4d5e83",
+        "availablePowerPeak": "5e1ec703-0004-4a7b-9c3d-1a2b3c4d5e84",
+        "peakOverloadPower": "5e1ec703-0005-4a7b-9c3d-1a2b3c4d5e85",
+        "maxPower": "5e1ec703-0006-4a7b-9c3d-1a2b3c4d5e86",
+        "maxTp": "5e1ec703-0007-4a7b-9c3d-1a2b3c4d5e87",
+        "maxPowerExceeded": "5e1ec703-0008-4a7b-9c3d-1a2b3c4d5e88",
+        "lockedLoads": "5e1ec703-0009-4a7b-9c3d-1a2b3c4d5e89",
+        "statusLoads": "5e1ec703-0010-4a7b-9c3d-1a2b3c4d5e90",
+        "reducedLoads": "5e1ec703-0011-4a7b-9c3d-1a2b3c4d5e91"
+      },
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false
+    },
     "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71": {
       "name": "Wallbox",
       "type": "Wallbox2",

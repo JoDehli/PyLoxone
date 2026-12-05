@@ -151,6 +151,154 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_class": "running",
+      "device_type": "LoadManager",
+      "friendly_name": "Load Manager Car active",
+      "load_analog": true,
+      "load_id": 0,
+      "load_name": "Car",
+      "load_power": 5.7,
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "statusLoads",
+      "state_uuid": "5e1ec703-0010-4a7b-9c3d-1a2b3c4d5e90",
+      "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.parlour_load_manager_car_active",
+    "original_name": "Load Manager Car active",
+    "unique_id": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81-load-0-active"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "LoadManager",
+      "friendly_name": "Load Manager Car locked",
+      "load_analog": true,
+      "load_id": 0,
+      "load_name": "Car",
+      "load_power": 5.7,
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "lockedLoads",
+      "state_uuid": "5e1ec703-0009-4a7b-9c3d-1a2b3c4d5e89",
+      "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.parlour_load_manager_car_locked",
+    "original_name": "Load Manager Car locked",
+    "unique_id": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81-load-0-locked"
+  },
+  {
+    "attributes": {},
+    "device_identifiers": [
+      [
+        "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.parlour_load_manager_car_reduced",
+    "original_name": "Load Manager Car reduced",
+    "unique_id": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81-load-0-reduced"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "running",
+      "device_type": "LoadManager",
+      "friendly_name": "Load Manager Water heater active",
+      "load_analog": false,
+      "load_id": 1,
+      "load_name": "Water heater",
+      "load_power": 3.0,
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "statusLoads",
+      "state_uuid": "5e1ec703-0010-4a7b-9c3d-1a2b3c4d5e90",
+      "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.parlour_load_manager_water_heater_active",
+    "original_name": "Load Manager Water heater active",
+    "unique_id": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81-load-1-active"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "LoadManager",
+      "friendly_name": "Load Manager Water heater locked",
+      "load_analog": false,
+      "load_id": 1,
+      "load_name": "Water heater",
+      "load_power": 3.0,
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "lockedLoads",
+      "state_uuid": "5e1ec703-0009-4a7b-9c3d-1a2b3c4d5e89",
+      "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.parlour_load_manager_water_heater_locked",
+    "original_name": "Load Manager Water heater locked",
+    "unique_id": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81-load-1-locked"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "problem",
+      "device_type": "LoadManager",
+      "friendly_name": "Load Manager Maximum power exceeded",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "maxPowerExceeded",
+      "state_uuid": "5e1ec703-0008-4a7b-9c3d-1a2b3c4d5e88",
+      "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.parlour_load_manager_maximum_power_exceeded",
+    "original_name": "Load Manager Maximum power exceeded",
+    "unique_id": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81-max-power-exceeded"
+  },
+  {
+    "attributes": {
       "category": "Energy",
       "device_type": "digital",
       "friendly_name": "Breaker 1",
@@ -961,6 +1109,176 @@
     "entity_id": "sensor.pyloxone_test_miniserver_message_center",
     "original_name": "Message Center",
     "unique_id": "4d536763-7474-6c63-ffff-4d536774746c6301"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "power",
+      "device_type": "LoadManager",
+      "friendly_name": "Load Manager Available power",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_class": "measurement",
+      "state_key": "availablePower",
+      "state_uuid": "5e1ec703-0003-4a7b-9c3d-1a2b3c4d5e83",
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_load_manager_available_power",
+    "original_name": "Load Manager Available power",
+    "unique_id": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81-available-power"
+  },
+  {
+    "attributes": {},
+    "device_identifiers": [
+      [
+        "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_load_manager_available_peak_power",
+    "original_name": "Load Manager Available peak power",
+    "unique_id": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81-available-power-peak"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "power",
+      "device_type": "LoadManager",
+      "friendly_name": "Load Manager Average power",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_class": "measurement",
+      "state_key": "currentPower",
+      "state_uuid": "5e1ec703-0002-4a7b-9c3d-1a2b3c4d5e82",
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_load_manager_average_power",
+    "original_name": "Load Manager Average power",
+    "unique_id": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81-current-power"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "LoadManager",
+      "friendly_name": "Load Manager Locked loads",
+      "icon": "mdi:power-plug-off",
+      "locked_loads": [],
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_class": "measurement",
+      "state_key": "lockedLoads",
+      "state_uuid": "5e1ec703-0009-4a7b-9c3d-1a2b3c4d5e89",
+      "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_load_manager_locked_loads",
+    "original_name": "Load Manager Locked loads",
+    "unique_id": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81-locked-loads"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "power",
+      "device_type": "LoadManager",
+      "friendly_name": "Load Manager Maximum power",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_class": "measurement",
+      "state_key": "maxPower",
+      "state_uuid": "5e1ec703-0006-4a7b-9c3d-1a2b3c4d5e86",
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_load_manager_maximum_power",
+    "original_name": "Load Manager Maximum power",
+    "unique_id": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81-max-power"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "power",
+      "device_type": "LoadManager",
+      "friendly_name": "Load Manager Maximum technical power",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_class": "measurement",
+      "state_key": "maxTp",
+      "state_uuid": "5e1ec703-0007-4a7b-9c3d-1a2b3c4d5e87",
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_load_manager_maximum_technical_power",
+    "original_name": "Load Manager Maximum technical power",
+    "unique_id": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81-max-technical-power"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "power",
+      "device_type": "LoadManager",
+      "friendly_name": "Load Manager Current power",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_class": "measurement",
+      "state_key": "peakOverloadPower",
+      "state_uuid": "5e1ec703-0005-4a7b-9c3d-1a2b3c4d5e85",
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_load_manager_current_power",
+    "original_name": "Load Manager Current power",
+    "unique_id": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81-peak-overload-power"
   },
   {
     "attributes": {
