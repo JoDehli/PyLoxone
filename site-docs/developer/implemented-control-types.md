@@ -35,6 +35,8 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `ValueSelector` | `controls/basic.py` → `number.py` | implemented | States `increaseOnly`, `jLocked` not used |
 | `TextInput` | `controls/basic.py` → `sensor.py`, `text.py` | implemented | `jLocked` and limits not used |
 | `Radio` | `controls/radio.py` → `select.py` | implemented | `jLocked` is decoded and a locked block rejects selections. Commands `next` / `prev` missing |
+| `UpDownDigital`, `LeftRightDigital` | `controls/inputs.py` → `switch.py` | implemented | Two switches per control (Up/Down, Right/Left). No states from the Miniserver, so the direction state is kept in HA. `PulseUp` / `PulseDown` (since Config 8.0) not used |
+| `UpDownAnalog`, `LeftRightAnalog` | `controls/basic.py` → `number.py` | implemented | `error` state makes the value `unknown`. `format` not used |
 
 ## Sensors
 
@@ -45,6 +47,8 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `InfoOnlyText` | `sensor.py` | implemented | `details.format` ignored; no 255-character cap |
 | `TextState` | `sensor.py` | implemented | Read-only. State capped at 255 characters, full text in the `text` attribute. `textAndIcon` is treated as plain text and not yet verified against a live event |
 | `Meter` | `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |
+| `Webpage` | `controls/info.py` → `sensor.py` | implemented | Read-only. State is the low-resolution URL, `urlHd` is the attribute `url_hd`. `image` and `iconColor` not used |
+| `Tracker` | `controls/info.py` → `sensor.py` | implemented | Read-only. State is the number of recent events, the events are the attribute `entries`. Not yet shown as attributes of a `PresenceDetector` subcontrol |
 | `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | Commands `{value}`, `time/{value}`, `presence/{value}`, `deactivate/{value}` missing |
 | `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | implemented | Alarm state from `level`. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
 

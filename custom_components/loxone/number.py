@@ -24,6 +24,12 @@ from .wallbox2 import build_numbers
 
 _LOGGER = logging.getLogger(__name__)
 
+# Types whose min, max and step come from the states, not from the details.
+# (UpDownAnalog and LeftRightAnalog have them in the details, see the spec.)
+_RANGE_FROM_STATES = ("ValueSelector",)
+# Analog up/down inputs, which also publish an "error" state.
+_ANALOG_UP_DOWN = ("UpDownAnalog", "LeftRightAnalog")
+
 
 async def async_setup_platform(
     hass: HomeAssistant,
@@ -67,7 +73,7 @@ class LoxoneNumber(LoxoneEntity, NumberEntity):
         # A Slider carries min, max and step in its details. A ValueSelector (the
         # Up-Down Buttons block) publishes them as states instead, so they start
         # from placeholders and follow the state events.
-        details = kwargs["details"]
+        details = kwargs.get("details") or {}
         self._native_max_value = details.get("max", 100)
         self._native_min_value = details.get("min", 0)
         self._native_step = details.get("step", 1)
@@ -115,13 +121,20 @@ class LoxoneNumber(LoxoneEntity, NumberEntity):
         return self._state
 
     async def event_handler(self, e):
-        if self.type == "ValueSelector":
+        if self.type in _RANGE_FROM_STATES:
             for key, attr in (("min", "_native_min_value"), ("max", "_native_max_value"),
                               ("step", "_native_step")):
                 uuid = self.states.get(key)
                 if uuid in e.data:
                     setattr(self, attr, e.data[uuid])
                     self.schedule_update_ha_state()
+        if self.type in _ANALOG_UP_DOWN:
+            # Spec: a non-zero "error" state means the value is invalid.
+            error_uuid = self.states.get("error")
+            if error_uuid in e.data and e.data[error_uuid]:
+                self._state = STATE_UNKNOWN
+                self.schedule_update_ha_state()
+                return
         value_uuid = self.states.get("value", self.uuidAction)
         if value_uuid in e.data:
             data = e.data[value_uuid]

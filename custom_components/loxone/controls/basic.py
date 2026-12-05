@@ -81,5 +81,9 @@ CONTROLS = (
     ControlDef(types=("Switch",), platform=Platform.SWITCH, factory=_switch),
     ControlDef(types=("TimedSwitch",), platform=Platform.SWITCH, factory=_timed_switch),
     ControlDef(types=("Pushbutton",), platform=Platform.BUTTON, factory=_button),
-    ControlDef(types=("Slider", "ValueSelector"), platform=Platform.NUMBER, factory=_number),
+    ControlDef(
+        types=("Slider", "ValueSelector", "UpDownAnalog", "LeftRightAnalog"),
+        platform=Platform.NUMBER,
+        factory=_number,
+    ),
 )

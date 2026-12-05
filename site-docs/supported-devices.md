@@ -37,8 +37,10 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Pushbutton` | `button` | ✅ Supported | Buttons are stateless, see [Known limitations](known-limitations.md). |
 | `Slider` | `number` | ✅ Supported | |
 | `ValueSelector` | `number` | ✅ Supported | |
+| `UpDownAnalog`, `LeftRightAnalog` | `number` | ✅ Supported | Value is unknown while the Miniserver reports an error. |
 | `TextInput` | `text`, `sensor` | ✅ Supported | |
 | `Radio` | `select` | ✅ Supported | A locked radio block rejects selections. |
+| `UpDownDigital`, `LeftRightDigital` | `switch` | ✅ Supported | Two switches per control. Turning one on turns the other off. |
 
 ## Sensors
 
@@ -48,6 +50,8 @@ If your control is missing or only partly supported, please open a [feature requ
 | `InfoOnlyDigital` | `binary_sensor` | ✅ Supported | Shows `unknown` until the first value arrives. |
 | `InfoOnlyText` | `sensor` | ✅ Supported | Also text memory flags once "Use" is ticked in Loxone Config. |
 | `TextState` | `sensor` | ✅ Supported | Read-only. State is limited to 255 characters; the full text is in the `text` attribute. |
+| `Webpage` | `sensor` | ✅ Supported | Read-only. The state is the URL. |
+| `Tracker` | `sensor` | ✅ Supported | Read-only. The state is the number of recent events; the events are in the `entries` attribute. |
 | `Meter` | `sensor` | ✅ Supported | |
 | `PresenceDetector` | `binary_sensor` | ✅ Supported | |
 | `SmokeAlarm` | `binary_sensor` | ✅ Supported | Read-only; mute and confirm commands are not available. |
