@@ -6,7 +6,11 @@ import pytest
 from homeassistant.const import Platform
 
 from custom_components.loxone.controls import INDEX, MODULES, build_index
-from custom_components.loxone.controls.base import ControlDef, StateSpec
+from custom_components.loxone.controls.base import ControlDef
+
+
+def _noop(control, ctx):
+    return []
 
 
 def _module(name, *definitions):
@@ -24,11 +28,7 @@ def test_modules_are_listed_explicitly_and_indexed():
 
 
 def test_index_maps_platform_and_type_to_definition():
-    definition = ControlDef(
-        types=("Foo", "Bar"),
-        platform=Platform.SENSOR,
-        states=(StateSpec(key="value", name="Value"),),
-    )
+    definition = ControlDef(types=("Foo", "Bar"), platform=Platform.SENSOR, factory=_noop)
     index = build_index([_module("fake", definition)])
 
     assert index[(Platform.SENSOR, "Foo")] is definition
@@ -37,8 +37,8 @@ def test_index_maps_platform_and_type_to_definition():
 
 
 def test_same_type_on_different_platforms_is_allowed():
-    sensor = ControlDef(types=("Foo",), platform=Platform.SENSOR)
-    button = ControlDef(types=("Foo",), platform=Platform.BUTTON)
+    sensor = ControlDef(types=("Foo",), platform=Platform.SENSOR, factory=_noop)
+    button = ControlDef(types=("Foo",), platform=Platform.BUTTON, factory=_noop)
     index = build_index([_module("fake", sensor, button)])
 
     assert index[(Platform.SENSOR, "Foo")] is sensor
@@ -46,8 +46,8 @@ def test_same_type_on_different_platforms_is_allowed():
 
 
 def test_duplicate_type_on_same_platform_raises():
-    first = ControlDef(types=("Foo",), platform=Platform.SENSOR)
-    second = ControlDef(types=("Foo",), platform=Platform.SENSOR)
+    first = ControlDef(types=("Foo",), platform=Platform.SENSOR, factory=_noop)
+    second = ControlDef(types=("Foo",), platform=Platform.SENSOR, factory=_noop)
 
     with pytest.raises(ValueError, match="'Foo'"):
         build_index([_module("a", first), _module("b", second)])
@@ -60,7 +60,7 @@ def test_index_is_read_only():
 
 
 def test_control_def_is_frozen():
-    definition = ControlDef(types=("Foo",), platform=Platform.SENSOR)
+    definition = ControlDef(types=("Foo",), platform=Platform.SENSOR, factory=_noop)
     with pytest.raises(AttributeError):
         definition.platform = Platform.BUTTON  # type: ignore[misc]
 
@@ -94,3 +94,10 @@ def test_build_control_entities_uses_factory_on_copies(monkeypatch):
     assert seen[0]["room"] == "Kitchen"
     assert loxconfig["controls"]["u1"]["room"] == "r1"  # original untouched
     assert controls.build_control_entities(_Platform.BUTTON, ctx()) == []
+
+
+def test_definition_without_factory_is_refused():
+    """A definition without a factory would create nothing and fail silently."""
+    definition = ControlDef(types=("Foo",), platform=Platform.SENSOR)
+    with pytest.raises(ValueError, match="no factory"):
+        build_index([_module("fake", definition)])

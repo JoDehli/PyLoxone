@@ -77,8 +77,8 @@ def _bitmask(value) -> int | None:
 def get_load_manager_controls(loxconfig: dict) -> list[dict]:
     """Return copies of all LoadManager controls, room and category resolved.
 
-    ``add_room_and_cat_to_value_values`` replaces the room/category uuid in
-    place, so each platform has to work on its own copy.
+    ``add_room_and_cat_to_value_values`` returns a converted copy and leaves
+    the structure unchanged, so every platform gets the same resolved names.
     """
     return [
         add_room_and_cat_to_value_values(loxconfig, dict(control))

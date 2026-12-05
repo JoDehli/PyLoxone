@@ -2,7 +2,7 @@
 
 A control module exports ``CONTROLS``: a tuple of :class:`ControlDef`. Each
 definition names the Loxone control types it handles, the HA platform it
-belongs to and, optionally, the states and commands it exposes. ``factory``
+belongs to and, optionally, the commands it exposes. ``factory``
 is the escape hatch for controls that need custom entity code.
 """
 
@@ -36,15 +36,6 @@ class SetupContext:
 
 
 @dataclass(frozen=True)
-class StateSpec:
-    """A state of a control that is exposed as an entity (or attribute)."""
-
-    key: str
-    name: str
-    platform: Platform | None = None
-
-
-@dataclass(frozen=True)
 class CommandSpec:
     """A command that can be sent to a control."""
 
@@ -60,7 +51,6 @@ class ControlDef:
 
     types: tuple[str, ...]
     platform: Platform
-    states: tuple[StateSpec, ...] = ()
     commands: tuple[CommandSpec, ...] = ()
     # factory(control, ctx) -> entities; ctx is a SetupContext.
     factory: Callable[[dict, SetupContext], Sequence[Any]] | None = field(default=None, compare=False)

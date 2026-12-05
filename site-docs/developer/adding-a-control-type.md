@@ -31,6 +31,19 @@ Some types still have their entity loops in the platform modules. Move one type 
 
 3. **Register the module.** Add it to `MODULES` in `controls/__init__.py`.
 
+    If the platform module (for example `climate.py`) does not call `build_control_entities` yet, add the call in its `async_setup_entry`, next to the other entities:
+
+    ```python
+    entities.extend(
+        build_control_entities(
+            Platform.CLIMATE,
+            SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
+        )
+    )
+    ```
+
+    `tests/test_controls_wiring.py` fails until the call exists.
+
 4. **Keep unique IDs stable.** The main entity uses `{uuidAction}`. Other entities of the control use `{uuidAction}-{key}`. Changing an ID orphans the entity in users' registries.
 
 5. **Remove the legacy loop.** If the type was handled by a `get_all(loxconfig, ...)` loop in a platform module, delete that loop in the same change. The overlap test (`tests/test_controls_overlap.py`) fails while both exist.

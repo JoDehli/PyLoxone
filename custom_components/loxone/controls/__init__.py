@@ -16,7 +16,7 @@ from homeassistant.const import Platform
 
 from ..helpers import add_room_and_cat_to_value_values, get_all
 from . import basic, central, covers, dimmers, fans, radio
-from .base import CommandSpec, ControlDef, SetupContext, StateSpec
+from .base import CommandSpec, ControlDef, SetupContext
 
 __all__ = [
     "INDEX",
@@ -24,7 +24,6 @@ __all__ = [
     "CommandSpec",
     "ControlDef",
     "SetupContext",
-    "StateSpec",
     "build_control_entities",
     "build_index",
 ]
@@ -43,6 +42,9 @@ def build_index(
     index: dict[tuple[Platform, str], ControlDef] = {}
     for module in modules:
         for definition in getattr(module, "CONTROLS", ()):
+            if definition.factory is None:
+                # Without a factory nothing would be created, silently. Refuse it.
+                raise ValueError(f"{module.__name__}: control {definition.types} has no factory")
             for control_type in definition.types:
                 key = (definition.platform, control_type)
                 if key in index:
