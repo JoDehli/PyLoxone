@@ -56,7 +56,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `IRoomController` | `climate.py` | partial | Timer commands, `stop` / `error` / `manualMode` missing; undocumented valve/prepare states to verify |
 | `AcControl` | `climate.py` | partial | Direct state access, `minTemp` / `maxTemp` ignored, stray `setMode` on power-off; no real instance tested |
 | `ClimateController`, `ClimateControllerUS` | `sensor.py` | partial | Only the request/demand relay. The mode numbering differs between the two types |
-| `Ventilation` | `fan.py` | partial | Speed and presets plus presence, humidity and air-quality sub-sensors. `setMode/2..6` is undocumented and the preset ids are hardcoded |
+| `Ventilation` | `controls/fans.py` → `fan.py` | partial | Speed and presets plus presence, humidity and air-quality sub-sensors. `setMode/2..6` is undocumented and the preset ids are hardcoded |
 
 ## Energy
 
