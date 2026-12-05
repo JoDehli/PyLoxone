@@ -4,10 +4,11 @@ Source: [Communicating with the Miniserver](https://www.loxone.com/wp-content/up
 
 ## Quick overview
 
-1. **HTTP bootstrap (`open()`)**: check reachability, load the structure file + public key, RSA-encrypt the AES session key, open the WebSocket.
-2. **WebSocket authentication (`start_listening()` / `_websocket_event()`)**: key exchange → `getkey2` → token auth or token acquisition → enable updates.
-3. **Operation**: receive loop, keepalive (30 s), token refresh, encrypted/secured commands.
-4. **Supervision (`run()`)**: reconnect/backoff, escalation on auth errors.
+1. **HTTP bootstrap (`open()`)**: check reachability, fetch the public key, RSA-encrypt the AES session key. No credentials and no structure file over HTTP.
+2. **Structure load (`open()`)**: a short WebSocket session logs in and loads `data/LoxAPP3.json` over the WebSocket, then closes.
+3. **WebSocket authentication (`start_listening()` / `_websocket_event()`)**: open the WebSocket, key exchange → `getkey2` → token auth or token acquisition → enable updates.
+4. **Operation**: receive loop, keepalive (30 s), token refresh, encrypted/secured commands.
+5. **Supervision (`run()`)**: reconnect/backoff, escalation on auth errors.
 
 ## Phase 0 – Preparation (constructor)
 
@@ -22,13 +23,22 @@ With bounded exponential backoff (`_get_with_retry`, 5 attempts):
 
 1. `GET /jdev/cfg/apiKey` → version, SNR, `local`.
    - If `local == false`, adjust the URL via Cloud-DNS redirect (`_apply_url`).
-2. `GET /data/LoxAPP3.json` → structure file into `structure_file`.
-3. `GET /jdev/sys/getPublicKey` → certificate → RSA public key. The key is checked against the pin `public_key_pin` (`sha256:` + SHA-256 of the DER-encoded key): the first key seen is pinned (trust on first use) and saved with the token; a different key later raises `LoxonePublicKeyMismatchError`.
-4. Build the session key: encrypt the payload `"{aes_key_hex}:{iv_hex}"` with RSA PKCS#1 v1.5, Base64 → `_session_key`.
-5. Generate the salt (`_generate_salt`).
+2. `GET /jdev/sys/getPublicKey` → certificate → RSA public key. The key is checked against the pin `public_key_pin` (`sha256:` + SHA-256 of the DER-encoded key): the first key seen is pinned (trust on first use) and saved with the token; a different key later raises `LoxonePublicKeyMismatchError`.
+3. Build the session key: encrypt the payload `"{aes_key_hex}:{iv_hex}"` with RSA PKCS#1 v1.5, Base64 → `_session_key`.
+4. Generate the salt (`_generate_salt`).
 
-## Phase 2 – Open WebSocket
+The Integration calls `open(session, connect_websocket=False)` (`coordinator.py`). `open()` then continues with Phase 2a and stops before the listening WebSocket.
 
+## Phase 2a – Structure load over WebSocket (`_load_structure_via_session()`)
+
+- A short WebSocket session runs the normal login (Phase 3) in bootstrap mode.
+- After login, `data/LoxAPP3.json` is requested over the WebSocket (`STRUCTURE_FILE_TIMEOUT`, 60 s) and parsed into `structure_file`. The file is not fetched over HTTP, and login data is not sent in plain text.
+- The session is closed without reporting "connected". The file is marked fresh (`_structure_fresh`), so the next listening session skips the download.
+- A rejected stored token ends the first session with `LoxoneTokenError` after the token is dropped; one more session then logs in with the password.
+
+## Phase 2b – Open listening WebSocket
+
+- `start_listening()` opens the WebSocket right before its key exchange. The Miniserver closes a WebSocket that is not authenticated within a few seconds (JoDehli/PyLoxone#527).
 - URL `ws(s)://{host}/ws/rfc6455` (`build_loxone_url`), subprotocol `remotecontrol`.
 - `ping_interval=None` (the Loxone keepalive is the liveness channel).
 
@@ -64,61 +74,9 @@ Completion: `_authenticated_event.set()`, token-change callback, `jdev/sps/enabl
 
 ## Flow diagram
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant HA as Home Assistant / Coordinator
-    participant C as LoxoneConnection
-    participant HTTP as Miniserver (HTTP)
-    participant WS as Miniserver (WebSocket)
+![Sequence diagram of the connection flow](connection-flow-diagram.svg)
 
-    HA->>C: run() / start_listening()
-
-    note over C,HTTP: Phase 1 – HTTP bootstrap (open())
-    C->>HTTP: GET /jdev/cfg/apiKey
-    HTTP-->>C: version, snr, local
-    opt not local
-        C->>C: adjust URL via Cloud-DNS redirect
-    end
-    C->>HTTP: GET /data/LoxAPP3.json
-    HTTP-->>C: structure file
-    C->>HTTP: GET /jdev/sys/getPublicKey
-    HTTP-->>C: certificate → RSA public key
-    C->>C: check public key against pin (TOFU)
-    C->>C: encrypt AES key:iv with RSA
-    C->>C: generate salt
-
-    note over C,WS: Phase 2 – WebSocket
-    C->>WS: ws(s)://host/ws/rfc6455 (remotecontrol)
-    WS-->>C: connection open
-
-    note over C,WS: Phase 3 – Auth
-    C->>WS: jdev/sys/keyexchange/{session_key}
-    WS-->>C: keyexchange
-    C->>WS: jdev/sys/getkey2/{user}
-    WS-->>C: key, salt, hashAlg
-
-    alt token still valid (>100s)
-        C->>WS: authwithtoken/{token_hash}/{user}
-    else re-authenticate
-        C->>C: build password hash
-        C->>WS: jdev/sys/gettoken/{hash}/... (or getjwt)
-        WS-->>C: token, validUntil, key
-    end
-    C->>WS: jdev/sps/enablebinstatusupdate
-    C->>C: set _authenticated_event
-
-    note over C,WS: Phase 4 – Operation
-    par receive loop
-        WS-->>C: status/text messages
-    and keepalive (30s)
-        C->>WS: keepalive
-    and token refresh
-        C->>WS: refreshjwt (after ~50% lifetime)
-    end
-
-    note over HA,C: On drop: run() → close() → backoff → retry
-```
+The diagram is rendered from the Mermaid source in `docs/CONNECTION_FLOW.md` during the docs build (`.github/workflows/docs.yaml`).
 
 ## Error codes (from the docs)
 
