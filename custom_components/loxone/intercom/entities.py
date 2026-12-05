@@ -316,43 +316,53 @@ def _devices(hass, entry):
     return list(intercom_devices(hass.data[DOMAIN][entry.entry_id], entry))
 
 
-def intercom_binary_sensors(hass, entry):
-    entities = []
+def device_for(hass, entry, action_uuid):
+    """The Intercom device of one IntercomV2 control, or None.
+
+    Uses the same filters and de-duplication as the whole list, so a control that
+    the list leaves out gets no entities here either.
+    """
     for device in _devices(hass, entry):
-        if device.states.get("bell"):
-            entities.append(IntercomRinging(device))
-        if device.states.get("deviceState"):
-            entities.append(IntercomOnline(device))
+        if device.action_uuid == action_uuid:
+            return device
+    return None
+
+
+def device_binary_sensors(device):
+    entities = []
+    if device.states.get("bell"):
+        entities.append(IntercomRinging(device))
+    if device.states.get("deviceState"):
+        entities.append(IntercomOnline(device))
     return entities
 
 
-def intercom_sensors(hass, entry):
+def device_sensors(device):
     entities = []
-    for device in _devices(hass, entry):
-        if device.states.get("deviceState"):
-            entities.append(IntercomDeviceStatus(device))
-        if device.states.get("version"):
-            entities.append(IntercomFirmware(device))
+    if device.states.get("deviceState"):
+        entities.append(IntercomDeviceStatus(device))
+    if device.states.get("version"):
+        entities.append(IntercomFirmware(device))
     return entities
 
 
-def intercom_switches(hass, entry):
-    return [
-        IntercomMute(device)
-        for device in _devices(hass, entry)
-        if device.states.get("muted") and not device.control.get("isSecured")
-    ]
+def device_switches(device):
+    if device.states.get("muted") and not device.control.get("isSecured"):
+        return [IntercomMute(device)]
+    return []
 
 
-def intercom_buttons(hass, entry, async_add_entities):
-    """Return the dismiss and output buttons; add reply buttons as they appear.
+def device_buttons(hass, device, async_add_entities):
+    """The dismiss and output buttons of one Intercom; its reply buttons are added
+    as they appear.
 
     The voice replies are only known from the ``answers`` state, so their
     buttons are created when that state arrives. A secured Intercom or
     output gets no button: its command needs the visualisation password
     (service ``loxone.event_secured_websocket_command``).
     """
-    devices = [device for device in _devices(hass, entry) if not device.control.get("isSecured")]
+    entry = device.entry
+    devices = [] if device.control.get("isSecured") else [device]
     entities = []
     created = set()
     for device in devices:

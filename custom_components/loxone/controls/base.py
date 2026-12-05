@@ -54,6 +54,10 @@ class ControlDef:
     commands: tuple[CommandSpec, ...] = ()
     # factory(control, ctx) -> entities; ctx is a SetupContext.
     factory: Callable[[dict, SetupContext], Sequence[Any]] | None = field(default=None, compare=False)
+    # identity(control, ctx) -> hashable. Controls with the same identity create
+    # entities once (the first one wins); None skips the control. For controls
+    # that share one device, e.g. a duplicated structure entry.
+    identity: Callable[[dict, SetupContext], Any] | None = field(default=None, compare=False)
 
 
 class ControlEntity(LoxoneEntity):

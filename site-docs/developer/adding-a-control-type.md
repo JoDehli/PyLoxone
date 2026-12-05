@@ -2,9 +2,13 @@
 
 Control types are described in the `custom_components/loxone/controls/` package. Each module exports `CONTROLS`, a tuple of `ControlDef`. The package builds an immutable index from the modules listed in `MODULES` (`controls/__init__.py`). Platform setup asks the index for the controls of its platform.
 
-Every control type of the Loxone structure that the integration supports is registered here, except IntercomV2 (the `intercom/` package), which still builds its entities per platform. New types follow the steps below.
+Every control type of the Loxone structure that the integration supports is registered here. The steps below describe how a new type is added.
 
 ## Steps
+
+A control-type module can set `identity` on a `ControlDef`. Controls that return the same identity create their entities once, and a `None` skips the control. Use it when several structure entries share one device (IntercomV2 does this for duplicated entries).
+
+The overlap guard (`tests/test_controls_overlap.py`) and the package scan only see `get_all(...)` calls. A lookup of the same type elsewhere is not caught, so check it in review.
 
 1. **Describe the control.** In a module under `controls/` (or a new one) add:
 

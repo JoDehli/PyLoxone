@@ -37,7 +37,6 @@ from .const import CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, THRO
 from .controls import SetupContext, build_control_entities
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
                       get_or_create_device)
-from .intercom.entities import intercom_sensors
 from .miniserver import get_miniserver_from_hass
 from custom_components.loxone import LoxoneEntity, miniserver
 
@@ -259,11 +258,6 @@ async def async_setup_entry(
     # LoadManager: power values and the number of locked loads (the
     # per-load flags live on the binary_sensor platform).
 
-    # #466: Intercom Gen 2 device status and firmware.
-    try:
-        entities.extend(intercom_sensors(hass, config_entry))
-    except Exception:
-        _LOGGER.exception("Skipping IntercomV2 controls")
 
     @callback
     def async_add_sensors(_):

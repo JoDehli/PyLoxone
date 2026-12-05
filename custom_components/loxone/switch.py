@@ -22,7 +22,6 @@ from . import LoxoneEntity
 from .const import SENDDOMAIN
 from .controls import SetupContext, build_control_entities
 from .helpers import (get_or_create_device)
-from .intercom.entities import intercom_switches
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -48,11 +47,6 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    # #466: Intercom Gen 2 bell mute.
-    try:
-        entities.extend(intercom_switches(hass, config_entry))
-    except Exception:
-        _LOGGER.exception("Skipping IntercomV2 controls")
     entities.extend(
         build_control_entities(
             Platform.SWITCH,

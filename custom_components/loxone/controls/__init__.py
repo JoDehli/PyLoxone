@@ -15,7 +15,7 @@ from typing import Any
 from homeassistant.const import Platform
 
 from ..helpers import add_room_and_cat_to_value_values, get_all
-from . import alarm_media, basic, central, covers, dimmers, fans, hvac, intercoms, lights, load_manager, meters, radio, wallbox2, window_monitor
+from . import alarm_media, basic, central, covers, dimmers, fans, hvac, intercom_v2, intercoms, lights, load_manager, meters, radio, wallbox2, window_monitor
 from .base import CommandSpec, ControlDef, SetupContext
 
 __all__ = [
@@ -30,7 +30,8 @@ __all__ = [
 
 # Control modules, listed explicitly. Add a module here when it is implemented.
 MODULES: tuple[ModuleType, ...] = (
-    alarm_media, basic, central, covers, dimmers, fans, hvac, intercoms, lights, load_manager, meters, radio, wallbox2, window_monitor,
+    alarm_media, basic, central, covers, dimmers, fans, hvac, intercom_v2, intercoms, lights, load_manager, meters, radio,
+    wallbox2, window_monitor,
 )
 
 
@@ -73,7 +74,13 @@ def build_control_entities(platform: Platform, ctx: SetupContext) -> list[Any]:
         if plat is not platform or definition.factory is None or id(definition) in seen:
             continue
         seen.add(id(definition))
+        identities: set[Any] = set()
         for raw in get_all(ctx.loxconfig, list(definition.types)):
             control = add_room_and_cat_to_value_values(ctx.loxconfig, copy.deepcopy(raw))
+            if definition.identity is not None:
+                identity = definition.identity(control, ctx)
+                if identity is None or identity in identities:
+                    continue
+                identities.add(identity)
             entities.extend(definition.factory(control, ctx))
     return entities

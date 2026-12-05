@@ -18,7 +18,6 @@ from homeassistant.const import Platform
 from . import LoxoneEntity
 from .controls import SetupContext, build_control_entities
 from .helpers import (get_or_create_device)
-from .intercom.entities import intercom_binary_sensors
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -74,11 +73,6 @@ async def async_setup_entry(
             async_add_binary_sensors,
         )
     )
-    # #466: Intercom Gen 2 ringing and online state.
-    try:
-        entities.extend(intercom_binary_sensors(hass, config_entry))
-    except Exception:
-        _LOGGER.exception("Skipping IntercomV2 controls")
     entities.extend(
         build_control_entities(
             Platform.BINARY_SENSOR,

@@ -20,9 +20,9 @@ def _module(name, *definitions):
 
 
 def test_modules_are_listed_explicitly_and_indexed():
-    from custom_components.loxone.controls import alarm_media, basic, central, covers, dimmers, fans, hvac, intercoms, lights, load_manager, meters, radio, wallbox2, window_monitor
+    from custom_components.loxone.controls import alarm_media, basic, central, covers, dimmers, fans, hvac, intercom_v2, intercoms, lights, load_manager, meters, radio, wallbox2, window_monitor
 
-    assert MODULES == (alarm_media, basic, central, covers, dimmers, fans, hvac, intercoms, lights, load_manager, meters, radio, wallbox2, window_monitor)
+    assert MODULES == (alarm_media, basic, central, covers, dimmers, fans, hvac, intercom_v2, intercoms, lights, load_manager, meters, radio, wallbox2, window_monitor)
     assert (Platform.BUTTON, "CentralLightController") in INDEX
     assert (Platform.SENSOR, "CentralLightController") in INDEX
 
@@ -66,7 +66,7 @@ def test_control_def_is_frozen():
 
 
 def test_build_control_entities_uses_factory_on_copies(monkeypatch):
-    from homeassistant.const import Platform as _Platform
+    from homeassistant.const import Platform as Platform
 
     from custom_components.loxone import controls
 
@@ -76,7 +76,7 @@ def test_build_control_entities_uses_factory_on_copies(monkeypatch):
         seen.append(control)
         return [("entity", control["uuidAction"])]
 
-    definition = ControlDef(types=("Foo",), platform=_Platform.SENSOR, factory=factory)
+    definition = ControlDef(types=("Foo",), platform=Platform.SENSOR, factory=factory)
     monkeypatch.setattr(controls, "INDEX", build_index([_module("fake", definition)]))
 
     loxconfig = {
@@ -88,12 +88,12 @@ def test_build_control_entities_uses_factory_on_copies(monkeypatch):
     def ctx():
         return controls.SetupContext(None, None, None, loxconfig, None)
 
-    entities = controls.build_control_entities(_Platform.SENSOR, ctx())
+    entities = controls.build_control_entities(Platform.SENSOR, ctx())
 
     assert entities == [("entity", "u1")]
     assert seen[0]["room"] == "Kitchen"
     assert loxconfig["controls"]["u1"]["room"] == "r1"  # original untouched
-    assert controls.build_control_entities(_Platform.BUTTON, ctx()) == []
+    assert controls.build_control_entities(Platform.BUTTON, ctx()) == []
 
 
 def test_definition_without_factory_is_refused():
@@ -101,3 +101,28 @@ def test_definition_without_factory_is_refused():
     definition = ControlDef(types=("Foo",), platform=Platform.SENSOR)
     with pytest.raises(ValueError, match="no factory"):
         build_index([_module("fake", definition)])
+
+
+def test_identity_creates_entities_once_and_skips_none(monkeypatch):
+    """Controls with the same identity share one set of entities; None skips."""
+    from custom_components.loxone import controls
+
+    calls = []
+
+    def factory(control, ctx):
+        calls.append(control["uuidAction"])
+        return [control["uuidAction"]]
+
+    def identity(control, ctx):
+        return {"a": "device-1", "b": "device-1", "c": None}[control["uuidAction"]]
+
+    definition = ControlDef(types=("Foo",), platform=Platform.SENSOR, factory=factory, identity=identity)
+    monkeypatch.setattr(controls, "INDEX", build_index([_module("fake", definition)]))
+    loxconfig = {"controls": {
+        "1": {"type": "Foo", "uuidAction": "a"},
+        "2": {"type": "Foo", "uuidAction": "b"},
+        "3": {"type": "Foo", "uuidAction": "c"},
+    }}
+    entities = controls.build_control_entities(Platform.SENSOR, controls.SetupContext(None, None, None, loxconfig, None))
+    assert entities == ["a"]
+    assert calls == ["a"]

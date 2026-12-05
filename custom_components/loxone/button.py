@@ -21,7 +21,6 @@ from homeassistant.const import Platform
 from . import LoxoneEntity
 from .const import DOMAIN, SENDDOMAIN
 from .controls import SetupContext, build_control_entities
-from .intercom.entities import intercom_buttons
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -47,11 +46,6 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    # #466: Intercom Gen 2 dismiss, output and voice reply buttons.
-    try:
-        entities.extend(intercom_buttons(hass, config_entry, async_add_entities))
-    except Exception:
-        _LOGGER.exception("Skipping IntercomV2 controls")
     entities.extend(
         build_control_entities(
             Platform.BUTTON,
