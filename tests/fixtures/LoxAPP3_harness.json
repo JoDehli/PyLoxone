@@ -133,6 +133,24 @@
     }
   },
   "controls": {
+    "5e1ec706-0001-4a7b-9c3d-1a2b3c4d5eb1": {
+      "name": "Climate Controller US",
+      "type": "ClimateControllerUS",
+      "uuidAction": "5e1ec706-0001-4a7b-9c3d-1a2b3c4d5eb1",
+      "room": "726f6f6d-0106-9617-ffff-4656e726f6f6000006",
+      "cat": "6361743a-0120-9657-ffff-7796361743a4000032",
+      "details": {
+        "connectedInputs": 1
+      },
+      "states": {
+        "active": "5e1ec706-0002-4a7b-9c3d-1a2b3c4d5eb2",
+        "command": "5e1ec706-0003-4a7b-9c3d-1a2b3c4d5eb3",
+        "temperatureOutdoor": "5e1ec706-0004-4a7b-9c3d-1a2b3c4d5eb4"
+      },
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false
+    },
     "5e1ec705-0001-4a7b-9c3d-1a2b3c4d5ea1": {
       "name": "Status Text",
       "type": "TextState",

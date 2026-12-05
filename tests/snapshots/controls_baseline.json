@@ -1360,6 +1360,29 @@
   },
   {
     "attributes": {
+      "category": "Energy",
+      "cool_demand": 0,
+      "device_type": "ClimateController",
+      "friendly_name": "Climate Controller US",
+      "heat_demand": 0,
+      "platform": "loxone",
+      "room": "Garden",
+      "uuid": "5e1ec706-0001-4a7b-9c3d-1a2b3c4d5eb1"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec706-0001-4a7b-9c3d-1a2b3c4d5eb1",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.garden_climate_controller_us",
+    "original_name": "Climate Controller US",
+    "unique_id": "5e1ec706-0001-4a7b-9c3d-1a2b3c4d5eb1"
+  },
+  {
+    "attributes": {
       "device_class": "temperature",
       "friendly_name": "Temperature Parlour",
       "state_class": "measurement",
