@@ -133,6 +133,44 @@
     }
   },
   "controls": {
+    "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71": {
+      "name": "Wallbox",
+      "type": "Wallbox2",
+      "uuidAction": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0169-96d6-ffff-f72746361743000105",
+      "details": {
+        "min": 1.4,
+        "max": 11.0,
+        "modes": [
+          {
+            "id": 1,
+            "setByLogic": true
+          },
+          {
+            "id": 2,
+            "setByLogic": false
+          },
+          {
+            "id": 3,
+            "name": "Eco",
+            "setByLogic": false
+          }
+        ]
+      },
+      "states": {
+        "enabled": "5e1ec702-0002-4a7b-9c3d-1a2b3c4d5e72",
+        "connected": "5e1ec702-0003-4a7b-9c3d-1a2b3c4d5e73",
+        "active": "5e1ec702-0004-4a7b-9c3d-1a2b3c4d5e74",
+        "loadshed": "5e1ec702-0005-4a7b-9c3d-1a2b3c4d5e75",
+        "phaseSwitching": "5e1ec702-0006-4a7b-9c3d-1a2b3c4d5e76",
+        "mode": "5e1ec702-0007-4a7b-9c3d-1a2b3c4d5e77",
+        "limit": "5e1ec702-0008-4a7b-9c3d-1a2b3c4d5e78"
+      },
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false
+    },
     "5e1ec701-0001-4a7b-9c3d-1a2b3c4d5e61": {
       "name": "Up-Down Value",
       "type": "ValueSelector",

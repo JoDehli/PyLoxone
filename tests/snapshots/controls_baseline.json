@@ -61,6 +61,96 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_class": "battery_charging",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Charging",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec702-0004-4a7b-9c3d-1a2b3c4d5e74",
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.parlour_wallbox_charging",
+    "original_name": "Wallbox Charging",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-charging"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "plug",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Vehicle connected",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec702-0003-4a7b-9c3d-1a2b3c4d5e73",
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.parlour_wallbox_vehicle_connected",
+    "original_name": "Wallbox Vehicle connected",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-connected"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Load shedding",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec702-0005-4a7b-9c3d-1a2b3c4d5e75",
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.parlour_wallbox_load_shedding",
+    "original_name": "Wallbox Load shedding",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-loadshed"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Phase switching",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec702-0006-4a7b-9c3d-1a2b3c4d5e76",
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.parlour_wallbox_phase_switching",
+    "original_name": "Wallbox Phase switching",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-phase-switching"
+  },
+  {
+    "attributes": {
       "category": "Energy",
       "device_type": "digital",
       "friendly_name": "Breaker 1",
@@ -622,6 +712,34 @@
   {
     "attributes": {
       "category": "Comfort",
+      "device_class": "power",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Manual limit",
+      "max": 11.0,
+      "min": 1.4,
+      "mode": "box",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec702-0008-4a7b-9c3d-1a2b3c4d5e78",
+      "step": 0.1,
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.parlour_wallbox_manual_limit",
+    "original_name": "Wallbox Manual limit",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-manual-limit"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "device_type": "Slider",
       "friendly_name": "Brightness Slider",
       "max": 100.0,
@@ -644,6 +762,41 @@
     "entity_id": "number.parlour_brightness_slider",
     "original_name": "Brightness Slider",
     "unique_id": "63746c3a-016a-9696-ffff-8746e6573732000106"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Charging mode",
+      "mode_id": null,
+      "modes": {
+        "1": "Mode 1",
+        "2": "Mode 2",
+        "3": "Eco",
+        "99": "Manual"
+      },
+      "options": [
+        "Mode 1",
+        "Mode 2",
+        "Eco",
+        "Manual"
+      ],
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec702-0007-4a7b-9c3d-1a2b3c4d5e77",
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "select",
+    "entity_id": "select.parlour_wallbox_charging_mode",
+    "original_name": "Wallbox Charging mode",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-mode"
   },
   {
     "attributes": {
@@ -960,6 +1113,28 @@
     "entity_id": "sensor.pyloxone_test_miniserver_loxone_software_version",
     "original_name": "Loxone Software Version",
     "unique_id": "TEST-SERIAL-0001-loxone_software_version_uuid"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Charging allowed",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec702-0002-4a7b-9c3d-1a2b3c4d5e72",
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.parlour_wallbox_charging_allowed",
+    "original_name": "Wallbox Charging allowed",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-allow"
   },
   {
     "attributes": {
