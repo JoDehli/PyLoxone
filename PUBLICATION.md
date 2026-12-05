@@ -14,7 +14,7 @@ Commit the intended changes, then run:
 python3.14 tools/preflight.py check
 ```
 
-The gate snapshots the exact committed tree into a disposable directory and installs declared dependencies in a fresh virtualenv. The host checks ordinary offline pytest, blocking lint and pinned official hassfest; its explicitly labelled CI-only API prerequisite does not resolve the pending public API release. The library checks release contracts, source and installed-wheel tests, both built distributions, and the actual downloadable ZIP (including hassfest and native HA installation/hash rejection).
+The gate snapshots the exact committed tree into a disposable directory and installs declared dependencies in a fresh virtualenv. The host checks ordinary offline pytest, blocking lint and pinned official hassfest. This queued-command successor uses the released API0.6.1 with no CI-only API override or unpublished API prerequisite. The library checks release contracts, source and installed-wheel tests, both built distributions, and the actual downloadable ZIP (including hassfest and native HA installation/hash rejection).
 
 A normal `git push` checks every outgoing commit supplied by Git, not merely HEAD. Failures stop the push. A successful receipt is reusable only for that identical commit/tree, driver/config and unchanged retained build artifacts; a changed commit is checked again. Use `--force` to rerun an already qualified commit. Logs and receipts are under the repository's Git metadata directory, `preflight/<commit>/`; disposable snapshots and virtualenvs are removed. Existing successful receipts are local evidence, not a guarantee that remote services or future dependency resolution cannot change.
 

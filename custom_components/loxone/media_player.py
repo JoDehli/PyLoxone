@@ -211,27 +211,17 @@ async def async_setup_entry(
     playback_enabled = config_entry.options.get(CONF_AUDIOSERVER_PLAYBACK, False) is True
     audio_commands = None
     if playback_enabled:
-        import inspect
         try:
-            guarded = inspect.signature(coordinator.api.send_websocket_command).parameters.get("is_current")
-        except (TypeError, ValueError, AttributeError):
-            guarded = None
-        if guarded is None or guarded.kind not in (
-            inspect.Parameter.KEYWORD_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD
-        ):
-            _LOGGER.warning("Optional enhanced audio requires private reviewed API guarded-send capability; enhanced controls unavailable")
+            audio_commands = AudioServerCommands(
+                config_entry.options.get(CONF_AUDIOSERVER_HOST, ""),
+                coordinator.audio_credentials,
+            )
+        except Exception as err:
+            _LOGGER.warning("Optional Audio Server playback unavailable (%s); play/pause will not fall back to room start", type(err).__name__)
         else:
-            try:
-                audio_commands = AudioServerCommands(
-                    config_entry.options.get(CONF_AUDIOSERVER_HOST, ""),
-                    coordinator.audio_credentials,
-                )
-            except Exception as err:
-                _LOGGER.warning("Optional Audio Server playback unavailable (%s); play/pause will not fall back to room start", type(err).__name__)
-            else:
-                coordinator.audio_commands = audio_commands
-                audio_commands.reuse_session = True
-                audio_commands.diagnostics = diagnostics
+            coordinator.audio_commands = audio_commands
+            audio_commands.reuse_session = True
+            audio_commands.diagnostics = diagnostics
 
 
     from .audio_grouping import AudioGroupingOwner
@@ -1934,7 +1924,11 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
         )
 
     async def _async_skip(self, direction: str) -> None:
-        """Keep room-only Miniserver routing, fenced through its existing queue."""
+        """Check room/source authority before ordinary Miniserver queue admission.
+
+        A returned call is not send completion; already queued skips cannot be
+        withdrawn when the source changes or the HA caller is cancelled.
+        """
         if not self._can_skip(direction):
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="audioserver_playback_unavailable")
         if not self._audio_commands_enabled:
@@ -1967,7 +1961,7 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
         self._discovery_tasks.add(task)
         target._transport_tasks.add(task)
         try:
-            if host is None or not current():
+            if host is None or not all(host.audio_credentials()) or not current():
                 raise RuntimeError("Native skip authority is unavailable")
             await host.async_send_command(self.uuidAction, direction, is_current=current)
         except (RuntimeError, ValueError, TimeoutError):

@@ -102,6 +102,12 @@ actions:
     action: notify.persistent_notification
 ```
 
+### Firmware updates and the update entity
+
+Repair issues come from the Miniserver itself: they show what the Miniserver reports in its Message Center, for example temperature warnings, but also available firmware updates, if the Miniserver is configured to check for those.
+
+Alternatively, the Miniserver device also has an optional **Firmware** update entity. Because it reaches out to the internet, it is disabled by default. Once enabled, it regularly checks Loxone's servers for the latest available firmware version and compares it to the Miniserver's firmware version. See [Miniserver firmware update](setup.md#miniserver-firmware-update) for details.
+
 ## Blueprints
 
 The repository ships an automation blueprint that runs your own actions for new repair issues. See the [Blueprints](blueprints.md) page for import instructions.

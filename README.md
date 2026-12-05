@@ -39,9 +39,12 @@ recorder:
 ## Audio Server 0.2.1 contribution
 
 This branch combines Audio Server playback and **Audioserver Management** in the
-existing PyLoxone integration. It is a **draft contribution, not a normal-install
-release**: a compatible communication-API release is still required. The released
-PyLoxone-Audio 0.2.1 package alone does not update this integration.
+existing PyLoxone integration. It is a **local successor contribution, not a
+normal-install host release**. It uses released PyLoxone-Audio 0.2.1 and unchanged
+pyloxone-api 0.6.1; no new communication-API release is required. Next/Previous
+acknowledge queue acceptance, not playback: already queued skips can arrive after
+a source change, cancellation or timeout. The library package alone does not
+update this integration; distinct host review and parent acceptance are pending.
 
 ### Required setup
 
@@ -64,6 +67,7 @@ for the exact dependency gate and test/review order.
 
 - [Supported devices](https://jodehli.github.io/PyLoxone/supported-devices/): which Loxone controls become which Home Assistant entities
 - [Setup and configuration](https://jodehli.github.io/PyLoxone/setup/): local or cloud connection, options, logging
+- [Miniserver firmware update](https://jodehli.github.io/PyLoxone/setup/#miniserver-firmware-update): optional update entity, off by default
 - [Sensors](https://jodehli.github.io/PyLoxone/sensors/): device class detection
 - [Message Center and repairs](https://jodehli.github.io/PyLoxone/message-center/): system status sensor, repair issues, automations
 - [Intercom Gen 2](https://jodehli.github.io/PyLoxone/intercom-gen2/) (experimental)

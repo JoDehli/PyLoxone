@@ -327,7 +327,7 @@ async def test_playback_option_uses_current_token_and_is_closed_on_unload(
     form = await hass.config_entries.options.async_init(entry.entry_id)
     assert "audioserver_playback" in {str(key) for key in form["data_schema"].schema}
     result = await hass.config_entries.options.async_configure(
-        form["flow_id"], {**entry.options, "audioserver_playback": True}
+        form["flow_id"], {**{k: v for k, v in entry.options.items() if k != "password"}, "audioserver_playback": True}
     )
     assert result["type"] == "create_entry"
     await hass.async_block_till_done()
@@ -350,7 +350,7 @@ async def test_playback_option_requires_host(hass: HomeAssistant, audio_setup: S
     entry = await audio_setup.setup()
     form = await hass.config_entries.options.async_init(entry.entry_id)
     result = await hass.config_entries.options.async_configure(
-        form["flow_id"], {**entry.options, "audioserver_host": "", "audioserver_playback": True}
+        form["flow_id"], {**{k: v for k, v in entry.options.items() if k != "password"}, "audioserver_host": "", "audioserver_playback": True}
     )
     assert result["type"] == "form"
     assert result["errors"]["base"] == "audioserver_playback_requires_host"
@@ -524,7 +524,7 @@ async def test_options_flow_can_enable_then_disable_metadata(hass: HomeAssistant
     assert "audioserver_host" in {str(key) for key in form["data_schema"].schema}
     result = await hass.config_entries.options.async_configure(
         form["flow_id"],
-        user_input={**entry.options, "audioserver_host": "audio.example.invalid"},
+        user_input={**{k: v for k, v in entry.options.items() if k != "password"}, "audioserver_host": "audio.example.invalid"},
     )
     assert result["type"] == "create_entry"
     await hass.async_block_till_done()
@@ -532,7 +532,7 @@ async def test_options_flow_can_enable_then_disable_metadata(hass: HomeAssistant
     assert audio_setup.opened == ["ws://audio.example.invalid:7091/"]
     form = await hass.config_entries.options.async_init(entry.entry_id)
     result = await hass.config_entries.options.async_configure(
-        form["flow_id"], user_input={**entry.options, "audioserver_host": ""}
+        form["flow_id"], user_input={**{k: v for k, v in entry.options.items() if k != "password"}, "audioserver_host": ""}
     )
     assert result["type"] == "create_entry"
     await hass.async_block_till_done()
@@ -549,7 +549,7 @@ async def test_options_reject_invalid_audio_host_without_reloading(
     entry = await audio_setup.setup(host="")
     form = await hass.config_entries.options.async_init(entry.entry_id)
     result = await hass.config_entries.options.async_configure(
-        form["flow_id"], user_input={**entry.options, "audioserver_host": "ws://user:password@audio/bad"}
+        form["flow_id"], user_input={**{k: v for k, v in entry.options.items() if k != "password"}, "audioserver_host": "ws://user:password@audio/bad"}
     )
     assert result["type"] == "form"
     assert result["errors"] == {"base": "invalid_audioserver_host"}

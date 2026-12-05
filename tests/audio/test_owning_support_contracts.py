@@ -11,8 +11,8 @@ from test_port432 import (
 )
 from test_flows432 import (
     test_ten_warm_registered_commands,
-    test_public_guard_waits_actual_send,
-    test_queued_host_skip_revoked,
+    test_public_skip_returns_queue_acceptance,
+    test_pre_submit_host_skip_revoked,
     test_actual_unload_cleanup_independent,
     test_command_observer_failure_persist_and_group_still_run,
 )

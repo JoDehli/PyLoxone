@@ -54,51 +54,41 @@ async def test_ten_warm_registered_commands(host,hass):
     Path(os.environ['PORT_OUTPUT'],'WARM.json').write_text(json.dumps(result,indent=2))
 
 @pytest.mark.parametrize('direction',['media_next_track','media_previous_track'])
-async def test_public_guard_waits_actual_send(host,hass,direction):
+async def test_public_skip_returns_queue_acceptance(host,hass,direction):
     h=await ready(host,hass);h.peer.hold=True
     t=asyncio.create_task(call(hass,h,direction))
     try:
+        await asyncio.wait_for(asyncio.shield(t),3)
         async with asyncio.timeout(3):await h.peer.seen.wait()
-        assert not t.done(),'owning service must await socket.send, not enqueue'
+        assert t.done(), 'ordinary API acknowledges queue admission, not socket.send'
         assert h.peer.receipts==[]
     finally:
         h.peer.release.set()
         await asyncio.wait_for(t,3)
+    async with asyncio.timeout(3):
+        while not h.peer.receipts:await asyncio.sleep(0)
     assert h.peer.receipts[-1]['command']=='jdev/sps/io/'+uid(3013)+'/'+('next' if direction=='media_next_track' else 'prev')
     await h.close()
 
-@pytest.mark.parametrize('change',['ABA','reset','persist-failure'])
-async def test_queued_host_skip_revoked(host,hass,monkeypatch,change):
+@pytest.mark.parametrize('change',['terminal','reset','observer-failure'])
+async def test_pre_submit_host_skip_revoked(host,hass,monkeypatch,change):
     h=await ready(host,hass,grouping=True);api=h.coordinator.api
     assert h.coordinator.audio_grouping is not None
-    old=api._token
-    h.peer.hold=True
+    if change=='observer-failure':
+        def fail():
+            raise RuntimeError('invented authentication observer failure')
+        monkeypatch.setattr(h.coordinator.audio_commands,'observe_authentication',fail)
+    if change=='reset':api.reset_token()
+    elif change=='terminal':h.coordinator.revoke_audio_authentication()
+    else:token(api,'invented-token-B')
+    with pytest.raises((HomeAssistantError,RuntimeError)):
+        await call(hass,h,'media_next_track')
+    assert not any(r['command'].endswith('/next') for r in h.peer.receipts)
+    sent=asyncio.Event();h.peer.on_receipt=lambda r:sent.set()
     await h.value(0,0);await hass.async_block_till_done()
     await hass.services.async_call('switch','turn_on',{'entity_id':h.entity_ids[0]},blocking=True)
-    async with asyncio.timeout(3):await h.peer.seen.wait()
-    task=asyncio.create_task(call(hass,h,'media_next_track'))
-    try:
-        for _ in range(8):await asyncio.sleep(0)
-        assert not task.done()
-        if change=='persist-failure':
-            original=hass.config_entries.async_update_entry
-            def fail(entry,**kw):
-                if entry is h.entry and 'data' in kw:raise RuntimeError('invented persistence failure')
-                return original(entry,**kw)
-            monkeypatch.setattr(hass.config_entries,'async_update_entry',fail)
-        if change=='reset':api.reset_token()
-        else:token(api,'invented-token-B')
-        api._token=old;api._signal_token_changed()
-    finally:
-        h.peer.release.set()
-    with pytest.raises((HomeAssistantError,RuntimeError)):
-        await asyncio.wait_for(task,3)
-    assert not any(r['command'].endswith('/next') for r in h.peer.receipts)
-    h.peer.hold=False
-    sent=asyncio.Event();h.peer.on_receipt=lambda r:sent.set()
-    await hass.services.async_call('switch','turn_off',{'entity_id':h.entity_ids[0]},blocking=True)
     async with asyncio.timeout(3):await sent.wait()
-    assert h.peer.receipts[-1]['command'].endswith('/Off')
+    assert h.peer.receipts[-1]['command'].endswith('/On')
     await h.close()
 
 @pytest.mark.parametrize('owner,method',[('audio_grouping','async_close'),('audio_commands','async_close'),('audio_metadata','async_stop'),('audio_diagnostics','async_close'),('api','close'),('listener','unsubscribe')])
