@@ -11,6 +11,7 @@ and review the diff of ``tests/snapshots/controls_baseline.json``.
 from __future__ import annotations
 
 import json
+import logging
 import os
 from pathlib import Path
 
@@ -61,3 +62,25 @@ async def test_entities_match_baseline(hass, mock_connection, mock_entry, setup_
 
     assert BASELINE.exists(), "no baseline yet: run with LOXONE_UPDATE_BASELINE=1"
     assert BASELINE.read_text(encoding="utf-8") == text
+
+
+_DUPLICATE_MARKERS = (
+    "does not generate unique IDs",
+    "Entity id already exists - ignoring",
+)
+
+
+async def test_no_duplicate_entities_are_dropped(
+    hass, mock_connection, mock_entry, setup_loxone_entry, caplog
+):
+    """HA keeps the first entity per unique ID and drops later ones with an
+    error log. The baseline cannot see that, so check the log as well."""
+    caplog.set_level(logging.ERROR)
+    await setup_loxone_entry(mock_entry)
+    # The message is logged by the platform's component logger (e.g. homeassistant.components.button).
+    duplicates = [
+        record.getMessage()
+        for record in caplog.records
+        if record.levelno >= logging.ERROR and any(marker in record.getMessage() for marker in _DUPLICATE_MARKERS)
+    ]
+    assert not duplicates, "entities were dropped as duplicates:\n" + "\n".join(duplicates)
