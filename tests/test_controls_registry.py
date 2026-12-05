@@ -60,3 +60,31 @@ def test_control_def_is_frozen():
     definition = ControlDef(types=("Foo",), platform=Platform.SENSOR)
     with pytest.raises(AttributeError):
         definition.platform = Platform.BUTTON  # type: ignore[misc]
+
+
+def test_build_control_entities_uses_factory_on_copies(monkeypatch):
+    from homeassistant.const import Platform as _Platform
+
+    from custom_components.loxone import controls
+
+    seen = []
+
+    def factory(control, loxconfig):
+        seen.append(control)
+        return [("entity", control["uuidAction"])]
+
+    definition = ControlDef(types=("Foo",), platform=_Platform.SENSOR, factory=factory)
+    monkeypatch.setattr(controls, "INDEX", build_index([_module("fake", definition)]))
+
+    loxconfig = {
+        "rooms": {"r1": {"name": "Kitchen"}},
+        "cats": {},
+        "controls": {"u1": {"type": "Foo", "uuidAction": "u1", "room": "r1"}},
+    }
+
+    entities = controls.build_control_entities(_Platform.SENSOR, loxconfig)
+
+    assert entities == [("entity", "u1")]
+    assert seen[0]["room"] == "Kitchen"
+    assert loxconfig["controls"]["u1"]["room"] == "r1"  # original untouched
+    assert controls.build_control_entities(_Platform.BUTTON, loxconfig) == []

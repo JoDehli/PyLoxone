@@ -7,19 +7,23 @@ registration by import side effect.
 
 from __future__ import annotations
 
+import copy
 from collections.abc import Iterable, Mapping
 from types import MappingProxyType, ModuleType
+from typing import Any
 
 from homeassistant.const import Platform
 
+from ..helpers import add_room_and_cat_to_value_values, get_all
 from .base import CommandSpec, ControlDef, StateSpec
 
 __all__ = [
-    "CommandSpec",
-    "ControlDef",
     "INDEX",
     "MODULES",
+    "CommandSpec",
+    "ControlDef",
     "StateSpec",
+    "build_control_entities",
     "build_index",
 ]
 
@@ -49,3 +53,21 @@ def build_index(
 
 
 INDEX: Mapping[tuple[Platform, str], ControlDef] = build_index(MODULES)
+
+
+def build_control_entities(platform: Platform, loxconfig: dict) -> list[Any]:
+    """Create entities for all controls of ``platform`` that have a factory.
+
+    Each control is deep-copied before use, so the shared structure dict is
+    never mutated.
+    """
+    entities: list[Any] = []
+    seen: set[int] = set()
+    for (plat, _), definition in INDEX.items():
+        if plat is not platform or definition.factory is None or id(definition) in seen:
+            continue
+        seen.add(id(definition))
+        for raw in get_all(loxconfig, list(definition.types)):
+            control = add_room_and_cat_to_value_values(loxconfig, copy.deepcopy(raw))
+            entities.extend(definition.factory(control, loxconfig))
+    return entities

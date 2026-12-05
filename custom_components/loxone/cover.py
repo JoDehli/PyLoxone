@@ -20,11 +20,13 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
+from homeassistant.const import Platform
 from . import LoxoneEntity
 from .const import (SENDDOMAIN, SERVICE_DISABLE_SUN_AUTOMATION,
                     SERVICE_ENABLE_SUN_AUTOMATION, SERVICE_QUICK_SHADE,
                     SERVICE_WINDOW_SLIGHTLY_OPEN, SUPPORT_QUICK_SHADE,
                     SUPPORT_SLIGHTLY_OPEN, SUPPORT_SUN_AUTOMATION)
+from .controls import build_control_entities
 from .helpers import (add_room_and_cat_to_value_values, get_all,
                       get_or_create_device, map_range)
 from .miniserver import get_miniserver_from_hass
@@ -80,6 +82,7 @@ async def async_setup_entry(
             hass, miniserver.async_signal_new_device(NEW_COVERS), async_add_entities
         )
     )
+    entities.extend(build_control_entities(Platform.COVER, loxconfig))
     async_add_entities(entities)
 
     platform = entity_platform.async_get_current_platform()

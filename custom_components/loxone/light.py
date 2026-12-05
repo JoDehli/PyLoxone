@@ -6,6 +6,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
+from homeassistant.const import Platform
+from .controls import build_control_entities
 from .helpers import add_room_and_cat_to_value_values, get_all
 from .lights.colorpickers import LumiTech, RGBColorPicker, TunableWhiteLight
 from .lights.dimmer import EIBDimmer, LoxoneDimmer
@@ -149,4 +151,5 @@ async def async_setup_entry(
             else:
                 _LOGGER.error(f"Could not read picker_type of colorpicker")
 
+    entities.extend(build_control_entities(Platform.LIGHT, loxconfig))
     async_add_entities(entities)

@@ -14,8 +14,10 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
+from homeassistant.const import Platform
 from . import LoxoneEntity
 from .const import SENDDOMAIN
+from .controls import build_control_entities
 from .helpers import (add_room_and_cat_to_value_values, clean_unit, get_all,
                       get_or_create_device)
 from .miniserver import get_miniserver_from_hass
@@ -50,6 +52,7 @@ async def async_setup_entry(
         entities.append(new_number)
 
     entities.extend(build_numbers(loxconfig))
+    entities.extend(build_control_entities(Platform.NUMBER, loxconfig))
     async_add_entities(entities)
 
 

@@ -32,7 +32,9 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 from homeassistant.util import dt as dt_util
 
+from homeassistant.const import Platform
 from .const import CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, THROTTLE_KEEP_ALIVE_TIME
+from .controls import build_control_entities
 from .helpers import (add_room_and_cat_to_value_values, clean_unit, get_all, get_datetime_from_loxone, get_device,
                       get_or_create_device)
 from .intercom.entities import intercom_sensors
@@ -367,6 +369,7 @@ async def async_setup_entry(
         async_dispatcher_connect(hass, miniserver.async_signal_new_device(NEW_SENSOR), async_add_sensors)
     )
 
+    entities.extend(build_control_entities(Platform.SENSOR, loxconfig))
     async_add_entities(entities, update_before_add=True)
 
 
