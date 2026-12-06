@@ -68,3 +68,7 @@ uv.lock
 docs/*.pdf
 docs/1700_Structure-File.txt
 docs/CommunicatingWithMiniserver.txt
+
+# Generated in the docs workflow (rendered from docs/CONNECTION_FLOW.md)
+site-docs/developer/connection-flow-light.svg
+site-docs/developer/connection-flow-dark.svg

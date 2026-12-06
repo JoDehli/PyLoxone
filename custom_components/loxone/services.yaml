@@ -346,3 +346,26 @@ audio_preset_edit:
         room ID with an integer level from 0 to 100.
       selector:
         object: null
+
+
+set_temporary_temperature:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    temperature:
+      required: true
+      example: 22
+      selector:
+        number:
+          min: 5
+          max: 40
+          step: 0.5
+          unit_of_measurement: "°"
+          mode: box
+    duration:
+      required: false
+      example: "01:30:00"
+      selector:
+        duration:
