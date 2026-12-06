@@ -2,14 +2,14 @@
 
 This is one combined backend and Audioserver Management contribution for existing
 PR **#589**, not an older-version approval followed by an upgrade. Jo retains
-upstream review/merge/release control. This offline successor is not yet a public
-PR refresh, host release, preview update, installation or household acceptance.
+upstream review/merge/release control. The contribution and complete preview are separate
+from an upstream release, installation or household acceptance.
 
 ## Inputs and dependency choice
 
 | Input | Exact revision/version |
 |---|---|
-| Integrated upstream master | `b6d727ec60f95f7df4df30a9a3570ef879b0dc9b` |
+| Integrated upstream master | `6acf6d04388769d8caee3ee4d5faf75be4bcf169` |
 | Released host 0.13.0, distinct from master | `6d0dee8c8aa5098ecd84d2f0ad0af35e724175b4` |
 | Previously accepted Audio0.2.1/backend/UI host | `fbd818109ffd7ba67a30ca7b24a7598742ef903b` |
 | Public Audio library | `PyLoxone-Audio==0.2.1` |
@@ -77,7 +77,9 @@ volume remain available when enhanced playback is disabled. See [AUDIO.md](AUDIO
 | `docs/AUDIO*.md`, `README.md`, `PUBLICATION.md`, `requirements-dev.txt` comments | Honest dependency/queue/timing handoff; distinguish the unchanged maintainer Core10 lock from separately qualified Core12 |
 
 The normal merge preserves incoming update entity/firmware code, wallbox0kW fix,
-public-key recovery and temporary-user-block retry. The temporary4003 early return
+public-key recovery, bounded user-block backoff and temporary climate overrides.
+Disabled-user4006 retains the token and stops retrying, while revoking audio
+authority before returning. The temporary4003 early return
 stays ahead of terminal audio revocation; terminal-only revocation, identity/token
 binding, pin/client UUID preservation and independent unload remain intact. No
 firmware check/update permission follows from carrying that source.

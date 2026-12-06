@@ -734,6 +734,7 @@ async def _async_setup_entry(hass, config_entry):
             LoxoneAuthEscalatedError,
         ) as e:
             if is_user_disabled(e):
+                coordinator.revoke_audio_authentication()
                 # 4006: the administrator disabled this user. Neither a
                 # new password nor a reload helps, so stop here (run()
                 # does not retry it either). The token is kept.

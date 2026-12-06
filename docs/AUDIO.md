@@ -4,8 +4,8 @@ PyLoxone uses PyLoxone-Audio for Audio Server playback and source handling. Keep
 
 This current-base contribution targets public **PyLoxone-Audio 0.2.1**, with the
 backend and management UI together. The queued-command successor uses released
-**pyloxone-api 0.6.1** unchanged; no API extension/release is required. This local
-successor still needs its independent review and public contribution handoff.
+**pyloxone-api 0.6.1** unchanged; no API extension/release is required.
+This is a preview contribution, not an upstream release or household acceptance.
 
 ## Required setup
 

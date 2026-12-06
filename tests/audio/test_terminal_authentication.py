@@ -149,7 +149,16 @@ async def test_terminal_task_error_revokes_pending_audio_before_storage(
         assert not guard()
 
 
-@pytest.mark.parametrize("error", [LoxoneRemoteConnectDeniedError, LoxonePublicKeyMismatchError])
+def user_disabled_error(message):
+    from websockets.exceptions import ConnectionClosedError
+    from websockets.frames import Close
+    error = LoxoneUnauthorisedError(message)
+    error.__cause__ = ConnectionClosedError(Close(4006, "synthetic disabled user"), None)
+    return error
+
+
+@pytest.mark.parametrize("error", [LoxoneRemoteConnectDeniedError, LoxonePublicKeyMismatchError,
+                                  pytest.param(user_disabled_error, id="user_disabled")])
 async def test_terminal_connection_refusal_revokes_old_live_audio(
     hass, grouped_setup, audio_setup, monkeypatch, error
 ):
