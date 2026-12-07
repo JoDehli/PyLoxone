@@ -27,6 +27,9 @@ PLAIN_TURN_ON_COMMAND = "changeTo/99"
 # Dimmer/EIBDimmer circuits report "position" (0-100).
 CIRCUIT_STATE_KINDS = ("active", "position")
 
+# Subcontrol types that can carry the master brightness.
+DIMMER_TYPES = ("Dimmer", "EIBDimmer")
+
 
 class LoxoneLightControllerV2(LoxoneEntity, LightEntity):
     """Representation of a Light Controller V2."""
@@ -67,18 +70,32 @@ class LoxoneLightControllerV2(LoxoneEntity, LightEntity):
         self._uuid_dict = {}
 
         self._sub_controls = OrderedDict({})
+        circuits = []
         for uuid, control in kwargs.get("subControls", {}).items():
             self._sub_controls[uuid] = {
                 "name": control["name"],
                 "type": control["type"],
             }
-            if "masterValue" in uuid and control.get("type") in ["Dimmer", "EIBDimmer"]:
+            if "masterValue" in uuid and control.get("type") in DIMMER_TYPES:
                 self._master_value = control
             elif "masterValue" not in uuid:
+                if "masterColor" not in uuid:
+                    circuits.append(control)
                 for kind in CIRCUIT_STATE_KINDS:
                     state_uuid = (control.get("states") or {}).get(kind)
                     if state_uuid:
                         self._circuit_state_uuids[state_uuid] = kind
+
+        # The Miniserver only adds a masterValue subcontrol when the
+        # controller has more than one circuit. With a single dimmer
+        # circuit that circuit is the master brightness, so it takes the
+        # master's place (same states and command format).
+        if (
+            not self._master_value
+            and len(circuits) == 1
+            and circuits[0].get("type") in DIMMER_TYPES
+        ):
+            self._master_value = circuits[0]
 
         if self._master_value:
             self._master_value_uuid = self._master_value.get("uuidAction")
