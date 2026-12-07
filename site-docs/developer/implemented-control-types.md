@@ -8,7 +8,7 @@ Status: **implemented** = covers the Structure File spec, **partial** = works, w
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `LightControllerV2` | `light.py`, `switch.py` | partial | Moods as effects, master brightness, on/off from moods and master value. `favoriteMoods` / `additionalMoods` unused; mood-maintenance commands missing |
+| `LightControllerV2` | `light.py`, `switch.py` | partial | Moods as effects, master brightness (a single Dimmer/EIBDimmer circuit acts as master when there is no `masterValue`), on/off from moods and master value. `favoriteMoods` / `additionalMoods` unused; mood-maintenance commands missing |
 | `Dimmer`, `EIBDimmer` | `light.py` | implemented | Cosmetic only: no min/max/step attributes |
 | `ColorPickerV2` (also `ColorPicker`) | `light.py` (sub-control) | partial | HSV and color temperature work. Sequences and favorites missing; V1 `ColorPicker` unsupported |
 | `LightController` | – | missing | |
