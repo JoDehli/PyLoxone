@@ -827,7 +827,7 @@ class LoxoneClimateController(LoxoneEntity, SensorEntity):
 
 class LoxoneNotificationsSensor(LoxoneEntity, SensorEntity):
     _attr_should_poll = False
-    _attr_name = "Loxone Notificaitons"
+    _attr_name = "Loxone Notifications"
     _attr_icon = "mdi:information-outline"
     _attr_unique_id = "loxone_notifications"
     _attr_entity_category = EntityCategory.DIAGNOSTIC
