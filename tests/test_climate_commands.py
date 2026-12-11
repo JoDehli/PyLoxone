@@ -408,8 +408,8 @@ def _service_rc(sent, operating_mode, active_mode=ActiveMode.COMFORT, hours=4):
     # The service works regardless of the "set temperature as" option.
     rc._setpoint_mode = IRC_SETPOINT_COMFORT_OFFSET
     rc.entity_id = "climate.kitchen"
-    rc._attr_min_temp = 5
-    rc._attr_max_temp = 40
+    # min_temp/max_temp (5-40 °C) follow the controller's unit.
+    rc.details = {"format": "%.1f°C"}
     return rc
 
 
@@ -572,3 +572,116 @@ def test_range_controller_in_heat_cool_mode_keeps_its_range():
     assert rc.native_target_temperature is None
     assert rc.native_target_temperature_low == 21.0
     assert rc.native_target_temperature_high == 24.0
+
+
+def _hass_with_unit(unit):
+    return SimpleNamespace(config=SimpleNamespace(units=SimpleNamespace(temperature_unit=unit)))
+
+
+@pytest.mark.parametrize(
+    ("format_str", "ha_unit", "expected"),
+    [
+        # A bare degree sign is what room controllers on a °F Miniserver send.
+        ("%.1f°", "°F", "°F"),
+        ("%.1f°", "°C", "°C"),
+        ("%.1f", "°F", "°F"),
+        (None, "°F", "°F"),
+        # An explicit unit in the format string wins over HA's unit system.
+        ("%.1f°F", "°C", "°F"),
+        ("%.1f°C", "°F", "°C"),
+    ],
+)
+@pytest.mark.parametrize("cls_name", ["LoxoneRoomController", "LoxoneRoomControllerV2", "LoxoneAcControl"])
+def test_bare_degree_format_uses_ha_unit_system(cls_name, format_str, ha_unit, expected):
+    from custom_components.loxone import climate
+
+    entity = getattr(climate, cls_name).__new__(getattr(climate, cls_name))
+    entity.hass = _hass_with_unit(ha_unit)
+    entity.details = {} if format_str is None else {"format": format_str}
+    assert entity.native_temperature_unit == expected
+
+
+@pytest.mark.parametrize(
+    ("cls_name", "limits_c", "limits_f"),
+    [
+        ("LoxoneRoomController", (7.0, 35.0), (44.6, 95.0)),
+        ("LoxoneRoomControllerV2", (5.0, 40.0), (41.0, 104.0)),
+    ],
+)
+def test_room_controller_limits_follow_the_unit(cls_name, limits_c, limits_f):
+    """The limits are defined in °C; on a °F controller a 70 °F setpoint must be allowed."""
+    from custom_components.loxone import climate
+
+    for fmt, (low, high) in (("%.1f°C", limits_c), ("%.1f°F", limits_f)):
+        entity = getattr(climate, cls_name).__new__(getattr(climate, cls_name))
+        entity.hass = _hass_with_unit("°C")
+        entity.details = {"format": fmt}
+        assert entity.min_temp == pytest.approx(low)
+        assert entity.max_temp == pytest.approx(high)
+
+
+@pytest.mark.parametrize(
+    ("format_str", "ha_unit", "expected"),
+    [("%.1f°", "°F", "°F"), ("%.1f°", "°C", "°C"), ("%.1f°F", "°C", "°F"), (None, "°F", "°F")],
+)
+def test_irc_v2_comfort_temperature_sensor_unit(format_str, ha_unit, expected):
+    """Was hardcoded to °C, so a 70 °F comfort temperature read as 70 °C."""
+    from custom_components.loxone.sensor import LoxoneRoomControllerTemperatureSensor
+
+    sensor = LoxoneRoomControllerTemperatureSensor(
+        name="Room Comfort Temperature",
+        uuid="uuid-comfort",
+        device_info=None,
+        parent_uuid="rc-uuid",
+        format_str=format_str,
+    )
+    sensor.hass = _hass_with_unit(ha_unit)
+    assert sensor.native_unit_of_measurement == expected
+
+
+@pytest.mark.parametrize(
+    ("format_str", "ms_temp_unit", "ha_unit", "expected"),
+    [
+        # msInfo.tempUnit beats HA's unit system for a bare degree sign...
+        ("%.1f°", 1, "°C", "°F"),
+        ("%.1f°", 0, "°F", "°C"),
+        (None, 1, "°C", "°F"),
+        # ...but an explicit unit in the format string still wins.
+        ("%.1f°C", 1, "°F", "°C"),
+        ("%.1f°F", 0, "°C", "°F"),
+        # Unknown value: fall back to HA's unit system.
+        ("%.1f°", 7, "°F", "°F"),
+    ],
+)
+@pytest.mark.parametrize("cls_name", ["LoxoneRoomController", "LoxoneRoomControllerV2", "LoxoneAcControl"])
+def test_miniserver_temp_unit_is_used_for_bare_degree(cls_name, format_str, ms_temp_unit, ha_unit, expected):
+    from custom_components.loxone import climate
+
+    entity = getattr(climate, cls_name).__new__(getattr(climate, cls_name))
+    entity.hass = _hass_with_unit(ha_unit)
+    entity.ms_temp_unit = ms_temp_unit
+    entity.details = {} if format_str is None else {"format": format_str}
+    assert entity.native_temperature_unit == expected
+
+
+def test_irc_v2_comfort_temperature_sensor_uses_miniserver_unit():
+    from custom_components.loxone.sensor import LoxoneRoomControllerTemperatureSensor
+
+    sensor = LoxoneRoomControllerTemperatureSensor(
+        name="Room Comfort Temperature",
+        uuid="uuid-comfort",
+        device_info=None,
+        parent_uuid="rc-uuid",
+        format_str="%.1f°",
+        ms_temp_unit=1,
+    )
+    sensor.hass = _hass_with_unit("°C")
+    assert sensor.native_unit_of_measurement == "°F"
+
+
+@pytest.mark.parametrize(("ms_info", "expected"), [({"tempUnit": 1}, 1), ({"tempUnit": 0}, 0), ({}, None)])
+def test_miniserver_temp_unit(ms_info, expected):
+    from custom_components.loxone.miniserver import MiniServer
+
+    ms = MiniServer(None, {"msInfo": ms_info}, None)
+    assert ms.temp_unit == expected

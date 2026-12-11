@@ -34,7 +34,7 @@ from homeassistant.util import dt as dt_util
 
 from .const import CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, THROTTLE_KEEP_ALIVE_TIME
 from .helpers import (add_room_and_cat_to_value_values, clean_unit, get_all, get_datetime_from_loxone, get_device,
-                      get_or_create_device)
+                      get_or_create_device, temperature_unit_from_format)
 from .intercom.entities import intercom_sensors
 from .load_manager import build_sensors as load_manager_sensors
 from .miniserver import get_miniserver_from_hass
@@ -322,6 +322,8 @@ async def async_setup_entry(
                 uuid=states["comfortTemperature"],
                 device_info=device_info,
                 parent_uuid=irc["uuidAction"],
+                format_str=irc.get("details", {}).get("format"),
+                ms_temp_unit=miniserver.temp_unit,
             ))
 
         if "comfortTemperatureCool" in states:
@@ -330,6 +332,8 @@ async def async_setup_entry(
                 uuid=states["comfortTemperatureCool"],
                 device_info=device_info,
                 parent_uuid=irc["uuidAction"],
+                format_str=irc.get("details", {}).get("format"),
+                ms_temp_unit=miniserver.temp_unit,
             ))
 
     if "globalStates" in loxconfig:
@@ -698,11 +702,20 @@ class LoxoneRoomControllerTemperatureSensor(SensorEntity):
     """Sensor for IRoomControllerV2 comfort temperature states."""
 
     _attr_device_class = SensorDeviceClass.TEMPERATURE
-    _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
-    def __init__(self, name: str, uuid: str, device_info: DeviceInfo, parent_uuid: str):
+    def __init__(
+        self,
+        name: str,
+        uuid: str,
+        device_info: DeviceInfo,
+        parent_uuid: str,
+        format_str: str | None = None,
+        ms_temp_unit: int | None = None,
+    ):
+        self._format = format_str
+        self._ms_temp_unit = ms_temp_unit
         self._attr_name = name
         self._uuid = uuid
         self._attr_unique_id = uuid
@@ -714,6 +727,13 @@ class LoxoneRoomControllerTemperatureSensor(SensorEntity):
         """Subscribe to Loxone events."""
         self.async_on_remove(
             self.hass.bus.async_listen(EVENT, self.event_handler)
+        )
+
+    @property
+    def native_unit_of_measurement(self) -> str:
+        """Same unit as the room controller: the Miniserver sends its own unit."""
+        return temperature_unit_from_format(
+            self._format, self._ms_temp_unit, self.hass
         )
 
     async def event_handler(self, e):
