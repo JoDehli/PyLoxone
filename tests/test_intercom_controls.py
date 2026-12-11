@@ -364,3 +364,35 @@ def test_voice_reply_parser(payload):
 
 def test_voice_reply_discovery_is_bounded():
     assert len(controls.voice_replies(["Reply"] * 1000)) == controls.MAX_REPLIES
+
+
+async def test_two_intercoms_get_their_voice_replies_once(hass, loxapp3, mock_connection, mock_entry, setup_loxone_entry, caplog):
+    """Each Intercom's reply buttons are created once; the other Intercom's
+    replies are not created again (a second listener would duplicate them)."""
+    loxapp3["controls"]["back"] = {
+        "name": "Back intercom",
+        "type": "IntercomV2",
+        "uuidAction": "back-control",
+        "room": "hall",
+        "cat": "entrance",
+        "details": {"deviceType": 1, "deviceUuid": "back-hardware", "serialNo": "TEST-BACK"},
+        "states": {name: "back-" + name for name in STATE_NAMES},
+    }
+    await setup_loxone_entry(mock_entry)
+    coordinator = hass.data[DOMAIN][mock_entry.entry_id]
+    await coordinator.api._fake_callback(
+        {
+            "front-answers": json.dumps(["Please wait", "", "Leave the parcel"]),
+            "back-answers": json.dumps(["Back reply"]),
+        }
+    )
+    await hass.async_block_till_done()
+
+    replies = sorted(
+        entity.unique_id
+        for entity in er.async_get(hass).entities.values()
+        if entity.config_entry_id == mock_entry.entry_id and "_reply_" in entity.unique_id
+    )
+    assert len(replies) == 3, replies
+    assert len({unique_id for unique_id in replies}) == 3
+    assert "does not generate unique IDs" not in caplog.text

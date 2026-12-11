@@ -3,31 +3,22 @@
 from __future__ import annotations
 
 import logging
-from typing import Literal
 
-import homeassistant.helpers.config_validation as cv
-import voluptuous as vol
 from homeassistant.components.binary_sensor import (BinarySensorDeviceClass,
                                                     BinarySensorEntity)
-from homeassistant.components.sensor import CONF_STATE_CLASS
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import (CONF_DEVICE_CLASS, CONF_NAME,
-                                 CONF_UNIT_OF_MEASUREMENT, CONF_VALUE_TEMPLATE,
+from homeassistant.const import (CONF_VALUE_TEMPLATE,
                                  STATE_OFF, STATE_ON, STATE_UNKNOWN)
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
+from homeassistant.const import Platform
 from . import LoxoneEntity
-from .const import CONF_ACTIONID, DOMAIN, SENDDOMAIN
-from .helpers import (add_room_and_cat_to_value_values, get_all,
-                      get_or_create_device)
-from .intercom.entities import intercom_binary_sensors
-from .load_manager import build_binary_sensors as load_manager_binary_sensors
+from .controls import SetupContext, build_control_entities
+from .helpers import (get_or_create_device)
 from .miniserver import get_miniserver_from_hass
-from .wallbox2 import build_binary_sensors
-from .window_monitor import LoxoneWindowContactSensor, window_contacts
 
 _LOGGER = logging.getLogger(__name__)
 NEW_SENSOR = "binairy_sensors"
@@ -69,27 +60,7 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    for sensor in get_all(loxconfig, "InfoOnlyDigital"):
-        sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
-        sensor.update({"type": "digital"})
-        entities.append(LoxoneDigitalSensor(**sensor))
-
-    for sensor in get_all(loxconfig, "PresenceDetector"):
-        sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
-        sensor.update({"type": "presence"})
-        entities.append(LoxoneDigitalSensor(**sensor))
-
-    for sensor in get_all(loxconfig, "SmokeAlarm"):
-        sensor = add_room_and_cat_to_value_values(loxconfig, sensor)
-        sensor.update({"type": "smoke"})
-        entities.append(LoxoneDigitalSensor(**sensor))
-
-    # #524: one window binary sensor per WindowMonitor contact (the lock
-    # state is part of the contact's enum sensor, see window_monitor.py).
-    try:
-        entities.extend(LoxoneWindowContactSensor(contact) for contact in window_contacts(loxconfig))
-    except Exception:
-        _LOGGER.exception("Skipping WindowMonitor controls")
+    # #524 WindowMonitor contact sensors: see controls/window_monitor.py.
 
     @callback
     def async_add_binary_sensors(_):
@@ -102,13 +73,12 @@ async def async_setup_entry(
             async_add_binary_sensors,
         )
     )
-    entities.extend(build_binary_sensors(loxconfig))
-    entities.extend(load_manager_binary_sensors(loxconfig))
-    # #466: Intercom Gen 2 ringing and online state.
-    try:
-        entities.extend(intercom_binary_sensors(hass, config_entry))
-    except Exception:
-        _LOGGER.exception("Skipping IntercomV2 controls")
+    entities.extend(
+        build_control_entities(
+            Platform.BINARY_SENSOR,
+            SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
+        )
+    )
     async_add_entities(entities)
 
 

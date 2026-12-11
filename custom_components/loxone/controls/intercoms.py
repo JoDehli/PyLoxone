@@ -1,0 +1,30 @@
+"""Intercom (V1): one switch per sub-control, named "<intercom> - <sub-control>".
+
+The entity class stays in switch.py; the factory imports it lazily.
+IntercomV2 is handled separately (intercom/ package).
+"""
+
+from __future__ import annotations
+
+from homeassistant.const import Platform
+
+from ..helpers import add_room_and_cat_to_value_values
+from .base import ControlDef, SetupContext
+
+
+def _intercom(control: dict, ctx: SetupContext) -> list:
+    from ..switch import LoxoneIntercomSubControl
+
+    entities = []
+    if "subControls" in control:
+        for sub_name in control["subControls"]:
+            subcontrol = control["subControls"][sub_name]
+            sub = add_room_and_cat_to_value_values(ctx.loxconfig, subcontrol)
+            sub.update({"name": "{} - {}".format(control["name"], subcontrol["name"])})
+            entities.append(LoxoneIntercomSubControl(**sub))
+    return entities
+
+
+CONTROLS = (
+    ControlDef(types=("Intercom",), platform=Platform.SWITCH, factory=_intercom),
+)

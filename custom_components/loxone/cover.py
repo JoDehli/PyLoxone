@@ -20,13 +20,14 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
+from homeassistant.const import Platform
 from . import LoxoneEntity
 from .const import (SENDDOMAIN, SERVICE_DISABLE_SUN_AUTOMATION,
                     SERVICE_ENABLE_SUN_AUTOMATION, SERVICE_QUICK_SHADE,
                     SERVICE_WINDOW_SLIGHTLY_OPEN, SUPPORT_QUICK_SHADE,
                     SUPPORT_SLIGHTLY_OPEN, SUPPORT_SUN_AUTOMATION)
-from .helpers import (add_room_and_cat_to_value_values, get_all,
-                      get_or_create_device, map_range)
+from .controls import SetupContext, build_control_entities
+from .helpers import (get_or_create_device, map_range)
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -54,23 +55,6 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    for cover in get_all(loxconfig, ["Jalousie", "Gate", "Window"]):
-        cover = add_room_and_cat_to_value_values(loxconfig, cover)
-        cover.update(
-            {
-                "hass": hass,
-            }
-        )
-        if cover["type"] == "Gate":
-            new_gate = LoxoneGate(**cover)
-            entities.append(new_gate)
-        elif cover["type"] == "Window":
-            new_window = LoxoneWindow(**cover)
-            entities.append(new_window)
-        else:
-            new_jalousie = LoxoneJalousie(**cover)
-            entities.append(new_jalousie)
-
     @callback
     def async_add_covers(_):
         async_add_entities(_)
@@ -78,6 +62,12 @@ async def async_setup_entry(
     miniserver.listeners.append(
         async_dispatcher_connect(
             hass, miniserver.async_signal_new_device(NEW_COVERS), async_add_entities
+        )
+    )
+    entities.extend(
+        build_control_entities(
+            Platform.COVER,
+            SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
         )
     )
     async_add_entities(entities)

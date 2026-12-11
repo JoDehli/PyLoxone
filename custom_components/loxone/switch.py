@@ -17,13 +17,12 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
+from homeassistant.const import Platform
 from . import LoxoneEntity
 from .const import SENDDOMAIN
-from .helpers import (add_room_and_cat_to_value_values, get_all,
-                      get_or_create_device)
-from .intercom.entities import intercom_switches
+from .controls import SetupContext, build_control_entities
+from .helpers import (get_or_create_device)
 from .miniserver import get_miniserver_from_hass
-from .wallbox2 import build_switches
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -48,49 +47,12 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    for switch_entity in get_all(loxconfig, ["Switch", "TimedSwitch", "Intercom", "IRoomControllerV2", "LightControllerV2"]):
-        switch_entity = add_room_and_cat_to_value_values(loxconfig, switch_entity)
-
-        if switch_entity["type"] in ["Switch"]:
-            new_switch = LoxoneSwitch(**switch_entity)
-            entities.append(new_switch)
-
-        elif switch_entity["type"] == "TimedSwitch":
-            new_switch = LoxoneTimedSwitch(**switch_entity)
-            entities.append(new_switch)
-
-        elif switch_entity["type"] == "Intercom":
-            if "subControls" in switch_entity:
-                for sub_name in switch_entity["subControls"]:
-                    subcontol = switch_entity["subControls"][sub_name]
-
-                    _ = subcontol
-                    _ = add_room_and_cat_to_value_values(loxconfig, _)
-                    _.update(
-                        {
-                            "name": "{} - {}".format(
-                                switch_entity["name"], subcontol["name"]
-                            )
-                        }
-                    )
-
-                    new_switch = LoxoneIntercomSubControl(**_)
-                    entities.append(new_switch)
-        elif switch_entity["type"] == "IRoomControllerV2":
-            states = switch_entity.get("states", {})
-            if "overrideEntries" in states:
-                override_kwargs = {**switch_entity, "type": "RoomControllerOverride"}
-                entities.append(LoxoneRoomControllerOverride(**override_kwargs))
-        elif switch_entity["type"] == "LightControllerV2":
-            if switch_entity.get("presence", None):
-                override_kwargs = {**switch_entity, "type": "PresenceDetectionSwitch"}
-                entities.append(LoxoneLightPresenceSwitch(**override_kwargs))
-    entities.extend(build_switches(loxconfig))
-    # #466: Intercom Gen 2 bell mute.
-    try:
-        entities.extend(intercom_switches(hass, config_entry))
-    except Exception:
-        _LOGGER.exception("Skipping IntercomV2 controls")
+    entities.extend(
+        build_control_entities(
+            Platform.SWITCH,
+            SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
+        )
+    )
     async_add_entities(entities)
 
 

@@ -172,13 +172,17 @@ def get_cat_name_from_cat_uuid(lox_config: dict, cat_uuid: str):
 
 
 def add_room_and_cat_to_value_values(loxconfig: dict, sensor: dict):
-    sensor.update(
-        {
-            "room": get_room_name_from_room_uuid(loxconfig, sensor.get("room", "")),
-            "cat": get_cat_name_from_cat_uuid(loxconfig, sensor.get("cat", "")),
-        }
-    )
-    return sensor
+    """Return a copy of ``sensor`` with room and category names instead of UUIDs.
+
+    The input is not changed: the structure dict is shared by all platforms,
+    and converting it in place would blank the room for the second platform
+    that reads the same control.
+    """
+    return {
+        **sensor,
+        "room": get_room_name_from_room_uuid(loxconfig, sensor.get("room", "")),
+        "cat": get_cat_name_from_cat_uuid(loxconfig, sensor.get("cat", "")),
+    }
 
 
 def get_miniserver_type(t):

@@ -15,8 +15,9 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from . import LoxoneEntity
 from .const import SENDDOMAIN
-from .helpers import (add_room_and_cat_to_value_values, get_all,
-                      get_or_create_device)
+from homeassistant.const import Platform
+from .controls import SetupContext, build_control_entities
+from .helpers import (get_or_create_device)
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -45,17 +46,12 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    for text_entity in get_all(loxconfig, ["TextInput"]):
-
-        text_entity = add_room_and_cat_to_value_values(loxconfig, text_entity)
-        text_entity.update(
-            {
-                "config_entry": config_entry,
-            }
+    entities.extend(
+        build_control_entities(
+            Platform.TEXT,
+            SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
         )
-        new_text = LoxoneText(**text_entity)
-        entities.append(new_text)
-
+    )
     async_add_entities(entities)
 
 
