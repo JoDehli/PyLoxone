@@ -13,6 +13,7 @@ import asyncio
 from types import SimpleNamespace
 
 from custom_components.loxone.lights.lightcontroller import LoxoneLightControllerV2
+from homeassistant.components.light import ATTR_BRIGHTNESS, ColorMode
 from homeassistant.const import STATE_UNKNOWN
 
 
@@ -296,3 +297,73 @@ def test_init_collects_circuit_state_uuids_and_skips_master():
         "uuid-circuit-2-pos": "position",
     }
     assert controller._master_value_uuid == "lc-uuid/masterValue"
+
+
+# --- single circuit: the circuit is the master brightness -----------------
+
+
+def _single_circuit_controller(circuit_type="Dimmer", extra=None):
+    sub_controls = {
+        "lc-uuid/AI1": {
+            "uuidAction": "lc-uuid/AI1",
+            "name": "Taklamper", "type": circuit_type,
+            "states": {"position": "uuid-c1-pos", "min": "uuid-c1-min", "max": "uuid-c1-max"},
+        },
+    }
+    sub_controls.update(extra or {})
+    return LoxoneLightControllerV2(
+        uuidAction="lc-uuid",
+        name="Gang",
+        states={"activeMoods": "uuid-activemoods"},
+        room="", cat="", details={},
+        async_add_devices=lambda *args, **kwargs: None,
+        subControls=sub_controls,
+    )
+
+
+def test_single_dimmer_circuit_becomes_the_master_brightness():
+    """The Miniserver adds no masterValue to a controller with only one
+    circuit; that dimmer circuit then carries the master brightness."""
+    controller = _single_circuit_controller()
+
+    assert controller._master_value_uuid == "lc-uuid/AI1"
+    assert controller._master_position_uuid == "uuid-c1-pos"
+    assert controller._master_min_uuid == "uuid-c1-min"
+    assert controller._master_max_uuid == "uuid-c1-max"
+    assert controller._attr_supported_color_modes == {ColorMode.BRIGHTNESS}
+
+
+def test_single_dimmer_circuit_brightness_command_goes_to_the_circuit():
+    controller = _single_circuit_controller()
+    sent = []
+    controller.hass = SimpleNamespace(
+        bus=SimpleNamespace(async_fire=lambda domain, data: sent.append(data))
+    )
+    controller.async_schedule_update_ha_state = lambda: None
+
+    asyncio.run(controller.async_turn_on(**{ATTR_BRIGHTNESS: 255}))
+
+    assert sent == [{"uuid": "lc-uuid/AI1", "value": 100}]
+
+
+def test_single_switch_circuit_stays_on_off():
+    controller = _single_circuit_controller(circuit_type="Switch")
+
+    assert controller._master_value_uuid is None
+    assert controller._attr_supported_color_modes == {ColorMode.ONOFF}
+
+
+def test_two_circuits_without_master_get_no_brightness():
+    controller = _single_circuit_controller(
+        extra={"lc-uuid/AI2": {"name": "Kreis 2", "type": "Dimmer", "states": {}}}
+    )
+
+    assert controller._master_value_uuid is None
+
+
+def test_master_color_is_not_counted_as_a_circuit():
+    controller = _single_circuit_controller(
+        extra={"lc-uuid/masterColor": {"name": "Master color", "type": "ColorPickerV2", "states": {}}}
+    )
+
+    assert controller._master_value_uuid == "lc-uuid/AI1"
