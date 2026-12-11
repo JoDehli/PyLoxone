@@ -16,7 +16,7 @@ from typing import Any
 from homeassistant.const import Platform
 
 from ..helpers import add_room_and_cat_to_value_values, get_all
-from . import alarm_media, basic, covers, dimmers, fans, hvac, intercom_v2, intercoms, lights, load_manager, meters, radio, wallbox2, window_monitor
+from . import alarm_media, basic, central, covers, dimmers, fans, hvac, intercom_v2, intercoms, lights, load_manager, meters, radio, wallbox2, window_monitor
 from .base import CommandSpec, ControlDef, SetupContext
 
 __all__ = [
@@ -33,7 +33,7 @@ _LOGGER = logging.getLogger(__name__)
 
 # Control modules, listed explicitly. Add a module here when it is implemented.
 MODULES: tuple[ModuleType, ...] = (
-    alarm_media, basic, covers, dimmers, fans, hvac, intercom_v2, intercoms, lights, load_manager, meters, radio,
+    alarm_media, basic, central, covers, dimmers, fans, hvac, intercom_v2, intercoms, lights, load_manager, meters, radio,
     wallbox2, window_monitor,
 )
 
