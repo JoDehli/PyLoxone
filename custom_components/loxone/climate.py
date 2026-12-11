@@ -33,7 +33,8 @@ from .const import (CLIMATE_EVENT, CONF_HVAC_AUTO_MODE, CONF_IRC_OVERRIDE_HOURS,
                     DEFAULT_IRC_SETPOINT_MODE, IRC_SETPOINT_MANUAL_OVERRIDE,
                     PRESET_PAUSED_WINDOW, PRESET_SCHEDULE, SENDDOMAIN,
                     SERVICE_SET_TEMPORARY_TEMPERATURE)
-from .helpers import add_room_and_cat_to_value_values, get_all, get_or_create_device
+from .helpers import (add_room_and_cat_to_value_values, get_all, get_or_create_device,
+                      temperature_unit_from_format)
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -159,6 +160,7 @@ async def async_setup_entry(
     """Set up LoxoneRoomControllerV2."""
     miniserver = get_miniserver_from_hass(hass, config_entry)
     loxconfig = miniserver.lox_config.json
+    ms_temp_unit = miniserver.temp_unit
     entities = []
 
     options = config_entry.options
@@ -167,6 +169,7 @@ async def async_setup_entry(
         climate.update(
             {
                 "hass": hass,
+                "ms_temp_unit": ms_temp_unit,
                 CONF_HVAC_AUTO_MODE: 0,
                 CONF_IRC_SETPOINT_MODE: options.get(
                     CONF_IRC_SETPOINT_MODE, DEFAULT_IRC_SETPOINT_MODE
@@ -183,6 +186,7 @@ async def async_setup_entry(
         climate.update(
             {
                 "hass": hass,
+                "ms_temp_unit": ms_temp_unit,
                 CONF_HVAC_AUTO_MODE: 0,
             }
         )
@@ -193,6 +197,7 @@ async def async_setup_entry(
         accontrol.update(
             {
                 "hass": hass,
+                "ms_temp_unit": ms_temp_unit,
             }
         )
         entities.append(LoxoneAcControl(**accontrol))
@@ -263,27 +268,6 @@ IRC_RESTRICTED_COOLING_ONLY = 1
 IRC_RESTRICTED_HEATING_ONLY = 2
 
 
-def _temperature_unit_from_format(
-    format_str: str | None, hass: HomeAssistant | None = None
-) -> str:
-    """Temperature unit from a Loxone format string such as ``%.1f°F``.
-
-    The Miniserver sends temperatures in the unit set in Loxone Config;
-    the format string usually carries it. Room controllers often use a bare
-    degree sign (``%.1f°``), which says nothing about the unit. Then fall
-    back to Home Assistant's configured unit system, and to Celsius when
-    Home Assistant is not available.
-    """
-    if format_str:
-        if "F" in format_str:
-            return UnitOfTemperature.FAHRENHEIT
-        if "C" in format_str:
-            return UnitOfTemperature.CELSIUS
-    if hass is not None:
-        return hass.config.units.temperature_unit
-    return UnitOfTemperature.CELSIUS
-
-
 def _celsius_to(value: float, unit: str) -> float:
     """Convert a limit defined in °C to the entity's unit."""
     return TemperatureConverter.convert(value, UnitOfTemperature.CELSIUS, unit)
@@ -298,6 +282,9 @@ def _irc_int(value) -> int | None:
 
 class LoxoneRoomController(LoxoneEntity, ClimateEntity, ABC):
     """Loxone room controller (legacy, non-V2)"""
+
+    # msInfo.tempUnit, used when the format string has no unit.
+    ms_temp_unit: int | None = None
 
     def __init__(self, **kwargs):
         # Add room name to entity name for better identification in HomeKit
@@ -458,7 +445,9 @@ class LoxoneRoomController(LoxoneEntity, ClimateEntity, ABC):
     @property
     def native_temperature_unit(self) -> str:
         """Return the unit of measurement used by the platform."""
-        return _temperature_unit_from_format(self.details.get("format"), self.hass)
+        return temperature_unit_from_format(
+            self.details.get("format"), self.ms_temp_unit, self.hass
+        )
 
     @property
     def target_temperature_step(self) -> float | None:
@@ -504,6 +493,9 @@ class LoxoneRoomController(LoxoneEntity, ClimateEntity, ABC):
 
 class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
     """Loxone room controller V2 with demand tracking and dynamic capabilities."""
+
+    # msInfo.tempUnit, used when the format string has no unit.
+    ms_temp_unit: int | None = None
 
     _attr_translation_key = "room_controller_v2"
     _setpoint_mode = DEFAULT_IRC_SETPOINT_MODE
@@ -672,8 +664,10 @@ class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
         # The Loxone Config app allows the designer to set an arbitrary
         # format string for the room controller's input temperature sensor.
         # We assume that the format string contains the unit of temperature;
-        # if not, Home Assistant's unit system is used.
-        return _temperature_unit_from_format(self.details.get("format"), self.hass)
+        # if not, the Miniserver's msInfo.tempUnit is used.
+        return temperature_unit_from_format(
+            self.details.get("format"), self.ms_temp_unit, self.hass
+        )
 
     @property
     def native_current_temperature(self):
@@ -1094,6 +1088,9 @@ class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
 class LoxoneAcControl(LoxoneEntity, ClimateEntity, ABC):
     """Representation of a ACControl Loxone device."""
 
+    # msInfo.tempUnit, used when the format string has no unit.
+    ms_temp_unit: int | None = None
+
     _attr_supported_features = (
         ClimateEntityFeature.TARGET_TEMPERATURE
         | ClimateEntityFeature.FAN_MODE
@@ -1247,7 +1244,9 @@ class LoxoneAcControl(LoxoneEntity, ClimateEntity, ABC):
         """Return the unit of measurement used by the platform."""
         # Was ``format.find("°")``, an index that is truthy for "%.1f°F"
         # too, so Fahrenheit controls were reported as Celsius.
-        return _temperature_unit_from_format(self.details.get("format"), self.hass)
+        return temperature_unit_from_format(
+            self.details.get("format"), self.ms_temp_unit, self.hass
+        )
 
     @property
     def native_target_temperature(self) -> float | None:

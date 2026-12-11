@@ -637,3 +637,51 @@ def test_irc_v2_comfort_temperature_sensor_unit(format_str, ha_unit, expected):
     )
     sensor.hass = _hass_with_unit(ha_unit)
     assert sensor.native_unit_of_measurement == expected
+
+
+@pytest.mark.parametrize(
+    ("format_str", "ms_temp_unit", "ha_unit", "expected"),
+    [
+        # msInfo.tempUnit beats HA's unit system for a bare degree sign...
+        ("%.1f°", 1, "°C", "°F"),
+        ("%.1f°", 0, "°F", "°C"),
+        (None, 1, "°C", "°F"),
+        # ...but an explicit unit in the format string still wins.
+        ("%.1f°C", 1, "°F", "°C"),
+        ("%.1f°F", 0, "°C", "°F"),
+        # Unknown value: fall back to HA's unit system.
+        ("%.1f°", 7, "°F", "°F"),
+    ],
+)
+@pytest.mark.parametrize("cls_name", ["LoxoneRoomController", "LoxoneRoomControllerV2", "LoxoneAcControl"])
+def test_miniserver_temp_unit_is_used_for_bare_degree(cls_name, format_str, ms_temp_unit, ha_unit, expected):
+    from custom_components.loxone import climate
+
+    entity = getattr(climate, cls_name).__new__(getattr(climate, cls_name))
+    entity.hass = _hass_with_unit(ha_unit)
+    entity.ms_temp_unit = ms_temp_unit
+    entity.details = {} if format_str is None else {"format": format_str}
+    assert entity.native_temperature_unit == expected
+
+
+def test_irc_v2_comfort_temperature_sensor_uses_miniserver_unit():
+    from custom_components.loxone.sensor import LoxoneRoomControllerTemperatureSensor
+
+    sensor = LoxoneRoomControllerTemperatureSensor(
+        name="Room Comfort Temperature",
+        uuid="uuid-comfort",
+        device_info=None,
+        parent_uuid="rc-uuid",
+        format_str="%.1f°",
+        ms_temp_unit=1,
+    )
+    sensor.hass = _hass_with_unit("°C")
+    assert sensor.native_unit_of_measurement == "°F"
+
+
+@pytest.mark.parametrize(("ms_info", "expected"), [({"tempUnit": 1}, 1), ({"tempUnit": 0}, 0), ({}, None)])
+def test_miniserver_temp_unit(ms_info, expected):
+    from custom_components.loxone.miniserver import MiniServer
+
+    ms = MiniServer(None, {"msInfo": ms_info}, None)
+    assert ms.temp_unit == expected

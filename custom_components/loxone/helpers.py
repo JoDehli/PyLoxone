@@ -10,7 +10,11 @@ import json
 import re
 
 from .const import DOMAIN, cfmt
+from homeassistant.const import UnitOfTemperature
 from homeassistant.util import dt as dt_util
+
+# msInfo.tempUnit in the structure file: 0 = °C, 1 = °F
+MS_TEMP_UNITS = {0: UnitOfTemperature.CELSIUS, 1: UnitOfTemperature.FAHRENHEIT}
 
 _COLOR_RE = re.compile(r"^\s*(hsv|temp)\s*\(([^()]*)\)\s*$")
 
@@ -219,6 +223,30 @@ def clean_unit(lox_format):
             unit = "%"
         return unit
     return lox_format
+
+
+def temperature_unit_from_format(
+    format_str: str | None, ms_temp_unit: int | None = None, hass=None
+) -> str:
+    """Temperature unit from a Loxone format string such as ``%.1f°F``.
+
+    The Miniserver sends temperatures in the unit set in Loxone Config;
+    the format string usually carries it. Room controllers often use a bare
+    degree sign (``%.1f°``), which says nothing about the unit. Then use the
+    Miniserver's own unit (``msInfo.tempUnit``), then Home Assistant's unit
+    system for firmware that does not send it, and Celsius as last resort.
+    """
+    if format_str:
+        if "F" in format_str:
+            return UnitOfTemperature.FAHRENHEIT
+        if "C" in format_str:
+            return UnitOfTemperature.CELSIUS
+    if ms_temp_unit in MS_TEMP_UNITS:
+        return MS_TEMP_UNITS[ms_temp_unit]
+    if hass is not None:
+        return hass.config.units.temperature_unit
+    return UnitOfTemperature.CELSIUS
+
 
 # The Loxone epoch is UTC. It must be timezone-aware: a naive datetime's
 # .timestamp() uses the host's local time zone.
