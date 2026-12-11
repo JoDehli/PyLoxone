@@ -24,11 +24,13 @@ from homeassistant.helpers.selector import (BooleanSelector, NumberSelector,
 
 from .const import (CONF_IRC_OVERRIDE_HOURS, CONF_IRC_SETPOINT_MODE,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
-                    CONF_SCENE_GEN_DELAY, CONF_VERIFY_SSL,
-                    DEFAULT_DELAY_SCENE, DEFAULT_IP,
+                    CONF_SCENE_GEN_DELAY, CONF_SENSOR_KEYWORDS,
+                    CONF_VERIFY_SSL, DEFAULT_DELAY_SCENE, DEFAULT_IP,
                     DEFAULT_IRC_OVERRIDE_HOURS, DEFAULT_IRC_SETPOINT_MODE,
-                    DEFAULT_PORT, DEFAULT_VERIFY_SSL, DOMAIN,
+                    DEFAULT_PORT, DEFAULT_SENSOR_KEYWORDS,
+                    DEFAULT_VERIFY_SSL, DOMAIN,
                     IRC_SETPOINT_COMFORT_OFFSET, IRC_SETPOINT_MANUAL_OVERRIDE)
+from .helpers import parse_sensor_keyword_rules
 
 
 async def validate_loxone_setup(
@@ -59,6 +61,11 @@ async def validate_loxone_setup(
         user_input[CONF_SCENE_GEN_DELAY] = int(user_input[CONF_SCENE_GEN_DELAY])
     if CONF_IRC_OVERRIDE_HOURS in user_input:
         user_input[CONF_IRC_OVERRIDE_HOURS] = float(user_input[CONF_IRC_OVERRIDE_HOURS])
+    if CONF_SENSOR_KEYWORDS in user_input:
+        try:
+            parse_sensor_keyword_rules(user_input[CONF_SENSOR_KEYWORDS])
+        except ValueError as err:
+            raise SchemaFlowError("invalid_sensor_keywords") from err
 
     return user_input
 
@@ -137,6 +144,9 @@ DATA_SCHEMA_OPTIONS = vol.Schema(
         ): NumberSelector(
             NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=0.5, max=168, step=0.5)
         ),
+        vol.Optional(
+            CONF_SENSOR_KEYWORDS, default=DEFAULT_SENSOR_KEYWORDS
+        ): TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT, multiline=True)),
     }
 )
 
