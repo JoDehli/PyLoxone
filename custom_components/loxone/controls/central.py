@@ -64,7 +64,6 @@ CONTROLS = (
     ControlDef(
         types=(CENTRAL_LIGHT_CONTROLLER,),
         platform=Platform.BUTTON,
-        commands=_BUTTON_COMMANDS,
         factory=_buttons,
     ),
     ControlDef(

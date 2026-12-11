@@ -126,3 +126,30 @@ def test_identity_creates_entities_once_and_skips_none(monkeypatch):
     entities = controls.build_control_entities(Platform.SENSOR, controls.SetupContext(None, None, None, loxconfig, None))
     assert entities == ["a"]
     assert calls == ["a"]
+
+
+def test_failing_factory_skips_only_that_control(monkeypatch, caplog):
+    """One broken control is logged and skipped; the others are still created."""
+    import logging
+
+    from custom_components.loxone import controls
+
+    def factory(control, ctx):
+        if control["uuidAction"] == "bad":
+            raise KeyError("details")
+        return [control["uuidAction"]]
+
+    definition = ControlDef(types=("Foo",), platform=Platform.SENSOR, factory=factory)
+    monkeypatch.setattr(controls, "INDEX", build_index([_module("fake", definition)]))
+    loxconfig = {"controls": {
+        "1": {"type": "Foo", "uuidAction": "ok-1"},
+        "2": {"type": "Foo", "uuidAction": "bad", "name": "Broken"},
+        "3": {"type": "Foo", "uuidAction": "ok-2"},
+    }}
+    with caplog.at_level(logging.ERROR):
+        entities = controls.build_control_entities(
+            Platform.SENSOR, controls.SetupContext(None, None, None, loxconfig, None)
+        )
+
+    assert entities == ["ok-1", "ok-2"]
+    assert "Skipping Foo control Broken (bad)" in caplog.text

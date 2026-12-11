@@ -8,6 +8,7 @@ registration by import side effect.
 from __future__ import annotations
 
 import copy
+import logging
 from collections.abc import Iterable, Mapping
 from types import MappingProxyType, ModuleType
 from typing import Any
@@ -27,6 +28,8 @@ __all__ = [
     "build_control_entities",
     "build_index",
 ]
+
+_LOGGER = logging.getLogger(__name__)
 
 # Control modules, listed explicitly. Add a module here when it is implemented.
 MODULES: tuple[ModuleType, ...] = (
@@ -66,7 +69,8 @@ def build_control_entities(platform: Platform, ctx: SetupContext) -> list[Any]:
     """Create entities for all controls of ``platform`` that have a factory.
 
     Each control is deep-copied before use, so the shared structure dict is
-    never mutated.
+    never mutated. A control whose factory raises is logged and skipped; the
+    other controls of the platform are still created.
     """
     entities: list[Any] = []
     seen: set[int] = set()
@@ -76,11 +80,19 @@ def build_control_entities(platform: Platform, ctx: SetupContext) -> list[Any]:
         seen.add(id(definition))
         identities: set[Any] = set()
         for raw in get_all(ctx.loxconfig, list(definition.types)):
-            control = add_room_and_cat_to_value_values(ctx.loxconfig, copy.deepcopy(raw))
-            if definition.identity is not None:
-                identity = definition.identity(control, ctx)
-                if identity is None or identity in identities:
-                    continue
-                identities.add(identity)
-            entities.extend(definition.factory(control, ctx))
+            try:
+                control = add_room_and_cat_to_value_values(ctx.loxconfig, copy.deepcopy(raw))
+                if definition.identity is not None:
+                    identity = definition.identity(control, ctx)
+                    if identity is None or identity in identities:
+                        continue
+                    identities.add(identity)
+                entities.extend(definition.factory(control, ctx))
+            except Exception:
+                _LOGGER.exception(
+                    "Skipping %s control %s (%s)",
+                    raw.get("type", "?"),
+                    raw.get("name", "?"),
+                    raw.get("uuidAction", "?"),
+                )
     return entities

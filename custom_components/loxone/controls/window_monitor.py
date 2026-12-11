@@ -5,29 +5,21 @@ plus its counter sensors. A contact that an earlier monitor lists is fed by
 that monitor (see window_monitor.contacts_fed_by).
 
 The entity classes stay in binary_sensor.py, sensor.py and window_monitor.py;
-the factories import them lazily. A failing monitor is logged and skipped, as
-before. The logger keeps its previous name.
+the factories import them lazily. A failing monitor is logged and skipped by
+the registry (``build_control_entities``).
 """
 
 from __future__ import annotations
-
-import logging
 
 from homeassistant.const import Platform
 
 from .base import ControlDef, SetupContext
 
-_LOGGER = logging.getLogger("custom_components.loxone.window_monitor")
-
 
 def _contact_sensors(control: dict, ctx: SetupContext) -> list:
     from ..window_monitor import LoxoneWindowContactSensor, contacts_fed_by
 
-    try:
-        return [LoxoneWindowContactSensor(contact) for contact in contacts_fed_by(ctx.loxconfig, control)]
-    except Exception:
-        _LOGGER.exception("Skipping WindowMonitor controls")
-        return []
+    return [LoxoneWindowContactSensor(contact) for contact in contacts_fed_by(ctx.loxconfig, control)]
 
 
 def _position_and_count_sensors(control: dict, ctx: SetupContext) -> list:
@@ -38,15 +30,11 @@ def _position_and_count_sensors(control: dict, ctx: SetupContext) -> list:
         window_monitor_count_sensors,
     )
 
-    try:
-        entities = [LoxoneWindowPositionSensor(contact) for contact in contacts_fed_by(ctx.loxconfig, control)]
-        monitor = monitor_for(control)
-        if monitor is not None:
-            entities += window_monitor_count_sensors([monitor])
-        return entities
-    except Exception:
-        _LOGGER.exception("Skipping WindowMonitor controls")
-        return []
+    entities = [LoxoneWindowPositionSensor(contact) for contact in contacts_fed_by(ctx.loxconfig, control)]
+    monitor = monitor_for(control)
+    if monitor is not None:
+        entities += window_monitor_count_sensors([monitor])
+    return entities
 
 
 CONTROLS = (

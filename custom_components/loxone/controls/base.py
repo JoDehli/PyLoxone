@@ -2,15 +2,13 @@
 
 A control module exports ``CONTROLS``: a tuple of :class:`ControlDef`. Each
 definition names the Loxone control types it handles, the HA platform it
-belongs to and, optionally, the commands it exposes. ``factory``
-is the escape hatch for controls that need custom entity code.
+belongs to and the ``factory`` that creates its entities.
 """
 
 from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
-from functools import cached_property
 from typing import Any
 
 from homeassistant.components.button import ButtonEntity
@@ -51,7 +49,6 @@ class ControlDef:
 
     types: tuple[str, ...]
     platform: Platform
-    commands: tuple[CommandSpec, ...] = ()
     # factory(control, ctx) -> entities; ctx is a SetupContext.
     factory: Callable[[dict, SetupContext], Sequence[Any]] | None = field(default=None, compare=False)
     # identity(control, ctx) -> hashable. Controls with the same identity create
@@ -86,16 +83,18 @@ class ControlEntity(LoxoneEntity):
         )
         self.control = control
         self.type = control.get("type", "")
-        self._unique = control["uuidAction"] if key is None else f"{control['uuidAction']}-{key}"
+        self._attr_unique_id = control["uuidAction"] if key is None else f"{control['uuidAction']}-{key}"
         if icon:
             self._attr_icon = icon
         self._attr_device_info = get_or_create_device(
             control["uuidAction"], name, self.type, control.get("room", "")
         )
 
-    @cached_property
-    def unique_id(self) -> str:
-        return self._unique
+    @property
+    def unique_id(self) -> str | None:
+        # LoxoneEntity overrides unique_id with the plain uuidAction; restore
+        # Home Assistant's default of reading _attr_unique_id.
+        return self._attr_unique_id
 
     @property
     def details(self) -> dict:
