@@ -63,7 +63,7 @@ def _setup_meter_entities(loxconfig: dict) -> list:
     sensor_module.get_miniserver_from_hass = fake_miniserver
     try:
         asyncio.run(sensor_module.async_setup_entry(
-            hass=hass, config_entry=SimpleNamespace(),
+            hass=hass, config_entry=SimpleNamespace(options={}),
             async_add_entities=lambda es, update_before_add=False: created.extend(es),
         ))
     finally:

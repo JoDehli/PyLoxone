@@ -232,3 +232,33 @@ def get_datetime_from_loxone(timestamp: float):
     timestamp /= 1000
     timestamp += LOXONE_EPOCH.timestamp()
     return dt_util.utc_from_timestamp(timestamp)
+
+
+# Device classes a keyword rule must not set: their state is not a number
+# with a unit, so a Loxone analog value can never fit them.
+_NON_NUMERIC_DEVICE_CLASSES = frozenset({"date", "enum", "timestamp"})
+
+
+def parse_sensor_keyword_rules(text: str | None) -> list[tuple[str, str]]:
+    """Parse the sensor keyword option into ``(keyword, device_class)`` pairs.
+
+    One rule per line or comma separated, each ``keyword=device_class``,
+    e.g. ``feuchte=humidity, druck=pressure``. Keywords are matched case
+    insensitive against the sensor name and category. Empty entries are
+    skipped. Raises ``ValueError`` naming the first invalid rule.
+    """
+    from homeassistant.components.sensor import SensorDeviceClass
+
+    valid = {dc.value for dc in SensorDeviceClass} - _NON_NUMERIC_DEVICE_CLASSES
+    rules: list[tuple[str, str]] = []
+    for raw in re.split(r"[,\n;]", text or ""):
+        entry = raw.strip()
+        if not entry:
+            continue
+        keyword, sep, device_class = entry.partition("=")
+        keyword = keyword.strip().lower()
+        device_class = device_class.strip().lower()
+        if not sep or not keyword or device_class not in valid:
+            raise ValueError(entry)
+        rules.append((keyword, device_class))
+    return rules
