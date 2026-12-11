@@ -26,11 +26,15 @@ def _state_uuid(states: dict, name: str) -> str | None:
 def alarm_arm_value(arm_state: AlarmControlPanelState) -> str:
     """Command value that arms an Loxone alarm.
 
-    ``delayedon/0`` ⇒ ARM_HOME, ``delayedon/1`` ⇒ ARM_AWAY.
+    ``delayedon/0`` arms without movement detection, ``delayedon/1`` with it.
+    Loxone has no separate night or vacation mode, so (#323):
+
+    - ARMED_HOME and ARMED_NIGHT ⇒ ``delayedon/0`` (people are at home)
+    - ARMED_AWAY and ARMED_VACATION ⇒ ``delayedon/1`` (the home is empty)
     """
-    if arm_state == AlarmControlPanelState.ARMED_HOME:
+    if arm_state in (AlarmControlPanelState.ARMED_HOME, AlarmControlPanelState.ARMED_NIGHT):
         return "delayedon/0"
-    if arm_state == AlarmControlPanelState.ARMED_AWAY:
+    if arm_state in (AlarmControlPanelState.ARMED_AWAY, AlarmControlPanelState.ARMED_VACATION):
         return "delayedon/1"
     raise ValueError(f"{arm_state} is not an arm state")
 
@@ -86,7 +90,12 @@ class LoxoneAlarm(LoxoneEntity, AlarmControlPanelEntity):
 
     @property
     def supported_features(self):
-        return AlarmControlPanelEntityFeature.ARM_HOME | AlarmControlPanelEntityFeature.ARM_AWAY
+        return (
+            AlarmControlPanelEntityFeature.ARM_HOME
+            | AlarmControlPanelEntityFeature.ARM_AWAY
+            | AlarmControlPanelEntityFeature.ARM_NIGHT
+            | AlarmControlPanelEntityFeature.ARM_VACATION
+        )
 
     async def event_handler(self, e):
         request_update = False
@@ -158,9 +167,9 @@ class LoxoneAlarm(LoxoneEntity, AlarmControlPanelEntity):
             )
         self.async_schedule_update_ha_state()
 
-    async def async_alarm_arm_home(self, code=None):
-        """Send arm home command."""
-        value = alarm_arm_value(AlarmControlPanelState.ARMED_HOME)
+    def _arm(self, arm_state: AlarmControlPanelState, code: str | None = None) -> None:
+        """Send the arm command for ``arm_state``."""
+        value = alarm_arm_value(arm_state)
         if self.isSecured:
             self.hass.bus.async_fire(
                 SECUREDSENDDOMAIN,
@@ -172,19 +181,21 @@ class LoxoneAlarm(LoxoneEntity, AlarmControlPanelEntity):
             )
         self.async_schedule_update_ha_state()
 
+    async def async_alarm_arm_home(self, code=None):
+        """Send arm home command."""
+        self._arm(AlarmControlPanelState.ARMED_HOME, code)
+
     async def async_alarm_arm_away(self, code=None):
         """Send arm away command."""
-        value = alarm_arm_value(AlarmControlPanelState.ARMED_AWAY)
-        if self.isSecured:
-            self.hass.bus.async_fire(
-                SECUREDSENDDOMAIN,
-                dict(uuid=self.uuidAction, value=value, code=code),
-            )
-        else:
-            self.hass.bus.async_fire(
-                SENDDOMAIN, dict(uuid=self.uuidAction, value=value)
-            )
-        self.async_schedule_update_ha_state()
+        self._arm(AlarmControlPanelState.ARMED_AWAY, code)
+
+    async def async_alarm_arm_night(self, code: str | None = None) -> None:
+        """Send arm night command (same as arm home, see #323)."""
+        self._arm(AlarmControlPanelState.ARMED_NIGHT, code)
+
+    async def async_alarm_arm_vacation(self, code: str | None = None) -> None:
+        """Send arm vacation command (same as arm away, see #323)."""
+        self._arm(AlarmControlPanelState.ARMED_VACATION, code)
 
     @property
     def alarm_state(self) -> AlarmControlPanelState | None:
