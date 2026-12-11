@@ -1519,7 +1519,7 @@
   },
   {
     "attributes": {
-      "friendly_name": "PyLoxone Test Miniserver Loxone Notificaitons",
+      "friendly_name": "PyLoxone Test Miniserver Loxone Notifications",
       "icon": "mdi:information-outline",
       "platform": "loxone",
       "uuid": ""
@@ -1532,8 +1532,8 @@
     ],
     "disabled": false,
     "domain": "sensor",
-    "entity_id": "sensor.pyloxone_test_miniserver_loxone_notificaitons",
-    "original_name": "Loxone Notificaitons",
+    "entity_id": "sensor.pyloxone_test_miniserver_loxone_notifications",
+    "original_name": "Loxone Notifications",
     "unique_id": "TEST-SERIAL-0001-loxone_notifications"
   },
   {
