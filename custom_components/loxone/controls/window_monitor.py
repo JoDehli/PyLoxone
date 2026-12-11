@@ -16,10 +16,17 @@ from homeassistant.const import Platform
 from .base import ControlDef, SetupContext
 
 
+def _contacts(ctx: SetupContext) -> list:
+    """All monitored contacts, computed once per platform setup."""
+    from ..window_monitor import window_contacts
+
+    return ctx.cached("window_contacts", lambda: window_contacts(ctx.loxconfig))
+
+
 def _contact_sensors(control: dict, ctx: SetupContext) -> list:
     from ..window_monitor import LoxoneWindowContactSensor, contacts_fed_by
 
-    return [LoxoneWindowContactSensor(contact) for contact in contacts_fed_by(ctx.loxconfig, control)]
+    return [LoxoneWindowContactSensor(contact) for contact in contacts_fed_by(ctx.loxconfig, control, _contacts(ctx))]
 
 
 def _position_and_count_sensors(control: dict, ctx: SetupContext) -> list:
@@ -30,7 +37,9 @@ def _position_and_count_sensors(control: dict, ctx: SetupContext) -> list:
         window_monitor_count_sensors,
     )
 
-    entities = [LoxoneWindowPositionSensor(contact) for contact in contacts_fed_by(ctx.loxconfig, control)]
+    entities = [
+        LoxoneWindowPositionSensor(contact) for contact in contacts_fed_by(ctx.loxconfig, control, _contacts(ctx))
+    ]
     monitor = monitor_for(control)
     if monitor is not None:
         entities += window_monitor_count_sensors([monitor])

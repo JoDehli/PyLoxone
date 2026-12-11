@@ -32,6 +32,7 @@ The overlap guard (`tests/test_controls_overlap.py`) and the package scan only s
     - Import the entity classes inside the factory. The platform modules import `controls` at their top, so a module-level import of a platform module is circular.
     - `control` is a copy with room and category names resolved. Do not change `ctx.loxconfig`; it is shared by all platforms.
     - `ctx` carries `hass`, `config_entry`, `miniserver`, `loxconfig` and `async_add_entities`.
+    - A lookup over the whole structure that every control of the type needs (for example all Intercom devices) goes through `ctx.cached(key, compute)`. It is computed once per platform setup instead of once per control.
     - No `try/except` needed: if the factory raises, `build_control_entities` logs the error and skips this control. The other controls of the platform are still created.
 
 3. **Register the module.** Add it to `MODULES` in `controls/__init__.py`.

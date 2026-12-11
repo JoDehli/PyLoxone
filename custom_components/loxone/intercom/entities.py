@@ -316,16 +316,17 @@ def _devices(hass, entry):
     return list(intercom_devices(hass.data[DOMAIN][entry.entry_id], entry))
 
 
-def device_for(hass, entry, action_uuid):
-    """The Intercom device of one IntercomV2 control, or None.
+def devices_by_action(hass, entry):
+    """The Intercom devices, keyed by their control's uuidAction.
 
     Uses the same filters and de-duplication as the whole list, so a control that
-    the list leaves out gets no entities here either.
+    the list leaves out has no device here either. The first device per
+    uuidAction wins.
     """
+    devices = {}
     for device in _devices(hass, entry):
-        if device.action_uuid == action_uuid:
-            return device
-    return None
+        devices.setdefault(device.action_uuid, device)
+    return devices
 
 
 def device_binary_sensors(device):

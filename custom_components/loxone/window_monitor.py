@@ -269,14 +269,20 @@ def monitor_for(control: dict) -> WindowMonitorControl | None:
     )
 
 
-def contacts_fed_by(loxconfig: Any, control: dict) -> list[WindowContact]:
+def contacts_fed_by(
+    loxconfig: Any, control: dict, contacts: list[WindowContact] | None = None
+) -> list[WindowContact]:
     """The contacts this monitor feeds: the ones ``window_contacts`` assigns to its
-    ``windowStates``. A contact listed by an earlier monitor is fed by that one."""
+    ``windowStates``. A contact listed by an earlier monitor is fed by that one.
+
+    ``contacts`` is ``window_contacts(loxconfig)`` when the caller already has it."""
     states = control.get("states")
     own = states.get("windowStates") if isinstance(states, dict) else None
     if not isinstance(own, str) or not own:
         return []
-    return [contact for contact in window_contacts(loxconfig) if contact.feed.states_uuid == own]
+    if contacts is None:
+        contacts = window_contacts(loxconfig)
+    return [contact for contact in contacts if contact.feed.states_uuid == own]
 
 
 def _monitor_lookup(loxconfig: dict) -> list[dict]:

@@ -153,3 +153,23 @@ def test_failing_factory_skips_only_that_control(monkeypatch, caplog):
 
     assert entities == ["ok-1", "ok-2"]
     assert "Skipping Foo control Broken (bad)" in caplog.text
+
+
+def test_setup_context_cached_computes_once_per_context():
+    """``ctx.cached`` runs a lookup once per platform setup, not once per control."""
+    from custom_components.loxone import controls
+
+    calls = []
+
+    def compute():
+        calls.append(1)
+        return ["value"]
+
+    ctx = controls.SetupContext(None, None, None, {}, None)
+    assert ctx.cached("key", compute) == ["value"]
+    assert ctx.cached("key", compute) is ctx.cached("key", compute)
+    assert calls == [1]
+
+    # A new platform setup gets a new context and computes again.
+    assert controls.SetupContext(None, None, None, {}, None).cached("key", compute) == ["value"]
+    assert calls == [1, 1]

@@ -31,6 +31,18 @@ class SetupContext:
     miniserver: Any
     loxconfig: dict
     async_add_entities: AddEntitiesCallback
+    # Values computed once per platform setup, see ``cached``.
+    cache: dict[str, Any] = field(default_factory=dict, compare=False, repr=False)
+
+    def cached(self, key: str, compute: Callable[[], Any]) -> Any:
+        """Return ``compute()``, computed once per platform setup.
+
+        For lookups over the whole structure that every control of a type
+        needs, so they are not repeated per control.
+        """
+        if key not in self.cache:
+            self.cache[key] = compute()
+        return self.cache[key]
 
 
 @dataclass(frozen=True)

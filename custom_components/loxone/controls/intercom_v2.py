@@ -14,9 +14,12 @@ from .base import ControlDef, SetupContext
 
 
 def _device(control: dict, ctx: SetupContext):
-    from ..intercom.entities import device_for
+    """Return the Intercom device of this control, or None."""
+    from ..intercom.entities import devices_by_action
 
-    return device_for(ctx.hass, ctx.config_entry, control["uuidAction"])
+    # The device list is built once per platform setup, not once per control.
+    devices = ctx.cached("intercom_devices", lambda: devices_by_action(ctx.hass, ctx.config_entry))
+    return devices.get(control["uuidAction"])
 
 
 def _identity(control: dict, ctx: SetupContext):
