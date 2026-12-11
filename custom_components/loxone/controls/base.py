@@ -11,6 +11,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
+from homeassistant.components.button import ButtonEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -42,6 +43,16 @@ class SetupContext:
         if key not in self.cache:
             self.cache[key] = compute()
         return self.cache[key]
+
+
+@dataclass(frozen=True)
+class CommandSpec:
+    """A command that can be sent to a control."""
+
+    key: str
+    name: str
+    command: str
+    icon: str | None = None
 
 
 @dataclass(frozen=True)
@@ -121,3 +132,12 @@ class ControlEntity(LoxoneEntity):
         return {}
 
 
+class ControlButton(ControlEntity, ButtonEntity):
+    """A button sending one fixed command."""
+
+    def __init__(self, control: dict, command: str, suffix: str, *, key: str | None = None, **kwargs: Any) -> None:
+        super().__init__(control, key=key or f"cmd-{command}", suffix=suffix, **kwargs)
+        self.command = command
+
+    async def async_press(self) -> None:
+        self.send(self.command)

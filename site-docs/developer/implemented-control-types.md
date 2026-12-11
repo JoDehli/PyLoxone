@@ -74,6 +74,14 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Intercom` | `controls/intercoms.py` → `switch.py` | partial | V1 sub-controls as switches only. The doorbell (`bell` state) and `answer` are not visible; `securedDetails` unused |
 | `IntercomV2` (Gen 2) | `controls/intercom_v2.py` → `intercom/` → `binary_sensor.py`, `switch.py`, `button`, `sensor` | partial | No camera or two-way audio. Intercoms of a trust member and custom devices are skipped. Secured Intercoms and outputs get no entities. The output buttons send `pulse`, which is not documented for Intercom subcontrols, and are untested on hardware |
 
+## Timers, central objects and other blocks
+
+Central objects and other blocks registered in the `controls/` package.
+
+| Control type | File | Status | Open gaps |
+|---|---|---|---|
+| `CentralLightController` | `controls/central.py` → `sensor`, `button` | partial | No states in the spec: no live value, the sensor counts the members. The buttons send `selectedcontrols/{ids}/on` and `.../reset` for all members (the only form the spec documents); no buttons without member ids. `setMoods` not implemented. Not verified on hardware |
+
 ## Not implemented
 
 `AlarmChain`, `AlarmClock`, `LightController`.
