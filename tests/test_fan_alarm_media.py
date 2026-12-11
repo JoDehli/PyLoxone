@@ -124,6 +124,12 @@ def test_alarm_arm_value_table() -> None:
     assert alarm_arm_value(AlarmControlPanelState.ARMED_AWAY) == "delayedon/1"
 
 
+def test_alarm_arm_value_night_and_vacation() -> None:
+    """Night arms like home, vacation like away (#323)."""
+    assert alarm_arm_value(AlarmControlPanelState.ARMED_NIGHT) == "delayedon/0"
+    assert alarm_arm_value(AlarmControlPanelState.ARMED_VACATION) == "delayedon/1"
+
+
 def test_alarm_arm_value_rejects_non_arm_state() -> None:
     """Non-arm states should not silently produce a command."""
     with pytest.raises(ValueError):
