@@ -13,7 +13,9 @@ from typing import Any
 
 import homeassistant.helpers.config_validation as cv
 import voluptuous as vol
-from homeassistant.components.sensor import (CONF_STATE_CLASS, PLATFORM_SCHEMA,
+from homeassistant.components.sensor import (CONF_STATE_CLASS,
+                                             DEVICE_CLASS_STATE_CLASSES,
+                                             DEVICE_CLASS_UNITS, PLATFORM_SCHEMA,
                                              SensorDeviceClass, SensorEntity,
                                              SensorEntityDescription,
                                              SensorStateClass)
@@ -33,10 +35,11 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 from homeassistant.util import dt as dt_util
 
 from homeassistant.const import Platform
-from .const import CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, THROTTLE_KEEP_ALIVE_TIME
+from .const import (CLIMATE_EVENT, CONF_ACTIONID, CONF_SENSOR_KEYWORDS, DOMAIN,
+                    EVENT, SENDDOMAIN, THROTTLE_KEEP_ALIVE_TIME)
 from .controls import SetupContext, build_control_entities
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
-                      get_or_create_device)
+                      get_or_create_device, parse_sensor_keyword_rules)
 from .miniserver import get_miniserver_from_hass
 from custom_components.loxone import LoxoneEntity, miniserver
 
@@ -177,21 +180,62 @@ UNAMBIGUOUS_UNITS: frozenset[str] = frozenset(
 )
 """Units that map to exactly one device class without needing keyword disambiguation."""
 
+def _state_class_for(device_class: SensorDeviceClass) -> SensorStateClass | None:
+    """Pick the state class HA allows for ``device_class``, measurement first."""
+    allowed = DEVICE_CLASS_STATE_CLASSES.get(device_class)
+    if allowed is None:
+        return SensorStateClass.MEASUREMENT
+    for state_class in (SensorStateClass.MEASUREMENT, SensorStateClass.TOTAL_INCREASING):
+        if state_class in allowed:
+            return state_class
+    return None
+
+
+def build_custom_descriptions(
+    rules: list[tuple[str, str]],
+) -> tuple[LoxoneEntityDescription, ...]:
+    """Turn user keyword rules into sensor descriptions.
+
+    A rule only matches sensors whose unit HA accepts for its device class
+    (``humidity`` only for ``%``, ``pressure`` for hPa, bar, …), so a keyword
+    hit on a sensor with an unfitting unit falls through to the built-in rules.
+    """
+    descriptions = []
+    for keyword, device_class_str in rules:
+        device_class = SensorDeviceClass(device_class_str)
+        units = DEVICE_CLASS_UNITS.get(device_class)
+        if not units:
+            continue
+        descriptions.append(
+            LoxoneEntityDescription(
+                key=f"custom_{device_class.value}",
+                loxone_format_strings=tuple(units),
+                category_keywords=(keyword,),
+                name_keywords=(keyword,),
+                device_class=device_class,
+                state_class=_state_class_for(device_class),
+            )
+        )
+    return tuple(descriptions)
+
+
 def match_sensor_description(
     unit: str,
     name: str = "",
     category: str = "",
+    custom: tuple[LoxoneEntityDescription, ...] = (),
 ) -> LoxoneEntityDescription | None:
     """
     Find the first matching sensor description for a Loxone sensor.
 
-    Unambiguous units (°C, kWh, ppm, …) match immediately.
+    User rules (``custom``) are checked first, so they win over the built-in
+    ones. Unambiguous units (°C, kWh, ppm, …) match immediately.
     Ambiguous units (%) require a keyword hit in name or category.
     Returns None if no description matches.
     """
     name_lower = name.lower()
     cat_lower = category.lower()
-    for desc in SENSOR_TYPES:
+    for desc in (*custom, *SENSOR_TYPES):
         if unit not in desc.loxone_format_strings:
             continue
         if not desc.category_keywords and not desc.name_keywords:
@@ -273,6 +317,19 @@ async def async_setup_entry(
             SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
         )
     )
+
+    # #402: user keyword rules from the options ("feuchte=humidity").
+    try:
+        rules = parse_sensor_keyword_rules(config_entry.options.get(CONF_SENSOR_KEYWORDS))
+    except ValueError as err:
+        _LOGGER.warning("Ignoring invalid sensor keyword rule: %s", err)
+        rules = []
+    custom = build_custom_descriptions(rules)
+    if custom:
+        for entity in entities:
+            if isinstance(entity, LoxoneSensor):
+                entity.classify(custom)
+
     async_add_entities(entities, update_before_add=True)
 
 
@@ -521,20 +578,14 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
             self._attr_suggested_display_precision = precision
 
         # Device class is detected automatically from unit/category/name.
-        # To override for a specific entity, use HA's customize in configuration.yaml:
+        # Users can add keyword rules in the options (see ``classify``), or
+        # override a single entity with HA's customize in configuration.yaml:
         #   homeassistant:
         #     customize:
         #       sensor.my_sensor:
         #         device_class: battery
-        desc = match_sensor_description(
-            unit=self._attr_native_unit_of_measurement,
-            name=self.name,
-            category=kwargs.get("cat", ""),
-        )
-        if desc:
-            self.entity_description = desc
-        else:
-            self._attr_state_class = SensorStateClass.MEASUREMENT
+        self._category = kwargs.get("cat", "")
+        self.classify()
 
         _uuid = self.unique_id
         if self._parent_id:
@@ -544,6 +595,26 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
         self._attr_device_info = get_or_create_device(
             _uuid, self.name, self.type, self.room
         )
+
+    def classify(self, custom: tuple[LoxoneEntityDescription, ...] = ()) -> None:
+        """Set device and state class from unit, name and category.
+
+        ``custom`` holds the user keyword rules from the options; they are
+        checked before the built-in rules. Must run before the entity is added.
+        """
+        desc = match_sensor_description(
+            unit=self._attr_native_unit_of_measurement,
+            name=self.name,
+            category=self._category,
+            custom=custom,
+        )
+        if desc:
+            self.entity_description = desc
+            # An explicit _attr_state_class would shadow the description's.
+            if "_attr_state_class" in self.__dict__:
+                del self._attr_state_class
+        else:
+            self._attr_state_class = SensorStateClass.MEASUREMENT
 
     def _parse_digits_after_decimal(self, format_string):
         """Parse digits after the decimal point from the format string."""
