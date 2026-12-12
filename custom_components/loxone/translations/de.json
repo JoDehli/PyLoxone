@@ -66,6 +66,11 @@
           "unlocked": "Aufgeschlossen"
         }
       }
+    },
+    "switch": {
+      "audio_diagnostics": {
+        "name": "Audiodiagnose"
+      }
     }
   },
   "config": {
@@ -89,7 +94,9 @@
           "generate_lightcontroller_subcontrols": "LightControllerV2-Subcontrols standardmäßig aktivieren",
           "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
           "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
-          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden"
+          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden",
+          "audioserver_host": "Audioserver-Host (optional; Port 7091)",
+          "audioserver_playback": "Play/Pause des Audio Server Players verwenden (experimentell; standardmäßig deaktiviert)"
         },
         "data_description": {
           "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect."
@@ -105,7 +112,9 @@
       }
     },
     "error": {
-      "invalid_credentials_encoding": "Benutzername und Passwort müssen latin-1-kompatibel sein."
+      "invalid_credentials_encoding": "Benutzername und Passwort müssen latin-1-kompatibel sein.",
+      "invalid_audioserver_host": "Geben Sie einen einfachen Audioserver-Hostnamen oder eine IP-Adresse ohne Port, URL, Pfad oder Zugangsdaten ein.",
+      "audioserver_playback_requires_host": "Legen Sie den Audioserver-Host fest, bevor Play/Pause des Players aktiviert wird."
     }
   },
   "options": {
@@ -120,7 +129,9 @@
           "generate_lightcontroller_subcontrols": "LightControllerV2-Subcontrols standardmäßig aktivieren",
           "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
           "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
-          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden"
+          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden",
+          "audioserver_host": "Audioserver-Host (optional; Port 7091)",
+          "audioserver_playback": "Play/Pause des Audio Server Players verwenden (experimentell; standardmäßig deaktiviert)"
         },
         "description": "PyLoxone Einstellungen editieren:",
         "title": "PyLoxone Einstellungen",
@@ -128,6 +139,10 @@
           "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect."
         }
       }
+    },
+    "error": {
+      "invalid_audioserver_host": "Geben Sie einen einfachen Audioserver-Hostnamen oder eine IP-Adresse ohne Port, URL, Pfad oder Zugangsdaten ein.",
+      "audioserver_playback_requires_host": "Legen Sie den Audioserver-Host fest, bevor Play/Pause des Players aktiviert wird."
     }
   },
   "selector": {
@@ -209,6 +224,25 @@
       "name": "Fenster leicht öffnen",
       "description": "Loxone Fenster in die teilweise geöffnete (Lüftungs-)Position bringen."
     },
+    "audio_group_volume": {
+      "name": "Lautstärke der Audiogruppe einstellen",
+      "description": "Den Mittelwert der bestätigten Gruppe unter Beibehaltung der Raumunterschiede ändern. Die normale Lautstärkeregelung ändert nur den jeweiligen Raum.",
+      "fields": {
+        "volume_percent": {
+          "name": "Gruppenlautstärke"
+        }
+      }
+    },
+    "audio_room_transport": {
+      "name": "Einen Audioraum wiedergeben oder pausieren",
+      "description": "Setzt nur den ausgewählten Raum fort oder pausiert ihn, auch in einer dynamischen Gruppe. Ändert weder Gruppenmitglieder noch Lautstärke oder Quelle. Die normalen Wiedergabe-/Pausebefehle steuern die gesamte Gruppe.",
+      "fields": {
+        "action": {
+          "name": "Aktion",
+          "description": "Die aktuelle Sitzung fortsetzen (play) oder nur diesen Raum pausieren (pause)."
+        }
+      }
+    },
     "set_temporary_temperature": {
       "name": "Temperatur vorübergehend festlegen",
       "description": "Hält einen Intelligenten Raumregler V2 mit dem manuellen Übersteuerungs-Timer von Loxone für eine bestimmte Zeit auf einer festen Temperatur. Nach Ablauf kehrt der Miniserver zum Zeitplan zurück. Nur in einer automatischen Betriebsart möglich.",
@@ -255,6 +289,38 @@
           }
         }
       }
+    }
+  },
+  "exceptions": {
+    "audioserver_grouping_unavailable": {
+      "message": "Gruppierung ist nicht verfügbar. Warten Sie auf den aktuellen Gruppenstatus und wählen Sie unterstützte Räume dieses Loxone-Eintrags."
+    },
+    "audioserver_grouping_failed": {
+      "message": "Die Gruppenänderung wurde nicht bestätigt. Prüfen Sie die aktuellen Gruppen vor einem erneuten Versuch."
+    },
+    "audioserver_grouping_busy": {
+      "message": "Für diesen Raum läuft eine Gruppenänderung. Warten Sie, bis sie abgeschlossen ist."
+    },
+    "audioserver_announcement_unavailable": {
+      "message": "Audio Server-Durchsagen sind nicht verfügbar oder eine frühere Anfrage ist noch ungeklärt. Es wurde keine neue Durchsage gesendet."
+    },
+    "audioserver_announcement_failed": {
+      "message": "Die Audio Server-Durchsage wurde nicht zuverlässig abgeschlossen. Eine Wiedergabe kann erfolgt sein. Es wurde nicht automatisch erneut versucht."
+    },
+    "audioserver_seek_unavailable": {
+      "message": "Suchen ist für diesen Titel oder diese Position nicht verfügbar."
+    },
+    "audioserver_seek_failed": {
+      "message": "Die neue Position wurde für den aktuellen Titel nicht bestätigt. Es wurde weder erneut versucht noch die Wiedergabe gestartet."
+    },
+    "audioserver_volume_failed": {
+      "message": "Die Lautstärkeänderung wurde nicht bestätigt oder wurde durch eine Änderung überholt. Es wurde weder automatisch erneut versucht noch rückgängig gemacht."
+    },
+    "audioserver_playback_failed": {
+      "message": "Die Wiedergabe über den Audio Server wurde nicht bestätigt. Es wurde weder auf eine andere Quelle ausgewichen noch automatisch erneut versucht."
+    },
+    "audioserver_playback_unavailable": {
+      "message": "Die Wiedergabe über den Audio Server ist nicht verfügbar. Es wurde kein Startbefehl für die Raum-Standardquelle gesendet."
     }
   }
 }

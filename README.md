@@ -36,6 +36,33 @@ recorder:
       - loxone_event
 ```
 
+## Audio Server 0.2.1 contribution
+
+This branch combines Audio Server playback and **Audioserver Management** in the
+existing PyLoxone integration. It is a **local successor contribution, not a
+normal-install host release**. It uses released PyLoxone-Audio 0.2.1 and unchanged
+pyloxone-api 0.6.1; no new communication-API release is required. Next/Previous
+acknowledge queue acceptance, not playback: already queued skips can arrive after
+a source change, cancellation or timeout. The library package alone does not
+update this integration; distinct host review and parent acceptance are pending.
+
+### Required setup
+
+After installing a compatible host release, open the existing entry under
+**Settings → Devices & services → PyLoxone → Configure**. Set **Audioserver host
+(optional; port 7091)** and enable **Use Audio Server player play/pause
+(experimental; off by default)**. This also enables supported browsing/search,
+source return, seeking, Shuffle/Repeat, announcements, enhanced grouping and the
+bundled management UI. **Audio diagnostics** only collects optional support data;
+it does not enable playback.
+
+Existing room players keep their identities. Fixed groups offer group-named
+**Media Controls** with locked membership; temporary groups and presets use
+**Audioserver Management**. No second integration, manual JavaScript installation
+or dashboard replacement is required. See [Audio Server features](docs/AUDIO.md)
+for controls and limits, and the [maintainer handoff](docs/AUDIO-MAINTAINER.md)
+for the exact dependency gate and test/review order.
+
 ## Documentation
 
 - [Supported devices](https://jodehli.github.io/PyLoxone/supported-devices/): which Loxone controls become which Home Assistant entities

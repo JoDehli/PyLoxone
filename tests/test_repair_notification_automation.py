@@ -124,7 +124,7 @@ async def test_manual_run_without_event_does_not_error(hass):
 
     await hass.services.async_call(
         automation.DOMAIN,
-        automation.SERVICE_TRIGGER,
+        "trigger",
         {"entity_id": AUTOMATION_ENTITY_ID, "skip_condition": True},
         blocking=True,
     )

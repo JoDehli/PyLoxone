@@ -109,6 +109,244 @@ window_slightly_open:
       integration: loxone
       domain: cover
       device_class: window
+audio_group_manage:
+  name: Manage an audio group
+  description: 'Create an exact group using the selected target as leader, add rooms
+    to an existing group, remove the selected room, or destroy its whole group. Native
+    group identity and stale-state guards are resolved automatically. Only currently
+    confirmed Loxone-managed audio rooms are supported.
+
+    '
+  target:
+    entity:
+      domain: media_player
+      integration: loxone
+  fields:
+    action:
+      name: Action
+      required: true
+      selector:
+        select:
+          options:
+          - create
+          - add
+          - remove
+          - destroy
+    members:
+      name: Additional rooms
+      description: Rooms besides the selected leader/target. Create uses exactly these
+        rooms and that leader; Add preserves the existing group's leader and other
+        members.
+      selector:
+        entity:
+          domain: media_player
+          integration: loxone
+          multiple: true
+    override_existing_membership:
+      name: Override any existing group membership
+      required: true
+      description: 'For Create or Add, allow the selected rooms to leave existing
+        dynamic groups. Create also moves its selected leader if necessary. Unselected
+        rooms remain together where possible; playback may be interrupted. Fixed groups
+        cannot be transferred. Off refuses occupied-room conflicts.
+
+        '
+      default: false
+      selector:
+        boolean: null
+audio_group_presentation:
+  name: Name or restore an audio group
+  description: 'Names and group templates are local to this Home Assistant installation.
+    Rename or save the target''s confirmed group without sending audio commands. Restore
+    uses the template leader and every template room. Explicitly acknowledged saved
+    levels are applied with selected-room pause; source/track is not restored. Select
+    one target; Restore must target the template''s currently registered leader.
+
+    '
+  target:
+    entity:
+      domain: media_player
+      integration: loxone
+  fields:
+    action:
+      name: Action
+      required: true
+      selector:
+        select:
+          options:
+          - rename_group
+          - save_preset
+          - rename_preset
+          - delete_preset
+          - recall_preset
+    name:
+      name: Name
+      description: A name of up to 100 characters for Rename or Save. An empty group
+        name restores its leader/room-count label.
+      selector:
+        text: null
+    preset_id:
+      name: Group Template ID
+      description: For Restore, rename or delete, use the exact ID listed in the target's
+        loxone_group_control.presets attribute. Names are not identities.
+      selector:
+        text: null
+    override_existing_membership:
+      name: Override any existing group membership
+      description: For Restore only, explicitly allow moving template rooms from current
+        dynamic groups. May interrupt playback; never transfers fixed groups. Leave
+        off otherwise.
+      required: true
+      default: false
+      selector:
+        boolean: null
+audio_room_volume:
+  name: Set one audio room volume
+  description: Set only the selected room, including a group leader or follower, just
+    like its standard media player volume control.
+  target:
+    entity:
+      domain: media_player
+      integration: loxone
+  fields:
+    volume_percent:
+      name: Room volume
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          unit_of_measurement: '%'
+audio_group_volume:
+  name: Set audio group volume
+  description: Adjust the confirmed group's average volume while preserving room balance,
+    with limits at 0 and 100 percent. Does not change membership or source. Standard
+    media player volume controls change only their room.
+  target:
+    entity:
+      domain: media_player
+      integration: loxone
+  fields:
+    volume_percent:
+      name: Group volume
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          unit_of_measurement: '%'
+audio_room_transport:
+  name: Play or pause one audio room
+  description: 'Resume or pause only the selected native audio room, even when it
+    belongs to a dynamic group. Does not change membership, volume or the selected
+    source. Use the standard media player play/pause actions for the whole group.
+    Requires enhanced Audio Server playback and current native grouping state.
+
+    '
+  target:
+    entity:
+      domain: media_player
+      integration: loxone
+  fields:
+    action:
+      name: Action
+      description: Resume the current session or pause this room only.
+      required: true
+      selector:
+        select:
+          options:
+          - play
+          - pause
+audio_transport:
+  name: Play or pause audio with a command response
+  description: >-
+    Resume or pause the selected native room or its captured group, using the same
+    guarded native transport as existing controls. Optional response data identifies
+    each executed entity, action and scope after completion; it is not proof of sound.
+    Does not start a replacement source or change volume or membership.
+  target:
+    entity:
+      domain: media_player
+      integration: loxone
+  fields:
+    action:
+      name: Action
+      required: true
+      selector:
+        select:
+          options:
+          - play
+          - pause
+    scope:
+      name: Scope
+      required: true
+      selector:
+        select:
+          options:
+          - room
+          - group
+
+audio_preset_edit:
+  name: Edit a Group Template offline
+  description: 'Create, update or delete a template definition without changing live
+    playback, volume or grouping. Use exact entry, owner, inventory and record revisions
+    from loxone_group_presentation. Restore is a separate explicit action.
+
+    '
+  fields:
+    entry_id:
+      name: Integration entry ID
+      required: true
+      selector:
+        text: null
+    owner:
+      name: Audio owner ID
+      required: true
+      selector:
+        text: null
+    inventory_revision:
+      name: Current inventory revision
+      required: true
+      selector:
+        text: null
+    action:
+      name: Action
+      required: true
+      selector:
+        select:
+          options:
+          - create
+          - update
+          - delete
+    preset_id:
+      name: Stable Group Template ID
+      required: true
+      selector:
+        text: null
+    record_revision:
+      name: Expected template record revision
+      description: Required for update and delete; stale records are rejected.
+      selector:
+        text: null
+    name:
+      name: Unique template name
+      selector:
+        text: null
+    players:
+      name: Stable room IDs, leader first
+      description: Complete ordered list of distinct room identities, not room names
+        or entity IDs.
+      selector:
+        object: null
+    volumes:
+      name: Optional per-room levels
+      description: Omit for membership only. Otherwise supply every selected stable
+        room ID with an integer level from 0 to 100.
+      selector:
+        object: null
+
 
 set_temporary_temperature:
   target:

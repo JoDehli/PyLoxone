@@ -115,3 +115,6 @@ cfmt description
 """
 
 cfmt = r"(%(?:(?:[-+0 #]{0,5})(?:\d+|\*)?(?:\.(?:\d+|\*))?(?:h|l|ll|w|I|I32|I64)?[cCdiouxXeEfgGaAnpsSZ])|%%)"
+
+CONF_AUDIOSERVER_HOST = "audioserver_host"
+CONF_AUDIOSERVER_PLAYBACK = "audioserver_playback"
