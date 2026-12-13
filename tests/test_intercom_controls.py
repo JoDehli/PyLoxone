@@ -80,7 +80,7 @@ def entity_id(hass, entry, suffix):
     matches = [
         entity.entity_id
         for entity in er.async_get(hass).entities.values()
-        if entity.config_entry_id == entry.entry_id and entity.unique_id.endswith("_" + suffix)
+        if entity.config_entry_id == entry.entry_id and entity.unique_id.endswith("-" + suffix)
     ]
     assert len(matches) == 1, f"{suffix}: {matches}"
     return matches[0]
@@ -114,7 +114,7 @@ def sent(mock_connection):
 async def test_discovery_groups_entities_on_one_device(hass, intercom):
     entry, coordinator = intercom
     await initial_states(hass, coordinator)
-    suffixes = ["ringing", "online", "device_state", "mute", "dismiss", "release-control_output", "reply_0", "reply_2"]
+    suffixes = ["ringing", "online", "device_state", "mute", "dismiss", "release-control-output", "reply_0", "reply_2"]
     registry = er.async_get(hass)
     registered = [registry.async_get(entity_id(hass, entry, suffix)) for suffix in suffixes]
     assert len({e.device_id for e in registered}) == 1
@@ -128,8 +128,8 @@ async def test_discovery_groups_entities_on_one_device(hass, intercom):
     # No button for the secured output, the empty reply slot, the custom
     # device or the trust member's device; no camera in this stage.
     unique_ids = [e.unique_id for e in registry.entities.values() if e.config_entry_id == entry.entry_id]
-    assert not any(uid.endswith("protected_output") for uid in unique_ids)
-    assert not any(uid.endswith("reply_1") for uid in unique_ids)
+    assert not any(uid.endswith("protected-output") for uid in unique_ids)
+    assert not any(uid.endswith("-reply_1") for uid in unique_ids)
     assert not any("custom" in uid or "trust" in uid for uid in unique_ids)
     assert not any(e.domain == "camera" for e in registry.entities.values())
     # Discovery does not change the structure file.
@@ -185,7 +185,7 @@ async def test_dismiss_and_outputs_send_their_commands(hass, intercom, mock_conn
     await initial_states(hass, coordinator)
     await hass.services.async_call("button", "press", {"entity_id": entity_id(hass, entry, "dismiss")}, blocking=True)
     await hass.services.async_call(
-        "button", "press", {"entity_id": entity_id(hass, entry, "release-control_output")}, blocking=True
+        "button", "press", {"entity_id": entity_id(hass, entry, "release-control-output")}, blocking=True
     )
     assert sent(mock_connection) == [("front-control", "answer"), ("release-control", "pulse")]
     # Plain commands only, never the secured path.
@@ -309,7 +309,7 @@ async def test_disconnect_clears_feedback_and_reload_keeps_identity(hass, interc
     writer.assert_not_called()  # the old entity no longer listens
     assert entity_id(hass, entry, "mute") == mute_id
     assert er.async_get(hass).async_get(mute_id).device_id == original_device
-    assert len([e for e in er.async_get(hass).entities.values() if e.unique_id.endswith("_reply_0")]) == 1
+    assert len([e for e in er.async_get(hass).entities.values() if e.unique_id.endswith("-reply_0")]) == 1
 
 
 async def test_states_reach_only_the_owning_miniserver(hass, loxapp3, intercom, mock_connection, mock_entry):
