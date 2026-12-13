@@ -1,0 +1,882 @@
+[
+  {
+    "data": {},
+    "entity_id": "alarm_control_panel.hall_entrance_alarm",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-019c-96d6-ffff-0416c61726d30001c1",
+        "delayedon/0",
+        null
+      ]
+    ],
+    "service": "alarm_arm_home"
+  },
+  {
+    "data": {},
+    "entity_id": "alarm_control_panel.hall_entrance_alarm",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-019c-96d6-ffff-0416c61726d30001c1",
+        "delayedon/1",
+        null
+      ]
+    ],
+    "service": "alarm_arm_away"
+  },
+  {
+    "data": {},
+    "entity_id": "alarm_control_panel.hall_entrance_alarm",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-019c-96d6-ffff-0416c61726d30001c1",
+        "off",
+        null
+      ]
+    ],
+    "service": "alarm_disarm"
+  },
+  {
+    "data": {},
+    "entity_id": "alarm_control_panel.hall_home_alarm",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01a7-96d6-ffff-0416c61726d3000167",
+        "delayedon/0",
+        null
+      ]
+    ],
+    "service": "alarm_arm_home"
+  },
+  {
+    "data": {},
+    "entity_id": "alarm_control_panel.hall_home_alarm",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01a7-96d6-ffff-0416c61726d3000167",
+        "delayedon/1",
+        null
+      ]
+    ],
+    "service": "alarm_arm_away"
+  },
+  {
+    "data": {},
+    "entity_id": "alarm_control_panel.hall_home_alarm",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01a7-96d6-ffff-0416c61726d3000167",
+        "off",
+        null
+      ]
+    ],
+    "service": "alarm_disarm"
+  },
+  {
+    "data": {},
+    "entity_id": "button.hall_introduce_pushbutton",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0161-9747-ffff-f64756365205000097",
+        "pulse",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "data": {
+      "hvac_mode": "auto"
+    },
+    "entity_id": "climate.bedroom_bedroom_controller",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0126-9647-ffff-f6f6d20436f6000038",
+        "setOperatingMode/0",
+        null
+      ]
+    ],
+    "service": "set_hvac_mode"
+  },
+  {
+    "data": {
+      "temperature": 21
+    },
+    "entity_id": "climate.bedroom_bedroom_controller",
+    "error": "ServiceNotSupported",
+    "sent": [],
+    "service": "set_temperature"
+  },
+  {
+    "data": {
+      "hvac_mode": "off"
+    },
+    "entity_id": "climate.hall_ac_hallway",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0145-9204-ffff-16c6c7761793000069",
+        "off",
+        null
+      ],
+      [
+        "63746c3a-0145-9204-ffff-16c6c7761793000069",
+        "setMode/1",
+        null
+      ]
+    ],
+    "service": "set_hvac_mode"
+  },
+  {
+    "data": {
+      "temperature": 21
+    },
+    "entity_id": "climate.hall_ac_hallway",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0145-9204-ffff-16c6c7761793000069",
+        "setTarget/21.0",
+        null
+      ]
+    ],
+    "service": "set_temperature"
+  },
+  {
+    "data": {
+      "hvac_mode": "off"
+    },
+    "entity_id": "climate.office_office_climate",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-013e-9666-ffff-36520436f6e7000062",
+        "service/1",
+        null
+      ]
+    ],
+    "service": "set_hvac_mode"
+  },
+  {
+    "data": {
+      "temperature": 21
+    },
+    "entity_id": "climate.office_office_climate",
+    "error": null,
+    "sent": [],
+    "service": "set_temperature"
+  },
+  {
+    "data": {},
+    "entity_id": "cover.garden_garden_gate",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-017f-9726-ffff-56e204761746000127",
+        "open",
+        null
+      ]
+    ],
+    "service": "open_cover"
+  },
+  {
+    "data": {},
+    "entity_id": "cover.garden_garden_gate",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-017f-9726-ffff-56e204761746000127",
+        "close",
+        null
+      ]
+    ],
+    "service": "close_cover"
+  },
+  {
+    "data": {},
+    "entity_id": "cover.garden_garden_gate",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-017f-9726-ffff-56e204761746000127",
+        "stop",
+        null
+      ]
+    ],
+    "service": "stop_cover"
+  },
+  {
+    "data": {
+      "position": 50
+    },
+    "entity_id": "cover.garden_garden_gate",
+    "error": "ServiceNotSupported",
+    "sent": [],
+    "service": "set_cover_position"
+  },
+  {
+    "data": {},
+    "entity_id": "cover.kitchen_kitchen_window",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-017b-9746-ffff-8656e2057696000123",
+        "fullopen",
+        null
+      ]
+    ],
+    "service": "open_cover"
+  },
+  {
+    "data": {},
+    "entity_id": "cover.kitchen_kitchen_window",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-017b-9746-ffff-8656e2057696000123",
+        "fullclose",
+        null
+      ]
+    ],
+    "service": "close_cover"
+  },
+  {
+    "data": {},
+    "entity_id": "cover.kitchen_kitchen_window",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-017b-9746-ffff-8656e2057696000123",
+        "stop",
+        null
+      ]
+    ],
+    "service": "stop_cover"
+  },
+  {
+    "data": {
+      "position": 50
+    },
+    "entity_id": "cover.kitchen_kitchen_window",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-017b-9746-ffff-8656e2057696000123",
+        "moveToPosition/50",
+        null
+      ]
+    ],
+    "service": "set_cover_position"
+  },
+  {
+    "data": {},
+    "entity_id": "cover.parlour_living_jalousie",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0172-9766-ffff-e67204a616c6000114",
+        "FullUp",
+        null
+      ]
+    ],
+    "service": "open_cover"
+  },
+  {
+    "data": {},
+    "entity_id": "cover.parlour_living_jalousie",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0172-9766-ffff-e67204a616c6000114",
+        "FullDown",
+        null
+      ]
+    ],
+    "service": "close_cover"
+  },
+  {
+    "data": {},
+    "entity_id": "cover.parlour_living_jalousie",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0172-9766-ffff-e67204a616c6000114",
+        "stop",
+        null
+      ]
+    ],
+    "service": "stop_cover"
+  },
+  {
+    "data": {
+      "position": 50
+    },
+    "entity_id": "cover.parlour_living_jalousie",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0172-9766-ffff-e67204a616c6000114",
+        "manualPosition/50.0",
+        null
+      ]
+    ],
+    "service": "set_cover_position"
+  },
+  {
+    "data": {},
+    "entity_id": "cover.parlour_terrace_jalousie",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-019b-9766-ffff-6a616c6f756e3000c0",
+        "FullUp",
+        null
+      ]
+    ],
+    "service": "open_cover"
+  },
+  {
+    "data": {},
+    "entity_id": "cover.parlour_terrace_jalousie",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-019b-9766-ffff-6a616c6f756e3000c0",
+        "FullDown",
+        null
+      ]
+    ],
+    "service": "close_cover"
+  },
+  {
+    "data": {},
+    "entity_id": "cover.parlour_terrace_jalousie",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-019b-9766-ffff-6a616c6f756e3000c0",
+        "stop",
+        null
+      ]
+    ],
+    "service": "stop_cover"
+  },
+  {
+    "data": {
+      "position": 50
+    },
+    "entity_id": "cover.parlour_terrace_jalousie",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-019b-9766-ffff-6a616c6f756e3000c0",
+        "manualPosition/50.0",
+        null
+      ]
+    ],
+    "service": "set_cover_position"
+  },
+  {
+    "data": {},
+    "entity_id": "fan.kitchen_ventilation_presence",
+    "error": "ServiceNotSupported",
+    "sent": [],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "fan.kitchen_ventilation_presence",
+    "error": "ServiceNotSupported",
+    "sent": [],
+    "service": "turn_off"
+  },
+  {
+    "data": {
+      "percentage": 50
+    },
+    "entity_id": "fan.kitchen_ventilation_presence",
+    "error": "ServiceNotSupported",
+    "sent": [],
+    "service": "set_percentage"
+  },
+  {
+    "data": {},
+    "entity_id": "fan.kitchen_ventilation_presence_kitchen_ventilation",
+    "error": null,
+    "sent": [],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "fan.kitchen_ventilation_presence_kitchen_ventilation",
+    "error": null,
+    "sent": [],
+    "service": "turn_off"
+  },
+  {
+    "data": {
+      "percentage": 50
+    },
+    "entity_id": "fan.kitchen_ventilation_presence_kitchen_ventilation",
+    "error": null,
+    "sent": [],
+    "service": "set_percentage"
+  },
+  {
+    "entity_id": "light.bedroom_eib_dimmer",
+    "skipped": "unavailable after feeding"
+  },
+  {
+    "data": {},
+    "entity_id": "light.bedroom_standalone_dimmer",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-019f-9616-ffff-4616c6f6e652000159",
+        "On",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.bedroom_standalone_dimmer",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-019f-9616-ffff-4616c6f6e652000159",
+        "Off",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {
+      "brightness": 128
+    },
+    "entity_id": "light.bedroom_standalone_dimmer",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-019f-9616-ffff-4616c6f6e652000159",
+        50,
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.parlour_living_light_controller",
+    "error": null,
+    "sent": [],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.parlour_living_light_controller",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "changeTo/0",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {
+      "brightness": 128
+    },
+    "entity_id": "light.parlour_living_light_controller",
+    "error": null,
+    "sent": [],
+    "service": "turn_on"
+  },
+  {
+    "entity_id": "light.parlour_living_light_controller_lcv2_dimmer",
+    "skipped": "unavailable after feeding"
+  },
+  {
+    "data": {},
+    "entity_id": "light.parlour_living_light_controller_lcv2_switch",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-018f-9766-ffff-e67204c69676000143",
+        "on",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.parlour_living_light_controller_lcv2_switch",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-018f-9766-ffff-e67204c69676000143",
+        "off",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {
+      "brightness": 128
+    },
+    "entity_id": "light.parlour_living_light_controller_lcv2_switch",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-018f-9766-ffff-e67204c69676000143",
+        "on",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "media_player.parlour_parlour_audio_zone",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "play",
+        null
+      ]
+    ],
+    "service": "media_play"
+  },
+  {
+    "data": {},
+    "entity_id": "media_player.parlour_parlour_audio_zone",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "pause",
+        null
+      ]
+    ],
+    "service": "media_pause"
+  },
+  {
+    "data": {
+      "value": 0.0
+    },
+    "entity_id": "number.parlour_brightness_slider",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-016a-9696-ffff-8746e6573732000106",
+        "0.0",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 100.0
+    },
+    "entity_id": "number.parlour_brightness_slider",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-016a-9696-ffff-8746e6573732000106",
+        "100.0",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 1
+    },
+    "entity_id": "number.parlour_up_down_value",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec701-0001-4a7b-9c3d-1a2b3c4d5e61",
+        "1.0",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 1
+    },
+    "entity_id": "number.parlour_up_down_value",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec701-0001-4a7b-9c3d-1a2b3c4d5e61",
+        "1.0",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 1.4
+    },
+    "entity_id": "number.parlour_wallbox_manual_limit",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "manualLimit/1.4",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 11.0
+    },
+    "entity_id": "number.parlour_wallbox_manual_limit",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "manualLimit/11.0",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "option": "Uit"
+    },
+    "entity_id": "select.kitchen_ventilation_radio",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-016e-96e7-ffff-96c6174696f6000110",
+        "reset",
+        null
+      ]
+    ],
+    "service": "select_option"
+  },
+  {
+    "data": {
+      "option": "Low"
+    },
+    "entity_id": "select.kitchen_ventilation_radio",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-016e-96e7-ffff-96c6174696f6000110",
+        "1",
+        null
+      ]
+    ],
+    "service": "select_option"
+  },
+  {
+    "data": {
+      "option": "Medium"
+    },
+    "entity_id": "select.kitchen_ventilation_radio",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-016e-96e7-ffff-96c6174696f6000110",
+        "2",
+        null
+      ]
+    ],
+    "service": "select_option"
+  },
+  {
+    "data": {
+      "option": "High"
+    },
+    "entity_id": "select.kitchen_ventilation_radio",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-016e-96e7-ffff-96c6174696f6000110",
+        "3",
+        null
+      ]
+    ],
+    "service": "select_option"
+  },
+  {
+    "data": {
+      "option": "Mode 1"
+    },
+    "entity_id": "select.parlour_wallbox_charging_mode",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "setmode/1",
+        null
+      ]
+    ],
+    "service": "select_option"
+  },
+  {
+    "data": {
+      "option": "Mode 2"
+    },
+    "entity_id": "select.parlour_wallbox_charging_mode",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "setmode/2",
+        null
+      ]
+    ],
+    "service": "select_option"
+  },
+  {
+    "data": {
+      "option": "Eco"
+    },
+    "entity_id": "select.parlour_wallbox_charging_mode",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "setmode/3",
+        null
+      ]
+    ],
+    "service": "select_option"
+  },
+  {
+    "data": {
+      "option": "Manual"
+    },
+    "entity_id": "select.parlour_wallbox_charging_mode",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "setmode/99",
+        null
+      ]
+    ],
+    "service": "select_option"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.bedroom_bedroom_controller_comfort_override",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0126-9647-ffff-f6f6d20436f6000038",
+        "override/1",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.bedroom_bedroom_controller_comfort_override",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0126-9647-ffff-f6f6d20436f6000038",
+        "stopOverride",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "entity_id": "switch.hall_door_timed_switch",
+    "skipped": "unavailable after feeding"
+  },
+  {
+    "entity_id": "switch.main_intercom_micro",
+    "skipped": "unavailable after feeding"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.parlour_living_room_light_switch",
+    "error": null,
+    "sent": [],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.parlour_living_room_light_switch",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0157-9766-ffff-e6720526f6f6000087",
+        "Off",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.parlour_wallbox_charging_allowed",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "allow/on",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.parlour_wallbox_charging_allowed",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "allow/off",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {
+      "value": "snapshot"
+    },
+    "entity_id": "text.office_status_input",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0116-9617-ffff-57320496e707000022",
+        "snapshot",
+        null
+      ]
+    ],
+    "service": "set_value"
+  }
+]
