@@ -17,12 +17,11 @@ from homeassistant.const import Platform
 
 from ..helpers import add_room_and_cat_to_value_values, get_all
 from . import alarm_media, basic, covers, dimmers, fans, hvac, intercom_v2, intercoms, lights, load_manager, meters, radio, wallbox2, window_monitor
-from .base import CommandSpec, ControlDef, SetupContext
+from .base import ControlDef, SetupContext
 
 __all__ = [
     "INDEX",
     "MODULES",
-    "CommandSpec",
     "ControlDef",
     "SetupContext",
     "build_control_entities",

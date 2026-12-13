@@ -1,10 +1,6 @@
-"""ControlEntity and ControlButton: the shared entity base for control modules."""
+"""ControlEntity: the shared entity base for control modules."""
 
-import asyncio
-from unittest.mock import MagicMock
-
-from custom_components.loxone.const import SENDDOMAIN
-from custom_components.loxone.controls.base import ControlButton, ControlEntity
+from custom_components.loxone.controls.base import ControlEntity
 
 CONTROL = {
     "type": "Example",
@@ -38,14 +34,3 @@ def test_attributes_include_room_category_and_device_type():
     assert attributes["room"] == "Kitchen"
     assert attributes["category"] == "Lights"
     assert attributes["device_type"] == "Example"
-
-
-def test_button_press_sends_its_command_to_the_control():
-    button = ControlButton(CONTROL, "on", "On")
-    button.hass = MagicMock()
-
-    asyncio.run(button.async_press())
-
-    assert button.unique_id == "ctrl-cmd-on"
-    assert button.name == "Example On"
-    button.hass.bus.async_fire.assert_called_once_with(SENDDOMAIN, {"uuid": "ctrl", "value": "on"})
