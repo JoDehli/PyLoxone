@@ -13,10 +13,7 @@ from .base import ControlDef, SetupContext
 def _cover(control: dict, ctx: SetupContext) -> list:
     from ..cover import LoxoneGate, LoxoneJalousie, LoxoneWindow
 
-    # Window still takes the legacy keyword form.
-    if control["type"] == "Window":
-        return [LoxoneWindow(**{**control, "hass": ctx.hass})]
-    cls = LoxoneGate if control["type"] == "Gate" else LoxoneJalousie
+    cls = {"Gate": LoxoneGate, "Window": LoxoneWindow}.get(control["type"], LoxoneJalousie)
     return [cls(control, hass=ctx.hass)]
 
 

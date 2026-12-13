@@ -21,14 +21,13 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from homeassistant.const import Platform
-from . import LoxoneEntity
 from .const import (SENDDOMAIN, SERVICE_DISABLE_SUN_AUTOMATION,
                     SERVICE_ENABLE_SUN_AUTOMATION, SERVICE_QUICK_SHADE,
                     SERVICE_WINDOW_SLIGHTLY_OPEN, SUPPORT_QUICK_SHADE,
                     SUPPORT_SLIGHTLY_OPEN, SUPPORT_SUN_AUTOMATION)
 from .controls import SetupContext, build_control_entities
 from .controls.base import ControlEntity
-from .helpers import (get_or_create_device, map_range)
+from .helpers import map_range
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -245,11 +244,12 @@ def _window_type(raw: object) -> str | None:
         return None
 
 
-class LoxoneWindow(LoxoneEntity, CoverEntity):
+class LoxoneWindow(ControlEntity, CoverEntity):
     # pylint: disable=no-self-use
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        self.hass = kwargs["hass"]
+    def __init__(self, control: dict, hass: HomeAssistant):
+        super().__init__(control)
+        self.hass = hass
+        self.states = control.get("states") or {}
         self._position = None
         self._target_position = None
         # Unknown until the first position event arrives.
@@ -259,11 +259,6 @@ class LoxoneWindow(LoxoneEntity, CoverEntity):
         # Real structures often carry the type only in details.type, without
         # the "type" state; the state (when present) overrides it.
         self._window_type = _window_type((getattr(self, "details", None) or {}).get("type"))
-
-        self.type = "Window"
-        self._attr_device_info = get_or_create_device(
-            self.unique_id, self.name, self.type, self.room
-        )
 
     async def event_handler(self, e):
         position_uuid = self.states.get("position")
