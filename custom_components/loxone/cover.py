@@ -424,13 +424,14 @@ class LoxoneWindow(LoxoneEntity, CoverEntity):
         self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="slightlyOpen/"))
 
 
-class LoxoneJalousie(LoxoneEntity, CoverEntity):
+class LoxoneJalousie(ControlEntity, CoverEntity):
     """Loxone Jalousie"""
 
     # pylint: disable=no-self-use
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        self.hass = kwargs["hass"]
+    def __init__(self, control: dict, hass: HomeAssistant):
+        super().__init__(control)
+        self.hass = hass
+        self.states = control.get("states") or {}
 
         # Automatic (sun automation) states per the structure file spec:
         # "autoActive" and "infoText". The previously read "autoState" /
@@ -468,11 +469,6 @@ class LoxoneJalousie(LoxoneEntity, CoverEntity):
             self._closed = True
         else:
             self._closed = self.current_cover_position <= 0
-
-        self.type = "Jalousie"
-        self._attr_device_info = get_or_create_device(
-            self.unique_id, self.name, self.type, self.room
-        )
 
     @property
     def supported_features(self):

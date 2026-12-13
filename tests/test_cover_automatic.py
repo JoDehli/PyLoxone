@@ -19,16 +19,16 @@ STATES = {
 
 
 def _jalousie(states=STATES) -> LoxoneJalousie:
-    cover = LoxoneJalousie(
-        hass=None,
-        name="Blind",
-        uuidAction="blind-uuid",
-        room="",
-        cat="",
-        type="Jalousie",
-        states=dict(states),
-        details={"isAutomatic": True, "animation": 0},
-    )
+    control = {
+        "name": "Blind",
+        "uuidAction": "blind-uuid",
+        "room": "",
+        "cat": "",
+        "type": "Jalousie",
+        "states": dict(states),
+        "details": {"isAutomatic": True, "animation": 0},
+    }
+    cover = LoxoneJalousie(control, hass=None)
     cover.schedule_update_ha_state = lambda: None
     return cover
 
