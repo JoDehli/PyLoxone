@@ -10,6 +10,7 @@ import json
 import re
 
 from .const import DOMAIN, cfmt
+from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.util import dt as dt_util
 
 _COLOR_RE = re.compile(r"^\s*(hsv|temp)\s*\(([^()]*)\)\s*$")
@@ -88,7 +89,9 @@ def get_or_create_device(device_uuid, device_name, device_type, device_room):
             "model": device_type,
             "suggested_area": device_room,
         }
-    return device_registry[device_uuid]
+    # DeviceInfo, not the stored dict: Home Assistant compares device info as a
+    # dataclass, and passing a mapping is deprecated.
+    return DeviceInfo(**device_registry[device_uuid])
 
 
 def map_range(value, in_min, in_max, out_min, out_max):

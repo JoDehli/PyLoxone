@@ -83,3 +83,35 @@ def test_yaml_sensor_is_renamed(hass):
     rename_yaml_sensor(hass, UUID, "RoomComfortTemperature")
 
     assert registry.async_get(old.entity_id).unique_id == f"{UUID}-RoomComfortTemperature"
+
+
+async def test_startup_renames_entries_created_by_the_old_version(hass, mock_connection, mock_entry):
+    """The real startup path: entries made with the old IDs are renamed, not duplicated."""
+    mock_entry.add_to_hass(hass)
+    registry = er.async_get(hass)
+    # IDs as the old version wrote them, taken from the controls baseline.
+    old = {
+        "switch": "63746c3a-0126-9647-ffff-f6f6d20436f6000038_override",
+        "binary_sensor": "TEST-SERIAL-0001_63746c3a-9c7d-96f2-ffff-e301696e743276000024_ringing",
+        "button": "TEST-SERIAL-0001_63746c3a-9c7d-96f2-ffff-e301696e743276000024_7375623a-9c9d-9696-ffff-c74c6f6c6b3276000026_output",
+    }
+    new = {
+        "switch": "63746c3a-0126-9647-ffff-f6f6d20436f6000038-override",
+        "binary_sensor": "TEST-SERIAL-0001_63746c3a-9c7d-96f2-ffff-e301696e743276000024-ringing",
+        "button": "TEST-SERIAL-0001_63746c3a-9c7d-96f2-ffff-e301696e743276000024-7375623a-9c9d-9696-ffff-c74c6f6c6b3276000026-output",
+    }
+    entity_ids = {
+        domain: registry.async_get_or_create(domain, DOMAIN, uid, config_entry=mock_entry).entity_id
+        for domain, uid in old.items()
+    }
+
+    assert await hass.config_entries.async_setup(mock_entry.entry_id)
+    await hass.async_block_till_done()
+
+    for domain in old:
+        entry = registry.async_get(entity_ids[domain])
+        assert entry is not None, domain
+        assert entry.unique_id == new[domain], domain
+        same_id = [e for e in registry.entities.values() if e.unique_id == new[domain]]
+        assert len(same_id) == 1, (domain, same_id)
+        assert not any(e.entity_id.endswith("_2") for e in registry.entities.values() if e.config_entry_id == mock_entry.entry_id)

@@ -17,4 +17,4 @@ Home Assistant identifies an entity by its unique ID. Entity ID, history and use
 
 Do not change an ID without a migration. The migration in `custom_components/loxone/unique_id_migration.py` renames the entry in the entity registry at startup. It keeps entity ID, history and settings. Once renamed, the old ID is no longer found, so the migration can run on every start. Add the new rename there and a test in `tests/test_unique_id_migration.py`.
 
-The baseline test `tests/test_controls_baseline.py` records the unique ID of every entity the fixture creates. An intended change needs a new baseline (`LOXONE_UPDATE_BASELINE=1`), and the diff must be reviewed.
+Keep the IDs stable with tests: `tests/test_unique_id_migration.py` starts the integration with entries under the old IDs and checks that they are renamed, not duplicated. An intended ID change needs an updated test and a migration entry.
