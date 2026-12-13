@@ -1369,12 +1369,116 @@
     "service": "turn_off"
   },
   {
-    "entity_id": "switch.hall_door_timed_switch",
-    "skipped": "unavailable after feeding"
+    "data": {},
+    "entity_id": "switch.bedroom_bedroom_controller_comfort_override",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0126-9647-ffff-f6f6d20436f6000038",
+        "override/1",
+        null
+      ]
+    ],
+    "service": "turn_on"
   },
   {
+    "attributes": {
+      "category": "Security",
+      "delay": "1",
+      "delay_time_total": "1",
+      "device_type": "TimeSwitch",
+      "friendly_name": "Door Timed Switch",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-015d-96f7-ffff-054696d65642000093"
+    },
+    "entity_id": "switch.hall_door_timed_switch",
+    "state": "on"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.hall_door_timed_switch",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-015d-96f7-ffff-054696d65642000093",
+        "pulse",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.hall_door_timed_switch",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-015d-96f7-ffff-054696d65642000093",
+        "off",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.hall_door_timed_switch",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-015d-96f7-ffff-054696d65642000093",
+        "pulse",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "attributes": {
+      "category": "",
+      "device_type": "IntercomSubControl",
+      "friendly_name": "Main Intercom - Micro",
+      "platform": "loxone",
+      "room": "",
+      "state_uuid": null,
+      "uuid": "7375623a-0167-9696-ffff-0496e7465726000103"
+    },
     "entity_id": "switch.main_intercom_micro",
-    "skipped": "unavailable after feeding"
+    "state": "on"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.main_intercom_micro",
+    "error": null,
+    "sent": [],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.main_intercom_micro",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-0167-9696-ffff-0496e7465726000103",
+        "Off",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.main_intercom_micro",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-0167-9696-ffff-0496e7465726000103",
+        "on",
+        null
+      ]
+    ],
+    "service": "turn_on"
   },
   {
     "attributes": {
@@ -1408,6 +1512,19 @@
       ]
     ],
     "service": "turn_off"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.parlour_living_room_light_switch",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0157-9766-ffff-e6720526f6f6000087",
+        "On",
+        null
+      ]
+    ],
+    "service": "turn_on"
   },
   {
     "attributes": {
@@ -1447,6 +1564,19 @@
       ]
     ],
     "service": "turn_off"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.parlour_wallbox_charging_allowed",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "allow/on",
+        null
+      ]
+    ],
+    "service": "turn_on"
   },
   {
     "attributes": {

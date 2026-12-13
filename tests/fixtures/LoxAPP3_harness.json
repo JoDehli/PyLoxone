@@ -637,7 +637,9 @@
       "details": {},
       "states": {
         "active": "36333734-015e-9336-ffff-d303135642d3000094",
-        "direction": "36333734-015f-9336-ffff-d303135642d3000095"
+        "direction": "36333734-015f-9336-ffff-d303135642d3000095",
+        "deactivationDelay": "36333734-015e-9336-ffff-d30313564da000001",
+        "deactivationDelayTotal": "36333734-015e-9336-ffff-d30313564da000002"
       },
       "defaultRating": 2,
       "isFavorite": false,

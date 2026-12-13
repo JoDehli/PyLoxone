@@ -48,6 +48,7 @@ NUMERIC_STATES = {
     "active", "brightness", "position", "targetPosition", "shadePosition", "level", "value",
     "actual", "min", "max", "total", "totalNeg", "tempActual", "tempTarget", "on", "up", "down",
     "presence", "bri", "hue", "saturation", "red", "green", "blue", "currentPower",
+    "deactivationDelay", "deactivationDelayTotal",
 }
 POSITION_STATES = {"position", "targetPosition", "shadePosition", "level"}
 
@@ -93,7 +94,9 @@ def _calls(domain: str, attrs: dict) -> list[tuple[str, str, dict]]:
             calls.append(("light", "turn_on", {"effect": attrs["effect_list"][0]}))
         return calls
     if domain == "switch":
-        return [("switch", "turn_on", {}), ("switch", "turn_off", {})]
+        # The second turn_on covers switches that are already on after feeding:
+        # their first turn_on sends nothing.
+        return [("switch", "turn_on", {}), ("switch", "turn_off", {}), ("switch", "turn_on", {})]
     if domain == "button":
         return [("button", "press", {})]
     if domain == "number":
@@ -154,6 +157,9 @@ async def test_entities_send_the_expected_commands(hass, mock_connection, mock_e
             for key, value in (node.get("states") or {}).items():
                 if key in NUMERIC_STATES and isinstance(value, str):
                     feed_values.setdefault(value, 50 if key in POSITION_STATES else 1)
+            # The intercom sub-switch listens on its own UUID, not on "on".
+            if node.get("type") == "IntercomSubControl":
+                feed_values.setdefault(node["uuidAction"], 1)
             for child in node.values():
                 _collect(child)
         elif isinstance(node, list):
