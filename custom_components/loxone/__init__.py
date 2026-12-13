@@ -639,6 +639,13 @@ async def async_setup_entry(hass, config_entry):
 
     _update_miniserver_device()
 
+    # One-time rename of unique IDs that moved to the "-" separator. Runs
+    # before the platforms add their entities so the registry keeps them.
+    from .intercom.device import intercom_devices
+    from .unique_id_migration import migrate_config_entry
+
+    migrate_config_entry(hass, config_entry, [d.key for d in intercom_devices(coordinator, config_entry)])
+
     # Config-entry platforms only. The extra ``async_load_platform``
     # per platform (with the ConfigEntry passed as ``hass_config``) ran
     # every ``async_setup_platform`` a second time with an empty config,

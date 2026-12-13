@@ -50,7 +50,7 @@ The overlap guard (`tests/test_controls_overlap.py`) and the package scan only s
 
     `tests/test_controls_wiring.py` fails until the call exists.
 
-4. **Keep unique IDs stable.** The main entity uses `{uuidAction}`. Other entities of the control use `{uuidAction}-{key}`. Changing an ID orphans the entity in users' registries.
+4. **Keep unique IDs stable.** The main entity uses `{uuidAction}`. Other entities of the control use `{uuidAction}-{key}`. Changing an ID orphans the entity in users' registries. The rules are in [Unique IDs](unique-ids.md).
 
 5. **Remove the legacy loop.** If the type was handled by a `get_all(loxconfig, ...)` loop in a platform module, delete that loop in the same change. The overlap test (`tests/test_controls_overlap.py`) fails while both exist.
 

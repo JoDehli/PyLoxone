@@ -217,6 +217,9 @@ async def async_setup_platform(
     # Devices from yaml
     if config:
         # Setup all Sensors in Yaml-File
+        from .unique_id_migration import rename_yaml_sensor
+
+        rename_yaml_sensor(hass, config.get("uuidAction", ""), config.get("name", ""))
         new_sensor = LoxoneCustomSensor(**config)
         async_add_devices([new_sensor], update_before_add=True)
 
@@ -289,7 +292,7 @@ class LoxoneCustomSensor(LoxoneEntity, SensorEntity):
     @cached_property
     def unique_id(self) -> str:
         """Return a unique ID."""
-        return self.uuidAction + self._attr_name
+        return f"{self.uuidAction}-{self._attr_name}"
 
     async def event_handler(self, e):
         if self.uuidAction in e.data:

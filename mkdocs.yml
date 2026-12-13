@@ -50,6 +50,7 @@ nav:
       - Connection flow: developer/connection-flow.md
       - Implemented control types: developer/implemented-control-types.md
       - Adding a control type: developer/adding-a-control-type.md
+      - Unique IDs: developer/unique-ids.md
 
 markdown_extensions:
   - tables

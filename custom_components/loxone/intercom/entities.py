@@ -85,7 +85,7 @@ class IntercomEntity(Entity):
         self.device = device
         self._state_key = state_key
         self._values = {}
-        self._attr_unique_id = f"{device.key}_{key}"
+        self._attr_unique_id = f"{device.key}-{key}"
         self._attr_name = name
         self._attr_extra_state_attributes = {
             "uuid": device.action_uuid,
@@ -382,7 +382,7 @@ def device_buttons(hass, device, async_add_entities):
             if not isinstance(uuid, str) or not uuid or (device.key, uuid) in created:
                 continue
             created.add((device.key, uuid))
-            entities.append(IntercomActionButton(device, f"{uuid}_output", sub.get("name") or "Output", "pulse", uuid))
+            entities.append(IntercomActionButton(device, f"{uuid}-output", sub.get("name") or "Output", "pulse", uuid))
 
     def new_replies(states):
         replies = []

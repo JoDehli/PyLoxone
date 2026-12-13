@@ -289,7 +289,7 @@ class LoxoneRoomControllerOverride(LoxoneEntity, SwitchEntity):
     @cached_property
     def unique_id(self) -> str:
         """Return unique ID based on override state UUID."""
-        return f"{self.uuidAction}_override"
+        return f"{self.uuidAction}-override"
 
     def turn_on(self, **kwargs):
         """Trigger comfort override (mode 1)."""

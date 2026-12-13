@@ -455,7 +455,7 @@
     "domain": "button",
     "entity_id": "button.hall_entrance_intercom_door_lock",
     "original_name": "Door Lock",
-    "unique_id": "TEST-SERIAL-0001_63746c3a-9c7d-96f2-ffff-e301696e743276000024_7375623a-9c9d-9696-ffff-c74c6f6c6b3276000026_output"
+    "unique_id": "TEST-SERIAL-0001_63746c3a-9c7d-96f2-ffff-e301696e743276000024-7375623a-9c9d-9696-ffff-c74c6f6c6b3276000026-output"
   },
   {
     "attributes": {
@@ -1595,7 +1595,7 @@
     "domain": "switch",
     "entity_id": "switch.bedroom_bedroom_controller_comfort_override",
     "original_name": "Bedroom Controller Comfort Override",
-    "unique_id": "63746c3a-0126-9647-ffff-f6f6d20436f6000038_override"
+    "unique_id": "63746c3a-0126-9647-ffff-f6f6d20436f6000038-override"
   },
   {
     "attributes": {
