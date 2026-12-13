@@ -15,10 +15,10 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from homeassistant.const import Platform
-from . import LoxoneEntity
 from .const import SENDDOMAIN
 from .controls import SetupContext, build_control_entities
-from .helpers import (clean_unit, get_or_create_device)
+from .controls.base import ControlEntity
+from .helpers import clean_unit
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -53,11 +53,12 @@ async def async_setup_entry(
     async_add_entities(entities)
 
 
-class LoxoneNumber(LoxoneEntity, NumberEntity):
+class LoxoneNumber(ControlEntity, NumberEntity):
     """Representation of a loxone number"""
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, control: dict):
+        super().__init__(control)
+        self.states = control.get("states") or {}
         """Initialize the Loxone number."""
         self._state = STATE_UNKNOWN
         self._icon = None
@@ -65,17 +66,12 @@ class LoxoneNumber(LoxoneEntity, NumberEntity):
         # A Slider carries min, max and step in its details. A ValueSelector (the
         # Up-Down Buttons block) publishes them as states instead, so they start
         # from placeholders and follow the state events.
-        details = kwargs["details"]
+        details = self.details
         self._native_max_value = details.get("max", 100)
         self._native_min_value = details.get("min", 0)
         self._native_step = details.get("step", 1)
         if unit := clean_unit(details.get("format", "")):
             self._attr_native_unit_of_measurement = unit
-
-        self.type = kwargs.get("type", "Slider")
-        self._attr_device_info = get_or_create_device(
-            self.unique_id, self.name, self.type, self.room
-        )
 
     @property
     def should_poll(self):

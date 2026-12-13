@@ -80,7 +80,7 @@ def _button(control: dict, ctx: SetupContext) -> list:
 def _number(control: dict, ctx: SetupContext) -> list:
     from ..number import LoxoneNumber
 
-    return [LoxoneNumber(**control)]
+    return [LoxoneNumber(control)]
 
 
 CONTROLS = (
