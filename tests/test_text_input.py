@@ -10,15 +10,16 @@ from custom_components.loxone.text import MAX_TEXT_LENGTH, LoxoneText
 
 
 def _text() -> LoxoneText:
-    entity = LoxoneText(
-        name="Message",
-        uuidAction="text-uuid",
-        room="",
-        cat="",
-        type="TextInput",
-        states={"text": "text-state-uuid"},
-        details={},
-    )
+    control = {
+        "name": "Message",
+        "uuidAction": "text-uuid",
+        "room": "",
+        "cat": "",
+        "type": "TextInput",
+        "states": {"text": "text-state-uuid"},
+        "details": {},
+    }
+    entity = LoxoneText(control)
     entity.async_write_ha_state = lambda: None
     return entity
 

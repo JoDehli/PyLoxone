@@ -56,7 +56,7 @@ def _text_state(control: dict, ctx: SetupContext) -> list:
 def _text(control: dict, ctx: SetupContext) -> list:
     from ..text import LoxoneText
 
-    return [LoxoneText(**{**control, "config_entry": ctx.config_entry})]
+    return [LoxoneText(control)]
 
 
 def _switch(control: dict, ctx: SetupContext) -> list:
