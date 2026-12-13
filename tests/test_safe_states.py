@@ -137,8 +137,10 @@ def test_button_attributes_without_active_state():
     """``states['active']`` is only guaranteed for some button types - the
     attributes must not crash when the structure omits it."""
     button = LoxoneButton(
-        uuidAction="uuid-action", name="Taster", type="Switch",
-        room="", cat="", states={}, details={},
+        {
+            "uuidAction": "uuid-action", "name": "Taster", "type": "Switch",
+            "room": "", "cat": "", "states": {}, "details": {},
+        }
     )
 
     attrs = button.extra_state_attributes
