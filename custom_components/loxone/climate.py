@@ -592,6 +592,21 @@ class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
         co2_target = self._positive_value("co2Target", 10000)
         if co2_target is not None:
             attrs["co2_target"] = co2_target
+        # The controller's temperature settings, read only. The offsets are
+        # relative to the comfort temperatures (economy mode).
+        for attribute, state in (
+            ("comfort_temperature", "comfortTemperature"),
+            ("comfort_temperature_cool", "comfortTemperatureCool"),
+            ("absent_min_offset", "absentMinOffset"),
+            ("absent_max_offset", "absentMaxOffset"),
+            ("frost_protect_temperature", "frostProtectTemperature"),
+            ("heat_protect_temperature", "heatProtectTemperature"),
+        ):
+            # Missing on some firmware, e.g. comfortTemperatureCool before 12.1.
+            try:
+                attrs[attribute] = float(self.get_state_value(state))
+            except (TypeError, ValueError):
+                pass
         return attrs
 
     def _positive_value(self, name, maximum):

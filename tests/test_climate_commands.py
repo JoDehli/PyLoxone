@@ -572,3 +572,35 @@ def test_range_controller_in_heat_cool_mode_keeps_its_range():
     assert rc.native_target_temperature is None
     assert rc.native_target_temperature_low == 21.0
     assert rc.native_target_temperature_high == 24.0
+
+
+def _attributes_of(**states):
+    """extra_state_attributes of a controller built without __init__."""
+    controller = _room_controller_v2([], operating_mode=0, active_mode=1, **states)
+    controller._attr_extra_state_attributes = {}
+    controller._demand = 0
+    return controller.extra_state_attributes
+
+
+def test_irc_v2_temperature_settings_are_attributes():
+    attrs = _attributes_of(
+        comfortTemperature=22.0,
+        comfortTemperatureCool=31.5,
+        absentMinOffset=0.5,
+        absentMaxOffset=0.0,
+        frostProtectTemperature=5.0,
+        heatProtectTemperature=92.0,
+    )
+    assert attrs["comfort_temperature"] == 22.0
+    assert attrs["comfort_temperature_cool"] == 31.5
+    assert attrs["absent_min_offset"] == 0.5
+    assert attrs["absent_max_offset"] == 0.0
+    assert attrs["frost_protect_temperature"] == 5.0
+    assert attrs["heat_protect_temperature"] == 92.0
+
+
+def test_irc_v2_missing_temperature_settings_are_left_out():
+    attrs = _attributes_of(comfortTemperature=22.0)
+    assert attrs["comfort_temperature"] == 22.0
+    assert "comfort_temperature_cool" not in attrs
+    assert "frost_protect_temperature" not in attrs
