@@ -164,8 +164,10 @@ def test_switch_event_without_active_state():
 
 def test_select_event_without_states():
     select = LoxoneSelect(
-        uuidAction="uuid-action", name="Radio", type="Switch",
-        room="", cat="", states={}, details={},
+        {
+            "uuidAction": "uuid-action", "name": "Radio", "type": "Switch",
+            "room": "", "cat": "", "states": {}, "details": {},
+        }
     )
     select.async_schedule_update_ha_state = lambda: None
 

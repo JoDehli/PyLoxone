@@ -110,15 +110,16 @@ class TestBuildOptionMaps:
 
 
 def _select() -> LoxoneSelect:
-    select = LoxoneSelect(
-        uuidAction="uuid-select",
-        name="Radio",
-        type="Radio",
-        room="Raum",
-        cat="Kat",
-        states={"activeOutput": "uuid-active", "jLocked": "uuid-lock"},
-        details={"outputs": {"1": "Stand 1"}},
-    )
+    control = {
+        "uuidAction": "uuid-select",
+        "name": "Radio",
+        "type": "Radio",
+        "room": "Raum",
+        "cat": "Kat",
+        "states": {"activeOutput": "uuid-active", "jLocked": "uuid-lock"},
+        "details": {"outputs": {"1": "Stand 1"}},
+    }
+    select = LoxoneSelect(control)
     select.async_schedule_update_ha_state = lambda: None
     return select
 

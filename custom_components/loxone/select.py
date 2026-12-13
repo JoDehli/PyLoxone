@@ -15,11 +15,10 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from homeassistant.const import Platform
-from . import LoxoneEntity
 from .const import SENDDOMAIN
 from .controls import SetupContext, build_control_entities
-from .helpers import (get_or_create_device,
-                      parse_control_lock)
+from .controls.base import ControlEntity
+from .helpers import parse_control_lock
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -129,17 +128,18 @@ def radio_entities(control: dict) -> list:
                 control.get("name", control.get("uuidAction", "?")),
             )
             return []
-        return [LoxoneSelect(**control)]
+        return [LoxoneSelect(control)]
     except Exception:
         _LOGGER.exception("Skipping Radio control %s", control.get("name", "?"))
         return []
 
 
-class LoxoneSelect(LoxoneEntity, SelectEntity):
+class LoxoneSelect(ControlEntity, SelectEntity):
     """Representation of a Loxone Radio block as a select entity."""
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, control: dict):
+        super().__init__(control)
+        self.states = control.get("states") or {}
         """Initialize the Loxone select."""
         self._icon = None
         self._locked = None
@@ -151,9 +151,6 @@ class LoxoneSelect(LoxoneEntity, SelectEntity):
             self._all_off_num
         ) = build_option_maps(self.details)
         self._attr_current_option = None
-
-        self.type = "Radio"
-        self._attr_device_info = get_or_create_device(self.unique_id, self.name, self.type, self.room)
 
     @property
     def should_poll(self):
