@@ -21,11 +21,24 @@ import asyncio
 import json
 import os
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from homeassistant.helpers import entity_registry as er
 
-from custom_components.loxone.const import DOMAIN
+from homeassistant.components.cover import CoverEntityFeature
+
+from custom_components.loxone import cover as cover_module
+from custom_components.loxone.const import (
+    DOMAIN,
+    SERVICE_DISABLE_SUN_AUTOMATION,
+    SERVICE_ENABLE_SUN_AUTOMATION,
+    SERVICE_QUICK_SHADE,
+    SERVICE_WINDOW_SLIGHTLY_OPEN,
+    SUPPORT_QUICK_SHADE,
+    SUPPORT_SLIGHTLY_OPEN,
+    SUPPORT_SUN_AUTOMATION,
+)
 
 SNAPSHOT = Path(__file__).resolve().parent / "snapshots" / "controls_commands.json"
 EXCLUDED_DOMAINS = {"update", "sensor", "binary_sensor"}
@@ -39,50 +52,89 @@ NUMERIC_STATES = {
 POSITION_STATES = {"position", "targetPosition", "shadePosition", "level"}
 
 
-def _calls(domain: str, attrs: dict) -> list[tuple[str, dict]]:
-    """The fixed service calls for one entity, arguments from its own attributes."""
+# Loxone entity services of covers, gated by the feature bit that advertises them.
+COVER_LOXONE_SERVICES = (
+    (SUPPORT_SUN_AUTOMATION, SERVICE_ENABLE_SUN_AUTOMATION),
+    (SUPPORT_SUN_AUTOMATION, SERVICE_DISABLE_SUN_AUTOMATION),
+    (SUPPORT_QUICK_SHADE, SERVICE_QUICK_SHADE),
+    (SUPPORT_SLIGHTLY_OPEN, SERVICE_WINDOW_SLIGHTLY_OPEN),
+)
+
+
+def _calls(domain: str, attrs: dict) -> list[tuple[str, str, dict]]:
+    """The fixed service calls for one entity as (service domain, service, data).
+
+    Arguments come from the entity's own attributes; feature bits decide which
+    optional services are called.
+    """
     if domain == "cover":
-        return [
-            ("open_cover", {}),
-            ("close_cover", {}),
-            ("stop_cover", {}),
-            ("set_cover_position", {"position": 50}),
+        features = attrs.get("supported_features", 0)
+        calls = [
+            ("cover", "open_cover", {}),
+            ("cover", "close_cover", {}),
+            ("cover", "stop_cover", {}),
+            ("cover", "set_cover_position", {"position": 50}),
         ]
+        if features & CoverEntityFeature.OPEN_TILT:
+            calls.append(("cover", "open_cover_tilt", {}))
+        if features & CoverEntityFeature.CLOSE_TILT:
+            calls.append(("cover", "close_cover_tilt", {}))
+        if features & CoverEntityFeature.STOP_TILT:
+            calls.append(("cover", "stop_cover_tilt", {}))
+        if features & CoverEntityFeature.SET_TILT_POSITION:
+            calls.append(("cover", "set_cover_tilt_position", {"tilt_position": 50}))
+        for flag, service in COVER_LOXONE_SERVICES:
+            if features & flag:
+                calls.append((DOMAIN, service, {}))
+        return calls
     if domain == "light":
-        calls = [("turn_on", {}), ("turn_off", {}), ("turn_on", {"brightness": 128})]
+        calls = [("light", "turn_on", {}), ("light", "turn_off", {}), ("light", "turn_on", {"brightness": 128})]
         if attrs.get("effect_list"):
-            calls.append(("turn_on", {"effect": attrs["effect_list"][0]}))
+            calls.append(("light", "turn_on", {"effect": attrs["effect_list"][0]}))
         return calls
     if domain == "switch":
-        return [("turn_on", {}), ("turn_off", {})]
+        return [("switch", "turn_on", {}), ("switch", "turn_off", {})]
     if domain == "button":
-        return [("press", {})]
+        return [("button", "press", {})]
     if domain == "number":
-        return [("set_value", {"value": attrs[key]}) for key in ("min", "max") if attrs.get(key) is not None]
+        return [("number", "set_value", {"value": attrs[key]}) for key in ("min", "max") if attrs.get(key) is not None]
     if domain == "select":
-        return [("select_option", {"option": option}) for option in attrs.get("options") or []]
+        return [("select", "select_option", {"option": option}) for option in attrs.get("options") or []]
     if domain == "climate":
         calls = []
         if attrs.get("hvac_modes"):
-            calls.append(("set_hvac_mode", {"hvac_mode": attrs["hvac_modes"][0]}))
+            calls.append(("climate", "set_hvac_mode", {"hvac_mode": attrs["hvac_modes"][0]}))
         if attrs.get("preset_modes"):
-            calls.append(("set_preset_mode", {"preset_mode": attrs["preset_modes"][0]}))
-        calls.append(("set_temperature", {"temperature": 21}))
+            calls.append(("climate", "set_preset_mode", {"preset_mode": attrs["preset_modes"][0]}))
+        calls.append(("climate", "set_temperature", {"temperature": 21}))
         return calls
     if domain == "alarm_control_panel":
-        return [("alarm_arm_home", {}), ("alarm_arm_away", {}), ("alarm_disarm", {})]
+        return [
+            ("alarm_control_panel", "alarm_arm_home", {}),
+            ("alarm_control_panel", "alarm_arm_away", {}),
+            ("alarm_control_panel", "alarm_disarm", {}),
+        ]
     if domain == "fan":
-        return [("turn_on", {}), ("turn_off", {}), ("set_percentage", {"percentage": 50})]
+        return [
+            ("fan", "turn_on", {}),
+            ("fan", "turn_off", {}),
+            ("fan", "set_percentage", {"percentage": 50}),
+        ]
     if domain == "media_player":
-        return [("media_play", {}), ("media_pause", {})]
+        return [("media_player", "media_play", {}), ("media_player", "media_pause", {})]
     if domain == "text":
-        return [("set_value", {"value": "snapshot"})]
+        return [("text", "set_value", {"value": "snapshot"})]
     return []
 
 
 @pytest.mark.usefixtures("mock_connection")
-async def test_entities_send_the_expected_commands(hass, mock_connection, mock_entry, freezer):
+async def test_entities_send_the_expected_commands(hass, mock_connection, mock_entry, freezer, monkeypatch):
     freezer.move_to("2026-12-13 12:00:00+00:00")
+    # Tilt commands add a random offset of up to 0.009 so Loxone sees a change.
+    # Use the midpoint so the snapshot is reproducible.
+    monkeypatch.setattr(
+        cover_module, "random", SimpleNamespace(uniform=lambda low, high: (low + high) / 2)
+    )
     mock_entry.add_to_hass(hass)
     hass.config_entries.async_update_entry(
         mock_entry, options={**mock_entry.options, "generate_lightcontroller_subcontrols": True}
@@ -130,12 +182,22 @@ async def test_entities_send_the_expected_commands(hass, mock_connection, mock_e
         if state is None or state.state == "unavailable":
             records.append({"entity_id": entity_id, "skipped": "unavailable after feeding"})
             continue
-        for service, data in _calls(state.domain, state.attributes):
+        # The state after feeding, so a change in what an entity shows is caught too.
+        records.append(
+            {
+                "entity_id": entity_id,
+                "state": state.state,
+                "attributes": dict(state.attributes),
+            }
+        )
+        for call_domain, service, data in _calls(state.domain, state.attributes):
             mock_connection.sent.clear()
             error = None
+            # HA-domain calls keep their plain name, so existing records stay as they are.
+            record_service = service if call_domain == state.domain else f"{call_domain}.{service}"
             try:
                 await hass.services.async_call(
-                    state.domain, service, {"entity_id": entity_id, **data}, blocking=True
+                    call_domain, service, {"entity_id": entity_id, **data}, blocking=True
                 )
                 await hass.async_block_till_done()
                 # Commands are sent from a background task that block_till_done
@@ -147,7 +209,7 @@ async def test_entities_send_the_expected_commands(hass, mock_connection, mock_e
             records.append(
                 {
                     "entity_id": entity_id,
-                    "service": service,
+                    "service": record_service,
                     "data": data,
                     "error": error,
                     "sent": [[c["uuid"], c["value"], c["code"]] for c in mock_connection.sent],
