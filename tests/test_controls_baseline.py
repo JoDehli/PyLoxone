@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+from datetime import datetime
 from pathlib import Path
 
 from homeassistant.helpers import device_registry as dr
@@ -20,6 +21,34 @@ from homeassistant.helpers import entity_registry as er
 
 BASELINE = Path(__file__).resolve().parent / "snapshots" / "controls_baseline.json"
 _VOLATILE_ATTRIBUTES = frozenset()
+
+
+def _state_value(state) -> str | None:
+    """The state, with timestamps replaced: they change on every run."""
+    if state is None:
+        return None
+    try:
+        datetime.fromisoformat(state.state)
+    except ValueError:
+        return state.state
+    return "<timestamp>"
+
+
+def _device_fields(device, via) -> dict:
+    """Device fields the integration sets. ``via_device`` is shown by its identifiers."""
+    if device is None:
+        return {}
+    return {
+        "name": device.name,
+        "manufacturer": device.manufacturer,
+        "model": device.model,
+        "model_id": device.model_id,
+        "hw_version": device.hw_version,
+        "sw_version": device.sw_version,
+        "entry_type": str(device.entry_type),
+        "suggested_area": getattr(device, "_suggested_area", None),
+        "via_device": sorted(sorted(map(str, i)) for i in via.identifiers) if via else None,
+    }
 
 
 def _collect(hass) -> list[dict]:
@@ -36,6 +65,7 @@ def _collect(hass) -> list[dict]:
             for key, value in (state.attributes.items() if state else [])
             if key not in _VOLATILE_ATTRIBUTES
         }
+        via = devices.async_get(device.via_device_id) if device and device.via_device_id else None
         records.append(
             {
                 "domain": entry.domain,
@@ -43,7 +73,19 @@ def _collect(hass) -> list[dict]:
                 "entity_id": entry.entity_id,
                 "original_name": entry.original_name,
                 "disabled": entry.disabled_by is not None,
+                "state": _state_value(state),
+                "registry": {
+                    "entity_category": str(entry.entity_category),
+                    "original_device_class": entry.original_device_class,
+                    "original_icon": entry.original_icon,
+                    "has_entity_name": entry.has_entity_name,
+                    "translation_key": entry.translation_key,
+                    "capabilities": entry.capabilities,
+                    "supported_features": entry.supported_features,
+                    "unit_of_measurement": entry.unit_of_measurement,
+                },
                 "device_identifiers": sorted(sorted(map(str, i)) for i in device.identifiers) if device else [],
+                "device": _device_fields(device, via),
                 "attributes": attributes,
             }
         )
