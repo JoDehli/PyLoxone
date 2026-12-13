@@ -27,6 +27,7 @@ from .const import (SENDDOMAIN, SERVICE_DISABLE_SUN_AUTOMATION,
                     SERVICE_WINDOW_SLIGHTLY_OPEN, SUPPORT_QUICK_SHADE,
                     SUPPORT_SLIGHTLY_OPEN, SUPPORT_SUN_AUTOMATION)
 from .controls import SetupContext, build_control_entities
+from .controls.base import ControlEntity
 from .helpers import (get_or_create_device, map_range)
 from .miniserver import get_miniserver_from_hass
 
@@ -99,21 +100,18 @@ async def async_setup_entry(
     )
 
 
-class LoxoneGate(LoxoneEntity, CoverEntity):
+class LoxoneGate(ControlEntity, CoverEntity):
     """Loxone Gate"""
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        self.hass = kwargs["hass"]
-        self._position_uuid = kwargs["states"].get("position")
-        self._state_uuid = kwargs["states"].get("active")
+    def __init__(self, control: dict, hass: HomeAssistant):
+        super().__init__(control)
+        self.hass = hass
+        self.states = control.get("states") or {}
+        self._position_uuid = self.states.get("position")
+        self._state_uuid = self.states.get("active")
         self._position = None
         self._is_opening = False
         self._is_closing = False
-        self.type = "Gate"
-        self._attr_device_info = get_or_create_device(
-            self.unique_id, self.name, self.type, self.room
-        )
 
         if self._position is None:
             self._closed = True
