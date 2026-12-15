@@ -6,7 +6,8 @@ type. Set ``LOXONE_UPDATE_BASELINE=1`` to rewrite it after an intended change.
 
 Excluded, and why:
 * ``update``: ``install`` could reach the network.
-* ``sensor`` and ``binary_sensor``: they have no services.
+* ``sensor`` and ``binary_sensor`` are included, but have no services: they only
+  get a state record, which guards their ``event_handler``.
 * Intercom entities (unique ID starts with the device key): actors wait for
   feedback and can block until their deadline. ``test_intercom_controls.py``
   covers them.
@@ -41,7 +42,7 @@ from custom_components.loxone.const import (
 )
 
 SNAPSHOT = Path(__file__).resolve().parent / "snapshots" / "controls_commands.json"
-EXCLUDED_DOMAINS = {"update", "sensor", "binary_sensor"}
+EXCLUDED_DOMAINS = {"update"}
 INTERCOM_PREFIX = "TEST-SERIAL-0001_"
 # States that take a plain number (or 0/1). Enum, text and JSON states are not fed.
 NUMERIC_STATES = {
@@ -50,6 +51,7 @@ NUMERIC_STATES = {
     "presence", "bri", "hue", "saturation", "red", "green", "blue", "currentPower",
     "deactivationDelay", "deactivationDelayTotal",
 }
+OWN_UUID_TYPES = {"IntercomSubControl", "InfoOnlyDigital", "InfoOnlyAnalog"}
 POSITION_STATES = {"position", "targetPosition", "shadePosition", "level"}
 
 
@@ -157,8 +159,9 @@ async def test_entities_send_the_expected_commands(hass, mock_connection, mock_e
             for key, value in (node.get("states") or {}).items():
                 if key in NUMERIC_STATES and isinstance(value, str):
                     feed_values.setdefault(value, 50 if key in POSITION_STATES else 1)
-            # The intercom sub-switch listens on its own UUID, not on "on".
-            if node.get("type") == "IntercomSubControl":
+            # These controls listen on their own UUID, not on a state: the
+            # intercom sub-switch ("on" is ignored) and the info-only sensors.
+            if node.get("type") in OWN_UUID_TYPES:
                 feed_values.setdefault(node["uuidAction"], 1)
             for child in node.values():
                 _collect(child)
