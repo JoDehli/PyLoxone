@@ -1343,6 +1343,49 @@
   },
   {
     "attributes": {
+      "device_class": "humidity",
+      "friendly_name": "Kitchen Ventilation - Presence Kitchen Ventilation - Humidity",
+      "state_class": "measurement",
+      "unit_of_measurement": "%"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "presence",
+      "model_id": null,
+      "name": "Kitchen Ventilation - Presence",
+      "suggested_area": "",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01ac-9746-ffff-8656e2056656000172",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "fan",
+    "entity_id": "fan.kitchen_ventilation_presence_kitchen_ventilation_humidity",
+    "original_name": "Kitchen Ventilation - Humidity",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "humidity",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unavailable",
+    "unique_id": "36333734-01b1-9336-ffff-d303161632d3000177"
+  },
+  {
+    "attributes": {
       "category": "Comfort",
       "device_type": "Fan",
       "friendly_name": "Kitchen Ventilation - Presence Kitchen Ventilation",

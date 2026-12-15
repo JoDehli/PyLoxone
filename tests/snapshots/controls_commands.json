@@ -1000,6 +1000,10 @@
     "service": "set_percentage"
   },
   {
+    "entity_id": "fan.kitchen_ventilation_presence_kitchen_ventilation_humidity",
+    "skipped": "unavailable after feeding"
+  },
+  {
     "attributes": {
       "brightness": 127.5,
       "category": "Comfort",

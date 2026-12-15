@@ -1054,7 +1054,7 @@
       "details": {
         "timerPrefix": null,
         "hasPresence": true,
-        "hasIndoorHumidity": false,
+        "hasIndoorHumidity": true,
         "hasAirQuality": false
       },
       "states": {
