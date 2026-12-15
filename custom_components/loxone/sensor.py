@@ -32,7 +32,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 from homeassistant.util import dt as dt_util
 
-from .const import CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, THROTTLE_KEEP_ALIVE_TIME
+from .const import CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, THROTTLE_KEEP_ALIVE_TIME
 from .helpers import (add_room_and_cat_to_value_values, clean_unit, get_all, get_datetime_from_loxone, get_device,
                       get_or_create_device)
 from .intercom.entities import intercom_sensors
@@ -769,6 +769,12 @@ class LoxoneClimateController(LoxoneEntity, SensorEntity):
         self._stateAttribValues = {}
         self._heat_demand = 0
         self._cool_demand = 0
+        # Last demand fired per room controller. The Miniserver resends the
+        # whole control list every second or so, mostly unchanged. Shared via
+        # hass.data so room controllers added later can read the current value.
+        self._last_demand: dict[str, int] = self.hass.data.setdefault(
+            CLIMATE_DEMAND_KEY, {}
+        )
         self.type = "ClimateController"
 
         self._attr_device_info = get_or_create_device(
@@ -794,10 +800,15 @@ class LoxoneClimateController(LoxoneEntity, SensorEntity):
                             heat_count += 1
                         elif demand == -1:
                             cool_count += 1
-                        self.hass.bus.async_fire(
-                            CLIMATE_EVENT,
-                            {"uuid": control["uuid"], "value": demand},
-                        )
+                        # Only fire when a room's demand changes: every
+                        # event is written to the recorder's events table.
+                        uuid = control["uuid"]
+                        if self._last_demand.get(uuid) != demand:
+                            self._last_demand[uuid] = demand
+                            self.hass.bus.async_fire(
+                                CLIMATE_EVENT,
+                                {"uuid": uuid, "value": demand},
+                            )
                     self._heat_demand = heat_count
                     self._cool_demand = cool_count
                 except (json.JSONDecodeError, TypeError, KeyError) as err:
