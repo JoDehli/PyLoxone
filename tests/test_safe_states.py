@@ -150,8 +150,10 @@ def test_button_attributes_without_active_state():
 
 def test_switch_event_without_active_state():
     switch = LoxoneSwitch(
-        uuidAction="uuid-action", name="Switch", type="Switch",
-        room="", cat="", states={}, details={},
+        {
+            "uuidAction": "uuid-action", "name": "Switch", "type": "Switch",
+            "room": "", "cat": "", "states": {}, "details": {},
+        }
     )
     switch.schedule_update_ha_state = lambda: None
     switch.async_schedule_update_ha_state = lambda: None

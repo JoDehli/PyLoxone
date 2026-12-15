@@ -100,7 +100,7 @@ def _light_presence(control: dict, ctx: SetupContext) -> list:
 
     if not control.get("presence", None):
         return []
-    return [LoxoneLightPresenceSwitch(**{**control, "type": "PresenceDetectionSwitch"})]
+    return [LoxoneLightPresenceSwitch({**control, "type": "PresenceDetectionSwitch"})]
 
 
 CONTROLS = (

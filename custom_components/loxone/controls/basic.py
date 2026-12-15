@@ -62,7 +62,7 @@ def _text(control: dict, ctx: SetupContext) -> list:
 def _switch(control: dict, ctx: SetupContext) -> list:
     from ..switch import LoxoneSwitch
 
-    return [LoxoneSwitch(**control)]
+    return [LoxoneSwitch(control)]
 
 
 def _timed_switch(control: dict, ctx: SetupContext) -> list:

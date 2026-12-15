@@ -32,7 +32,7 @@ CONTROL = {
 def switch(monkeypatch):
     # The device cache is module-wide and the first writer wins.
     monkeypatch.setattr(helpers, "device_registry", {})
-    entity = LoxoneLightPresenceSwitch(**{**CONTROL, "type": "PresenceDetectionSwitch"})
+    entity = LoxoneLightPresenceSwitch({**CONTROL, "type": "PresenceDetectionSwitch"})
     entity.async_schedule_update_ha_state = lambda: None
     return entity
 
