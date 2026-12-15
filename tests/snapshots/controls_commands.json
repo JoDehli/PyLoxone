@@ -919,44 +919,8 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_class": "presence",
-      "device_type": "presence",
-      "friendly_name": "Kitchen Ventilation - Presence",
-      "platform": "loxone",
-      "room": "Kitchen",
-      "uuid": "2d646464-7265-9c005-4cff-0526a55d76f4"
-    },
-    "entity_id": "fan.kitchen_ventilation_presence",
-    "state": "on"
-  },
-  {
-    "data": {},
-    "entity_id": "fan.kitchen_ventilation_presence",
-    "error": "ServiceNotSupported",
-    "sent": [],
-    "service": "turn_on"
-  },
-  {
-    "data": {},
-    "entity_id": "fan.kitchen_ventilation_presence",
-    "error": "ServiceNotSupported",
-    "sent": [],
-    "service": "turn_off"
-  },
-  {
-    "data": {
-      "percentage": 50
-    },
-    "entity_id": "fan.kitchen_ventilation_presence",
-    "error": "ServiceNotSupported",
-    "sent": [],
-    "service": "set_percentage"
-  },
-  {
-    "attributes": {
-      "category": "Comfort",
       "device_type": "Fan",
-      "friendly_name": "Kitchen Ventilation - Presence Kitchen Ventilation",
+      "friendly_name": "Kitchen Ventilation",
       "icon": "mdi:fan",
       "percentage": null,
       "percentage_step": 1.0,
@@ -973,19 +937,19 @@
       "supported_features": 57,
       "uuid": "63746c3a-01ac-9746-ffff-8656e2056656000172"
     },
-    "entity_id": "fan.kitchen_ventilation_presence_kitchen_ventilation",
+    "entity_id": "fan.kitchen_kitchen_ventilation",
     "state": "off"
   },
   {
     "data": {},
-    "entity_id": "fan.kitchen_ventilation_presence_kitchen_ventilation",
+    "entity_id": "fan.kitchen_kitchen_ventilation",
     "error": null,
     "sent": [],
     "service": "turn_on"
   },
   {
     "data": {},
-    "entity_id": "fan.kitchen_ventilation_presence_kitchen_ventilation",
+    "entity_id": "fan.kitchen_kitchen_ventilation",
     "error": null,
     "sent": [],
     "service": "turn_off"
@@ -994,14 +958,50 @@
     "data": {
       "percentage": 50
     },
-    "entity_id": "fan.kitchen_ventilation_presence_kitchen_ventilation",
+    "entity_id": "fan.kitchen_kitchen_ventilation",
     "error": null,
     "sent": [],
     "service": "set_percentage"
   },
   {
-    "entity_id": "fan.kitchen_ventilation_presence_kitchen_ventilation_humidity",
+    "entity_id": "fan.kitchen_kitchen_ventilation_humidity",
     "skipped": "unavailable after feeding"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "presence",
+      "device_type": "presence",
+      "friendly_name": "Kitchen Ventilation Presence",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "uuid": "2d646464-7265-9c005-4cff-0526a55d76f4"
+    },
+    "entity_id": "fan.kitchen_kitchen_ventilation_presence",
+    "state": "on"
+  },
+  {
+    "data": {},
+    "entity_id": "fan.kitchen_kitchen_ventilation_presence",
+    "error": "ServiceNotSupported",
+    "sent": [],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "fan.kitchen_kitchen_ventilation_presence",
+    "error": "ServiceNotSupported",
+    "sent": [],
+    "service": "turn_off"
+  },
+  {
+    "data": {
+      "percentage": 50
+    },
+    "entity_id": "fan.kitchen_kitchen_ventilation_presence",
+    "error": "ServiceNotSupported",
+    "sent": [],
+    "service": "set_percentage"
   },
   {
     "attributes": {

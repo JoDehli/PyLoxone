@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from homeassistant.const import Platform
 
+from ..helpers import get_or_create_device
 from .base import ControlDef, SetupContext
 
 
@@ -20,6 +21,9 @@ def _ventilation(control: dict, ctx: SetupContext) -> list:
     # The registry passes a copy with room and category already resolved.
     entities = []
     fan = control
+    # The sensors below share the fan's device. The device cache keeps what is
+    # written first, so write the fan's own values before any sensor does.
+    get_or_create_device(fan["uuidAction"], fan["name"], "Fan", fan.get("room", ""))
     fan.update(
         {
             "type": "ventilation",
