@@ -147,3 +147,108 @@ set_temporary_temperature:
       example: "01:30:00"
       selector:
         duration:
+
+set_temperature_mode:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    mode:
+      required: true
+      example: comfort
+      selector:
+        select:
+          translation_key: irc_temperature_mode
+          options:
+            - comfort
+            - eco
+            - building_protection
+    until:
+      required: true
+      selector:
+        datetime:
+
+set_override_end:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    until:
+      required: true
+      selector:
+        datetime:
+
+set_fixed_setpoint:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    temperature:
+      required: true
+      example: 22
+      selector:
+        number:
+          min: 5
+          max: 40
+          step: 0.5
+          unit_of_measurement: "°"
+          mode: box
+    until:
+      required: false
+      selector:
+        datetime:
+
+return_to_schedule:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+
+step_temperature:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    step:
+      required: true
+      example: 0.5
+      selector:
+        number:
+          min: -5
+          max: 5
+          step: 0.5
+          unit_of_measurement: "°"
+          mode: box
+
+set_temperature_setting:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    setting:
+      required: true
+      example: comfort_heating
+      selector:
+        select:
+          translation_key: irc_temperature_setting
+          options:
+            - comfort_heating
+            - comfort_cooling
+            - eco_heating_offset
+            - eco_cooling_offset
+            - frost_protection
+            - heat_protection
+    value:
+      required: true
+      example: 22
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 0.5
+          mode: box
