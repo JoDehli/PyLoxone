@@ -6,6 +6,11 @@ PyLoxone is a Home Assistant integration for the Loxone Miniserver. It reads the
 - [Known limitations](known-limitations.md)
 - [Blueprints](blueprints.md): ready-made automations and scripts
 
+!!! important "New: PyLoxone UI"
+    [PyLoxone UI](https://github.com/JoDehli/PyLoxone-Ui) provides Home Assistant dashboard cards with a Loxone-like user experience, built for PyLoxone. They follow your active Home Assistant theme and are installed separately via HACS (type **Dashboard**).
+
+    The project is at an early stage: so far it contains **only the room controller card** (`IRoomControllerV2`).
+
 ## Installation
 
 === "HACS (recommended)"
