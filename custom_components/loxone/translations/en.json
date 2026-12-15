@@ -136,6 +136,23 @@
         "comfort_offset": "Comfort temperature adjustment (until the comfort period ends)",
         "manual_override": "Manual override (fixed setpoint)"
       }
+    },
+    "irc_temperature_mode": {
+      "options": {
+        "comfort": "Comfort",
+        "eco": "Eco",
+        "building_protection": "Building protection"
+      }
+    },
+    "irc_temperature_setting": {
+      "options": {
+        "comfort_heating": "Comfort heating",
+        "comfort_cooling": "Comfort cooling",
+        "eco_heating_offset": "Eco heating offset",
+        "eco_cooling_offset": "Eco cooling offset",
+        "frost_protection": "Frost protection",
+        "heat_protection": "Heat protection"
+      }
     }
   },
   "services": {
@@ -244,6 +261,72 @@
         "duration": {
           "name": "Duration",
           "description": "How long the temperature is held (at least one minute, at most 24 hours). Defaults to the integration option \"Room controller: manual override length in hours\"."
+        }
+      }
+    },
+    "set_temperature_mode": {
+      "name": "Set temperature mode",
+      "description": "Starts comfort, eco or building protection of an Intelligent Room Controller V2 until the given time. Only works in an automatic operating mode.",
+      "fields": {
+        "mode": {
+          "name": "Mode",
+          "description": "Temperature mode to start."
+        },
+        "until": {
+          "name": "Until",
+          "description": "When the mode ends. The Miniserver then returns to the schedule."
+        }
+      }
+    },
+    "set_override_end": {
+      "name": "Change end time",
+      "description": "Gives the running override of an Intelligent Room Controller V2 a new end time.",
+      "fields": {
+        "until": {
+          "name": "Until",
+          "description": "New end of the override."
+        }
+      }
+    },
+    "set_fixed_setpoint": {
+      "name": "Set fixed setpoint",
+      "description": "Holds an Intelligent Room Controller V2 at a fixed temperature until the given time, or unlimited without an end time (this switches to the manual operating mode).",
+      "fields": {
+        "temperature": {
+          "name": "Temperature",
+          "description": "Fixed target temperature."
+        },
+        "until": {
+          "name": "Until",
+          "description": "When the setpoint ends. Leave empty for unlimited."
+        }
+      }
+    },
+    "return_to_schedule": {
+      "name": "Return to schedule",
+      "description": "Ends the running override of an Intelligent Room Controller V2, or leaves the manual operating mode."
+    },
+    "step_temperature": {
+      "name": "Change temperature by a step",
+      "description": "Raises or lowers the target temperature of an Intelligent Room Controller V2 by a step, like the − and + buttons of the Loxone app.",
+      "fields": {
+        "step": {
+          "name": "Step",
+          "description": "Positive to raise, negative to lower."
+        }
+      }
+    },
+    "set_temperature_setting": {
+      "name": "Set stored temperature",
+      "description": "Changes one of the stored temperatures of an Intelligent Room Controller V2.",
+      "fields": {
+        "setting": {
+          "name": "Setting",
+          "description": "Which temperature to change."
+        },
+        "value": {
+          "name": "Value",
+          "description": "New value. For the eco settings this is the offset from the comfort temperature, at least 0.5."
         }
       }
     }

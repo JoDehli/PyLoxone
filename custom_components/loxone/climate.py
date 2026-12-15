@@ -8,6 +8,7 @@ https://github.com/JoDehli/PyLoxone
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from enum import Enum
+from functools import partial
 import json
 import logging
 from abc import ABC
@@ -35,6 +36,9 @@ from .const import (CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_HVAC_AUTO_MODE, CONF
                     SERVICE_SET_TEMPORARY_TEMPERATURE)
 from .controls import SetupContext, build_control_entities
 from .helpers import get_or_create_device, temperature_unit_from_format
+from .irc_actions import (ACTIONS as IRC_ACTIONS, IRC_OVERRIDE_MANUAL_MODE_ID,
+                          LOXONE_EPOCH, RoomControllerActionsMixin,
+                          async_handle_action)
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -96,8 +100,6 @@ AUTO_OPERATING_MODES = (
 # the end of the timer in seconds since 2009-01-01. Tested on a Miniserver:
 # without ``until`` the controller stays in automatic mode and no override
 # starts, so an end time is always sent.
-IRC_OVERRIDE_MANUAL_MODE_ID = 3
-LOXONE_EPOCH = datetime(2009, 1, 1)  # naive, UTC based
 
 
 def override_end_from_entries(raw) -> datetime | None:
@@ -176,6 +178,12 @@ async def async_setup_entry(
         SET_TEMPORARY_TEMPERATURE_SCHEMA,
         _async_set_temporary_temperature,
     )
+    for name, (schema, method) in IRC_ACTIONS.items():
+        platform.async_register_entity_service(
+            name,
+            schema,
+            partial(async_handle_action, method=method, fields=[str(key) for key in schema]),
+        )
 
 
 ATTR_TEMPERATURE = "temperature"
@@ -457,7 +465,7 @@ class LoxoneRoomController(LoxoneEntity, ClimateEntity, ABC):
         self.schedule_update_ha_state()
 
 
-class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
+class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEntity, ABC):
     """Loxone room controller V2 with demand tracking and dynamic capabilities."""
 
     # msInfo.tempUnit, used when the format string has no unit.
