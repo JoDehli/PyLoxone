@@ -997,8 +997,64 @@
     "service": "set_percentage"
   },
   {
+    "attributes": {
+      "brightness": 127.5,
+      "category": "Comfort",
+      "color_mode": "brightness",
+      "device_type": "Dimmer",
+      "friendly_name": "EIB Dimmer",
+      "icon": "mdi:brightness-4",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "supported_color_modes": [
+        "brightness"
+      ],
+      "supported_features": 0,
+      "uuid": "63746c3a-01a3-9422-ffff-4696d6d65723000163"
+    },
     "entity_id": "light.bedroom_eib_dimmer",
-    "skipped": "unavailable after feeding"
+    "state": "on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.bedroom_eib_dimmer",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01a3-9422-ffff-4696d6d65723000163",
+        "On",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.bedroom_eib_dimmer",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01a3-9422-ffff-4696d6d65723000163",
+        "Off",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {
+      "brightness": 128
+    },
+    "entity_id": "light.bedroom_eib_dimmer",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01a3-9422-ffff-4696d6d65723000163",
+        50,
+        null
+      ]
+    ],
+    "service": "turn_on"
   },
   {
     "attributes": {
@@ -1135,8 +1191,63 @@
     "service": "turn_on"
   },
   {
+    "attributes": {
+      "brightness": 127.5,
+      "color_mode": "brightness",
+      "device_type": "LightControllerV2",
+      "friendly_name": "Living Light Controller LCV2 Dimmer",
+      "icon": "mdi:brightness-6",
+      "light_controller": "Living Light Controller",
+      "platform": "loxone",
+      "supported_color_modes": [
+        "brightness"
+      ],
+      "supported_features": 0,
+      "uuid": "7375623a-018c-9766-ffff-e67204c69676000140"
+    },
     "entity_id": "light.parlour_living_light_controller_lcv2_dimmer",
-    "skipped": "unavailable after feeding"
+    "state": "on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.parlour_living_light_controller_lcv2_dimmer",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-018c-9766-ffff-e67204c69676000140",
+        "On",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.parlour_living_light_controller_lcv2_dimmer",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-018c-9766-ffff-e67204c69676000140",
+        "Off",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {
+      "brightness": 128
+    },
+    "entity_id": "light.parlour_living_light_controller_lcv2_dimmer",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-018c-9766-ffff-e67204c69676000140",
+        50,
+        null
+      ]
+    ],
+    "service": "turn_on"
   },
   {
     "attributes": {
