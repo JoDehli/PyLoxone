@@ -1,4 +1,5 @@
-"""Rename entity unique IDs that moved to the ``-`` separator.
+"""Rename entity unique IDs that moved to the ``-`` separator, and move the
+ventilation sensors to their own platforms.
 
 Entities that were created with ``_`` (or with no separator) keep their
 entity_id, history and user settings when the registry renames their unique
@@ -16,6 +17,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
 from .const import DOMAIN
+from .controls.fans import sub_entity_platforms
+from .helpers import get_all
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -64,3 +67,47 @@ def migrate_config_entry(hass: HomeAssistant, config_entry, intercom_device_keys
 def rename_yaml_sensor(hass: HomeAssistant, uuid_action: str, name: str) -> None:
     """Rename a YAML sensor from ``uuidAction + name`` to ``uuidAction-name``."""
     _rename(er.async_get(hass), "sensor", f"{uuid_action}{name}", f"{uuid_action}-{name}")
+
+
+def move_ventilation_sensors(hass: HomeAssistant, config_entry, loxconfig: dict) -> None:
+    """Move the sensors of a Ventilation from the fan platform to their own.
+
+    Older versions created the presence, humidity, air-quality and outdoor
+    temperature sensors on the fan platform, so they got ``fan.`` entity IDs.
+    Home Assistant cannot change the domain of an entity ID, so the entry is
+    created again in the right domain with the same object ID and the user's
+    settings, and the old one is removed. The new entry is made first, so a
+    failure does not lose the settings.
+    """
+    registry = er.async_get(hass)
+    targets: dict[str, str] = {}
+    for control in get_all(loxconfig or {}, ["Ventilation"]):
+        targets.update({uuid: platform.value for uuid, platform in sub_entity_platforms(control).items()})
+    for old in list(er.async_entries_for_config_entry(registry, config_entry.entry_id)):
+        target = targets.get(old.unique_id)
+        # The fan itself has the control's uuidAction as unique ID, never a state UUID.
+        if old.domain != "fan" or old.platform != DOMAIN or target is None:
+            continue
+        if registry.async_get_entity_id(target, DOMAIN, old.unique_id) is not None:
+            _LOGGER.warning("Not moving %s to %s: it exists there already", old.entity_id, target)
+            continue
+        new = registry.async_get_or_create(
+            target,
+            DOMAIN,
+            old.unique_id,
+            config_entry=config_entry,
+            device_id=old.device_id,
+            suggested_object_id=old.entity_id.split(".", 1)[1],
+            disabled_by=old.disabled_by,
+            hidden_by=old.hidden_by,
+        )
+        registry.async_update_entity(
+            new.entity_id,
+            name=old.name,
+            icon=old.icon,
+            area_id=old.area_id,
+            labels=old.labels,
+            aliases=old.aliases,
+        )
+        registry.async_remove(old.entity_id)
+        _LOGGER.info("Moved %s to %s", old.entity_id, new.entity_id)

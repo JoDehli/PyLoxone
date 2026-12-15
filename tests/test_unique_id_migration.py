@@ -1,10 +1,13 @@
 """The one-time unique ID rename for the "-" separator (unique_id_migration.py)."""
 
+from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.entity_registry import RegistryEntryDisabler
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.loxone.const import DOMAIN
-from custom_components.loxone.unique_id_migration import migrate_config_entry, rename_yaml_sensor
+from custom_components.loxone.unique_id_migration import (
+    migrate_config_entry, move_ventilation_sensors, rename_yaml_sensor)
 
 UUID = "1a1cb29a-032c-c9c7-ffff403fb0c34b9e"
 DEVICE_KEY = "SERIAL_63746c3a-0001_7375623a-0002"
@@ -115,3 +118,70 @@ async def test_startup_renames_entries_created_by_the_old_version(hass, mock_con
         same_id = [e for e in registry.entities.values() if e.unique_id == new[domain]]
         assert len(same_id) == 1, (domain, same_id)
         assert not any(e.entity_id.endswith("_2") for e in registry.entities.values() if e.config_entry_id == mock_entry.entry_id)
+
+
+# --- ventilation sensors moved from the fan platform ---------------------------
+
+# State UUIDs of the ventilation in tests/fixtures/LoxAPP3_harness.json.
+VENT_PRESENCE = "2d646464-7265-9c005-4cff-0526a55d76f4"
+VENT_HUMIDITY = "36333734-01b1-9336-ffff-d303161632d3000177"
+VENT_FAN = "63746c3a-01ac-9746-ffff-8656e2056656000172"
+
+
+async def test_startup_moves_ventilation_sensors_out_of_the_fan_domain(hass, mock_connection, mock_entry):
+    """Entries made on the fan platform keep object ID, name, area and disabled state."""
+    mock_entry.add_to_hass(hass)
+    registry = er.async_get(hass)
+    area = ar.async_get(hass).async_create("Kitchen")
+    presence = registry.async_get_or_create(
+        "fan", DOMAIN, VENT_PRESENCE, config_entry=mock_entry, suggested_object_id="my_presence"
+    )
+    registry.async_update_entity(presence.entity_id, name="Kitchen presence", area_id=area.id)
+    humidity = registry.async_get_or_create(
+        "fan", DOMAIN, VENT_HUMIDITY, config_entry=mock_entry, suggested_object_id="my_humidity",
+        disabled_by=RegistryEntryDisabler.USER,
+    )
+    fan = registry.async_get_or_create("fan", DOMAIN, VENT_FAN, config_entry=mock_entry, suggested_object_id="my_fan")
+
+    assert await hass.config_entries.async_setup(mock_entry.entry_id)
+    await hass.async_block_till_done()
+
+    moved_presence = registry.async_get("binary_sensor.my_presence")
+    assert moved_presence is not None and moved_presence.unique_id == VENT_PRESENCE
+    assert moved_presence.name == "Kitchen presence"
+    assert moved_presence.area_id == area.id
+    moved_humidity = registry.async_get("sensor.my_humidity")
+    assert moved_humidity is not None and moved_humidity.unique_id == VENT_HUMIDITY
+    assert moved_humidity.disabled_by == RegistryEntryDisabler.USER
+    assert registry.async_get(presence.entity_id) is None
+    assert registry.async_get(humidity.entity_id) is None
+    # The fan itself stays where it is.
+    assert registry.async_get(fan.entity_id).unique_id == VENT_FAN
+    assert not [e for e in registry.entities.values() if e.domain == "fan" and e.unique_id in (VENT_PRESENCE, VENT_HUMIDITY)]
+
+
+async def test_ventilation_move_runs_twice_without_changes(hass, mock_connection, mock_entry, loxapp3):
+    mock_entry.add_to_hass(hass)
+    registry = er.async_get(hass)
+    registry.async_get_or_create("fan", DOMAIN, VENT_PRESENCE, config_entry=mock_entry, suggested_object_id="my_presence")
+
+    move_ventilation_sensors(hass, mock_entry, loxapp3)
+    first = sorted(registry.entities)
+    move_ventilation_sensors(hass, mock_entry, loxapp3)
+
+    assert sorted(registry.entities) == first
+    assert "binary_sensor.my_presence" in first
+
+
+async def test_ventilation_move_skips_when_the_target_exists(hass, mock_connection, mock_entry, loxapp3):
+    mock_entry.add_to_hass(hass)
+    registry = er.async_get(hass)
+    old = registry.async_get_or_create("fan", DOMAIN, VENT_PRESENCE, config_entry=mock_entry, suggested_object_id="my_presence")
+    existing = registry.async_get_or_create(
+        "binary_sensor", DOMAIN, VENT_PRESENCE, config_entry=mock_entry, suggested_object_id="other"
+    )
+
+    move_ventilation_sensors(hass, mock_entry, loxapp3)
+
+    assert registry.async_get(old.entity_id) is not None
+    assert registry.async_get(existing.entity_id) is not None

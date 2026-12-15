@@ -106,6 +106,50 @@
   {
     "attributes": {
       "category": "Comfort",
+      "device_class": "presence",
+      "device_type": "presence",
+      "friendly_name": "Kitchen Ventilation Presence",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "uuid": "2d646464-7265-9c005-4cff-0526a55d76f4"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Fan",
+      "model_id": null,
+      "name": "Kitchen Ventilation",
+      "suggested_area": "Kitchen",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01ac-9746-ffff-8656e2056656000172",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.kitchen_kitchen_ventilation_presence",
+    "original_name": "Kitchen Ventilation - Presence",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "presence",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "2d646464-7265-9c005-4cff-0526a55d76f4"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "device_class": "battery_charging",
       "device_type": "Wallbox2",
       "friendly_name": "Wallbox Charging",
@@ -1300,93 +1344,6 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_class": "presence",
-      "device_type": "presence",
-      "friendly_name": "Kitchen Ventilation Presence",
-      "platform": "loxone",
-      "room": "Kitchen",
-      "uuid": "2d646464-7265-9c005-4cff-0526a55d76f4"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "Fan",
-      "model_id": null,
-      "name": "Kitchen Ventilation",
-      "suggested_area": "Kitchen",
-      "sw_version": null,
-      "via_device": null
-    },
-    "device_identifiers": [
-      [
-        "63746c3a-01ac-9746-ffff-8656e2056656000172",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "fan",
-    "entity_id": "fan.kitchen_kitchen_ventilation_presence",
-    "original_name": "Kitchen Ventilation - Presence",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "None",
-      "has_entity_name": false,
-      "original_device_class": "presence",
-      "original_icon": null,
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": null
-    },
-    "state": "unknown",
-    "unique_id": "2d646464-7265-9c005-4cff-0526a55d76f4"
-  },
-  {
-    "attributes": {
-      "device_class": "humidity",
-      "friendly_name": "Kitchen Ventilation Humidity",
-      "state_class": "measurement",
-      "unit_of_measurement": "%"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "Fan",
-      "model_id": null,
-      "name": "Kitchen Ventilation",
-      "suggested_area": "Kitchen",
-      "sw_version": null,
-      "via_device": null
-    },
-    "device_identifiers": [
-      [
-        "63746c3a-01ac-9746-ffff-8656e2056656000172",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "fan",
-    "entity_id": "fan.kitchen_kitchen_ventilation_humidity",
-    "original_name": "Kitchen Ventilation - Humidity",
-    "registry": {
-      "capabilities": {
-        "state_class": "measurement"
-      },
-      "entity_category": "None",
-      "has_entity_name": false,
-      "original_device_class": "humidity",
-      "original_icon": null,
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unavailable",
-    "unique_id": "36333734-01b1-9336-ffff-d303161632d3000177"
-  },
-  {
-    "attributes": {
-      "category": "Comfort",
       "device_type": "Fan",
       "friendly_name": "Kitchen Ventilation",
       "icon": "mdi:fan",
@@ -2425,6 +2382,49 @@
     },
     "state": "None",
     "unique_id": "36333734-0135-9336-ffff-d303132362d3000053"
+  },
+  {
+    "attributes": {
+      "device_class": "humidity",
+      "friendly_name": "Kitchen Ventilation Humidity",
+      "state_class": "measurement",
+      "unit_of_measurement": "%"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Fan",
+      "model_id": null,
+      "name": "Kitchen Ventilation",
+      "suggested_area": "Kitchen",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01ac-9746-ffff-8656e2056656000172",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.kitchen_kitchen_ventilation_humidity",
+    "original_name": "Kitchen Ventilation - Humidity",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "humidity",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unavailable",
+    "unique_id": "36333734-01b1-9336-ffff-d303161632d3000177"
   },
   {
     "attributes": {
