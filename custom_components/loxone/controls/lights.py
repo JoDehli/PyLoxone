@@ -66,7 +66,7 @@ def _light_controller(control: dict, ctx: SetupContext) -> list:
                 _LOGGER.debug(f"Not supported type found {sub_control['type']}")
 
     for switch in switches:
-        entities.append(LoxoneLightSwitch(**switch))
+        entities.append(LoxoneLightSwitch(switch))
 
     for dimmer in dimmers:
         if dimmer["type"] == DimmerTypes.DIMMER:
