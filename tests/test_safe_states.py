@@ -35,7 +35,7 @@ def _digital_sensor(**kwargs) -> LoxoneDigitalSensor:
     kwargs.setdefault("cat", "Kat")
     kwargs.setdefault("states", {})
     kwargs.setdefault("details", {})
-    return LoxoneDigitalSensor(**kwargs)
+    return LoxoneDigitalSensor(kwargs)
 
 
 # --- SmokeAlarm: read the smoke level, not the muted-signal flag ------------

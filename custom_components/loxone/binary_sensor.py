@@ -17,6 +17,7 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 from homeassistant.const import Platform
 from . import LoxoneEntity
 from .controls import SetupContext, build_control_entities
+from .controls.base import ControlEntity
 from .helpers import (get_or_create_device)
 from .miniserver import get_miniserver_from_hass
 
@@ -82,25 +83,25 @@ async def async_setup_entry(
     async_add_entities(entities)
 
 
-class LoxoneDigitalSensor(LoxoneEntity, BinarySensorEntity):
+class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
     """Representation of a binary Loxone device."""
 
     _attr_is_on: bool | None = None
     _attr_state: None = None
     _attr_available = False
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, control: dict):
+        super().__init__(control)
         self._attr_state = STATE_UNKNOWN
         self._attr_is_on = None
         self._from_loxone_config = False
 
-        if (
-            "type" in kwargs
-            and "room" in kwargs
-            and "cat" in kwargs
-            and hasattr(self, "states")
-        ):
+        # The ventilation factory passes a dict that is not a structure control
+        # (no states). Decide from the dict, before self.states is set.
+        from_structure = all(key in control for key in ("type", "room", "cat", "states"))
+        self.states = control.get("states") or {}
+
+        if from_structure:
             self._from_loxone_config = True
             if self.type == "smoke":
                 # PS-04: read the smoke *level* (any level > 0 is a smoke
@@ -117,8 +118,8 @@ class LoxoneDigitalSensor(LoxoneEntity, BinarySensorEntity):
             self._state_uuid = self.uuidAction
 
         self._state = STATE_UNKNOWN
-        self._format = self._get_format(kwargs.get("details", {}).get("format", ""))
-        self._parent_id = kwargs.get("parent_id", None)
+        self._format = self._get_format(self.details.get("format", ""))
+        self._parent_id = control.get("parent_id", None)
         self._on_state = STATE_ON
         self._off_state = STATE_OFF
         self._attr_available = True

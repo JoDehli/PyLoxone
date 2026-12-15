@@ -40,7 +40,7 @@ def _ventilation(control: dict, ctx: SetupContext) -> list:
             "async_add_devices": ctx.async_add_entities,
             "config_entry": ctx.config_entry,
         }
-        entities.append(LoxoneDigitalSensor(**presence))
+        entities.append(LoxoneDigitalSensor(presence))
     if fan["details"]["hasIndoorHumidity"] and "humidityIndoor" in fan["states"]:
         humidity = {
             "parent_id": fan["uuidAction"],

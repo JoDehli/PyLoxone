@@ -20,19 +20,19 @@ def _info_only_analog(control: dict, ctx: SetupContext) -> list:
 def _info_only_digital(control: dict, ctx: SetupContext) -> list:
     from ..binary_sensor import LoxoneDigitalSensor
 
-    return [LoxoneDigitalSensor(**{**control, "type": "digital"})]
+    return [LoxoneDigitalSensor({**control, "type": "digital"})]
 
 
 def _presence(control: dict, ctx: SetupContext) -> list:
     from ..binary_sensor import LoxoneDigitalSensor
 
-    return [LoxoneDigitalSensor(**{**control, "type": "presence"})]
+    return [LoxoneDigitalSensor({**control, "type": "presence"})]
 
 
 def _smoke(control: dict, ctx: SetupContext) -> list:
     from ..binary_sensor import LoxoneDigitalSensor
 
-    return [LoxoneDigitalSensor(**{**control, "type": "smoke"})]
+    return [LoxoneDigitalSensor({**control, "type": "smoke"})]
 
 
 def _text_sensor(control: dict, ctx: SetupContext) -> list:
