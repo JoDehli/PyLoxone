@@ -1629,6 +1629,134 @@
     "unique_id": "7375623a-018f-9766-ffff-e67204c69676000143"
   },
   {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightControllerV2",
+      "model_id": null,
+      "name": "Living Light Controller",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "light",
+    "entity_id": "light.parlour_living_light_controller_colour_rgb",
+    "original_name": "Living Light Controller-Colour RGB",
+    "registry": {
+      "capabilities": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2700,
+        "supported_color_modes": [
+          "color_temp",
+          "hs"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:eyedropper-variant",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "7375623a-0191-9766-ffff-e67204c69676000145"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightControllerV2",
+      "model_id": null,
+      "name": "Living Light Controller",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "light",
+    "entity_id": "light.parlour_living_light_controller_colour_ct",
+    "original_name": "Living Light Controller-Colour CT",
+    "registry": {
+      "capabilities": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2700,
+        "supported_color_modes": [
+          "color_temp",
+          "hs"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:eyedropper-variant",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "7375623a-0196-9766-ffff-e67204c69676000150"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightControllerV2",
+      "model_id": null,
+      "name": "Living Light Controller",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "light",
+    "entity_id": "light.parlour_living_light_controller_colour_ct_full",
+    "original_name": "Living Light Controller-Colour CT Full",
+    "registry": {
+      "capabilities": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2700,
+        "supported_color_modes": [
+          "color_temp"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:lightbulb",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "7375623a-019a-9766-ffff-e67204c69676000154"
+  },
+  {
     "attributes": {
       "category": "Comfort",
       "device_class": "speaker",

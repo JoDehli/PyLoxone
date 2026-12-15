@@ -1192,6 +1192,308 @@
   },
   {
     "attributes": {
+      "brightness": 204.0,
+      "color_mode": "hs",
+      "color_temp_kelvin": null,
+      "friendly_name": "Living Light Controller Colour CT",
+      "hs_color": [
+        120,
+        50
+      ],
+      "icon": "mdi:eyedropper-variant",
+      "max_color_temp_kelvin": 6500,
+      "min_color_temp_kelvin": 2700,
+      "platform": "loxone",
+      "rgb_color": [
+        128,
+        255,
+        128
+      ],
+      "supported_color_modes": [
+        "color_temp",
+        "hs"
+      ],
+      "supported_features": 0,
+      "uuid": "7375623a-0196-9766-ffff-e67204c69676000150",
+      "xy_color": [
+        0.245,
+        0.545
+      ]
+    },
+    "entity_id": "light.parlour_living_light_controller_colour_ct",
+    "state": "on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.parlour_living_light_controller_colour_ct",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-0196-9766-ffff-e67204c69676000150",
+        "setBrightness/80.0",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.parlour_living_light_controller_colour_ct",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-0196-9766-ffff-e67204c69676000150",
+        "setBrightness/0",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {
+      "brightness": 128
+    },
+    "entity_id": "light.parlour_living_light_controller_colour_ct",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-0196-9766-ffff-e67204c69676000150",
+        "hsv(120,50,50.19607843137255)",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {
+      "hs_color": [
+        120,
+        50
+      ]
+    },
+    "entity_id": "light.parlour_living_light_controller_colour_ct",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-0196-9766-ffff-e67204c69676000150",
+        "hsv(120.0,49.804,50.19607843137255)",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {
+      "color_temp_kelvin": 3000
+    },
+    "entity_id": "light.parlour_living_light_controller_colour_ct",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-0196-9766-ffff-e67204c69676000150",
+        "temp(50.19607843137255,3000)",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "attributes": {
+      "brightness": 204,
+      "color_mode": "color_temp",
+      "color_temp_kelvin": 3000,
+      "friendly_name": "Living Light Controller Colour CT Full",
+      "hs_color": [
+        27.825,
+        56.895
+      ],
+      "icon": "mdi:lightbulb",
+      "max_color_temp_kelvin": 6500,
+      "min_color_temp_kelvin": 2700,
+      "platform": "loxone",
+      "rgb_color": [
+        255,
+        177,
+        110
+      ],
+      "supported_color_modes": [
+        "color_temp"
+      ],
+      "supported_features": 0,
+      "uuid": "7375623a-019a-9766-ffff-e67204c69676000154",
+      "xy_color": [
+        0.496,
+        0.383
+      ]
+    },
+    "entity_id": "light.parlour_living_light_controller_colour_ct_full",
+    "state": "on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.parlour_living_light_controller_colour_ct_full",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-019a-9766-ffff-e67204c69676000154",
+        "setBrightness/80",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.parlour_living_light_controller_colour_ct_full",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-019a-9766-ffff-e67204c69676000154",
+        "setBrightness/0",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {
+      "brightness": 128
+    },
+    "entity_id": "light.parlour_living_light_controller_colour_ct_full",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-019a-9766-ffff-e67204c69676000154",
+        "temp(50.1961,3000)",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {
+      "color_temp_kelvin": 3000
+    },
+    "entity_id": "light.parlour_living_light_controller_colour_ct_full",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-019a-9766-ffff-e67204c69676000154",
+        "temp(50.1961,3000)",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "attributes": {
+      "brightness": 204.0,
+      "color_mode": "hs",
+      "color_temp_kelvin": null,
+      "friendly_name": "Living Light Controller Colour RGB",
+      "hs_color": [
+        120,
+        50
+      ],
+      "icon": "mdi:eyedropper-variant",
+      "max_color_temp_kelvin": 6500,
+      "min_color_temp_kelvin": 2700,
+      "platform": "loxone",
+      "rgb_color": [
+        128,
+        255,
+        128
+      ],
+      "supported_color_modes": [
+        "color_temp",
+        "hs"
+      ],
+      "supported_features": 0,
+      "uuid": "7375623a-0191-9766-ffff-e67204c69676000145",
+      "xy_color": [
+        0.245,
+        0.545
+      ]
+    },
+    "entity_id": "light.parlour_living_light_controller_colour_rgb",
+    "state": "on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.parlour_living_light_controller_colour_rgb",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-0191-9766-ffff-e67204c69676000145",
+        "setBrightness/80.0",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.parlour_living_light_controller_colour_rgb",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-0191-9766-ffff-e67204c69676000145",
+        "setBrightness/0",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {
+      "brightness": 128
+    },
+    "entity_id": "light.parlour_living_light_controller_colour_rgb",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-0191-9766-ffff-e67204c69676000145",
+        "hsv(120,50,50.19607843137255)",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {
+      "hs_color": [
+        120,
+        50
+      ]
+    },
+    "entity_id": "light.parlour_living_light_controller_colour_rgb",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-0191-9766-ffff-e67204c69676000145",
+        "hsv(120.0,49.804,50.19607843137255)",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {
+      "color_temp_kelvin": 3000
+    },
+    "entity_id": "light.parlour_living_light_controller_colour_rgb",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-0191-9766-ffff-e67204c69676000145",
+        "temp(50.19607843137255,3000)",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "attributes": {
       "brightness": 127.5,
       "color_mode": "brightness",
       "device_type": "LightControllerV2",

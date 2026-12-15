@@ -903,13 +903,12 @@
           "type": "ColorPickerV2",
           "uuidAction": "7375623a-0191-9766-ffff-e67204c69676000145",
           "details": {
-            "pickerType": 0
+            "pickerType": "Rgb"
           },
           "states": {
-            "active": "37333735-0192-9336-ffff-d303139312d3000146",
-            "brightness": "37333735-0193-9336-ffff-d303139312d3000147",
-            "hue": "37333735-0194-9336-ffff-d303139312d3000148",
-            "saturation": "37333735-0195-9336-ffff-d303139312d3000149"
+            "color": "37333735-0193-9336-ffff-d303139312d3000147",
+            "sequence": "37333735-0194-9336-ffff-d303139312d3000148",
+            "sequenceColorIdx": "37333735-0195-9336-ffff-d303139312d3000149"
           },
           "defaultRating": 0,
           "isFavorite": false,
@@ -920,12 +919,12 @@
           "type": "ColorPickerV2",
           "uuidAction": "7375623a-0196-9766-ffff-e67204c69676000150",
           "details": {
-            "pickerType": 1
+            "pickerType": "Lumitech"
           },
           "states": {
-            "active": "37333735-0197-9336-ffff-d303139362d3000151",
-            "brightness": "37333735-0198-9336-ffff-d303139362d3000152",
-            "kelvin": "37333735-0199-9336-ffff-d303139362d3000153"
+            "color": "37333735-0198-9336-ffff-d303139362d3000152",
+            "sequence": "37333735-0199-9336-ffff-d303139362d3000153",
+            "sequenceColorIdx": "37333735-0197-9336-ffff-d303139362d3000151"
           },
           "defaultRating": 0,
           "isFavorite": false,
@@ -936,12 +935,10 @@
           "type": "ColorPickerV2",
           "uuidAction": "7375623a-019a-9766-ffff-e67204c69676000154",
           "details": {
-            "pickerType": 2
+            "pickerType": "TunableWhite"
           },
           "states": {
-            "active": "37333735-019b-9336-ffff-d303139612d3000155",
-            "brightness": "37333735-019c-9336-ffff-d303139612d3000156",
-            "kelvin": "37333735-019d-9336-ffff-d303139612d3000157"
+            "color": "37333735-019c-9336-ffff-d303139612d3000156"
           },
           "defaultRating": 0,
           "isFavorite": false,

@@ -53,6 +53,8 @@ NUMERIC_STATES = {
 }
 OWN_UUID_TYPES = {"IntercomSubControl", "InfoOnlyDigital", "InfoOnlyAnalog"}
 POSITION_STATES = {"position", "targetPosition", "shadePosition", "level"}
+# The "color" state of a light colour picker is text, so it is fed by picker type.
+COLOR_VALUES = {"Rgb": "hsv(120,50,80)", "Lumitech": "hsv(120,50,80)", "TunableWhite": "temp(80,3000)"}
 
 
 # Loxone entity services of covers, gated by the feature bit that advertises them.
@@ -94,6 +96,11 @@ def _calls(domain: str, attrs: dict) -> list[tuple[str, str, dict]]:
         calls = [("light", "turn_on", {}), ("light", "turn_off", {}), ("light", "turn_on", {"brightness": 128})]
         if attrs.get("effect_list"):
             calls.append(("light", "turn_on", {"effect": attrs["effect_list"][0]}))
+        modes = attrs.get("supported_color_modes") or []
+        if "hs" in modes:
+            calls.append(("light", "turn_on", {"hs_color": [120, 50]}))
+        if "color_temp" in modes:
+            calls.append(("light", "turn_on", {"color_temp_kelvin": 3000}))
         return calls
     if domain == "switch":
         # The second turn_on covers switches that are already on after feeding:
@@ -163,6 +170,11 @@ async def test_entities_send_the_expected_commands(hass, mock_connection, mock_e
             # intercom sub-switch ("on" is ignored) and the info-only sensors.
             if node.get("type") in OWN_UUID_TYPES:
                 feed_values.setdefault(node["uuidAction"], 1)
+            if node.get("type") == "ColorPickerV2":
+                picker_type = (node.get("details") or {}).get("pickerType")
+                color_uuid = (node.get("states") or {}).get("color")
+                if color_uuid and picker_type in COLOR_VALUES:
+                    feed_values.setdefault(color_uuid, COLOR_VALUES[picker_type])
             for child in node.values():
                 _collect(child)
         elif isinstance(node, list):
