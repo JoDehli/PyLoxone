@@ -68,7 +68,7 @@ def _switch(control: dict, ctx: SetupContext) -> list:
 def _timed_switch(control: dict, ctx: SetupContext) -> list:
     from ..switch import LoxoneTimedSwitch
 
-    return [LoxoneTimedSwitch(**control)]
+    return [LoxoneTimedSwitch(control)]
 
 
 def _button(control: dict, ctx: SetupContext) -> list:

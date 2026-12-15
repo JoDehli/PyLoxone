@@ -57,7 +57,7 @@ async def async_setup_entry(
     async_add_entities(entities)
 
 
-class LoxoneTimedSwitch(LoxoneEntity, SwitchEntity):
+class LoxoneTimedSwitch(ControlEntity, SwitchEntity):
     """Representation of a loxone switch"""
 
     _attr_available = False
@@ -65,8 +65,10 @@ class LoxoneTimedSwitch(LoxoneEntity, SwitchEntity):
     _attr_state: None = None
     _attr_assumed_state: None = None
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, control: dict):
+        # The device model has always been "TimeSwitch", not the control type.
+        super().__init__(control, model="TimeSwitch")
+        self.states = control.get("states") or {}
         self._attr_state = STATE_UNKNOWN
         self._attr_is_on = STATE_UNKNOWN
         self._icon = None
@@ -84,9 +86,6 @@ class LoxoneTimedSwitch(LoxoneEntity, SwitchEntity):
             self._deactivation_delay_total = ""
 
         self.type = "TimeSwitch"
-        self._attr_device_info = get_or_create_device(
-            self.unique_id, self.name, self.type, self.room
-        )
 
     @property
     def should_poll(self):
