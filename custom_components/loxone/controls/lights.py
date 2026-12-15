@@ -70,9 +70,9 @@ def _light_controller(control: dict, ctx: SetupContext) -> list:
 
     for dimmer in dimmers:
         if dimmer["type"] == DimmerTypes.DIMMER:
-            entities.append(LoxoneDimmer(**dimmer))
+            entities.append(LoxoneDimmer(dimmer))
         elif dimmer["type"] == DimmerTypes.EIBDIMMER:
-            entities.append(EIBDimmer(**dimmer))
+            entities.append(EIBDimmer(dimmer))
         else:
             _LOGGER.error(f"Not implemented Dimmer Type {dimmer['type']}")
 

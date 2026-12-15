@@ -4,35 +4,35 @@ from homeassistant.components.light import (ATTR_BRIGHTNESS, ColorMode,
                                             LightEntity)
 from homeassistant.const import STATE_UNKNOWN
 
-from .. import LoxoneEntity
 from ..const import SENDDOMAIN
+from ..controls.base import ControlEntity
 from ..helpers import (get_or_create_device, hass_to_lox, lox2hass_mapped,
                        lox_to_hass)
 
 
-class LoxoneDimmer(LoxoneEntity, LightEntity):
+class LoxoneDimmer(ControlEntity, LightEntity):
     """Representation of a Loxone Dimmer."""
 
     _attr_color_mode = ColorMode.BRIGHTNESS
     _attr_supported_color_modes = {ColorMode.BRIGHTNESS}
     _attr_available = False
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        """Initialize the dimmer ."""
+    def __init__(self, control: dict):
+        # The model is fixed: an EIB dimmer has always been a "Dimmer" device.
+        super().__init__(control, model="Dimmer")
+        self.states = control.get("states") or {}
         self._attr_is_on = STATE_UNKNOWN
-        self._attr_unique_id = self.uuidAction
         self._position = 0.0
         self._step = 1
-        self._min_uuid = kwargs.get("states", {}).get("min", None)
-        self._max_uuid = kwargs.get("states", {}).get("max", None)
-        self._position_uuid = kwargs.get("states", {}).get("position", None)
-        self._step_uuid = kwargs.get("states", {}).get("step", None)
+        self._min_uuid = self.states.get("min", None)
+        self._max_uuid = self.states.get("max", None)
+        self._position_uuid = self.states.get("position", None)
+        self._step_uuid = self.states.get("step", None)
         self._min = STATE_UNKNOWN
         self._max = STATE_UNKNOWN
-        self._async_add_devices = kwargs["async_add_devices"]
-        self._light_controller_id = kwargs.get("lightcontroller_id", None)
-        self._light_controller_name = kwargs.get("lightcontroller_name", None)
+        self._async_add_devices = control["async_add_devices"]
+        self._light_controller_id = control.get("lightcontroller_id", None)
+        self._light_controller_name = control.get("lightcontroller_name", None)
 
         self._name = self._attr_name
         if self._light_controller_name:
@@ -40,7 +40,7 @@ class LoxoneDimmer(LoxoneEntity, LightEntity):
 
         if self._light_controller_id:
             self.type = "LightControllerV2"
-            self._attr_entity_registry_enabled_default = kwargs.get("enabled_default", True)
+            self._attr_entity_registry_enabled_default = control.get("enabled_default", True)
             self._attr_device_info = get_or_create_device(
                 self._light_controller_id, self.name, self.type, self.room
             )
@@ -57,6 +57,13 @@ class LoxoneDimmer(LoxoneEntity, LightEntity):
             state_attributes.update({"light_controller": self._light_controller_name})
 
         self._attr_extra_state_attributes.update(state_attributes)
+        # EIBDimmer changes self.type after this constructor, but the attribute
+        # has always shown the type as it was here.
+        self._device_type = self.type
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        return {**super().extra_state_attributes, "device_type": self._device_type}
 
     @cached_property
     def unique_id(self) -> str:
@@ -126,11 +133,11 @@ class LoxoneDimmer(LoxoneEntity, LightEntity):
 
 
 class EIBDimmer(LoxoneDimmer):
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, control: dict):
+        super().__init__(control)
         if self._light_controller_id:
             self.type = "LightControllerV2"
-            self._attr_entity_registry_enabled_default = kwargs.get("enabled_default", True)
+            self._attr_entity_registry_enabled_default = control.get("enabled_default", True)
             self._attr_device_info = get_or_create_device(
                 self._light_controller_id, self.name, self.type, self.room
             )
