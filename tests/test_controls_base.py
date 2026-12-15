@@ -1,5 +1,8 @@
 """ControlEntity: the shared entity base for control modules."""
 
+import pytest
+
+from custom_components.loxone import helpers
 from custom_components.loxone.controls.base import ControlEntity
 
 CONTROL = {
@@ -34,3 +37,23 @@ def test_attributes_include_room_category_and_device_type():
     assert attributes["room"] == "Kitchen"
     assert attributes["category"] == "Lights"
     assert attributes["device_type"] == "Example"
+
+
+@pytest.fixture
+def empty_device_cache(monkeypatch):
+    # The device cache is module-wide and the first writer wins.
+    monkeypatch.setattr(helpers, "device_registry", {})
+
+
+def test_device_model_defaults_to_the_control_type(empty_device_cache):
+    entity = ControlEntity(CONTROL)
+
+    assert entity.device_info["model"] == "Example"
+
+
+def test_model_changes_the_device_only(empty_device_cache):
+    entity = ControlEntity(CONTROL, model="Other")
+
+    assert entity.device_info["model"] == "Other"
+    assert entity.type == "Example"
+    assert entity.extra_state_attributes["device_type"] == "Example"
