@@ -106,6 +106,31 @@ async def test_entities_match_baseline(hass, mock_connection, mock_entry, setup_
     assert BASELINE.read_text(encoding="utf-8") == text
 
 
+BASELINE_SUBCONTROLS = BASELINE.with_name("controls_baseline_subcontrols.json")
+
+
+async def test_entities_match_baseline_with_lightcontroller_subcontrols(hass, mock_connection, mock_entry):
+    """The same record with ``generate_lightcontroller_subcontrols`` on.
+
+    The sub-lights of a light controller are disabled by default, so the first
+    baseline cannot show their enabled flag, state and attributes.
+    """
+    mock_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(
+        mock_entry, options={**mock_entry.options, "generate_lightcontroller_subcontrols": True}
+    )
+    assert await hass.config_entries.async_setup(mock_entry.entry_id)
+    await hass.async_block_till_done()
+    text = json.dumps(_collect(hass), indent=2, sort_keys=True, default=str) + "\n"
+
+    if os.environ.get("LOXONE_UPDATE_BASELINE") == "1":
+        BASELINE_SUBCONTROLS.write_text(text, encoding="utf-8")
+        return
+
+    assert BASELINE_SUBCONTROLS.exists(), "no baseline yet: run with LOXONE_UPDATE_BASELINE=1"
+    assert BASELINE_SUBCONTROLS.read_text(encoding="utf-8") == text
+
+
 _DUPLICATE_MARKERS = (
     "does not generate unique IDs",
     "Entity id already exists - ignoring",
