@@ -19,6 +19,11 @@ He really helped me a lot to with the new token based authentication. Thanks Paw
 
 #### This release works for the version 2025.2.4 and newer!!
 
+> [!IMPORTANT]
+> **New: [PyLoxone UI](https://github.com/JoDehli/PyLoxone-Ui)** – Home Assistant dashboard cards with a Loxone-like user experience, built for PyLoxone. They follow your active Home Assistant theme and are installed separately via HACS (type **Dashboard**).
+>
+> The project is at an early stage: so far it contains **only the room controller card** (`IRoomControllerV2`).
+
 ## Quick start
 
 1. Install the integration with [HACS](https://hacs.xyz) by adding `https://github.com/JoDehli/PyLoxone` as a custom repository, or copy the `custom_components/loxone` folder into your Home Assistant configuration directory.

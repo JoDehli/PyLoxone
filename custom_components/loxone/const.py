@@ -53,6 +53,9 @@ ATTR_DEVICE = "device"
 ATTR_AREA_CREATE = "create_areas"
 DOMAIN_DEVICES = "devices"
 CLIMATE_EVENT = "loxone_climate"
+# hass.data key: last demand per room controller uuid, shared by the
+# ClimateController (writes) and the room controllers (read on startup).
+CLIMATE_DEMAND_KEY = "loxone_climate_demand"
 
 # Climate preset names (translatable)
 PRESET_SCHEDULE = "schedule"

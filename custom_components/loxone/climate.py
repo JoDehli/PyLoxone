@@ -27,7 +27,7 @@ import voluptuous as vol
 from voluptuous import All, Optional, Range
 
 from . import LoxoneEntity
-from .const import (CLIMATE_EVENT, CONF_HVAC_AUTO_MODE, CONF_IRC_OVERRIDE_HOURS,
+from .const import (CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_HVAC_AUTO_MODE, CONF_IRC_OVERRIDE_HOURS,
                     CONF_IRC_SETPOINT_MODE, DEFAULT_IRC_OVERRIDE_HOURS,
                     DEFAULT_IRC_SETPOINT_MODE, IRC_SETPOINT_MANUAL_OVERRIDE,
                     PRESET_PAUSED_WINDOW, PRESET_SCHEDULE, SENDDOMAIN,
@@ -502,6 +502,11 @@ class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
         await super().async_added_to_hass()
         unsub = self.hass.bus.async_listen(CLIMATE_EVENT, self.climate_handler)
         self.async_on_remove(unsub)
+        # The ClimateController fires only on change, so an event sent before
+        # this listener existed is lost: pick up the last known demand.
+        known = self.hass.data.get(CLIMATE_DEMAND_KEY, {}).get(self.uuidAction)
+        if known is not None:
+            self._demand = known
 
     @property
     def supported_features(self) -> ClimateEntityFeature:
@@ -528,8 +533,10 @@ class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
     def climate_handler(self, event):
         """Handle climate demand events from ClimateController."""
         if event.data.get("uuid") == self.uuidAction:
-            self._demand = event.data.get("value", 0)
-            self.schedule_update_ha_state()
+            demand = event.data.get("value", 0)
+            if demand != getattr(self, "_demand", None):
+                self._demand = demand
+                self.schedule_update_ha_state()
 
     def get_mode_from_id(self, mode_id):
         for mode in self._modeList:
