@@ -51,6 +51,16 @@ NUMERIC_STATES = {
     "presence", "bri", "hue", "saturation", "red", "green", "blue", "currentPower",
     "deactivationDelay", "deactivationDelayTotal",
 }
+# Further states by control type. They are fed per type, because the same state
+# names can be text or an enum elsewhere. A state fed above keeps its value.
+TYPE_VALUES = {
+    "Wallbox2": {"enabled": 1, "connected": 1, "loadshed": 0, "phaseSwitching": 1, "mode": 3, "limit": 7.5},
+    "LoadManager": {
+        "peakOverloadPower": 4.5, "availablePower": 6.5, "availablePowerPeak": 8.5, "maxPower": 11.5,
+        "maxTp": 22.5, "maxPowerExceeded": 1, "lockedLoads": 1, "statusLoads": 2, "reducedLoads": 1,
+    },
+    "WindowMonitor": {"windowStates": "2", "numOpen": 1},
+}
 OWN_UUID_TYPES = {"IntercomSubControl", "InfoOnlyDigital", "InfoOnlyAnalog"}
 POSITION_STATES = {"position", "targetPosition", "shadePosition", "level"}
 # The "color" state of a light colour picker is text, so it is fed by picker type.
@@ -170,6 +180,10 @@ async def test_entities_send_the_expected_commands(hass, mock_connection, mock_e
             # intercom sub-switch ("on" is ignored) and the info-only sensors.
             if node.get("type") in OWN_UUID_TYPES:
                 feed_values.setdefault(node["uuidAction"], 1)
+            for key, value in TYPE_VALUES.get(node.get("type"), {}).items():
+                uuid = (node.get("states") or {}).get(key)
+                if uuid:
+                    feed_values.setdefault(uuid, value)
             if node.get("type") == "ColorPickerV2":
                 picker_type = (node.get("details") or {}).get("pickerType")
                 color_uuid = (node.get("states") or {}).get("color")

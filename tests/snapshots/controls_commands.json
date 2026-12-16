@@ -190,7 +190,7 @@
       "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
     },
     "entity_id": "binary_sensor.parlour_load_manager_car_active",
-    "state": "unknown"
+    "state": "off"
   },
   {
     "attributes": {
@@ -208,7 +208,7 @@
       "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
     },
     "entity_id": "binary_sensor.parlour_load_manager_car_locked",
-    "state": "unknown"
+    "state": "on"
   },
   {
     "attributes": {
@@ -223,7 +223,7 @@
       "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
     },
     "entity_id": "binary_sensor.parlour_load_manager_maximum_power_exceeded",
-    "state": "unknown"
+    "state": "on"
   },
   {
     "attributes": {
@@ -242,7 +242,7 @@
       "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
     },
     "entity_id": "binary_sensor.parlour_load_manager_water_heater_active",
-    "state": "unknown"
+    "state": "on"
   },
   {
     "attributes": {
@@ -260,22 +260,25 @@
       "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
     },
     "entity_id": "binary_sensor.parlour_load_manager_water_heater_locked",
-    "state": "unknown"
+    "state": "off"
   },
   {
     "attributes": {
       "device_class": "window",
       "device_type": "WindowMonitor",
       "friendly_name": "Test Window",
+      "icon": "mdi:window-open-variant",
       "install_place": "Window",
       "monitor": "Window Monitor",
       "platform": "loxone",
+      "position": "tilted",
+      "raw_state": 2,
       "room": "Parlour",
       "state_uuid": "5e1ec704-0003-4a7b-9c3d-1a2b3c4d5e93",
       "uuid": "5e1ec704-0002-4a7b-9c3d-1a2b3c4d5e92"
     },
     "entity_id": "binary_sensor.parlour_test_window",
-    "state": "unknown"
+    "state": "on"
   },
   {
     "attributes": {
@@ -302,7 +305,7 @@
       "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
     },
     "entity_id": "binary_sensor.parlour_wallbox_load_shedding",
-    "state": "unknown"
+    "state": "off"
   },
   {
     "attributes": {
@@ -315,7 +318,7 @@
       "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
     },
     "entity_id": "binary_sensor.parlour_wallbox_phase_switching",
-    "state": "unknown"
+    "state": "on"
   },
   {
     "attributes": {
@@ -329,7 +332,7 @@
       "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
     },
     "entity_id": "binary_sensor.parlour_wallbox_vehicle_connected",
-    "state": "unknown"
+    "state": "on"
   },
   {
     "attributes": {
@@ -1758,7 +1761,7 @@
       "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
     },
     "entity_id": "number.parlour_wallbox_manual_limit",
-    "state": "unknown"
+    "state": "7.5"
   },
   {
     "data": {
@@ -1875,7 +1878,7 @@
       "category": "Comfort",
       "device_type": "Wallbox2",
       "friendly_name": "Wallbox Charging mode",
-      "mode_id": null,
+      "mode_id": 3,
       "modes": {
         "1": "Mode 1",
         "2": "Mode 2",
@@ -1894,7 +1897,7 @@
       "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
     },
     "entity_id": "select.parlour_wallbox_charging_mode",
-    "state": "unknown"
+    "state": "Eco"
   },
   {
     "data": {
@@ -2101,7 +2104,7 @@
       "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
     },
     "entity_id": "sensor.parlour_load_manager_available_power",
-    "state": "unknown"
+    "state": "6.5"
   },
   {
     "attributes": {
@@ -2135,7 +2138,7 @@
       "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
     },
     "entity_id": "sensor.parlour_load_manager_current_power",
-    "state": "unknown"
+    "state": "4.5"
   },
   {
     "attributes": {
@@ -2143,7 +2146,9 @@
       "device_type": "LoadManager",
       "friendly_name": "Load Manager Locked loads",
       "icon": "mdi:power-plug-off",
-      "locked_loads": [],
+      "locked_loads": [
+        "Car"
+      ],
       "platform": "loxone",
       "room": "Parlour",
       "state_class": "measurement",
@@ -2152,7 +2157,7 @@
       "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
     },
     "entity_id": "sensor.parlour_load_manager_locked_loads",
-    "state": "unknown"
+    "state": "1"
   },
   {
     "attributes": {
@@ -2169,7 +2174,7 @@
       "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
     },
     "entity_id": "sensor.parlour_load_manager_maximum_power",
-    "state": "unknown"
+    "state": "11.5"
   },
   {
     "attributes": {
@@ -2186,7 +2191,7 @@
       "uuid": "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81"
     },
     "entity_id": "sensor.parlour_load_manager_maximum_technical_power",
-    "state": "unknown"
+    "state": "22.5"
   },
   {
     "attributes": {
@@ -2199,7 +2204,7 @@
       "uuid": "5e1ec704-0005-4a7b-9c3d-1a2b3c4d5ea5"
     },
     "entity_id": "sensor.parlour_second_window_monitor_open",
-    "state": "unknown"
+    "state": "1"
   },
   {
     "attributes": {
@@ -2245,12 +2250,13 @@
         "unlocked"
       ],
       "platform": "loxone",
+      "raw_state": 2,
       "room": "Parlour",
       "state_uuid": "5e1ec704-0003-4a7b-9c3d-1a2b3c4d5e93",
       "uuid": "5e1ec704-0002-4a7b-9c3d-1a2b3c4d5e92"
     },
     "entity_id": "sensor.parlour_test_window_state",
-    "state": "unknown"
+    "state": "tilted"
   },
   {
     "attributes": {
@@ -2512,7 +2518,7 @@
       "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
     },
     "entity_id": "switch.parlour_wallbox_charging_allowed",
-    "state": "unknown"
+    "state": "on"
   },
   {
     "data": {},
