@@ -20,15 +20,17 @@ from custom_components.loxone.lights.colorpickers import (
 def _picker(cls, details=None, **extra):
     sent: list = []
     picker = cls(
-        uuidAction="cp-uuid",
-        name="Picker",
-        type="ColorPickerV2",
-        room="",
-        cat="",
-        states={},
-        details=details or {},
-        async_add_devices=lambda entities: None,
-        **extra,
+        {
+            "uuidAction": "cp-uuid",
+            "name": "Picker",
+            "type": "ColorPickerV2",
+            "room": "",
+            "cat": "",
+            "states": {},
+            "details": details or {},
+            "async_add_devices": lambda entities: None,
+            **extra,
+        }
     )
     picker.hass = SimpleNamespace(
         bus=SimpleNamespace(

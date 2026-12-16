@@ -81,11 +81,11 @@ def _light_controller(control: dict, ctx: SetupContext) -> list:
             picker_type = color_picker["details"].get("pickerType", None)
             if picker_type:
                 if picker_type == ColorPickerTypes.LUMITECH:
-                    entities.append(LumiTech(**color_picker))
+                    entities.append(LumiTech(color_picker))
                 elif picker_type == ColorPickerTypes.RGB:
-                    entities.append(RGBColorPicker(**color_picker))
+                    entities.append(RGBColorPicker(color_picker))
                 elif picker_type == ColorPickerTypes.TUNABLEWHITE:
-                    entities.append(TunableWhiteLight(**color_picker))
+                    entities.append(TunableWhiteLight(color_picker))
                 else:
                     _LOGGER.error(
                         f"Not implemented Colorpicker Type {picker_type} for {color_picker}"
