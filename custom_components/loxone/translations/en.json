@@ -97,15 +97,25 @@
       },
       "reauth_confirm": {
         "title": "Re-authenticate Loxone",
-        "description": "The Miniserver rejected the username or password. Enter the current credentials.",
+        "description": "The Miniserver rejected the username or password, or the user has two-step verification. Enter the current credentials. For two-step verification (TOTP), also enter the current 6-digit code from the authenticator app.",
         "data": {
           "username": "User",
-          "password": "Password"
+          "password": "Password",
+          "otp": "Two-step code"
+        },
+        "data_description": {
+          "otp": "Leave empty if the user has no two-step verification. The code is used once to log in and is not stored."
         }
       }
     },
     "error": {
-      "invalid_credentials_encoding": "Username and password must be latin-1 compatible."
+      "invalid_credentials_encoding": "Username and password must be latin-1 compatible.",
+      "invalid_auth": "The Miniserver rejected the username or password.",
+      "cannot_connect": "Could not log in to the Miniserver. Check the address and the connection.",
+      "otp_required": "This user needs a two-step code. Enter the current code from the authenticator app.",
+      "otp_invalid": "The code is wrong or expired. Enter the current code from the authenticator app.",
+      "otp_blocked": "Too many wrong codes: the user is blocked for a while. Wait and try again.",
+      "otp_failed": "The Miniserver refused the two-step login. Only authenticator-app codes (TOTP) are supported; check the user's two-step settings and that the Miniserver clock is right."
     }
   },
   "options": {
