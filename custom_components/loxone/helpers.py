@@ -227,6 +227,22 @@ def clean_unit(lox_format):
 # .timestamp() uses the host's local time zone.
 LOXONE_EPOCH = datetime.datetime(2009, 1, 1, tzinfo=datetime.timezone.utc)
 
+def is_placeholder_value_table(message: dict, text_uuids: set) -> bool:
+    """Tell whether ``message`` is a Miniserver placeholder value table (#613).
+
+    While a program starts, the Miniserver sends value tables in which every
+    state is 0.0, text states included. ``text_uuids`` collects every UUID
+    that has arrived as text so far (kept per config entry, filled here).
+    A message is a placeholder only if it holds such a UUID as a non-text
+    value and every value in it is exactly 0.0. A real all-zero table has no
+    text UUID, so it passes; the worst case is the previous behaviour.
+    """
+    text_uuids.update(k for k, v in message.items() if isinstance(v, str))
+    if not any(k in text_uuids and not isinstance(v, str) for k, v in message.items()):
+        return False
+    return all(not isinstance(v, str) and v == 0 for v in message.values())
+
+
 def get_datetime_from_loxone(timestamp: float):
     timestamp /= 1000
     timestamp += LOXONE_EPOCH.timestamp()
