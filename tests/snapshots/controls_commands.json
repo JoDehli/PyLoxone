@@ -1159,6 +1159,7 @@
       "favorite_moods": null,
       "friendly_name": "Living Light Controller",
       "icon": "mdi:hubspot",
+      "master_brightness": null,
       "master_color": null,
       "moods": [],
       "platform": "loxone",

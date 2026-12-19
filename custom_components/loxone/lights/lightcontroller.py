@@ -44,7 +44,7 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
     # Large and fast changing: no use for the recorder.
     _unrecorded_attributes = frozenset(
         {"moods", "active_moods", "favorite_moods", "additional_moods", "circuits",
-         "master_color", "daylight_config", "subcontrols"}
+         "master_color", "master_brightness", "daylight_config", "subcontrols"}
     )
     # Defaults, so that an entity built without ``__init__`` (tests) still works.
     _favorite_moods = None
@@ -527,6 +527,9 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
                 }
                 if "masterColor" in (self._pickers or {})
                 else None
+            ),
+            "master_brightness": (
+                self._circuit_values("masterValue") if self._master_position_uuid else None
             ),
             "daylight_config": self._daylight_config,
             "presence": self._presence,
