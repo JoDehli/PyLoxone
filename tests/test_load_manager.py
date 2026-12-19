@@ -17,15 +17,26 @@ from types import SimpleNamespace
 
 import pytest
 
+from homeassistant.const import Platform
+
+from custom_components.loxone.controls import SetupContext, build_control_entities
 from custom_components.loxone.load_manager import (
     LoxoneLoadManagerBinarySensor,
     LoxoneLoadManagerLockedCountSensor,
     LoxoneLoadManagerPowerSensor,
-    build_binary_sensors,
-    build_sensors,
     get_loads,
     power_label,
 )
+
+
+def build_sensors(cfg):
+    """The sensors the registry builds for ``cfg`` (sensor platform)."""
+    return build_control_entities(Platform.SENSOR, SetupContext(None, None, None, cfg, None))
+
+
+def build_binary_sensors(cfg):
+    """The binary sensors the registry builds for ``cfg`` (binary_sensor platform)."""
+    return build_control_entities(Platform.BINARY_SENSOR, SetupContext(None, None, None, cfg, None))
 
 UUID = "00000000-0000-0000-ffff000000000002"
 

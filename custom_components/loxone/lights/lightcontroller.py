@@ -6,10 +6,9 @@ from homeassistant.components.light import (ATTR_BRIGHTNESS, ATTR_EFFECT,
                                             ColorMode, LightEntity,
                                             LightEntityFeature)
 from homeassistant.const import STATE_UNKNOWN
-from homeassistant.helpers.entity import DeviceInfo
 
 from .. import LoxoneEntity
-from ..const import DOMAIN, SENDDOMAIN
+from ..const import SENDDOMAIN
 from ..helpers import (get_or_create_device, hass_to_lox, lox2hass_mapped,
                        lox_to_hass, parse_lox_json)
 

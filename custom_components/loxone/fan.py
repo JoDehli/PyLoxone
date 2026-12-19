@@ -13,11 +13,12 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from . import LoxoneEntity
-from .binary_sensor import LoxoneDigitalSensor
 from .const import SENDDOMAIN
-from .helpers import add_room_and_cat_to_value_values, get_all, get_or_create_device
+from homeassistant.const import Platform
+
+from .controls import SetupContext, build_control_entities
+from .helpers import get_or_create_device
 from .miniserver import get_miniserver_from_hass
-from .sensor import LoxoneSensor
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -103,74 +104,12 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    for fan in get_all(loxconfig, "Ventilation"):
-        fan = add_room_and_cat_to_value_values(loxconfig, fan)
-        fan.update(
-            {
-                "type": "ventilation",
-                "async_add_devices": async_add_entities,
-                "config_entry": config_entry,
-            }
+    entities.extend(
+        build_control_entities(
+            Platform.FAN,
+            SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
         )
-
-        if fan["details"]["hasPresence"] and "presence" in fan["states"]:
-            presence = {
-                "parent_id": fan["uuidAction"],
-                "uuidAction": fan["states"]["presence"],
-                "type": "presence",
-                "room": fan.get("room", ""),
-                "cat": fan.get("cat", ""),
-                "name": fan["name"] + " - Presence",
-                "device_class": "presence",
-                "async_add_devices": async_add_entities,
-                "config_entry": config_entry,
-            }
-            entities.append(LoxoneDigitalSensor(**presence))
-        if fan["details"]["hasIndoorHumidity"] and "humidityIndoor" in fan["states"]:
-            humidity = {
-                "parent_id": fan["uuidAction"],
-                "uuidAction": fan["states"]["humidityIndoor"],
-                "type": "analog",
-                "room": fan.get("room", ""),
-                "cat": fan.get("cat", ""),
-                "name": fan["name"] + " - Humidity",
-                "details": {"format": "%.1f%"},
-                "device_class": "humidity",
-                "async_add_devices": async_add_entities,
-                "config_entry": config_entry,
-            }
-            entities.append(LoxoneSensor(**humidity))
-        if fan["details"]["hasAirQuality"] and "airQualityIndoor" in fan["states"]:
-            air_quality = {
-                "parent_id": fan["uuidAction"],
-                "uuidAction": fan["states"]["airQualityIndoor"],
-                "type": "analog",
-                "room": fan.get("room", ""),
-                "cat": fan.get("cat", ""),
-                "name": fan["name"] + " - Air Quality",
-                "details": {"format": "%.1fppm"},
-                "device_class": "carbon_dioxide",
-                "async_add_devices": async_add_entities,
-                "config_entry": config_entry,
-            }
-            entities.append(LoxoneSensor(**air_quality))
-        if "temperatureOutdoor" in fan["states"]:
-            temperature = {
-                "parent_id": fan["uuidAction"],
-                "uuidAction": fan["states"]["temperatureOutdoor"],
-                "type": "analog",
-                "room": fan.get("room", ""),
-                "cat": fan.get("cat", ""),
-                "name": fan["name"] + " - Temperature",
-                "details": {"format": "%.1f°C"},
-                "device_class": "temperature",
-                "async_add_devices": async_add_entities,
-                "config_entry": config_entry,
-            }
-            entities.append(LoxoneSensor(**temperature))
-
-        entities.append(LoxoneVentilation(**fan))
-
+    )
     async_add_entities(entities)
 
 

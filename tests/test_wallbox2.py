@@ -15,17 +15,37 @@ import json
 from types import SimpleNamespace
 
 from custom_components.loxone.const import SENDDOMAIN
+from homeassistant.const import Platform
+
+from custom_components.loxone.controls import SetupContext, build_control_entities
 from custom_components.loxone.wallbox2 import (
     LoxoneWallbox2BinarySensor,
     LoxoneWallbox2Number,
     LoxoneWallbox2Select,
     LoxoneWallbox2Switch,
-    build_binary_sensors,
     build_mode_options,
-    build_numbers,
-    build_selects,
-    build_switches,
 )
+
+
+def _built(platform, cfg):
+    """What the registry builds for ``cfg`` on one platform."""
+    return build_control_entities(platform, SetupContext(None, None, None, cfg, None))
+
+
+def build_switches(cfg):
+    return _built(Platform.SWITCH, cfg)
+
+
+def build_selects(cfg):
+    return _built(Platform.SELECT, cfg)
+
+
+def build_numbers(cfg):
+    return _built(Platform.NUMBER, cfg)
+
+
+def build_binary_sensors(cfg):
+    return _built(Platform.BINARY_SENSOR, cfg)
 
 UUID = "00000000-0000-0000-ffff000000000001"
 

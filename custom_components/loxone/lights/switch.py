@@ -3,10 +3,9 @@ from typing import Any
 
 from homeassistant.components.light import ColorMode, LightEntity
 from homeassistant.const import STATE_UNKNOWN
-from homeassistant.helpers.entity import DeviceInfo, ToggleEntity
 
 from .. import LoxoneEntity
-from ..const import DOMAIN, SENDDOMAIN
+from ..const import SENDDOMAIN
 from ..helpers import get_or_create_device
 
 

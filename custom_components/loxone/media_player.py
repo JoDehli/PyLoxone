@@ -17,7 +17,9 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from . import LoxoneEntity
 from .const import DEFAULT_AUDIO_ZONE_V2_PLAY_STATE, SENDDOMAIN
-from .helpers import add_room_and_cat_to_value_values, get_all, get_or_create_device
+from homeassistant.const import Platform
+from .controls import SetupContext, build_control_entities
+from .helpers import get_or_create_device
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -94,15 +96,12 @@ async def async_setup_entry(
     loxconfig = miniserver.lox_config.json
     entities = []
 
-    for audioZone in get_all(loxconfig, "AudioZoneV2"):
-        audioZone = add_room_and_cat_to_value_values(loxconfig, audioZone)
-        audioZone.update(
-            {
-                "hass": hass,
-            }
+    entities.extend(
+        build_control_entities(
+            Platform.MEDIA_PLAYER,
+            SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
         )
-        entities.append(LoxoneAudioZoneV2(**audioZone))
-
+    )
     async_add_entities(entities)
 
 

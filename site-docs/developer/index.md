@@ -54,4 +54,5 @@ Pages are Markdown files in `site-docs/`; the navigation is defined in `mkdocs.y
 - [pyloxone-api](pyloxone-api.md): the library that talks to the Miniserver, versioning and local development
 - [Loxone Structure File](https://www.loxone.com/wp-content/uploads/datasheets/StructureFile.pdf) (Loxone): format of `LoxAPP3.json` and the control types, the basis for the entity mapping
 - [Implemented control types](implemented-control-types.md): current state per control type and the gaps that are still open
+- [Adding a control type](adding-a-control-type.md): how a control type is described in `controls/` and how to test it
 - [Connection flow](connection-flow.md): HTTP bootstrap → WebSocket → authentication → operation → reconnect
