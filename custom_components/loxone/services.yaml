@@ -418,3 +418,110 @@ set_master_brightness:
       required: true
       selector:
         number: {min: 0, max: 100, step: 1, unit_of_measurement: "%", mode: slider}
+
+set_color:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    hue:
+      selector:
+        number: {min: 0, max: 360, mode: box}
+    saturation:
+      selector:
+        number: {min: 0, max: 100, mode: box}
+    color_temp_kelvin:
+      selector:
+        number: {min: 1000, max: 20000, mode: box}
+    brightness:
+      selector:
+        number: {min: 0, max: 100, step: 1, unit_of_measurement: "%", mode: slider}
+
+start_daylight:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    brightness:
+      selector:
+        number: {min: 0, max: 100, step: 1, unit_of_measurement: "%", mode: slider}
+
+set_daylight_config:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mode:
+      required: true
+      selector:
+        select: {options: [sun, custom]}
+    from_minutes:
+      selector:
+        number: {min: 0, max: 1439, mode: box}
+    until_minutes:
+      selector:
+        number: {min: 0, max: 1439, mode: box}
+
+set_color_sequence:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    interval:
+      required: true
+      selector:
+        number: {min: 30, max: 3600, unit_of_measurement: s, mode: box}
+    colors:
+      required: true
+      selector:
+        object:
+
+set_favorite_color:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    slot:
+      required: true
+      selector:
+        number: {min: 0, max: 99, mode: box}
+    color:
+      required: true
+      selector:
+        text:
+
+remove_favorite_color:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    slot:
+      required: true
+      selector:
+        number: {min: 0, max: 99, mode: box}

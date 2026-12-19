@@ -473,6 +473,114 @@
           "description": "Helligkeit in Prozent."
         }
       }
+    },
+    "set_color": {
+      "name": "Farbe setzen",
+      "description": "Setzt eine Farbe (Farbton und Sättigung) oder einen Weißton (Kelvin) eines Farbkreises oder der Master-Farbe.",
+      "fields": {
+        "circuit": {
+          "name": "Lichtkreis",
+          "description": "Schlüssel eines Farbkreises, zum Beispiel AI14, oder masterColor für die Master-Farbe."
+        },
+        "hue": {
+          "name": "Farbton",
+          "description": "Farbton in Grad (0-360). Braucht die Sättigung."
+        },
+        "saturation": {
+          "name": "Sättigung",
+          "description": "Sättigung in Prozent."
+        },
+        "color_temp_kelvin": {
+          "name": "Weißton",
+          "description": "Weißton in Kelvin statt einer Farbe."
+        },
+        "brightness": {
+          "name": "Helligkeit",
+          "description": "Helligkeit in Prozent."
+        }
+      }
+    },
+    "start_daylight": {
+      "name": "Tageslichtsteuerung starten",
+      "description": "Lässt den Weißton dem Tageslicht folgen. Zum Beenden eine Farbe oder einen Weißton setzen.",
+      "fields": {
+        "circuit": {
+          "name": "Lichtkreis",
+          "description": "Schlüssel eines Farbkreises, zum Beispiel AI14, oder masterColor für die Master-Farbe."
+        },
+        "brightness": {
+          "name": "Helligkeit",
+          "description": "Helligkeit in Prozent."
+        }
+      }
+    },
+    "set_daylight_config": {
+      "name": "Tageslicht-Zeiten setzen",
+      "description": "Legt fest, wann die Tageslichtsteuerung läuft: von Sonnenaufgang bis Sonnenuntergang oder zwischen zwei Uhrzeiten.",
+      "fields": {
+        "mode": {
+          "name": "Modus",
+          "description": "Sonnenauf- bis Sonnenuntergang oder eigene Zeiten."
+        },
+        "from_minutes": {
+          "name": "Von",
+          "description": "Beginn in Minuten seit Mitternacht. Weggelassen bleibt der Wert."
+        },
+        "until_minutes": {
+          "name": "Bis",
+          "description": "Ende in Minuten seit Mitternacht. Weggelassen bleibt der Wert."
+        }
+      }
+    },
+    "set_color_sequence": {
+      "name": "Farbwechsler setzen",
+      "description": "Lässt einen Farbkreis oder die Master-Farbe durch Farben wechseln.",
+      "fields": {
+        "circuit": {
+          "name": "Lichtkreis",
+          "description": "Schlüssel eines Farbkreises, zum Beispiel AI14, oder masterColor für die Master-Farbe."
+        },
+        "interval": {
+          "name": "Intervall",
+          "description": "Sekunden bis zur nächsten Farbe (30-3600)."
+        },
+        "colors": {
+          "name": "Farben",
+          "description": "Mindestens zwei Farben wie hsv(313,86,100) oder temp(82,4586)."
+        }
+      }
+    },
+    "set_favorite_color": {
+      "name": "Favoritenfarbe speichern",
+      "description": "Speichert eine Farbe als Favorit eines Farbkreises oder der Master-Farbe.",
+      "fields": {
+        "circuit": {
+          "name": "Lichtkreis",
+          "description": "Schlüssel eines Farbkreises, zum Beispiel AI14, oder masterColor für die Master-Farbe."
+        },
+        "slot": {
+          "name": "Platz",
+          "description": "Nummer des Favoritenplatzes. Die Plätze lassen sich nicht vom Miniserver lesen."
+        },
+        "color": {
+          "name": "Farbe",
+          "description": "Eine Farbe wie hsv(313,86,100) oder temp(82,4586)."
+        }
+      }
+    },
+    "remove_favorite_color": {
+      "name": "Favoritenfarbe entfernen",
+      "description": "Entfernt eine Favoritenfarbe eines Farbkreises oder der Master-Farbe.",
+      "fields": {
+        "circuit": {
+          "name": "Lichtkreis",
+          "description": "Schlüssel eines Farbkreises, zum Beispiel AI14, oder masterColor für die Master-Farbe."
+        },
+        "slot": {
+          "name": "Platz",
+          "description": "Nummer des Favoritenplatzes. Die Plätze lassen sich nicht vom Miniserver lesen."
+        }
+      }
     }
   },
   "issues": {

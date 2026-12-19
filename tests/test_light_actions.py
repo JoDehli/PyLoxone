@@ -41,6 +41,13 @@ def _lc(moods=MOODS):
         {"key": "AI14", "uuid": f"{UUID}/AI14", "name": "LUMiTEC", "type": "ColorPickerV2", "picker": "Lumitech"},
     ]
     controller._master_value_uuid = f"{UUID}/masterValue"
+    controller._pickers = {
+        "AI14": {"uuid": f"{UUID}/AI14", "name": "LUMiTEC", "picker": "Lumitech", "tw_min": 2200, "tw_max": 6500},
+        "AI15": {"uuid": f"{UUID}/AI15", "name": "RGB", "picker": "Rgb", "tw_min": 2200, "tw_max": 6500},
+        "AI16": {"uuid": f"{UUID}/AI16", "name": "Weiss", "picker": "TunableWhite", "tw_min": 2700, "tw_max": 6500},
+        "masterColor": {"uuid": f"{UUID}/masterColor", "name": "Master-Farbe", "picker": "Rgb", "tw_min": 2200, "tw_max": 6500},
+    }
+    controller._daylight_config = None
     controller._circuit_names_state = None
     controller._favorite_moods = None
     return controller, sent, sent_to
@@ -228,6 +235,132 @@ def test_rename_circuit_keeps_names_changed_earlier():
     assert json.loads(sent[0].split("/", 1)[1])[f"{UUID}/AI13"] == "Spots"
 
 
+# --- colours -----------------------------------------------------------------
+
+
+def test_color_sends_hsv_with_whole_numbers():
+    controller, sent, sent_to = _lc()
+    controller.set_color("AI14", hue=313.2, saturation=85.7, brightness=100)
+    assert sent == ["hsv(313,86,100)"] and sent_to == [f"{UUID}/AI14"]
+
+
+def test_hue_360_wraps_to_0():
+    controller, sent, _ = _lc()
+    controller.set_color("AI14", hue=360, saturation=88, brightness=100)
+    assert sent == ["hsv(0,88,100)"]
+
+
+def test_white_tone_sends_brightness_then_kelvin():
+    controller, sent, _ = _lc()
+    controller.set_color("AI14", color_temp_kelvin=4586, brightness=82)
+    assert sent == ["temp(82,4586)"]
+
+
+def test_master_colour_goes_to_the_master_uuid():
+    controller, sent, sent_to = _lc()
+    controller.set_color("masterColor", hue=0, saturation=88, brightness=51)
+    controller.set_color("masterColor", color_temp_kelvin=3691, brightness=51)
+    assert sent == ["hsv(0,88,51)", "temp(51,3691)"]
+    assert sent_to == [f"{UUID}/masterColor"] * 2
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"circuit": "AI2", "hue": 1, "saturation": 1},  # a switch is no colour circuit
+        {"circuit": "AI14"},  # neither colour nor white tone
+        {"circuit": "AI14", "hue": 1, "saturation": 1, "color_temp_kelvin": 3000},
+        {"circuit": "AI14", "color_temp_kelvin": 1800},  # below TWMin
+        {"circuit": "AI14", "color_temp_kelvin": 7000},  # above TWMax
+        {"circuit": "AI16", "hue": 1, "saturation": 1},  # tunable white has no colours
+    ],
+)
+def test_colour_misuse_is_refused(kwargs):
+    controller, sent, _ = _lc()
+    with pytest.raises(ServiceValidationError):
+        controller.set_color(**kwargs)
+    assert sent == []
+
+
+def test_hue_needs_saturation():
+    with pytest.raises(vol.Invalid):
+        vol.Schema(ACTIONS["set_color"][0])({"circuit": "AI14", "hue": 10})
+
+
+def test_daylight():
+    controller, sent, sent_to = _lc()
+    controller.start_daylight("AI14", 82)
+    assert sent == ["daylight(82)"] and sent_to == [f"{UUID}/AI14"]
+
+
+def test_daylight_config_is_compact_json():
+    controller, sent, _ = _lc()
+    controller.set_daylight_config("sun", 487, 987)
+    controller.set_daylight_config("custom", 360, 1200)
+    assert sent == [
+        'setdaylightconfig/{"mode":0,"from":487,"until":987}',
+        'setdaylightconfig/{"mode":1,"from":360,"until":1200}',
+    ]
+
+
+def test_daylight_config_keeps_the_times_left_out():
+    controller, sent, _ = _lc()
+    controller._daylight_config = {"mode": 0, "from": 434, "until": 1013}
+    controller.set_daylight_config("custom", from_minutes=480)
+    assert sent == ['setdaylightconfig/{"mode":1,"from":480,"until":1013}']
+
+
+def test_daylight_config_without_known_times_is_refused():
+    controller, sent, _ = _lc()
+    with pytest.raises(ServiceValidationError):
+        controller.set_daylight_config("custom", from_minutes=480)
+    assert sent == []
+
+
+def test_colour_sequence_puts_the_interval_first():
+    controller, sent, sent_to = _lc()
+    controller.set_color_sequence(
+        "masterColor", 30, ["hsv(355,97,80)", "hsv(198,50,80)", "hsv(137,57,80)"]
+    )
+    assert sent == ["setSequence/30/hsv(355,97,80)/hsv(198,50,80)/hsv(137,57,80)"]
+    assert sent_to == [f"{UUID}/masterColor"]
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        {"circuit": "x", "interval": 29, "colors": ["hsv(1,1,1)", "hsv(2,2,2)"]},
+        {"circuit": "x", "interval": 3601, "colors": ["hsv(1,1,1)", "hsv(2,2,2)"]},
+        {"circuit": "x", "interval": 60, "colors": ["hsv(1,1,1)"]},
+        {"circuit": "x", "interval": 60, "colors": ["hsv(1,1,1)", "red/../x"]},
+        {"circuit": "x", "interval": 60, "colors": ["hsv(1,1,1)"] * 21},
+    ],
+)
+def test_colour_sequence_is_validated(data):
+    with pytest.raises(vol.Invalid):
+        vol.Schema(ACTIONS["set_color_sequence"][0])(data)
+
+
+def test_favourite_colour():
+    controller, sent, sent_to = _lc()
+    controller.set_favorite_color("masterColor", 14, "hsv(302,56,100)")
+    controller.remove_favorite_color("masterColor", 14)
+    assert sent == ["setFav/14/hsv(302,56,100)", "setFav/14"]
+    assert sent_to == [f"{UUID}/masterColor"] * 2
+
+
+def test_unknown_colour_circuit_is_refused():
+    controller, sent, _ = _lc()
+    for call in (
+        lambda: controller.start_daylight("AI2"),
+        lambda: controller.set_favorite_color("AI2", 1, "hsv(1,1,1)"),
+        lambda: controller.set_color_sequence("nope", 60, ["hsv(1,1,1)", "hsv(2,2,2)"]),
+    ):
+        with pytest.raises(ServiceValidationError):
+            call()
+    assert sent == []
+
+
 # --- schemas ----------------------------------------------------------------
 
 
@@ -335,4 +468,9 @@ def test_attributes_from_the_states():
     assert by_key["AI14"]["color"] == "hsv(313,86,100)"
     assert by_key["AI14"]["sequence"]["interval"] == 30
     assert by_key["AI14"]["picker"] == "Lumitech"
-    assert attrs["master_color"] == {"color": "temp(51,3691)"}
+    assert attrs["master_color"] == {
+        "picker": "Rgb",
+        "tw_min": 2200,
+        "tw_max": 6500,
+        "color": "temp(51,3691)",
+    }

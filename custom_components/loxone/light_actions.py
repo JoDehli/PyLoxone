@@ -23,6 +23,15 @@ rename_circuit                        ``setcircuitnames/{"<uuid>/AI2":"x",...}``
 set_circuit (switch)                  ``AI2/on`` / ``AI2/off``
 set_circuit (dimmer)                  ``AI13/30.000000``
 set_master_brightness                 ``masterValue/50.000000``
+set_color                             ``AI14/hsv(313,86,100)`` /
+                                      ``AI14/temp(82,4586)`` (brightness, Kelvin);
+                                      the master colour is ``masterColor/...``
+start_daylight                        ``AI14/daylight(82)`` (to stop it, set a colour)
+set_daylight_config                   ``setdaylightconfig/{"mode":0,"from":487,"until":987}``
+set_color_sequence                    ``masterColor/setSequence/30/hsv(..)/hsv(..)``
+                                      (seconds first; checked on the master colour only)
+set_favorite_color                    ``masterColor/setFav/14/hsv(302,56,100)``
+remove_favorite_color                 ``masterColor/setFav/14``
 ====================================  ==========================================
 
 "spec only" commands are in the Structure File but were not tried on a
@@ -50,6 +59,14 @@ MAX_NAME_LENGTH = 64
 ALL_ON_MOOD_ID = 777
 OFF_MOOD_ID = 778
 
+# Brightness (0-100) and the Kelvin of a ``temp(...)`` colour.
+_COLOR_RE = re.compile(r"^(hsv\(\d{1,3},\d{1,3},\d{1,3}\)|temp\(\d{1,3},\d{4,5}\))$")
+# The slider of the web interface starts at 30 s; the Structure File says 60-3600.
+MIN_SEQUENCE_INTERVAL = 30
+MAX_SEQUENCE_INTERVAL = 3600
+MAX_SEQUENCE_COLORS = 20
+MASTER_COLOR = "masterColor"
+
 _BAD_NAME = re.compile(r"[/\x00-\x1f\x7f]")
 
 
@@ -64,6 +81,13 @@ def _name(value: Any) -> str:
         raise vol.Invalid(f"The name must have at most {MAX_NAME_LENGTH} characters")
     if _BAD_NAME.search(value):
         raise vol.Invalid("The name must not contain '/' or control characters")
+    return value
+
+
+def _color(value: Any) -> str:
+    """A colour as the Miniserver states it: ``hsv(h,s,v)`` or ``temp(b,K)``."""
+    if not isinstance(value, str) or not _COLOR_RE.match(value):
+        raise vol.Invalid("A colour looks like hsv(313,86,100) or temp(82,4586)")
     return value
 
 
@@ -104,6 +128,55 @@ ACTIONS: dict[str, tuple[dict, str]] = {
     "set_master_brightness": (
         {vol.Required("brightness"): PERCENT},
         "set_master_brightness",
+    ),
+    "set_color": (
+        {
+            vol.Required("circuit"): str,
+            vol.Inclusive("hue", "hs"): vol.All(vol.Coerce(float), vol.Range(min=0, max=360)),
+            vol.Inclusive("saturation", "hs"): PERCENT,
+            vol.Optional("color_temp_kelvin"): vol.All(vol.Coerce(int), vol.Range(min=1000, max=20000)),
+            vol.Optional("brightness", default=100): PERCENT,
+        },
+        "set_color",
+    ),
+    "start_daylight": (
+        {vol.Required("circuit"): str, vol.Optional("brightness", default=100): PERCENT},
+        "start_daylight",
+    ),
+    "set_daylight_config": (
+        {
+            vol.Required("mode"): vol.In(["sun", "custom"]),
+            vol.Optional("from_minutes"): vol.All(vol.Coerce(int), vol.Range(min=0, max=1439)),
+            vol.Optional("until_minutes"): vol.All(vol.Coerce(int), vol.Range(min=0, max=1439)),
+        },
+        "set_daylight_config",
+    ),
+    "set_color_sequence": (
+        {
+            vol.Required("circuit"): str,
+            vol.Required("interval"): vol.All(
+                vol.Coerce(int), vol.Range(min=MIN_SEQUENCE_INTERVAL, max=MAX_SEQUENCE_INTERVAL)
+            ),
+            vol.Required("colors"): vol.All(
+                [_color], vol.Length(min=2, max=MAX_SEQUENCE_COLORS)
+            ),
+        },
+        "set_color_sequence",
+    ),
+    "set_favorite_color": (
+        {
+            vol.Required("circuit"): str,
+            vol.Required("slot"): vol.All(vol.Coerce(int), vol.Range(min=0, max=99)),
+            vol.Required("color"): _color,
+        },
+        "set_favorite_color",
+    ),
+    "remove_favorite_color": (
+        {
+            vol.Required("circuit"): str,
+            vol.Required("slot"): vol.All(vol.Coerce(int), vol.Range(min=0, max=99)),
+        },
+        "remove_favorite_color",
     ),
 }
 
@@ -273,6 +346,91 @@ class LightControllerActionsMixin:
         if not self._master_value_uuid:
             raise ServiceValidationError(f"{self.entity_id} has no master brightness")
         self._send_to(self._master_value_uuid, f"{brightness:.6f}")
+        self.schedule_update_ha_state()
+
+    # --- colours ---------------------------------------------------------
+
+    def _picker(self, key: str) -> dict:
+        """A colour circuit, or ``masterColor``, with its uuid and Kelvin range."""
+        picker = (self._pickers or {}).get(key)
+        if picker is None:
+            raise ServiceValidationError(f"{self.entity_id} has no colour circuit {key!r}")
+        return picker
+
+    def set_color(
+        self,
+        circuit: str,
+        hue: float | None = None,
+        saturation: float | None = None,
+        color_temp_kelvin: int | None = None,
+        brightness: float = 100,
+    ) -> None:
+        """A colour (hue and saturation) or a white tone (Kelvin) at a brightness.
+
+        ``circuit`` is a colour circuit such as ``AI14``, or ``masterColor``.
+        """
+        picker = self._picker(circuit)
+        if color_temp_kelvin is not None:
+            if hue is not None:
+                raise ServiceValidationError("Give a colour or a white tone, not both")
+            if not picker["tw_min"] <= color_temp_kelvin <= picker["tw_max"]:
+                raise ServiceValidationError(
+                    f"{picker['name']} supports {picker['tw_min']}-{picker['tw_max']} K"
+                )
+            command = f"temp({round(brightness)},{color_temp_kelvin})"
+        elif hue is not None:
+            if picker["picker"] == "TunableWhite":
+                raise ServiceValidationError(f"{picker['name']} only supports white tones")
+            command = f"hsv({round(hue) % 360},{round(saturation)},{round(brightness)})"
+        else:
+            raise ServiceValidationError("Give a colour (hue and saturation) or a white tone")
+        self._send_to(picker["uuid"], command)
+        self.schedule_update_ha_state()
+
+    def start_daylight(self, circuit: str, brightness: float = 100) -> None:
+        """Follow the daylight (white tone along the sun) at ``brightness``.
+
+        There is no command to stop it: set a colour or white tone instead.
+        """
+        picker = self._picker(circuit)
+        self._send_to(picker["uuid"], f"daylight({round(brightness)})")
+        self.schedule_update_ha_state()
+
+    def set_daylight_config(
+        self, mode: str, from_minutes: int | None = None, until_minutes: int | None = None
+    ) -> None:
+        """Daylight times: ``sun`` follows sunrise and sunset, ``custom`` uses
+        the given minutes since midnight. Times left out keep their value."""
+        config = self._daylight_config if isinstance(self._daylight_config, dict) else {}
+        start = from_minutes if from_minutes is not None else config.get("from")
+        end = until_minutes if until_minutes is not None else config.get("until")
+        if start is None or end is None:
+            raise ServiceValidationError("The times are not known yet, give both")
+        value = {"mode": 0 if mode == "sun" else 1, "from": int(start), "until": int(end)}
+        self._send_command(
+            "setdaylightconfig/" + json.dumps(value, separators=(",", ":"))
+        )
+        self.schedule_update_ha_state()
+
+    def set_color_sequence(self, circuit: str, interval: int, colors: list[str]) -> None:
+        """Colour changer: cycle through ``colors``, ``interval`` seconds each.
+
+        Checked on the master colour only; a circuit gets the same command.
+        """
+        picker = self._picker(circuit)
+        self._send_to(picker["uuid"], f"setSequence/{interval}/" + "/".join(colors))
+        self.schedule_update_ha_state()
+
+    def set_favorite_color(self, circuit: str, slot: int, color: str) -> None:
+        """Store a favourite colour in ``slot``. The slots cannot be read from
+        the Miniserver, so the caller has to know a free one."""
+        picker = self._picker(circuit)
+        self._send_to(picker["uuid"], f"setFav/{slot}/{color}")
+        self.schedule_update_ha_state()
+
+    def remove_favorite_color(self, circuit: str, slot: int) -> None:
+        picker = self._picker(circuit)
+        self._send_to(picker["uuid"], f"setFav/{slot}")
         self.schedule_update_ha_state()
 
 

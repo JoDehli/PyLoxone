@@ -483,6 +483,114 @@
           "description": "Brightness in percent."
         }
       }
+    },
+    "set_color": {
+      "name": "Set colour",
+      "description": "Sets a colour (hue and saturation) or a white tone (Kelvin) of a colour circuit or the master colour.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Key of a colour circuit, for example AI14, or masterColor for the master colour."
+        },
+        "hue": {
+          "name": "Hue",
+          "description": "Hue in degrees (0-360). Needs the saturation."
+        },
+        "saturation": {
+          "name": "Saturation",
+          "description": "Saturation in percent."
+        },
+        "color_temp_kelvin": {
+          "name": "White tone",
+          "description": "White tone in Kelvin instead of a colour."
+        },
+        "brightness": {
+          "name": "Brightness",
+          "description": "Brightness in percent."
+        }
+      }
+    },
+    "start_daylight": {
+      "name": "Start daylight control",
+      "description": "Lets the white tone follow the daylight. To stop it, set a colour or white tone.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Key of a colour circuit, for example AI14, or masterColor for the master colour."
+        },
+        "brightness": {
+          "name": "Brightness",
+          "description": "Brightness in percent."
+        }
+      }
+    },
+    "set_daylight_config": {
+      "name": "Set daylight times",
+      "description": "Sets when the daylight control runs: from sunrise to sunset, or between two times.",
+      "fields": {
+        "mode": {
+          "name": "Mode",
+          "description": "Sunrise to sunset, or custom times."
+        },
+        "from_minutes": {
+          "name": "From",
+          "description": "Start in minutes since midnight. Left out, it keeps its value."
+        },
+        "until_minutes": {
+          "name": "Until",
+          "description": "End in minutes since midnight. Left out, it keeps its value."
+        }
+      }
+    },
+    "set_color_sequence": {
+      "name": "Set colour changer",
+      "description": "Lets a colour circuit or the master colour cycle through colours.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Key of a colour circuit, for example AI14, or masterColor for the master colour."
+        },
+        "interval": {
+          "name": "Interval",
+          "description": "Seconds until the next colour (30-3600)."
+        },
+        "colors": {
+          "name": "Colours",
+          "description": "At least two colours like hsv(313,86,100) or temp(82,4586)."
+        }
+      }
+    },
+    "set_favorite_color": {
+      "name": "Save favourite colour",
+      "description": "Stores a colour as a favourite of a colour circuit or the master colour.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Key of a colour circuit, for example AI14, or masterColor for the master colour."
+        },
+        "slot": {
+          "name": "Slot",
+          "description": "Number of the favourite slot. The slots cannot be read from the Miniserver."
+        },
+        "color": {
+          "name": "Colour",
+          "description": "A colour like hsv(313,86,100) or temp(82,4586)."
+        }
+      }
+    },
+    "remove_favorite_color": {
+      "name": "Remove favourite colour",
+      "description": "Removes a favourite colour of a colour circuit or the master colour.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Key of a colour circuit, for example AI14, or masterColor for the master colour."
+        },
+        "slot": {
+          "name": "Slot",
+          "description": "Number of the favourite slot. The slots cannot be read from the Miniserver."
+        }
+      }
     }
   },
   "issues": {
