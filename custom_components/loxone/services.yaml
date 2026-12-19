@@ -147,3 +147,381 @@ set_temporary_temperature:
       example: "01:30:00"
       selector:
         duration:
+
+set_temperature_mode:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    mode:
+      required: true
+      example: comfort
+      selector:
+        select:
+          translation_key: irc_temperature_mode
+          options:
+            - comfort
+            - eco
+            - building_protection
+    until:
+      required: true
+      selector:
+        datetime:
+
+set_override_end:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    until:
+      required: true
+      selector:
+        datetime:
+
+set_fixed_setpoint:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    temperature:
+      required: true
+      example: 22
+      selector:
+        number:
+          min: 5
+          max: 40
+          step: 0.5
+          unit_of_measurement: "°"
+          mode: box
+    until:
+      required: false
+      selector:
+        datetime:
+
+return_to_schedule:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+
+step_temperature:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    step:
+      required: true
+      example: 0.5
+      selector:
+        number:
+          min: -5
+          max: 5
+          step: 0.5
+          unit_of_measurement: "°"
+          mode: box
+
+set_temperature_setting:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    setting:
+      required: true
+      example: comfort_heating
+      selector:
+        select:
+          translation_key: irc_temperature_setting
+          options:
+            - comfort_heating
+            - comfort_cooling
+            - eco_heating_offset
+            - eco_cooling_offset
+            - frost_protection
+            - heat_protection
+    value:
+      required: true
+      example: 22
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 0.5
+          mode: box
+
+select_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+
+add_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+
+remove_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+
+create_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    name:
+      required: true
+      selector:
+        text:
+
+save_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+
+rename_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+    name:
+      required: true
+      selector:
+        text:
+
+delete_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+
+move_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+    position:
+      required: true
+      selector:
+        number: {min: 0, max: 100, mode: box}
+
+set_next_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+    enabled:
+      required: true
+      selector:
+        boolean:
+
+next_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+
+previous_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+
+rename_circuit:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    name:
+      required: true
+      selector:
+        text:
+
+set_circuit:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    "on":
+      selector:
+        boolean:
+    brightness:
+      selector:
+        number: {min: 0, max: 100, step: 1, unit_of_measurement: "%", mode: slider}
+
+set_master_brightness:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    brightness:
+      required: true
+      selector:
+        number: {min: 0, max: 100, step: 1, unit_of_measurement: "%", mode: slider}
+
+set_color:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    hue:
+      selector:
+        number: {min: 0, max: 360, mode: box}
+    saturation:
+      selector:
+        number: {min: 0, max: 100, mode: box}
+    color_temp_kelvin:
+      selector:
+        number: {min: 1000, max: 20000, mode: box}
+    brightness:
+      selector:
+        number: {min: 0, max: 100, step: 1, unit_of_measurement: "%", mode: slider}
+
+start_daylight:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    brightness:
+      selector:
+        number: {min: 0, max: 100, step: 1, unit_of_measurement: "%", mode: slider}
+
+set_daylight_config:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mode:
+      required: true
+      selector:
+        select: {options: [sun, custom]}
+    from_minutes:
+      selector:
+        number: {min: 0, max: 1439, mode: box}
+    until_minutes:
+      selector:
+        number: {min: 0, max: 1439, mode: box}
+
+set_color_sequence:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    interval:
+      required: true
+      selector:
+        number: {min: 30, max: 3600, unit_of_measurement: s, mode: box}
+    colors:
+      required: true
+      selector:
+        object:
+
+set_favorite_color:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    slot:
+      required: true
+      selector:
+        number: {min: 0, max: 99, mode: box}
+    color:
+      required: true
+      selector:
+        text:
+
+remove_favorite_color:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    slot:
+      required: true
+      selector:
+        number: {min: 0, max: 99, mode: box}
