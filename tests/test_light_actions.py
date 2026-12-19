@@ -478,3 +478,28 @@ def test_attributes_from_the_states():
         "tw_max": 6500,
         "color": "temp(51,3691)",
     }
+
+
+# --- manual mood with colour circuits ----------------------------------------
+
+
+def _manual(states: dict, kinds: dict):
+    controller, _sent, _ = _lc()
+    controller._active_moods = []
+    controller._circuit_state_uuids = kinds
+    controller._circuit_states = states
+    controller._master_position_uuid = None
+    controller._update_is_on()
+    return controller._attr_is_on
+
+
+def test_manual_mood_is_on_when_a_colour_circuit_is_lit():
+    kinds = {"sw": "active", "pos": "position", "col": "color"}
+    assert _manual({"sw": 0, "pos": 0.0, "col": "hsv(313,86,100)"}, kinds) is True
+    assert _manual({"sw": 0, "pos": 0.0, "col": "temp(82,4586)"}, kinds) is True
+
+
+def test_manual_mood_is_off_when_the_colour_circuit_has_no_brightness():
+    kinds = {"sw": "active", "pos": "position", "col": "color"}
+    assert _manual({"sw": 0, "pos": 0.0, "col": "hsv(0,88,0)"}, kinds) is False
+    assert _manual({"sw": 0, "pos": 0.0, "col": ""}, kinds) is False
