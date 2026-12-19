@@ -14,7 +14,7 @@
       "next_level_at": 0,
       "platform": "loxone",
       "room": "Hall",
-      "supported_features": 3,
+      "supported_features": 39,
       "uuid": "63746c3a-019c-96d6-ffff-0416c61726d30001c1"
     },
     "entity_id": "alarm_control_panel.hall_entrance_alarm",
@@ -74,7 +74,7 @@
       "next_level_at": 0,
       "platform": "loxone",
       "room": "Hall",
-      "supported_features": 3,
+      "supported_features": 39,
       "uuid": "63746c3a-01a7-96d6-ffff-0416c61726d3000167"
     },
     "entity_id": "alarm_control_panel.hall_home_alarm",

@@ -14,7 +14,7 @@
       "next_level_at": 0,
       "platform": "loxone",
       "room": "Hall",
-      "supported_features": 3,
+      "supported_features": 39,
       "uuid": "63746c3a-019c-96d6-ffff-0416c61726d30001c1"
     },
     "device": {
@@ -44,7 +44,7 @@
       "has_entity_name": false,
       "original_device_class": null,
       "original_icon": null,
-      "supported_features": 3,
+      "supported_features": 39,
       "translation_key": null,
       "unit_of_measurement": null
     },
@@ -66,7 +66,7 @@
       "next_level_at": 0,
       "platform": "loxone",
       "room": "Hall",
-      "supported_features": 3,
+      "supported_features": 39,
       "uuid": "63746c3a-01a7-96d6-ffff-0416c61726d3000167"
     },
     "device": {
@@ -96,7 +96,7 @@
       "has_entity_name": false,
       "original_device_class": null,
       "original_icon": null,
-      "supported_features": 3,
+      "supported_features": 39,
       "translation_key": null,
       "unit_of_measurement": null
     },
