@@ -232,6 +232,13 @@ async def _async_handle_secured_websocket_command(
 async def _async_handle_get_control_history(hass: HomeAssistant, call) -> dict:
     """Return the activity log the Miniserver keeps for a control."""
     coordinator, uuid = _resolve_command_target(hass, call)
+    entity_id = call.data.get(ATTR_DEVICE)
+    if entity_id is not None:
+        # An entity with several aspects (wallbox, load manager, ...) has the
+        # unique ID "<uuid>-<aspect>". Its state attribute "uuid" is the
+        # control's own. Without a state (disabled entity) the unique ID stays.
+        state = hass.states.get(entity_id)
+        uuid = (state.attributes.get("uuid") if state else None) or uuid
     try:
         entries = await coordinator.api.get_control_history(uuid)
     except (

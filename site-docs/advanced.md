@@ -14,6 +14,21 @@ If you want to send data directly to Loxone inputs or blocks that are not (yet) 
 You can choose to send the commands using the UUID or the entity-name. See Developer Tools -> Services for more details.
 Websocket direct commands enable you to, for example, send data captured by devices integrated in Home Assistant immediately to the miniserver using a VI on the miniserver.
 
+## Activity log of a control
+
+The service `loxone.get_control_history` returns the activity log the Miniserver keeps for a control: what happened and when. Specify the control with an entity (`device`) or with its UUID (`uuid`). If you give both, the entity is used. For an entity that stands for one aspect of a control, such as the charging mode of a wallbox, the log of the whole control is returned.
+
+The service answers with a list called `entries`. Each entry has a Unix timestamp (`ts`), a text (`what`) in the language of the Miniserver, and further details as the Miniserver sends them. Entries can contain user names. Use a `response_variable` to read the answer:
+
+```yaml
+action: loxone.get_control_history
+data:
+  device: climate.living_room
+response_variable: log
+```
+
+The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
+
 ## Some examples
 
 ### Using a TextInput to control a block's API Connector
