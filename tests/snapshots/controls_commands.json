@@ -1098,15 +1098,61 @@
   },
   {
     "attributes": {
+      "active_moods": [],
+      "additional_moods": [],
       "category": "Comfort",
+      "circuits": [
+        {
+          "key": "7375623a-018c-9766-ffff-e67204c69676000140",
+          "max": 1,
+          "min": 1,
+          "name": "LCV2 Dimmer",
+          "picker": null,
+          "position": 50,
+          "type": "Dimmer"
+        },
+        {
+          "key": "7375623a-018f-9766-ffff-e67204c69676000143",
+          "name": "LCV2 Switch",
+          "on": true,
+          "picker": null,
+          "type": "Switch"
+        },
+        {
+          "color": "hsv(120,50,80)",
+          "key": "7375623a-0191-9766-ffff-e67204c69676000145",
+          "name": "Colour RGB",
+          "picker": "Rgb",
+          "type": "ColorPickerV2"
+        },
+        {
+          "color": "hsv(120,50,80)",
+          "key": "7375623a-0196-9766-ffff-e67204c69676000150",
+          "name": "Colour CT",
+          "picker": "Lumitech",
+          "type": "ColorPickerV2"
+        },
+        {
+          "color": "temp(80,3000)",
+          "key": "7375623a-019a-9766-ffff-e67204c69676000154",
+          "name": "Colour CT Full",
+          "picker": "TunableWhite",
+          "type": "ColorPickerV2"
+        }
+      ],
       "color_mode": "onoff",
+      "daylight_config": null,
       "device_class": "LightControllerV2",
       "device_type": "LightControllerV2",
       "effect": null,
       "effect_list": [],
+      "favorite_moods": null,
       "friendly_name": "Living Light Controller",
       "icon": "mdi:hubspot",
+      "master_color": null,
+      "moods": [],
       "platform": "loxone",
+      "presence": null,
       "room": "Parlour",
       "selected_scene": null,
       "selected_scenes": [],

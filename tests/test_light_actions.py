@@ -1,0 +1,338 @@
+"""Actions of the Light Controller V2: the commands match what the Loxone web
+interface sends (captured on a Miniserver 17.2, December 2026)."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+import voluptuous as vol
+import yaml
+from homeassistant.exceptions import ServiceValidationError
+from test_light_commands import _controller
+
+from custom_components.loxone.light_actions import ACTIONS, async_handle_action
+
+COMPONENT = Path(__file__).parent.parent / "custom_components" / "loxone"
+UUID = "lc-uuid"
+
+MOODS = [
+    {"id": 2, "name": "1", "static": False},
+    {"id": 3, "name": "2", "static": False},
+    {"id": 777, "name": "Viel Licht", "static": True},
+    {"id": 778, "name": "Aus", "static": True},
+]
+
+
+def _lc(moods=MOODS):
+    controller, sent = _controller(moodlist=[dict(m) for m in moods])
+    controller.entity_id = "light.test"
+    sent_to: list = []
+    controller.hass.bus.fire = lambda domain, data: (
+        sent.append(data["value"]),
+        sent_to.append(data["uuid"]),
+    )
+    controller._circuits = [
+        {"key": "AI2", "uuid": f"{UUID}/AI2", "name": "2", "type": "Switch", "picker": None},
+        {"key": "AI13", "uuid": f"{UUID}/AI13", "name": "SMART-Aktor", "type": "Dimmer", "picker": None},
+        {"key": "AI14", "uuid": f"{UUID}/AI14", "name": "LUMiTEC", "type": "ColorPickerV2", "picker": "Lumitech"},
+    ]
+    controller._master_value_uuid = f"{UUID}/masterValue"
+    controller._circuit_names_state = None
+    controller._favorite_moods = None
+    return controller, sent, sent_to
+
+
+# --- moods -------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("method", "command"),
+    [
+        ("select_mood", "changeTo/2"),
+        ("add_mood", "addMood/2"),
+        ("remove_mood", "removeMood/2"),
+    ],
+)
+def test_mood_commands(method, command):
+    controller, sent, sent_to = _lc()
+    getattr(controller, method)(2)
+    assert sent == [command] and sent_to == [UUID]
+
+
+def test_built_in_moods_have_fixed_ids():
+    controller, sent, _ = _lc()
+    controller.select_mood(777)
+    controller.select_mood(778)
+    controller.remove_mood(777)
+    assert sent == ["changeTo/777", "changeTo/778", "removeMood/777"]
+
+
+def test_unknown_mood_is_refused():
+    controller, sent, _ = _lc()
+    with pytest.raises(ServiceValidationError):
+        controller.select_mood(55)
+    assert sent == []
+
+
+def test_create_mood_sends_a_free_id_and_the_name():
+    controller, sent, _ = _lc()
+    controller.create_mood("ZZ Test")
+    assert sent == ["learn/9/ZZ Test"]
+
+
+def test_create_mood_skips_ids_in_use():
+    moods = MOODS + [{"id": 9, "name": "Neun", "static": False}, {"id": 10, "name": "Zehn", "static": False}]
+    controller, sent, _ = _lc(moods)
+    controller.create_mood("Neu")
+    assert sent == ["learn/11/Neu"]
+
+
+def test_create_mood_refuses_a_name_in_use():
+    controller, sent, _ = _lc()
+    with pytest.raises(ServiceValidationError):
+        controller.create_mood("Aus")
+    assert sent == []
+
+
+def test_save_mood_relearns_under_its_own_name():
+    controller, sent, _ = _lc()
+    controller.save_mood(3)
+    assert sent == ["learn/3/2"]
+
+
+def test_rename_mood():
+    controller, sent, _ = _lc()
+    controller.rename_mood(3, "ZZ Test B")
+    assert sent == ["setmoodname/3/ZZ Test B"]
+
+
+def test_rename_to_the_name_of_another_mood_is_refused():
+    controller, sent, _ = _lc()
+    with pytest.raises(ServiceValidationError):
+        controller.rename_mood(3, "1")
+    assert sent == []
+
+
+def test_delete_mood():
+    controller, sent, _ = _lc()
+    controller.delete_mood(3)
+    assert sent == ["delete/3"]
+
+
+@pytest.mark.parametrize("method", ["delete_mood", "save_mood"])
+def test_static_moods_cannot_be_changed(method):
+    controller, sent, _ = _lc()
+    with pytest.raises(ServiceValidationError):
+        getattr(controller, method)(778)
+    assert sent == []
+
+
+def test_rename_a_static_mood_is_refused():
+    controller, sent, _ = _lc()
+    with pytest.raises(ServiceValidationError):
+        controller.rename_mood(777, "Hell")
+    assert sent == []
+
+
+def test_move_mood_counts_from_zero():
+    controller, sent, _ = _lc()
+    controller.move_mood(3, 0)
+    assert sent == ["moveMood/3/0"]
+
+
+def test_move_mood_beyond_the_list_is_refused():
+    controller, sent, _ = _lc()
+    with pytest.raises(ServiceValidationError):
+        controller.move_mood(3, len(MOODS))
+    assert sent == []
+
+
+def test_next_mood_flag():
+    controller, sent, _ = _lc()
+    controller.set_next_mood(3, False)
+    controller.set_next_mood(3, True)
+    assert sent == ["removeFromFavoriteMood/3", "addToFavoriteMood/3"]
+
+
+def test_plus_and_minus():
+    controller, sent, _ = _lc()
+    controller.next_mood()
+    controller.previous_mood()
+    assert sent == ["plus", "minus"]
+
+
+# --- circuits ---------------------------------------------------------------
+
+
+def test_switch_circuit_goes_to_the_circuit_uuid():
+    controller, sent, sent_to = _lc()
+    controller.set_circuit("AI2", on=True)
+    controller.set_circuit("AI2", on=False)
+    assert sent == ["on", "off"]
+    assert sent_to == [f"{UUID}/AI2"] * 2
+
+
+def test_dimmer_circuit():
+    controller, sent, sent_to = _lc()
+    controller.set_circuit("AI13", brightness=30)
+    assert sent == ["30.000000"] and sent_to == [f"{UUID}/AI13"]
+
+
+def test_dimmer_off_is_zero_and_on_alone_is_refused():
+    controller, sent, _ = _lc()
+    controller.set_circuit("AI13", on=False)
+    assert sent == ["0.000000"]
+    with pytest.raises(ServiceValidationError):
+        controller.set_circuit("AI13", on=True)
+
+
+@pytest.mark.parametrize(
+    "kwargs", [{"circuit": "AI2", "brightness": 50}, {"circuit": "AI2"}, {"circuit": "AI14", "on": True}, {"circuit": "AI99", "on": True}]
+)
+def test_circuit_misuse_is_refused(kwargs):
+    controller, sent, _ = _lc()
+    with pytest.raises(ServiceValidationError):
+        controller.set_circuit(**kwargs)
+    assert sent == []
+
+
+def test_master_brightness():
+    controller, sent, sent_to = _lc()
+    controller.set_master_brightness(50)
+    assert sent == ["50.000000"] and sent_to == [f"{UUID}/masterValue"]
+
+
+def test_master_brightness_needs_a_master():
+    controller, sent, _ = _lc()
+    controller._master_value_uuid = None
+    with pytest.raises(ServiceValidationError):
+        controller.set_master_brightness(50)
+
+
+def test_rename_circuit_sends_all_names_compact():
+    controller, sent, _ = _lc()
+    controller.rename_circuit("AI2", "Decke")
+    assert sent == [
+        'setcircuitnames/{"lc-uuid/AI2":"Decke","lc-uuid/AI13":"SMART-Aktor","lc-uuid/AI14":"LUMiTEC"}'
+    ]
+
+
+def test_rename_circuit_keeps_names_changed_earlier():
+    controller, sent, _ = _lc()
+    controller._circuit_names_state = {f"{UUID}/AI13": "Spots"}
+    controller.rename_circuit("AI2", "Decke")
+    assert json.loads(sent[0].split("/", 1)[1])[f"{UUID}/AI13"] == "Spots"
+
+
+# --- schemas ----------------------------------------------------------------
+
+
+@pytest.mark.parametrize("bad", ["", "   ", "a/b", "x\ny", "x" * 65])
+def test_names_are_validated(bad):
+    schema = vol.Schema(ACTIONS["create_mood"][0])
+    with pytest.raises(vol.Invalid):
+        schema({"name": bad})
+
+
+def test_name_is_trimmed():
+    assert vol.Schema(ACTIONS["create_mood"][0])({"name": "  Abend "}) == {"name": "Abend"}
+
+
+def test_percent_is_limited():
+    schema = vol.Schema(ACTIONS["set_master_brightness"][0])
+    assert schema({"brightness": "50"}) == {"brightness": 50.0}
+    for bad in (-1, 101):
+        with pytest.raises(vol.Invalid):
+            schema({"brightness": bad})
+
+
+def test_other_lights_get_a_clear_error():
+    call = SimpleNamespace(data={"mood_id": 2})
+    with pytest.raises(ServiceValidationError):
+        asyncio.run(
+            async_handle_action(
+                SimpleNamespace(entity_id="light.other"), call, method="select_mood", fields=["mood_id"]
+            )
+        )
+
+
+def test_handler_passes_only_given_fields():
+    controller, sent, _ = _lc()
+    call = SimpleNamespace(data={"circuit": "AI13", "brightness": 40.0})
+    asyncio.run(
+        async_handle_action(controller, call, method="set_circuit", fields=["circuit", "on", "brightness"])
+    )
+    assert sent == ["40.000000"]
+
+
+# --- description and translations --------------------------------------------
+
+
+def test_every_action_is_described_and_translated():
+    described = yaml.safe_load((COMPONENT / "services.yaml").read_text())
+    for lang in ("en", "de"):
+        translated = json.loads((COMPONENT / "translations" / f"{lang}.json").read_text())["services"]
+        for name, (schema, _method) in ACTIONS.items():
+            assert name in described, name
+            assert set(described[name].get("fields", {})) == {str(k) for k in schema}, name
+            assert name in translated, (lang, name)
+            assert set(translated[name].get("fields", {})) == {str(k) for k in schema}, (lang, name)
+
+
+# --- attributes the card reads -----------------------------------------------
+
+
+def test_attributes_from_the_states():
+    controller, _sent, _ = _lc()
+    controller.states = {
+        "activeMoods": "u-active",
+        "moodList": "u-list",
+        "favoriteMoods": "u-fav",
+        "circuitNames": "u-names",
+        "presence": "u-pres",
+        "daylightConfig": "u-day",
+    }
+    controller._value_state_uuids = {
+        "u-sw": ("AI2", "active"),
+        "u-pos": ("AI13", "position"),
+        "u-col": ("AI14", "color"),
+        "u-seq": ("AI14", "sequence"),
+        "u-mcol": ("masterColor", "color"),
+    }
+    controller._values = {"AI2": {}, "AI13": {}, "AI14": {}, "masterColor": {}}
+    controller._attr_extra_state_attributes = {}
+    controller.type = "LightControllerV2"
+    controller._sub_controls = {}
+    controller._additional_moodlist = [3]
+    data = {
+        "u-active": "[3]",
+        "u-list": json.dumps(MOODS),
+        "u-fav": "[2, 3]",
+        "u-names": json.dumps({f"{UUID}/AI2": "Decke"}),
+        "u-pres": 3,
+        "u-day": '{"mode":0,"from":487,"until":987}',
+        "u-sw": 1.0,
+        "u-pos": 60.0,
+        "u-col": "hsv(313,86,100)",
+        "u-seq": '{"colors":["hsv(0,100,100)"],"interval":30,"type":0}',
+        "u-mcol": "temp(51,3691)",
+    }
+    asyncio.run(controller.event_handler(SimpleNamespace(data=data)))
+
+    attrs = controller.extra_state_attributes
+    assert attrs["moods"][0] == {"id": 2, "name": "1", "static": False}
+    assert attrs["active_moods"] == [3]
+    assert attrs["favorite_moods"] == [2, 3]
+    assert attrs["presence"] == 3
+    assert attrs["daylight_config"] == {"mode": 0, "from": 487, "until": 987}
+    by_key = {c["key"]: c for c in attrs["circuits"]}
+    assert by_key["AI2"]["name"] == "Decke" and by_key["AI2"]["on"] is True
+    assert by_key["AI13"]["position"] == 60.0
+    assert by_key["AI14"]["color"] == "hsv(313,86,100)"
+    assert by_key["AI14"]["sequence"]["interval"] == 30
+    assert by_key["AI14"]["picker"] == "Lumitech"
+    assert attrs["master_color"] == {"color": "temp(51,3691)"}

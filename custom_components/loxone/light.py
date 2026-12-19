@@ -3,11 +3,15 @@ from enum import StrEnum
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from functools import partial
+
+from homeassistant.helpers import entity_platform
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from homeassistant.const import Platform
 from .controls import SetupContext, build_control_entities
+from .light_actions import ACTIONS as LIGHT_ACTIONS, async_handle_action
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -62,3 +66,11 @@ async def async_setup_entry(
         )
     )
     async_add_entities(entities)
+
+    platform = entity_platform.async_get_current_platform()
+    for name, (schema, method) in LIGHT_ACTIONS.items():
+        platform.async_register_entity_service(
+            name,
+            schema,
+            partial(async_handle_action, method=method, fields=[str(key) for key in schema]),
+        )

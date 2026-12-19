@@ -329,6 +329,160 @@
           "description": "New value. For the eco settings this is the offset from the comfort temperature, at least 0.5."
         }
       }
+    },
+    "select_mood": {
+      "name": "Select mood",
+      "description": "Activates one mood of a Light Controller V2 and deactivates the others.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        }
+      }
+    },
+    "add_mood": {
+      "name": "Add mood",
+      "description": "Mixes a mood into the active moods of a Light Controller V2.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        }
+      }
+    },
+    "remove_mood": {
+      "name": "Remove mood",
+      "description": "Takes a mood out of the active moods; the others stay.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        }
+      }
+    },
+    "create_mood": {
+      "name": "Create mood",
+      "description": "Learns the current outputs of the circuits as a new mood. Find the new mood by its name afterwards.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Name of the new mood."
+        }
+      }
+    },
+    "save_mood": {
+      "name": "Save mood",
+      "description": "Overwrites a mood with the current outputs of the circuits.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        }
+      }
+    },
+    "rename_mood": {
+      "name": "Rename mood",
+      "description": "Renames a mood. Not yet checked on a Miniserver.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        },
+        "name": {
+          "name": "Name",
+          "description": "New name."
+        }
+      }
+    },
+    "delete_mood": {
+      "name": "Delete mood",
+      "description": "Deletes a mood. Static moods cannot be deleted.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        }
+      }
+    },
+    "move_mood": {
+      "name": "Move mood",
+      "description": "Moves a mood to a position in the mood list.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        },
+        "position": {
+          "name": "Position",
+          "description": "New position, counted from 0."
+        }
+      }
+    },
+    "set_next_mood": {
+      "name": "Use for next mood",
+      "description": "Sets whether \"next mood\" steps through this mood.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        },
+        "enabled": {
+          "name": "Enabled",
+          "description": "Whether the mood is used."
+        }
+      }
+    },
+    "next_mood": {
+      "name": "Next mood",
+      "description": "Changes to the next mood. Not yet checked on a Miniserver.",
+      "fields": {}
+    },
+    "previous_mood": {
+      "name": "Previous mood",
+      "description": "Changes to the previous mood. Not yet checked on a Miniserver.",
+      "fields": {}
+    },
+    "rename_circuit": {
+      "name": "Rename light circuit",
+      "description": "Renames one light circuit of a Light Controller V2.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Key of the circuit, for example AI2 (see the attribute \"circuits\")."
+        },
+        "name": {
+          "name": "Name",
+          "description": "New name."
+        }
+      }
+    },
+    "set_circuit": {
+      "name": "Set light circuit",
+      "description": "Switches a circuit on or off, or sets a dimmer to a brightness.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Key of the circuit, for example AI2."
+        },
+        "on": {
+          "name": "On",
+          "description": "Switch on or off (a dimmer can only be switched off this way)."
+        },
+        "brightness": {
+          "name": "Brightness",
+          "description": "Brightness of a dimmer in percent."
+        }
+      }
+    },
+    "set_master_brightness": {
+      "name": "Set master brightness",
+      "description": "Sets the master brightness of a Light Controller V2.",
+      "fields": {
+        "brightness": {
+          "name": "Brightness",
+          "description": "Brightness in percent."
+        }
+      }
     }
   },
   "issues": {
