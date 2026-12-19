@@ -542,7 +542,7 @@
         },
         "interval": {
           "name": "Intervall",
-          "description": "Sekunden bis zur nächsten Farbe (30-3600)."
+          "description": "Sekunden bis zur nächsten Farbe (1-3600)."
         },
         "colors": {
           "name": "Farben",
