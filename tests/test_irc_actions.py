@@ -234,3 +234,15 @@ async def test_handler_rejects_other_climates():
     other = SimpleNamespace(entity_id="climate.legacy")
     with pytest.raises(ServiceValidationError):
         await async_handle_action(other, SimpleNamespace(data={}), method="return_to_schedule", fields=[])
+
+
+@pytest.mark.parametrize(("mode", "number"), [("auto", 0), ("heating", 1), ("cooling", 2), ("off", -1)])
+def test_operating_mode(mode, number):
+    sent: list = []
+    _rc(sent).set_operating_mode(mode)
+    assert sent == [f"setOperatingMode/{number}"]
+
+
+def test_operating_mode_rejects_unknown_values():
+    with pytest.raises(vol.Invalid):
+        vol.Schema(ACTIONS["set_operating_mode"][0])({"mode": "manual"})

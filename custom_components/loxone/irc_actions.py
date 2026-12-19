@@ -45,6 +45,9 @@ MAX_STEP = 5.0
 # counterparts, -1 off.
 OFF = -1
 MANUAL_FROM = 3
+# ``setOperatingMode/{n}`` of the modes the web interface offers: automatic heating
+# and cooling, heating only, cooling only, off.
+OPERATING_MODES = {"auto": 0, "heating": 1, "cooling": 2, "off": OFF}
 
 
 def _until_seconds(until: datetime) -> int:
@@ -77,6 +80,10 @@ ACTIONS: dict[str, tuple[dict, str]] = {
             vol.Optional("until"): UNTIL,
         },
         "set_fixed_setpoint",
+    ),
+    "set_operating_mode": (
+        {vol.Required("mode"): vol.In(list(OPERATING_MODES))},
+        "set_operating_mode",
     ),
     "return_to_schedule": ({}, "return_to_schedule"),
     "step_temperature": (
@@ -179,6 +186,11 @@ class RoomControllerActionsMixin:
             self._send_command(
                 f"override/{code}/{_until_seconds(until)}/{temperature:.6f}"
             )
+        self.schedule_update_ha_state()
+
+    def set_operating_mode(self, mode: str) -> None:
+        """Automatic heating and cooling, heating, cooling or off."""
+        self._send_command(f"setOperatingMode/{OPERATING_MODES[mode]}")
         self.schedule_update_ha_state()
 
     def return_to_schedule(self) -> None:

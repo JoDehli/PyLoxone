@@ -525,3 +525,21 @@ remove_favorite_color:
       required: true
       selector:
         number: {min: 0, max: 99, mode: box}
+
+set_operating_mode:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    mode:
+      required: true
+      example: auto
+      selector:
+        select:
+          translation_key: irc_operating_mode
+          options:
+            - auto
+            - heating
+            - cooling
+            - "off"

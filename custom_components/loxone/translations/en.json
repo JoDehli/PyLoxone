@@ -153,6 +153,14 @@
         "frost_protection": "Frost protection",
         "heat_protection": "Heat protection"
       }
+    },
+    "irc_operating_mode": {
+      "options": {
+        "auto": "Auto",
+        "heating": "Heating",
+        "cooling": "Cooling",
+        "off": "Off"
+      }
     }
   },
   "services": {
@@ -589,6 +597,16 @@
         "slot": {
           "name": "Slot",
           "description": "Number of the favourite slot. The slots cannot be read from the Miniserver."
+        }
+      }
+    },
+    "set_operating_mode": {
+      "name": "Set operating mode",
+      "description": "Sets the operating mode of an Intelligent Room Controller V2: automatic heating and cooling, heating, cooling or off.",
+      "fields": {
+        "mode": {
+          "name": "Mode",
+          "description": "Operating mode."
         }
       }
     }

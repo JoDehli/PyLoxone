@@ -153,6 +153,14 @@
         "frost_protection": "Frostschutz",
         "heat_protection": "Hitzeschutz"
       }
+    },
+    "irc_operating_mode": {
+      "options": {
+        "auto": "Auto",
+        "heating": "Heizen",
+        "cooling": "Kühlen",
+        "off": "Aus"
+      }
     }
   },
   "services": {
@@ -579,6 +587,16 @@
         "slot": {
           "name": "Platz",
           "description": "Nummer des Favoritenplatzes. Die Plätze lassen sich nicht vom Miniserver lesen."
+        }
+      }
+    },
+    "set_operating_mode": {
+      "name": "Betriebsart setzen",
+      "description": "Setzt die Betriebsart einer Intelligenten Raumregelung V2: automatisch Heizen und Kühlen, Heizen, Kühlen oder Aus.",
+      "fields": {
+        "mode": {
+          "name": "Betriebsart",
+          "description": "Betriebsart."
         }
       }
     }
