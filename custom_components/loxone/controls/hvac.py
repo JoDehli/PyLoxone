@@ -30,6 +30,7 @@ def _irc_v2(control: dict, ctx: SetupContext) -> list:
             **{
                 **control,
                 "hass": ctx.hass,
+                "ms_temp_unit": ctx.miniserver.temp_unit,
                 CONF_HVAC_AUTO_MODE: 0,
                 CONF_IRC_SETPOINT_MODE: options.get(CONF_IRC_SETPOINT_MODE, DEFAULT_IRC_SETPOINT_MODE),
                 CONF_IRC_OVERRIDE_HOURS: options.get(CONF_IRC_OVERRIDE_HOURS, DEFAULT_IRC_OVERRIDE_HOURS),
@@ -62,6 +63,8 @@ def _irc_v2_sensors(control: dict, ctx: SetupContext) -> list:
             uuid=states["comfortTemperature"],
             device_info=device_info,
             parent_uuid=irc["uuidAction"],
+            format_str=irc.get("details", {}).get("format"),
+            ms_temp_unit=ctx.miniserver.temp_unit,
         ))
 
     if "comfortTemperatureCool" in states:
@@ -70,6 +73,8 @@ def _irc_v2_sensors(control: dict, ctx: SetupContext) -> list:
             uuid=states["comfortTemperatureCool"],
             device_info=device_info,
             parent_uuid=irc["uuidAction"],
+            format_str=irc.get("details", {}).get("format"),
+            ms_temp_unit=ctx.miniserver.temp_unit,
         ))
     return entities
 
@@ -85,13 +90,13 @@ def _irc_v2_override(control: dict, ctx: SetupContext) -> list:
 def _irc_v1(control: dict, ctx: SetupContext) -> list:
     from ..climate import LoxoneRoomController
 
-    return [LoxoneRoomController(**{**control, "hass": ctx.hass, CONF_HVAC_AUTO_MODE: 0})]
+    return [LoxoneRoomController(**{**control, "hass": ctx.hass, "ms_temp_unit": ctx.miniserver.temp_unit, CONF_HVAC_AUTO_MODE: 0})]
 
 
 def _ac_control(control: dict, ctx: SetupContext) -> list:
     from ..climate import LoxoneAcControl
 
-    return [LoxoneAcControl(**{**control, "hass": ctx.hass})]
+    return [LoxoneAcControl(**{**control, "hass": ctx.hass, "ms_temp_unit": ctx.miniserver.temp_unit})]
 
 
 def _climate_controller(control: dict, ctx: SetupContext) -> list:

@@ -83,6 +83,11 @@ class MiniServer:
         return self.lox_config.get("msInfo", {}).get("msName", None)
 
     @property
+    def temp_unit(self) -> int | None:
+        """``msInfo.tempUnit``: 0 = °C, 1 = °F. ``None`` on older firmware."""
+        return self.lox_config.get("msInfo", {}).get("tempUnit", None)
+
+    @property
     def software_version(self):
         return ".".join([str(x) for x in self.lox_config.get("softwareVersion", "")])
 

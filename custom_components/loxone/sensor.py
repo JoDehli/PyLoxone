@@ -36,7 +36,7 @@ from homeassistant.const import Platform
 from .const import CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, THROTTLE_KEEP_ALIVE_TIME
 from .controls import SetupContext, build_control_entities
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
-                      get_or_create_device)
+                      get_or_create_device, temperature_unit_from_format)
 from .miniserver import get_miniserver_from_hass
 from custom_components.loxone import LoxoneEntity, miniserver
 
@@ -611,11 +611,20 @@ class LoxoneRoomControllerTemperatureSensor(SensorEntity):
     """Sensor for IRoomControllerV2 comfort temperature states."""
 
     _attr_device_class = SensorDeviceClass.TEMPERATURE
-    _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
-    def __init__(self, name: str, uuid: str, device_info: DeviceInfo, parent_uuid: str):
+    def __init__(
+        self,
+        name: str,
+        uuid: str,
+        device_info: DeviceInfo,
+        parent_uuid: str,
+        format_str: str | None = None,
+        ms_temp_unit: int | None = None,
+    ):
+        self._format = format_str
+        self._ms_temp_unit = ms_temp_unit
         self._attr_name = name
         self._uuid = uuid
         self._attr_unique_id = uuid
@@ -627,6 +636,13 @@ class LoxoneRoomControllerTemperatureSensor(SensorEntity):
         """Subscribe to Loxone events."""
         self.async_on_remove(
             self.hass.bus.async_listen(EVENT, self.event_handler)
+        )
+
+    @property
+    def native_unit_of_measurement(self) -> str:
+        """Same unit as the room controller: the Miniserver sends its own unit."""
+        return temperature_unit_from_format(
+            self._format, self._ms_temp_unit, self.hass
         )
 
     async def event_handler(self, e):
