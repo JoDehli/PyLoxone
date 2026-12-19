@@ -48,6 +48,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `InfoOnlyDigital` | `binary_sensor` | ✅ Supported | Shows `unknown` until the first value arrives. |
 | `InfoOnlyText` | `sensor` | ✅ Supported | Also text memory flags once "Use" is ticked in Loxone Config. |
 | `TextState` | `sensor` | ✅ Supported | Read-only. State is limited to 255 characters; the full text is in the `text` attribute. |
+| `Application`, `MsShortcut`, `SystemScheme` | `sensor` | ✅ Supported | Information from the structure file only; these types have no states. Text cells of a system scheme named "-" are called "*scheme name* *position*", belong to the scheme's device and are disabled by default. |
 | `Meter` | `sensor` | ✅ Supported | |
 | `PresenceDetector` | `binary_sensor` | ✅ Supported | |
 | `SmokeAlarm` | `binary_sensor` | ✅ Supported | Read-only; mute and confirm commands are not available. |

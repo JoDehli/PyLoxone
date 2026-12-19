@@ -9,6 +9,7 @@ from __future__ import annotations
 from homeassistant.const import Platform
 
 from .base import ControlDef, SetupContext
+from .info import text_entity
 
 
 def _info_only_analog(control: dict, ctx: SetupContext) -> list:
@@ -44,13 +45,13 @@ def _text_sensor(control: dict, ctx: SetupContext) -> list:
 def _info_only_text(control: dict, ctx: SetupContext) -> list:
     from ..sensor import LoxoneTextSensor
 
-    return [LoxoneTextSensor(**control)]
+    return [text_entity(LoxoneTextSensor, control, ctx)]
 
 
 def _text_state(control: dict, ctx: SetupContext) -> list:
     from ..sensor import LoxoneTextStateSensor
 
-    return [LoxoneTextStateSensor(**control)]
+    return [text_entity(LoxoneTextStateSensor, control, ctx)]
 
 
 def _text(control: dict, ctx: SetupContext) -> list:
