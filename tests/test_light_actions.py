@@ -435,8 +435,10 @@ def test_attributes_from_the_states():
         "u-col": ("AI14", "color"),
         "u-seq": ("AI14", "sequence"),
         "u-mcol": ("masterColor", "color"),
+        "u-mpos": ("masterValue", "position"),
     }
-    controller._values = {"AI2": {}, "AI13": {}, "AI14": {}, "masterColor": {}}
+    controller._values = {"AI2": {}, "AI13": {}, "AI14": {}, "masterColor": {}, "masterValue": {}}
+    controller._master_position_uuid = "u-mpos"
     controller._attr_extra_state_attributes = {}
     controller.type = "LightControllerV2"
     controller._sub_controls = {}
@@ -453,6 +455,7 @@ def test_attributes_from_the_states():
         "u-col": "hsv(313,86,100)",
         "u-seq": '{"colors":["hsv(0,100,100)"],"interval":30,"type":0}',
         "u-mcol": "temp(51,3691)",
+        "u-mpos": 50.0,
     }
     asyncio.run(controller.event_handler(SimpleNamespace(data=data)))
 
@@ -468,6 +471,7 @@ def test_attributes_from_the_states():
     assert by_key["AI14"]["color"] == "hsv(313,86,100)"
     assert by_key["AI14"]["sequence"]["interval"] == 30
     assert by_key["AI14"]["picker"] == "Lumitech"
+    assert attrs["master_brightness"] == {"position": 50.0}
     assert attrs["master_color"] == {
         "picker": "Rgb",
         "tw_min": 2200,
