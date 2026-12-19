@@ -6,7 +6,8 @@
 # `pytest-homeassistant-custom-component` pins Home Assistant (2026.10.4) and brings
 # in the full HA test harness: pytest, pytest-asyncio, pytest-cov, respx,
 # python-dotenv and the `enable_custom_integrations` fixture.
-# Run the suite with ``./scripts/test`` (e.g. ``./scripts/test -q``).
+# The dev container does not install this file; it runs the newest Home Assistant
+# from requirements-ha.txt. Run the suite with ``./scripts/test`` (e.g. ``./scripts/test -q``).
 #
 # Tests run in their own virtualenv (``.venv-test``, see scripts/test) and
 # NOT in ``.venv``: ``.venv`` doubles as the local Home Assistant runtime

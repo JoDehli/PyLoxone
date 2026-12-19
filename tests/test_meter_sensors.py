@@ -127,3 +127,15 @@ def test_meter_without_total_neg_state_creates_no_subsensor():
     entities = _subsensors_by_suffix(_setup_meter_entities(loxconfig))
 
     assert "Neg" not in entities
+
+
+def test_meter_without_details_block_does_not_break_setup():
+    """#614: a Meter without ``details`` must not fail the sensor platform."""
+    loxconfig = _meter_config()
+    del loxconfig["controls"]["meter-uuid"]["details"]
+
+    entities = _setup_meter_entities(loxconfig)
+
+    meters = [e for e in entities if isinstance(e, LoxoneMeterSensor)]
+    assert len(meters) == 4
+    assert all(e._format is None for e in meters)

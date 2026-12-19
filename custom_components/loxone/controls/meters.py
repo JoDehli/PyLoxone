@@ -40,8 +40,8 @@ def _meter(control: dict, ctx: SetupContext) -> list:
                 "room": sensor.get("room", ""),
                 "cat": sensor.get("cat", ""),
                 "name": f"{sensor['name']} {name_suffix}",
-                "details": {"format": sensor["details"].get(
-                    format_key, sensor["details"].get("totalFormat"))
+                "details": {"format": sensor.get("details", {}).get(
+                    format_key, sensor.get("details", {}).get("totalFormat"))
                 },
                 "async_add_devices": ctx.async_add_entities,
                 "config_entry": ctx.config_entry,
