@@ -120,14 +120,19 @@
           "generate_lightcontroller_subcontrols": "LightControllerV2-Subcontrols standardmäßig aktivieren",
           "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
           "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
-          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden"
+          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden",
+          "sensor_device_class_keywords": "Sensoren: zusätzliche Schlüsselwörter für die Geräteklasse"
         },
         "description": "PyLoxone Einstellungen editieren:",
         "title": "PyLoxone Einstellungen",
         "data_description": {
-          "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect."
+          "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect.",
+          "sensor_device_class_keywords": "Eine Regel pro Zeile oder durch Komma getrennt: Schlüsselwort=Geräteklasse, z. B. `feuchte=humidity` oder `druck=pressure`. Ein Sensor, dessen Name oder Kategorie das Schlüsselwort enthält, bekommt diese Geräteklasse, wenn seine Einheit passt."
         }
       }
+    },
+    "error": {
+      "invalid_sensor_keywords": "Ungültige Sensor-Regel. Format: Schlüsselwort=Geräteklasse mit einer Home-Assistant-Sensor-Geräteklasse, z. B. feuchte=humidity."
     }
   },
   "selector": {
