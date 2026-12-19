@@ -22,8 +22,8 @@ UNTIL_SECONDS = int((UNTIL.replace(tzinfo=None) - datetime(2009, 1, 1)).total_se
 def _rc(sent, operating=OperatingMode.AUTO_HEAT, active=ActiveMode.COMFORT, **states):
     rc = _room_controller_v2(sent, operating, active, **states)
     rc.entity_id = "climate.room"
-    rc._attr_min_temp = 5
-    rc._attr_max_temp = 40
+    # min_temp and max_temp come from the Miniserver's temperature unit (Celsius here).
+    rc.details = {"format": "%.1f°C"}
     return rc
 
 
