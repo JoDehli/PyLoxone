@@ -529,7 +529,9 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
                 else None
             ),
             "master_brightness": (
-                self._circuit_values("masterValue") if self._master_position_uuid else None
+                self._circuit_values(self._master_value_uuid.rsplit("/", 1)[-1])
+                if self._master_position_uuid and self._master_value_uuid
+                else None
             ),
             "daylight_config": self._daylight_config,
             "presence": self._presence,
