@@ -61,6 +61,7 @@ Completion: `_authenticated_event.set()`, token-change callback, `jdev/sps/enabl
 - **Receive loop**: parses the binary Loxone protocol (8-byte header + body, chunking/estimated length), dispatches to `_websocket_event()` and the HA callback.
 - **Keepalive**: every 30 s (`KEEP_ALIVE_PERIOD`) `keepalive`; watchdog after 90 s without an incoming frame.
 - **Token refresh**: after auth, wait ~50 % of the remaining lifetime, then `async_refresh_token`; escalate after 10 failed attempts.
+- **Placeholder tables (#613)**: about a minute after a Miniserver restart, while its program starts, the Miniserver sends value tables (type 2) in which every state is `0.0`, text states included. The integration remembers every UUID that has arrived as text. A table that holds such a UUID as a non-text value and consists only of `0.0` is dropped (warning in the log); the entities keep their last real value. A real all-zero table has no text UUID and passes. The first table of a burst is only caught if it contains a text UUID.
 - **Reconnect task**: on a reconnect event, `LoxoneTokenError` is raised.
 - **Secured commands**: stash in `_secured_queue`, `jdev/sys/getvisusalt/{user}`, then send the HMAC command.
 

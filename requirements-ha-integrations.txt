@@ -5,26 +5,26 @@
 # not loaded, so their packages are not listed here.
 #
 # Pins are copied from the `requirements` lists in
-# homeassistant/components/<domain>/manifest.json for homeassistant==2026.10.4
-# (see requirements-dev.txt). Update them together with that pin.
+# homeassistant/components/<domain>/manifest.json for homeassistant==2026.12.2
+# (see requirements-ha.txt). Update them together with that pin.
 
 # frontend
-home-assistant-frontend==20260930.5
+home-assistant-frontend==20261125.5
 # ffmpeg
 ha-ffmpeg==3.2.2
 # camera / stream
 PyTurboJPEG==1.8.3
-av==19.0.0
+av==19.0.2
 numpy==2.3.2
 # conversation
 gazetteer-matcher==1.1.0
-hassil==3.12.1
-home-assistant-intents==2026.10.6
+hassil==3.13.1
+home-assistant-intents==2026.12.1
 # go2rtc (module only; the go2rtc binary itself still needs Docker)
 go2rtc-client==0.4.0
 # radio_frequency / infrared
 rf-protocols==4.3.0
-infrared-protocols==10.1.0
+infrared-protocols==10.9.0
 # tts
 mutagen==1.48.1
 # google_translate
@@ -32,3 +32,5 @@ gTTS==2.5.4
 # assist_pipeline
 pymicro-vad==1.0.1
 pyspeex-noise==1.0.2
+# hassio (assist_pipeline depends on voice_support, which imports it)
+aiohasupervisor==0.11.0

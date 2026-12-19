@@ -10,8 +10,13 @@ cd "$(dirname "$0")/.."
 sudo apt-get update
 sudo apt-get install -y ffmpeg libturbojpeg0 libpcap-dev
 
-# requirements-dev.txt provides the `hass` command (Home Assistant) used below.
-python3 -m pip install --requirement requirements.txt --requirement requirements-dev.txt
+# requirements-ha.txt provides the `hass` command (newest Home Assistant) used
+# below. requirements-dev.txt is not installed here: its test package pins an
+# older Home Assistant and the tests run in their own virtualenv (scripts/test).
+python3 -m pip install --requirement requirements.txt --requirement requirements-ha.txt
+
+# ruff, in the version CI enforces (kept in requirements-dev.txt).
+python3 -m pip install "$(grep -E '^ruff==' requirements-dev.txt)"
 
 # Requirements of the Home Assistant integrations that default_config loads.
 python3 -m pip install --requirement requirements-ha-integrations.txt
