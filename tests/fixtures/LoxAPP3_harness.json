@@ -1346,6 +1346,54 @@
       "defaultRating": 0,
       "isFavorite": false,
       "isSecured": false
+    },
+    "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f01": {
+      "name": "Heating Schedule",
+      "type": "Daytimer",
+      "uuidAction": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f01",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {
+        "analog": true,
+        "format": "%.1f°C"
+      },
+      "states": {
+        "modeList": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f02",
+        "mode": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f03",
+        "override": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f04",
+        "value": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f05",
+        "entriesAndDefaultValue": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f06",
+        "resetActive": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f07",
+        "needsActivation": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f08"
+      }
+    },
+    "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f09": {
+      "name": "Light Schedule",
+      "type": "Daytimer",
+      "uuidAction": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f09",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {
+        "analog": false,
+        "text": {
+          "on": "Lights on",
+          "off": "Lights off"
+        }
+      },
+      "states": {
+        "modeList": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f0a",
+        "mode": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f0b",
+        "override": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f0c",
+        "value": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f0d",
+        "entriesAndDefaultValue": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f0e",
+        "resetActive": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f0f"
+      }
     }
   }
 }

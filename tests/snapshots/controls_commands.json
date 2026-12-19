@@ -377,6 +377,32 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "Daytimer",
+      "friendly_name": "Heating Schedule Activate",
+      "icon": "mdi:play-circle-outline",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f01"
+    },
+    "entity_id": "button.parlour_heating_schedule_activate",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_heating_schedule_activate",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f01",
+        "pulse",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
       "active_mode": null,
       "active_state": "ActiveState(mode=<ActiveMode.OFF: 4>, value=0)",
       "category": "Comfort",
@@ -2069,6 +2095,55 @@
   {
     "entity_id": "sensor.kitchen_kitchen_ventilation_humidity",
     "skipped": "unavailable after feeding"
+  },
+  {
+    "attributes": {
+      "analog": true,
+      "category": "Comfort",
+      "device_type": "Daytimer",
+      "friendly_name": "Heating Schedule",
+      "icon": "mdi:calendar-clock",
+      "mode": "Monday",
+      "mode_id": 3,
+      "needs_activation": null,
+      "override_active": false,
+      "override_remaining": 0.0,
+      "platform": "loxone",
+      "reset_active": null,
+      "room": "Parlour",
+      "supported_features": 1,
+      "unit_of_measurement": "\u00b0C",
+      "uuid": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f01"
+    },
+    "entity_id": "sensor.parlour_heating_schedule",
+    "state": "1.0"
+  },
+  {
+    "attributes": {
+      "analog": false,
+      "category": "Comfort",
+      "device_class": "enum",
+      "device_type": "Daytimer",
+      "friendly_name": "Light Schedule",
+      "icon": "mdi:calendar-clock",
+      "mode": "Monday",
+      "mode_id": 3,
+      "needs_activation": null,
+      "options": [
+        "off",
+        "on"
+      ],
+      "override_active": false,
+      "override_remaining": 0.0,
+      "platform": "loxone",
+      "reset_active": null,
+      "room": "Parlour",
+      "supported_features": 1,
+      "uuid": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f09",
+      "value_text": "Lights on"
+    },
+    "entity_id": "sensor.parlour_light_schedule",
+    "state": "on"
   },
   {
     "attributes": {
