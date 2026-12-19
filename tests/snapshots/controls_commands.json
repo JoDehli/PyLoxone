@@ -393,8 +393,8 @@
         "heat_cool"
       ],
       "is_overridden": false,
-      "max_temp": 40,
-      "min_temp": 5,
+      "max_temp": 40.0,
+      "min_temp": 5.0,
       "op_mode": "OperatingMode.OFF",
       "operating_mode": null,
       "override_until": null,
