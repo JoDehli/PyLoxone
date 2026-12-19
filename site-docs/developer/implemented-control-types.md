@@ -74,6 +74,12 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Intercom` | `controls/intercoms.py` → `switch.py` | partial | V1 sub-controls as switches only. The doorbell (`bell` state) and `answer` are not visible; `securedDetails` unused |
 | `IntercomV2` (Gen 2) | `controls/intercom_v2.py` → `intercom/` → `binary_sensor.py`, `switch.py`, `button`, `sensor` | partial | No camera or two-way audio. Intercoms of a trust member and custom devices are skipped. Secured Intercoms and outputs get no entities. The output buttons send `pulse`, which is not documented for Intercom subcontrols, and are untested on hardware |
 
+## Timers
+
+| Control type | File | Status | Open gaps |
+|---|---|---|---|
+| `Daytimer` | `controls/daytimer.py` → `sensor`, `button` | partial | Override services `loxone.daytimer_start_override` / `loxone.daytimer_stop_override` are registered in `sensor.py`. `entriesAndDefaultValue` (the schedule) and the commands `default` and `set` are not used. Commands not verified on hardware |
+
 ## Not implemented
 
 `AlarmChain`, `AlarmClock`, `LightController`.

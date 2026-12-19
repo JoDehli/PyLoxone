@@ -78,6 +78,10 @@ SERVICE_QUICK_SHADE = "quick_shade"
 SERVICE_WINDOW_SLIGHTLY_OPEN = "window_slightly_open"
 SERVICE_REFRESH_TOKEN = "refresh_token"
 SERVICE_SET_TEMPORARY_TEMPERATURE = "set_temporary_temperature"
+SERVICE_DAYTIMER_START_OVERRIDE = "daytimer_start_override"
+SERVICE_DAYTIMER_STOP_OVERRIDE = "daytimer_stop_override"
+# Sensor feature bit: only daytimers get the two override services.
+SUPPORT_DAYTIMER_OVERRIDE = 1
 
 CONF_HVAC_AUTO_MODE = "hvac_auto_mode"
 

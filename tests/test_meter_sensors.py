@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 from custom_components.loxone import sensor as sensor_module
 from custom_components.loxone.sensor import LoxoneMeterSensor
@@ -61,6 +62,9 @@ def _setup_meter_entities(loxconfig: dict) -> list:
 
     original = sensor_module.get_miniserver_from_hass
     sensor_module.get_miniserver_from_hass = fake_miniserver
+    # Outside a real platform setup there is no current platform to register services on.
+    original_platform = sensor_module.entity_platform
+    sensor_module.entity_platform = SimpleNamespace(async_get_current_platform=Mock())
     try:
         asyncio.run(sensor_module.async_setup_entry(
             hass=hass, config_entry=SimpleNamespace(),
@@ -68,6 +72,7 @@ def _setup_meter_entities(loxconfig: dict) -> list:
         ))
     finally:
         sensor_module.get_miniserver_from_hass = original
+        sensor_module.entity_platform = original_platform
     return created
 
 

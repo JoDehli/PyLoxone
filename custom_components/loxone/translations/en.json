@@ -246,6 +246,24 @@
           "description": "How long the temperature is held (at least one minute, at most 24 hours). Defaults to the integration option \"Room controller: manual override length in hours\"."
         }
       }
+    },
+    "daytimer_start_override": {
+      "name": "Daytimer start override",
+      "description": "Override the output of a Loxone Daytimer for a while.",
+      "fields": {
+        "value": {
+          "name": "Value",
+          "description": "Output value during the override (0 or 1 for a digital Daytimer)."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "How long the override lasts."
+        }
+      }
+    },
+    "daytimer_stop_override": {
+      "name": "Daytimer stop override",
+      "description": "Stop a running override of a Loxone Daytimer."
     }
   },
   "issues": {

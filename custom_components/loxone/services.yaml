@@ -147,3 +147,30 @@ set_temporary_temperature:
       example: "01:30:00"
       selector:
         duration:
+
+daytimer_start_override:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    value:
+      required: true
+      example: 21.5
+      selector:
+        number:
+          min: -100000
+          max: 100000
+          step: any
+          mode: box
+    duration:
+      required: true
+      example: "01:30:00"
+      selector:
+        duration:
+
+daytimer_stop_override:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor

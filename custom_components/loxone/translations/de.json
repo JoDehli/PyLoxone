@@ -236,6 +236,24 @@
           "description": "Wie lange die Temperatur gehalten wird (mindestens eine Minute, höchstens 24 Stunden). Standard ist die Integrationsoption „Raumregler: Dauer der manuellen Übersteuerung in Stunden“."
         }
       }
+    },
+    "daytimer_start_override": {
+      "name": "Schaltuhr übersteuern",
+      "description": "Den Ausgang einer Loxone Schaltuhr für eine bestimmte Zeit übersteuern.",
+      "fields": {
+        "value": {
+          "name": "Wert",
+          "description": "Ausgangswert während der Übersteuerung (0 oder 1 bei einer digitalen Schaltuhr)."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Übersteuerung dauert."
+        }
+      }
+    },
+    "daytimer_stop_override": {
+      "name": "Übersteuerung der Schaltuhr beenden",
+      "description": "Eine laufende Übersteuerung einer Loxone Schaltuhr beenden."
     }
   },
   "issues": {

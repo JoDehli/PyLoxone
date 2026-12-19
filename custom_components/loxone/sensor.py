@@ -8,6 +8,7 @@ https://github.com/JoDehli/PyLoxone
 import json
 import logging
 import re
+from datetime import timedelta
 from functools import cached_property
 from typing import Any
 
@@ -25,7 +26,7 @@ from homeassistant.const import (CONF_DEVICE_CLASS, CONF_NAME,
                                  UnitOfSpeed, UnitOfTemperature, UnitOfVolume,
                                  UnitOfVolumeFlowRate, EntityCategory)
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import issue_registry as ir, entity_registry as er
+from homeassistant.helpers import entity_platform, issue_registry as ir, entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -33,7 +34,7 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 from homeassistant.util import dt as dt_util
 
 from homeassistant.const import Platform
-from .const import CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, THROTTLE_KEEP_ALIVE_TIME
+from .const import CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, SERVICE_DAYTIMER_START_OVERRIDE, SERVICE_DAYTIMER_STOP_OVERRIDE, SUPPORT_DAYTIMER_OVERRIDE, THROTTLE_KEEP_ALIVE_TIME
 from .controls import SetupContext, build_control_entities
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
                       get_or_create_device, temperature_unit_from_format)
@@ -277,6 +278,25 @@ async def async_setup_entry(
         )
     )
     async_add_entities(entities, update_before_add=True)
+
+    # Only Daytimer sensors advertise SUPPORT_DAYTIMER_OVERRIDE, so the
+    # services reject other sensors instead of failing on a missing method.
+    platform = entity_platform.async_get_current_platform()
+    platform.async_register_entity_service(
+        SERVICE_DAYTIMER_START_OVERRIDE,
+        {
+            vol.Required("value"): vol.Coerce(float),
+            vol.Required("duration"): vol.All(cv.time_period, vol.Range(min=timedelta(seconds=1))),
+        },
+        "async_start_override",
+        [SUPPORT_DAYTIMER_OVERRIDE],
+    )
+    platform.async_register_entity_service(
+        SERVICE_DAYTIMER_STOP_OVERRIDE,
+        {},
+        "async_stop_override",
+        [SUPPORT_DAYTIMER_OVERRIDE],
+    )
 
 
 class LoxoneCustomSensor(LoxoneEntity, SensorEntity):
