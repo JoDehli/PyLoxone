@@ -329,7 +329,7 @@ def test_colour_sequence_puts_the_interval_first():
 @pytest.mark.parametrize(
     "data",
     [
-        {"circuit": "x", "interval": 29, "colors": ["hsv(1,1,1)", "hsv(2,2,2)"]},
+        {"circuit": "x", "interval": 0, "colors": ["hsv(1,1,1)", "hsv(2,2,2)"]},
         {"circuit": "x", "interval": 3601, "colors": ["hsv(1,1,1)", "hsv(2,2,2)"]},
         {"circuit": "x", "interval": 60, "colors": ["hsv(1,1,1)"]},
         {"circuit": "x", "interval": 60, "colors": ["hsv(1,1,1)", "red/../x"]},

@@ -61,8 +61,8 @@ OFF_MOOD_ID = 778
 
 # Brightness (0-100) and the Kelvin of a ``temp(...)`` colour.
 _COLOR_RE = re.compile(r"^(hsv\(\d{1,3},\d{1,3},\d{1,3}\)|temp\(\d{1,3},\d{4,5}\))$")
-# The slider of the web interface starts at 30 s; the Structure File says 60-3600.
-MIN_SEQUENCE_INTERVAL = 30
+# Home Assistant users change colours as fast as every second; the web interface slider starts at 30 s.
+MIN_SEQUENCE_INTERVAL = 1
 MAX_SEQUENCE_INTERVAL = 3600
 MAX_SEQUENCE_COLORS = 20
 MASTER_COLOR = "masterColor"
