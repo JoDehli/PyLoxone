@@ -133,6 +133,159 @@
     }
   },
   "controls": {
+    "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6001": {
+      "name": "Camera App",
+      "type": "Application",
+      "uuidAction": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6001",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {
+        "url": "https://camera.local",
+        "image": "img.png",
+        "iconColor": "#FF0000"
+      }
+    },
+    "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6002": {
+      "name": "Garage Miniserver",
+      "type": "MsShortcut",
+      "uuidAction": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6002",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {
+        "trust": false,
+        "serialNr": "504F11223344",
+        "localUrl": "192.168.1.20",
+        "remoteUrl": "dns.example"
+      }
+    },
+    "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6003": {
+      "name": "Trust Miniserver",
+      "type": "MsShortcut",
+      "uuidAction": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6003",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {
+        "trust": true,
+        "serialNr": "504F99887766"
+      }
+    },
+    "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6004": {
+      "name": "Parking Reservations",
+      "type": "SystemScheme",
+      "uuidAction": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6004",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {
+        "imagePath": "scheme.png",
+        "imageVersion": 3,
+        "mainControl": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6005",
+        "controlReferences": [
+          {
+            "uuidAction": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6005",
+            "pos": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          {
+            "uuidAction": "not-visible-uuid",
+            "pos": {
+              "x": 1,
+              "y": 0
+            }
+          },
+          {
+            "uuidAction": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6006",
+            "pos": {
+              "x": 2,
+              "y": 0
+            }
+          },
+          {
+            "uuidAction": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6007",
+            "pos": {
+              "x": 3,
+              "y": 0
+            }
+          }
+        ]
+      }
+    },
+    "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6005": {
+      "name": "Free Places",
+      "type": "InfoOnlyText",
+      "uuidAction": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6005",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {
+        "format": "%s"
+      },
+      "states": {
+        "text": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6105"
+      }
+    },
+    "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6006": {
+      "name": "-",
+      "type": "InfoOnlyText",
+      "uuidAction": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6006",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {
+        "format": "%s"
+      },
+      "states": {
+        "text": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6106"
+      }
+    },
+    "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6007": {
+      "name": " - ",
+      "type": "TextState",
+      "uuidAction": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6007",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {},
+      "states": {
+        "textAndIcon": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6107",
+        "iconAndColor": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6207"
+      }
+    },
+    "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6008": {
+      "name": "-",
+      "type": "InfoOnlyText",
+      "uuidAction": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6008",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {
+        "format": "%s"
+      },
+      "states": {
+        "text": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6108"
+      }
+    },
     "5e1ec706-0001-4a7b-9c3d-1a2b3c4d5eb1": {
       "name": "Climate Controller US",
       "type": "ClimateControllerUS",
