@@ -52,6 +52,7 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
     _daylight_config = None
     _presence = None
     _circuits = ()
+    _pickers = None
     _value_state_uuids = None
     _values = None
 
@@ -93,6 +94,8 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
         self._sub_controls = OrderedDict({})
         circuits = []
         self._circuits = []
+        # key ("AI14" or "masterColor") -> colour picker of the controller
+        self._pickers = {}
         # state uuid -> (key, kind); key is "AI2", "masterValue", ...
         self._value_state_uuids = {}
         self._values = {}
@@ -107,6 +110,15 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
                 state_uuid = (control.get("states") or {}).get(kind)
                 if state_uuid:
                     self._value_state_uuids[state_uuid] = (key, kind)
+            details = control.get("details") or {}
+            if control["type"] == "ColorPickerV2":
+                self._pickers[key] = {
+                    "uuid": uuid,
+                    "name": control["name"],
+                    "picker": details.get("pickerType"),
+                    "tw_min": int(details.get("TWMin") or 2700),
+                    "tw_max": int(details.get("TWMax") or 6500),
+                }
             if key not in MASTER_KEYS:
                 self._circuits.append(
                     {
@@ -114,7 +126,15 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
                         "uuid": uuid,
                         "name": control["name"],
                         "type": control["type"],
-                        "picker": (control.get("details") or {}).get("pickerType"),
+                        **(
+                            {
+                                "picker": details.get("pickerType"),
+                                "tw_min": self._pickers[key]["tw_min"],
+                                "tw_max": self._pickers[key]["tw_max"],
+                            }
+                            if key in self._pickers
+                            else {"picker": None}
+                        ),
                     }
                 )
             if "masterValue" in uuid and control.get("type") in DIMMER_TYPES:
@@ -492,21 +512,25 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
                     "name": self.circuit_name(circuit),
                     "type": circuit["type"],
                     "picker": circuit["picker"],
+                    "tw_min": circuit.get("tw_min"),
+                    "tw_max": circuit.get("tw_max"),
                     **self._circuit_values(circuit["key"]),
                 }
                 for circuit in self._circuits
             ],
             "master_color": (
-                self._circuit_values("masterColor") if self._has_master_color() else None
+                {
+                    "picker": self._pickers["masterColor"]["picker"],
+                    "tw_min": self._pickers["masterColor"]["tw_min"],
+                    "tw_max": self._pickers["masterColor"]["tw_max"],
+                    **self._circuit_values("masterColor"),
+                }
+                if "masterColor" in (self._pickers or {})
+                else None
             ),
             "daylight_config": self._daylight_config,
             "presence": self._presence,
         }
-
-    def _has_master_color(self) -> bool:
-        return any(
-            key == "masterColor" for key, _ in (self._value_state_uuids or {}).values()
-        )
 
     @cached_property
     def icon(self):
