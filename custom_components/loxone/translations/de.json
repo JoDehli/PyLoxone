@@ -319,6 +319,160 @@
           "description": "Neuer Wert. Bei Eco ist es die Abweichung von der Komforttemperatur, mindestens 0,5."
         }
       }
+    },
+    "select_mood": {
+      "name": "Stimmung wählen",
+      "description": "Aktiviert eine Stimmung einer Lichtsteuerung V2 und deaktiviert die anderen.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        }
+      }
+    },
+    "add_mood": {
+      "name": "Stimmung dazuschalten",
+      "description": "Mischt eine Stimmung zu den aktiven Stimmungen einer Lichtsteuerung V2.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        }
+      }
+    },
+    "remove_mood": {
+      "name": "Stimmung entfernen",
+      "description": "Nimmt eine Stimmung aus den aktiven Stimmungen; die anderen bleiben.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        }
+      }
+    },
+    "create_mood": {
+      "name": "Stimmung anlegen",
+      "description": "Speichert den aktuellen Zustand der Lichtkreise als neue Stimmung. Die neue Stimmung findet man danach über ihren Namen.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Name der neuen Stimmung."
+        }
+      }
+    },
+    "save_mood": {
+      "name": "Stimmung speichern",
+      "description": "Überschreibt eine Stimmung mit dem aktuellen Zustand der Lichtkreise.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        }
+      }
+    },
+    "rename_mood": {
+      "name": "Stimmung umbenennen",
+      "description": "Benennt eine Stimmung um. Noch nicht an einem Miniserver geprüft.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Neuer Name."
+        }
+      }
+    },
+    "delete_mood": {
+      "name": "Stimmung löschen",
+      "description": "Löscht eine Stimmung. Statische Stimmungen lassen sich nicht löschen.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        }
+      }
+    },
+    "move_mood": {
+      "name": "Stimmung verschieben",
+      "description": "Verschiebt eine Stimmung an eine Position der Stimmungsliste.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        },
+        "position": {
+          "name": "Position",
+          "description": "Neue Position, gezählt ab 0."
+        }
+      }
+    },
+    "set_next_mood": {
+      "name": "Für nächste Stimmung verwenden",
+      "description": "Legt fest, ob \"Nächste Stimmung\" diese Stimmung durchläuft.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        },
+        "enabled": {
+          "name": "Aktiv",
+          "description": "Ob die Stimmung verwendet wird."
+        }
+      }
+    },
+    "next_mood": {
+      "name": "Nächste Stimmung",
+      "description": "Wechselt zur nächsten Stimmung. Noch nicht an einem Miniserver geprüft.",
+      "fields": {}
+    },
+    "previous_mood": {
+      "name": "Vorherige Stimmung",
+      "description": "Wechselt zur vorherigen Stimmung. Noch nicht an einem Miniserver geprüft.",
+      "fields": {}
+    },
+    "rename_circuit": {
+      "name": "Lichtkreis umbenennen",
+      "description": "Benennt einen Lichtkreis einer Lichtsteuerung V2 um.",
+      "fields": {
+        "circuit": {
+          "name": "Lichtkreis",
+          "description": "Schlüssel des Lichtkreises, zum Beispiel AI2 (siehe Attribut \"circuits\")."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Neuer Name."
+        }
+      }
+    },
+    "set_circuit": {
+      "name": "Lichtkreis setzen",
+      "description": "Schaltet einen Lichtkreis ein oder aus, oder setzt einen Dimmer auf eine Helligkeit.",
+      "fields": {
+        "circuit": {
+          "name": "Lichtkreis",
+          "description": "Schlüssel des Lichtkreises, zum Beispiel AI2."
+        },
+        "on": {
+          "name": "Ein",
+          "description": "Ein- oder ausschalten (ein Dimmer lässt sich so nur ausschalten)."
+        },
+        "brightness": {
+          "name": "Helligkeit",
+          "description": "Helligkeit eines Dimmers in Prozent."
+        }
+      }
+    },
+    "set_master_brightness": {
+      "name": "Master-Helligkeit setzen",
+      "description": "Setzt die Master-Helligkeit einer Lichtsteuerung V2.",
+      "fields": {
+        "brightness": {
+          "name": "Helligkeit",
+          "description": "Helligkeit in Prozent."
+        }
+      }
     }
   },
   "issues": {
