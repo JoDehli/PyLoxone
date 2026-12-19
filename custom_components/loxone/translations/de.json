@@ -136,6 +136,31 @@
         "comfort_offset": "Anpassung der Komforttemperatur (bis zum Ende der Komfortzeit)",
         "manual_override": "Manuelle Übersteuerung (fester Sollwert)"
       }
+    },
+    "irc_temperature_mode": {
+      "options": {
+        "comfort": "Komfort",
+        "eco": "Eco",
+        "building_protection": "Gebäudeschutz"
+      }
+    },
+    "irc_temperature_setting": {
+      "options": {
+        "comfort_heating": "Komfort Heizen",
+        "comfort_cooling": "Komfort Kühlen",
+        "eco_heating_offset": "Eco Heizen (Abweichung)",
+        "eco_cooling_offset": "Eco Kühlen (Abweichung)",
+        "frost_protection": "Frostschutz",
+        "heat_protection": "Hitzeschutz"
+      }
+    },
+    "irc_operating_mode": {
+      "options": {
+        "auto": "Auto",
+        "heating": "Heizen",
+        "cooling": "Kühlen",
+        "off": "Aus"
+      }
     }
   },
   "services": {
@@ -234,6 +259,344 @@
         "duration": {
           "name": "Dauer",
           "description": "Wie lange die Temperatur gehalten wird (mindestens eine Minute, höchstens 24 Stunden). Standard ist die Integrationsoption „Raumregler: Dauer der manuellen Übersteuerung in Stunden“."
+        }
+      }
+    },
+    "set_temperature_mode": {
+      "name": "Temperaturmodus setzen",
+      "description": "Startet Komfort, Eco oder Gebäudeschutz einer Intelligenten Raumregelung V2 bis zur angegebenen Zeit. Funktioniert nur in einer automatischen Betriebsart.",
+      "fields": {
+        "mode": {
+          "name": "Modus",
+          "description": "Temperaturmodus, der gestartet wird."
+        },
+        "until": {
+          "name": "Bis",
+          "description": "Wann der Modus endet. Danach kehrt der Miniserver zum Zeitplan zurück."
+        }
+      }
+    },
+    "set_override_end": {
+      "name": "Endzeit ändern",
+      "description": "Gibt der laufenden Übersteuerung einer Intelligenten Raumregelung V2 eine neue Endzeit.",
+      "fields": {
+        "until": {
+          "name": "Bis",
+          "description": "Neues Ende der Übersteuerung."
+        }
+      }
+    },
+    "set_fixed_setpoint": {
+      "name": "Fixen Sollwert setzen",
+      "description": "Hält eine Intelligente Raumregelung V2 bis zur angegebenen Zeit auf einer festen Temperatur, ohne Endzeit unbegrenzt (dabei wird in die manuelle Betriebsart gewechselt).",
+      "fields": {
+        "temperature": {
+          "name": "Temperatur",
+          "description": "Feste Solltemperatur."
+        },
+        "until": {
+          "name": "Bis",
+          "description": "Wann der Sollwert endet. Leer lassen für unbegrenzt."
+        }
+      }
+    },
+    "return_to_schedule": {
+      "name": "Zurück zum Zeitplan",
+      "description": "Beendet die laufende Übersteuerung einer Intelligenten Raumregelung V2 oder verlässt die manuelle Betriebsart."
+    },
+    "step_temperature": {
+      "name": "Temperatur um einen Schritt ändern",
+      "description": "Erhöht oder senkt die Solltemperatur einer Intelligenten Raumregelung V2 um einen Schritt, wie die Tasten − und + der Loxone-App.",
+      "fields": {
+        "step": {
+          "name": "Schritt",
+          "description": "Positiv zum Erhöhen, negativ zum Senken."
+        }
+      }
+    },
+    "set_temperature_setting": {
+      "name": "Gespeicherte Temperatur setzen",
+      "description": "Ändert eine der gespeicherten Temperaturen einer Intelligenten Raumregelung V2.",
+      "fields": {
+        "setting": {
+          "name": "Einstellung",
+          "description": "Welche Temperatur geändert wird."
+        },
+        "value": {
+          "name": "Wert",
+          "description": "Neuer Wert. Bei Eco ist es die Abweichung von der Komforttemperatur, mindestens 0,5."
+        }
+      }
+    },
+    "select_mood": {
+      "name": "Stimmung wählen",
+      "description": "Aktiviert eine Stimmung einer Lichtsteuerung V2 und deaktiviert die anderen.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        }
+      }
+    },
+    "add_mood": {
+      "name": "Stimmung dazuschalten",
+      "description": "Mischt eine Stimmung zu den aktiven Stimmungen einer Lichtsteuerung V2.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        }
+      }
+    },
+    "remove_mood": {
+      "name": "Stimmung entfernen",
+      "description": "Nimmt eine Stimmung aus den aktiven Stimmungen; die anderen bleiben.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        }
+      }
+    },
+    "create_mood": {
+      "name": "Stimmung anlegen",
+      "description": "Speichert den aktuellen Zustand der Lichtkreise als neue Stimmung. Die neue Stimmung findet man danach über ihren Namen.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Name der neuen Stimmung."
+        }
+      }
+    },
+    "save_mood": {
+      "name": "Stimmung speichern",
+      "description": "Überschreibt eine Stimmung mit dem aktuellen Zustand der Lichtkreise.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        }
+      }
+    },
+    "rename_mood": {
+      "name": "Stimmung umbenennen",
+      "description": "Benennt eine Stimmung um. Noch nicht an einem Miniserver geprüft.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Neuer Name."
+        }
+      }
+    },
+    "delete_mood": {
+      "name": "Stimmung löschen",
+      "description": "Löscht eine Stimmung. Statische Stimmungen lassen sich nicht löschen.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        }
+      }
+    },
+    "move_mood": {
+      "name": "Stimmung verschieben",
+      "description": "Verschiebt eine Stimmung an eine Position der Stimmungsliste.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        },
+        "position": {
+          "name": "Position",
+          "description": "Neue Position, gezählt ab 0."
+        }
+      }
+    },
+    "set_next_mood": {
+      "name": "Für nächste Stimmung verwenden",
+      "description": "Legt fest, ob \"Nächste Stimmung\" diese Stimmung durchläuft.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        },
+        "enabled": {
+          "name": "Aktiv",
+          "description": "Ob die Stimmung verwendet wird."
+        }
+      }
+    },
+    "next_mood": {
+      "name": "Nächste Stimmung",
+      "description": "Wechselt zur nächsten Stimmung. Noch nicht an einem Miniserver geprüft.",
+      "fields": {}
+    },
+    "previous_mood": {
+      "name": "Vorherige Stimmung",
+      "description": "Wechselt zur vorherigen Stimmung. Noch nicht an einem Miniserver geprüft.",
+      "fields": {}
+    },
+    "rename_circuit": {
+      "name": "Lichtkreis umbenennen",
+      "description": "Benennt einen Lichtkreis einer Lichtsteuerung V2 um.",
+      "fields": {
+        "circuit": {
+          "name": "Lichtkreis",
+          "description": "Schlüssel des Lichtkreises, zum Beispiel AI2 (siehe Attribut \"circuits\")."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Neuer Name."
+        }
+      }
+    },
+    "set_circuit": {
+      "name": "Lichtkreis setzen",
+      "description": "Schaltet einen Lichtkreis ein oder aus, oder setzt einen Dimmer auf eine Helligkeit.",
+      "fields": {
+        "circuit": {
+          "name": "Lichtkreis",
+          "description": "Schlüssel des Lichtkreises, zum Beispiel AI2."
+        },
+        "on": {
+          "name": "Ein",
+          "description": "Ein- oder ausschalten (ein Dimmer lässt sich so nur ausschalten)."
+        },
+        "brightness": {
+          "name": "Helligkeit",
+          "description": "Helligkeit eines Dimmers in Prozent."
+        }
+      }
+    },
+    "set_master_brightness": {
+      "name": "Master-Helligkeit setzen",
+      "description": "Setzt die Master-Helligkeit einer Lichtsteuerung V2.",
+      "fields": {
+        "brightness": {
+          "name": "Helligkeit",
+          "description": "Helligkeit in Prozent."
+        }
+      }
+    },
+    "set_color": {
+      "name": "Farbe setzen",
+      "description": "Setzt eine Farbe (Farbton und Sättigung) oder einen Weißton (Kelvin) eines Farbkreises oder der Master-Farbe.",
+      "fields": {
+        "circuit": {
+          "name": "Lichtkreis",
+          "description": "Schlüssel eines Farbkreises, zum Beispiel AI14, oder masterColor für die Master-Farbe."
+        },
+        "hue": {
+          "name": "Farbton",
+          "description": "Farbton in Grad (0-360). Braucht die Sättigung."
+        },
+        "saturation": {
+          "name": "Sättigung",
+          "description": "Sättigung in Prozent."
+        },
+        "color_temp_kelvin": {
+          "name": "Weißton",
+          "description": "Weißton in Kelvin statt einer Farbe."
+        },
+        "brightness": {
+          "name": "Helligkeit",
+          "description": "Helligkeit in Prozent."
+        }
+      }
+    },
+    "start_daylight": {
+      "name": "Tageslichtsteuerung starten",
+      "description": "Lässt den Weißton dem Tageslicht folgen. Zum Beenden eine Farbe oder einen Weißton setzen.",
+      "fields": {
+        "circuit": {
+          "name": "Lichtkreis",
+          "description": "Schlüssel eines Farbkreises, zum Beispiel AI14, oder masterColor für die Master-Farbe."
+        },
+        "brightness": {
+          "name": "Helligkeit",
+          "description": "Helligkeit in Prozent."
+        }
+      }
+    },
+    "set_daylight_config": {
+      "name": "Tageslicht-Zeiten setzen",
+      "description": "Legt fest, wann die Tageslichtsteuerung läuft: von Sonnenaufgang bis Sonnenuntergang oder zwischen zwei Uhrzeiten.",
+      "fields": {
+        "mode": {
+          "name": "Modus",
+          "description": "Sonnenauf- bis Sonnenuntergang oder eigene Zeiten."
+        },
+        "from_minutes": {
+          "name": "Von",
+          "description": "Beginn in Minuten seit Mitternacht. Weggelassen bleibt der Wert."
+        },
+        "until_minutes": {
+          "name": "Bis",
+          "description": "Ende in Minuten seit Mitternacht. Weggelassen bleibt der Wert."
+        }
+      }
+    },
+    "set_color_sequence": {
+      "name": "Farbwechsler setzen",
+      "description": "Lässt einen Farbkreis oder die Master-Farbe durch Farben wechseln.",
+      "fields": {
+        "circuit": {
+          "name": "Lichtkreis",
+          "description": "Schlüssel eines Farbkreises, zum Beispiel AI14, oder masterColor für die Master-Farbe."
+        },
+        "interval": {
+          "name": "Intervall",
+          "description": "Sekunden bis zur nächsten Farbe (1-3600)."
+        },
+        "colors": {
+          "name": "Farben",
+          "description": "Mindestens zwei Farben wie hsv(313,86,100) oder temp(82,4586)."
+        }
+      }
+    },
+    "set_favorite_color": {
+      "name": "Favoritenfarbe speichern",
+      "description": "Speichert eine Farbe als Favorit eines Farbkreises oder der Master-Farbe.",
+      "fields": {
+        "circuit": {
+          "name": "Lichtkreis",
+          "description": "Schlüssel eines Farbkreises, zum Beispiel AI14, oder masterColor für die Master-Farbe."
+        },
+        "slot": {
+          "name": "Platz",
+          "description": "Nummer des Favoritenplatzes. Die Plätze lassen sich nicht vom Miniserver lesen."
+        },
+        "color": {
+          "name": "Farbe",
+          "description": "Eine Farbe wie hsv(313,86,100) oder temp(82,4586)."
+        }
+      }
+    },
+    "remove_favorite_color": {
+      "name": "Favoritenfarbe entfernen",
+      "description": "Entfernt eine Favoritenfarbe eines Farbkreises oder der Master-Farbe.",
+      "fields": {
+        "circuit": {
+          "name": "Lichtkreis",
+          "description": "Schlüssel eines Farbkreises, zum Beispiel AI14, oder masterColor für die Master-Farbe."
+        },
+        "slot": {
+          "name": "Platz",
+          "description": "Nummer des Favoritenplatzes. Die Plätze lassen sich nicht vom Miniserver lesen."
+        }
+      }
+    },
+    "set_operating_mode": {
+      "name": "Betriebsart setzen",
+      "description": "Setzt die Betriebsart einer Intelligenten Raumregelung V2: automatisch Heizen und Kühlen, Heizen, Kühlen oder Aus.",
+      "fields": {
+        "mode": {
+          "name": "Betriebsart",
+          "description": "Betriebsart."
         }
       }
     }

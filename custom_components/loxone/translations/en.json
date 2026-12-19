@@ -136,6 +136,31 @@
         "comfort_offset": "Comfort temperature adjustment (until the comfort period ends)",
         "manual_override": "Manual override (fixed setpoint)"
       }
+    },
+    "irc_temperature_mode": {
+      "options": {
+        "comfort": "Comfort",
+        "eco": "Eco",
+        "building_protection": "Building protection"
+      }
+    },
+    "irc_temperature_setting": {
+      "options": {
+        "comfort_heating": "Comfort heating",
+        "comfort_cooling": "Comfort cooling",
+        "eco_heating_offset": "Eco heating offset",
+        "eco_cooling_offset": "Eco cooling offset",
+        "frost_protection": "Frost protection",
+        "heat_protection": "Heat protection"
+      }
+    },
+    "irc_operating_mode": {
+      "options": {
+        "auto": "Auto",
+        "heating": "Heating",
+        "cooling": "Cooling",
+        "off": "Off"
+      }
     }
   },
   "services": {
@@ -244,6 +269,344 @@
         "duration": {
           "name": "Duration",
           "description": "How long the temperature is held (at least one minute, at most 24 hours). Defaults to the integration option \"Room controller: manual override length in hours\"."
+        }
+      }
+    },
+    "set_temperature_mode": {
+      "name": "Set temperature mode",
+      "description": "Starts comfort, eco or building protection of an Intelligent Room Controller V2 until the given time. Only works in an automatic operating mode.",
+      "fields": {
+        "mode": {
+          "name": "Mode",
+          "description": "Temperature mode to start."
+        },
+        "until": {
+          "name": "Until",
+          "description": "When the mode ends. The Miniserver then returns to the schedule."
+        }
+      }
+    },
+    "set_override_end": {
+      "name": "Change end time",
+      "description": "Gives the running override of an Intelligent Room Controller V2 a new end time.",
+      "fields": {
+        "until": {
+          "name": "Until",
+          "description": "New end of the override."
+        }
+      }
+    },
+    "set_fixed_setpoint": {
+      "name": "Set fixed setpoint",
+      "description": "Holds an Intelligent Room Controller V2 at a fixed temperature until the given time, or unlimited without an end time (this switches to the manual operating mode).",
+      "fields": {
+        "temperature": {
+          "name": "Temperature",
+          "description": "Fixed target temperature."
+        },
+        "until": {
+          "name": "Until",
+          "description": "When the setpoint ends. Leave empty for unlimited."
+        }
+      }
+    },
+    "return_to_schedule": {
+      "name": "Return to schedule",
+      "description": "Ends the running override of an Intelligent Room Controller V2, or leaves the manual operating mode."
+    },
+    "step_temperature": {
+      "name": "Change temperature by a step",
+      "description": "Raises or lowers the target temperature of an Intelligent Room Controller V2 by a step, like the − and + buttons of the Loxone app.",
+      "fields": {
+        "step": {
+          "name": "Step",
+          "description": "Positive to raise, negative to lower."
+        }
+      }
+    },
+    "set_temperature_setting": {
+      "name": "Set stored temperature",
+      "description": "Changes one of the stored temperatures of an Intelligent Room Controller V2.",
+      "fields": {
+        "setting": {
+          "name": "Setting",
+          "description": "Which temperature to change."
+        },
+        "value": {
+          "name": "Value",
+          "description": "New value. For the eco settings this is the offset from the comfort temperature, at least 0.5."
+        }
+      }
+    },
+    "select_mood": {
+      "name": "Select mood",
+      "description": "Activates one mood of a Light Controller V2 and deactivates the others.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        }
+      }
+    },
+    "add_mood": {
+      "name": "Add mood",
+      "description": "Mixes a mood into the active moods of a Light Controller V2.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        }
+      }
+    },
+    "remove_mood": {
+      "name": "Remove mood",
+      "description": "Takes a mood out of the active moods; the others stay.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        }
+      }
+    },
+    "create_mood": {
+      "name": "Create mood",
+      "description": "Learns the current outputs of the circuits as a new mood. Find the new mood by its name afterwards.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Name of the new mood."
+        }
+      }
+    },
+    "save_mood": {
+      "name": "Save mood",
+      "description": "Overwrites a mood with the current outputs of the circuits.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        }
+      }
+    },
+    "rename_mood": {
+      "name": "Rename mood",
+      "description": "Renames a mood. Not yet checked on a Miniserver.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        },
+        "name": {
+          "name": "Name",
+          "description": "New name."
+        }
+      }
+    },
+    "delete_mood": {
+      "name": "Delete mood",
+      "description": "Deletes a mood. Static moods cannot be deleted.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        }
+      }
+    },
+    "move_mood": {
+      "name": "Move mood",
+      "description": "Moves a mood to a position in the mood list.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        },
+        "position": {
+          "name": "Position",
+          "description": "New position, counted from 0."
+        }
+      }
+    },
+    "set_next_mood": {
+      "name": "Use for next mood",
+      "description": "Sets whether \"next mood\" steps through this mood.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        },
+        "enabled": {
+          "name": "Enabled",
+          "description": "Whether the mood is used."
+        }
+      }
+    },
+    "next_mood": {
+      "name": "Next mood",
+      "description": "Changes to the next mood. Not yet checked on a Miniserver.",
+      "fields": {}
+    },
+    "previous_mood": {
+      "name": "Previous mood",
+      "description": "Changes to the previous mood. Not yet checked on a Miniserver.",
+      "fields": {}
+    },
+    "rename_circuit": {
+      "name": "Rename light circuit",
+      "description": "Renames one light circuit of a Light Controller V2.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Key of the circuit, for example AI2 (see the attribute \"circuits\")."
+        },
+        "name": {
+          "name": "Name",
+          "description": "New name."
+        }
+      }
+    },
+    "set_circuit": {
+      "name": "Set light circuit",
+      "description": "Switches a circuit on or off, or sets a dimmer to a brightness.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Key of the circuit, for example AI2."
+        },
+        "on": {
+          "name": "On",
+          "description": "Switch on or off (a dimmer can only be switched off this way)."
+        },
+        "brightness": {
+          "name": "Brightness",
+          "description": "Brightness of a dimmer in percent."
+        }
+      }
+    },
+    "set_master_brightness": {
+      "name": "Set master brightness",
+      "description": "Sets the master brightness of a Light Controller V2.",
+      "fields": {
+        "brightness": {
+          "name": "Brightness",
+          "description": "Brightness in percent."
+        }
+      }
+    },
+    "set_color": {
+      "name": "Set colour",
+      "description": "Sets a colour (hue and saturation) or a white tone (Kelvin) of a colour circuit or the master colour.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Key of a colour circuit, for example AI14, or masterColor for the master colour."
+        },
+        "hue": {
+          "name": "Hue",
+          "description": "Hue in degrees (0-360). Needs the saturation."
+        },
+        "saturation": {
+          "name": "Saturation",
+          "description": "Saturation in percent."
+        },
+        "color_temp_kelvin": {
+          "name": "White tone",
+          "description": "White tone in Kelvin instead of a colour."
+        },
+        "brightness": {
+          "name": "Brightness",
+          "description": "Brightness in percent."
+        }
+      }
+    },
+    "start_daylight": {
+      "name": "Start daylight control",
+      "description": "Lets the white tone follow the daylight. To stop it, set a colour or white tone.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Key of a colour circuit, for example AI14, or masterColor for the master colour."
+        },
+        "brightness": {
+          "name": "Brightness",
+          "description": "Brightness in percent."
+        }
+      }
+    },
+    "set_daylight_config": {
+      "name": "Set daylight times",
+      "description": "Sets when the daylight control runs: from sunrise to sunset, or between two times.",
+      "fields": {
+        "mode": {
+          "name": "Mode",
+          "description": "Sunrise to sunset, or custom times."
+        },
+        "from_minutes": {
+          "name": "From",
+          "description": "Start in minutes since midnight. Left out, it keeps its value."
+        },
+        "until_minutes": {
+          "name": "Until",
+          "description": "End in minutes since midnight. Left out, it keeps its value."
+        }
+      }
+    },
+    "set_color_sequence": {
+      "name": "Set colour changer",
+      "description": "Lets a colour circuit or the master colour cycle through colours.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Key of a colour circuit, for example AI14, or masterColor for the master colour."
+        },
+        "interval": {
+          "name": "Interval",
+          "description": "Seconds until the next colour (1-3600)."
+        },
+        "colors": {
+          "name": "Colours",
+          "description": "At least two colours like hsv(313,86,100) or temp(82,4586)."
+        }
+      }
+    },
+    "set_favorite_color": {
+      "name": "Save favourite colour",
+      "description": "Stores a colour as a favourite of a colour circuit or the master colour.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Key of a colour circuit, for example AI14, or masterColor for the master colour."
+        },
+        "slot": {
+          "name": "Slot",
+          "description": "Number of the favourite slot. The slots cannot be read from the Miniserver."
+        },
+        "color": {
+          "name": "Colour",
+          "description": "A colour like hsv(313,86,100) or temp(82,4586)."
+        }
+      }
+    },
+    "remove_favorite_color": {
+      "name": "Remove favourite colour",
+      "description": "Removes a favourite colour of a colour circuit or the master colour.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Key of a colour circuit, for example AI14, or masterColor for the master colour."
+        },
+        "slot": {
+          "name": "Slot",
+          "description": "Number of the favourite slot. The slots cannot be read from the Miniserver."
+        }
+      }
+    },
+    "set_operating_mode": {
+      "name": "Set operating mode",
+      "description": "Sets the operating mode of an Intelligent Room Controller V2: automatic heating and cooling, heating, cooling or off.",
+      "fields": {
+        "mode": {
+          "name": "Mode",
+          "description": "Operating mode."
         }
       }
     }
