@@ -514,12 +514,16 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self._format = self._get_format(self.details["format"])
+        # #614: a control may come without a "details" block (or without
+        # "format"); fall back to an empty format instead of failing the
+        # whole sensor platform.
+        lox_format = (kwargs.get("details") or {}).get("format") or ""
+        self._format = self._get_format(lox_format)
         self._attr_should_poll = False
-        self._attr_native_unit_of_measurement = clean_unit(self.details["format"])
+        self._attr_native_unit_of_measurement = clean_unit(lox_format) or None
         self._parent_id = kwargs.get("parent_id")
 
-        precision = self._parse_digits_after_decimal(self.details["format"])
+        precision = self._parse_digits_after_decimal(lox_format)
         if precision:
             self._attr_suggested_display_precision = precision
 

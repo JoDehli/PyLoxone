@@ -45,6 +45,7 @@ from .coordinator import (LoxoneCoordinator, clear_stored_token,
 from .issues import (create_public_key_issue, create_remote_connect_issue,
                      delete_all_issues, delete_public_key_issue,
                      delete_remote_connect_issue, update_https_issues)
+from .helpers import is_placeholder_value_table
 from .miniserver import get_miniserver_from_hass
 from pyloxone_api.exceptions import (LoxoneAuthEscalatedError,
                                       LoxoneCommandError,
@@ -820,12 +821,23 @@ async def async_setup_entry(hass, config_entry):
             )
             _schedule_reload(UNEXPECTED_FAILURE_RELOAD_DELAY)
 
+    text_uuids: set[str] = set()
+
     async def message_callback(message):
         """Fire message on HomeAssistant Bus."""
         # Lazy %-args — this runs for every Miniserver event, so the dict
         # must not be stringified unless DEBUG is enabled. G004 already
         # bans the f-string variant; do not "simplify" it back.
         _LOGGER.debug("%s", message)
+        # #613: after a program start the Miniserver sends value tables
+        # that are all 0.0, text states included. Drop them, the entities
+        # keep their last real value.
+        if is_placeholder_value_table(message, text_uuids):
+            _LOGGER.warning(
+                "Ignoring a Miniserver value table with %d placeholder zeros "
+                "(e.g. %s)", len(message), next(iter(message)),
+            )
+            return
         # #466: Intercom Gen 2 entities follow their states per config
         # entry. Without an IntercomV2 control this is one empty check.
         intercom_states = coordinator.update_intercom_states(message)
