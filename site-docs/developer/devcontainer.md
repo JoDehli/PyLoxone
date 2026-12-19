@@ -14,7 +14,11 @@ this repository.
      with `sudo apt-get` (Home Assistant needs them for its ffmpeg and camera
      integrations). They are not a devcontainer feature, because the feature
      failed to build under Podman,
-  2. installs `requirements.txt` and `requirements-dev.txt`,
+  2. installs `requirements.txt` and `requirements-ha.txt` (the newest Home
+     Assistant, for `hass`) and the `ruff` version pinned in
+     `requirements-dev.txt`. The test requirements are not installed: their
+     test package pins an older Home Assistant, and `./scripts/test` runs the
+     tests in its own virtualenv (`.venv-test`),
   3. installs `requirements-ha-integrations.txt`, the pinned packages of the
      Home Assistant integrations that `default_config` loads,
   4. links `config/custom_components` to `custom_components/` (skipped if it
@@ -133,7 +137,7 @@ example `psnawp_api` for `playstation_network`).
 If you need discovery, add the integration back to `config/configuration.yaml`
 yourself. Its Python packages are not in `requirements-ha-integrations.txt`. Copy
 the pins from the integration's `manifest.json` (`requirements` entry) for the
-Home Assistant version in `requirements-dev.txt`, then install them in the
+Home Assistant version in `requirements-ha.txt`, then install them in the
 container. Until then, the integration logs `No module named ...`.
 
 ## Tests
