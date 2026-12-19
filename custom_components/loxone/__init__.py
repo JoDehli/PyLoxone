@@ -18,7 +18,7 @@ from homeassistant.const import (CONF_HOST, CONF_PASSWORD, CONF_PORT,
                                  CONF_USERNAME,
                                  EVENT_HOMEASSISTANT_STARTED,
                                  EVENT_HOMEASSISTANT_STOP)
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, SupportsResponse
 from homeassistant.exceptions import (ConfigEntryAuthFailed, ConfigEntryError,
                                       ConfigEntryNotReady, HomeAssistantError)
 from homeassistant.helpers import area_registry as ar
@@ -48,12 +48,14 @@ from .issues import (create_public_key_issue, create_remote_connect_issue,
 from .helpers import is_placeholder_value_table
 from .miniserver import get_miniserver_from_hass
 from pyloxone_api.exceptions import (LoxoneAuthEscalatedError,
+                                      LoxoneCommandError,
                                       LoxoneConnectionClosedOk,
                                       LoxoneConnectionError,
                                       LoxoneOutOfServiceException,
                                       LoxonePublicKeyMismatchError,
                                       LoxoneRemoteConnectDeniedError,
                                       LoxoneServiceUnAvailableError,
+                                      LoxoneTimeOutError,
                                       LoxoneTokenError,
                                       LoxoneUnauthorisedError)
 
@@ -227,6 +229,30 @@ async def _async_handle_secured_websocket_command(
     await coordinator.api.send_secured_websocket_command(entity_uuid, value, code)
 
 
+async def _async_handle_get_control_history(hass: HomeAssistant, call) -> dict:
+    """Return the activity log the Miniserver keeps for a control."""
+    coordinator, uuid = _resolve_command_target(hass, call)
+    entity_id = call.data.get(ATTR_DEVICE)
+    if entity_id is not None:
+        # An entity with several aspects (wallbox, load manager, ...) has the
+        # unique ID "<uuid>-<aspect>". Its state attribute "uuid" is the
+        # control's own. Without a state (disabled entity) the unique ID stays.
+        state = hass.states.get(entity_id)
+        uuid = (state.attributes.get("uuid") if state else None) or uuid
+    try:
+        entries = await coordinator.api.get_control_history(uuid)
+    except (
+        LoxoneCommandError,
+        LoxoneConnectionError,
+        LoxoneTimeOutError,
+        ValueError,
+    ) as err:
+        raise HomeAssistantError(
+            f"Could not get the activity log of '{uuid}': {err}"
+        ) from err
+    return {"entries": entries}
+
+
 async def _async_sync_areas_with_loxone(hass: HomeAssistant, data={}) -> None:
     create_areas = data.get(ATTR_AREA_CREATE, DEFAULT)
     if create_areas not in [True, False]:
@@ -388,6 +414,13 @@ async def async_setup(hass, config):
     ):
         if not hass.services.has_service(DOMAIN, service):
             hass.services.async_register(DOMAIN, service, partial(handler, hass))
+    if not hass.services.has_service(DOMAIN, "get_control_history"):
+        hass.services.async_register(
+            DOMAIN,
+            "get_control_history",
+            partial(_async_handle_get_control_history, hass),
+            supports_response=SupportsResponse.ONLY,
+        )
 
     if DOMAIN in config:
         hass.async_create_task(

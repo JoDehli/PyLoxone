@@ -63,6 +63,9 @@ class ControlEntity(LoxoneEntity):
 
     ``key`` makes the unique ID ``{uuidAction}-{key}``; without it the unique ID
     is the plain ``uuidAction`` (the main entity of a control).
+
+    ``model`` is the device model shown in Home Assistant. It defaults to the
+    control type and does not change ``self.type`` (and so ``device_type``).
     """
 
     _attr_should_poll = False
@@ -74,6 +77,7 @@ class ControlEntity(LoxoneEntity):
         key: str | None = None,
         suffix: str | None = None,
         icon: str | None = None,
+        model: str | None = None,
     ) -> None:
         name = control.get("name", "")
         super().__init__(
@@ -88,7 +92,7 @@ class ControlEntity(LoxoneEntity):
         if icon:
             self._attr_icon = icon
         self._attr_device_info = get_or_create_device(
-            control["uuidAction"], name, self.type, control.get("room", "")
+            control["uuidAction"], name, model or self.type, control.get("room", "")
         )
 
     @property

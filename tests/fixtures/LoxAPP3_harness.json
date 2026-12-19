@@ -637,7 +637,9 @@
       "details": {},
       "states": {
         "active": "36333734-015e-9336-ffff-d303135642d3000094",
-        "direction": "36333734-015f-9336-ffff-d303135642d3000095"
+        "direction": "36333734-015f-9336-ffff-d303135642d3000095",
+        "deactivationDelay": "36333734-015e-9336-ffff-d30313564da000001",
+        "deactivationDelayTotal": "36333734-015e-9336-ffff-d30313564da000002"
       },
       "defaultRating": 2,
       "isFavorite": false,
@@ -875,8 +877,10 @@
           "uuidAction": "7375623a-018c-9766-ffff-e67204c69676000140",
           "details": {},
           "states": {
-            "active": "37333735-018d-9336-ffff-d303138632d3000141",
-            "brightness": "37333735-018e-9336-ffff-d303138632d3000142"
+            "position": "37333735-018d-9336-ffff-d303138632d3000141",
+            "step": "37333735-018e-9336-ffff-d303138632d3000142",
+            "min": "37333735-018e-9336-ffff-d30313863a000001",
+            "max": "37333735-018e-9336-ffff-d30313863a000002"
           },
           "defaultRating": 0,
           "isFavorite": false,
@@ -899,13 +903,12 @@
           "type": "ColorPickerV2",
           "uuidAction": "7375623a-0191-9766-ffff-e67204c69676000145",
           "details": {
-            "pickerType": 0
+            "pickerType": "Rgb"
           },
           "states": {
-            "active": "37333735-0192-9336-ffff-d303139312d3000146",
-            "brightness": "37333735-0193-9336-ffff-d303139312d3000147",
-            "hue": "37333735-0194-9336-ffff-d303139312d3000148",
-            "saturation": "37333735-0195-9336-ffff-d303139312d3000149"
+            "color": "37333735-0193-9336-ffff-d303139312d3000147",
+            "sequence": "37333735-0194-9336-ffff-d303139312d3000148",
+            "sequenceColorIdx": "37333735-0195-9336-ffff-d303139312d3000149"
           },
           "defaultRating": 0,
           "isFavorite": false,
@@ -916,12 +919,12 @@
           "type": "ColorPickerV2",
           "uuidAction": "7375623a-0196-9766-ffff-e67204c69676000150",
           "details": {
-            "pickerType": 1
+            "pickerType": "Lumitech"
           },
           "states": {
-            "active": "37333735-0197-9336-ffff-d303139362d3000151",
-            "brightness": "37333735-0198-9336-ffff-d303139362d3000152",
-            "kelvin": "37333735-0199-9336-ffff-d303139362d3000153"
+            "color": "37333735-0198-9336-ffff-d303139362d3000152",
+            "sequence": "37333735-0199-9336-ffff-d303139362d3000153",
+            "sequenceColorIdx": "37333735-0197-9336-ffff-d303139362d3000151"
           },
           "defaultRating": 0,
           "isFavorite": false,
@@ -932,12 +935,10 @@
           "type": "ColorPickerV2",
           "uuidAction": "7375623a-019a-9766-ffff-e67204c69676000154",
           "details": {
-            "pickerType": 2
+            "pickerType": "TunableWhite"
           },
           "states": {
-            "active": "37333735-019b-9336-ffff-d303139612d3000155",
-            "brightness": "37333735-019c-9336-ffff-d303139612d3000156",
-            "kelvin": "37333735-019d-9336-ffff-d303139612d3000157"
+            "color": "37333735-019c-9336-ffff-d303139612d3000156"
           },
           "defaultRating": 0,
           "isFavorite": false,
@@ -973,8 +974,8 @@
       "cat": "6361743a-01a2-96d6-ffff-f72746361743000162",
       "details": {},
       "states": {
-        "active": "36333734-01a4-9336-ffff-d303161332d3000164",
-        "brightness": "36333734-01a5-9336-ffff-d303161332d3000165"
+        "position": "36333734-01a4-9336-ffff-d303161332d3000164",
+        "step": "36333734-01a5-9336-ffff-d303161332d3000165"
       },
       "defaultRating": 2,
       "isFavorite": false,

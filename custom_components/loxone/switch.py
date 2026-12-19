@@ -21,6 +21,7 @@ from homeassistant.const import Platform
 from . import LoxoneEntity
 from .const import SENDDOMAIN
 from .controls import SetupContext, build_control_entities
+from .controls.base import ControlEntity
 from .helpers import (get_or_create_device)
 from .miniserver import get_miniserver_from_hass
 
@@ -56,7 +57,7 @@ async def async_setup_entry(
     async_add_entities(entities)
 
 
-class LoxoneTimedSwitch(LoxoneEntity, SwitchEntity):
+class LoxoneTimedSwitch(ControlEntity, SwitchEntity):
     """Representation of a loxone switch"""
 
     _attr_available = False
@@ -64,8 +65,10 @@ class LoxoneTimedSwitch(LoxoneEntity, SwitchEntity):
     _attr_state: None = None
     _attr_assumed_state: None = None
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, control: dict):
+        # The device model has always been "TimeSwitch", not the control type.
+        super().__init__(control, model="TimeSwitch")
+        self.states = control.get("states") or {}
         self._attr_state = STATE_UNKNOWN
         self._attr_is_on = STATE_UNKNOWN
         self._icon = None
@@ -83,9 +86,6 @@ class LoxoneTimedSwitch(LoxoneEntity, SwitchEntity):
             self._deactivation_delay_total = ""
 
         self.type = "TimeSwitch"
-        self._attr_device_info = get_or_create_device(
-            self.unique_id, self.name, self.type, self.room
-        )
 
     @property
     def should_poll(self):
@@ -161,7 +161,7 @@ class LoxoneTimedSwitch(LoxoneEntity, SwitchEntity):
         return state_dict
 
 
-class LoxoneSwitch(LoxoneEntity, SwitchEntity):
+class LoxoneSwitch(ControlEntity, SwitchEntity):
     """Representation of a loxone switch"""
 
     _attr_available = False
@@ -169,8 +169,9 @@ class LoxoneSwitch(LoxoneEntity, SwitchEntity):
     _attr_state: None = None
     _attr_assumed_state: None = None
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, control: dict, *, model: str = "Switch"):
+        super().__init__(control, model=model)
+        self.states = control.get("states") or {}
         self._attr_state = STATE_UNKNOWN
         self._attr_is_on = STATE_UNKNOWN
 
@@ -179,9 +180,6 @@ class LoxoneSwitch(LoxoneEntity, SwitchEntity):
         self._assumed = False
 
         self.type = "Switch"
-        self._attr_device_info = get_or_create_device(
-            self.unique_id, self.name, self.type, self.room
-        )
 
     @property
     def should_poll(self):
@@ -236,13 +234,10 @@ class LoxoneSwitch(LoxoneEntity, SwitchEntity):
 
 
 class LoxoneIntercomSubControl(LoxoneSwitch):
-    def __init__(self, **kwargs):
-        LoxoneSwitch.__init__(self, **kwargs)
+    def __init__(self, control: dict):
+        super().__init__(control)
 
         self.type = "IntercomSubControl"
-        self._attr_device_info = get_or_create_device(
-            self.unique_id, self.name, self.type, self.room
-        )
 
     def turn_on(self, **kwargs):
         """Turn the switch on."""
@@ -333,10 +328,9 @@ class LoxoneLightPresenceSwitch(LoxoneSwitch):
 
     _attr_entity_category = EntityCategory.CONFIG
 
-    def __init__(self, **kwargs):
-        self._presence_id = kwargs["states"]["presence"]
-        super().__init__(**kwargs)
-        self._attr_device_info = get_or_create_device(self.uuidAction, self.name, "LightControllerV2", self.room)
+    def __init__(self, control: dict):
+        self._presence_id = control["states"]["presence"]
+        super().__init__(control, model="LightControllerV2")
         self.name = f"{self.name} Presence Detection"
 
     @cached_property

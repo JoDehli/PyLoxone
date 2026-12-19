@@ -48,8 +48,7 @@ from homeassistant.components.sensor import (SensorDeviceClass, SensorEntity,
                                              SensorStateClass)
 from homeassistant.const import EntityCategory, UnitOfPower
 
-from . import LoxoneEntity
-from .helpers import (get_or_create_device)
+from .controls.base import ControlEntity
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -93,7 +92,7 @@ def get_loads(control: dict) -> list[dict]:
     return loads
 
 
-class LoxoneLoadManagerEntity(LoxoneEntity):
+class LoxoneLoadManagerEntity(ControlEntity):
     """Common base: one entity per aspect of a LoadManager control."""
 
     # Key into the control's ``states`` dict this entity follows
@@ -103,28 +102,12 @@ class LoxoneLoadManagerEntity(LoxoneEntity):
     # Name part appended to the control name
     _label: str = ""
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        self.type = LOAD_MANAGER_TYPE
-        self._attr_name = (
-            f"{kwargs.get('name', 'Load Manager')} {self._label}".strip()
-        )
-        self._attr_device_info = get_or_create_device(
-            self.uuidAction,
-            kwargs.get("name", "Load Manager"),
-            self.type,
-            self.room,
-        )
-
-    @property
-    def should_poll(self) -> bool:
-        """The Miniserver pushes every change."""
-        return False
-
-    @property
-    def unique_id(self) -> str:
-        """uuidAction is shared by all aspects, so add the suffix."""
-        return f"{self.uuidAction}-{self._suffix}"
+    def __init__(self, control: dict):
+        control = {**control, "name": control.get("name", "Load Manager")}
+        # uuidAction is shared by all aspects, so the suffix is the key.
+        super().__init__(control, key=self._suffix)
+        self.states = control.get("states") or {}
+        self._attr_name = f"{control['name']} {self._label}".strip()
 
     def _handle_value(self, value) -> None:
         """Store a pushed value. Implemented by the subclasses."""
@@ -155,13 +138,13 @@ class LoxoneLoadManagerPowerSensor(LoxoneLoadManagerEntity, SensorEntity):
     _attr_native_unit_of_measurement = UnitOfPower.KILO_WATT
     _attr_state_class = SensorStateClass.MEASUREMENT
 
-    def __init__(self, state_key, suffix, label, diagnostic=False,
-                 undocumented=False, **kwargs):
+    def __init__(self, control: dict, state_key, suffix, label,
+                 diagnostic=False, undocumented=False):
         # Instance values shadow the class attributes read by the base class.
         self._state_key = state_key
         self._suffix = suffix
         self._label = label
-        super().__init__(**kwargs)
+        super().__init__(control)
         if diagnostic:
             self._attr_entity_category = EntityCategory.DIAGNOSTIC
         if undocumented:
@@ -181,9 +164,9 @@ class LoxoneLoadManagerLockedCountSensor(LoxoneLoadManagerEntity, SensorEntity):
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_icon = "mdi:power-plug-off"
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        self._loads = get_loads(kwargs)
+    def __init__(self, control: dict):
+        super().__init__(control)
+        self._loads = get_loads(control)
         self._mask: int | None = None
         self._attr_native_value = None
 
@@ -213,12 +196,13 @@ class LoxoneLoadManagerLockedCountSensor(LoxoneLoadManagerEntity, SensorEntity):
 class LoxoneLoadManagerBinarySensor(LoxoneLoadManagerEntity, BinarySensorEntity):
     """A flag of the control, or one bit of a per-load bitmask."""
 
-    def __init__(self, state_key, suffix, label, bit=None, device_class=None,
-                 diagnostic=False, load=None, undocumented=False, **kwargs):
+    def __init__(self, control: dict, state_key, suffix, label, bit=None,
+                 device_class=None, diagnostic=False, load=None,
+                 undocumented=False):
         self._state_key = state_key
         self._suffix = suffix
         self._label = label
-        super().__init__(**kwargs)
+        super().__init__(control)
         self._bit = bit
         self._load = load
         self._attr_device_class = device_class
@@ -303,14 +287,14 @@ def _sensors(control: dict) -> list:
     mode = get_mode(control)
     entities: list = [
         LoxoneLoadManagerPowerSensor(
-            state_key, suffix, power_label(state_key, label, mode),
-            diagnostic, undocumented, **control
+            control, state_key, suffix, power_label(state_key, label, mode),
+            diagnostic, undocumented,
         )
         for state_key, suffix, label, diagnostic, undocumented in POWER_SENSORS
         if state_key in states
     ]
     if "lockedLoads" in states:
-        entities.append(LoxoneLoadManagerLockedCountSensor(**control))
+        entities.append(LoxoneLoadManagerLockedCountSensor(control))
     return entities
 
 
@@ -319,8 +303,8 @@ def _binary_sensors(control: dict) -> list:
     entities: list = []
     if "maxPowerExceeded" in states:
         entities.append(LoxoneLoadManagerBinarySensor(
-            "maxPowerExceeded", "max-power-exceeded", "Maximum power exceeded",
-            device_class=BinarySensorDeviceClass.PROBLEM, **control,
+            control, "maxPowerExceeded", "max-power-exceeded",
+            "Maximum power exceeded", device_class=BinarySensorDeviceClass.PROBLEM,
         ))
     for load in get_loads(control):
         load_id = load["id"]
@@ -336,9 +320,9 @@ def _binary_sensors(control: dict) -> list:
         for state_key, suffix, label, device_class, undocumented in per_load:
             if state_key in states:
                 entities.append(LoxoneLoadManagerBinarySensor(
-                    state_key, f"load-{load_id}-{suffix}", f"{name} {label}",
-                    bit=load_id, device_class=device_class, load=load,
-                    undocumented=undocumented, **control,
+                    control, state_key, f"load-{load_id}-{suffix}",
+                    f"{name} {label}", bit=load_id, device_class=device_class,
+                    load=load, undocumented=undocumented,
                 ))
     return entities
 

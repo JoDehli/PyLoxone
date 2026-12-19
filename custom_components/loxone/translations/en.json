@@ -139,6 +139,20 @@
     }
   },
   "services": {
+    "get_control_history": {
+      "name": "Get activity log",
+      "description": "Returns the activity log the Miniserver keeps for a control: what happened, when and by whom. Entries can contain user names. Specify an entity or a UUID.",
+      "fields": {
+        "uuid": {
+          "name": "UUID",
+          "description": "Uuid of the control."
+        },
+        "device": {
+          "name": "Entity",
+          "description": "Entity of the control. Takes precedence over the UUID."
+        }
+      }
+    },
     "reload": {
       "name": "Pyloxone Reload",
       "description": "Reloads the Loxone integration by reconnecting to the Miniserver and refreshing all entities. This is useful after making configuration changes in Loxone Config or when connection issues occur. All current entity states will be re\\-synchronized from the Miniserver."

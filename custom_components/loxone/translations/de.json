@@ -139,6 +139,20 @@
     }
   },
   "services": {
+    "get_control_history": {
+      "name": "Aktivitätsprotokoll abrufen",
+      "description": "Liefert das Aktivitätsprotokoll, das der Miniserver zu einem Baustein führt: was wann durch wen passiert ist. Die Einträge können Benutzernamen enthalten. Gib eine Entität oder eine UUID an.",
+      "fields": {
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID des Bausteins."
+        },
+        "device": {
+          "name": "Entität",
+          "description": "Entität des Bausteins. Hat Vorrang vor der UUID."
+        }
+      }
+    },
     "reload": {
       "name": "Pyloxone Reload",
       "description": "Lädt die Loxone-Integration neu, indem eine erneute Verbindung zum Miniserver hergestellt und alle Entitäten aktualisiert werden. Dies ist nützlich nach Konfigurationsänderungen in Loxone Config oder bei Verbindungsproblemen. Alle aktuellen Entitätszustände werden vom Miniserver neu synchronisiert."

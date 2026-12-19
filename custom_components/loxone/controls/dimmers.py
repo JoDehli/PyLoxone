@@ -16,7 +16,7 @@ def _dimmer(control: dict, ctx: SetupContext) -> list:
     from ..lights.dimmer import EIBDimmer, LoxoneDimmer
 
     cls = EIBDimmer if control["type"] == "EIBDimmer" else LoxoneDimmer
-    return [cls(**{**control, "async_add_devices": ctx.async_add_entities})]
+    return [cls({**control, "async_add_devices": ctx.async_add_entities})]
 
 
 CONTROLS = (

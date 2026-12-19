@@ -8,8 +8,8 @@ from homeassistant.components.light import (ATTR_BRIGHTNESS,
                                             LightEntity)
 from homeassistant.const import STATE_UNKNOWN
 
-from .. import LoxoneEntity
 from ..const import SENDDOMAIN
+from ..controls.base import ControlEntity
 from ..helpers import (get_or_create_device, hass_to_lox, lox_to_hass,
                        parse_lox_color)
 
@@ -41,29 +41,29 @@ def _parse_color(text: str, name) -> list[int | float] | None:
     return values
 
 
-class TunableWhiteLight(LoxoneEntity, LightEntity):
+class TunableWhiteLight(ControlEntity, LightEntity):
     _attr_max_color_temp_kelvin = 6500
     _attr_min_color_temp_kelvin = 2000
 
     _attr_supported_color_modes: set[ColorMode] = {ColorMode.COLOR_TEMP}
     _attr_available = False
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, control: dict):
+        super().__init__(control)
         """Initialize the Tunable White Light."""
+        self.states = control.get("states") or {}
         self._attr_state = STATE_UNKNOWN
         self._attr_is_on = STATE_UNKNOWN
-        self._attr_unique_id = self.uuidAction
         self._attr_color_mode = ColorMode.UNKNOWN
-        self._color_uuid = kwargs.get("states", {}).get("color", None)
+        self._color_uuid = self.states.get("color", None)
         (
             self._attr_min_color_temp_kelvin,
             self._attr_max_color_temp_kelvin,
-        ) = _color_temp_range(kwargs.get("details"))
+        ) = _color_temp_range(self.details)
 
-        self._async_add_devices = kwargs["async_add_devices"]
-        self._light_controller_id = kwargs.get("lightcontroller_id", None)
-        self._light_controller_name = kwargs.get("lightcontroller_name", None)
+        self._async_add_devices = control["async_add_devices"]
+        self._light_controller_id = control.get("lightcontroller_id", None)
+        self._light_controller_name = control.get("lightcontroller_name", None)
 
         self._name = self._attr_name
         if self._light_controller_name:
@@ -71,7 +71,7 @@ class TunableWhiteLight(LoxoneEntity, LightEntity):
 
         if self._light_controller_id:
             self.type = "LightControllerV2"
-            self._attr_entity_registry_enabled_default = kwargs.get("enabled_default", True)
+            self._attr_entity_registry_enabled_default = control.get("enabled_default", True)
             self._attr_device_info = get_or_create_device(
                 self._light_controller_id, self.name, self.type, self.room
             )
@@ -80,6 +80,11 @@ class TunableWhiteLight(LoxoneEntity, LightEntity):
             self._attr_device_info = get_or_create_device(
                 self._light_controller_id, self.name, self.type, self.room
             )
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        # Colour pickers have never had a device_type attribute.
+        return self._attr_extra_state_attributes
 
     @cached_property
     def unique_id(self) -> str:
@@ -159,7 +164,7 @@ class TunableWhiteLight(LoxoneEntity, LightEntity):
         return "mdi:lightbulb"
 
 
-class RGBColorPicker(LoxoneEntity, LightEntity):
+class RGBColorPicker(ControlEntity, LightEntity):
     __color_mode_reported = True
     _attr_max_color_temp_kelvin = 6500
     _attr_min_color_temp_kelvin = 2000
@@ -170,21 +175,21 @@ class RGBColorPicker(LoxoneEntity, LightEntity):
         ColorMode.HS,
     }
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, control: dict):
+        super().__init__(control)
         """Initialize the LumiTech."""
-        self._attr_unique_id = self.uuidAction
+        self.states = control.get("states") or {}
         self._attr_color_mode = ColorMode.UNKNOWN
-        self._color_uuid = kwargs.get("states", {}).get("color", None)
-        self._sequence_uuid = kwargs.get("states", {}).get("sequence", None)
+        self._color_uuid = self.states.get("color", None)
+        self._sequence_uuid = self.states.get("sequence", None)
         (
             self._attr_min_color_temp_kelvin,
             self._attr_max_color_temp_kelvin,
-        ) = _color_temp_range(kwargs.get("details"))
+        ) = _color_temp_range(self.details)
 
-        self._async_add_devices = kwargs["async_add_devices"]
-        self._light_controller_id = kwargs.get("lightcontroller_id", None)
-        self._light_controller_name = kwargs.get("lightcontroller_name", None)
+        self._async_add_devices = control["async_add_devices"]
+        self._light_controller_id = control.get("lightcontroller_id", None)
+        self._light_controller_name = control.get("lightcontroller_name", None)
 
         self._name = self._attr_name
         if self._light_controller_name:
@@ -192,7 +197,7 @@ class RGBColorPicker(LoxoneEntity, LightEntity):
 
         if self._light_controller_id:
             self.type = "LightControllerV2"
-            self._attr_entity_registry_enabled_default = kwargs.get("enabled_default", True)
+            self._attr_entity_registry_enabled_default = control.get("enabled_default", True)
             self._attr_device_info = get_or_create_device(
                 self._light_controller_id, self.name, self.type, self.room
             )
@@ -201,6 +206,11 @@ class RGBColorPicker(LoxoneEntity, LightEntity):
             self._attr_device_info = get_or_create_device(
                 self._light_controller_id, self.name, self.type, self.room
             )
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        # Colour pickers have never had a device_type attribute.
+        return self._attr_extra_state_attributes
 
     @cached_property
     def unique_id(self) -> str:
@@ -326,12 +336,12 @@ class RGBColorPicker(LoxoneEntity, LightEntity):
 class LumiTech(RGBColorPicker):
     """Representation of a Loxone LumiTech Dimmer."""
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, control: dict):
+        super().__init__(control)
         """Initialize the LumiTech."""
         if self._light_controller_id:
             self.type = "LightControllerV2"
-            self._attr_entity_registry_enabled_default = kwargs.get("enabled_default", True)
+            self._attr_entity_registry_enabled_default = control.get("enabled_default", True)
             self._attr_device_info = get_or_create_device(
                 self._light_controller_id, self.name, self.type, self.room
             )

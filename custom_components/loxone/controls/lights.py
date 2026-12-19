@@ -66,13 +66,13 @@ def _light_controller(control: dict, ctx: SetupContext) -> list:
                 _LOGGER.debug(f"Not supported type found {sub_control['type']}")
 
     for switch in switches:
-        entities.append(LoxoneLightSwitch(**switch))
+        entities.append(LoxoneLightSwitch(switch))
 
     for dimmer in dimmers:
         if dimmer["type"] == DimmerTypes.DIMMER:
-            entities.append(LoxoneDimmer(**dimmer))
+            entities.append(LoxoneDimmer(dimmer))
         elif dimmer["type"] == DimmerTypes.EIBDIMMER:
-            entities.append(EIBDimmer(**dimmer))
+            entities.append(EIBDimmer(dimmer))
         else:
             _LOGGER.error(f"Not implemented Dimmer Type {dimmer['type']}")
 
@@ -81,11 +81,11 @@ def _light_controller(control: dict, ctx: SetupContext) -> list:
             picker_type = color_picker["details"].get("pickerType", None)
             if picker_type:
                 if picker_type == ColorPickerTypes.LUMITECH:
-                    entities.append(LumiTech(**color_picker))
+                    entities.append(LumiTech(color_picker))
                 elif picker_type == ColorPickerTypes.RGB:
-                    entities.append(RGBColorPicker(**color_picker))
+                    entities.append(RGBColorPicker(color_picker))
                 elif picker_type == ColorPickerTypes.TUNABLEWHITE:
-                    entities.append(TunableWhiteLight(**color_picker))
+                    entities.append(TunableWhiteLight(color_picker))
                 else:
                     _LOGGER.error(
                         f"Not implemented Colorpicker Type {picker_type} for {color_picker}"
@@ -100,7 +100,7 @@ def _light_presence(control: dict, ctx: SetupContext) -> list:
 
     if not control.get("presence", None):
         return []
-    return [LoxoneLightPresenceSwitch(**{**control, "type": "PresenceDetectionSwitch"})]
+    return [LoxoneLightPresenceSwitch({**control, "type": "PresenceDetectionSwitch"})]
 
 
 CONTROLS = (

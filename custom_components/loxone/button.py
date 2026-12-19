@@ -18,9 +18,9 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 from homeassistant.util import dt as dt_util
 
 from homeassistant.const import Platform
-from . import LoxoneEntity
 from .const import DOMAIN, SENDDOMAIN
 from .controls import SetupContext, build_control_entities
+from .controls.base import ControlEntity
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -55,14 +55,15 @@ async def async_setup_entry(
     async_add_entities(entities)
 
 
-class LoxoneButton(LoxoneEntity, ButtonEntity):
+class LoxoneButton(ControlEntity, ButtonEntity):
     """Representation of a Loxone pushbutton."""
 
     __last_pressed_isoformat: str | None = None
     _attr_unique_id: str | None = None
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, control: dict):
+        super().__init__(control)
+        self.states = control.get("states") or {}
         self._attr_icon = None
         self._attr_unique_id = self.uuidAction
         self._attr_state = None

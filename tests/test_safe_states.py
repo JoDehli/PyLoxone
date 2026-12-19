@@ -35,7 +35,7 @@ def _digital_sensor(**kwargs) -> LoxoneDigitalSensor:
     kwargs.setdefault("cat", "Kat")
     kwargs.setdefault("states", {})
     kwargs.setdefault("details", {})
-    return LoxoneDigitalSensor(**kwargs)
+    return LoxoneDigitalSensor(kwargs)
 
 
 # --- SmokeAlarm: read the smoke level, not the muted-signal flag ------------
@@ -137,8 +137,10 @@ def test_button_attributes_without_active_state():
     """``states['active']`` is only guaranteed for some button types - the
     attributes must not crash when the structure omits it."""
     button = LoxoneButton(
-        uuidAction="uuid-action", name="Taster", type="Switch",
-        room="", cat="", states={}, details={},
+        {
+            "uuidAction": "uuid-action", "name": "Taster", "type": "Switch",
+            "room": "", "cat": "", "states": {}, "details": {},
+        }
     )
 
     attrs = button.extra_state_attributes
@@ -148,8 +150,10 @@ def test_button_attributes_without_active_state():
 
 def test_switch_event_without_active_state():
     switch = LoxoneSwitch(
-        uuidAction="uuid-action", name="Switch", type="Switch",
-        room="", cat="", states={}, details={},
+        {
+            "uuidAction": "uuid-action", "name": "Switch", "type": "Switch",
+            "room": "", "cat": "", "states": {}, "details": {},
+        }
     )
     switch.schedule_update_ha_state = lambda: None
     switch.async_schedule_update_ha_state = lambda: None
@@ -162,8 +166,10 @@ def test_switch_event_without_active_state():
 
 def test_select_event_without_states():
     select = LoxoneSelect(
-        uuidAction="uuid-action", name="Radio", type="Switch",
-        room="", cat="", states={}, details={},
+        {
+            "uuidAction": "uuid-action", "name": "Radio", "type": "Switch",
+            "room": "", "cat": "", "states": {}, "details": {},
+        }
     )
     select.async_schedule_update_ha_state = lambda: None
 

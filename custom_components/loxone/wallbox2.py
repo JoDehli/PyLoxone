@@ -34,9 +34,8 @@ from homeassistant.components.select import SelectEntity
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.const import EntityCategory, UnitOfPower
 
-from . import LoxoneEntity
 from .const import SENDDOMAIN
-from .helpers import (get_or_create_device)
+from .controls.base import ControlEntity
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -121,7 +120,7 @@ def build_mode_options_from_list(
     return options, id_to_label, label_to_id
 
 
-class LoxoneWallbox2Entity(LoxoneEntity):
+class LoxoneWallbox2Entity(ControlEntity):
     """Common base: one entity per aspect of a Wallbox2 control."""
 
     # Key into the control's ``states`` dict this entity follows
@@ -131,23 +130,12 @@ class LoxoneWallbox2Entity(LoxoneEntity):
     # Name part appended to the control name
     _label: str = ""
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        self.type = WALLBOX2_TYPE
-        self._attr_name = f"{kwargs.get('name', 'Wallbox')} {self._label}".strip()
-        self._attr_device_info = get_or_create_device(
-            self.uuidAction, kwargs.get("name", "Wallbox"), self.type, self.room
-        )
-
-    @property
-    def should_poll(self) -> bool:
-        """The Miniserver pushes every change."""
-        return False
-
-    @property
-    def unique_id(self) -> str:
-        """uuidAction is shared by all aspects, so add the suffix."""
-        return f"{self.uuidAction}-{self._suffix}"
+    def __init__(self, control: dict):
+        control = {**control, "name": control.get("name", "Wallbox")}
+        # uuidAction is shared by all aspects, so the suffix is the key.
+        super().__init__(control, key=self._suffix)
+        self.states = control.get("states") or {}
+        self._attr_name = f"{control['name']} {self._label}".strip()
 
     def _send(self, command: str) -> None:
         """Send a command to the Wallbox2 control."""
@@ -183,8 +171,8 @@ class LoxoneWallbox2Switch(LoxoneWallbox2Entity, SwitchEntity):
     _suffix = "allow"
     _label = "Charging allowed"
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, control: dict):
+        super().__init__(control)
         self._attr_is_on = None
 
     def _handle_value(self, value) -> None:
@@ -204,13 +192,13 @@ class LoxoneWallbox2Select(LoxoneWallbox2Entity, SelectEntity):
     _suffix = "mode"
     _label = "Charging mode"
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, control: dict):
+        super().__init__(control)
         (
             self._attr_options,
             self._id_to_label,
             self._label_to_id,
-        ) = build_mode_options(kwargs.get("details") or {})
+        ) = build_mode_options(self.details)
         self._attr_current_option = None
         self._mode_id = None
 
@@ -286,9 +274,9 @@ class LoxoneWallbox2Number(LoxoneWallbox2Entity, NumberEntity):
     _attr_native_unit_of_measurement = UnitOfPower.KILO_WATT
     _attr_mode = NumberMode.BOX
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        details = kwargs.get("details") or {}
+    def __init__(self, control: dict):
+        super().__init__(control)
+        details = self.details
         low, high = float(details["min"]), float(details["max"])
         if not (math.isfinite(low) and math.isfinite(high)) or not 0 <= low <= high:
             raise ValueError(f"invalid wallbox power range {low}..{high}")
@@ -317,13 +305,13 @@ class LoxoneWallbox2Number(LoxoneWallbox2Entity, NumberEntity):
 class LoxoneWallbox2BinarySensor(LoxoneWallbox2Entity, BinarySensorEntity):
     """Read-only flag of the Wallbox2 control."""
 
-    def __init__(self, state_key, suffix, label, device_class=None,
-                 diagnostic=False, **kwargs):
+    def __init__(self, control: dict, state_key, suffix, label,
+                 device_class=None, diagnostic=False):
         # Instance values shadow the class attributes read by the base class.
         self._state_key = state_key
         self._suffix = suffix
         self._label = label
-        super().__init__(**kwargs)
+        super().__init__(control)
         self._attr_device_class = device_class
         if diagnostic:
             self._attr_entity_category = EntityCategory.DIAGNOSTIC
@@ -358,14 +346,14 @@ def switches_for(control: dict) -> list[LoxoneWallbox2Switch]:
     """The charging-allowed switch of one Wallbox2 (the control is already resolved)."""
     if "enabled" not in (control.get("states") or {}):
         return []
-    return _build(lambda c: [LoxoneWallbox2Switch(**c)], control)
+    return _build(lambda c: [LoxoneWallbox2Switch(c)], control)
 
 
 def selects_for(control: dict) -> list[LoxoneWallbox2Select]:
     """The charging-mode select of one Wallbox2."""
     if "mode" not in (control.get("states") or {}):
         return []
-    return _build(lambda c: [LoxoneWallbox2Select(**c)], control)
+    return _build(lambda c: [LoxoneWallbox2Select(c)], control)
 
 
 def numbers_for(control: dict) -> list[LoxoneWallbox2Number]:
@@ -373,7 +361,7 @@ def numbers_for(control: dict) -> list[LoxoneWallbox2Number]:
     it is not created, so no value can be sent that the wallbox never allowed."""
     if "limit" not in (control.get("states") or {}):
         return []
-    return _build(lambda c: [LoxoneWallbox2Number(**c)], control)
+    return _build(lambda c: [LoxoneWallbox2Number(c)], control)
 
 
 def binary_sensors_for(control: dict) -> list[LoxoneWallbox2BinarySensor]:
@@ -384,7 +372,7 @@ def binary_sensors_for(control: dict) -> list[LoxoneWallbox2BinarySensor]:
         if state_key in states:
             entities += _build(
                 lambda c, a=(state_key, suffix, label, device_class, diagnostic):
-                [LoxoneWallbox2BinarySensor(*a, **c)],
+                [LoxoneWallbox2BinarySensor(c, *a)],
                 control,
             )
     return entities

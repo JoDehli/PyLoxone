@@ -21,7 +21,7 @@ def _intercom(control: dict, ctx: SetupContext) -> list:
             subcontrol = control["subControls"][sub_name]
             sub = add_room_and_cat_to_value_values(ctx.loxconfig, subcontrol)
             sub.update({"name": "{} - {}".format(control["name"], subcontrol["name"])})
-            entities.append(LoxoneIntercomSubControl(**sub))
+            entities.append(LoxoneIntercomSubControl(sub))
     return entities
 
 

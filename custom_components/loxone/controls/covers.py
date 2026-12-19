@@ -13,9 +13,8 @@ from .base import ControlDef, SetupContext
 def _cover(control: dict, ctx: SetupContext) -> list:
     from ..cover import LoxoneGate, LoxoneJalousie, LoxoneWindow
 
-    classes = {"Gate": LoxoneGate, "Window": LoxoneWindow}
-    cls = classes.get(control["type"], LoxoneJalousie)
-    return [cls(**{**control, "hass": ctx.hass})]
+    cls = {"Gate": LoxoneGate, "Window": LoxoneWindow}.get(control["type"], LoxoneJalousie)
+    return [cls(control, hass=ctx.hass)]
 
 
 CONTROLS = (

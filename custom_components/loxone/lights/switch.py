@@ -4,12 +4,12 @@ from typing import Any
 from homeassistant.components.light import ColorMode, LightEntity
 from homeassistant.const import STATE_UNKNOWN
 
-from .. import LoxoneEntity
 from ..const import SENDDOMAIN
+from ..controls.base import ControlEntity
 from ..helpers import get_or_create_device
 
 
-class LoxoneLightSwitch(LoxoneEntity, LightEntity):
+class LoxoneLightSwitch(ControlEntity, LightEntity):
     """Representation of a light switch."""
 
     _attr_color_mode = ColorMode.ONOFF
@@ -18,14 +18,14 @@ class LoxoneLightSwitch(LoxoneEntity, LightEntity):
     _attr_state: None = None
     _attr_available = False
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, control: dict):
+        super().__init__(control, model="Light")
+        self.states = control.get("states") or {}
         self._attr_state = STATE_UNKNOWN
         self._attr_is_on = None
-        self._attr_unique_id = self.uuidAction
-        self._async_add_devices = kwargs["async_add_devices"]
-        self._light_controller_id = kwargs.get("lightcontroller_id", None)
-        self._light_controller_name = kwargs.get("lightcontroller_name", None)
+        self._async_add_devices = control["async_add_devices"]
+        self._light_controller_id = control.get("lightcontroller_id", None)
+        self._light_controller_name = control.get("lightcontroller_name", None)
 
         self._name = self._attr_name
         if self._light_controller_name:
@@ -33,7 +33,7 @@ class LoxoneLightSwitch(LoxoneEntity, LightEntity):
 
         if self._light_controller_id:
             self.type = "LightControllerV2"
-            self._attr_entity_registry_enabled_default = kwargs.get("enabled_default", True)
+            self._attr_entity_registry_enabled_default = control.get("enabled_default", True)
             self._attr_device_info = get_or_create_device(
                 self._light_controller_id, self.name, self.type, self.room
             )

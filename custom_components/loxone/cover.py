@@ -21,13 +21,13 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from homeassistant.const import Platform
-from . import LoxoneEntity
 from .const import (SENDDOMAIN, SERVICE_DISABLE_SUN_AUTOMATION,
                     SERVICE_ENABLE_SUN_AUTOMATION, SERVICE_QUICK_SHADE,
                     SERVICE_WINDOW_SLIGHTLY_OPEN, SUPPORT_QUICK_SHADE,
                     SUPPORT_SLIGHTLY_OPEN, SUPPORT_SUN_AUTOMATION)
 from .controls import SetupContext, build_control_entities
-from .helpers import (get_or_create_device, map_range)
+from .controls.base import ControlEntity
+from .helpers import map_range
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -99,21 +99,18 @@ async def async_setup_entry(
     )
 
 
-class LoxoneGate(LoxoneEntity, CoverEntity):
+class LoxoneGate(ControlEntity, CoverEntity):
     """Loxone Gate"""
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        self.hass = kwargs["hass"]
-        self._position_uuid = kwargs["states"].get("position")
-        self._state_uuid = kwargs["states"].get("active")
+    def __init__(self, control: dict, hass: HomeAssistant):
+        super().__init__(control)
+        self.hass = hass
+        self.states = control.get("states") or {}
+        self._position_uuid = self.states.get("position")
+        self._state_uuid = self.states.get("active")
         self._position = None
         self._is_opening = False
         self._is_closing = False
-        self.type = "Gate"
-        self._attr_device_info = get_or_create_device(
-            self.unique_id, self.name, self.type, self.room
-        )
 
         if self._position is None:
             self._closed = True
@@ -247,11 +244,12 @@ def _window_type(raw: object) -> str | None:
         return None
 
 
-class LoxoneWindow(LoxoneEntity, CoverEntity):
+class LoxoneWindow(ControlEntity, CoverEntity):
     # pylint: disable=no-self-use
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        self.hass = kwargs["hass"]
+    def __init__(self, control: dict, hass: HomeAssistant):
+        super().__init__(control)
+        self.hass = hass
+        self.states = control.get("states") or {}
         self._position = None
         self._target_position = None
         # Unknown until the first position event arrives.
@@ -261,11 +259,6 @@ class LoxoneWindow(LoxoneEntity, CoverEntity):
         # Real structures often carry the type only in details.type, without
         # the "type" state; the state (when present) overrides it.
         self._window_type = _window_type((getattr(self, "details", None) or {}).get("type"))
-
-        self.type = "Window"
-        self._attr_device_info = get_or_create_device(
-            self.unique_id, self.name, self.type, self.room
-        )
 
     async def event_handler(self, e):
         position_uuid = self.states.get("position")
@@ -426,13 +419,14 @@ class LoxoneWindow(LoxoneEntity, CoverEntity):
         self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="slightlyOpen/"))
 
 
-class LoxoneJalousie(LoxoneEntity, CoverEntity):
+class LoxoneJalousie(ControlEntity, CoverEntity):
     """Loxone Jalousie"""
 
     # pylint: disable=no-self-use
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        self.hass = kwargs["hass"]
+    def __init__(self, control: dict, hass: HomeAssistant):
+        super().__init__(control)
+        self.hass = hass
+        self.states = control.get("states") or {}
 
         # Automatic (sun automation) states per the structure file spec:
         # "autoActive" and "infoText". The previously read "autoState" /
@@ -470,11 +464,6 @@ class LoxoneJalousie(LoxoneEntity, CoverEntity):
             self._closed = True
         else:
             self._closed = self.current_cover_position <= 0
-
-        self.type = "Jalousie"
-        self._attr_device_info = get_or_create_device(
-            self.unique_id, self.name, self.type, self.room
-        )
 
     @property
     def supported_features(self):

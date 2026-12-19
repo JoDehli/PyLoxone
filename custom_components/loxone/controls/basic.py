@@ -20,19 +20,19 @@ def _info_only_analog(control: dict, ctx: SetupContext) -> list:
 def _info_only_digital(control: dict, ctx: SetupContext) -> list:
     from ..binary_sensor import LoxoneDigitalSensor
 
-    return [LoxoneDigitalSensor(**{**control, "type": "digital"})]
+    return [LoxoneDigitalSensor({**control, "type": "digital"})]
 
 
 def _presence(control: dict, ctx: SetupContext) -> list:
     from ..binary_sensor import LoxoneDigitalSensor
 
-    return [LoxoneDigitalSensor(**{**control, "type": "presence"})]
+    return [LoxoneDigitalSensor({**control, "type": "presence"})]
 
 
 def _smoke(control: dict, ctx: SetupContext) -> list:
     from ..binary_sensor import LoxoneDigitalSensor
 
-    return [LoxoneDigitalSensor(**{**control, "type": "smoke"})]
+    return [LoxoneDigitalSensor({**control, "type": "smoke"})]
 
 
 def _text_sensor(control: dict, ctx: SetupContext) -> list:
@@ -56,31 +56,31 @@ def _text_state(control: dict, ctx: SetupContext) -> list:
 def _text(control: dict, ctx: SetupContext) -> list:
     from ..text import LoxoneText
 
-    return [LoxoneText(**{**control, "config_entry": ctx.config_entry})]
+    return [LoxoneText(control)]
 
 
 def _switch(control: dict, ctx: SetupContext) -> list:
     from ..switch import LoxoneSwitch
 
-    return [LoxoneSwitch(**control)]
+    return [LoxoneSwitch(control)]
 
 
 def _timed_switch(control: dict, ctx: SetupContext) -> list:
     from ..switch import LoxoneTimedSwitch
 
-    return [LoxoneTimedSwitch(**control)]
+    return [LoxoneTimedSwitch(control)]
 
 
 def _button(control: dict, ctx: SetupContext) -> list:
     from ..button import LoxoneButton
 
-    return [LoxoneButton(**control)]
+    return [LoxoneButton(control)]
 
 
 def _number(control: dict, ctx: SetupContext) -> list:
     from ..number import LoxoneNumber
 
-    return [LoxoneNumber(**control)]
+    return [LoxoneNumber(control)]
 
 
 CONTROLS = (

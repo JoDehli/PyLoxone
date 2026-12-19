@@ -50,6 +50,22 @@ event_secured_websocket_command:
       selector:
         text:
 
+get_control_history:
+  fields:
+    uuid:
+      name: UUID
+      description: Uuid of the control whose activity log you want
+      example: 0f1e0b31-0178-7f77-ffff402fb0c34b9e
+      selector:
+        text:
+    device:
+      name: Entity
+      description: Entity whose activity log you want
+      example: climate.living_room
+      selector:
+        entity:
+          integration: loxone
+
 sync_areas:
   description:
     Applies areas to the loxone entites based on the room from loxone. If area not exists entites will not be
