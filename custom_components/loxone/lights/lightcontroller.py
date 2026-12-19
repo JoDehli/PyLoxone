@@ -1,4 +1,5 @@
 import logging
+import re
 from collections import OrderedDict
 from functools import cached_property
 
@@ -26,6 +27,14 @@ PLAIN_TURN_ON_COMMAND = "changeTo/99"
 # mode ("Stimmung Manuell"): a plain Switch circuit reports "active",
 # Dimmer/EIBDimmer circuits report "position" (0-100).
 CIRCUIT_STATE_KINDS = ("active", "position")
+
+def _colour_brightness(value) -> float:
+    """Brightness (0-100) of ``hsv(h,s,v)`` or ``temp(brightness,kelvin)``; 0 if unknown."""
+    match = re.fullmatch(r"hsv\(\d+,\d+,(\d+)\)|temp\((\d+),\d+\)", str(value or ""))
+    if not match:
+        return 0.0
+    return float(match.group(1) or match.group(2))
+
 
 # Subcontrol types that can carry the master brightness.
 DIMMER_TYPES = ("Dimmer", "EIBDimmer")
@@ -146,6 +155,13 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
                     state_uuid = (control.get("states") or {}).get(kind)
                     if state_uuid:
                         self._circuit_state_uuids[state_uuid] = kind
+                # A colour circuit is lit when its colour has a brightness.
+                # The master colour keeps its colour while everything is off,
+                # so it does not count.
+                if control.get("type") == "ColorPickerV2" and "masterColor" not in uuid:
+                    state_uuid = (control.get("states") or {}).get("color")
+                    if state_uuid:
+                        self._circuit_state_uuids[state_uuid] = "color"
 
         # The Miniserver only adds a masterValue subcontrol when the
         # controller has more than one circuit. With a single dimmer
@@ -332,6 +348,9 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
                         return True
                 except (TypeError, ValueError):
                     continue
+            elif kind == "color":
+                if _colour_brightness(value) > 0:
+                    return True
             elif value:
                 return True
         return False
