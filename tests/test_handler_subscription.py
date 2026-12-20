@@ -25,8 +25,10 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
+from homeassistant.helpers.entity_platform import async_get_platforms
 
-from custom_components.loxone.const import EVENT
+from custom_components.loxone.const import DOMAIN, EVENT
+from custom_components.loxone import LoxoneEntity
 from custom_components.loxone.controls.base import collect_uuids
 
 
@@ -79,8 +81,8 @@ def _control_index(structure: dict) -> dict:
     return index
 
 
-def _listening_entities(hass) -> list:
-    """The objects whose bound method listens to ``loxone_event`` (entities)."""
+def _bus_entities(hass) -> list:
+    """The objects whose bound method listens to ``loxone_event`` on the bus."""
     listeners = hass.bus._listeners.get(EVENT, [])  # noqa: SLF001  (HassJob, event_filter) pairs; no public API lists listeners
     owners = []
     for job, _filter in listeners:
@@ -88,6 +90,12 @@ def _listening_entities(hass) -> list:
         if owner is not None and owner not in owners:
             owners.append(owner)
     return owners
+
+
+def _router(hass):
+    """The router of the (single) loxone config entry."""
+    (coordinator,) = hass.data[DOMAIN].values()
+    return coordinator.router
 
 
 async def _reacts_to(entity, uuids) -> tuple[set, set]:
@@ -131,13 +139,20 @@ async def _reacts_to(entity, uuids) -> tuple[set, set]:
 async def _report(hass, structure) -> list[dict]:
     index = _control_index(structure)
     where = _all_uuids(structure)
+    router = _router(hass)
+    routed = router.subscribers
     rows = []
-    for entity in _listening_entities(hass):
+    for entity in routed + [e for e in _bus_entities(hass) if e not in routed]:
         reacts, mutated = await _reacts_to(entity, list(where))
         control = index.get(getattr(entity, "uuidAction", None))
-        subscribed = collect_uuids(control) if control else None
+        if entity in routed:
+            subscribed = router.subscribed_uuids(entity)  # what production registered
+        else:
+            subscribed = collect_uuids(control) if control else None
         rows.append(
             {
+                "entity": entity,
+                "routed": entity in routed,
                 "cls": f"{type(entity).__module__.rsplit('.', 1)[-1]}.{type(entity).__name__}",
                 "ctype": control.get("type") if control else None,
                 "reacts": reacts,
@@ -185,6 +200,26 @@ async def test_handlers_react_only_to_subscribed_uuids(
 
     controls = [(c, collect_uuids(c)) for c in _all_controls(loxapp3)]
     problems = []
+    routed = [r for r in rows if r["routed"]]
+    assert routed, "no entity is routed: the router would be switched off"
+    bus = _bus_entities(hass)
+    problems += [
+        f"{r['cls']} is routed and also on the bus: it would get every message twice"
+        for r in routed
+        if r["entity"] in bus
+    ]
+    problems += [
+        f"{r['cls']} is routed but listed in UNCHECKED"
+        for r in routed
+        if r["cls"].rsplit(".", 1)[-1] in UNCHECKED
+    ]
+    # Every entity with its own handler must be reachable one way or the other.
+    delivered = {id(r["entity"]) for r in rows}
+    for platform in async_get_platforms(hass, DOMAIN):
+        for entity in platform.entities.values():
+            handler = getattr(type(entity), "event_handler", None)
+            if handler is not None and handler is not LoxoneEntity.event_handler and id(entity) not in delivered:
+                problems.append(f"{type(entity).__name__} has an event_handler and is neither routed nor on the bus")
     for r in rows:
         name = r["cls"].rsplit(".", 1)[-1]
         if not r["reacts"]:

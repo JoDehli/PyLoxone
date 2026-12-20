@@ -322,6 +322,8 @@ class LoxoneCustomSensor(LoxoneEntity, SensorEntity):
 
 
 class LoxoneKeepAliveSensor(LoxoneEntity, SensorEntity):
+    # Its message key ``keep_alive`` is no UUID of the structure file.
+    _message_routing = False
     _attr_name = "Loxone Last Keep Alive Message"
     _attr_icon = "mdi:information-outline"
     _attr_unique_id = "loxone_keep_alive_sensor_uuid"
@@ -796,6 +798,9 @@ class LoxoneNotificationsSensor(LoxoneEntity, SensorEntity):
             self.async_schedule_update_ha_state()
 
 class LoxoneMessageCenterSensor(LoxoneEntity, SensorEntity):
+    # Its handler also reads the keys ``control`` and ``value``, which are
+    # no UUIDs of the structure file.
+    _message_routing = False
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     def __init__(self, miniserver: miniserver.MiniServer, **kwargs):

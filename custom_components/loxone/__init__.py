@@ -42,6 +42,7 @@ from .const import (ATTR_AREA_CREATE, ATTR_CODE, ATTR_DEVICE,
 from .coordinator import (LoxoneCoordinator, clear_stored_token,
                           is_user_blocked, is_user_disabled,
                           user_block_retry_delay)
+from .router import MessageRouter
 from .issues import (create_public_key_issue, create_remote_connect_issue,
                      delete_all_issues, delete_public_key_issue,
                      delete_remote_connect_issue, update_https_issues)
@@ -853,6 +854,11 @@ async def async_setup_entry(hass, config_entry):
             async_dispatcher_send(
                 hass, intercom_state_signal(config_entry.entry_id), intercom_states
             )
+        # Entities with a control of their own are called through the router,
+        # once per message. The bus event stays for user automations and for
+        # the entities that have to listen to it themselves.
+        if coordinator.router is not None:
+            coordinator.router.dispatch(message)
         hass.bus.async_fire(EVENT, message)
 
     async def loxone_discovered(event):
@@ -1197,8 +1203,18 @@ class LoxoneEntity(Entity):
         # ``async_on_remove`` unsubscribes when the entity is removed
         # (unload / reload); otherwise every reload would leave one
         # stale ``event_handler`` per entity on the bus.
-        self.listener = self.hass.bus.async_listen(EVENT, self.event_handler)
-        self.async_on_remove(self.listener)
+        router = self._message_router()
+        subscribed = (
+            router.uuids_for(getattr(self, "uuidAction", None))
+            if router is not None and self._message_routing
+            else None
+        )
+        if subscribed is not None:
+            # Routed: never also on the bus, or every message arrives twice.
+            self.async_on_remove(router.subscribe(self, subscribed))
+        else:
+            self.listener = self.hass.bus.async_listen(EVENT, self.event_handler)
+            self.async_on_remove(self.listener)
         # Rewrite the state when the connection goes up or down, so
         # ``available`` follows it without waiting for the next value.
         registry_entry = getattr(self, "registry_entry", None)
@@ -1217,6 +1233,24 @@ class LoxoneEntity(Entity):
 
     async def event_handler(self, e):
         pass
+
+    # False: the entity listens to ``loxone_event`` itself, because its handler
+    # reads keys the structure file does not list for its control.
+    _message_routing = True
+
+    def _message_router(self) -> MessageRouter | None:
+        """Return the router of this entity's config entry, or ``None``.
+
+        ``None`` when the entity has no registry entry yet or the entry has
+        no coordinator (tests); the entity then stays on the bus.
+        """
+        try:
+            coordinator = self.hass.data.get(DOMAIN, {}).get(
+                self.registry_entry.config_entry_id
+            )
+        except AttributeError:
+            return None
+        return getattr(coordinator, "router", None)
 
     def _connection_available(self) -> bool:
         """Return False while the Loxone connection is down.
