@@ -77,3 +77,21 @@ def test_presence_bit_two_is_the_switch_state(switch):
     for value, expected in ((2, True), (1, False), (3, True)):
         asyncio.run(switch.event_handler(SimpleNamespace(data={"presence-state-uuid": value})))
         assert switch.is_on is expected
+
+
+def test_factory_creates_the_switch_without_presence_simulation():
+    from custom_components.loxone.controls.lights import _light_presence
+
+    # The top-level "presence" key is the "Use in presence simulation" checkbox.
+    # It is absent here, but the controller still has the presence state.
+    assert "presence" not in CONTROL
+    entities = _light_presence(CONTROL, SimpleNamespace())
+    assert len(entities) == 1
+    assert isinstance(entities[0], LoxoneLightPresenceSwitch)
+
+
+def test_factory_skips_controllers_without_presence_state():
+    from custom_components.loxone.controls.lights import _light_presence
+
+    control = {**CONTROL, "states": {}, "presence": True}
+    assert _light_presence(control, SimpleNamespace()) == []

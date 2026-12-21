@@ -98,7 +98,9 @@ def _light_controller(control: dict, ctx: SetupContext) -> list:
 def _light_presence(control: dict, ctx: SetupContext) -> list:
     from ..switch import LoxoneLightPresenceSwitch
 
-    if not control.get("presence", None):
+    # The top-level "presence" flag only mirrors "Use in presence simulation".
+    # The switch itself works on the "presence" state every V2 controller has.
+    if "presence" not in control.get("states", {}):
         return []
     return [LoxoneLightPresenceSwitch({**control, "type": "PresenceDetectionSwitch"})]
 
