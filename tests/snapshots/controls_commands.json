@@ -2082,6 +2082,19 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_class": "InfoOnlyText",
+      "device_type": "InfoOnlyText",
+      "friendly_name": "Free Places",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6005"
+    },
+    "entity_id": "sensor.free_places",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
       "category": "Energy",
       "cool_demand": 0,
       "device_type": "ClimateController",
@@ -2126,6 +2139,39 @@
   {
     "entity_id": "sensor.kitchen_kitchen_ventilation_humidity",
     "skipped": "unavailable after feeding"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Application",
+      "friendly_name": "Camera App",
+      "icon": "mdi:application-outline",
+      "icon_color": "#FF0000",
+      "image": "img.png",
+      "platform": "loxone",
+      "room": "Parlour",
+      "url": "https://camera.local",
+      "uuid": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6001"
+    },
+    "entity_id": "sensor.parlour_camera_app",
+    "state": "https://camera.local"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "MsShortcut",
+      "friendly_name": "Garage Miniserver",
+      "icon": "mdi:server-network",
+      "local_url": "192.168.1.20",
+      "platform": "loxone",
+      "remote_url": "dns.example",
+      "room": "Parlour",
+      "serial_number": "504F11223344",
+      "trust": false,
+      "uuid": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6002"
+    },
+    "entity_id": "sensor.parlour_garage_miniserver",
+    "state": "192.168.1.20"
   },
   {
     "attributes": {
@@ -2233,6 +2279,28 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "controls": [
+        "Free Places",
+        "not-visible-uuid",
+        "Parking Reservations 3",
+        "Parking Reservations 4"
+      ],
+      "device_type": "SystemScheme",
+      "friendly_name": "Parking Reservations",
+      "icon": "mdi:sitemap-outline",
+      "image_path": "scheme.png",
+      "image_version": 3,
+      "main_control": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6005",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6004"
+    },
+    "entity_id": "sensor.parlour_parking_reservations",
+    "state": "Free Places"
+  },
+  {
+    "attributes": {
       "device_type": "WindowMonitor",
       "friendly_name": "Second Window Monitor Open",
       "platform": "loxone",
@@ -2295,6 +2363,23 @@
     },
     "entity_id": "sensor.parlour_test_window_state",
     "state": "tilted"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "MsShortcut",
+      "friendly_name": "Trust Miniserver",
+      "icon": "mdi:server-network",
+      "local_url": null,
+      "platform": "loxone",
+      "remote_url": null,
+      "room": "Parlour",
+      "serial_number": "504F99887766",
+      "trust": true,
+      "uuid": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6003"
+    },
+    "entity_id": "sensor.parlour_trust_miniserver",
+    "state": "504F99887766"
   },
   {
     "attributes": {
