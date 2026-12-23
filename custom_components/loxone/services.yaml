@@ -133,6 +133,14 @@ step_cover:
           options:
             - open
             - close
+    action:
+      default: pulse
+      selector:
+        select:
+          options:
+            - pulse
+            - start
+            - stop
 
 window_slightly_open:
   description: Move a Loxone Window to its partially open (ventilation) position.

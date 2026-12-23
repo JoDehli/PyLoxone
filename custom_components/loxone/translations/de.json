@@ -171,6 +171,10 @@
         "direction": {
           "name": "Richtung",
           "description": "open öffnet, close schließt."
+        },
+        "action": {
+          "name": "Aktion",
+          "description": "pulse ist ein Tipp; start fährt, bis stop gesendet wird."
         }
       }
     },
