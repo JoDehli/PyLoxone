@@ -164,6 +164,20 @@
     }
   },
   "services": {
+    "get_control_notes": {
+      "name": "Get note",
+      "description": "Returns the note (help text) entered for a control in Loxone. It is empty if there is none. Specify an entity or a UUID.",
+      "fields": {
+        "uuid": {
+          "name": "UUID",
+          "description": "Uuid of the control."
+        },
+        "device": {
+          "name": "Entity",
+          "description": "Entity of the control. Takes precedence over the UUID."
+        }
+      }
+    },
     "get_control_history": {
       "name": "Get activity log",
       "description": "Returns the activity log the Miniserver keeps for a control: what happened, when and by whom. Entries can contain user names. Specify an entity or a UUID.",

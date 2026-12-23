@@ -66,6 +66,22 @@ get_control_history:
         entity:
           integration: loxone
 
+get_control_notes:
+  fields:
+    uuid:
+      name: UUID
+      description: Uuid of the control whose note you want
+      example: 0f1e0b31-0178-7f77-ffff402fb0c34b9e
+      selector:
+        text:
+    device:
+      name: Entity
+      description: Entity whose note you want
+      example: light.living_room
+      selector:
+        entity:
+          integration: loxone
+
 sync_areas:
   description:
     Applies areas to the loxone entites based on the room from loxone. If area not exists entites will not be

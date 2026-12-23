@@ -29,6 +29,17 @@ response_variable: log
 
 The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
 
+## Note of a control
+
+The service `loxone.get_control_notes` returns the note (help text) entered for a control in Loxone. Specify the control with `device` or `uuid`, as for the activity log. The answer is `notes`, which is empty if the control has none.
+
+```yaml
+action: loxone.get_control_notes
+data:
+  device: light.living_room
+response_variable: note
+```
+
 ## Some examples
 
 ### Using a TextInput to control a block's API Connector
