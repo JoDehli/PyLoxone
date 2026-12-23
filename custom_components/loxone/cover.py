@@ -21,6 +21,8 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from homeassistant.const import Platform
+import voluptuous as vol
+from homeassistant.exceptions import ServiceValidationError
 from .const import (SENDDOMAIN, SERVICE_DISABLE_SUN_AUTOMATION,
                     SERVICE_ENABLE_SUN_AUTOMATION, SERVICE_QUICK_SHADE,
                     SERVICE_WINDOW_SLIGHTLY_OPEN, SUPPORT_QUICK_SHADE,
@@ -33,6 +35,13 @@ from .miniserver import get_miniserver_from_hass
 _LOGGER = logging.getLogger(__name__)
 
 NEW_COVERS = "covers"
+
+
+async def _async_step_cover(entity, call) -> None:
+    """One short step, like tapping "up" or "down" in the Loxone web interface."""
+    if not hasattr(entity, "step"):
+        raise ServiceValidationError(f"{entity.entity_id} cannot be moved step by step")
+    entity.step(call.data["direction"])
 
 
 async def async_setup_platform(
@@ -87,6 +96,12 @@ async def async_setup_entry(
         SERVICE_QUICK_SHADE,
         {},
         "quick_shade",
+    )
+
+    platform.async_register_entity_service(
+        "step_cover",
+        {vol.Required("direction"): vol.In(["open", "close"])},
+        _async_step_cover,
     )
 
     # Only Window entities advertise SUPPORT_SLIGHTLY_OPEN, so the service
@@ -414,6 +429,13 @@ class LoxoneWindow(ControlEntity, CoverEntity):
             dict(uuid=self.uuidAction, value="moveToPosition/{}".format(position)),
         )
 
+    def step(self, direction: str) -> None:
+        """Short tap: start and stop at once."""
+        for state in ("on", "off"):
+            self.hass.bus.fire(
+                SENDDOMAIN, dict(uuid=self.uuidAction, value=f"{direction}/{state}")
+            )
+
     def slightly_open(self, **kwargs: Any) -> None:
         """Move the window to its partially open position (spec: slightlyOpen/)."""
         self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="slightlyOpen/"))
@@ -721,6 +743,11 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
     def disable_sun_automation(self, **kwargs):
         """Set sun automation."""
         self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="NoAuto"))
+
+    def step(self, direction: str) -> None:
+        """Short tap: a pulse on "up" (open) or "down" (close)."""
+        command = "up/pulse" if direction == "open" else "down/pulse"
+        self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=command))
 
     def quick_shade(self, **kwargs: Any) -> None:
         """Set sun automation."""

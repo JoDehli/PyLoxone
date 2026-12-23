@@ -164,6 +164,16 @@
     }
   },
   "services": {
+    "step_cover": {
+      "name": "Ein Stück fahren",
+      "description": "Fährt eine Loxone-Beschattung oder ein Fenster ein kurzes Stück, wie ein Tipp auf den Knopf in Loxone. Während der Fahrt hält er an.",
+      "fields": {
+        "direction": {
+          "name": "Richtung",
+          "description": "open öffnet, close schließt."
+        }
+      }
+    },
     "get_control_history": {
       "name": "Aktivitätsprotokoll abrufen",
       "description": "Liefert das Aktivitätsprotokoll, das der Miniserver zu einem Baustein führt: was wann durch wen passiert ist. Die Einträge können Benutzernamen enthalten. Gib eine Entität oder eine UUID an.",

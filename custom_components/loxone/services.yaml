@@ -118,6 +118,22 @@ quick_shade:
     entity:
       domain: cover
 
+step_cover:
+  description: Move a Loxone blind or window one short step, like tapping the button in Loxone.
+  target:
+    entity:
+      integration: loxone
+      domain: cover
+  fields:
+    direction:
+      required: true
+      example: open
+      selector:
+        select:
+          options:
+            - open
+            - close
+
 window_slightly_open:
   description: Move a Loxone Window to its partially open (ventilation) position.
   target:
