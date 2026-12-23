@@ -34,3 +34,14 @@ homeassistant:
     sensor.*humidity*:
       device_class: humidity
 ```
+
+## Heating diagnostics
+
+The ClimateController and ClimateControllerUS sensor exposes native state
+attributes when received: `loxone_demand_heat_percent` (aggregate demand in
+percent), `loxone_stage` (native stage code), and `loxone_current_status`
+(native status bitmask). These are independent of `heat_demand` and
+`cool_demand`, which count linked rooms. The IRoomControllerV2 climate entity
+also exposes `loxone_prepare_state` (native preparation code). Missing states
+are omitted rather than reported as zero. These read-only attributes do not
+indicate that electrical power is necessarily being drawn.

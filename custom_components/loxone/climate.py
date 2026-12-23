@@ -631,6 +631,9 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
                 attrs[attribute] = float(self.get_state_value(state))
             except (TypeError, ValueError):
                 pass
+        prepare_state = self.get_state_value("prepareState")
+        if prepare_state is not None:
+            attrs["loxone_prepare_state"] = prepare_state
         return attrs
 
     def _positive_value(self, name, maximum):

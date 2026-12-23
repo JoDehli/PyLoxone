@@ -757,13 +757,24 @@ class LoxoneClimateController(LoxoneEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self):
-        """Return detailed demand attributes."""
-        return {
+        """Return linked-room counts and native HVAC diagnostics."""
+        attrs = {
             **self._attr_extra_state_attributes,
             "heat_demand": self._heat_demand,
             "cool_demand": self._cool_demand,
             "device_type": self.type,
         }
+        for state_name, attribute_name in (
+            ("demandHeat", "loxone_demand_heat_percent"),
+            ("stage", "loxone_stage"),
+            ("currentStatus", "loxone_current_status"),
+        ):
+            state_uuid = self._stateAttribUuids.get(state_name)
+            if state_uuid is not None:
+                value = self._stateAttribValues.get(state_uuid)
+                if value is not None:
+                    attrs[attribute_name] = value
+        return attrs
 
 class LoxoneNotificationsSensor(LoxoneEntity, SensorEntity):
     _attr_should_poll = False
