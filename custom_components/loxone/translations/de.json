@@ -164,6 +164,16 @@
     }
   },
   "services": {
+    "step_cover": {
+      "name": "Ein Stück fahren",
+      "description": "Fährt eine Loxone-Beschattung oder ein Fenster ein kurzes Stück, wie ein Tipp auf den Knopf in Loxone. Während der Fahrt hält er an.",
+      "fields": {
+        "direction": {
+          "name": "Richtung",
+          "description": "open öffnet, close schließt."
+        }
+      }
+    },
     "get_control_notes": {
       "name": "Hinweistext abrufen",
       "description": "Liefert den Hinweistext, der in Loxone zu einem Baustein hinterlegt ist. Er ist leer, wenn es keinen gibt. Gib eine Entität oder eine UUID an.",

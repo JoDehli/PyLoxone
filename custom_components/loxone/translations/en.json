@@ -164,6 +164,16 @@
     }
   },
   "services": {
+    "step_cover": {
+      "name": "Move one step",
+      "description": "Moves a Loxone blind or window a short step, like tapping the button in Loxone. While it is moving, this stops it.",
+      "fields": {
+        "direction": {
+          "name": "Direction",
+          "description": "open or close."
+        }
+      }
+    },
     "get_control_notes": {
       "name": "Get note",
       "description": "Returns the note (help text) entered for a control in Loxone. It is empty if there is none. Specify an entity or a UUID.",
