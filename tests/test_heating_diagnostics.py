@@ -1,6 +1,7 @@
 """Check that native heating messages reach existing HA entity attributes."""
 
 import asyncio
+import json
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
@@ -90,7 +91,9 @@ def test_room_preparation_is_exported_even_when_idle():
 def test_diagnostics_ignore_unrelated_events_and_missing_states():
     """Older structures should not fabricate a zero diagnostic reading."""
     controller = LoxoneClimateController(
-        name="HVAC", uuidAction="source", room="Bedroom",
+        name="HVAC",
+        uuidAction="source",
+        room="Bedroom",
         hass=SimpleNamespace(bus=Mock(), data={}),
         states={"stage": "stage-uuid"},
     )
@@ -109,7 +112,9 @@ def test_diagnostics_ignore_unrelated_events_and_missing_states():
 def test_partial_updates_preserve_other_native_diagnostics():
     """Each native diagnostic is delivered independently by the Miniserver."""
     controller = LoxoneClimateController(
-        name="HVAC", uuidAction="source", room="Bedroom",
+        name="HVAC",
+        uuidAction="source",
+        room="Bedroom",
         hass=SimpleNamespace(bus=Mock(), data={}),
         states={"stage": "stage", "currentStatus": "status", "demandHeat": "heat"},
     )
@@ -120,3 +125,58 @@ def test_partial_updates_preserve_other_native_diagnostics():
     assert attrs["loxone_stage"] == 0.0
     assert attrs["loxone_current_status"] == 257.0
     assert attrs["loxone_demand_heat_percent"] == 10.5
+
+
+async def test_heating_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
+    hass, loxapp3, monkeypatch, mock_connection, mock_entry, setup_loxone_entry
+):
+    """Use the upstream offline HA harness, mocking only the connection."""
+    from homeassistant.helpers import entity_registry as er
+
+    controls = loxapp3["controls"]
+    source = next(c for c in controls.values() if c["type"] == "ClimateController")
+    room = next(c for c in controls.values() if c["type"] == "IRoomControllerV2")
+    test_states = {
+        "controls": "63746c3a-0121-9696-ffff-0000000000010001",
+        "demandHeat": "63746c3a-0121-9696-ffff-0000000000020002",
+        "stage": "63746c3a-0121-9696-ffff-0000000000030003",
+        "currentStatus": "63746c3a-0121-9696-ffff-0000000000040004",
+    }
+    for key, uuid in test_states.items():
+        monkeypatch.setitem(source["states"], key, uuid)
+    entry = await setup_loxone_entry(mock_entry)
+    registry = er.async_get(hass)
+    source_id = registry.async_get_entity_id("sensor", "loxone", source["uuidAction"])
+    room_id = registry.async_get_entity_id("climate", "loxone", room["uuidAction"])
+    assert source_id
+    assert room_id
+    assert "loxone_stage" not in hass.states.get(source_id).attributes
+    sent = list(mock_connection.sent)
+
+    mock_connection.feed(test_states["controls"], json.dumps([{"uuid": room["uuidAction"], "demand": 1}]))
+    mock_connection.feed(test_states["demandHeat"], 10.0)
+    mock_connection.feed(test_states["stage"], 1.0)
+    mock_connection.feed(test_states["currentStatus"], 257.0)
+    mock_connection.feed(room["states"]["prepareState"], 0.0)
+    await hass.async_block_till_done()
+    state = hass.states.get(source_id)
+    assert state.state == "Heating (1)"
+    assert state.attributes["heat_demand"] == 1
+    assert state.attributes["loxone_demand_heat_percent"] == 10.0
+    assert state.attributes["loxone_stage"] == 1.0
+    assert state.attributes["loxone_current_status"] == 257.0
+    assert hass.states.get(room_id).attributes["loxone_prepare_state"] == 0.0
+
+    mock_connection.feed(test_states["stage"], 0.0)
+    mock_connection.feed(test_states["demandHeat"], 0.0)
+    mock_connection.feed(room["states"]["prepareState"], 1.0)
+    await hass.async_block_till_done()
+    state = hass.states.get(source_id)
+    assert state.attributes["loxone_stage"] == 0.0
+    assert state.attributes["loxone_current_status"] == 257.0
+    assert state.attributes["heat_demand"] == 1
+    assert state.attributes["loxone_demand_heat_percent"] == 0.0
+    assert hass.states.get(room_id).attributes["loxone_prepare_state"] == 1.0
+    assert mock_connection.sent == sent
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
