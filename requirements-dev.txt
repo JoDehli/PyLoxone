@@ -16,6 +16,10 @@
 # version here — or, when HA moved on in between, the test run dies with a
 # missing pytest. Keeping them apart keeps both usable at the same time.
 pytest-homeassistant-custom-component==0.13.375
+# Not pulled in as a pinned version by the line above. habluetooth 10 removed
+# `recover_adapter`, which the test harness patches. 7.1.2 is what the Home
+# Assistant version above pins; bump both together.
+habluetooth==7.1.2
 
 # Linting / formatting (kept in lock-step with the version enforced in CI).
 ruff==0.15.20
