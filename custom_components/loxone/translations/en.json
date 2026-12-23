@@ -171,6 +171,10 @@
         "direction": {
           "name": "Direction",
           "description": "open or close."
+        },
+        "action": {
+          "name": "Action",
+          "description": "pulse is a tap; start moves until stop is sent."
         }
       }
     },

@@ -38,10 +38,13 @@ NEW_COVERS = "covers"
 
 
 async def _async_step_cover(entity, call) -> None:
-    """One short step, like tapping "up" or "down" in the Loxone web interface."""
+    """Like the "up" and "down" buttons of the Loxone web interface.
+
+    A tap sends "pulse"; holding the button sends "start" and, on release, "stop".
+    """
     if not hasattr(entity, "step"):
         raise ServiceValidationError(f"{entity.entity_id} cannot be moved step by step")
-    entity.step(call.data["direction"])
+    entity.step(call.data["direction"], call.data.get("action", "pulse"))
 
 
 async def async_setup_platform(
@@ -100,7 +103,10 @@ async def async_setup_entry(
 
     platform.async_register_entity_service(
         "step_cover",
-        {vol.Required("direction"): vol.In(["open", "close"])},
+        {
+            vol.Required("direction"): vol.In(["open", "close"]),
+            vol.Optional("action", default="pulse"): vol.In(["pulse", "start", "stop"]),
+        },
         _async_step_cover,
     )
 
@@ -429,9 +435,10 @@ class LoxoneWindow(ControlEntity, CoverEntity):
             dict(uuid=self.uuidAction, value="moveToPosition/{}".format(position)),
         )
 
-    def step(self, direction: str) -> None:
-        """Short tap: start and stop at once."""
-        for state in ("on", "off"):
+    def step(self, direction: str, action: str = "pulse") -> None:
+        """A tap starts and stops at once."""
+        states = {"pulse": ("on", "off"), "start": ("on",), "stop": ("off",)}[action]
+        for state in states:
             self.hass.bus.fire(
                 SENDDOMAIN, dict(uuid=self.uuidAction, value=f"{direction}/{state}")
             )
@@ -744,9 +751,11 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
         """Set sun automation."""
         self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="NoAuto"))
 
-    def step(self, direction: str) -> None:
-        """Short tap: a pulse on "up" (open) or "down" (close)."""
-        command = "up/pulse" if direction == "open" else "down/pulse"
+    def step(self, direction: str, action: str = "pulse") -> None:
+        """The "up" (open) or "down" (close) input: pulse, on or off."""
+        way = "up" if direction == "open" else "down"
+        off = "UpOff" if way == "up" else "DownOff"
+        command = {"pulse": f"{way}/pulse", "start": way, "stop": off}[action]
         self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=command))
 
     def quick_shade(self, **kwargs: Any) -> None:

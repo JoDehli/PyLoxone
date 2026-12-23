@@ -35,6 +35,25 @@ async def test_commands(cls, direction, commands):
     assert [c.args[1]["value"] for c in entity.hass.bus.fire.call_args_list] == commands
 
 
+@pytest.mark.parametrize(
+    ("cls", "direction", "action", "commands"),
+    [
+        (LoxoneJalousie, "open", "start", ["up"]),
+        (LoxoneJalousie, "open", "stop", ["UpOff"]),
+        (LoxoneJalousie, "close", "start", ["down"]),
+        (LoxoneJalousie, "close", "stop", ["DownOff"]),
+        (LoxoneWindow, "close", "start", ["close/on"]),
+        (LoxoneWindow, "close", "stop", ["close/off"]),
+    ],
+)
+async def test_holding(cls, direction, action, commands):
+    entity = _entity(cls)
+    await _async_step_cover(
+        entity, SimpleNamespace(data={"direction": direction, "action": action})
+    )
+    assert [c.args[1]["value"] for c in entity.hass.bus.fire.call_args_list] == commands
+
+
 async def test_a_gate_is_rejected():
     with pytest.raises(ServiceValidationError):
         await _async_step_cover(
