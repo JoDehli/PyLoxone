@@ -682,6 +682,33 @@ class LoxoneRoomControllerOverrideSensor(SensorEntity):
                 self._attr_options.append(self._attr_native_value)
             self.async_schedule_update_ha_state()
 
+# Structure File V17.0, p. 51, ClimateControllerUS currentStatus.
+# The documented bit numbers are one-based; unknown bits stay in the raw code.
+_HVAC_STATUS_FLAGS = (
+    "heating_stage_1",
+    "heating_stage_2",
+    "emergency_heating",
+    "cooling_stage_1",
+    "cooling_stage_2",
+    "switching_to_cooling",
+    "switching_to_heating",
+    "reversing_valve_delay",
+    "fan_overrun_delay",
+    "minimum_off_time_delay",
+    "heating_outdoor_temperature_limit",
+    "cooling_outdoor_temperature_limit",
+    "insufficient_cooling_demand",
+    "insufficient_heating_demand",
+)
+
+
+def _hvac_status_flags(status: int) -> list[str]:
+    """Decode known set bits; the raw code remains independently available."""
+    return [
+        flag for bit, flag in enumerate(_HVAC_STATUS_FLAGS) if status & (1 << bit)
+    ]
+
+
 class LoxoneClimateController(LoxoneEntity, SensorEntity):
     """Climate controller sensor that fires demand events for IRoomControllerV2.
 
@@ -778,6 +805,9 @@ class LoxoneClimateController(LoxoneEntity, SensorEntity):
             value = parse_loxone_state_code(self._stateAttribValues.get(state_uuid))
             if value is not None:
                 attrs[attribute_name] = value
+        status = attrs.get("current_status")
+        if status is not None and status >= 0:
+            attrs["current_status_flags"] = _hvac_status_flags(status)
         return attrs
 
 class LoxoneHVACPercentageSensor(ControlEntity, SensorEntity):

@@ -59,7 +59,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `IRoomControllerV2` | `climate`, `switch`, `sensor` | 🟡 Partial | A fixed temperature for a chosen time is available as the `loxone.set_temporary_temperature` service. The comfort, economy offset and protection temperatures, and the preparation state, are read-only attributes. |
 | `IRoomController` | `climate` | 🟡 Partial | Timer commands are missing. |
 | `AcControl` | `climate` | 🟡 Partial | |
-| `ClimateController`, `ClimateControllerUS` | `sensor` | 🟡 Partial | Linked-room demand counts; native stage and status attributes when reported, plus optional demand and switch-on threshold sensors. |
+| `ClimateController`, `ClimateControllerUS` | `sensor` | 🟡 Partial | Linked-room demand counts; native stage, status and decoded flags when reported, plus optional demand and switch-on threshold sensors. |
 | `Ventilation` | `fan` | 🟡 Partial | Speed and presets, plus presence, humidity, air-quality and outdoor-temperature sensors. |
 
 ## Security, audio and intercom

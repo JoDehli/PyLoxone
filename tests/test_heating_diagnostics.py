@@ -2,6 +2,8 @@
 
 import asyncio
 import json
+
+import pytest
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
@@ -44,6 +46,10 @@ def test_hvac_diagnostics_preserve_linked_room_counts():
         assert controller.extra_state_attributes["heat_demand"] == 1
         assert controller.extra_state_attributes["stage"] == 1.0
         assert controller.extra_state_attributes["current_status"] == 257.0
+        assert controller.extra_state_attributes["current_status_flags"] == [
+            "heating_stage_1",
+            "fan_overrun_delay",
+        ]
 
         asyncio.run(
             controller.event_handler(
@@ -60,6 +66,7 @@ def test_hvac_diagnostics_preserve_linked_room_counts():
         assert controller.extra_state_attributes["heat_demand"] == 1
         assert controller.extra_state_attributes["stage"] == 0.0
         assert controller.extra_state_attributes["current_status"] == 0.0
+        assert controller.extra_state_attributes["current_status_flags"] == []
 
 
 def test_room_preparation_is_exported_even_when_idle():
@@ -101,6 +108,7 @@ def test_diagnostics_ignore_unrelated_events_and_missing_states():
         attrs = controller.extra_state_attributes
         assert attrs["stage"] == 0.0
         assert "current_status" not in attrs
+        assert "current_status_flags" not in attrs
 
 
 def test_partial_updates_preserve_other_native_diagnostics():
@@ -184,6 +192,7 @@ async def test_heating_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
     assert state.attributes["heat_demand"] == 1
     assert state.attributes["stage"] == 1.0
     assert state.attributes["current_status"] == 257.0
+    assert state.attributes["current_status_flags"] == ["heating_stage_1", "fan_overrun_delay"]
     assert hass.states.get(room_id).attributes["prepare_state"] == 0.0
 
     mock_connection.feed(test_states["stage"], 0.0)
@@ -192,6 +201,7 @@ async def test_heating_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
     state = hass.states.get(source_id)
     assert state.attributes["stage"] == 0.0
     assert state.attributes["current_status"] == 257.0
+    assert state.attributes["current_status_flags"] == ["heating_stage_1", "fan_overrun_delay"]
     assert state.attributes["heat_demand"] == 1
     assert hass.states.get(room_id).attributes["prepare_state"] == 1.0
     assert mock_connection.sent == sent
@@ -254,3 +264,55 @@ async def test_hvac_percentage_sensors_are_opt_in(  # noqa: PLR0913
     assert mock_connection.sent == sent
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
+
+
+@pytest.mark.parametrize(
+    ("code", "flags"),
+    [
+        (1, ["heating_stage_1"]),
+        (2, ["heating_stage_2"]),
+        (4, ["emergency_heating"]),
+        (8, ["cooling_stage_1"]),
+        (16, ["cooling_stage_2"]),
+        (32, ["switching_to_cooling"]),
+        (64, ["switching_to_heating"]),
+        (128, ["reversing_valve_delay"]),
+        (256, ["fan_overrun_delay"]),
+        (512, ["minimum_off_time_delay"]),
+        (1024, ["heating_outdoor_temperature_limit"]),
+        (2048, ["cooling_outdoor_temperature_limit"]),
+        (4096, ["insufficient_cooling_demand"]),
+        (8192, ["insufficient_heating_demand"]),
+        (513, ["heating_stage_1", "minimum_off_time_delay"]),
+        (16385, ["heating_stage_1"]),  # Unknown bit retained in raw status.
+        (0, []),
+    ],
+)
+def test_hvac_decodes_documented_status_bits(code, flags):
+    """Known flags are stable and unknown bits don't fabricate diagnostics."""
+    controller = LoxoneClimateController(
+        name="HVAC",
+        uuidAction="source",
+        room="Bedroom",
+        hass=SimpleNamespace(bus=Mock(), data={}),
+        states={"currentStatus": "status"},
+    )
+    with patch.object(controller, "schedule_update_ha_state"):
+        asyncio.run(controller.event_handler(SimpleNamespace(data={"status": float(code)})))
+    assert controller.extra_state_attributes["current_status"] == code
+    assert controller.extra_state_attributes["current_status_flags"] == flags
+
+
+@pytest.mark.parametrize("value", [-1, 0.5, True, None, float("nan")])
+def test_hvac_does_not_decode_invalid_status(value):
+    """Invalid or negative bitmasks must not appear as a list of active flags."""
+    controller = LoxoneClimateController(
+        name="HVAC",
+        uuidAction="source",
+        room="Bedroom",
+        hass=SimpleNamespace(bus=Mock(), data={}),
+        states={"currentStatus": "status"},
+    )
+    with patch.object(controller, "schedule_update_ha_state"):
+        asyncio.run(controller.event_handler(SimpleNamespace(data={"status": value})))
+    assert "current_status_flags" not in controller.extra_state_attributes

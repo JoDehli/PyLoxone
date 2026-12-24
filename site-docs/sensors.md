@@ -39,7 +39,10 @@ homeassistant:
 
 The `ClimateController` and `ClimateControllerUS` sensors expose `stage`
 (0 off, 1 first stage, 2 second stage) and `current_status` (the native
-status bitmask). The existing `heat_demand` and `cool_demand` attributes
+status bitmask). The derived `current_status_flags` list names the documented
+active flags (e.g. `heating_stage_1`, `minimum_off_time_delay`,
+`insufficient_heating_demand`). Zero is an empty list; unknown bits remain
+in the numeric status and are not given speculative names. The existing `heat_demand` and `cool_demand` attributes
 count linked rooms requesting heat or cooling.
 
 Each HVAC controller can also provide **Heating demand**, **Cooling demand**,
