@@ -1,10 +1,7 @@
-"""Reauth logs in itself, and asks a two-step user for the TOTP code.
+"""Setup and reauth log in themselves, and ask a two-step user for the code.
 
-The user step does not connect, so a 2FA user's first login fails during
-setup (``LoxoneTwoStepError``, a ``LoxoneUnauthorisedError``) and HA starts
-the reauth flow. That flow logs in with user and password, asks for the code
-in a second step when the Miniserver wants one, keeps the token and drops the
-password.
+Both log in with user and password, ask for the TOTP code in a second step
+when the Miniserver wants one, keep the token and drop the password.
 """
 
 from __future__ import annotations
@@ -308,3 +305,85 @@ async def test_two_step_reauth_in_home_assistant(
     assert mock_entry.options["username"] == "new"
     assert "password" not in mock_entry.options
     assert "otp" not in mock_entry.data and "otp" not in mock_entry.options
+
+
+_SETUP_INPUT = {"host": "10.0.0.2", "port": 80, "username": "new", "password": "pw"}
+
+
+async def _start_setup(hass):
+    result = await hass.config_entries.flow.async_init(
+        "loxone", context={"source": "user"}
+    )
+    assert result["step_id"] == "user"
+    return result["flow_id"]
+
+
+async def _submit(hass, flow_id, user_input):
+    with patch("custom_components.loxone.async_setup_entry", return_value=True):
+        result = await hass.config_entries.flow.async_configure(flow_id, user_input)
+        await hass.async_block_till_done()
+    return result
+
+
+def _assert_token_only_entry(result):
+    assert result["type"] == "create_entry"
+    assert result["title"] == "PyLoxone (10.0.0.2)"
+    assert result["data"] == TOKEN
+    assert result["options"]["username"] == "new"
+    assert "password" not in result["options"]
+    assert "otp" not in result["options"]
+
+
+class TestSetup:
+    async def test_without_two_step(self, hass, enable_custom_integrations):
+        flow_id = await _start_setup(hass)
+        _assert_token_only_entry(await _submit(hass, flow_id, _SETUP_INPUT))
+
+    async def test_code_is_asked_without_a_reauth(
+        self, hass, enable_custom_integrations
+    ):
+        FakeConnection.two_step = True
+        flow_id = await _start_setup(hass)
+        result = await _submit(hass, flow_id, _SETUP_INPUT)
+        assert result["step_id"] == "user_otp"
+        assert result["errors"] == {}
+
+        result = await _submit(hass, flow_id, {"otp": "abc"})
+        assert result["errors"] == {"base": "otp_required"}
+
+        FakeConnection.outcome = _two_step(463)
+        result = await _submit(hass, flow_id, {"otp": "000000"})
+        assert result["step_id"] == "user_otp"
+        assert result["errors"] == {"base": "otp_invalid"}
+
+        FakeConnection.outcome = None
+        _assert_token_only_entry(await _submit(hass, flow_id, {"otp": "123456"}))
+
+    @pytest.mark.parametrize(
+        ("error", "key"),
+        [
+            (LoxoneUnauthorisedError("401"), "invalid_auth"),
+            (LoxoneConnectionError("down"), "cannot_connect"),
+            (_two_step(470), "otp_blocked"),
+        ],
+    )
+    async def test_error_stays_on_the_first_form(
+        self, hass, enable_custom_integrations, error, key
+    ):
+        FakeConnection.outcome = error
+        flow_id = await _start_setup(hass)
+        result = await _submit(hass, flow_id, _SETUP_INPUT)
+        assert result["step_id"] == "user"
+        assert result["errors"] == {"base": key}
+        assert not hass.config_entries.async_entries("loxone")
+
+    async def test_rejected_password_returns_to_the_first_form(
+        self, hass, enable_custom_integrations
+    ):
+        FakeConnection.two_step = True
+        flow_id = await _start_setup(hass)
+        await _submit(hass, flow_id, _SETUP_INPUT)
+        FakeConnection.outcome = LoxoneUnauthorisedError("401")
+        result = await _submit(hass, flow_id, {"otp": "123456"})
+        assert result["step_id"] == "user"
+        assert result["errors"] == {"base": "invalid_auth"}

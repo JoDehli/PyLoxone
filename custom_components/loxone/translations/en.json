@@ -95,6 +95,13 @@
           "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect."
         }
       },
+      "user_otp": {
+        "title": "Two-step verification",
+        "description": "Enter the current 6-digit code from the authenticator app. The code is used once to log in and is not stored.",
+        "data": {
+          "otp": "Two-step code"
+        }
+      },
       "reauth_confirm": {
         "title": "Re-authenticate Loxone",
         "description": "The Miniserver rejected the login or asks for it again. Enter the current credentials. A user with two-step verification is asked for the code next.",

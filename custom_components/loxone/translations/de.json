@@ -95,6 +95,13 @@
           "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect."
         }
       },
+      "user_otp": {
+        "title": "Zwei-Schritt-Verifizierung",
+        "description": "Bitte den aktuellen 6-stelligen Code aus der Authenticator-App eingeben. Der Code wird einmal für die Anmeldung genutzt und nicht gespeichert.",
+        "data": {
+          "otp": "Zwei-Schritt-Code"
+        }
+      },
       "reauth_confirm": {
         "title": "Loxone erneut anmelden",
         "description": "Der Miniserver hat die Anmeldung abgelehnt oder verlangt sie erneut. Bitte die aktuellen Zugangsdaten eingeben. Bei Zwei-Schritt-Verifizierung wird anschließend der Code abgefragt.",

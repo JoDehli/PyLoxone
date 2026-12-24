@@ -164,8 +164,8 @@ DATA_SCHEMA_REAUTH = vol.Schema(
     }
 )
 
-# Second reauth step, only for a user with two-step verification (TOTP).
-DATA_SCHEMA_REAUTH_OTP = vol.Schema(
+# Second step of setup and reauth, only for a user with two-step verification (TOTP).
+DATA_SCHEMA_OTP = vol.Schema(
     {
         vol.Required(CONF_OTP): TextSelector(
             TextSelectorConfig(
@@ -228,13 +228,6 @@ class _CapturingTokenStore:
             self.token = dict(token)
 
 
-CONFIG_FLOW = {
-    "user": SchemaFlowFormStep(
-        schema=DATA_SCHEMA_SETUP,
-        validate_user_input=validate_loxone_setup,
-    ),
-}
-
 OPTIONS_FLOW = {
     "init": SchemaFlowFormStep(
         schema=DATA_SCHEMA_OPTIONS,
@@ -247,13 +240,59 @@ class LoxoneFlowHandler(SchemaConfigFlowHandler, domain=DOMAIN):
     """Handle Loxone config flow."""
 
     VERSION = 5
-    config_flow = CONFIG_FLOW
+    # The user steps log in and can branch to the code step, which a schema
+    # flow cannot express, so they are written out below.
+    config_flow: dict[str, SchemaFlowFormStep] = {}
     options_flow = OPTIONS_FLOW
 
     def async_config_entry_title(self, options: Mapping[str, Any]) -> str:
         """Return config entry title."""
         host = options.get(CONF_HOST, "Loxone")
         return f"PyLoxone ({host})"
+
+    async def async_step_user(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Ask for the connection settings and log in with them."""
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            try:
+                options = await validate_loxone_setup(
+                    cast(SchemaCommonFlowHandler, None), dict(user_input)
+                )
+            except SchemaFlowError:
+                errors["base"] = "invalid_credentials_encoding"
+            else:
+                # Kept in the flow only: the two-step login needs the
+                # password again, together with the code.
+                self._login_options = options
+                try:
+                    return await self._async_finish_setup()
+                except LoxoneTwoStepError as err:
+                    if err.otp_required:
+                        return self._show_otp_form("user_otp", {})
+                    errors["base"] = _login_error_key(err)
+                except _LOGIN_ERRORS as err:
+                    errors["base"] = _login_error_key(err)
+        return self._show_user_form(user_input or {}, errors)
+
+    async def async_step_user_otp(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Ask for the one-time code during setup."""
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            otp = str(user_input.get(CONF_OTP, "")).strip()
+            if not re.search(r"\d", otp):
+                return self._show_otp_form("user_otp", {"base": "otp_required"})
+            try:
+                return await self._async_finish_setup(otp)
+            except _LOGIN_ERRORS as err:
+                errors["base"] = _login_error_key(err)
+            if errors["base"] == "invalid_auth":
+                # Only the first form can correct the user or password.
+                return self._show_user_form(self._login_options, errors)
+        return self._show_otp_form("user_otp", errors)
 
     async def async_step_reauth(
         self, entry_data: Mapping[str, Any]
@@ -279,12 +318,12 @@ class LoxoneFlowHandler(SchemaConfigFlowHandler, domain=DOMAIN):
             else:
                 # Kept in the flow only: the two-step login needs the
                 # password again, together with the code.
-                self._reauth_options = {**entry.options, **user_input}
+                self._login_options = {**entry.options, **user_input}
                 try:
                     return await self._async_finish_reauth(entry)
                 except LoxoneTwoStepError as err:
                     if err.otp_required:
-                        return self._show_otp_form({})
+                        return self._show_otp_form("reauth_otp", {})
                     errors["base"] = _login_error_key(err)
                 except _LOGIN_ERRORS as err:
                     errors["base"] = _login_error_key(err)
@@ -298,7 +337,7 @@ class LoxoneFlowHandler(SchemaConfigFlowHandler, domain=DOMAIN):
         if user_input is not None:
             otp = str(user_input.get(CONF_OTP, "")).strip()
             if not re.search(r"\d", otp):
-                return self._show_otp_form({"base": "otp_required"})
+                return self._show_otp_form("reauth_otp", {"base": "otp_required"})
             try:
                 return await self._async_finish_reauth(self._get_reauth_entry(), otp)
             except _LOGIN_ERRORS as err:
@@ -306,9 +345,21 @@ class LoxoneFlowHandler(SchemaConfigFlowHandler, domain=DOMAIN):
             if errors["base"] == "invalid_auth":
                 # Only the first form can correct the user or password.
                 return self._show_reauth_form(
-                    self._reauth_options[CONF_USERNAME], errors
+                    self._login_options[CONF_USERNAME], errors
                 )
-        return self._show_otp_form(errors)
+        return self._show_otp_form("reauth_otp", errors)
+
+    def _show_user_form(
+        self, values: Mapping[str, Any], errors: dict[str, str]
+    ) -> ConfigFlowResult:
+        suggested = {k: v for k, v in values.items() if k != CONF_PASSWORD}
+        return self.async_show_form(
+            step_id="user",
+            data_schema=self.add_suggested_values_to_schema(
+                DATA_SCHEMA_SETUP, suggested
+            ),
+            errors=errors,
+        )
 
     def _show_reauth_form(
         self, username: str, errors: dict[str, str]
@@ -321,29 +372,43 @@ class LoxoneFlowHandler(SchemaConfigFlowHandler, domain=DOMAIN):
             errors=errors,
         )
 
-    def _show_otp_form(self, errors: dict[str, str]) -> ConfigFlowResult:
+    def _show_otp_form(
+        self, step_id: str, errors: dict[str, str]
+    ) -> ConfigFlowResult:
         return self.async_show_form(
-            step_id="reauth_otp",
-            data_schema=DATA_SCHEMA_REAUTH_OTP,
+            step_id=step_id,
+            data_schema=DATA_SCHEMA_OTP,
             errors=errors,
+        )
+
+    async def _async_finish_setup(self, otp: str | None = None) -> ConfigFlowResult:
+        """Log in once and create the entry with the token."""
+        options = dict(self._login_options)
+        token = await self._async_login({}, options, otp)
+        options.pop(CONF_PASSWORD, None)
+        # Not the schema flow's ``async_create_entry``: it cannot set ``data``.
+        return super(SchemaConfigFlowHandler, self).async_create_entry(
+            title=self.async_config_entry_title(options),
+            data=token,
+            options=options,
         )
 
     async def _async_finish_reauth(
         self, entry: Any, otp: str | None = None
     ) -> ConfigFlowResult:
         """Log in once, store the token and reload the entry with it."""
-        options = dict(self._reauth_options)
-        token = await self._async_login(entry, options, otp)
+        options = dict(self._login_options)
+        token = await self._async_login(dict(entry.data), options, otp)
         options.pop(CONF_PASSWORD, None)
         return self.async_update_reload_and_abort(
             entry, options=options, data_updates=token
         )
 
     async def _async_login(
-        self, entry: Any, options: Mapping[str, Any], otp: str | None
+        self, data: dict[str, Any], options: Mapping[str, Any], otp: str | None
     ) -> dict[str, Any]:
         """Log in with the password (and code) and return the token to store."""
-        store = _CapturingTokenStore(cleared_token_data(dict(entry.data)))
+        store = _CapturingTokenStore(cleared_token_data(data))
         api = LoxoneConnection(
             host=options[CONF_HOST],
             port=options[CONF_PORT],

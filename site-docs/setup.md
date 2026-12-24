@@ -127,11 +127,12 @@ After a successful login the integration saves the Loxone token in its config en
 
 Loxone Config 17.3 can protect a Miniserver user with a one-time code from an authenticator app. The integration supports this for **TOTP** only (firmware 17.3.11.18 or later). E-mail codes and passkeys are not supported.
 
-1. Add the integration as usual, with that user's name and password. The Miniserver asks for the code, so Home Assistant shows **Re-authenticate Loxone** right away.
-2. Open it and enter the user and the password.
-3. In the next step, enter the current 6-digit code from the authenticator app in **Two-step code**. Enter the code just before you submit it: it is only valid for about 30 seconds.
-4. The integration logs in with the code and saves the token. The password and the code are not kept.
+1. Add the integration as usual, with that user's name and password.
+2. In the next step, enter the current 6-digit code from the authenticator app in **Two-step code**. Enter the code just before you submit it: it is only valid for about 30 seconds.
+3. The integration logs in with the code and saves the token. The password and the code are not kept.
 
-After that the integration reconnects and renews the token without a code. The token lasts about 90 days and is renewed while Home Assistant runs. You only enter a code again if the token is lost or the Miniserver revokes it (for example if you delete the token in Loxone Config).
+If Home Assistant needs a new code later, it shows **Re-authenticate Loxone**: enter the user and password, then the code.
+
+After that first login the integration reconnects and renews the token without a code. The token lasts about 90 days and is renewed while Home Assistant runs. You only enter a code again if the token is lost or the Miniserver revokes it (for example if you delete the token in Loxone Config).
 
 If the form says the code is wrong, check that the clocks of the Miniserver and the phone are right. After several wrong codes the Miniserver blocks the user for a while.
