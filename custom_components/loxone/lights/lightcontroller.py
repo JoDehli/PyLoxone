@@ -47,6 +47,66 @@ VALUE_STATE_KINDS = ("active", "position", "min", "max", "color", "sequence")
 MASTER_KEYS = ("masterValue", "masterColor")
 
 
+def circuit_state_kinds(uuid: str, control: dict) -> dict[str, str]:
+    """``{state uuid: kind}`` of the states that show whether a circuit is lit."""
+    if "masterValue" in uuid:
+        return {}
+    states = control.get("states") or {}
+    kinds = {states[kind]: kind for kind in CIRCUIT_STATE_KINDS if states.get(kind)}
+    # A colour circuit is lit when its colour has a brightness. The master
+    # colour keeps its colour while everything is off, so it does not count.
+    if control.get("type") == "ColorPickerV2" and "masterColor" not in uuid:
+        if states.get("color"):
+            kinds[states["color"]] = "color"
+    return kinds
+
+
+def master_dimmer(sub_controls: dict) -> dict | None:
+    """The subcontrol carrying the master brightness, if there is one.
+
+    The Miniserver only adds a masterValue subcontrol when the controller has
+    more than one circuit. With a single dimmer circuit that circuit takes the
+    master's place (same states and command format).
+    """
+    master = None
+    circuits = []
+    for uuid, control in sub_controls.items():
+        if "masterValue" in uuid and control.get("type") in DIMMER_TYPES:
+            master = control
+        elif "masterValue" not in uuid and "masterColor" not in uuid:
+            circuits.append(control)
+    if not master and len(circuits) == 1 and circuits[0].get("type") in DIMMER_TYPES:
+        master = circuits[0]
+    return master
+
+
+def any_circuit_on(states: dict, kinds: dict) -> bool:
+    """Whether any of the circuit ``states`` is lit."""
+    for state_uuid, value in states.items():
+        kind = kinds.get(state_uuid, "active")
+        if kind == "position":
+            try:
+                if float(value) > 0:
+                    return True
+            except (TypeError, ValueError):
+                continue
+        elif kind == "color":
+            if _colour_brightness(value) > 0:
+                return True
+        elif value:
+            return True
+    return False
+
+
+def manual_mode_is_on(states: dict, kinds: dict, master_uuid, master_position) -> bool:
+    """is_on for the manual mood: circuits first, then the master value."""
+    if states:
+        return any_circuit_on(states, kinds)
+    if master_uuid:
+        return (master_position or 0) > 0
+    return True
+
+
 class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEntity):
     """Representation of a Light Controller V2."""
 
@@ -101,7 +161,6 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
         self._uuid_dict = {}
 
         self._sub_controls = OrderedDict({})
-        circuits = []
         self._circuits = []
         # key ("AI14" or "masterColor") -> colour picker of the controller
         self._pickers = {}
@@ -146,33 +205,9 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
                         ),
                     }
                 )
-            if "masterValue" in uuid and control.get("type") in DIMMER_TYPES:
-                self._master_value = control
-            elif "masterValue" not in uuid:
-                if "masterColor" not in uuid:
-                    circuits.append(control)
-                for kind in CIRCUIT_STATE_KINDS:
-                    state_uuid = (control.get("states") or {}).get(kind)
-                    if state_uuid:
-                        self._circuit_state_uuids[state_uuid] = kind
-                # A colour circuit is lit when its colour has a brightness.
-                # The master colour keeps its colour while everything is off,
-                # so it does not count.
-                if control.get("type") == "ColorPickerV2" and "masterColor" not in uuid:
-                    state_uuid = (control.get("states") or {}).get("color")
-                    if state_uuid:
-                        self._circuit_state_uuids[state_uuid] = "color"
+            self._circuit_state_uuids.update(circuit_state_kinds(uuid, control))
 
-        # The Miniserver only adds a masterValue subcontrol when the
-        # controller has more than one circuit. With a single dimmer
-        # circuit that circuit is the master brightness, so it takes the
-        # master's place (same states and command format).
-        if (
-            not self._master_value
-            and len(circuits) == 1
-            and circuits[0].get("type") in DIMMER_TYPES
-        ):
-            self._master_value = circuits[0]
+        self._master_value = master_dimmer(kwargs.get("subControls", {}))
 
         if self._master_value:
             self._master_value_uuid = self._master_value.get("uuidAction")
@@ -332,28 +367,12 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
         state, <= 0.9.24 reported on, which is the historically correct
         fallback (manual mood means the circuits were touched).
         """
-        if self._circuit_states:
-            return self._any_circuit_on()
-        if self._master_position_uuid:
-            return (self._master_position_loxone or 0) > 0
-        return True
-
-    def _any_circuit_on(self) -> bool:
-        """Return True if any tracked circuit state is lit."""
-        for state_uuid, value in self._circuit_states.items():
-            kind = self._circuit_state_uuids.get(state_uuid, "active")
-            if kind == "position":
-                try:
-                    if float(value) > 0:
-                        return True
-                except (TypeError, ValueError):
-                    continue
-            elif kind == "color":
-                if _colour_brightness(value) > 0:
-                    return True
-            elif value:
-                return True
-        return False
+        return manual_mode_is_on(
+            self._circuit_states,
+            self._circuit_state_uuids,
+            self._master_position_uuid,
+            self._master_position_loxone,
+        )
 
     async def event_handler(self, event):
         request_update = False
