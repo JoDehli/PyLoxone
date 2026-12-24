@@ -10,8 +10,8 @@ from custom_components.loxone.const import CLIMATE_EVENT, CONF_HVAC_AUTO_MODE
 from custom_components.loxone.sensor import LoxoneClimateController
 
 
-def test_hvac_native_values_are_distinct_from_the_linked_room_count():
-    """A positive demand percentage and stage arrive separately from the count."""
+def test_hvac_diagnostics_preserve_linked_room_counts():
+    """Stage and status arrive independently of the linked-room count."""
     hass = SimpleNamespace(bus=Mock(), data={})
     controller = LoxoneClimateController(
         name="Heating and Cooling Controller",
@@ -20,12 +20,11 @@ def test_hvac_native_values_are_distinct_from_the_linked_room_count():
         hass=hass,
         states={
             "controls": "controls-uuid",
-            "demandHeat": "demand-uuid",
             "stage": "stage-uuid",
             "currentStatus": "status-uuid",
         },
     )
-    assert "loxone_stage" not in controller.extra_state_attributes
+    assert "stage" not in controller.extra_state_attributes
 
     with patch.object(controller, "schedule_update_ha_state") as write_state:
         asyncio.run(
@@ -33,7 +32,6 @@ def test_hvac_native_values_are_distinct_from_the_linked_room_count():
                 SimpleNamespace(
                     data={
                         "controls-uuid": '[{"uuid": "room", "demand": 1}]',
-                        "demand-uuid": 10.0,
                         "stage-uuid": 1.0,
                         "status-uuid": 257.0,
                     }
@@ -44,15 +42,13 @@ def test_hvac_native_values_are_distinct_from_the_linked_room_count():
         hass.bus.async_fire.assert_called_once_with(CLIMATE_EVENT, {"uuid": "room", "value": 1})
         assert controller.native_value == "Heating (1)"
         assert controller.extra_state_attributes["heat_demand"] == 1
-        assert controller.extra_state_attributes["loxone_demand_heat_percent"] == 10.0
-        assert controller.extra_state_attributes["loxone_stage"] == 1.0
-        assert controller.extra_state_attributes["loxone_current_status"] == 257.0
+        assert controller.extra_state_attributes["stage"] == 1.0
+        assert controller.extra_state_attributes["current_status"] == 257.0
 
         asyncio.run(
             controller.event_handler(
                 SimpleNamespace(
                     data={
-                        "demand-uuid": 0.0,
                         "stage-uuid": 0.0,
                         "status-uuid": 0.0,
                     }
@@ -62,9 +58,8 @@ def test_hvac_native_values_are_distinct_from_the_linked_room_count():
         assert write_state.call_count == 2
         assert hass.bus.async_fire.call_count == 1
         assert controller.extra_state_attributes["heat_demand"] == 1
-        assert controller.extra_state_attributes["loxone_demand_heat_percent"] == 0.0
-        assert controller.extra_state_attributes["loxone_stage"] == 0.0
-        assert controller.extra_state_attributes["loxone_current_status"] == 0.0
+        assert controller.extra_state_attributes["stage"] == 0.0
+        assert controller.extra_state_attributes["current_status"] == 0.0
 
 
 def test_room_preparation_is_exported_even_when_idle():
@@ -78,13 +73,13 @@ def test_room_preparation_is_exported_even_when_idle():
         details={"timerModes": []},
         **{CONF_HVAC_AUTO_MODE: 0},
     )
-    assert "loxone_prepare_state" not in controller.extra_state_attributes
+    assert "prepare_state" not in controller.extra_state_attributes
 
     with patch.object(controller, "schedule_update_ha_state") as write_state:
-        asyncio.run(controller.event_handler(SimpleNamespace(data={"prepare-uuid": 1.0})))
-        assert controller.extra_state_attributes["loxone_prepare_state"] == 1.0
+        asyncio.run(controller.event_handler(SimpleNamespace(data={"prepare-uuid": -1.0})))
+        assert controller.extra_state_attributes["prepare_state"] == -1
         asyncio.run(controller.event_handler(SimpleNamespace(data={"prepare-uuid": 0.0})))
-        assert controller.extra_state_attributes["loxone_prepare_state"] == 0.0
+        assert controller.extra_state_attributes["prepare_state"] == 0.0
         assert write_state.call_count == 2
 
 
@@ -100,13 +95,12 @@ def test_diagnostics_ignore_unrelated_events_and_missing_states():
     with patch.object(controller, "schedule_update_ha_state") as write:
         asyncio.run(controller.event_handler(SimpleNamespace(data={"other": 10.0})))
         write.assert_not_called()
-        assert "loxone_stage" not in controller.extra_state_attributes
+        assert "stage" not in controller.extra_state_attributes
         asyncio.run(controller.event_handler(SimpleNamespace(data={"stage-uuid": 0.0})))
         write.assert_called_once_with()
         attrs = controller.extra_state_attributes
-        assert attrs["loxone_stage"] == 0.0
-        assert "loxone_current_status" not in attrs
-        assert "loxone_demand_heat_percent" not in attrs
+        assert attrs["stage"] == 0.0
+        assert "current_status" not in attrs
 
 
 def test_partial_updates_preserve_other_native_diagnostics():
@@ -116,15 +110,43 @@ def test_partial_updates_preserve_other_native_diagnostics():
         uuidAction="source",
         room="Bedroom",
         hass=SimpleNamespace(bus=Mock(), data={}),
-        states={"stage": "stage", "currentStatus": "status", "demandHeat": "heat"},
+        states={"stage": "stage", "currentStatus": "status"},
     )
     with patch.object(controller, "schedule_update_ha_state"):
-        for data in ({"stage": 2.0}, {"status": 257.0}, {"heat": 10.5}, {"stage": 0.0}):
+        for data in ({"stage": 2.0}, {"status": 257.0}, {"stage": 0.0}):
             asyncio.run(controller.event_handler(SimpleNamespace(data=data)))
     attrs = controller.extra_state_attributes
-    assert attrs["loxone_stage"] == 0.0
-    assert attrs["loxone_current_status"] == 257.0
-    assert attrs["loxone_demand_heat_percent"] == 10.5
+    assert attrs["stage"] == 0.0
+    assert attrs["current_status"] == 257.0
+
+
+def test_invalid_diagnostics_do_not_reset_linked_room_demand():
+    """Only a message for the controls UUID can update the room counts."""
+    hass = SimpleNamespace(bus=Mock(), data={})
+    controller = LoxoneClimateController(
+        name="HVAC",
+        uuidAction="source",
+        room="Bedroom",
+        hass=hass,
+        states={"controls": "linked", "stage": "stage", "currentStatus": "status"},
+    )
+    with patch.object(controller, "schedule_update_ha_state"):
+        asyncio.run(
+            controller.event_handler(
+                SimpleNamespace(
+                    data={
+                        "linked": '[{"uuid": "room", "demand": 1}]',
+                        "stage": "[]",
+                        "status": float("nan"),
+                    }
+                )
+            )
+        )
+    attrs = controller.extra_state_attributes
+    assert attrs["heat_demand"] == 1
+    assert "stage" not in attrs
+    assert "current_status" not in attrs
+    hass.bus.async_fire.assert_called_once_with(CLIMATE_EVENT, {"uuid": "room", "value": 1})
 
 
 async def test_heating_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
@@ -138,7 +160,6 @@ async def test_heating_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
     room = next(c for c in controls.values() if c["type"] == "IRoomControllerV2")
     test_states = {
         "controls": "63746c3a-0121-9696-ffff-0000000000010001",
-        "demandHeat": "63746c3a-0121-9696-ffff-0000000000020002",
         "stage": "63746c3a-0121-9696-ffff-0000000000030003",
         "currentStatus": "63746c3a-0121-9696-ffff-0000000000040004",
     }
@@ -150,11 +171,10 @@ async def test_heating_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
     room_id = registry.async_get_entity_id("climate", "loxone", room["uuidAction"])
     assert source_id
     assert room_id
-    assert "loxone_stage" not in hass.states.get(source_id).attributes
+    assert "stage" not in hass.states.get(source_id).attributes
     sent = list(mock_connection.sent)
 
     mock_connection.feed(test_states["controls"], json.dumps([{"uuid": room["uuidAction"], "demand": 1}]))
-    mock_connection.feed(test_states["demandHeat"], 10.0)
     mock_connection.feed(test_states["stage"], 1.0)
     mock_connection.feed(test_states["currentStatus"], 257.0)
     mock_connection.feed(room["states"]["prepareState"], 0.0)
@@ -162,21 +182,18 @@ async def test_heating_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
     state = hass.states.get(source_id)
     assert state.state == "Heating (1)"
     assert state.attributes["heat_demand"] == 1
-    assert state.attributes["loxone_demand_heat_percent"] == 10.0
-    assert state.attributes["loxone_stage"] == 1.0
-    assert state.attributes["loxone_current_status"] == 257.0
-    assert hass.states.get(room_id).attributes["loxone_prepare_state"] == 0.0
+    assert state.attributes["stage"] == 1.0
+    assert state.attributes["current_status"] == 257.0
+    assert hass.states.get(room_id).attributes["prepare_state"] == 0.0
 
     mock_connection.feed(test_states["stage"], 0.0)
-    mock_connection.feed(test_states["demandHeat"], 0.0)
     mock_connection.feed(room["states"]["prepareState"], 1.0)
     await hass.async_block_till_done()
     state = hass.states.get(source_id)
-    assert state.attributes["loxone_stage"] == 0.0
-    assert state.attributes["loxone_current_status"] == 257.0
+    assert state.attributes["stage"] == 0.0
+    assert state.attributes["current_status"] == 257.0
     assert state.attributes["heat_demand"] == 1
-    assert state.attributes["loxone_demand_heat_percent"] == 0.0
-    assert hass.states.get(room_id).attributes["loxone_prepare_state"] == 1.0
+    assert hass.states.get(room_id).attributes["prepare_state"] == 1.0
     assert mock_connection.sent == sent
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()

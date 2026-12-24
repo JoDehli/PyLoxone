@@ -35,7 +35,7 @@ from .const import (CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_HVAC_AUTO_MODE, CONF
                     PRESET_PAUSED_WINDOW, PRESET_SCHEDULE, SENDDOMAIN,
                     SERVICE_SET_TEMPORARY_TEMPERATURE)
 from .controls import SetupContext, build_control_entities
-from .helpers import get_or_create_device, temperature_unit_from_format
+from .helpers import get_or_create_device, parse_loxone_state_code, temperature_unit_from_format
 from .irc_actions import (ACTIONS as IRC_ACTIONS, IRC_OVERRIDE_MANUAL_MODE_ID,
                           LOXONE_EPOCH, RoomControllerActionsMixin,
                           async_handle_action)
@@ -631,9 +631,9 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
                 attrs[attribute] = float(self.get_state_value(state))
             except (TypeError, ValueError):
                 pass
-        prepare_state = self.get_state_value("prepareState")
+        prepare_state = parse_loxone_state_code(self.get_state_value("prepareState"))
         if prepare_state is not None:
-            attrs["loxone_prepare_state"] = prepare_state
+            attrs["prepare_state"] = prepare_state
         return attrs
 
     def _positive_value(self, name, maximum):

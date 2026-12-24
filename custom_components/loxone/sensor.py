@@ -36,7 +36,8 @@ from homeassistant.const import Platform
 from .const import CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, THROTTLE_KEEP_ALIVE_TIME
 from .controls import SetupContext, build_control_entities
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
-                      get_or_create_device, temperature_unit_from_format)
+                      get_or_create_device, parse_loxone_state_code,
+                      temperature_unit_from_format)
 from .miniserver import get_miniserver_from_hass
 from custom_components.loxone import LoxoneEntity, miniserver
 
@@ -713,7 +714,11 @@ class LoxoneClimateController(LoxoneEntity, SensorEntity):
         for key in set(self._stateAttribUuids.values()) & e.data.keys():
             raw = e.data[key]
             # Parse JSON control lists from the Miniserver
-            if isinstance(raw, str) and raw.startswith("["):
+            if (
+                key == self._stateAttribUuids.get("controls")
+                and isinstance(raw, str)
+                and raw.startswith("[")
+            ):
                 try:
                     parsed = json.loads(raw)
                     self._stateAttribValues[key] = parsed
@@ -765,15 +770,13 @@ class LoxoneClimateController(LoxoneEntity, SensorEntity):
             "device_type": self.type,
         }
         for state_name, attribute_name in (
-            ("demandHeat", "loxone_demand_heat_percent"),
-            ("stage", "loxone_stage"),
-            ("currentStatus", "loxone_current_status"),
+            ("stage", "stage"),
+            ("currentStatus", "current_status"),
         ):
             state_uuid = self._stateAttribUuids.get(state_name)
-            if state_uuid is not None:
-                value = self._stateAttribValues.get(state_uuid)
-                if value is not None:
-                    attrs[attribute_name] = value
+            value = parse_loxone_state_code(self._stateAttribValues.get(state_uuid))
+            if value is not None:
+                attrs[attribute_name] = value
         return attrs
 
 class LoxoneNotificationsSensor(LoxoneEntity, SensorEntity):
