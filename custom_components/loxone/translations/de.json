@@ -458,6 +458,16 @@
         }
       }
     },
+    "set_presence_detection": {
+      "name": "Anwesenheitserkennung schalten",
+      "description": "Legt fest, ob der Lichtregler auf seine Präsenz- und Bewegungsmelder reagiert.",
+      "fields": {
+        "enabled": {
+          "name": "Aktiv",
+          "description": "Ob die Anwesenheitserkennung eingeschaltet ist."
+        }
+      }
+    },
     "next_mood": {
       "name": "Nächste Stimmung",
       "description": "Wechselt zur nächsten Stimmung. Noch nicht an einem Miniserver geprüft.",
