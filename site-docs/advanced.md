@@ -40,6 +40,23 @@ data:
 response_variable: note
 ```
 
+## Moving a blind or window step by step
+
+The action `loxone.step_cover` works like the "up" and "down" buttons in Loxone. It exists for Jalousie and Window covers; a Gate is rejected with an error.
+
+- `direction`: `open` or `close`.
+- `action`: `pulse` (default) is a tap and moves a short step. While the cover is moving, a tap stops it. `start` moves the cover until `stop` is sent with the same direction.
+
+```yaml
+action: loxone.step_cover
+target:
+  entity_id: cover.office_door
+data:
+  direction: close
+```
+
+Use `start` and `stop` for a button that moves the cover only while it is held down. If `stop` is never sent, the cover keeps moving.
+
 ## Some examples
 
 ### Using a TextInput to control a block's API Connector
