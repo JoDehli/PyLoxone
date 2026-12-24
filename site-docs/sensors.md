@@ -34,3 +34,27 @@ homeassistant:
     sensor.*humidity*:
       device_class: humidity
 ```
+
+## Room controller diagnostics
+
+The `IRoomControllerV2` climate entity includes additional read-only
+diagnostics when reported by the Miniserver:
+
+- `effective_target_temperature`: the native current target (`tempTarget`),
+  independently of the Home Assistant target or target range.
+- `comfort_temperature_offset`, `comfort_tolerance`, and
+  `excess_energy_temp_offset`: room temperature adjustments and tolerance,
+  in native Miniserver temperature units, like the existing temperature
+  settings.
+- `temperature_boundary_info`: native information code (0 insufficient
+  data, 1 available, 2 no data); `capabilities`: native capability bitmask.
+- `open_window`: reported window state.
+- `override_entries`: current override entries, including reason, level,
+  severity, source and timer flag when provided. Start and end are UTC
+  ISO timestamps; zero timestamps are null. An empty list means no
+  entries; an unavailable or unreadable list is omitted. Existing
+  `override_until` retains its local-time representation.
+
+The diagnostics do not change the standard climate state, its commands
+or target/range semantics. See the [Loxone structure-file specification](https://www.loxone.com/enen/wp-content/uploads/sites/3/2026/04/1700_Structure-File.pdf)
+(pp. 73–76).
