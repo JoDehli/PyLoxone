@@ -42,6 +42,14 @@ The `ClimateController` and `ClimateControllerUS` sensors expose `stage`
 status bitmask). The existing `heat_demand` and `cool_demand` attributes
 count linked rooms requesting heat or cooling.
 
+Each HVAC controller can also provide **Heating demand**, **Cooling demand**,
+and **Switch-on threshold** diagnostic sensors, when the Miniserver reports
+the corresponding states. All three are read-only percentages and disabled
+by default. Enable them from the HVAC device's entity list in Home Assistant.
+The two demand sensors support Home Assistant long-term statistics. The
+threshold is a setting and has regular state history when Recorder includes
+the sensor.
+
 The `IRoomControllerV2` climate entity exposes `prepare_state` (-1 cooling
 down, 0 idle, 1 heating up). Diagnostic attributes appear when their native
 values are available. See the [Loxone structure file specification](https://www.loxone.com/enen/wp-content/uploads/sites/3/2026/04/1700_Structure-File.pdf)

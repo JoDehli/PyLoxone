@@ -24,7 +24,7 @@ from homeassistant.const import (CONF_DEVICE_CLASS, CONF_NAME,
                                  UnitOfEnergy, UnitOfPower, UnitOfRatio,
                                  UnitOfSpeed, UnitOfTemperature, UnitOfVolume,
                                  UnitOfVolumeFlowRate, EntityCategory)
-from homeassistant.core import HomeAssistant, callback
+from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir, entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import DeviceInfo
@@ -35,6 +35,7 @@ from homeassistant.util import dt as dt_util
 from homeassistant.const import Platform
 from .const import CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, THROTTLE_KEEP_ALIVE_TIME
 from .controls import SetupContext, build_control_entities
+from .controls.base import ControlEntity
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
                       get_or_create_device, parse_loxone_state_code,
                       temperature_unit_from_format)
@@ -778,6 +779,40 @@ class LoxoneClimateController(LoxoneEntity, SensorEntity):
             if value is not None:
                 attrs[attribute_name] = value
         return attrs
+
+class LoxoneHVACPercentageSensor(ControlEntity, SensorEntity):
+    """An optional diagnostic sensor for a native HVAC percentage."""
+
+    _attr_native_unit_of_measurement = PERCENTAGE
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_entity_registry_enabled_default = False
+
+    def __init__(
+        self,
+        control: dict,
+        state_uuid: str,
+        *,
+        key: str,
+        label: str,
+        state_class: SensorStateClass | None,
+    ) -> None:
+        """Follow one native state while sharing the parent HVAC device."""
+        super().__init__(control, key=key, suffix=label)
+        self._state_uuid = state_uuid
+        self._attr_state_class = state_class
+
+    async def event_handler(self, event: Event) -> None:
+        """Store a valid percentage when the Miniserver pushes its state."""
+        value = event.data.get(self._state_uuid)
+        if (
+            isinstance(value, (int, float))
+            and not isinstance(value, bool)
+            and 0 <= value <= 100  # noqa: PLR2004
+            and value != self.native_value
+        ):
+            self._attr_native_value = value
+            self.async_write_ha_state()
+
 
 class LoxoneNotificationsSensor(LoxoneEntity, SensorEntity):
     _attr_should_poll = False

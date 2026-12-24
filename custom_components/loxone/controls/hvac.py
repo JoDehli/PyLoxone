@@ -8,6 +8,7 @@ lazily.
 
 from __future__ import annotations
 
+from homeassistant.components.sensor import SensorEntity, SensorStateClass
 from homeassistant.const import Platform
 
 from ..const import (
@@ -100,9 +101,24 @@ def _ac_control(control: dict, ctx: SetupContext) -> list:
 
 
 def _climate_controller(control: dict, ctx: SetupContext) -> list:
-    from ..sensor import LoxoneClimateController
+    from ..sensor import LoxoneClimateController, LoxoneHVACPercentageSensor
 
-    return [LoxoneClimateController(**{**control, "type": "climate_controller", "hass": ctx.hass})]
+    entities: list[SensorEntity] = [
+        LoxoneClimateController(**{**control, "type": "climate_controller", "hass": ctx.hass})
+    ]
+    states = control.get("states") or {}
+    for state, key, label, state_class in (
+        ("demandHeat", "heat-demand-percent", "Heating demand", SensorStateClass.MEASUREMENT),
+        ("demandCool", "cool-demand-percent", "Cooling demand", SensorStateClass.MEASUREMENT),
+        ("threshold", "demand-threshold-percent", "Switch-on threshold", None),
+    ):
+        if state_uuid := states.get(state):
+            entities.append(
+                LoxoneHVACPercentageSensor(
+                    control, state_uuid, key=key, label=label, state_class=state_class
+                )
+            )
+    return entities
 
 
 CONTROLS = (

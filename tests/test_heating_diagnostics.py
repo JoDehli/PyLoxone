@@ -197,3 +197,60 @@ async def test_heating_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
     assert mock_connection.sent == sent
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
+
+
+async def test_hvac_percentage_sensors_are_opt_in(  # noqa: PLR0913
+    hass, loxapp3, monkeypatch, mock_connection, mock_entry, setup_loxone_entry
+):
+    """Enable registered diagnostics and exercise live-style value messages."""
+    from homeassistant.helpers import entity_registry as er
+
+    controls = loxapp3["controls"].values()
+    hvac = next(control for control in controls if control["type"] == "ClimateController")
+    hvac_us = next(control for control in controls if control["type"] == "ClimateControllerUS")
+    sources = (
+        (hvac, "demandHeat", "heat-demand-percent", "heat", 37.5, "measurement"),
+        (hvac, "demandCool", "cool-demand-percent", "cool", 0, "measurement"),
+        (hvac, "threshold", "demand-threshold-percent", "threshold", 100, None),
+        (hvac_us, "demandHeat", "heat-demand-percent", "heat-us", 10, "measurement"),
+    )
+    for controller, state, _, uuid, _, _ in sources:
+        monkeypatch.setitem(controller["states"], state, uuid)
+
+    entry = await setup_loxone_entry(mock_entry)
+    registry = er.async_get(hass)
+    assert registry.async_get_entity_id("sensor", "loxone", f"{hvac_us['uuidAction']}-cool-demand-percent") is None
+    registered = []
+    for controller, _, key, uuid, value, state_class in sources:
+        parent_uuid = controller["uuidAction"]
+        parent_id = registry.async_get_entity_id("sensor", "loxone", parent_uuid)
+        entity_id = registry.async_get_entity_id("sensor", "loxone", f"{parent_uuid}-{key}")
+        entity = registry.async_get(entity_id)
+        assert entity.device_id == registry.async_get(parent_id).device_id
+        assert entity.entity_category == "diagnostic"
+        assert entity.disabled_by == er.RegistryEntryDisabler.INTEGRATION
+        assert hass.states.get(entity_id) is None
+        registered.append((entity_id, uuid, value, state_class))
+        registry.async_update_entity(entity_id, disabled_by=None)
+
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    sent = list(mock_connection.sent)
+    for entity_id, uuid, value, _ in registered:
+        assert hass.states.get(entity_id).state == "unknown"
+        mock_connection.feed(uuid, value)
+    await hass.async_block_till_done()
+
+    for entity_id, _, value, state_class in registered:
+        state = hass.states.get(entity_id)
+        assert float(state.state) == value
+        assert state.attributes["unit_of_measurement"] == "%"
+        assert state.attributes.get("state_class") == state_class
+    for invalid in (True, "50", float("nan"), float("inf"), -1, 101):
+        mock_connection.feed("heat", invalid)
+    await hass.async_block_till_done()
+    assert hass.states.get(registered[0][0]).state == "37.5"
+    assert hass.states.get(registered[3][0]).state == "10"
+    assert mock_connection.sent == sent
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
