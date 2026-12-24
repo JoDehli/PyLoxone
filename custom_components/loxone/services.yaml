@@ -404,6 +404,17 @@ set_next_mood:
       selector:
         boolean:
 
+set_presence_detection:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    enabled:
+      required: true
+      selector:
+        boolean:
+
 next_mood:
   target:
     entity:

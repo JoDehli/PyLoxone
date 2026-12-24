@@ -468,6 +468,16 @@
         }
       }
     },
+    "set_presence_detection": {
+      "name": "Set presence detection",
+      "description": "Sets whether the light controller reacts to its presence and motion detectors.",
+      "fields": {
+        "enabled": {
+          "name": "Enabled",
+          "description": "Whether presence detection is on."
+        }
+      }
+    },
     "next_mood": {
       "name": "Next mood",
       "description": "Changes to the next mood. Not yet checked on a Miniserver.",
