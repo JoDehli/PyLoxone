@@ -164,6 +164,20 @@
     }
   },
   "services": {
+    "step_cover": {
+      "name": "Move one step",
+      "description": "Moves a Loxone blind or window a short step, like tapping the button in Loxone. While it is moving, this stops it.",
+      "fields": {
+        "direction": {
+          "name": "Direction",
+          "description": "open or close."
+        },
+        "action": {
+          "name": "Action",
+          "description": "pulse is a tap; start moves until stop is sent."
+        }
+      }
+    },
     "get_control_history": {
       "name": "Get activity log",
       "description": "Returns the activity log the Miniserver keeps for a control: what happened, when and by whom. Entries can contain user names. Specify an entity or a UUID.",
