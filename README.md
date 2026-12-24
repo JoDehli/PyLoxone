@@ -20,9 +20,9 @@ He really helped me a lot to with the new token based authentication. Thanks Paw
 #### This release works for the version 2025.2.4 and newer!!
 
 > [!IMPORTANT]
-> **New: [PyLoxone UI](https://github.com/JoDehli/PyLoxone-Ui)** – Home Assistant dashboard cards with a Loxone-like user experience, built for PyLoxone. They follow your active Home Assistant theme and are installed separately via HACS (type **Dashboard**).
+> **New: [PyLoxone UI](https://github.com/JoDehli/PyLoxone-Ui)** – dashboard cards that feel like Loxone. Many special Loxone controls cannot be mapped one to one to Home Assistant; PyLoxone UI offers them as cards, without cluttering Home Assistant with extra entities.
 >
-> The project is at an early stage: so far it contains the **room controller card** (`IRoomControllerV2`) and the **light controller card** (`LightControllerV2`: moods, light circuits, master brightness and colour, colour changer, daylight; in development). The cards work through PyLoxone's own actions, see the actions of the `climate` and `light` platforms in Developer tools → Actions.
+> There are cards for the **room controller** (`IRoomControllerV2`), the **light controller** (`LightControllerV2`) and **blinds and windows** (`Jalousie`, `Window`). Install them separately from the marketplace (HACS), type **Dashboard**. Some features need a PyLoxone newer than 0.15.0, see the [requirements](https://github.com/JoDehli/PyLoxone-Ui#requirements).
 
 ## Quick start
 
