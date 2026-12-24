@@ -6,6 +6,7 @@ https://github.com/JoDehli/PyLoxone
 """
 
 import logging
+import re
 from typing import Any, Mapping, cast
 
 import voluptuous as vol
@@ -160,18 +161,19 @@ DATA_SCHEMA_REAUTH = vol.Schema(
         vol.Required(CONF_PASSWORD): TextSelector(
             TextSelectorConfig(type=TextSelectorType.PASSWORD)
         ),
-        # Only for a user with two-step verification (TOTP). Left empty, the
-        # entry reloads with the password as before.
-        vol.Optional(CONF_OTP): TextSelector(
+    }
+)
+
+# Second reauth step, only for a user with two-step verification (TOTP).
+DATA_SCHEMA_REAUTH_OTP = vol.Schema(
+    {
+        vol.Required(CONF_OTP): TextSelector(
             TextSelectorConfig(
                 type=TextSelectorType.TEXT, autocomplete="one-time-code"
             )
         ),
     }
 )
-
-# Cleared on reauth: the cached token belongs to the old credentials.
-_EMPTY_TOKEN = {"token": "", "hash_alg": "", "valid_until": ""}
 
 def two_step_error_key(err: LoxoneTwoStepError) -> str:
     """Form error for a two-step answer of the Miniserver (codes 460 to 473)."""
@@ -182,6 +184,28 @@ def two_step_error_key(err: LoxoneTwoStepError) -> str:
     if err.code in (466, 470):
         return "otp_blocked"
     return "otp_failed"
+
+
+# Everything a login in the flow can raise.
+_LOGIN_ERRORS = (
+    LoxoneException,
+    LoxoneConnectionError,
+    LoxoneConnectionClosedOk,
+    LoxoneOutOfServiceException,
+    OSError,
+    TimeoutError,
+)
+
+
+def _login_error_key(err: BaseException) -> str:
+    """Form error for a failed login, logged without credentials."""
+    if isinstance(err, LoxoneTwoStepError):
+        _LOGGER.warning("Two-step login refused with code %s (%s)", err.code, err)
+        return two_step_error_key(err)
+    if isinstance(err, LoxoneUnauthorisedError):
+        return "invalid_auth"
+    _LOGGER.warning("Could not log in to the Miniserver: %s", err)
+    return "cannot_connect"
 
 
 class _CapturingTokenStore:
@@ -240,66 +264,85 @@ class LoxoneFlowHandler(SchemaConfigFlowHandler, domain=DOMAIN):
     async def async_step_reauth_confirm(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Ask for new credentials and reload the entry with them."""
+        """Ask for new credentials and log in with them."""
         entry = self._get_reauth_entry()
         errors: dict[str, str] = {}
+        username = entry.options.get(CONF_USERNAME, "")
         if user_input is not None:
-            user_input = dict(user_input)
-            otp = str(user_input.pop(CONF_OTP, "") or "").strip()
+            username = user_input.get(CONF_USERNAME, username)
             try:
                 user_input = await validate_loxone_setup(
-                    cast(SchemaCommonFlowHandler, None), user_input
+                    cast(SchemaCommonFlowHandler, None), dict(user_input)
                 )
             except SchemaFlowError:
                 errors["base"] = "invalid_credentials_encoding"
             else:
-                if not otp:
-                    return self.async_update_reload_and_abort(
-                        entry,
-                        options={**entry.options, **user_input},
-                        data_updates=_EMPTY_TOKEN,
-                    )
-                # A code is good for one login and the Miniserver wants it
-                # with the password, so log in here, once, and keep the
-                # token. The entry then reconnects with the token.
-                options = {**entry.options, **user_input}
+                # Kept in the flow only: the two-step login needs the
+                # password again, together with the code.
+                self._reauth_options = {**entry.options, **user_input}
                 try:
-                    token = await self._async_login_with_otp(entry, options, otp)
+                    return await self._async_finish_reauth(entry)
                 except LoxoneTwoStepError as err:
-                    _LOGGER.warning(
-                        "Two-step login refused with code %s (%s)", err.code, err
-                    )
-                    errors["base"] = two_step_error_key(err)
-                except LoxoneUnauthorisedError:
-                    errors["base"] = "invalid_auth"
-                except (
-                    LoxoneException,
-                    LoxoneConnectionError,
-                    LoxoneConnectionClosedOk,
-                    LoxoneOutOfServiceException,
-                    OSError,
-                    TimeoutError,
-                ) as err:
-                    _LOGGER.warning("Could not log in with the code: %s", err)
-                    errors["base"] = "cannot_connect"
-                else:
-                    options.pop(CONF_PASSWORD, None)
-                    return self.async_update_reload_and_abort(
-                        entry, options=options, data_updates=token
-                    )
+                    if err.otp_required:
+                        return self._show_otp_form({})
+                    errors["base"] = _login_error_key(err)
+                except _LOGIN_ERRORS as err:
+                    errors["base"] = _login_error_key(err)
+        return self._show_reauth_form(username, errors)
+
+    async def async_step_reauth_otp(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Ask for the one-time code of a user with two-step verification."""
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            otp = str(user_input.get(CONF_OTP, "")).strip()
+            if not re.search(r"\d", otp):
+                return self._show_otp_form({"base": "otp_required"})
+            try:
+                return await self._async_finish_reauth(self._get_reauth_entry(), otp)
+            except _LOGIN_ERRORS as err:
+                errors["base"] = _login_error_key(err)
+            if errors["base"] == "invalid_auth":
+                # Only the first form can correct the user or password.
+                return self._show_reauth_form(
+                    self._reauth_options[CONF_USERNAME], errors
+                )
+        return self._show_otp_form(errors)
+
+    def _show_reauth_form(
+        self, username: str, errors: dict[str, str]
+    ) -> ConfigFlowResult:
         return self.async_show_form(
             step_id="reauth_confirm",
             data_schema=self.add_suggested_values_to_schema(
-                DATA_SCHEMA_REAUTH,
-                {CONF_USERNAME: entry.options.get(CONF_USERNAME, "")},
+                DATA_SCHEMA_REAUTH, {CONF_USERNAME: username}
             ),
             errors=errors,
         )
 
-    async def _async_login_with_otp(
-        self, entry: Any, options: Mapping[str, Any], otp: str
+    def _show_otp_form(self, errors: dict[str, str]) -> ConfigFlowResult:
+        return self.async_show_form(
+            step_id="reauth_otp",
+            data_schema=DATA_SCHEMA_REAUTH_OTP,
+            errors=errors,
+        )
+
+    async def _async_finish_reauth(
+        self, entry: Any, otp: str | None = None
+    ) -> ConfigFlowResult:
+        """Log in once, store the token and reload the entry with it."""
+        options = dict(self._reauth_options)
+        token = await self._async_login(entry, options, otp)
+        options.pop(CONF_PASSWORD, None)
+        return self.async_update_reload_and_abort(
+            entry, options=options, data_updates=token
+        )
+
+    async def _async_login(
+        self, entry: Any, options: Mapping[str, Any], otp: str | None
     ) -> dict[str, Any]:
-        """Log in with the one-time code and return the token to store."""
+        """Log in with the password (and code) and return the token to store."""
         store = _CapturingTokenStore(cleared_token_data(dict(entry.data)))
         api = LoxoneConnection(
             host=options[CONF_HOST],

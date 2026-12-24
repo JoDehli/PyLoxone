@@ -97,14 +97,17 @@
       },
       "reauth_confirm": {
         "title": "Loxone erneut anmelden",
-        "description": "Der Miniserver hat Benutzername oder Passwort abgelehnt, oder der Benutzer nutzt die Zwei-Schritt-Verifizierung. Bitte die aktuellen Zugangsdaten eingeben. Bei Zwei-Schritt-Verifizierung (TOTP) zusätzlich den aktuellen 6-stelligen Code aus der Authenticator-App eingeben.",
+        "description": "Der Miniserver hat die Anmeldung abgelehnt oder verlangt sie erneut. Bitte die aktuellen Zugangsdaten eingeben. Bei Zwei-Schritt-Verifizierung wird anschließend der Code abgefragt.",
         "data": {
           "username": "Benutzer",
-          "password": "Passwort",
+          "password": "Passwort"
+        }
+      },
+      "reauth_otp": {
+        "title": "Zwei-Schritt-Verifizierung",
+        "description": "Bitte den aktuellen 6-stelligen Code aus der Authenticator-App eingeben. Der Code wird einmal für die Anmeldung genutzt und nicht gespeichert.",
+        "data": {
           "otp": "Zwei-Schritt-Code"
-        },
-        "data_description": {
-          "otp": "Leer lassen, wenn der Benutzer keine Zwei-Schritt-Verifizierung hat. Der Code wird einmal für die Anmeldung genutzt und nicht gespeichert."
         }
       }
     },

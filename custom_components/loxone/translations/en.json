@@ -97,14 +97,17 @@
       },
       "reauth_confirm": {
         "title": "Re-authenticate Loxone",
-        "description": "The Miniserver rejected the username or password, or the user has two-step verification. Enter the current credentials. For two-step verification (TOTP), also enter the current 6-digit code from the authenticator app.",
+        "description": "The Miniserver rejected the login or asks for it again. Enter the current credentials. A user with two-step verification is asked for the code next.",
         "data": {
           "username": "User",
-          "password": "Password",
+          "password": "Password"
+        }
+      },
+      "reauth_otp": {
+        "title": "Two-step verification",
+        "description": "Enter the current 6-digit code from the authenticator app. The code is used once to log in and is not stored.",
+        "data": {
           "otp": "Two-step code"
-        },
-        "data_description": {
-          "otp": "Leave empty if the user has no two-step verification. The code is used once to log in and is not stored."
         }
       }
     },

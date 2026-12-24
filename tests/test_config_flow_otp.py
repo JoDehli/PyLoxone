@@ -1,16 +1,17 @@
-"""Reauth with a one-time code for a user with two-step verification (TOTP).
+"""Reauth logs in itself, and asks a two-step user for the TOTP code.
 
 The user step does not connect, so a 2FA user's first login fails during
 setup (``LoxoneTwoStepError``, a ``LoxoneUnauthorisedError``) and HA starts
-the reauth flow. There the user enters the code: the flow logs in once with
-it, keeps the token and drops the password, so the entry reconnects with the
-token and never stores the single-use code.
+the reauth flow. That flow logs in with user and password, asks for the code
+in a second step when the Miniserver wants one, keeps the token and drops the
+password.
 """
 
 from __future__ import annotations
 
 import asyncio
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import pytest
 import voluptuous as vol
@@ -53,7 +54,10 @@ class FakeConnection:
     """Stands in for ``LoxoneConnection``; ``outcome`` is raised or ignored."""
 
     instances: list["FakeConnection"] = []
+    # Raised by every login, whatever it sends.
     outcome: BaseException | None = None
+    # A user with two-step verification: a login without a code gets 460.
+    two_step = False
 
     def __init__(self, **kwargs):
         self.kwargs = kwargs
@@ -65,6 +69,8 @@ class FakeConnection:
         self.connect_websocket = connect_websocket
         if FakeConnection.outcome is not None:
             raise FakeConnection.outcome
+        if FakeConnection.two_step and self.kwargs["otp"] is None:
+            raise _two_step(460, methods=["totp"], length=6)
         self.kwargs["token_store"].save(dict(TOKEN))
 
     async def close(self):
@@ -75,6 +81,7 @@ class FakeConnection:
 def _fake_connection(monkeypatch):
     FakeConnection.instances = []
     FakeConnection.outcome = None
+    FakeConnection.two_step = False
     monkeypatch.setattr(config_flow, "LoxoneConnection", FakeConnection)
     monkeypatch.setattr(config_flow, "async_get_clientsession", lambda hass: "SESSION")
 
@@ -113,68 +120,65 @@ def _confirm(user_input, flow=None):
     return asyncio.run((flow or _flow()).async_step_reauth_confirm(user_input))
 
 
+def _submit_code(code, flow):
+    return asyncio.run(flow.async_step_reauth_otp({"otp": code}))
+
+
+def _at_code_step():
+    """A flow of a two-step user that has entered user and password."""
+    FakeConnection.two_step = True
+    flow = _flow()
+    result = _confirm({"username": "new", "password": "pw"}, flow)
+    assert result["step_id"] == "reauth_otp"
+    assert result["errors"] == {}
+    FakeConnection.instances.clear()
+    return flow
+
+
 def _two_step(code, **kwargs):
     return LoxoneTwoStepError(f"code {code}", code=code, **kwargs)
 
 
-class TestLoginWithCode:
-    def test_logs_in_with_the_code_and_keeps_the_token(self):
-        result = _confirm({"username": "new", "password": "pw", "otp": "123 456"})
+_STORED_OPTIONS = {
+    "host": "10.0.0.2",
+    "port": 80,
+    "username": "new",
+    "verify_ssl": False,
+}
+
+
+class TestWithoutTwoStep:
+    def test_logs_in_and_keeps_only_the_token(self):
+        result = _confirm({"username": "new", "password": "pw"})
         assert result["reason"] == "reauth_successful"
         assert result["data_updates"] == TOKEN
+        assert result["options"] == _STORED_OPTIONS
 
-    def test_password_and_code_are_not_stored(self):
-        result = _confirm({"username": "new", "password": "pw", "otp": "123456"})
-        assert result["options"] == {
-            "host": "10.0.0.2",
-            "port": 80,
-            "username": "new",
-            "verify_ssl": False,
-        }
-
-    def test_connection_gets_the_entry_settings_and_the_code(self):
-        _confirm({"username": "new", "password": "pw", "otp": "123456"})
+    def test_connection_gets_the_entry_settings(self):
+        _confirm({"username": "new", "password": "pw"})
         (conn,) = FakeConnection.instances
         assert conn.kwargs["host"] == "10.0.0.2"
         assert conn.kwargs["port"] == 80
         assert conn.kwargs["username"] == "new"
         assert conn.kwargs["password"] == "pw"
         assert conn.kwargs["verify_ssl"] is False
-        assert conn.kwargs["otp"] == "123456"
+        assert conn.kwargs["otp"] is None
         assert conn.kwargs["executor"] == "EXECUTOR"
         assert conn.session == "SESSION"
         # Bootstrap only, like the coordinator: the supervisor opens the socket.
         assert conn.connect_websocket is False
-
-    def test_connection_is_closed(self):
-        _confirm({"username": "new", "password": "pw", "otp": "123456"})
-        assert FakeConnection.instances[0].closed
-
-    def test_connection_is_closed_after_an_error(self):
-        FakeConnection.outcome = _two_step(463)
-        _confirm({"username": "new", "password": "pw", "otp": "123456"})
-        assert FakeConnection.instances[0].closed
+        assert conn.closed
 
     def test_stored_uuid_and_binding_reach_the_library(self):
         """The pin and client uuid must survive, or HA registers a new client."""
-        _confirm({"username": "new", "password": "pw", "otp": "123456"})
+        _confirm({"username": "new", "password": "pw"})
         loaded = FakeConnection.instances[0].kwargs["token_store"].load()
         assert loaded["client_uuid"] == TOKEN["client_uuid"]
         assert loaded["binding"] == TOKEN["binding"]
         assert loaded["token"] == ""
 
-    def test_no_code_keeps_the_old_behaviour(self):
-        result = _confirm({"username": "new", "password": "pw"})
-        assert FakeConnection.instances == []
-        assert result["options"]["password"] == "pw"
-        assert result["data_updates"] == {"token": "", "hash_alg": "", "valid_until": ""}
-
-    def test_blank_code_counts_as_no_code(self):
-        _confirm({"username": "new", "password": "pw", "otp": "  "})
-        assert FakeConnection.instances == []
-
     def test_non_latin1_password_is_rejected_before_connecting(self):
-        result = _confirm({"username": "new", "password": "€", "otp": "123456"})
+        result = _confirm({"username": "new", "password": "€"})
         assert result["errors"] == {"base": "invalid_credentials_encoding"}
         assert FakeConnection.instances == []
 
@@ -183,26 +187,15 @@ class TestLoginWithCode:
             return None
 
         monkeypatch.setattr(FakeConnection, "open", open_without_token)
-        result = _confirm({"username": "new", "password": "pw", "otp": "123456"})
+        result = _confirm({"username": "new", "password": "pw"})
         assert result["type"] == "form"
         assert result["errors"] == {"base": "cannot_connect"}
 
-
-class TestErrors:
     @pytest.mark.parametrize(
         ("error", "key"),
         [
-            (_two_step(460, methods=["totp"], length=6), "otp_required"),
-            (_two_step(463), "otp_invalid"),
-            (_two_step(464), "otp_invalid"),
-            (_two_step(465), "otp_invalid"),
-            (_two_step(466), "otp_blocked"),
-            (_two_step(470), "otp_blocked"),
             (_two_step(468), "otp_failed"),
-            (_two_step(469), "otp_failed"),
-            (_two_step(471), "otp_failed"),
-            (_two_step(472), "otp_failed"),
-            (_two_step(473), "otp_failed"),
+            (_two_step(470), "otp_blocked"),
             (LoxoneUnauthorisedError("401"), "invalid_auth"),
             (LoxoneConnectionError("down"), "cannot_connect"),
             (LoxoneConnectionClosedOk("closed"), "cannot_connect"),
@@ -211,24 +204,107 @@ class TestErrors:
             (TimeoutError(), "cannot_connect"),
         ],
     )
-    def test_error_is_shown_on_the_form(self, error, key):
+    def test_error_is_shown_on_the_first_form(self, error, key):
         FakeConnection.outcome = error
-        result = _confirm({"username": "new", "password": "pw", "otp": "123456"})
-        assert result["type"] == "form"
+        result = _confirm({"username": "new", "password": "pw"})
         assert result["step_id"] == "reauth_confirm"
         assert result["errors"] == {"base": key}
-
-    def test_failed_login_does_not_change_the_entry(self):
-        FakeConnection.outcome = _two_step(463)
-        result = _confirm({"username": "new", "password": "pw", "otp": "123456"})
+        assert result["data_schema"][1] == {"username": "new"}
         assert "data_updates" not in result
-        assert "options" not in result
+        assert FakeConnection.instances[0].closed
 
 
-def test_form_offers_an_optional_code_field():
+class TestCodeStep:
+    def test_code_logs_in_with_the_password_entered_before(self):
+        flow = _at_code_step()
+        result = _submit_code(" 123 456 ", flow)
+        assert result["reason"] == "reauth_successful"
+        assert result["data_updates"] == TOKEN
+        assert result["options"] == _STORED_OPTIONS
+        (conn,) = FakeConnection.instances
+        assert conn.kwargs["password"] == "pw"
+        assert conn.kwargs["otp"] == "123 456"
+        assert conn.closed
+
+    @pytest.mark.parametrize("code", ["", "  ", "abc"])
+    def test_code_without_digits_is_not_sent(self, code):
+        result = _submit_code(code, _at_code_step())
+        assert result["step_id"] == "reauth_otp"
+        assert result["errors"] == {"base": "otp_required"}
+        assert FakeConnection.instances == []
+
+    @pytest.mark.parametrize(
+        ("error", "key"),
+        [
+            (_two_step(463), "otp_invalid"),
+            (_two_step(464), "otp_invalid"),
+            (_two_step(465), "otp_invalid"),
+            (_two_step(466), "otp_blocked"),
+            (_two_step(470), "otp_blocked"),
+            (_two_step(469), "otp_failed"),
+            (_two_step(471), "otp_failed"),
+            (_two_step(472), "otp_failed"),
+            (_two_step(473), "otp_failed"),
+            (LoxoneConnectionError("down"), "cannot_connect"),
+        ],
+    )
+    def test_error_is_shown_on_the_code_form(self, error, key):
+        flow = _at_code_step()
+        FakeConnection.outcome = error
+        result = _submit_code("123456", flow)
+        assert result["step_id"] == "reauth_otp"
+        assert result["errors"] == {"base": key}
+        assert "data_updates" not in result
+
+    def test_next_code_works_without_the_password_again(self):
+        flow = _at_code_step()
+        FakeConnection.outcome = _two_step(463)
+        _submit_code("000000", flow)
+        FakeConnection.outcome = None
+        result = _submit_code("123456", flow)
+        assert result["reason"] == "reauth_successful"
+
+    def test_rejected_password_returns_to_the_first_form(self):
+        flow = _at_code_step()
+        FakeConnection.outcome = LoxoneUnauthorisedError("401")
+        result = _submit_code("123456", flow)
+        assert result["step_id"] == "reauth_confirm"
+        assert result["errors"] == {"base": "invalid_auth"}
+
+
+def test_first_form_does_not_ask_for_a_code():
     result = asyncio.run(_flow().async_step_reauth({}))
-    schema = result["data_schema"][0]
-    keys = {str(key): key for key in schema.schema}
-    assert "otp" in keys
-    # The code is optional: a user without two-step verification leaves it empty.
-    assert isinstance(keys["otp"], vol.Optional)
+    assert {str(key) for key in result["data_schema"][0].schema} == {
+        "username",
+        "password",
+    }
+
+
+async def test_two_step_reauth_in_home_assistant(
+    hass, enable_custom_integrations, mock_entry
+):
+    """Both steps through HA's own flow manager, ending in an updated entry."""
+    FakeConnection.two_step = True
+    mock_entry.add_to_hass(hass)
+
+    with patch("custom_components.loxone.async_setup_entry", return_value=True):
+        mock_entry.async_start_reauth(hass)
+        await hass.async_block_till_done()
+        (flow,) = hass.config_entries.flow.async_progress()
+        assert flow["step_id"] == "reauth_confirm"
+
+        result = await hass.config_entries.flow.async_configure(
+            flow["flow_id"], {"username": "new", "password": "pw"}
+        )
+        assert result["step_id"] == "reauth_otp"
+
+        result = await hass.config_entries.flow.async_configure(
+            flow["flow_id"], {"otp": "123456"}
+        )
+        await hass.async_block_till_done()
+
+    assert result["reason"] == "reauth_successful"
+    assert mock_entry.data["token"] == TOKEN["token"]
+    assert mock_entry.options["username"] == "new"
+    assert "password" not in mock_entry.options
+    assert "otp" not in mock_entry.data and "otp" not in mock_entry.options
