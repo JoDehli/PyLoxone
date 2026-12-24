@@ -178,6 +178,20 @@
         }
       }
     },
+    "get_control_notes": {
+      "name": "Hinweistext abrufen",
+      "description": "Liefert den Hinweistext, der in Loxone zu einem Baustein hinterlegt ist. Er ist leer, wenn es keinen gibt. Gib eine Entität oder eine UUID an.",
+      "fields": {
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID des Bausteins."
+        },
+        "device": {
+          "name": "Entität",
+          "description": "Entität des Bausteins. Hat Vorrang vor der UUID."
+        }
+      }
+    },
     "get_control_history": {
       "name": "Aktivitätsprotokoll abrufen",
       "description": "Liefert das Aktivitätsprotokoll, das der Miniserver zu einem Baustein führt: was wann durch wen passiert ist. Die Einträge können Benutzernamen enthalten. Gib eine Entität oder eine UUID an.",
