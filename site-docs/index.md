@@ -7,6 +7,7 @@
 <p>
   <img src="https://raw.githubusercontent.com/JoDehli/PyLoxone-Ui/main/images/room-controller.png" alt="Room controller card" width="230" align="top">
   <img src="https://raw.githubusercontent.com/JoDehli/PyLoxone-Ui/main/images/light-controller.png" alt="Light controller card" width="230" align="top">
+  <img src="https://raw.githubusercontent.com/JoDehli/PyLoxone-Ui/main/images/central-light.png" alt="Central light card" width="230" align="top">
   <img src="https://raw.githubusercontent.com/JoDehli/PyLoxone-Ui/main/images/blind.png" alt="Blind and window card" width="230" align="top">
 </p>
 
@@ -14,6 +15,7 @@
 |---|---|
 | Room controller | `IRoomControllerV2`: operating and temperature mode, setpoint, temperatures, history |
 | Light controller | `LightControllerV2`: moods, brightness and colour, light circuits, daylight, presence detection |
+| Central light | `CentralLightController`: all on and off, each light controller on or off |
 | Blind and window | `Jalousie` and `Window`: move, position, slats, shade, sun position automation |
 
 <p>
@@ -21,7 +23,7 @@
   <a class="md-button" href="https://github.com/JoDehli/PyLoxone-Ui#installation">Installation</a>
 </p>
 
-PyLoxone UI is installed separately from the marketplace (HACS), type **Dashboard**. Some features of the cards need a PyLoxone newer than 0.15.0, see the [requirements](https://github.com/JoDehli/PyLoxone-Ui#requirements).
+PyLoxone UI is installed separately from the marketplace (HACS), type **Dashboard**. Some features of the cards need PyLoxone 0.16.0 or newer, see the [requirements](https://github.com/JoDehli/PyLoxone-Ui#requirements).
 
 ## About PyLoxone
 
