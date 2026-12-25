@@ -56,6 +56,31 @@ class ControlDef:
     # entities once (the first one wins); None skips the control. For controls
     # that share one device, e.g. a duplicated structure entry.
     identity: Callable[[dict, SetupContext], Any] | None = field(default=None, compare=False)
+    # Also create entities for controls of these types that are sub-controls
+    # of another control (for example a Tracker below an Alarm), whatever the
+    # parent's type. The factory gets the sub-control with a ``parent`` entry,
+    # see ``sub_control``. The parent's own definition must not handle them too.
+    subcontrols: bool = False
+
+
+def sub_control(sub: dict, parent: dict) -> dict:
+    """A copy of ``sub`` prepared like a top-level control.
+
+    Room and category come from the parent when the sub-control has none
+    (sub-controls usually have none). ``parent`` holds the parent's uuid, name
+    and type; ``ControlEntity`` uses it to give the sub-control its own device
+    (model = the sub-control's type) below the parent's device.
+    """
+    control = dict(sub)
+    for key in ("room", "cat"):
+        if not control.get(key) and parent.get(key):
+            control[key] = parent[key]
+    control["parent"] = {
+        "uuidAction": parent.get("uuidAction", ""),
+        "name": parent.get("name", ""),
+        "type": parent.get("type", ""),
+    }
+    return control
 
 
 class ControlEntity(LoxoneEntity):
@@ -91,8 +116,16 @@ class ControlEntity(LoxoneEntity):
         self._attr_unique_id = control["uuidAction"] if key is None else f"{control['uuidAction']}-{key}"
         if icon:
             self._attr_icon = icon
+        parent = control.get("parent") or {}
+        device_name = name
+        if parent.get("name") and not name.startswith(parent["name"]):
+            device_name = f"{parent['name']} {name}".strip()
         self._attr_device_info = get_or_create_device(
-            control["uuidAction"], name, model or self.type, control.get("room", "")
+            control["uuidAction"],
+            device_name,
+            model or self.type,
+            control.get("room", ""),
+            via_device=parent.get("uuidAction") or None,
         )
 
     @property
