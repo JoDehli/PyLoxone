@@ -377,6 +377,32 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "Ventilation",
+      "friendly_name": "Kitchen Ventilation Acknowledge filter change",
+      "icon": "mdi:air-filter",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "uuid": "63746c3a-01ac-9746-ffff-8656e2056656000172"
+    },
+    "entity_id": "button.kitchen_kitchen_ventilation_acknowledge_filter_change",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.kitchen_kitchen_ventilation_acknowledge_filter_change",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01ac-9746-ffff-8656e2056656000172",
+        "ackFilterChange",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
       "active_mode": null,
       "active_state": "ActiveState(mode=<ActiveMode.OFF: 4>, value=0)",
       "category": "Comfort",
@@ -2126,6 +2152,22 @@
   {
     "entity_id": "sensor.kitchen_kitchen_ventilation_humidity",
     "skipped": "unavailable after feeding"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "temperature",
+      "device_type": "Ventilation",
+      "friendly_name": "Kitchen Ventilation Indoor temperature",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "state_class": "measurement",
+      "state_key": "temperatureIndoor",
+      "unit_of_measurement": "\u00b0C",
+      "uuid": "63746c3a-01ac-9746-ffff-8656e2056656000172"
+    },
+    "entity_id": "sensor.kitchen_kitchen_ventilation_indoor_temperature",
+    "state": "unknown"
   },
   {
     "attributes": {

@@ -60,7 +60,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `IRoomController` | `climate` | 🟡 Partial | Timer commands are missing. |
 | `AcControl` | `climate` | 🟡 Partial | |
 | `ClimateController`, `ClimateControllerUS` | `sensor` | 🟡 Partial | Only the heating/cooling demand is exposed. |
-| `Ventilation` | `fan` | 🟡 Partial | Speed and presets, plus presence, humidity, air-quality and outdoor-temperature sensors. |
+| `Ventilation` | `fan`, `sensor`, `binary_sensor`, `number`, `button` | 🟡 Partial | Speed and presets, plus presence, humidity, air-quality, indoor, outdoor and target temperature, speed, ventilation reason and temperature support sensors; the speed limits with and without presence as numbers (as sensors when they are connected to logic in Loxone Config); a button to acknowledge the filter change. |
 
 ## Security, audio and intercom
 

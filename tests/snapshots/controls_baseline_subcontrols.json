@@ -877,6 +877,50 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "Ventilation",
+      "friendly_name": "Kitchen Ventilation Acknowledge filter change",
+      "icon": "mdi:air-filter",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "uuid": "63746c3a-01ac-9746-ffff-8656e2056656000172"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Fan",
+      "model_id": null,
+      "name": "Kitchen Ventilation",
+      "suggested_area": "Kitchen",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01ac-9746-ffff-8656e2056656000172",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.kitchen_kitchen_ventilation_acknowledge_filter_change",
+    "original_name": "Kitchen Ventilation Acknowledge filter change",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:air-filter",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01ac-9746-ffff-8656e2056656000172-ack_filter_change"
+  },
+  {
+    "attributes": {
       "category": "Security",
       "device_type": "IntercomV2",
       "friendly_name": "Entrance Intercom Door Lock",
@@ -3161,6 +3205,55 @@
     },
     "state": "Idle",
     "unique_id": "63746c3a-0121-9696-ffff-1746520436f6000033"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "temperature",
+      "device_type": "Ventilation",
+      "friendly_name": "Kitchen Ventilation Indoor temperature",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "state_class": "measurement",
+      "state_key": "temperatureIndoor",
+      "unit_of_measurement": "\u00b0C",
+      "uuid": "63746c3a-01ac-9746-ffff-8656e2056656000172"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Fan",
+      "model_id": null,
+      "name": "Kitchen Ventilation",
+      "suggested_area": "Kitchen",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01ac-9746-ffff-8656e2056656000172",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.kitchen_kitchen_ventilation_indoor_temperature",
+    "original_name": "Kitchen Ventilation Indoor temperature",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "temperature",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "\u00b0C"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01ac-9746-ffff-8656e2056656000172-temperature_indoor"
   },
   {
     "attributes": {
