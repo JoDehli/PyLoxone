@@ -3471,6 +3471,58 @@
   },
   {
     "attributes": {
+      "category": "Security",
+      "device_type": "Tracker",
+      "friendly_name": "Home Alarm Alarm Sensors",
+      "icon": "mdi:format-list-bulleted",
+      "parent_type": "Alarm",
+      "parent_uuid": "63746c3a-01a7-96d6-ffff-0416c61726d3000167",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "entries",
+      "uuid": "63746c3a-01a7-96d6-ffff-0416c61726d3000167/sensors"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "Home Alarm Alarm Sensors",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": [
+        [
+          "63746c3a-01a7-96d6-ffff-0416c61726d3000167",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01a7-96d6-ffff-0416c61726d3000167/sensors",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.hall_home_alarm_alarm_sensors",
+    "original_name": "Home Alarm Alarm Sensors",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-bulleted",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01a7-96d6-ffff-0416c61726d3000167/sensors"
+  },
+  {
+    "attributes": {
       "category": "Comfort",
       "device_type": "InfoOnlyText",
       "friendly_name": "Dev Status",
@@ -3577,6 +3629,51 @@
     },
     "state": null,
     "unique_id": "7375623a-0138-9647-ffff-f6f6d20436f6000056-mode"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "Tracker",
+      "friendly_name": "Device Tracker",
+      "icon": "mdi:format-list-bulleted",
+      "platform": "loxone",
+      "room": "Garden",
+      "state_key": "entries",
+      "uuid": "63746c3a-01c4-96d7-ffff-f726636b6572000194"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "Device Tracker",
+      "suggested_area": "Garden",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01c4-96d7-ffff-f726636b6572000194",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.garden_device_tracker",
+    "original_name": "Device Tracker",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-bulleted",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01c4-96d7-ffff-f726636b6572000194"
   },
   {
     "attributes": {
