@@ -61,6 +61,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `AcControl` | `climate` | 🟡 Partial | |
 | `ClimateController`, `ClimateControllerUS` | `sensor` | 🟡 Partial | Only the heating/cooling demand is exposed. |
 | `Ventilation` | `fan` | 🟡 Partial | Speed and presets, plus presence, humidity, air-quality and outdoor-temperature sensors. |
+| `Heatmixer` | `sensor` | ✅ Supported | Mixing valve: actual and target temperature. |
 
 ## Security, audio and intercom
 
