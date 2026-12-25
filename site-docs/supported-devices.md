@@ -67,7 +67,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
 | `Alarm` | `alarm_control_panel` | ✅ Supported | Arm night works like arm home, arm vacation like arm away; the state then shows as armed home or armed away (see [Known limitations](known-limitations.md)). |
-| `AudioZoneV2` | `media_player` | 🟡 Partial | Play, pause, next, previous and volume. Text-to-speech, favorites and presence are missing. |
+| `AudioZoneV2` | `media_player`, `sensor`, `binary_sensor`, `switch`, `button` | 🟡 Partial | Play, pause, next, previous and volume. On the zone's device: the Audioserver and client state, the default, alarm, bell, buzzer, TTS and maximum volume (read-only), power and the reset input, a Bluetooth switch, and buttons to reset the Bluetooth pairings and to switch presence on or off (when the block uses presence). Text-to-speech and favorites are missing. |
 | `Intercom` | `switch` | 🟡 Partial | Sub-controls appear as switches; the doorbell is not visible. |
 | `IntercomV2` (Gen 2) | `binary_sensor`, `switch`, `button`, `sensor`, `text` | 🟡 Partial | Experimental. Ringing, bell mute, dismiss, outputs, voice replies and diagnostics. No camera or two-way audio yet. Secured Intercoms and outputs get no entities. Output buttons are untested on hardware. See [Intercom Gen 2](intercom-gen2.md). |
 

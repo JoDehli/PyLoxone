@@ -1,14 +1,24 @@
 """Alarm panels (Alarm) and audio zones (AudioZoneV2).
 
+An AudioZoneV2 also gets, on the zone's device: the Audioserver and client
+state and the event volumes (sensors; no 17.3 command sets them), the
+client power and the reset input (binary sensors), Bluetooth (switch,
+``bluetooth/{1|0}``), and buttons for ``resetbluetoothpairings`` and
+``presence/{on,off}`` (the latter when the block uses presence).
+
 The entity classes stay in alarm_control_panel.py and media_player.py; the
 factories import them lazily.
 """
 
 from __future__ import annotations
 
-from homeassistant.const import Platform
+from homeassistant.components.binary_sensor import BinarySensorDeviceClass
+from homeassistant.components.sensor import SensorDeviceClass
+from homeassistant.const import PERCENTAGE, EntityCategory, Platform
 
 from .base import ControlDef, SetupContext
+from .spec import (BinarySpec, ButtonSpec, SensorSpec, SwitchSpec, flag,
+                   integer, mapped, spec_controls)
 
 
 def _alarm(control: dict, ctx: SetupContext) -> list:
@@ -23,7 +33,65 @@ def _audio_zone(control: dict, ctx: SetupContext) -> list:
     return [LoxoneAudioZoneV2(**{**control, "hass": ctx.hass})]
 
 
+# AudioZoneV2 (structure file 17.3): the states next to the media player.
+SERVER_STATES = {-5: "rebooting", -2: "not_reachable", -1: "unknown", 0: "offline", 1: "initializing", 2: "online"}
+CLIENT_STATES = {-5: "rebooting", -4: "updating", -2: "not_reachable", 0: "offline", 1: "initializing",
+                 2: "online"}
+_DIAG = {"category": EntityCategory.DIAGNOSTIC}
+_CONFIG = {"category": EntityCategory.CONFIG}
+
+
+def _event_volume(key: str, state: str, name: str) -> SensorSpec:
+    # The 17.3 commands set none of these volumes; they are shown only.
+    return SensorSpec(key=key, state=state, name=name, unit=PERCENTAGE, icon="mdi:volume-medium", **_DIAG)
+
+
+def _presence_used(control: dict) -> bool:
+    """details.presence bit 2: presence is used on the block (input connected)."""
+    return bool((integer((control.get("details") or {}).get("presence")) or 0) & 0x04)
+
+
+AUDIO_ZONE_V2_SENSORS = (
+    SensorSpec(key="server_state", state="serverState", name="Audioserver state", device_class=SensorDeviceClass.ENUM,
+               options=list(SERVER_STATES.values()), value=mapped(SERVER_STATES), **_DIAG),
+    SensorSpec(key="client_state", state="clientState", name="Client state", device_class=SensorDeviceClass.ENUM,
+               options=list(CLIENT_STATES.values()), value=mapped(CLIENT_STATES), **_DIAG),
+    _event_volume("default_volume", "defaultVolume", "Default volume"),
+    _event_volume("alarm_volume", "alarmVolume", "Alarm volume"),
+    _event_volume("bell_volume", "bellVolume", "Bell volume"),
+    _event_volume("buzzer_volume", "buzzerVolume", "Buzzer volume"),
+    _event_volume("tts_volume", "ttsVolume", "TTS volume"),
+    _event_volume("max_volume", "maxVolume", "Maximum volume"),
+)
+
+AUDIO_ZONE_V2_BINARY_SENSORS = (
+    BinarySpec(key="power", state="power", name="Power", device_class=BinarySensorDeviceClass.POWER, **_DIAG),
+    BinarySpec(key="locked", state="isLocked", name="Locked", device_class=BinarySensorDeviceClass.LOCK,
+               is_on=lambda v: None if flag(v) is None else not flag(v), **_DIAG),
+)
+
+AUDIO_ZONE_V2_SWITCHES = (
+    SwitchSpec(key="bluetooth", state="bluetooth", name="Bluetooth", on="bluetooth/1", off="bluetooth/0",
+               icon="mdi:bluetooth", **_CONFIG),
+)
+
+AUDIO_ZONE_V2_BUTTONS = (
+    ButtonSpec(key="reset_bluetooth", name="Reset Bluetooth pairings", command="resetbluetoothpairings",
+               state="bluetooth", icon="mdi:bluetooth-off", enabled=False, **_CONFIG),
+    # presence/{on,off} has no state: two buttons, when the block uses presence.
+    ButtonSpec(key="presence_on", name="Presence on", command="presence/on", icon="mdi:account-check",
+               when=_presence_used, **_CONFIG),
+    ButtonSpec(key="presence_off", name="Presence off", command="presence/off", icon="mdi:account-off",
+               when=_presence_used, **_CONFIG),
+)
+
 CONTROLS = (
     ControlDef(types=("Alarm",), platform=Platform.ALARM_CONTROL_PANEL, factory=_alarm),
     ControlDef(types=("AudioZoneV2",), platform=Platform.MEDIA_PLAYER, factory=_audio_zone),
+) + spec_controls(
+    ("AudioZoneV2",),
+    sensors=AUDIO_ZONE_V2_SENSORS,
+    binary_sensors=AUDIO_ZONE_V2_BINARY_SENSORS,
+    switches=AUDIO_ZONE_V2_SWITCHES,
+    buttons=AUDIO_ZONE_V2_BUTTONS,
 )
