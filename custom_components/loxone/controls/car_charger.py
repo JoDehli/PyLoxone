@@ -7,9 +7,14 @@ States: ``status`` (0 offline, 1 initializing, 2 online), ``charging``,
 ``limitMode/{0 max limit|1 manual|2 automatic}``, ``limit/{kW}`` (between
 ``minLimit`` and ``maxLimit``).
 
-The charging limit number follows ``minLimit``/``maxLimit``. The BMW
-profiles (``profiles``, ``currentProfile``, ``profile/{n}``) are not
-exposed.
+The charging limit number follows ``minLimit``/``maxLimit``. Details
+``chargerType`` (-1 none, 0 KEBA, 1 BMW) and ``limitAllowed`` are attributes
+of the status sensor; without ``limitAllowed`` the limit mode Automatic is
+not offered (the Miniserver uses the maximum limit instead).
+``showLoadManagement`` is a diagnostic binary sensor ("Loadmanagement with
+Miniserver" enabled on a BMW wallbox; always on otherwise). BMW profiles:
+a select "Profile" (``currentProfile``, ``profile/{n}``, names from the
+``|``-separated ``profiles`` state).
 """
 
 from __future__ import annotations
@@ -18,10 +23,11 @@ from typing import Any
 
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.components.number import NumberDeviceClass, NumberMode
+from homeassistant.components.select import SelectEntity
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.const import EntityCategory, Platform, UnitOfEnergy, UnitOfPower, UnitOfTime
 
-from .base import SetupContext
+from .base import ControlEntity, SetupContext
 from .spec import (
     BinarySpec,
     NumberSpec,
@@ -29,6 +35,7 @@ from .spec import (
     SensorSpec,
     SpecNumber,
     SwitchSpec,
+    integer,
     mapped,
     number,
     spec_controls,
@@ -62,6 +69,79 @@ class ChargingLimit(SpecNumber):
         await super().event_handler(e)
 
 
+CHARGER_TYPES = {-1: "none", 0: "keba", 1: "bmw"}
+
+
+def limit_modes(control: dict) -> dict[int, str]:
+    """Without the limit input (``limitAllowed`` false) Automatic falls back to
+    the maximum limit, so it is not offered."""
+    if (control.get("details") or {}).get("limitAllowed") is False:
+        return {k: v for k, v in LIMIT_MODES.items() if k != 2}
+    return dict(LIMIT_MODES)
+
+
+def _status_attributes(value: Any, control: dict) -> dict:
+    details = control.get("details") or {}
+    charger = integer(details.get("chargerType"))
+    return {"charger_type": CHARGER_TYPES.get(charger) if charger is not None else None,
+            "limit_allowed": details.get("limitAllowed")}
+
+
+def profile_names(value: Any) -> list[str]:
+    """``profiles``: the BMW profile names, separated by ``|``."""
+    if not isinstance(value, str):
+        return []
+    return [name.strip() for name in value.split("|")]
+
+
+class ChargingProfile(ControlEntity, SelectEntity):
+    """The BMW profile (``currentProfile``, ``profile/{n}``); names from ``profiles``."""
+
+    _attr_icon = "mdi:account-switch"
+
+    def __init__(self, control: dict) -> None:
+        super().__init__(control, key="profile", suffix="Profile")
+        states = control.get("states") or {}
+        self._current_uuid = states.get("currentProfile")
+        self._names_uuid = states.get("profiles")
+        self._names: list[str] = []
+        self._current: int | None = None
+        self._attr_options = self._options()
+        self._attr_current_option = None
+
+    def _options(self) -> list[str]:
+        count = max(2, len(self._names))  # the spec gives profiles 0 and 1
+        return [(self._names[i] if i < len(self._names) and self._names[i] else f"Profile {i + 1}")
+                for i in range(count)]
+
+    async def event_handler(self, e) -> None:
+        changed = False
+        if self._names_uuid and self._names_uuid in e.data:
+            self._names = profile_names(e.data[self._names_uuid])
+            self._attr_options = self._options()
+            changed = True
+        if self._current_uuid and self._current_uuid in e.data:
+            self._current = integer(e.data[self._current_uuid])
+            changed = True
+        if changed:
+            options = self._attr_options
+            self._attr_current_option = (options[self._current]
+                                         if self._current is not None and 0 <= self._current < len(options) else None)
+            self.async_write_ha_state()
+
+    async def async_select_option(self, option: str) -> None:
+        self.send(f"profile/{self._attr_options.index(option)}")
+
+
+def _profile(control: dict, ctx: SetupContext) -> list[Any]:
+    details = control.get("details") or {}
+    if not (control.get("states") or {}).get("currentProfile"):
+        return []
+    if integer(details.get("chargerType")) not in (None, 1):  # BMW only
+        return []
+    return [ChargingProfile(control)]
+
+
 def _limit(control: dict, ctx: SetupContext) -> list[Any]:
     if not (control.get("states") or {}).get("currentLimit"):
         return []
@@ -72,7 +152,8 @@ CONTROLS = spec_controls(
     ("CarCharger",),
     sensors=(
         SensorSpec(key="", state="status", name="", device_class=SensorDeviceClass.ENUM,
-                   options=tuple(STATUS.values()), value=mapped(STATUS), icon="mdi:ev-station"),
+                   options=tuple(STATUS.values()), value=mapped(STATUS), icon="mdi:ev-station",
+                   attributes=_status_attributes),
         SensorSpec(key="power", state="power", name="Power", device_class=SensorDeviceClass.POWER,
                    unit=UnitOfPower.KILO_WATT, state_class=SensorStateClass.MEASUREMENT),
         SensorSpec(key="energy-session", state="energySession", name="Session energy",
@@ -90,6 +171,8 @@ CONTROLS = spec_controls(
         BinarySpec(key="charging", state="charging", name="Charging",
                    device_class=BinarySensorDeviceClass.BATTERY_CHARGING),
         BinarySpec(key="finished", state="chargingFinished", name="Charging finished", icon="mdi:battery-check"),
+        BinarySpec(key="load-management", state="showLoadManagement", name="Load management",
+                   icon="mdi:transmission-tower", category=EntityCategory.DIAGNOSTIC),
     ),
     switches=(
         SwitchSpec(key="charge", state="charging", name="Charge", on="charge/on", off="charge/off",
@@ -97,7 +180,7 @@ CONTROLS = spec_controls(
     ),
     selects=(
         SelectSpec(key="limit-mode", state="limitMode", name="Limit mode", command="limitMode/{value}",
-                   options=LIMIT_MODES, icon="mdi:tune"),
+                   options_fn=limit_modes, icon="mdi:tune"),
     ),
-    extra={Platform.NUMBER: _limit},
+    extra={Platform.NUMBER: _limit, Platform.SELECT: _profile},
 )

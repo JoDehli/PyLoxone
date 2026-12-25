@@ -119,6 +119,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `SpotPriceOptimizer` | `binary_sensor`, `sensor`, `button` | ✅ Supported | Output state, current price, cycle times, start and cancel. |
 | `WallboxManager` | `sensor` | ✅ Supported | Used and assigned charging power, prices, and per group the assigned power and why charging is limited. Its wallboxes are listed (sensor **Wallboxes**) and shown as connected devices on the manager's device page. |
 | `WallboxManager` | `sensor` | ✅ Supported | Used and assigned charging power, prices, and per group the assigned power and why charging is limited. Its wallboxes are listed (sensor **Wallboxes**) and shown as connected devices on the manager's device page. Every group and wallbox in the manager gets its used power, every child its assigned power and limit reason, groups their fuse power, wallboxes demand and priority demand (asked from the Miniserver every 30 seconds). |
+| `CarCharger` (Wallbox Gen. 1) | `sensor`, `binary_sensor`, `switch`, `select`, `number` | ✅ Supported | Charging state, power and energy, start/stop, limit mode and limit, load management, the charger type, and the profile of a BMW Wallbox. Without a wired limit input the limit mode Automatic is not offered. |
 
 ## Timers, central objects and other blocks
 
