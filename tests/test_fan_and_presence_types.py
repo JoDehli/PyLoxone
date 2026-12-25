@@ -93,11 +93,14 @@ def test_ventilation_presence_is_presence():
 
 
 def test_ventilation_outdoor_temperature_follows_the_miniserver_unit():
-    control = _ventilation("ve000000-0000-0000-ffff000000000006")
-    (celsius,) = build_control_entities(Platform.SENSOR, _structure(control))
+    def outdoor(control, **kwargs):
+        # The ventilation has more sensors (speed, ...); this test is about the outdoor temperature.
+        sensors = build_control_entities(Platform.SENSOR, _structure(control, **kwargs))
+        return next(s for s in sensors if s.name.endswith("- Temperature"))
+
+    celsius = outdoor(_ventilation("ve000000-0000-0000-ffff000000000006"))
     assert celsius.native_unit_of_measurement == "°C"
-    control = _ventilation("ve000000-0000-0000-ffff000000000007")
-    (fahrenheit,) = build_control_entities(Platform.SENSOR, _structure(control, temp_unit=1))
+    fahrenheit = outdoor(_ventilation("ve000000-0000-0000-ffff000000000007"), temp_unit=1)
     assert fahrenheit.native_unit_of_measurement == "°F"
 
 
