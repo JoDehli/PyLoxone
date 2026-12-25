@@ -91,6 +91,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
 | `CentralLightController` | `light` | 🟡 Partial | One light that switches all member controllers, on if any of them is on. The attribute `members` lists the members and their state. |
+| `PulseAt` | `binary_sensor`, `sensor`, `number`, `button` | 🟡 Partial | Output state, start time, pulse duration and a manual pulse. The start time can not be changed. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).

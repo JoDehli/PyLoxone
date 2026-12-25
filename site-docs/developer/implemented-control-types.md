@@ -81,6 +81,7 @@ Central objects and other blocks registered in the `controls/` package.
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
 | `CentralLightController` | `controls/central.py` → `light` | partial | One light entity. On and off send `selectedcontrols/{ids}/on` and `.../reset` for all members; no entity without member ids. No states of its own: on if any member light controller is on (`activeMoods`; in the manual mode the circuits decide, as for the light controller itself). Attribute `members`. `setMoods` not implemented |
+| `PulseAt` | `controls/pulse_at.py` (specs) | partial | Output active, start time (`HH:MM`), one-time pulse date, type; pulse duration number (`setPulseDuration`, a sensor when locked by logic); button `pulse`. `setTime`, `setOneTimePulse`, `setType` missing |
 
 ## Not implemented
 
