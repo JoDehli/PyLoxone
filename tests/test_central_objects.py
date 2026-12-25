@@ -31,3 +31,17 @@ def test_jalousie_buttons_are_named_after_the_command():
     names = {b.unique_id.rsplit("-", 1)[1]: b.name for b in build(Platform.BUTTON, control)}
     assert names["fullup"] == "All blinds Up"
     assert names["noauto"] == "All blinds Automatic off"
+
+
+def test_all_central_types_of_the_structure_file_are_covered():
+    assert set(COMMANDS) == {"CentralAlarm", "CentralAudioZone", "CentralGate", "CentralJalousie", "CentralWindow"}
+
+
+@pytest.mark.parametrize(("control_type", "command"), [
+    ("CentralAlarm", "on"), ("CentralAudioZone", "pause"), ("CentralGate", "open"), ("CentralWindow", "fullopen"),
+])
+async def test_central_type_sends_its_command_to_the_members(control_type, command):
+    control = make_control(control_type, "cc000000-0000-0000-ffff000000000077", [], details=MEMBERS)
+    built = build(Platform.BUTTON, control)
+    await built.by_key()[command].async_press()
+    assert built.sent == [f"selectedcontrols/1,4/{command}"]
