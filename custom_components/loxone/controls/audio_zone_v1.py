@@ -9,9 +9,15 @@ A media player. States used: ``serverState`` (2 = online), ``playState``
 
 Commands used: ``play``, ``pause``, ``next``, ``prev``, ``on``, ``off``,
 ``volume/{n}``, ``volstep/{+-n}``, ``shuffle`` (toggles), ``repeat/{0|1|3}``,
-``progress/{s}``, ``source/{1-8}``. Not exposed: the Music Server power
-(``svpower``), AirPlay/Spotify Connect and the event volumes; the cover
-(``cover`` is a path on the Music Server).
+``progress/{s}``, ``source/{1-8}``. Not exposed: the cover (``cover`` is a
+path on the Music Server) and setting the equalizer.
+
+Sub-entities on the zone's device: the Music Server and client state, the
+maximum volume and the equalizer settings (sensors), the client power
+(binary sensor), AirPlay and Spotify Connect (switches,
+``enableairplay/{1|0}``, ``enablespotifyconnect/{1|0}``), the default,
+alarm, bell, buzzer, TTS and group volume (numbers, ``<name>volume/{n}``)
+and the Music Server power (buttons, ``svpower/on|off``).
 
 The V2 zone (AudioZoneV2, Audioserver) is handled in media_player.py.
 """
@@ -27,11 +33,15 @@ from homeassistant.components.media_player import (
     MediaPlayerState,
     RepeatMode,
 )
-from homeassistant.const import Platform
+from homeassistant.components.binary_sensor import BinarySensorDeviceClass
+from homeassistant.components.sensor import SensorDeviceClass
+from homeassistant.const import PERCENTAGE, EntityCategory, Platform
 from homeassistant.util import dt as dt_util
 
 from .base import ControlDef, ControlEntity, SetupContext
-from .spec import flag, integer, json_value, number
+from .spec import (BinarySpec, ButtonSpec, NumberSpec, SensorSpec, SwitchSpec,
+                   flag, integer, json_value, mapped, number, spec_controls,
+                   text)
 
 REPEAT = {0: RepeatMode.OFF, 1: RepeatMode.ALL, 3: RepeatMode.ONE}
 REPEAT_COMMAND = {RepeatMode.OFF: 0, RepeatMode.ALL: 1, RepeatMode.ONE: 3}
@@ -214,4 +224,63 @@ def _zone(control: dict, ctx: SetupContext) -> list:
     return [AudioZoneV1(control)]
 
 
-CONTROLS = (ControlDef(types=("AudioZone",), platform=Platform.MEDIA_PLAYER, factory=_zone),)
+SERVER_STATES = {-3: "invalid_zone", -2: "not_reachable", -1: "unknown", 0: "offline", 1: "initializing", 2: "online"}
+CLIENT_STATES = {0: "offline", 1: "initializing", 2: "online"}
+
+_DIAG = {"category": EntityCategory.DIAGNOSTIC}
+_CONFIG = {"category": EntityCategory.CONFIG}
+
+
+def _upnp(control: dict) -> bool:
+    return integer((control.get("details") or {}).get("clientType")) == 1
+
+
+def _volume(key: str, state: str, name: str, command: str) -> NumberSpec:
+    return NumberSpec(key=key, state=state, name=name, command=command + "/{value}", unit=PERCENTAGE,
+                      icon="mdi:volume-medium", **_CONFIG)
+
+
+SENSORS = (
+    SensorSpec(key="server_state", state="serverState", name="Music Server state", device_class=SensorDeviceClass.ENUM,
+               options=list(SERVER_STATES.values()), value=mapped(SERVER_STATES), **_DIAG),
+    # Only UPnP clients report a client state.
+    SensorSpec(key="client_state", state="clientState", name="Client state", device_class=SensorDeviceClass.ENUM,
+               options=list(CLIENT_STATES.values()), value=mapped(CLIENT_STATES), when=_upnp, **_DIAG),
+    # No command sets the maximum volume.
+    SensorSpec(key="max_volume", state="maxVolume", name="Maximum volume", unit=PERCENTAGE,
+               icon="mdi:volume-high", **_DIAG),
+    SensorSpec(key="equalizer", state="equalizerSettings", name="Equalizer settings", value=text,
+               icon="mdi:equalizer", enabled=False, **_DIAG),
+)
+
+BINARY_SENSORS = (
+    BinarySpec(key="power", state="power", name="Power", device_class=BinarySensorDeviceClass.POWER, **_DIAG),
+)
+
+SWITCHES = (
+    SwitchSpec(key="airplay", state="enableAirPlay", name="AirPlay", on="enableairplay/1", off="enableairplay/0",
+               icon="mdi:cast-audio", **_CONFIG),
+    SwitchSpec(key="spotify_connect", state="enableSpotifyConnect", name="Spotify Connect",
+               on="enablespotifyconnect/1", off="enablespotifyconnect/0", icon="mdi:spotify", **_CONFIG),
+)
+
+NUMBERS = (
+    _volume("default_volume", "defaultVolume", "Default volume", "defaultvolume"),
+    _volume("alarm_volume", "alarmVolume", "Alarm volume", "alarmvolume"),
+    _volume("bell_volume", "bellVolume", "Bell volume", "bellvolume"),
+    _volume("buzzer_volume", "buzzerVolume", "Buzzer volume", "buzzervolume"),
+    _volume("tts_volume", "ttsVolume", "TTS volume", "ttsvolume"),
+    _volume("master_volume", "mastervolume", "Group volume", "mastervolume"),
+)
+
+# The Music Server power has no state: two buttons.
+BUTTONS = (
+    ButtonSpec(key="server_wake", name="Wake Music Server", command="svpower/on", icon="mdi:power", **_CONFIG),
+    ButtonSpec(key="server_standby", name="Music Server standby", command="svpower/off", icon="mdi:power-sleep",
+               **_CONFIG),
+)
+
+CONTROLS = (ControlDef(types=("AudioZone",), platform=Platform.MEDIA_PLAYER, factory=_zone),) + spec_controls(
+    ("AudioZone",), sensors=SENSORS, binary_sensors=BINARY_SENSORS, switches=SWITCHES, numbers=NUMBERS,
+    buttons=BUTTONS,
+)

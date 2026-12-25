@@ -87,6 +87,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `AudioZone` (V1, Music Server) | `media_player` | 🟡 Partial | Playback, volume, shuffle, repeat, seek and the zone favourites as sources. No cover art. |
 | `MailBox` (parcel safe) | `binary_sensor`, `sensor`, `button` | ✅ Supported | Parcel and mail received, confirm buttons and re-enabling notifications. |
 | `NfcCodeTouch` | `sensor`, `binary_sensor`, `button` | 🟡 Partial | Last access, online state and one button per access output (not for blocks protected by the visualisation password). Codes can not be managed. |
+| `AudioZone` (V1, Music Server) | `media_player`, `sensor`, `binary_sensor`, `switch`, `number`, `button` | 🟡 Partial | Playback, volume, shuffle, repeat, seek and the zone favourites as sources. On the zone's device: AirPlay and Spotify Connect switches; default, alarm, bell, buzzer, TTS and group volume; the Music Server and client state, maximum volume and equalizer settings; buttons to wake the Music Server or send it to standby. No cover art. |
 
 ## Other
 
