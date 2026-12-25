@@ -76,6 +76,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `AalEmergency` | `controls/aal_emergency.py` (specs) | implemented | Status (enum), alarm (binary sensor), disabled-until and reset input. Buttons `trigger`, `quit`, `disable/0`. Disabling for a time (`disable/{seconds}`) only via a direct command |
 | `AalSmartAlarm` | `controls/aal_smart_alarm.py` (specs) | implemented | Alarm level (enum), alarm, cause, reset/leave flags, disabled-until. Buttons `confirm`, `startDrill`, `disable/0`. `disableEndTime` has no unit in the spec; read as seconds since 2009 (unverified) |
 | `AlarmChain` | `controls/alarm_chain.py` (specs) | implemented | Alarm, urgent, EMS and acknowledged from the `activeAlarmType` bits; active and next alarm text, next level time, iterations. Button `quit`. The Tracker sub-control is built by `controls/tracker.py` |
+| `AudioZone` (V1, Music Server) | `controls/audio_zone_v1.py` → `media_player` | partial | Play, pause, next/previous, on/off, volume set and step (`volstep`), shuffle (toggle), repeat, seek (`progress`), zone favourites as sources (`source/{1-8}`, names from `sourceList`); metadata and position. Music Server standby (`svpower`), AirPlay/Spotify Connect, event volumes and the cover missing |
 
 ## Timers, central objects and other blocks
 
