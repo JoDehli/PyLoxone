@@ -61,6 +61,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `AcControl` | `climate` | 🟡 Partial | |
 | `ClimateController`, `ClimateControllerUS` | `sensor` | 🟡 Partial | Only the heating/cooling demand is exposed. |
 | `Ventilation` | `fan` | 🟡 Partial | Speed and presets, plus presence, humidity, air-quality and outdoor-temperature sensors. |
+| `PoolController` | `sensor`, `binary_sensor`, `switch`, `select`, `number`, `button` | 🟡 Partial | Water temperature and level, modes, cycles, valve, pump, eco, cover and cycle times. Starting a cycle with custom times and the child lock are not available. |
 
 ## Security, audio and intercom
 

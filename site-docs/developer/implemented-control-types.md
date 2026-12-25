@@ -57,6 +57,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `AcControl` | `controls/hvac.py` → `climate.py` | partial | Direct state access, `minTemp` / `maxTemp` ignored, stray `setMode` on power-off; no real instance tested |
 | `ClimateController`, `ClimateControllerUS` | `controls/hvac.py` → `sensor.py` | partial | Only the request/demand relay. The mode numbering differs between the two types |
 | `Ventilation` | `controls/fans.py` → `fan.py` | partial | Speed and presets on the fan platform, plus presence (binary sensor) and humidity, air-quality and outdoor-temperature (sensors) as sub-entities, which older versions created on the fan platform. `setMode/2..6` is undocumented and the preset ids are hardcoded |
+| `PoolController` | `controls/pool_controller.py` (specs) | partial | Temperatures, water level, custom values, cover position, cycle, valve, modes and error as sensors; switches for eco, pump, heating/cooling approval, drain valve and the digital swimming machine; selects for operating mode, temperature mode and valve position; numbers for target temperature, analog swimming machine and the cycle times (limits from `*Bounds` if they carry `min`/`max`, layout undocumented); buttons for the cycles, cover, skip delay and acknowledge error. `startCycle` with custom times, `reset` and `disable` missing. The schedule is a `PoolDaytimer` sub-control |
 
 ## Energy
 
