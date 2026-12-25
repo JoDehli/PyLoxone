@@ -93,6 +93,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
 | `CentralLightController` | `light` | 🟡 Partial | One light that switches all member controllers, on if any of them is on. The attribute `members` lists the members and their state. |
+| `AlarmClock` | `binary_sensor`, `sensor`, `button`, `number`, `switch` | 🟡 Partial | Ringing state, next alarm, snooze and dismiss, durations and wake volume. Alarm entries can not be edited from Home Assistant. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).
