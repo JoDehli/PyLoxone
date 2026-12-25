@@ -46,3 +46,23 @@ def test_room_controller_daytimer_is_a_disabled_sub_device():
     assert main.device_info["model"] == "IRCV2Daytimer"
     assert main.device_info["via_device"] == (DOMAIN, IRC)
     assert main.name == "Office Heating and Cooling"
+
+
+import pytest  # noqa: E402
+
+
+@pytest.mark.parametrize(("daytimer_type", "parent_type"), [
+    ("IRCDaytimer", "IRoomController"),
+    ("IRCV2Daytimer", "IRoomControllerV2"),
+    ("PoolDaytimer", "PoolController"),
+])
+def test_daytimer_sub_controls_get_their_own_type_below_the_parent(daytimer_type, parent_type):
+    parent_uuid = f"dd000000-0000-0000-ffff{len(daytimer_type):010d}aa"
+    sub = {"name": "Schedule", "type": daytimer_type, "uuidAction": f"{parent_uuid}/timer",
+           "details": {"analog": True, "format": "%.1f"}, "states": {"value": "s-value", "mode": "s-mode"}}
+    parent = make_control(parent_type, parent_uuid, [], name="Parent", subControls={sub["uuidAction"]: sub})
+    sensors = build(Platform.SENSOR, parent).by_key()
+    main = sensors[""]
+    assert main.device_info["model"] == daytimer_type
+    assert main.device_info["via_device"] == (DOMAIN, parent_uuid)
+    assert main.entity_registry_enabled_default is False
