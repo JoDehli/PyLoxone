@@ -12,6 +12,7 @@ from homeassistant.const import Platform
 from custom_components.loxone import controls, helpers
 from custom_components.loxone.const import DOMAIN
 from custom_components.loxone.controls import SetupContext, build_control_entities, build_index
+from tests.device_info import field
 from custom_components.loxone.controls.spec import (
     BinarySpec,
     ButtonSpec,
@@ -184,17 +185,17 @@ async def test_sub_control_gets_its_own_device_below_the_parent(registry):
 
     sub = by_id[CHILD]
     device = sub.device_info
-    assert device["model"] == "TestChild"
-    assert device["name"] == "Block Log"
+    assert field(device, "model") == "TestChild"
+    assert field(device, "name") == "Block Log"
     assert sub.name == "Block Log"
-    assert device["via_device"] == (DOMAIN, PARENT)
-    assert device["suggested_area"] == "Garden"
+    assert field(device, "via_device") == (DOMAIN, PARENT)
+    assert field(device, "suggested_area") == "Garden"
     assert sub.extra_state_attributes["parent_type"] == "SomeParent"
     assert sub.extra_state_attributes["parent_uuid"] == PARENT
 
     top = by_id[standalone["uuidAction"]].device_info
-    assert "via_device" not in top
-    assert top["model"] == "TestChild"
+    assert field(top, "via_device") is None
+    assert field(top, "model") == "TestChild"
 
 
 def test_sub_controls_are_not_built_without_the_flag(registry):
