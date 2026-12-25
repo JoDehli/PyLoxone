@@ -57,6 +57,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `AcControl` | `controls/hvac.py` → `climate.py` | partial | Direct state access, `minTemp` / `maxTemp` ignored, stray `setMode` on power-off; no real instance tested |
 | `ClimateController`, `ClimateControllerUS` | `controls/hvac.py` → `sensor.py` | partial | Only the request/demand relay. The mode numbering differs between the two types |
 | `Ventilation` | `controls/fans.py` → `fan.py` | partial | Speed and presets on the fan platform, plus presence (binary sensor) and humidity, air-quality and outdoor-temperature (sensors) as sub-entities, which older versions created on the fan platform. `setMode/2..6` is undocumented and the preset ids are hardcoded |
+| `SolarPumpController` | `controls/solar_pump_controller.py` (specs) | implemented | Collector temperature, per buffer (up to five) temperature and state, named after `buffers`; overridden by logic, heat overload. The spec lists no commands |
 
 ## Energy
 
