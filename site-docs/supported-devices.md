@@ -55,12 +55,8 @@ If your control is missing or only partly supported, please open a [feature requ
 | `SmokeAlarm` | `binary_sensor` | ✅ Supported | Shown as smoke, moisture (water), heat or safety alarm, after what the block monitors. Read-only; mute and confirm commands are not available. |
 | `Hourcounter` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Maintenance counter: running time, time to maintenance, due flag and reset. |
 | `StatusMonitor` | `sensor` | ✅ Supported | Number of inputs per status, and the status of every input as an attribute. |
-| `Tracker` | `sensor` | ✅ Supported | The newest log entry; all entries are in the `entries` attribute. Trackers inside other blocks (for example the alarm) get their own device below that block. |
-| `PresenceDetector` | `binary_sensor` | ✅ Supported | Shown as motion (Detected / Clear). |
-| `Meter` | `sensor` | ✅ Supported | |
-| `PresenceDetector` | `binary_sensor` | ✅ Supported | |
-| `SmokeAlarm` | `binary_sensor` | ✅ Supported | Read-only; mute and confirm commands are not available. |
 | `Tracker` | `sensor` | ✅ Supported | The newest log entry; all entries are in the `entries` attribute. Trackers inside other blocks (for example the alarm) get their own device below that block. The charging history of a Wallbox Gen. 2 shows the newest session (energy and time); all sessions are in the `sessions` attribute. |
+| `PresenceDetector` | `binary_sensor` | ✅ Supported | Shown as motion (Detected / Clear). |
 
 ## Climate and ventilation
 
@@ -109,7 +105,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Wallbox2` (Wallbox Gen. 2) | `switch`, `select`, `number`, `binary_sensor`, `sensor`, `text` | ✅ Supported | Charging allow switch, charging mode, mode after unplugging, manual charging limit in kW, the limit, price and name of each charging mode 1-5 (editable; a limit set by logic is not), and connected / charging / load shedding / phase switching / priority sensors. Charging power and energy, the current session (energy, with connect/start times, user and price as attributes), prices, why charging is limited and temporary limitations. A wallbox managed by a Wallbox Manager appears as a connected device of the manager. The kW range was verified on an 11 kW Wallbox Gen. 2 only. |
 | `Wallbox` | `sensor` | ✅ Supported | Charging power and energy. |
 | `LoadManager` (Load Manager) | `sensor`, `binary_sensor` | ✅ Supported | Read-only. Current (or average, in the peak modes), available, maximum and maximum technical power in kW, named after the configured mode like in the Loxone app, the number of locked loads (with their names as an attribute), maximum power exceeded, and per load: locked and active (loads with a status input). Undocumented states (available peak power, reduced analog loads) are disabled by default. |
-| `CarCharger` (Wallbox Gen. 1) | `sensor`, `binary_sensor`, `switch`, `select`, `number` | 🟡 Partial | Charging state, power and energy, start/stop, limit mode and limit. BMW Wallbox profiles are not supported. |
+| `CarCharger` (Wallbox Gen. 1) | `sensor`, `binary_sensor`, `switch`, `select`, `number` | ✅ Supported | Charging state, power and energy, start/stop, limit mode and limit, load management, the charger type, and the profile of a BMW Wallbox. Without a wired limit input the limit mode Automatic is not offered. |
 | `EnergyFlowMonitor` / `EFM` | `sensor` | 🟡 Partial | Live production, grid and storage power, prices, CO2 factor and the live value of each top-level node. Day/month/year totals are not available. |
 | `EnergyManager` (Gen. 1) | `sensor`, `switch`, `binary_sensor`, `button` | ✅ Supported | Power input and one switch per load (permanent on/off), with its active state. |
 | `EnergyManager2` | `sensor`, `number`, `button` | 🟡 Partial | Grid, production and storage values, minimum charge and maximum storage power. The loads are listed in an attribute and can not be switched. |
@@ -117,9 +113,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `PowerUnit` (Power Supply & Backup) | `sensor`, `binary_sensor` | ✅ Supported | Output power per fuse, battery, backup mode and fault flags. |
 | `PVProductionForecast` | `sensor`, `binary_sensor` | ✅ Supported | Predicted PV production for today, tomorrow and the day after. |
 | `SpotPriceOptimizer` | `binary_sensor`, `sensor`, `button` | ✅ Supported | Output state, current price, cycle times, start and cancel. |
-| `WallboxManager` | `sensor` | ✅ Supported | Used and assigned charging power, prices, and per group the assigned power and why charging is limited. Its wallboxes are listed (sensor **Wallboxes**) and shown as connected devices on the manager's device page. |
 | `WallboxManager` | `sensor` | ✅ Supported | Used and assigned charging power, prices, and per group the assigned power and why charging is limited. Its wallboxes are listed (sensor **Wallboxes**) and shown as connected devices on the manager's device page. Every group and wallbox in the manager gets its used power, every child its assigned power and limit reason, groups their fuse power, wallboxes demand and priority demand (asked from the Miniserver every 30 seconds). |
-| `CarCharger` (Wallbox Gen. 1) | `sensor`, `binary_sensor`, `switch`, `select`, `number` | ✅ Supported | Charging state, power and energy, start/stop, limit mode and limit, load management, the charger type, and the profile of a BMW Wallbox. Without a wired limit input the limit mode Automatic is not offered. |
 
 ## Timers, central objects and other blocks
 
