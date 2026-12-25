@@ -377,6 +377,14 @@
     "state": "on"
   },
   {
+    "entity_id": "binary_sensor.pyloxone_test_miniserver_cooling_period",
+    "skipped": "unavailable after feeding"
+  },
+  {
+    "entity_id": "binary_sensor.pyloxone_test_miniserver_heating_period",
+    "skipped": "unavailable after feeding"
+  },
+  {
     "attributes": {
       "category": "Energy",
       "device_type": "EnergyManager2",

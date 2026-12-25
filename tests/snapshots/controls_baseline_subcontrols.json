@@ -921,6 +921,84 @@
   },
   {
     "attributes": {
+      "friendly_name": "PyLoxone Test Miniserver Cooling period",
+      "icon": "mdi:snowflake"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Miniserver (Gen 2)",
+      "model_id": null,
+      "name": "PyLoxone Test Miniserver",
+      "suggested_area": null,
+      "sw_version": "7.1.0.28",
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.pyloxone_test_miniserver_cooling_period",
+    "original_name": "Cooling period",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:snowflake",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "TEST-SERIAL-0001-cooling-period"
+  },
+  {
+    "attributes": {
+      "friendly_name": "PyLoxone Test Miniserver Heating period",
+      "icon": "mdi:radiator"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Miniserver (Gen 2)",
+      "model_id": null,
+      "name": "PyLoxone Test Miniserver",
+      "suggested_area": null,
+      "sw_version": "7.1.0.28",
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.pyloxone_test_miniserver_heating_period",
+    "original_name": "Heating period",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:radiator",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "TEST-SERIAL-0001-heating-period"
+  },
+  {
+    "attributes": {
       "category": "Security",
       "device_type": "Pushbutton",
       "friendly_name": "Introduce Pushbutton",

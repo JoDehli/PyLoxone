@@ -95,6 +95,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Miniserver firmware | `update` | ✅ Supported | Notification only, no install; disabled by default. See [Miniserver firmware update](setup.md#miniserver-firmware-update). |
 | Operating mode schedule (actions) | actions | ✅ Supported | Read, create, update and delete entries; needs a user with administrative rights. See [Operating mode schedule](advanced.md#operating-mode-schedule). |
 | Operating mode schedule (calendar) | `calendar` | 🟡 Partial | Read-only; needs a user with administrative rights. See [Operating mode calendar](advanced.md#operating-mode-calendar). |
+| Heating and cooling period | `binary_sensor` | ✅ Supported | Two sensors on the Miniserver device, on while today is in the period. See [Heating and cooling period](advanced.md#heating-and-cooling-period). |
 | `AlarmChain`, `AlarmClock` | – | ❌ Not supported | |
 
 ## Energy
