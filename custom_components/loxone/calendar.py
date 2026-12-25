@@ -1,5 +1,8 @@
 """The operating mode schedule of the Miniserver as a calendar.
 
+The calendars of the schedules (daytimers) are made in
+``controls/daytimer.py``; they use the entries read here.
+
 Each entry of the schedule (Loxone document "Operating Mode Schedule")
 becomes all-day events on the days its operating mode is active. Read
 only: the entries are changed with the ``loxone.*_operating_mode_entry``
@@ -14,6 +17,7 @@ import logging
 from typing import TYPE_CHECKING
 
 from homeassistant.components.calendar import CalendarEntity, CalendarEvent
+from homeassistant.const import Platform
 from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.update_coordinator import (
@@ -25,6 +29,8 @@ from pyloxone_api.exceptions import (LoxoneCommandError, LoxoneConnectionError,
 from . import connection_state_signal
 from . import operating_mode_schedule as oms
 from .const import DOMAIN
+from .controls import SetupContext, build_control_entities
+from .controls.daytimer import OPERATING_MODE_SCHEDULE
 from .miniserver import get_miniserver_from_hass
 
 if TYPE_CHECKING:
@@ -50,12 +56,20 @@ async def async_setup_entry(
     config_entry: ConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    """Set up the operating mode schedule calendar."""
+    """Set up the operating mode schedule calendar and the schedule calendars."""
     miniserver = get_miniserver_from_hass(hass, config_entry)
-    if not (miniserver.serial or miniserver.miniserver_id):
-        return
-    coordinator = OperatingModeScheduleCoordinator(hass, config_entry)
-    async_add_entities([LoxoneOperatingModeCalendar(coordinator, miniserver)])
+    entities: list = []
+    coordinator = None
+    if miniserver.serial or miniserver.miniserver_id:
+        coordinator = OperatingModeScheduleCoordinator(hass, config_entry)
+        entities.append(LoxoneOperatingModeCalendar(coordinator, miniserver))
+    loxconfig = miniserver.lox_config.json
+    if loxconfig is not None:
+        ctx = SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities)
+        # The schedules read the operating mode schedule through the same coordinator.
+        ctx.cache[OPERATING_MODE_SCHEDULE] = coordinator
+        entities.extend(build_control_entities(Platform.CALENDAR, ctx))
+    async_add_entities(entities)
 
 
 class OperatingModeScheduleCoordinator(DataUpdateCoordinator[list[dict]]):

@@ -147,7 +147,12 @@ class ControlEntity(LoxoneEntity):
         config_entry = getattr(platform, "config_entry", None)
         if not parent.get("uuidAction") or config_entry is None:
             return
-        dr.async_get(hass).async_get_or_create(
+        registry = dr.async_get(hass)
+        # Made already (by the parent's own entities, or another sub-control):
+        # leave it, so a platform set up later does not overwrite its model.
+        if registry.async_get_device(identifiers={(DOMAIN, parent["uuidAction"])}) is not None:
+            return
+        registry.async_get_or_create(
             config_entry_id=config_entry.entry_id,
             identifiers={(DOMAIN, parent["uuidAction"])},
             name=parent.get("name") or None,
