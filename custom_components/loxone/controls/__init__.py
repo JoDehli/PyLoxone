@@ -66,6 +66,7 @@ from . import (
     up_down_left_right,
     wall_display_controller,
     wallbox2,
+    wallbox_manager,
     window_monitor,
 )
 from .base import ControlDef, SetupContext, sub_control
@@ -131,6 +132,7 @@ MODULES: tuple[ModuleType, ...] = (
     up_down_left_right,
     wall_display_controller,
     wallbox2,
+    wallbox_manager,
     window_monitor,
 )
 
