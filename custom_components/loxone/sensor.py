@@ -537,6 +537,10 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
                 lox_format, kwargs.get("ms_temp_unit")
             )
         self._parent_id = kwargs.get("parent_id")
+        # Structure file, InfoOnlyAnalog: the value is the state "value".
+        # Usually the same uuid as uuidAction; sub-sensors (Meter, Ventilation)
+        # have no states and are addressed by their state uuid as uuidAction.
+        self._value_uuid = (kwargs.get("states") or {}).get("value") or self.uuidAction
 
         precision = self._parse_digits_after_decimal(lox_format)
         if precision:
@@ -590,8 +594,9 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
             return value
 
     async def event_handler(self, e):
-        if self.uuidAction in e.data:
-            self._attr_native_value = e.data[self.uuidAction]
+        uuid = getattr(self, "_value_uuid", self.uuidAction)
+        if uuid in e.data:
+            self._attr_native_value = e.data[uuid]
             self.async_schedule_update_ha_state()
 
     @property

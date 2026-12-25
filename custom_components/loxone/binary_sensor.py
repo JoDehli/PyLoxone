@@ -143,7 +143,9 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
             elif self.type == "presence":
                 self._state_uuid = self.states.get("active")
             elif "active" in self.states:
-                self._state_uuid = self.uuidAction
+                # Structure file, InfoOnlyDigital: the value is the state
+                # "active" (usually the same uuid as uuidAction).
+                self._state_uuid = self.states["active"] or self.uuidAction
         else:
             self._state_uuid = self.uuidAction
 
