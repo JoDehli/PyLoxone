@@ -4,6 +4,7 @@ import pytest
 
 from custom_components.loxone import helpers
 from custom_components.loxone.controls.base import ControlEntity
+from tests.device_info import field
 
 CONTROL = {
     "type": "Example",
@@ -48,12 +49,12 @@ def empty_device_cache(monkeypatch):
 def test_device_model_defaults_to_the_control_type(empty_device_cache):
     entity = ControlEntity(CONTROL)
 
-    assert entity.device_info["model"] == "Example"
+    assert field(entity.device_info, "model") == "Example"
 
 
 def test_model_changes_the_device_only(empty_device_cache):
     entity = ControlEntity(CONTROL, model="Other")
 
-    assert entity.device_info["model"] == "Other"
+    assert field(entity.device_info, "model") == "Other"
     assert entity.type == "Example"
     assert entity.extra_state_attributes["device_type"] == "Example"
