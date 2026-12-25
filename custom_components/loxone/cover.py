@@ -133,10 +133,8 @@ class LoxoneGate(ControlEntity, CoverEntity):
         self._is_opening = False
         self._is_closing = False
 
-        if self._position is None:
-            self._closed = True
-        else:
-            self._closed = self.current_cover_position <= 0
+        # Unknown until the first position event arrives.
+        self._closed = None
 
     @property
     def supported_features(self):
@@ -467,7 +465,8 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
         self._auto_text_uuid = self.states.get("infoText") or self.states.get(
             "autoInfoText"
         )
-        self._position = 0
+        # Unknown until the first position event arrives.
+        self._position = None
         self._position_loxone = -1
         self._tilt_position_loxone = 1
         self._target_position = None
@@ -489,20 +488,19 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
         if "animation" in self.details:
             self._animation = self.details["animation"]
 
-        if self._position is None:
-            self._closed = True
-        else:
-            self._closed = self.current_cover_position <= 0
+        self._closed = None
 
     @property
     def supported_features(self):
         """Flag supported features."""
+        # SET_POSITION does not depend on a received position: HomeKit picks
+        # the accessory type from the features it sees at startup.
         supported_features = (
-            CoverEntityFeature.OPEN | CoverEntityFeature.CLOSE | CoverEntityFeature.STOP
+            CoverEntityFeature.OPEN
+            | CoverEntityFeature.CLOSE
+            | CoverEntityFeature.STOP
+            | CoverEntityFeature.SET_POSITION
         )
-
-        if self.current_cover_position is not None:
-            supported_features |= CoverEntityFeature.SET_POSITION
 
         if (
             self.current_cover_tilt_position is not None
@@ -650,7 +648,11 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
     @property
     def shade_postion_as_text(self):
         """Returns shade postionn as text"""
-        if self.current_cover_tilt_position == 100 and self.current_cover_position < 10:
+        if (
+            self.current_cover_tilt_position == 100
+            and self.current_cover_position is not None
+            and self.current_cover_position < 10
+        ):
             return "shading on"
         else:
             return " "
@@ -685,10 +687,6 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
         """Close the cover."""
         if self._position == 0:
             return
-        elif self._position is None:
-            self._closed = True
-            self.schedule_update_ha_state()
-            return
 
         self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="FullDown"))
         self.schedule_update_ha_state()
@@ -696,10 +694,6 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
     def open_cover(self, **kwargs):
         """Open the cover."""
         if self._position == 100.0:
-            return
-        elif self._position is None:
-            self._closed = False
-            self.schedule_update_ha_state()
             return
         self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="FullUp"))
         self.schedule_update_ha_state()
