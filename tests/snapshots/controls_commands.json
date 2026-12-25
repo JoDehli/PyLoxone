@@ -377,6 +377,58 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownDigital",
+      "friendly_name": "Stairwell Down",
+      "icon": "mdi:arrow-down",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01c2-96d7-ffff-f5726172626c000192"
+    },
+    "entity_id": "button.hall_stairwell_down",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.hall_stairwell_down",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "PulseDown",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownDigital",
+      "friendly_name": "Stairwell Up",
+      "icon": "mdi:arrow-up",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01c2-96d7-ffff-f5726172626c000192"
+    },
+    "entity_id": "button.hall_stairwell_up",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.hall_stairwell_up",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "PulseUp",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
       "active_mode": null,
       "active_state": "ActiveState(mode=<ActiveMode.OFF: 4>, value=0)",
       "category": "Comfort",
