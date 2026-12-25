@@ -20,6 +20,7 @@ from ..helpers import add_room_and_cat_to_value_values, get_all
 from . import (
     aal_emergency,
     aal_smart_alarm,
+    alarm_chain,
     alarm_media,
     basic,
     central,
@@ -53,6 +54,7 @@ _LOGGER = logging.getLogger(__name__)
 MODULES: tuple[ModuleType, ...] = (
     aal_emergency,
     aal_smart_alarm,
+    alarm_chain,
     alarm_media,
     basic,
     central,
