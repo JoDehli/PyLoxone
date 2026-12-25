@@ -114,11 +114,16 @@ def _event(**values):
 # --- Setup ------------------------------------------------------------------
 
 
+def _without_modes(entities):
+    """The per-mode entities (``-mode-<n>-``) are tested in test_wallbox_spec_complete."""
+    return [e for e in entities if "-mode-" not in e.unique_id or e.unique_id.endswith("-mode")]
+
+
 def test_builders_create_expected_entities():
     cfg = _loxconfig(_control())
     assert len(build_switches(cfg)) == 1
     assert len(build_selects(cfg)) == 1
-    assert len(build_numbers(cfg)) == 1
+    assert len(_without_modes(build_numbers(cfg))) == 1
     assert len(build_binary_sensors(cfg)) == 4
 
 
@@ -137,7 +142,8 @@ def test_unique_ids_are_distinct_and_stable():
         + build_binary_sensors(cfg)
     )
     ids = [e.unique_id for e in entities]
-    assert len(ids) == len(set(ids)) == 7
+    assert len(ids) == len(set(ids))
+    assert len(_without_modes(entities)) == 7
     assert all(i.startswith(UUID) for i in ids)
 
 
@@ -154,7 +160,7 @@ def test_builders_do_not_mutate_the_structure():
 def test_missing_state_skips_entity():
     states = {k: v for k, v in STATES.items() if k != "limit"}
     cfg = _loxconfig(_control(states=states))
-    assert build_numbers(cfg) == []
+    assert _without_modes(build_numbers(cfg)) == []
     assert len(build_switches(cfg)) == 1
 
 
@@ -347,7 +353,7 @@ def test_one_broken_wallbox_does_not_break_the_others():
     bad = _control(uuidAction="00000000-0000-0000-ffff000000000002",
                    details={"min": None, "max": None})
     entities = build_numbers(_loxconfig(bad, good))
-    assert [e.uuidAction for e in entities] == [UUID]
+    assert {e.uuidAction for e in entities} == {UUID}
 
 
 def test_unreadable_binary_state_is_unknown_not_off():

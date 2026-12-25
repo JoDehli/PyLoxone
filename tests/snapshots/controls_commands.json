@@ -2108,6 +2108,117 @@
   {
     "attributes": {
       "category": "Comfort",
+      "device_class": "power",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 2 limit",
+      "icon": "mdi:speedometer",
+      "max": 11.0,
+      "min": 1.4,
+      "mode": {
+        "id": 2,
+        "setByLogic": false
+      },
+      "mode_id": 2,
+      "mode_name": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": false,
+      "step": 0.1,
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "entity_id": "number.parlour_wallbox_mode_2_limit",
+    "state": "unknown"
+  },
+  {
+    "data": {
+      "value": 1.4
+    },
+    "entity_id": "number.parlour_wallbox_mode_2_limit",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "updateMode/2/1.4/",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 11.0
+    },
+    "entity_id": "number.parlour_wallbox_mode_2_limit",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "updateMode/2/11/",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "power",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 3 limit",
+      "icon": "mdi:speedometer",
+      "max": 11.0,
+      "min": 1.4,
+      "mode": {
+        "id": 3,
+        "name": "Eco",
+        "setByLogic": false
+      },
+      "mode_id": 3,
+      "mode_name": "Eco",
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": false,
+      "step": 0.1,
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "entity_id": "number.parlour_wallbox_mode_3_limit",
+    "state": "unknown"
+  },
+  {
+    "data": {
+      "value": 1.4
+    },
+    "entity_id": "number.parlour_wallbox_mode_3_limit",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "updateMode/3/1.4/Eco",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 11.0
+    },
+    "entity_id": "number.parlour_wallbox_mode_3_limit",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "updateMode/3/11/Eco",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "device_type": "Radio",
       "friendly_name": "Ventilation Radio",
       "locked": null,
@@ -2982,6 +3093,7 @@
   {
     "attributes": {
       "category": "Comfort",
+      "connected_inputs": null,
       "device_type": "Wallbox2",
       "friendly_name": "Wallbox Charging allowed",
       "platform": "loxone",
@@ -3061,6 +3173,103 @@
         null
       ]
     ],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 1 name",
+      "icon": "mdi:rename",
+      "max": 64,
+      "min": 0,
+      "mode": {
+        "id": 1,
+        "setByLogic": true
+      },
+      "mode_id": 1,
+      "mode_name": null,
+      "pattern": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": true,
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "entity_id": "text.parlour_wallbox_mode_1_name",
+    "state": ""
+  },
+  {
+    "data": {
+      "value": "snapshot"
+    },
+    "entity_id": "text.parlour_wallbox_mode_1_name",
+    "error": "HomeAssistantError",
+    "sent": [],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 2 name",
+      "icon": "mdi:rename",
+      "max": 64,
+      "min": 0,
+      "mode": {
+        "id": 2,
+        "setByLogic": false
+      },
+      "mode_id": 2,
+      "mode_name": null,
+      "pattern": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": false,
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "entity_id": "text.parlour_wallbox_mode_2_name",
+    "state": ""
+  },
+  {
+    "data": {
+      "value": "snapshot"
+    },
+    "entity_id": "text.parlour_wallbox_mode_2_name",
+    "error": "HomeAssistantError",
+    "sent": [],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 3 name",
+      "icon": "mdi:rename",
+      "max": 64,
+      "min": 0,
+      "mode": {
+        "id": 3,
+        "name": "Eco",
+        "setByLogic": false
+      },
+      "mode_id": 3,
+      "mode_name": "Eco",
+      "pattern": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": false,
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "entity_id": "text.parlour_wallbox_mode_3_name",
+    "state": "Eco"
+  },
+  {
+    "data": {
+      "value": "snapshot"
+    },
+    "entity_id": "text.parlour_wallbox_mode_3_name",
+    "error": "HomeAssistantError",
+    "sent": [],
     "service": "set_value"
   }
 ]
