@@ -107,6 +107,7 @@ Central objects and other blocks registered in the `controls/` package.
 | `Irrigation` | `controls/irrigation.py` (specs) | partial | Running, rain, expected/maximum precipitation, rain time; buttons `start`, `startForce`, `stop`; zone select (`select/{n}`, names from the `zones` state). Zone durations (`setDuration`, `setDurations`) not exposed. The Tracker sub-control is built by `controls/tracker.py` |
 | `PulseAt` | `controls/pulse_at.py` (specs) | partial | Output active, start time (`HH:MM`), one-time pulse date, type; pulse duration number (`setPulseDuration`, a sensor when locked by logic); button `pulse`. `setTime`, `setOneTimePulse`, `setType` missing |
 | `Remote` (media controller) | `controls/remote.py` → `remote.py` | implemented | Modes from `modeList` as activities (`mode/{id}`), on (`on`), off (`reset`), state from `mode`. `remote.send_command` sends the key commands; keys with a release command (volume, program, D-pad) get press and release. `favoritePad` and `timeout` not used |
+| `Sequential` | `controls/sequential.py` (specs) → `select` | implemented | Active sequence (`activeSequence`), "Off" and the `sequences` from the details; `triggerSequence/{id}` |
 
 ## Not implemented
 

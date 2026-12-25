@@ -116,6 +116,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Irrigation` | `binary_sensor`, `sensor`, `button`, `select` | 🟡 Partial | Running and rain state, precipitation, start/stop and the running zone. Zone durations can not be changed. |
 | `PulseAt` | `binary_sensor`, `sensor`, `number`, `button` | 🟡 Partial | Output state, start time, pulse duration and a manual pulse. The start time can not be changed. |
 | `Remote` (media controller) | `remote` | ✅ Supported | Modes are remote activities; any key (play, volume, D-pad, numbers, colour keys) can be sent with `remote.send_command`. |
+| `Sequential` | `select` | ✅ Supported | Start or stop a sequence. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).
