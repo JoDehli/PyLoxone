@@ -51,6 +51,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Meter` | `sensor` | ✅ Supported | A storage meter (home battery, tank) shows its level and, with a maximum set in Loxone Config, the state of charge or fill level in %. |
 | `PresenceDetector` | `binary_sensor` | ✅ Supported | |
 | `SmokeAlarm` | `binary_sensor` | ✅ Supported | Read-only; mute and confirm commands are not available. |
+| `Hourcounter` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Maintenance counter: running time, time to maintenance, due flag and reset. |
 
 ## Climate and ventilation
 
