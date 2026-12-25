@@ -61,6 +61,7 @@ from . import (
     spot_price_optimizer,
     status_monitor,
     steak_thermo,
+    touch_display_controller,
     wallbox2,
     window_monitor,
 )
@@ -122,6 +123,7 @@ MODULES: tuple[ModuleType, ...] = (
     spot_price_optimizer,
     status_monitor,
     steak_thermo,
+    touch_display_controller,
     wallbox2,
     window_monitor,
 )

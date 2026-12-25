@@ -112,6 +112,7 @@ Central objects and other blocks registered in the `controls/` package.
 | `Remote` (media controller) | `controls/remote.py` → `remote.py` | implemented | Modes from `modeList` as activities (`mode/{id}`), on (`on`), off (`reset`), state from `mode`. `remote.send_command` sends the key commands; keys with a release command (volume, program, D-pad) get press and release. `favoritePad` and `timeout` not used |
 | `Sequential` | `controls/sequential.py` (specs) → `select` | implemented | Active sequence (`activeSequence`), "Off" and the `sequences` from the details; `triggerSequence/{id}` |
 | `SteakThermo` (Touch & Grill) | `controls/steak_thermo.py` (specs) | partial | Yellow/green temperatures and targets, alarms, alarm text, timer, device state, battery, power source; switches for touch protection and display always on; numbers for display brightness and timer duration; buttons `quitAlarm`, `startTimer`, `stopTimer`, `setThisActive`. `setSensor` (target and name) and `setActive/{index}` missing |
+| `TouchDisplayController` (Touch Pure display) | `controls/touch_display_controller.py` (specs) | partial | Switches for do not disturb, night mode, eco, display, inputs disabled, automatic brightness; numbers for brightness, gain, rest mode brightness, speaker volume and rest delay; rest mode select; background colour sensor. Inputs/parameters driven by logic (`connectedInputs`, `connectedParameters`) get no control. `setBackgroundColor` and `setSettings` missing |
 
 ## Not implemented
 
