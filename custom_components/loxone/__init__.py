@@ -58,6 +58,7 @@ from pyloxone_api.exceptions import (LoxoneAuthEscalatedError,
                                       LoxoneServiceUnAvailableError,
                                       LoxoneTimeOutError,
                                       LoxoneTokenError,
+                                      LoxoneTwoStepError,
                                       LoxoneUnauthorisedError)
 
 REQUIREMENTS = ["websockets", "pycryptodome", "numpy"]
@@ -654,6 +655,15 @@ async def async_setup_entry(hass, config_entry):
             host,
         )
         raise ConfigEntryNotReady from err
+    except LoxoneTwoStepError as err:
+        if coordinator.api is not None:
+            await coordinator.api.close()
+        # The user has two-step verification: the login needs a one-time
+        # code, which only the reauth flow can ask for.
+        raise ConfigEntryAuthFailed(
+            "Loxone Miniserver asks for a two-step verification code "
+            f"(code {err.code})"
+        ) from err
     except LoxoneUnauthorisedError as err:
         if coordinator.api is not None:
             await coordinator.api.close()

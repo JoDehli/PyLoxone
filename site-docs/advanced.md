@@ -90,6 +90,20 @@ data:
 
 Use `start` and `stop` for a button that moves the cover only while it is held down. If `stop` is never sent, the cover keeps moving.
 
+## Automations for closed covers after a restart
+
+After a start of Home Assistant or a reload of the integration, blinds, gates and windows are `unknown` until the Miniserver sends the first position. A cover that is closed then changes from `unknown` to `closed`, which also fires a trigger with only `to: closed`. Exclude `unknown` and `unavailable` if the automation should only run when the cover really closes:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: cover.garden_gate
+    not_from:
+      - unknown
+      - unavailable
+    to: closed
+```
+
 ## Some examples
 
 ### Using a TextInput to control a block's API Connector
