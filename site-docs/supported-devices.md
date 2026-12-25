@@ -77,6 +77,7 @@ If your control is missing or only partly supported, please open a [feature requ
 |---|---|---|---|
 | Message Center / System Status | `sensor`, repairs | ✅ Supported | See [Message Center and repairs](message-center.md) and the [blueprints](blueprints.md). |
 | Miniserver firmware | `update` | ✅ Supported | Notification only, no install; disabled by default. See [Miniserver firmware update](setup.md#miniserver-firmware-update). |
+| Operating mode schedule (actions) | actions | ✅ Supported | Read, create, update and delete entries; needs a user with administrative rights. See [Operating mode schedule](advanced.md#operating-mode-schedule). |
 | `AlarmChain`, `AlarmClock` | – | ❌ Not supported | |
 
 ## Energy
