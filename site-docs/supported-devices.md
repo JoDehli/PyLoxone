@@ -55,6 +55,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `PresenceDetector` | `binary_sensor` | ✅ Supported | |
 | `SmokeAlarm` | `binary_sensor` | ✅ Supported | Read-only; mute and confirm commands are not available. |
 | `Hourcounter` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Maintenance counter: running time, time to maintenance, due flag and reset. |
+| `StatusMonitor` | `sensor` | ✅ Supported | Number of inputs per status, and the status of every input as an attribute. |
 
 ## Climate and ventilation
 

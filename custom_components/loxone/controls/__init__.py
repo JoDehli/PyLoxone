@@ -59,6 +59,7 @@ from . import (
     sequential,
     solar_pump_controller,
     spot_price_optimizer,
+    status_monitor,
     wallbox2,
     window_monitor,
 )
@@ -118,6 +119,7 @@ MODULES: tuple[ModuleType, ...] = (
     sequential,
     solar_pump_controller,
     spot_price_optimizer,
+    status_monitor,
     wallbox2,
     window_monitor,
 )
