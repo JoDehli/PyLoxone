@@ -25,11 +25,10 @@ _LOGGER = logging.getLogger(__name__)
 NEW_SENSOR = "binairy_sensors"
 DEFAULT_NAME = "Loxone Binary Sensor"
 
-# A Loxone presence detector (and the presence input of a Ventilation) says
-# whether a room is occupied: Home Assistant's "occupancy" (Detected / Clear).
-# "presence" means a person is home or away (Home / Away).
+# A Loxone presence detector (and the presence input of a Ventilation):
+# Home Assistant's "presence" device class.
 LOXONE_DEVICE_CLASS_MAP: dict[str, BinarySensorDeviceClass] = {
-    "presence": BinarySensorDeviceClass.OCCUPANCY,
+    "presence": BinarySensorDeviceClass.PRESENCE,
     "smoke": BinarySensorDeviceClass.SMOKE,
 }
 
