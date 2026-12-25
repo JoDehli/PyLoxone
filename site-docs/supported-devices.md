@@ -68,6 +68,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Heatmixer` | `sensor` | ✅ Supported | Mixing valve: actual and target temperature. |
 | `PoolController` | `sensor`, `binary_sensor`, `switch`, `select`, `number`, `button` | 🟡 Partial | Water temperature and level, modes, cycles, valve, pump, eco, cover and cycle times. Starting a cycle with custom times and the child lock are not available. |
 | `Sauna` / `SaunaVapor` | `switch`, `sensor`, `binary_sensor`, `number`, `select`, `button` | ✅ Supported | Sauna on/off, fan, temperatures, humidity and mode (with evaporator), timer and the next-phase button. |
+| `SolarPumpController` | `sensor`, `binary_sensor` | ✅ Supported | Thermal solar: collector and buffer temperatures and states. |
 
 ## Security, audio and intercom
 

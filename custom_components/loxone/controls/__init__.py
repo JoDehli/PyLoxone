@@ -57,6 +57,7 @@ from . import (
     remote,
     sauna,
     sequential,
+    solar_pump_controller,
     wallbox2,
     window_monitor,
 )
@@ -114,6 +115,7 @@ MODULES: tuple[ModuleType, ...] = (
     remote,
     sauna,
     sequential,
+    solar_pump_controller,
     wallbox2,
     window_monitor,
 )
