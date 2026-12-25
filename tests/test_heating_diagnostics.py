@@ -164,7 +164,7 @@ async def test_heating_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
     from homeassistant.helpers import entity_registry as er
 
     controls = loxapp3["controls"]
-    source = next(c for c in controls.values() if c["type"] == "ClimateController")
+    source = next(c for c in controls.values() if c["type"] == "ClimateControllerUS")
     room = next(c for c in controls.values() if c["type"] == "IRoomControllerV2")
     test_states = {
         "controls": "63746c3a-0121-9696-ffff-0000000000010001",
@@ -219,21 +219,29 @@ async def test_hvac_percentage_sensors_are_opt_in(  # noqa: PLR0913
     hvac = next(control for control in controls if control["type"] == "ClimateController")
     hvac_us = next(control for control in controls if control["type"] == "ClimateControllerUS")
     sources = (
-        (hvac, "demandHeat", "heat-demand-percent", "heat", 37.5, "measurement"),
-        (hvac, "demandCool", "cool-demand-percent", "cool", 0, "measurement"),
-        (hvac, "threshold", "demand-threshold-percent", "threshold", 100, None),
-        (hvac_us, "demandHeat", "heat-demand-percent", "heat-us", 10, "measurement"),
+        ("demandHeat", "heat-demand-percent", "heat", 37.5, "measurement"),
+        ("demandCool", "cool-demand-percent", "cool", 0, "measurement"),
+        ("threshold", "demand-threshold-percent", "threshold", 100, None),
     )
-    for controller, state, _, uuid, _, _ in sources:
-        monkeypatch.setitem(controller["states"], state, uuid)
+    for state, _, uuid, _, _ in sources:
+        monkeypatch.setitem(hvac_us["states"], state, uuid)
 
     entry = await setup_loxone_entry(mock_entry)
     registry = er.async_get(hass)
-    assert registry.async_get_entity_id("sensor", "loxone", f"{hvac_us['uuidAction']}-cool-demand-percent") is None
+    plain_uuid = hvac["uuidAction"]
+    plain_id = registry.async_get_entity_id("sensor", "loxone", plain_uuid)
+    assert plain_id is not None
+    plain_summary = hass.states.get(plain_id)
+    assert plain_summary is not None
+    assert "stage" not in plain_summary.attributes
+    assert "current_status" not in plain_summary.attributes
+    assert "current_status_flags" not in plain_summary.attributes
+
+    parent_uuid = hvac_us["uuidAction"]
+    parent_id = registry.async_get_entity_id("sensor", "loxone", parent_uuid)
     registered = []
-    for controller, _, key, uuid, value, state_class in sources:
-        parent_uuid = controller["uuidAction"]
-        parent_id = registry.async_get_entity_id("sensor", "loxone", parent_uuid)
+    for _, key, uuid, value, state_class in sources:
+        assert registry.async_get_entity_id("sensor", "loxone", f"{plain_uuid}-{key}") is None
         entity_id = registry.async_get_entity_id("sensor", "loxone", f"{parent_uuid}-{key}")
         entity = registry.async_get(entity_id)
         assert entity.device_id == registry.async_get(parent_id).device_id
@@ -260,7 +268,6 @@ async def test_hvac_percentage_sensors_are_opt_in(  # noqa: PLR0913
         mock_connection.feed("heat", invalid)
     await hass.async_block_till_done()
     assert hass.states.get(registered[0][0]).state == "37.5"
-    assert hass.states.get(registered[3][0]).state == "10"
     assert mock_connection.sent == sent
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
