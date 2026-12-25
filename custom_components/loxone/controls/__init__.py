@@ -18,6 +18,7 @@ from homeassistant.const import Platform
 from ..helpers import add_room_and_cat_to_value_values, get_all
 # One module per line, sorted, so parallel changes touch different lines.
 from . import (
+    aal_smart_alarm,
     alarm_media,
     basic,
     central,
@@ -49,6 +50,7 @@ _LOGGER = logging.getLogger(__name__)
 
 # Control modules, listed explicitly. Add a module here when it is implemented.
 MODULES: tuple[ModuleType, ...] = (
+    aal_smart_alarm,
     alarm_media,
     basic,
     central,
