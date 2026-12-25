@@ -16,8 +16,8 @@ If your control is missing or only partly supported, please open a [feature requ
 |---|---|---|---|
 | `LightControllerV2` | `light`, `switch` | 🟡 Partial | Moods are exposed as light effects, plus master brightness (also for a controller with a single dimmer circuit, where Loxone adds no master). Sub-controls (dimmers, color pickers, switches) are created but **disabled by default**. Favorite and additional moods are not used. Presence detection can be switched with the `loxone.set_presence_detection` action; the attribute `presence` holds the current bits (value 2: switched on). |
 | `Dimmer`, `EIBDimmer` | `light` | ✅ Supported | |
-| `ColorPickerV2` | `light` | 🟡 Partial | HSV and color temperature work as a sub-control. Sequences and favorites are missing. The old `ColorPicker` is not supported. |
-| `LightController` (V1) | – | ❌ Not supported | |
+| `ColorPickerV2` | `light` | 🟡 Partial | HSV and color temperature work as a sub-control. Sequences and favorites are missing. The old `ColorPicker` is listed with the V1 lighting controller. |
+| `LightController` (V1), `ColorPicker` (V1) | `light` | 🟡 Partial | The old lighting controller: on, off and its scenes as effects. Its colour pickers are lights of their own. Scenes can not be learned or deleted. |
 
 ## Blinds, windows and gates
 
