@@ -967,6 +967,94 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownDigital",
+      "friendly_name": "Stairwell Down",
+      "icon": "mdi:arrow-down",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01c2-96d7-ffff-f5726172626c000192"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "UpDownDigital",
+      "model_id": null,
+      "name": "Stairwell",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.hall_stairwell_down",
+    "original_name": "Stairwell Down",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:arrow-down",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01c2-96d7-ffff-f5726172626c000192-down"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownDigital",
+      "friendly_name": "Stairwell Up",
+      "icon": "mdi:arrow-up",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01c2-96d7-ffff-f5726172626c000192"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "UpDownDigital",
+      "model_id": null,
+      "name": "Stairwell",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.hall_stairwell_up",
+    "original_name": "Stairwell Up",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:arrow-up",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01c2-96d7-ffff-f5726172626c000192-up"
+  },
+  {
+    "attributes": {
       "category": "Energy",
       "device_type": "EnergyManager2",
       "friendly_name": "Energy Manager 2 Manage now",
@@ -1537,6 +1625,120 @@
     },
     "state": "off",
     "unique_id": "63746c3a-01ac-9746-ffff-8656e2056656000172"
+  },
+  {
+    "attributes": {
+      "active_scene": null,
+      "category": "Comfort",
+      "color_mode": null,
+      "device_type": "LightsceneRGB",
+      "effect": null,
+      "effect_list": [],
+      "friendly_name": "Cinema Light 1",
+      "icon": "mdi:palette",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "supported_color_modes": [
+        "onoff"
+      ],
+      "supported_features": 4,
+      "uuid": "1cf643a3-0083-7c35-ffff47167370ed09"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightsceneRGB",
+      "model_id": null,
+      "name": "Cinema Light 1",
+      "suggested_area": "Bedroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1cf643a3-0083-7c35-ffff47167370ed09",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "light",
+    "entity_id": "light.bedroom_cinema_light_1",
+    "original_name": "Cinema Light 1",
+    "registry": {
+      "capabilities": {
+        "effect_list": [],
+        "supported_color_modes": [
+          "onoff"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:palette",
+      "supported_features": 4,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1cf643a3-0083-7c35-ffff47167370ed09"
+  },
+  {
+    "attributes": {
+      "active_scene": null,
+      "category": "Comfort",
+      "color_mode": null,
+      "device_type": "LightsceneRGB",
+      "effect": null,
+      "effect_list": [],
+      "friendly_name": "Cinema Light 2",
+      "icon": "mdi:palette",
+      "platform": "loxone",
+      "room": "Parlour",
+      "supported_color_modes": [
+        "onoff"
+      ],
+      "supported_features": 4,
+      "uuid": "1d6c95a2-00b6-e46f-ffff0d3a09848c7c"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightsceneRGB",
+      "model_id": null,
+      "name": "Cinema Light 2",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1d6c95a2-00b6-e46f-ffff0d3a09848c7c",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "light",
+    "entity_id": "light.parlour_cinema_light_2",
+    "original_name": "Cinema Light 2",
+    "registry": {
+      "capabilities": {
+        "effect_list": [],
+        "supported_color_modes": [
+          "onoff"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:palette",
+      "supported_features": 4,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1d6c95a2-00b6-e46f-ffff0d3a09848c7c"
   },
   {
     "attributes": {
@@ -3549,6 +3751,51 @@
     "unique_id": "63746c3a-01c0-96d7-ffff-f696e726f756000190"
   },
   {
+    "attributes": {
+      "category": "Security",
+      "device_type": "Tracker",
+      "friendly_name": "Device Tracker",
+      "icon": "mdi:format-list-bulleted",
+      "platform": "loxone",
+      "room": "Garden",
+      "state_key": "entries",
+      "uuid": "63746c3a-01c4-96d7-ffff-f726636b6572000194"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "Device Tracker",
+      "suggested_area": "Garden",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01c4-96d7-ffff-f726636b6572000194",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.garden_device_tracker",
+    "original_name": "Device Tracker",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-bulleted",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01c4-96d7-ffff-f726636b6572000194"
+  },
+  {
     "attributes": {},
     "device": {
       "entry_type": "None",
@@ -3629,51 +3876,6 @@
     },
     "state": null,
     "unique_id": "7375623a-0138-9647-ffff-f6f6d20436f6000056-mode"
-  },
-  {
-    "attributes": {
-      "category": "Security",
-      "device_type": "Tracker",
-      "friendly_name": "Device Tracker",
-      "icon": "mdi:format-list-bulleted",
-      "platform": "loxone",
-      "room": "Garden",
-      "state_key": "entries",
-      "uuid": "63746c3a-01c4-96d7-ffff-f726636b6572000194"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "Tracker",
-      "model_id": null,
-      "name": "Device Tracker",
-      "suggested_area": "Garden",
-      "sw_version": null,
-      "via_device": null
-    },
-    "device_identifiers": [
-      [
-        "63746c3a-01c4-96d7-ffff-f726636b6572000194",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.garden_device_tracker",
-    "original_name": "Device Tracker",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "None",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:format-list-bulleted",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": null
-    },
-    "state": "unknown",
-    "unique_id": "63746c3a-01c4-96d7-ffff-f726636b6572000194"
   },
   {
     "attributes": {
