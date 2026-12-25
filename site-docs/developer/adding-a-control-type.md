@@ -60,7 +60,7 @@ The overlap guard (`tests/test_controls_overlap.py`) and the package scan only s
 
     A test checks that every registered type appears in backticks in both files.
 
-7. **Check the fixture and the baseline.** `tests/test_controls_baseline.py` records every entity the test structure creates. If the structure has no example of your type, add a minimal control to `tests/fixtures/LoxAPP3_harness.json`. Regenerate the baseline with `LOXONE_UPDATE_BASELINE=1` and check that the diff only adds lines. A migration of an existing type must leave the baseline unchanged.
+7. **Check the fixture and the baseline.** `tests/test_controls_baseline.py` records every entity the test structure creates. If the structure has no example of your type, add a minimal control to `tests/fixtures/LoxAPP3_harness.json`. Regenerate the baseline with `LOXONE_UPDATE_BASELINE=1` and check that the diff only adds lines. A migration of an existing type must leave the baseline unchanged. `tests/test_ha_entity_values.py` then checks every entity of the baseline against Home Assistant: a device class only where the domain has them and only one Home Assistant knows (never the Loxone type), a unit that fits the device class, and a possible state class (for example `measurement` for a battery level, never `total_increasing`).
 
 8. **Run the tests.** Use the project venv (`.venv-test`):
 
