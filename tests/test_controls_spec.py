@@ -185,6 +185,7 @@ async def test_sub_control_gets_its_own_device_below_the_parent(registry):
     device = sub.device_info
     assert device["model"] == "TestChild"
     assert device["name"] == "Block Log"
+    assert sub.name == "Block Log"
     assert device["via_device"] == (DOMAIN, PARENT)
     assert device["suggested_area"] == "Garden"
     assert sub.extra_state_attributes["parent_type"] == "SomeParent"

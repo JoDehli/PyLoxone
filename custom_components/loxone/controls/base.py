@@ -13,11 +13,12 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.const import Platform
 
 from .. import LoxoneEntity
-from ..const import SENDDOMAIN
+from ..const import DOMAIN, SENDDOMAIN
 from ..helpers import get_or_create_device
 
 
@@ -105,6 +106,13 @@ class ControlEntity(LoxoneEntity):
         model: str | None = None,
     ) -> None:
         name = control.get("name", "")
+        parent = control.get("parent") or {}
+        # A sub-control is named after its parent too ("Alarm Sensors" of
+        # "Home Alarm" -> "Home Alarm Alarm Sensors"): its device carries
+        # that name, and Home Assistant puts the device name in front of an
+        # entity name that does not start with it.
+        if parent.get("name") and not name.startswith(parent["name"]):
+            name = f"{parent['name']} {name}".strip()
         super().__init__(
             uuidAction=control["uuidAction"],
             name=f"{name} {suffix}" if suffix else name,
@@ -116,16 +124,34 @@ class ControlEntity(LoxoneEntity):
         self._attr_unique_id = control["uuidAction"] if key is None else f"{control['uuidAction']}-{key}"
         if icon:
             self._attr_icon = icon
-        parent = control.get("parent") or {}
-        device_name = name
-        if parent.get("name") and not name.startswith(parent["name"]):
-            device_name = f"{parent['name']} {name}".strip()
         self._attr_device_info = get_or_create_device(
             control["uuidAction"],
-            device_name,
+            name,
             model or self.type,
             control.get("room", ""),
             via_device=parent.get("uuidAction") or None,
+        )
+
+    def add_to_platform_start(self, hass, platform, parallel_updates) -> None:
+        """Make sure the parent's device exists before this sub-control's device.
+
+        Home Assistant resolves ``via_device`` when it creates the device. The
+        parent's own entities may be on a platform that is set up later, so
+        the parent device is created here (fields as ``get_or_create_device``
+        sets them; the parent's entities fill in the same values).
+        """
+        super().add_to_platform_start(hass, platform, parallel_updates)
+        parent = self.control.get("parent") or {}
+        config_entry = getattr(platform, "config_entry", None)
+        if not parent.get("uuidAction") or config_entry is None:
+            return
+        dr.async_get(hass).async_get_or_create(
+            config_entry_id=config_entry.entry_id,
+            identifiers={(DOMAIN, parent["uuidAction"])},
+            name=parent.get("name") or None,
+            manufacturer="Loxone",
+            model=parent.get("type") or None,
+            suggested_area=self.control.get("room") or None,
         )
 
     @property
