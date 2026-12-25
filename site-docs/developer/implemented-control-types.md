@@ -14,6 +14,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Dimmer`, `EIBDimmer` | `controls/dimmers.py` → `light.py` (classes in `lights/dimmer.py`) | implemented | Cosmetic only: no min/max/step attributes |
 | `ColorPickerV2` (also `ColorPicker`) | `light.py` (sub-control) | partial | HSV and color temperature work. Sequences and favorites missing; V1 `ColorPicker` unsupported |
 | `LightController` | – | missing | |
+| `LightsceneRGB` | `controls/lightscene_rgb.py` → `light` | partial | On/off (`on`, `off`), scenes as effects (`{sceneNumber}`), state from `activeScene`. The colour (`color`) is read-only: the spec has no command to set it. The numbering of `sceneList` is not documented (list numbered from 1, object as `{number: name}`). `{n}/learn` missing |
 
 ## Blinds, windows, gates
 

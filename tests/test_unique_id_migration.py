@@ -117,7 +117,14 @@ async def test_startup_renames_entries_created_by_the_old_version(hass, mock_con
         assert entry.unique_id == new[domain], domain
         same_id = [e for e in registry.entities.values() if e.unique_id == new[domain]]
         assert len(same_id) == 1, (domain, same_id)
-        assert not any(e.entity_id.endswith("_2") for e in registry.entities.values() if e.config_entry_id == mock_entry.entry_id)
+        # A "_2" suffix means Home Assistant de-duplicated the entity ID; a
+        # name that itself ends in 2 (the "Cinema Light 2" of the fixture)
+        # is not a duplicate.
+        assert not any(
+            e.entity_id.endswith("_2") and not (e.original_name or "").endswith("2")
+            for e in registry.entities.values()
+            if e.config_entry_id == mock_entry.entry_id
+        )
 
 
 # --- ventilation sensors moved from the fan platform ---------------------------
