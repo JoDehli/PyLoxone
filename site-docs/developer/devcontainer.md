@@ -168,6 +168,28 @@ CONTAINER_ENGINE=podman scripts/devcontainer-test
 
 The image is rebuilt only when the Dockerfile or the requirement files change.
 
+### Against the newest Home Assistant
+
+`pytest-homeassistant-custom-component` pins an older Home Assistant
+(2026.10.4 at the moment), so `./scripts/test` does not show what the newest
+release changes. The image therefore has a second virtualenv,
+`/opt/venv-ha-latest`, with the newest Home Assistant (build argument
+`HA_LATEST_VERSION`, now 2026.12.3) and without the test harness:
+
+```bash
+./scripts/test-ha-latest                     # inside the container
+scripts/devcontainer-test --ha-latest        # from the host, Docker only
+HA_VERSION=2027.1.0 ./scripts/test-ha-latest # another version (venv in ~/.cache)
+```
+
+It runs every test that does not need the harness (those are skipped) and,
+through `tests/ha_latest_plugin.py`, checks every entity the tests create
+against that Home Assistant: a known device class, a unit that fits it, a
+possible state class, options for an enum sensor. Anything Home Assistant
+reports as deprecated ("Detected code that ...") fails the run too. The
+summary is printed at the end and written to `.ha-latest-report.json`.
+Bump `HA_LATEST_VERSION` in `.devcontainer/Dockerfile` with each release.
+
 ## Notes on the repository state
 
 - `config/` is git-ignored except `configuration.yaml`. Home Assistant writes
