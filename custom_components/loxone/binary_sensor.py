@@ -91,7 +91,9 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
     _attr_available = False
 
     def __init__(self, control: dict):
-        super().__init__(control)
+        # ``model``: the Loxone type for the device when ``type`` is the
+        # internal kind ("presence", "smoke", "digital").
+        super().__init__(control, model=control.get("model"))
         self._attr_state = STATE_UNKNOWN
         self._attr_is_on = None
         self._from_loxone_config = False

@@ -109,7 +109,7 @@ async def test_setup_creates_one_entity_set_per_contact(
     main_device = devices.async_get(registry.async_get("binary_sensor.hall_main_door_contact").device_id)
     assert main_device.id == registry.async_get("binary_sensor.hall_main_door").device_id
     assert main_device.name == "Main Door"
-    assert main_device.model == "digital"
+    assert main_device.model == "InfoOnlyDigital"
 
     # Each contact's device sits in the contact's own room, not the
     # central monitor's (Hall).

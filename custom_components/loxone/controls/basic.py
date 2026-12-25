@@ -14,25 +14,25 @@ from .base import ControlDef, SetupContext
 def _info_only_analog(control: dict, ctx: SetupContext) -> list:
     from ..sensor import LoxoneSensor
 
-    return [LoxoneSensor(**{**control, "type": "analog"})]
+    return [LoxoneSensor(**{**control, "type": "analog", "model": control.get("type")})]
 
 
 def _info_only_digital(control: dict, ctx: SetupContext) -> list:
     from ..binary_sensor import LoxoneDigitalSensor
 
-    return [LoxoneDigitalSensor({**control, "type": "digital"})]
+    return [LoxoneDigitalSensor({**control, "type": "digital", "model": control.get("type")})]
 
 
 def _presence(control: dict, ctx: SetupContext) -> list:
     from ..binary_sensor import LoxoneDigitalSensor
 
-    return [LoxoneDigitalSensor({**control, "type": "presence"})]
+    return [LoxoneDigitalSensor({**control, "type": "presence", "model": control.get("type")})]
 
 
 def _smoke(control: dict, ctx: SetupContext) -> list:
     from ..binary_sensor import LoxoneDigitalSensor
 
-    return [LoxoneDigitalSensor({**control, "type": "smoke"})]
+    return [LoxoneDigitalSensor({**control, "type": "smoke", "model": control.get("type")})]
 
 
 def _text_sensor(control: dict, ctx: SetupContext) -> list:
