@@ -22,14 +22,23 @@ Details: ``analog`` (analog or digital output), ``format`` (analog),
 ``resetActive``, ``needsActivation``. Commands used: ``pulse`` (activate
 an entry that needs activation), ``stopOverride``.
 
-Not exposed: editing entries (``set``), ``startOverride``, ``default``; the
-``entriesAndDefaultValue`` and ``modeList`` states.
+The entries (state ``entriesAndDefaultValue``, a daytimer event table) are
+shown by the sensor "Schedule": the number of entries, with the entries per
+operating mode as attributes. Mode names come from ``modeList`` or the
+structure's ``operatingModes``.
+
+Not exposed: editing entries (``set``), ``startOverride``, ``default``.
 """
 
 from __future__ import annotations
 
-from homeassistant.components.sensor import SensorDeviceClass
-from homeassistant.const import EntityCategory, UnitOfTime
+import re
+from typing import Any
+
+from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
+from homeassistant.const import EntityCategory, Platform, UnitOfTime
+
+from .base import ControlEntity, SetupContext
 
 from .spec import BinarySpec, ButtonSpec, SensorSpec, integer, spec_controls, unit_from_format
 
@@ -105,6 +114,112 @@ def _value_spec(control_type: str, enabled: bool) -> SensorSpec:
                       enabled=enabled, icon="mdi:calendar-clock")
 
 
+# --- The schedule (entries) -------------------------------------------------------
+
+MODE_LIST = re.compile(r'(\d+):mode=(\d+);name=\\?"(.*?)\\?"(?=,\d+:|$)')
+
+
+def mode_names_from_list(value: object) -> dict[int, str]:
+    """The ``modeList`` state: ``0:mode=0;name="Holiday",1:mode=1;name="Vacation"``."""
+    return {int(mode): name for _, mode, name in MODE_LIST.findall(str(value or ""))}
+
+
+def _clock(minutes: object) -> str:
+    try:
+        hours, mins = divmod(int(minutes), 60)
+    except (TypeError, ValueError):
+        return "?"
+    return f"{hours:02d}:{mins:02d}"
+
+
+def entry_value_text(control: dict, value: object) -> str | None:
+    """The value of an entry (or the default value) as the schedule shows it."""
+    control_type = control.get("type")
+    if control_type == "IRCV2Daytimer":
+        return irc_v2_text(value)
+    if control_type == "IRCDaytimer":
+        return irc_text(value)
+    details = control.get("details") or {}
+    if not details.get("analog"):
+        return ((details.get("text") or {}).get("on")) or "on"
+    number = _number(value)
+    if number is None:
+        return None
+    unit = unit_from_format("format")(control)
+    return f"{number:g} {unit}" if unit else f"{number:g}"
+
+
+class DaytimerSchedule(ControlEntity, SensorEntity):
+    """The entries of a schedule, by operating mode.
+
+    The state is the number of entries; the attributes ``schedule`` (per
+    operating mode, e.g. ``"06:00-22:00 Comfort temperature"``), ``entries``
+    and ``default_value`` show them. The Miniserver sends the entries as a
+    daytimer event table (state ``entriesAndDefaultValue``).
+    """
+
+    _attr_icon = "mdi:calendar-week"
+
+    def __init__(self, control: dict, mode_names: dict[int, str]) -> None:
+        super().__init__(control, key="schedule", suffix="Schedule")
+        states = control.get("states") or {}
+        self._entries_uuid = states.get("entriesAndDefaultValue")
+        self._modes_uuid = states.get("modeList")
+        self._mode_names = dict(mode_names)
+        self._table: dict | None = None
+        self._attr_native_value = None
+
+    async def event_handler(self, e) -> None:
+        changed = False
+        if self._modes_uuid and self._modes_uuid in e.data:
+            names = mode_names_from_list(e.data[self._modes_uuid])
+            if names:
+                self._mode_names.update(names)
+                changed = True
+        if self._entries_uuid and isinstance(e.data.get(self._entries_uuid), dict):
+            self._table = e.data[self._entries_uuid]
+            self._attr_native_value = len(self._table.get("entries") or [])
+            changed = True
+        if changed:
+            self.async_write_ha_state()
+
+    def _mode_name(self, mode: object) -> str:
+        try:
+            mode = int(mode)
+        except (TypeError, ValueError):
+            return str(mode)
+        return self._mode_names.get(mode, f"Mode {mode}")
+
+    def _extra_attributes(self) -> dict[str, Any]:
+        if self._table is None:
+            return {}
+        entries = []
+        schedule: dict[str, list[str]] = {}
+        for entry in sorted(self._table.get("entries") or [], key=lambda e: (e.get("mode", 0), e.get("from", 0))):
+            mode = self._mode_name(entry.get("mode"))
+            value = entry_value_text(self.control, entry.get("value"))
+            start, end = _clock(entry.get("from")), _clock(entry.get("to"))
+            entries.append({"mode": mode, "from": start, "to": end, "value": value,
+                            "needs_activation": bool(entry.get("need_activate"))})
+            schedule.setdefault(mode, []).append(f"{start}-{end} {value}" if value else f"{start}-{end}")
+        attributes = {"schedule": schedule, "entries": entries}
+        if (self.control.get("details") or {}).get("analog") or self.control.get("type") in ("IRCDaytimer", "IRCV2Daytimer"):
+            attributes["default_value"] = entry_value_text(self.control, self._table.get("default_value"))
+        return attributes
+
+
+def _schedule(control: dict, ctx: SetupContext) -> list:
+    if not (control.get("states") or {}).get("entriesAndDefaultValue"):
+        return []
+    names = {}
+    for key, name in ((ctx.loxconfig or {}).get("operatingModes") or {}).items():
+        try:
+            names[int(key)] = str(name)
+        except (TypeError, ValueError):
+            continue
+    return [DaytimerSchedule(control, names)]
+
+
 def _analog(control: dict) -> bool:
     return bool((control.get("details") or {}).get("analog"))
 
@@ -137,8 +252,10 @@ def _specs(control_type: str, enabled: bool) -> dict:
 
 
 CONTROLS = (
-    *spec_controls(("Daytimer",), subcontrols=True, **_specs("Daytimer", enabled=True)),
+    *spec_controls(("Daytimer",), subcontrols=True, extra={Platform.SENSOR: _schedule},
+                   **_specs("Daytimer", enabled=True)),
     *(definition
       for name in ("IRCDaytimer", "IRCV2Daytimer", "PoolDaytimer")
-      for definition in spec_controls((name,), subcontrols=True, **_specs(name, enabled=False))),
+      for definition in spec_controls((name,), subcontrols=True, extra={Platform.SENSOR: _schedule},
+                                      **_specs(name, enabled=False))),
 )
