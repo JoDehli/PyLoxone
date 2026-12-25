@@ -188,6 +188,16 @@
         "cooling": "Koelen",
         "off": "Uit"
       }
+    },
+    "calendar_mode": {
+      "options": {
+        "yearly_date": "Jaarlijkse datum",
+        "easter": "Pasen",
+        "specific_date": "Specifieke datum",
+        "specific_timespan": "Specifieke periode",
+        "yearly_timespan": "Jaarlijkse periode",
+        "weekday": "Weekdag"
+      }
     }
   },
   "services": {
@@ -672,6 +682,86 @@
         "mode": {
           "name": "Modus",
           "description": "Bedrijfsmodus."
+        }
+      }
+    },
+    "get_operating_mode_schedule": {
+      "name": "Schema van bedrijfsmodi ophalen",
+      "description": "Geeft de items van het schema van bedrijfsmodi van de Miniserver (wanneer welke bedrijfsmodus actief is) en de bedrijfsmodi. Vereist een gebruiker met beheerdersrechten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Alleen nodig bij meerdere Miniservers."
+        }
+      }
+    },
+    "create_operating_mode_entry": {
+      "name": "Item bedrijfsmodus aanmaken",
+      "description": "Voegt een item toe aan het schema van bedrijfsmodi van de Miniserver. Vereist een gebruiker met beheerdersrechten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Alleen nodig bij meerdere Miniservers."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Naam van het item."
+        },
+        "operating_mode": {
+          "name": "Bedrijfsmodus",
+          "description": "Id of naam van de bedrijfsmodus, zoals in Loxone Config."
+        },
+        "calendar_mode": {
+          "name": "Kalendermodus",
+          "description": "Wanneer het item actief is."
+        },
+        "attributes": {
+          "name": "Attributen",
+          "description": "De datums voor de kalendermodus, gescheiden door \"/\": jaarlijkse datum MAAND/DAG; Pasen VERSCHUIVING (dagen voor (-) of na Paaszondag); specifieke datum JAAR/MAAND/DAG; specifieke periode JAAR/MAAND/DAG/JAAR/MAAND/DAG; jaarlijkse periode MAAND/DAG/MAAND/DAG; weekdag MAAND/WEEKDAG/VOORKOMEN (MAAND 13 = elke maand, WEEKDAG 0 = maandag, VOORKOMEN 0 = elke, 1-4 = n-de, 5 = laatste)."
+        }
+      }
+    },
+    "update_operating_mode_entry": {
+      "name": "Item bedrijfsmodus wijzigen",
+      "description": "Wijzigt een item van het schema van bedrijfsmodi van de Miniserver. Vereist een gebruiker met beheerdersrechten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Alleen nodig bij meerdere Miniservers."
+        },
+        "entry_uuid": {
+          "name": "UUID van het item",
+          "description": "UUID van het item, zoals loxone.get_operating_mode_schedule het teruggeeft."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Naam van het item."
+        },
+        "operating_mode": {
+          "name": "Bedrijfsmodus",
+          "description": "Id of naam van de bedrijfsmodus, zoals in Loxone Config."
+        },
+        "calendar_mode": {
+          "name": "Kalendermodus",
+          "description": "Wanneer het item actief is."
+        },
+        "attributes": {
+          "name": "Attributen",
+          "description": "De datums voor de kalendermodus, gescheiden door \"/\": jaarlijkse datum MAAND/DAG; Pasen VERSCHUIVING (dagen voor (-) of na Paaszondag); specifieke datum JAAR/MAAND/DAG; specifieke periode JAAR/MAAND/DAG/JAAR/MAAND/DAG; jaarlijkse periode MAAND/DAG/MAAND/DAG; weekdag MAAND/WEEKDAG/VOORKOMEN (MAAND 13 = elke maand, WEEKDAG 0 = maandag, VOORKOMEN 0 = elke, 1-4 = n-de, 5 = laatste)."
+        }
+      }
+    },
+    "delete_operating_mode_entry": {
+      "name": "Item bedrijfsmodus verwijderen",
+      "description": "Verwijdert een item uit het schema van bedrijfsmodi van de Miniserver. Vereist een gebruiker met beheerdersrechten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Alleen nodig bij meerdere Miniservers."
+        },
+        "entry_uuid": {
+          "name": "UUID van het item",
+          "description": "UUID van het item, zoals loxone.get_operating_mode_schedule het teruggeeft."
         }
       }
     }
