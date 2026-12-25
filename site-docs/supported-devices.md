@@ -60,6 +60,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Hourcounter` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Maintenance counter: running time, time to maintenance, due flag and reset. |
 | `StatusMonitor` | `sensor` | ✅ Supported | Number of inputs per status, and the status of every input as an attribute. |
 | `Tracker` | `sensor` | ✅ Supported | The newest log entry; all entries are in the `entries` attribute. Trackers inside other blocks (for example the alarm) get their own device below that block. |
+| `SmokeAlarm` | `binary_sensor` | ✅ Supported | Shown as smoke, moisture (water), heat or safety alarm, after what the block monitors. Read-only; mute and confirm commands are not available. |
 
 ## Climate and ventilation
 
