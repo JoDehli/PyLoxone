@@ -1,6 +1,13 @@
 {
     "name": "JoDehli/PyLoxone",
-    "image": "mcr.microsoft.com/devcontainers/python:3.14",
+    // Python 3.14 plus the test virtualenv (/opt/venv-test), see the Dockerfile.
+    "build": {
+        "dockerfile": ".devcontainer/Dockerfile",
+        "context": "."
+    },
+    "containerEnv": {
+        "LOXONE_TEST_VENV": "/opt/venv-test"
+    },
     "postCreateCommand": "scripts/setup",
     "forwardPorts": [
         8123
