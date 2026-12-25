@@ -81,6 +81,7 @@ Central objects and other blocks registered in the `controls/` package.
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
 | `CentralLightController` | `controls/central.py` → `light` | partial | One light entity. On and off send `selectedcontrols/{ids}/on` and `.../reset` for all members; no entity without member ids. No states of its own: on if any member light controller is on (`activeMoods`; in the manual mode the circuits decide, as for the light controller itself). Attribute `members`. `setMoods` not implemented |
+| `Remote` (media controller) | `controls/remote.py` → `remote.py` | implemented | Modes from `modeList` as activities (`mode/{id}`), on (`on`), off (`reset`), state from `mode`. `remote.send_command` sends the key commands; keys with a release command (volume, program, D-pad) get press and release. `favoritePad` and `timeout` not used |
 
 ## Not implemented
 

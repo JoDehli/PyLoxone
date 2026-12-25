@@ -31,6 +31,7 @@ from . import (
     load_manager,
     meters,
     radio,
+    remote,
     wallbox2,
     window_monitor,
 )
@@ -62,6 +63,7 @@ MODULES: tuple[ModuleType, ...] = (
     load_manager,
     meters,
     radio,
+    remote,
     wallbox2,
     window_monitor,
 )
