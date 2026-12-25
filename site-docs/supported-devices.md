@@ -71,6 +71,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `PoolController` | `sensor`, `binary_sensor`, `switch`, `select`, `number`, `button` | 🟡 Partial | Water temperature and level, modes, cycles, valve, pump, eco, cover and cycle times. Starting a cycle with custom times and the child lock are not available. |
 | `Sauna` / `SaunaVapor` | `switch`, `sensor`, `binary_sensor`, `number`, `select`, `button` | ✅ Supported | Sauna on/off, fan, temperatures, humidity and mode (with evaporator), timer and the next-phase button. |
 | `SolarPumpController` | `sensor`, `binary_sensor` | ✅ Supported | Thermal solar: collector and buffer temperatures and states. |
+| `Ventilation` | `fan`, `sensor`, `binary_sensor`, `number`, `button` | 🟡 Partial | Speed and presets, plus presence, humidity, air-quality, indoor, outdoor and target temperature, speed, ventilation reason and temperature support sensors; the speed limits with and without presence as numbers (as sensors when they are connected to logic in Loxone Config); a button to acknowledge the filter change. |
 
 ## Security, audio and intercom
 
