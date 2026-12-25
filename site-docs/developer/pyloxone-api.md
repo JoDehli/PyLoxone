@@ -9,6 +9,10 @@ The connection to the Miniserver is not part of this repository. It lives in the
 
 The integration only consumes this package. Everything that talks to the Miniserver protocol belongs in `pyloxone-api`; everything that maps controls to Home Assistant entities belongs in `custom_components/loxone/`. The [connection flow](connection-flow.md) describes what the package does step by step.
 
+## Commands the package has no call for yet
+
+The operating mode schedule (Loxone document "Operating Mode Schedule": `jdev/sps/calendargetentries`, `calendarcreateentry`, `calendarupdateentry`, `calendardeleteentry`, `calendargetheatperiod`, `calendargetcoolperiod`) has no call in pyloxone-api 0.7.3. `custom_components/loxone/operating_mode_schedule.py` sends these commands through the package's internal request helper `_request_bare_reply`, which `get_control_history` uses, and reads the `LL` reply itself. When pyloxone-api gets public calls for them, the module should use those instead; a change to the helper in a new pyloxone-api release can break it, which `tests/test_operating_mode_schedule.py` shows only with a mocked connection.
+
 ## Version pinning
 
 The version must be identical in two places:

@@ -161,6 +161,16 @@
         "cooling": "Kühlen",
         "off": "Aus"
       }
+    },
+    "calendar_mode": {
+      "options": {
+        "yearly_date": "Jährliches Datum",
+        "easter": "Ostern",
+        "specific_date": "Bestimmtes Datum",
+        "specific_timespan": "Bestimmter Zeitraum",
+        "yearly_timespan": "Jährlicher Zeitraum",
+        "weekday": "Wochentag"
+      }
     }
   },
   "services": {
@@ -635,6 +645,86 @@
         "mode": {
           "name": "Betriebsart",
           "description": "Betriebsart."
+        }
+      }
+    },
+    "get_operating_mode_schedule": {
+      "name": "Betriebsmodus-Kalender abrufen",
+      "description": "Liefert die Einträge des Betriebsmodus-Kalenders des Miniservers (wann welcher Betriebsmodus aktiv ist) und die Betriebsmodi. Braucht einen Benutzer mit Administratorrechten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Nur bei mehreren Miniservern nötig."
+        }
+      }
+    },
+    "create_operating_mode_entry": {
+      "name": "Betriebsmodus-Eintrag anlegen",
+      "description": "Fügt dem Betriebsmodus-Kalender des Miniservers einen Eintrag hinzu. Braucht einen Benutzer mit Administratorrechten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Nur bei mehreren Miniservern nötig."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name des Eintrags."
+        },
+        "operating_mode": {
+          "name": "Betriebsmodus",
+          "description": "ID oder Name des Betriebsmodus, wie in Loxone Config."
+        },
+        "calendar_mode": {
+          "name": "Kalendermodus",
+          "description": "Wann der Eintrag aktiv ist."
+        },
+        "attributes": {
+          "name": "Attribute",
+          "description": "Die Daten zum Kalendermodus, getrennt durch \"/\": jährliches Datum <Monat>/<Tag>; Ostern <Tage vor (-) oder nach dem Ostersonntag>; bestimmtes Datum <Jahr>/<Monat>/<Tag>; bestimmter Zeitraum <Jahr>/<Monat>/<Tag>/<Jahr>/<Monat>/<Tag>; jährlicher Zeitraum <Monat>/<Tag>/<Monat>/<Tag>; Wochentag <Monat, 13 = jeder Monat>/<Wochentag, 0 = Montag>/<0 = jeder, 1-4 = n-ter, 5 = letzter>."
+        }
+      }
+    },
+    "update_operating_mode_entry": {
+      "name": "Betriebsmodus-Eintrag ändern",
+      "description": "Ändert einen Eintrag des Betriebsmodus-Kalenders des Miniservers. Braucht einen Benutzer mit Administratorrechten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Nur bei mehreren Miniservern nötig."
+        },
+        "entry_uuid": {
+          "name": "UUID des Eintrags",
+          "description": "UUID des Eintrags, wie loxone.get_operating_mode_schedule sie liefert."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name des Eintrags."
+        },
+        "operating_mode": {
+          "name": "Betriebsmodus",
+          "description": "ID oder Name des Betriebsmodus, wie in Loxone Config."
+        },
+        "calendar_mode": {
+          "name": "Kalendermodus",
+          "description": "Wann der Eintrag aktiv ist."
+        },
+        "attributes": {
+          "name": "Attribute",
+          "description": "Die Daten zum Kalendermodus, getrennt durch \"/\": jährliches Datum <Monat>/<Tag>; Ostern <Tage vor (-) oder nach dem Ostersonntag>; bestimmtes Datum <Jahr>/<Monat>/<Tag>; bestimmter Zeitraum <Jahr>/<Monat>/<Tag>/<Jahr>/<Monat>/<Tag>; jährlicher Zeitraum <Monat>/<Tag>/<Monat>/<Tag>; Wochentag <Monat, 13 = jeder Monat>/<Wochentag, 0 = Montag>/<0 = jeder, 1-4 = n-ter, 5 = letzter>."
+        }
+      }
+    },
+    "delete_operating_mode_entry": {
+      "name": "Betriebsmodus-Eintrag löschen",
+      "description": "Entfernt einen Eintrag aus dem Betriebsmodus-Kalender des Miniservers. Braucht einen Benutzer mit Administratorrechten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Nur bei mehreren Miniservern nötig."
+        },
+        "entry_uuid": {
+          "name": "UUID des Eintrags",
+          "description": "UUID des Eintrags, wie loxone.get_operating_mode_schedule sie liefert."
         }
       }
     }

@@ -465,6 +465,10 @@ async def async_setup(hass, config):
             supports_response=SupportsResponse.ONLY,
         )
 
+    from .schedule_actions import async_register_schedule_actions
+
+    async_register_schedule_actions(hass)
+
     if DOMAIN in config:
         hass.async_create_task(
             hass.config_entries.flow.async_init(

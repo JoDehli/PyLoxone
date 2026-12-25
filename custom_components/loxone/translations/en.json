@@ -161,6 +161,16 @@
         "cooling": "Cooling",
         "off": "Off"
       }
+    },
+    "calendar_mode": {
+      "options": {
+        "yearly_date": "Yearly date",
+        "easter": "Easter",
+        "specific_date": "Specific date",
+        "specific_timespan": "Specific timespan",
+        "yearly_timespan": "Yearly timespan",
+        "weekday": "Weekday"
+      }
     }
   },
   "services": {
@@ -645,6 +655,86 @@
         "mode": {
           "name": "Mode",
           "description": "Operating mode."
+        }
+      }
+    },
+    "get_operating_mode_schedule": {
+      "name": "Get operating mode schedule",
+      "description": "Returns the entries of the Miniserver's operating mode schedule (when which operating mode is active) and the operating modes. Needs a user with administrative rights.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Only needed with several Miniservers."
+        }
+      }
+    },
+    "create_operating_mode_entry": {
+      "name": "Create operating mode entry",
+      "description": "Adds an entry to the Miniserver's operating mode schedule. Needs a user with administrative rights.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Only needed with several Miniservers."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name of the entry."
+        },
+        "operating_mode": {
+          "name": "Operating mode",
+          "description": "Id or name of the operating mode, as in Loxone Config."
+        },
+        "calendar_mode": {
+          "name": "Calendar mode",
+          "description": "When the entry is active."
+        },
+        "attributes": {
+          "name": "Attributes",
+          "description": "The dates for the calendar mode, separated by \"/\": yearly date <month>/<day>; Easter <days before (-) or after Easter Sunday>; specific date <year>/<month>/<day>; specific timespan <year>/<month>/<day>/<year>/<month>/<day>; yearly timespan <month>/<day>/<month>/<day>; weekday <month, 13 = every month>/<weekday, 0 = Monday>/<0 = every, 1-4 = nth, 5 = last>."
+        }
+      }
+    },
+    "update_operating_mode_entry": {
+      "name": "Update operating mode entry",
+      "description": "Changes an entry of the Miniserver's operating mode schedule. Needs a user with administrative rights.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Only needed with several Miniservers."
+        },
+        "entry_uuid": {
+          "name": "Entry UUID",
+          "description": "UUID of the entry, as loxone.get_operating_mode_schedule returns it."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name of the entry."
+        },
+        "operating_mode": {
+          "name": "Operating mode",
+          "description": "Id or name of the operating mode, as in Loxone Config."
+        },
+        "calendar_mode": {
+          "name": "Calendar mode",
+          "description": "When the entry is active."
+        },
+        "attributes": {
+          "name": "Attributes",
+          "description": "The dates for the calendar mode, separated by \"/\": yearly date <month>/<day>; Easter <days before (-) or after Easter Sunday>; specific date <year>/<month>/<day>; specific timespan <year>/<month>/<day>/<year>/<month>/<day>; yearly timespan <month>/<day>/<month>/<day>; weekday <month, 13 = every month>/<weekday, 0 = Monday>/<0 = every, 1-4 = nth, 5 = last>."
+        }
+      }
+    },
+    "delete_operating_mode_entry": {
+      "name": "Delete operating mode entry",
+      "description": "Removes an entry from the Miniserver's operating mode schedule. Needs a user with administrative rights.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Only needed with several Miniservers."
+        },
+        "entry_uuid": {
+          "name": "Entry UUID",
+          "description": "UUID of the entry, as loxone.get_operating_mode_schedule returns it."
         }
       }
     }
