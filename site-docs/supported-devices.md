@@ -54,6 +54,8 @@ If your control is missing or only partly supported, please open a [feature requ
 | `TextState` | `sensor` | ✅ Supported | Read-only. State is limited to 255 characters; the full text is in the `text` attribute. |
 | `Meter` | `sensor` | ✅ Supported | A storage meter (home battery, tank) shows its level and, with a maximum set in Loxone Config, the state of charge or fill level in %. |
 | `PresenceDetector` | `binary_sensor` | ✅ Supported | |
+| `Meter` | `sensor` | ✅ Supported | |
+| `PresenceDetector` | `binary_sensor` | ✅ Supported | Shown as occupancy (Detected / Clear). |
 | `SmokeAlarm` | `binary_sensor` | ✅ Supported | Read-only; mute and confirm commands are not available. |
 | `Hourcounter` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Maintenance counter: running time, time to maintenance, due flag and reset. |
 | `StatusMonitor` | `sensor` | ✅ Supported | Number of inputs per status, and the status of every input as an attribute. |
@@ -72,6 +74,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `PoolController` | `sensor`, `binary_sensor`, `switch`, `select`, `number`, `button` | 🟡 Partial | Water temperature and level, modes, cycles, valve, pump, eco, cover and cycle times. Starting a cycle with custom times and the child lock are not available. |
 | `Sauna` / `SaunaVapor` | `switch`, `sensor`, `binary_sensor`, `number`, `select`, `button` | ✅ Supported | Sauna on/off, fan, temperatures, humidity and mode (with evaporator), timer and the next-phase button. |
 | `SolarPumpController` | `sensor`, `binary_sensor` | ✅ Supported | Thermal solar: collector and buffer temperatures and states. |
+| `Ventilation` | `fan` | 🟡 Partial | Speed and the modes of the block as presets (plus Automatic), plus occupancy, humidity, air-quality and outdoor-temperature sensors. |
 
 ## Security, audio and intercom
 

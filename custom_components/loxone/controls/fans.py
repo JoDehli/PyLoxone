@@ -39,7 +39,7 @@ def _write_device(fan: dict) -> None:
     written first. The platforms are set up in no fixed order, so every
     factory of a Ventilation calls this first.
     """
-    get_or_create_device(fan["uuidAction"], fan["name"], "Fan", fan.get("room", ""))
+    get_or_create_device(fan["uuidAction"], fan["name"], "Ventilation", fan.get("room", ""))
 
 
 def _ventilation(control: dict, ctx: SetupContext) -> list:
@@ -72,7 +72,7 @@ def _presence(control: dict, ctx: SetupContext) -> list:
         "room": fan.get("room", ""),
         "cat": fan.get("cat", ""),
         "name": fan["name"] + " - Presence",
-        "device_class": "presence",
+        "device_class": "occupancy",
         "async_add_devices": ctx.async_add_entities,
         "config_entry": ctx.config_entry,
     }
@@ -121,7 +121,8 @@ def _sensors(control: dict, ctx: SetupContext) -> list:
             "room": fan.get("room", ""),
             "cat": fan.get("cat", ""),
             "name": fan["name"] + " - Temperature",
-            "details": {"format": "%.1f°C"},
+            # The Miniserver sends temperatures in its own unit (msInfo.tempUnit).
+            "details": {"format": "%.1f°F" if getattr(ctx.miniserver, "temp_unit", None) == 1 else "%.1f°C"},
             "device_class": "temperature",
             "async_add_devices": ctx.async_add_entities,
             "config_entry": ctx.config_entry,
