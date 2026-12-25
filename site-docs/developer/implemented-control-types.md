@@ -12,8 +12,8 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 |---|---|---|---|
 | `LightControllerV2` | `controls/lights.py` → `light.py`, `switch.py` | partial | Light circuits (sub-controls `Dimmer`, `EIBDimmer`, `Switch`, `ColorPickerV2`) each get a device with model = the circuit's type, `via_device` = the controller, room/category of the controller (`helpers.light_circuit_device`). Moods as effects, master brightness (a single Dimmer/EIBDimmer circuit acts as master when there is no `masterValue`), on/off from moods and master value. `favoriteMoods` / `additionalMoods` unused; mood-maintenance commands missing. Presence detection is switched with the action `loxone.set_presence_detection` (`presence/on`, `presence/off`) |
 | `Dimmer`, `EIBDimmer` | `controls/dimmers.py` → `light.py` (classes in `lights/dimmer.py`) | implemented | Cosmetic only: no min/max/step attributes |
-| `ColorPickerV2` (also `ColorPicker`) | `light.py` (sub-control) | partial | HSV and color temperature work. Sequences and favorites missing; V1 `ColorPicker` unsupported |
-| `LightController` | – | missing | |
+| `ColorPickerV2` (also `ColorPicker`) | `light.py` (sub-control) | partial | HSV and color temperature work. Sequences and favorites missing; the V1 `ColorPicker` is in its own row |
+| `LightController` (V1), `ColorPicker` (V1) | `controls/light_controller_v1.py` → `light` | partial | LightController: on (`on`), off (`off`), scenes from `sceneList` as effects (`{sceneNumber}`), state from `activeScene`. Learning/deleting scenes and `plus`/`minus` missing. ColorPicker (V1, sub-control only): own light and device (model `ColorPicker`) below the controller, `hsv(...)` and `lumitech(...)`; favorites missing |
 
 ## Blinds, windows, gates
 
@@ -101,6 +101,7 @@ Central objects and other blocks registered in the `controls/` package.
 
 `AlarmClock`, `LightController`.
 `AlarmChain`, `LightController`.
+`AlarmChain`, `AlarmClock`.
 
 ## Sources
 
