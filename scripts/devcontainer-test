@@ -7,6 +7,7 @@
 #   scripts/devcontainer-test                  # pytest -q
 #   scripts/devcontainer-test tests/test_setup.py -x
 #   scripts/devcontainer-test --lint           # ruff check + ruff format --check
+#   scripts/devcontainer-test --ha-latest      # against the newest Home Assistant (scripts/test-ha-latest)
 #   scripts/devcontainer-test --shell          # interactive shell in the image
 #
 # The repository is mounted at /workspaces/PyLoxone; the test virtualenv lives
@@ -26,6 +27,10 @@ RUN=("$ENGINE" run --rm --volume "$PWD:$WORKDIR" --workdir "$WORKDIR" --user vsc
 case "${1:-}" in
     --shell)
         exec "${RUN[@]}" --interactive --tty "$IMAGE" bash
+        ;;
+    --ha-latest)
+        shift
+        exec "${RUN[@]}" "$IMAGE" ./scripts/test-ha-latest "$@"
         ;;
     --lint)
         exec "${RUN[@]}" "$IMAGE" bash -c \
