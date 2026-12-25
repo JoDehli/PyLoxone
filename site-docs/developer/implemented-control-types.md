@@ -79,6 +79,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Fronius` (Energy Monitor) | `controls/fronius.py` (specs) | implemented | Production, consumption, grid and battery power, energy counters (day/month/year/total), battery SoC, earnings, prices, CO2 factor, data source, online. The spec lists no commands. `mode` (available sources) is not used: entities follow the states present |
 | `PowerUnit` (Power Supply & Backup) | `controls/power_unit.py` (specs) | implemented | Output power, power per used output (`CP1`…`CP7`, named after `Outputs`), battery, backup supply end; fuse tripped per output and the `deviceInfo` flags. The spec numbers bits from 1; bit n is read as `1 << (n-1)` (unverified). The Tracker sub-control is built by `controls/tracker.py`. No commands |
 | `PVProductionForecast` | `controls/pv_production_forecast.py` (specs) | implemented | Forecast for today, tomorrow, the day after and the period (kWh), period length, forecast time, ready, weather/internet error (`errorInfo` bits, order assumed from "xy"). The hourly forecast (`getForecasts`) is a request and not used |
+| `SpotPriceOptimizer` | `controls/spot_price_optimizer.py` (specs) | implemented | Output active, current and maximum price (unit from `format`), demand, period, minimum runtime, cycle start/end; buttons `cancel` and `start/{demand}/{period}` with the current parameters (demand 0 when set by logic). Forecast requests not used |
 
 ## Security, audio, intercom
 

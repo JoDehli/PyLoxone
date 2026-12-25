@@ -58,6 +58,7 @@ from . import (
     sauna,
     sequential,
     solar_pump_controller,
+    spot_price_optimizer,
     wallbox2,
     window_monitor,
 )
@@ -116,6 +117,7 @@ MODULES: tuple[ModuleType, ...] = (
     sauna,
     sequential,
     solar_pump_controller,
+    spot_price_optimizer,
     wallbox2,
     window_monitor,
 )
