@@ -2238,9 +2238,9 @@
   },
   {
     "attributes": {
-      "device_class": "energy",
+      "device_class": "energy_storage",
       "friendly_name": "Energy Meter Level",
-      "state_class": "total_increasing",
+      "state_class": "measurement",
       "unit_of_measurement": "kWh"
     },
     "device": {
@@ -2266,11 +2266,11 @@
     "original_name": "Energy Meter Level",
     "registry": {
       "capabilities": {
-        "state_class": "total_increasing"
+        "state_class": "measurement"
       },
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": "energy",
+      "original_device_class": "energy_storage",
       "original_icon": null,
       "supported_features": 0,
       "translation_key": null,

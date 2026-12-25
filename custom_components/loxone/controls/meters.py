@@ -1,5 +1,8 @@
 """Meter blocks: one analog sensor per state (actual, total, negative total, level).
 
+A storage meter with ``storageMax`` also gets its fill level in percent
+(the state of charge for an energy storage such as a battery).
+
 The entity class stays in sensor.py; the factory imports it lazily.
 """
 
@@ -15,7 +18,7 @@ _LOGGER = logging.getLogger(__name__)
 
 
 def _meter(control: dict, ctx: SetupContext) -> list:
-    from ..sensor import LoxoneMeterSensor
+    from ..sensor import LoxoneMeterChargeSensor, LoxoneMeterSensor
 
     _LOGGER.debug("Found Meter: %s", control)
     sensor = control
@@ -45,9 +48,23 @@ def _meter(control: dict, ctx: SetupContext) -> list:
                 },
                 "async_add_devices": ctx.async_add_entities,
                 "config_entry": ctx.config_entry,
+                "storage": state_key == "storage",
             }
             entities.append(LoxoneMeterSensor(**subsensor))
+            if state_key == "storage":
+                storage_max = _positive((sensor.get("details") or {}).get("storageMax"))
+                if storage_max:
+                    charge = dict(subsensor, name=f"{sensor['name']} State of charge")
+                    entities.append(LoxoneMeterChargeSensor(storage_max=storage_max, **charge))
     return entities
+
+
+def _positive(value) -> float | None:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if number > 0 else None
 
 
 CONTROLS = (
