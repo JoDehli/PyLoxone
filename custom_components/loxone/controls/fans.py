@@ -97,7 +97,7 @@ def _presence(control: dict, ctx: SetupContext) -> list:
         "room": fan.get("room", ""),
         "cat": fan.get("cat", ""),
         "name": fan["name"] + " - Presence",
-        "device_class": "presence",
+        "device_class": "motion",
         "async_add_devices": ctx.async_add_entities,
         "config_entry": ctx.config_entry,
     }

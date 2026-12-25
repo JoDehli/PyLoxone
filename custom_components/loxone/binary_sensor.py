@@ -28,7 +28,9 @@ DEFAULT_NAME = "Loxone Binary Sensor"
 # A Loxone presence detector (and the presence input of a Ventilation):
 # Home Assistant's "presence" device class.
 LOXONE_DEVICE_CLASS_MAP: dict[str, BinarySensorDeviceClass] = {
-    "presence": BinarySensorDeviceClass.PRESENCE,
+    # A Loxone presence detector (and the presence input of a Ventilation):
+    # "motion" shows Detected / Clear; "presence" would show Home / Away.
+    "presence": BinarySensorDeviceClass.MOTION,
     "smoke": BinarySensorDeviceClass.SMOKE,
 }
 

@@ -53,6 +53,9 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Hourcounter` | `controls/hourcounter.py` (specs) | implemented | Total, remaining, overdue since, interval (seconds), last activation (read as seconds since 2009, unverified), active, maintenance due. Buttons `reset`, `resetAll`. `stateUnit` (app display unit) not used |
 | `StatusMonitor` | `controls/status_monitor.py` (specs) | implemented | One sensor per configured status (`numState{n}`, `numDef`) named after the status; an inputs sensor with the status of each input (`inputStates`) in the `inputs` attribute. The spec lists no commands |
 | `Tracker` | `controls/tracker.py` (specs, also as sub-control) | implemented | Newest entry as state, all entries in the `entries` attribute. As a sub-control (Alarm, AlarmChain, Irrigation, MailBox, PowerUnit) it gets its own device (model `Tracker`) below the parent device |
+| `Meter` | `controls/meters.py` → `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |
+| `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | Device class `motion` (Detected / Clear; `presence` would show Home / Away), also for the presence input of a Ventilation. Commands `{value}`, `time/{value}`, `presence/{value}`, `deactivate/{value}` missing |
+| `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | implemented | Alarm state from `level`. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
 
 ## Climate and ventilation
 
