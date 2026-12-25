@@ -1,5 +1,6 @@
 """UpDownLeftRight digital and analog against the structure file 17.3."""
 
+import pytest
 from homeassistant.const import Platform
 
 from tests.spec_helpers import build, make_control, push
@@ -17,8 +18,9 @@ async def test_digital_buttons():
     assert up_down.sent == ["PulseUp", "PulseDown"]
 
 
-async def test_analog_number():
-    control = make_control("LeftRightAnalog", UUID, ["value", "error"],
+@pytest.mark.parametrize("control_type", ["UpDownAnalog", "LeftRightAnalog"])
+async def test_analog_number(control_type):
+    control = make_control(control_type, UUID, ["value", "error"],
                            details={"format": "%.1f°", "min": -5, "max": 5, "step": 0.5}, name="Offset")
     numbers = build(Platform.NUMBER, control)
     (value,) = numbers
