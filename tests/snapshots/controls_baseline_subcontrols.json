@@ -1550,7 +1550,7 @@
   },
   {
     "attributes": {
-      "friendly_name": "Living Light Controller LCV2 Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer",
       "icon": "mdi:brightness-6",
       "supported_color_modes": [
         "brightness"
@@ -1561,16 +1561,21 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "LightControllerV2",
+      "model": "Dimmer",
       "model_id": null,
-      "name": "Living Light Controller",
+      "name": "Living Light Controller-LCV2 Dimmer",
       "suggested_area": "Parlour",
       "sw_version": null,
-      "via_device": null
+      "via_device": [
+        [
+          "63746c3a-0183-9766-ffff-e67204c69676000131",
+          "loxone"
+        ]
+      ]
     },
     "device_identifiers": [
       [
-        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "7375623a-018c-9766-ffff-e67204c69676000140",
         "loxone"
       ]
     ],
@@ -1597,7 +1602,7 @@
   },
   {
     "attributes": {
-      "friendly_name": "Living Light Controller LCV2 Switch",
+      "friendly_name": "Living Light Controller-LCV2 Switch",
       "supported_color_modes": [
         "onoff"
       ],
@@ -1607,16 +1612,21 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "LightControllerV2",
+      "model": "Switch",
       "model_id": null,
-      "name": "Living Light Controller",
+      "name": "Living Light Controller-LCV2 Switch",
       "suggested_area": "Parlour",
       "sw_version": null,
-      "via_device": null
+      "via_device": [
+        [
+          "63746c3a-0183-9766-ffff-e67204c69676000131",
+          "loxone"
+        ]
+      ]
     },
     "device_identifiers": [
       [
-        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "7375623a-018f-9766-ffff-e67204c69676000143",
         "loxone"
       ]
     ],
@@ -1643,7 +1653,7 @@
   },
   {
     "attributes": {
-      "friendly_name": "Living Light Controller Colour RGB",
+      "friendly_name": "Living Light Controller-Colour RGB",
       "icon": "mdi:eyedropper-variant",
       "max_color_temp_kelvin": 6500,
       "min_color_temp_kelvin": 2700,
@@ -1657,16 +1667,21 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "LightControllerV2",
+      "model": "ColorPickerV2",
       "model_id": null,
-      "name": "Living Light Controller",
+      "name": "Living Light Controller-Colour RGB",
       "suggested_area": "Parlour",
       "sw_version": null,
-      "via_device": null
+      "via_device": [
+        [
+          "63746c3a-0183-9766-ffff-e67204c69676000131",
+          "loxone"
+        ]
+      ]
     },
     "device_identifiers": [
       [
-        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "7375623a-0191-9766-ffff-e67204c69676000145",
         "loxone"
       ]
     ],
@@ -1696,7 +1711,7 @@
   },
   {
     "attributes": {
-      "friendly_name": "Living Light Controller Colour CT",
+      "friendly_name": "Living Light Controller-Colour CT",
       "icon": "mdi:eyedropper-variant",
       "max_color_temp_kelvin": 6500,
       "min_color_temp_kelvin": 2700,
@@ -1710,16 +1725,21 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "LightControllerV2",
+      "model": "ColorPickerV2",
       "model_id": null,
-      "name": "Living Light Controller",
+      "name": "Living Light Controller-Colour CT",
       "suggested_area": "Parlour",
       "sw_version": null,
-      "via_device": null
+      "via_device": [
+        [
+          "63746c3a-0183-9766-ffff-e67204c69676000131",
+          "loxone"
+        ]
+      ]
     },
     "device_identifiers": [
       [
-        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "7375623a-0196-9766-ffff-e67204c69676000150",
         "loxone"
       ]
     ],
@@ -1749,7 +1769,7 @@
   },
   {
     "attributes": {
-      "friendly_name": "Living Light Controller Colour CT Full",
+      "friendly_name": "Living Light Controller-Colour CT Full",
       "icon": "mdi:lightbulb",
       "max_color_temp_kelvin": 6500,
       "min_color_temp_kelvin": 2700,
@@ -1762,16 +1782,21 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "LightControllerV2",
+      "model": "ColorPickerV2",
       "model_id": null,
-      "name": "Living Light Controller",
+      "name": "Living Light Controller-Colour CT Full",
       "suggested_area": "Parlour",
       "sw_version": null,
-      "via_device": null
+      "via_device": [
+        [
+          "63746c3a-0183-9766-ffff-e67204c69676000131",
+          "loxone"
+        ]
+      ]
     },
     "device_identifiers": [
       [
-        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "7375623a-019a-9766-ffff-e67204c69676000154",
         "loxone"
       ]
     ],
@@ -3484,12 +3509,17 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "Switch",
+      "model": "IntercomSubControl",
       "model_id": null,
       "name": "Main Intercom - Micro",
       "suggested_area": "",
       "sw_version": null,
-      "via_device": null
+      "via_device": [
+        [
+          "63746c3a-0165-9696-ffff-0496e7465726000101",
+          "loxone"
+        ]
+      ]
     },
     "device_identifiers": [
       [

@@ -234,8 +234,12 @@ class LoxoneSwitch(ControlEntity, SwitchEntity):
 
 
 class LoxoneIntercomSubControl(LoxoneSwitch):
+    """An output of an Intercom (V1). Its device has the output's own type
+    and sits below the Intercom's device (structure file "Intercom",
+    Sub-Controls: outputs of type Pushbutton)."""
+
     def __init__(self, control: dict):
-        super().__init__(control)
+        super().__init__(control, model=control.get("type") or "IntercomSubControl")
 
         self.type = "IntercomSubControl"
 

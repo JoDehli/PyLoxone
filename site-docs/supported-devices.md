@@ -14,7 +14,7 @@ If your control is missing or only partly supported, please open a [feature requ
 
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
-| `LightControllerV2` | `light`, `switch` | 🟡 Partial | Moods are exposed as light effects, plus master brightness (also for a controller with a single dimmer circuit, where Loxone adds no master). Sub-controls (dimmers, color pickers, switches) are created but **disabled by default**. Favorite and additional moods are not used. Presence detection can be switched with the `loxone.set_presence_detection` action; the attribute `presence` holds the current bits (value 2: switched on). |
+| `LightControllerV2` | `light`, `switch` | 🟡 Partial | Moods are exposed as light effects, plus master brightness (also for a controller with a single dimmer circuit, where Loxone adds no master). Sub-controls (dimmers, color pickers, switches) are created but **disabled by default**; each light circuit is its own device (with its Loxone type) below the light controller. Favorite and additional moods are not used. Presence detection can be switched with the `loxone.set_presence_detection` action; the attribute `presence` holds the current bits (value 2: switched on). |
 | `Dimmer`, `EIBDimmer` | `light` | ✅ Supported | |
 | `ColorPickerV2` | `light` | 🟡 Partial | HSV and color temperature work as a sub-control. Sequences and favorites are missing. The old `ColorPicker` is not supported. |
 | `LightController` (V1) | – | ❌ Not supported | |
@@ -68,7 +68,7 @@ If your control is missing or only partly supported, please open a [feature requ
 |---|---|---|---|
 | `Alarm` | `alarm_control_panel` | ✅ Supported | Arm night works like arm home, arm vacation like arm away; the state then shows as armed home or armed away (see [Known limitations](known-limitations.md)). |
 | `AudioZoneV2` | `media_player` | 🟡 Partial | Play, pause, next, previous and volume. Text-to-speech, favorites and presence are missing. |
-| `Intercom` | `switch` | 🟡 Partial | Sub-controls appear as switches; the doorbell is not visible. |
+| `Intercom` | `switch` | 🟡 Partial | Sub-controls appear as switches, each its own device below the Intercom; the doorbell is not visible. |
 | `IntercomV2` (Gen 2) | `binary_sensor`, `switch`, `button`, `sensor`, `text` | 🟡 Partial | Experimental. Ringing, bell mute, dismiss, outputs, voice replies and diagnostics. No camera or two-way audio yet. Secured Intercoms and outputs get no entities. Output buttons are untested on hardware. See [Intercom Gen 2](intercom-gen2.md). |
 
 ## Other
