@@ -46,7 +46,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `TextState` | `controls/basic.py` → `sensor.py` | implemented | Read-only. State capped at 255 characters, full text in the `text` attribute. `textAndIcon` is treated as plain text and not yet verified against a live event |
 | `Meter` | `controls/meters.py` → `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |
 | `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | Commands `{value}`, `time/{value}`, `presence/{value}`, `deactivate/{value}` missing |
-| `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | implemented | Alarm state from `level`. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
+| `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | implemented | Alarm state from `level`. Device class from `availableAlarms`: smoke → `smoke`, water → `moisture`, temperature → `heat`, arc fault or several kinds → `safety`; `smoke` without the detail. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
 
 ## Climate and ventilation
 

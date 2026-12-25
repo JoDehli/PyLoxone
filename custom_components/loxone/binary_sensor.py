@@ -31,6 +31,31 @@ LOXONE_DEVICE_CLASS_MAP: dict[str, BinarySensorDeviceClass] = {
 }
 
 
+# Structure file, SmokeAlarm ("Fire/water alarm"), details availableAlarms:
+# bitmask of what the block monitors.
+SMOKE_ALARM_CLASSES: dict[int, BinarySensorDeviceClass] = {
+    0x01: BinarySensorDeviceClass.SMOKE,
+    0x02: BinarySensorDeviceClass.MOISTURE,
+    0x04: BinarySensorDeviceClass.HEAT,
+    0x08: BinarySensorDeviceClass.SAFETY,  # arc fault (electrical wiring)
+}
+
+
+def smoke_alarm_device_class(details: object) -> BinarySensorDeviceClass:
+    """Device class of a SmokeAlarm from ``availableAlarms``.
+
+    One kind of alarm: smoke, moisture (water), heat (temperature) or
+    safety (arc fault). Several kinds: safety. Without the detail: smoke.
+    """
+    try:
+        available = int((details or {}).get("availableAlarms") or 0) if isinstance(details, dict) else 0
+    except (TypeError, ValueError):
+        available = 0
+    kinds = [device_class for bit, device_class in SMOKE_ALARM_CLASSES.items() if available & bit]
+    if not kinds:
+        return BinarySensorDeviceClass.SMOKE
+    return kinds[0] if len(kinds) == 1 else BinarySensorDeviceClass.SAFETY
+
 async def async_setup_platform(
     hass: HomeAssistant,
     config: ConfigType,
@@ -123,7 +148,9 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
         self._on_state = STATE_ON
         self._off_state = STATE_OFF
         self._attr_available = True
-        if self.type in LOXONE_DEVICE_CLASS_MAP:
+        if self.type == "smoke":
+            self._attr_device_class = smoke_alarm_device_class(self.details)
+        elif self.type in LOXONE_DEVICE_CLASS_MAP:
             self._attr_device_class = LOXONE_DEVICE_CLASS_MAP[self.type]
         else:
             self._attr_device_class = None

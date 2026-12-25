@@ -50,7 +50,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `TextState` | `sensor` | ✅ Supported | Read-only. State is limited to 255 characters; the full text is in the `text` attribute. |
 | `Meter` | `sensor` | ✅ Supported | |
 | `PresenceDetector` | `binary_sensor` | ✅ Supported | |
-| `SmokeAlarm` | `binary_sensor` | ✅ Supported | Read-only; mute and confirm commands are not available. |
+| `SmokeAlarm` | `binary_sensor` | ✅ Supported | Shown as smoke, moisture (water), heat or safety alarm, after what the block monitors. Read-only; mute and confirm commands are not available. |
 
 ## Climate and ventilation
 
