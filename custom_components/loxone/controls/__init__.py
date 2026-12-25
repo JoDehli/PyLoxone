@@ -55,6 +55,7 @@ from . import (
     pv_production_forecast,
     radio,
     remote,
+    sauna,
     wallbox2,
     window_monitor,
 )
@@ -110,6 +111,7 @@ MODULES: tuple[ModuleType, ...] = (
     pv_production_forecast,
     radio,
     remote,
+    sauna,
     wallbox2,
     window_monitor,
 )
