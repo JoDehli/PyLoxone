@@ -82,7 +82,7 @@
         "data": {
           "username": "Gebruiker",
           "port": "Poort",
-          "host": "IP-adres Miniserver",
+          "host": "IP-adres of hostnaam van de Miniserver",
           "password": "Wachtwoord",
           "verify_ssl": "Het TLS-certificaat van de Miniserver controleren",
           "generate_scenes": "Scènes aanmaken",
