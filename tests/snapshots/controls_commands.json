@@ -121,6 +121,7 @@
   },
   {
     "attributes": {
+      "alarm_level": null,
       "category": "Security",
       "device_class": "smoke",
       "device_type": "smoke",
