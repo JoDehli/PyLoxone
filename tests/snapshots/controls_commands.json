@@ -178,7 +178,7 @@
   {
     "attributes": {
       "category": "Security",
-      "device_class": "occupancy",
+      "device_class": "presence",
       "device_type": "presence",
       "friendly_name": "Hallway Presence",
       "platform": "loxone",
@@ -205,7 +205,7 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_class": "occupancy",
+      "device_class": "presence",
       "device_type": "presence",
       "friendly_name": "Kitchen Ventilation Presence",
       "platform": "loxone",

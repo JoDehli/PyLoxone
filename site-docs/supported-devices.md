@@ -18,7 +18,6 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Dimmer`, `EIBDimmer` | `light` | ✅ Supported | |
 | `ColorPickerV2` | `light` | 🟡 Partial | HSV and color temperature work as a sub-control. Sequences and favorites are missing. The old `ColorPicker` is listed with the V1 lighting controller. |
 | `LightController` (V1), `ColorPicker` (V1) | `light` | 🟡 Partial | The old lighting controller: on, off and its scenes as effects. Its colour pickers are lights of their own. Scenes can not be learned or deleted. |
-| `ColorPickerV2` | `light` | 🟡 Partial | HSV and color temperature work as a sub-control. Sequences and favorites are missing. The old `ColorPicker` is not supported. |
 | `LightController` (V1) | – | ❌ Not supported | |
 | `LightsceneRGB` | `light` | 🟡 Partial | RGB lighting controller: on, off and scenes as effects. The current colour is shown as an attribute; it can not be set (Loxone offers no command for it). |
 
@@ -53,14 +52,11 @@ If your control is missing or only partly supported, please open a [feature requ
 | `InfoOnlyText` | `sensor` | ✅ Supported | Also text memory flags once "Use" is ticked in Loxone Config. |
 | `TextState` | `sensor` | ✅ Supported | Read-only. State is limited to 255 characters; the full text is in the `text` attribute. |
 | `Meter` | `sensor` | ✅ Supported | A storage meter (home battery, tank) shows its level and, with a maximum set in Loxone Config, the state of charge or fill level in %. |
-| `PresenceDetector` | `binary_sensor` | ✅ Supported | |
-| `Meter` | `sensor` | ✅ Supported | |
 | `PresenceDetector` | `binary_sensor` | ✅ Supported | Device class presence. |
-| `SmokeAlarm` | `binary_sensor` | ✅ Supported | Read-only; mute and confirm commands are not available. |
+| `SmokeAlarm` | `binary_sensor` | ✅ Supported | Shown as smoke, moisture (water), heat or safety alarm, after what the block monitors. Read-only; mute and confirm commands are not available. |
 | `Hourcounter` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Maintenance counter: running time, time to maintenance, due flag and reset. |
 | `StatusMonitor` | `sensor` | ✅ Supported | Number of inputs per status, and the status of every input as an attribute. |
 | `Tracker` | `sensor` | ✅ Supported | The newest log entry; all entries are in the `entries` attribute. Trackers inside other blocks (for example the alarm) get their own device below that block. |
-| `SmokeAlarm` | `binary_sensor` | ✅ Supported | Shown as smoke, moisture (water), heat or safety alarm, after what the block monitors. Read-only; mute and confirm commands are not available. |
 
 ## Climate and ventilation
 
@@ -70,13 +66,11 @@ If your control is missing or only partly supported, please open a [feature requ
 | `IRoomController` | `climate` | 🟡 Partial | Timer commands are missing. |
 | `AcControl` | `climate` | 🟡 Partial | |
 | `ClimateController`, `ClimateControllerUS` | `sensor` | 🟡 Partial | Only the heating/cooling demand is exposed. |
-| `Ventilation` | `fan` | 🟡 Partial | Speed and presets, plus presence, humidity, air-quality and outdoor-temperature sensors. |
+| `Ventilation` | `fan` | 🟡 Partial | Speed and the modes of the block as presets (plus Automatic), plus presence, humidity, air-quality and outdoor-temperature sensors. |
 | `Heatmixer` | `sensor` | ✅ Supported | Mixing valve: actual and target temperature. |
 | `PoolController` | `sensor`, `binary_sensor`, `switch`, `select`, `number`, `button` | 🟡 Partial | Water temperature and level, modes, cycles, valve, pump, eco, cover and cycle times. Starting a cycle with custom times and the child lock are not available. |
 | `Sauna` / `SaunaVapor` | `switch`, `sensor`, `binary_sensor`, `number`, `select`, `button` | ✅ Supported | Sauna on/off, fan, temperatures, humidity and mode (with evaporator), timer and the next-phase button. |
 | `SolarPumpController` | `sensor`, `binary_sensor` | ✅ Supported | Thermal solar: collector and buffer temperatures and states. |
-| `Ventilation` | `fan` | 🟡 Partial | Speed and the modes of the block as presets (plus Automatic), plus occupancy, humidity, air-quality and outdoor-temperature sensors. |
-| `Ventilation` | `fan` | 🟡 Partial | Speed and the modes of the block as presets (plus Automatic), plus presence, humidity, air-quality and outdoor-temperature sensors. |
 
 ## Security, audio and intercom
 
