@@ -139,3 +139,58 @@ def test_meter_without_details_block_does_not_break_setup():
     meters = [e for e in entities if isinstance(e, LoxoneMeterSensor)]
     assert len(meters) == 4
     assert all(e._format is None for e in meters)
+
+
+def _storage_config(storage_format="%.1fkWh", storage_max=10) -> dict:
+    loxconfig = _meter_config()
+    details = loxconfig["controls"]["meter-uuid"]["details"]
+    details.update({"type": "storage", "storageFormat": storage_format, "storageMax": storage_max})
+    return loxconfig
+
+
+def test_storage_level_is_a_measurement_not_a_total():
+    """A battery's level goes up and down: energy storage, measurement (an
+    energy total_increasing would read every discharge as a reset)."""
+    from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
+
+    level = _subsensors_by_suffix(_setup_meter_entities(_storage_config()))["Level"]
+    assert level.device_class == SensorDeviceClass.ENERGY_STORAGE
+    assert level.state_class == SensorStateClass.MEASUREMENT
+
+
+def test_storage_meter_gets_its_state_of_charge():
+    from homeassistant.components.sensor import SensorDeviceClass
+
+    from custom_components.loxone.sensor import LoxoneMeterChargeSensor
+
+    entities = _setup_meter_entities(_storage_config())
+    (charge,) = [e for e in entities if isinstance(e, LoxoneMeterChargeSensor)]
+    assert charge.name == "Stromzähler State of charge"
+    assert charge.device_class == SensorDeviceClass.BATTERY
+    assert charge.native_unit_of_measurement == "%"
+    assert charge.unique_id == "uuid-storage-charge"
+    charge.async_schedule_update_ha_state = lambda *a: None
+    asyncio.run(charge.event_handler(SimpleNamespace(data={"uuid-storage": 7.5})))
+    assert charge.native_value == 75.0
+    asyncio.run(charge.event_handler(SimpleNamespace(data={"uuid-storage": 12})))
+    assert charge.native_value == 100.0
+
+
+def test_water_tank_gets_a_fill_level_and_no_battery():
+    from homeassistant.components.sensor import SensorDeviceClass
+
+    from custom_components.loxone.sensor import LoxoneMeterChargeSensor
+
+    entities = _setup_meter_entities(_storage_config("%.0fL", 3000))
+    level = _subsensors_by_suffix(entities)["Level"]
+    assert level.device_class == SensorDeviceClass.VOLUME_STORAGE
+    (fill,) = [e for e in entities if isinstance(e, LoxoneMeterChargeSensor)]
+    assert fill.name == "Stromzähler Fill level"
+    assert fill.device_class is None
+
+
+def test_storage_without_storage_max_gets_no_percentage():
+    from custom_components.loxone.sensor import LoxoneMeterChargeSensor
+
+    entities = _setup_meter_entities(_storage_config(storage_max=None))
+    assert not [e for e in entities if isinstance(e, LoxoneMeterChargeSensor)]
