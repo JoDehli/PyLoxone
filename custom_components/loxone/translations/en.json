@@ -717,7 +717,7 @@
         },
         "attributes": {
           "name": "Attributes",
-          "description": "The dates for the calendar mode, separated by \"/\": yearly date <month>/<day>; Easter <days before (-) or after Easter Sunday>; specific date <year>/<month>/<day>; specific timespan <year>/<month>/<day>/<year>/<month>/<day>; yearly timespan <month>/<day>/<month>/<day>; weekday <month, 13 = every month>/<weekday, 0 = Monday>/<0 = every, 1-4 = nth, 5 = last>."
+          "description": "The dates for the calendar mode, separated by \"/\": yearly date MONTH/DAY; Easter OFFSET (days before (-) or after Easter Sunday); specific date YEAR/MONTH/DAY; specific timespan YEAR/MONTH/DAY/YEAR/MONTH/DAY; yearly timespan MONTH/DAY/MONTH/DAY; weekday MONTH/WEEKDAY/OCCURRENCE (MONTH 13 = every month, WEEKDAY 0 = Monday, OCCURRENCE 0 = every, 1-4 = nth, 5 = last)."
         }
       }
     },
@@ -747,7 +747,7 @@
         },
         "attributes": {
           "name": "Attributes",
-          "description": "The dates for the calendar mode, separated by \"/\": yearly date <month>/<day>; Easter <days before (-) or after Easter Sunday>; specific date <year>/<month>/<day>; specific timespan <year>/<month>/<day>/<year>/<month>/<day>; yearly timespan <month>/<day>/<month>/<day>; weekday <month, 13 = every month>/<weekday, 0 = Monday>/<0 = every, 1-4 = nth, 5 = last>."
+          "description": "The dates for the calendar mode, separated by \"/\": yearly date MONTH/DAY; Easter OFFSET (days before (-) or after Easter Sunday); specific date YEAR/MONTH/DAY; specific timespan YEAR/MONTH/DAY/YEAR/MONTH/DAY; yearly timespan MONTH/DAY/MONTH/DAY; weekday MONTH/WEEKDAY/OCCURRENCE (MONTH 13 = every month, WEEKDAY 0 = Monday, OCCURRENCE 0 = every, 1-4 = nth, 5 = last)."
         }
       }
     },

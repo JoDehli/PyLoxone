@@ -707,7 +707,7 @@
         },
         "attributes": {
           "name": "Attribute",
-          "description": "Die Daten zum Kalendermodus, getrennt durch \"/\": jährliches Datum <Monat>/<Tag>; Ostern <Tage vor (-) oder nach dem Ostersonntag>; bestimmtes Datum <Jahr>/<Monat>/<Tag>; bestimmter Zeitraum <Jahr>/<Monat>/<Tag>/<Jahr>/<Monat>/<Tag>; jährlicher Zeitraum <Monat>/<Tag>/<Monat>/<Tag>; Wochentag <Monat, 13 = jeder Monat>/<Wochentag, 0 = Montag>/<0 = jeder, 1-4 = n-ter, 5 = letzter>."
+          "description": "Die Daten zum Kalendermodus, getrennt durch \"/\": jährliches Datum MONAT/TAG; Ostern VERSATZ (Tage vor (-) oder nach dem Ostersonntag); bestimmtes Datum JAHR/MONAT/TAG; bestimmter Zeitraum JAHR/MONAT/TAG/JAHR/MONAT/TAG; jährlicher Zeitraum MONAT/TAG/MONAT/TAG; Wochentag MONAT/WOCHENTAG/VORKOMMEN (MONAT 13 = jeder Monat, WOCHENTAG 0 = Montag, VORKOMMEN 0 = jeder, 1-4 = n-ter, 5 = letzter)."
         }
       }
     },
@@ -737,7 +737,7 @@
         },
         "attributes": {
           "name": "Attribute",
-          "description": "Die Daten zum Kalendermodus, getrennt durch \"/\": jährliches Datum <Monat>/<Tag>; Ostern <Tage vor (-) oder nach dem Ostersonntag>; bestimmtes Datum <Jahr>/<Monat>/<Tag>; bestimmter Zeitraum <Jahr>/<Monat>/<Tag>/<Jahr>/<Monat>/<Tag>; jährlicher Zeitraum <Monat>/<Tag>/<Monat>/<Tag>; Wochentag <Monat, 13 = jeder Monat>/<Wochentag, 0 = Montag>/<0 = jeder, 1-4 = n-ter, 5 = letzter>."
+          "description": "Die Daten zum Kalendermodus, getrennt durch \"/\": jährliches Datum MONAT/TAG; Ostern VERSATZ (Tage vor (-) oder nach dem Ostersonntag); bestimmtes Datum JAHR/MONAT/TAG; bestimmter Zeitraum JAHR/MONAT/TAG/JAHR/MONAT/TAG; jährlicher Zeitraum MONAT/TAG/MONAT/TAG; Wochentag MONAT/WOCHENTAG/VORKOMMEN (MONAT 13 = jeder Monat, WOCHENTAG 0 = Montag, VORKOMMEN 0 = jeder, 1-4 = n-ter, 5 = letzter)."
         }
       }
     },
