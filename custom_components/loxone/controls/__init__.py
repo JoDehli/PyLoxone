@@ -20,6 +20,7 @@ from ..helpers import add_room_and_cat_to_value_values, get_all
 from . import (
     alarm_media,
     basic,
+    car_charger,
     central,
     covers,
     dimmers,
@@ -51,6 +52,7 @@ _LOGGER = logging.getLogger(__name__)
 MODULES: tuple[ModuleType, ...] = (
     alarm_media,
     basic,
+    car_charger,
     central,
     covers,
     dimmers,
