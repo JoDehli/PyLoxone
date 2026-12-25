@@ -81,10 +81,11 @@ Central objects and other blocks registered in the `controls/` package.
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
 | `CentralLightController` | `controls/central.py` → `light` | partial | One light entity. On and off send `selectedcontrols/{ids}/on` and `.../reset` for all members; no entity without member ids. No states of its own: on if any member light controller is on (`activeMoods`; in the manual mode the circuits decide, as for the light controller itself). Attribute `members`. `setMoods` not implemented |
+| `AlarmClock` | `controls/alarm_clock.py` (specs) | partial | Ringing, enabled, confirmation needed, next alarm, entries (list in the `entries` attribute), snooze/ringing countdowns, nightlight state. Buttons `snooze`, `dismiss`; numbers for prepare/ring/snooze duration and wake alarm volume; switch for sloping. Editing entries (`entryList/put`, `delete`), the wake sound and the nightlight settings are missing |
 
 ## Not implemented
 
-`AlarmChain`, `AlarmClock`, `LightController`.
+`AlarmChain`, `LightController`.
 
 ## Sources
 
