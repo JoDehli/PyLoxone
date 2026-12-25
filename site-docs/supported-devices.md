@@ -113,7 +113,6 @@ If your control is missing or only partly supported, please open a [feature requ
 | `PowerUnit` (Power Supply & Backup) | `sensor`, `binary_sensor` | ✅ Supported | Output power per fuse, battery, backup mode and fault flags. |
 | `PVProductionForecast` | `sensor`, `binary_sensor` | ✅ Supported | Predicted PV production for today, tomorrow and the day after. |
 | `SpotPriceOptimizer` | `binary_sensor`, `sensor`, `button` | ✅ Supported | Output state, current price, cycle times, start and cancel. |
-| `WallboxManager` | `sensor` | ✅ Supported | Used and assigned charging power, prices, and per group the assigned power and why charging is limited. |
 | `WallboxManager` | `sensor` | ✅ Supported | Used and assigned charging power, prices, and per group the assigned power and why charging is limited. Its wallboxes are listed (sensor **Wallboxes**) and shown as connected devices on the manager's device page. |
 
 ## Timers, central objects and other blocks
