@@ -57,6 +57,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `AcControl` | `controls/hvac.py` → `climate.py` | partial | Direct state access, `minTemp` / `maxTemp` ignored, stray `setMode` on power-off; no real instance tested |
 | `ClimateController`, `ClimateControllerUS` | `controls/hvac.py` → `sensor.py` | partial | Only the request/demand relay. The mode numbering differs between the two types |
 | `Ventilation` | `controls/fans.py` → `fan.py` | partial | Speed and presets on the fan platform, plus presence (binary sensor) and humidity, air-quality and outdoor-temperature (sensors) as sub-entities, which older versions created on the fan platform. `setMode/2..6` is undocumented and the preset ids are hardcoded |
+| `Sauna` / `SaunaVapor` | `controls/sauna.py` (specs) | implemented | Temperatures, humidity, timer, error; heating, drying, door, presence, problem and water low; switches for the sauna (`on`/`off`) and fan (`fanon`/`fanoff`); numbers `temp/{t}` and `humidity/{h}`; mode select (evaporator); buttons `pulse` (next phase) and `starttimer`. The evaporator type name `SaunaVapor` is not confirmed; both names are registered. `ontemp` not used |
 
 ## Energy
 
