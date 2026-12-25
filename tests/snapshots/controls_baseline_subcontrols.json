@@ -3192,6 +3192,105 @@
   },
   {
     "attributes": {
+      "category": "Energy",
+      "device_class": "energy",
+      "device_type": "Wallbox",
+      "friendly_name": "Wallbox Garage Energy",
+      "platform": "loxone",
+      "room": "Garden",
+      "state_class": "total_increasing",
+      "state_key": "total",
+      "unit_of_measurement": "kWh",
+      "uuid": "63746c3a-01f8-96d7-ffff-f57616c6c626f786761720001d0"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Wallbox",
+      "model_id": null,
+      "name": "Wallbox Garage",
+      "suggested_area": "Garden",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01f8-96d7-ffff-f57616c6c626f786761720001d0",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.garden_wallbox_garage_energy",
+    "original_name": "Wallbox Garage Energy",
+    "registry": {
+      "capabilities": {
+        "state_class": "total_increasing"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "energy",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kWh"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01f8-96d7-ffff-f57616c6c626f786761720001d0-energy"
+  },
+  {
+    "attributes": {
+      "category": "Energy",
+      "device_class": "power",
+      "device_type": "Wallbox",
+      "friendly_name": "Wallbox Garage Power",
+      "icon": "mdi:ev-station",
+      "platform": "loxone",
+      "room": "Garden",
+      "state_class": "measurement",
+      "state_key": "actual",
+      "unit_of_measurement": "W",
+      "uuid": "63746c3a-01f8-96d7-ffff-f57616c6c626f786761720001d0"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Wallbox",
+      "model_id": null,
+      "name": "Wallbox Garage",
+      "suggested_area": "Garden",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01f8-96d7-ffff-f57616c6c626f786761720001d0",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.garden_wallbox_garage_power",
+    "original_name": "Wallbox Garage Power",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": "mdi:ev-station",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "W"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01f8-96d7-ffff-f57616c6c626f786761720001d0-power"
+  },
+  {
+    "attributes": {
       "device_class": "timestamp",
       "friendly_name": "PyLoxone Test Miniserver Loxone Last Keep Alive Message",
       "icon": "mdi:information-outline",
