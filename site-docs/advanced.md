@@ -40,6 +40,33 @@ data:
 response_variable: note
 ```
 
+## Operating mode schedule
+
+The Miniserver switches operating modes (holiday, vacation, ...) on at dates kept in its operating mode schedule (Loxone document "Operating Mode Schedule"). These actions read and change it. The Miniserver allows them to users with administrative rights only; for other users they fail with an error. With several Miniservers, give the Miniserver with `config_entry_id`.
+
+- `loxone.get_operating_mode_schedule` answers with `entries` (each with `uuid`, `name`, `operatingMode`, `calMode` and the dates, as the Miniserver sends them, plus `operatingModeName`) and `operating_modes` (id → name, from the structure file).
+- `loxone.create_operating_mode_entry` adds an entry: `name`, `operating_mode` (id or name), `calendar_mode` and `attributes`.
+- `loxone.update_operating_mode_entry` changes the entry `entry_uuid`, with the same fields.
+- `loxone.delete_operating_mode_entry` removes the entry `entry_uuid`.
+
+| `calendar_mode` | `attributes` |
+| --- | --- |
+| `yearly_date` (0) | `<month>/<day>` |
+| `easter` (1) | days before (negative) or after Easter Sunday, e.g. `1` for Easter Monday |
+| `specific_date` (2) | `<year>/<month>/<day>` |
+| `specific_timespan` (3) | `<year>/<month>/<day>/<year>/<month>/<day>` |
+| `yearly_timespan` (4) | four numbers; the Loxone document names them `<startYear>/<startMonth>/<endYear>/<endMonth>` |
+| `weekday` (5) | `<month>/<weekday>/<occurrence>`: month 1–12 or 13 for every month, weekday 0 (Monday) – 6 (Sunday), occurrence 0 every, 1–4 the first to fourth, 5 the last |
+
+```yaml
+action: loxone.create_operating_mode_entry
+data:
+  name: Christmas Eve
+  operating_mode: Holiday
+  calendar_mode: yearly_date
+  attributes: "12/24"
+```
+
 ## Moving a blind or window step by step
 
 The action `loxone.step_cover` works like the "up" and "down" buttons in Loxone. It exists for Jalousie and Window covers; a Gate is rejected with an error.

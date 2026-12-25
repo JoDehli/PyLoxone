@@ -594,3 +594,117 @@ set_operating_mode:
             - heating
             - cooling
             - "off"
+
+get_operating_mode_schedule:
+  fields:
+    config_entry_id:
+      name: Miniserver
+      description: Only needed with several Miniservers
+      selector:
+        config_entry:
+          integration: loxone
+
+create_operating_mode_entry:
+  fields:
+    config_entry_id:
+      name: Miniserver
+      description: Only needed with several Miniservers
+      selector:
+        config_entry:
+          integration: loxone
+    name:
+      name: Name
+      required: true
+      example: Christmas Eve
+      selector:
+        text:
+    operating_mode:
+      name: Operating mode
+      description: Id or name of the operating mode, as in Loxone Config
+      required: true
+      example: Holiday
+      selector:
+        text:
+    calendar_mode:
+      name: Calendar mode
+      required: true
+      selector:
+        select:
+          translation_key: calendar_mode
+          options:
+            - yearly_date
+            - easter
+            - specific_date
+            - specific_timespan
+            - yearly_timespan
+            - weekday
+    attributes:
+      name: Attributes
+      description: The dates for the calendar mode, separated by "/"
+      required: true
+      example: "12/24"
+      selector:
+        text:
+
+update_operating_mode_entry:
+  fields:
+    config_entry_id:
+      name: Miniserver
+      description: Only needed with several Miniservers
+      selector:
+        config_entry:
+          integration: loxone
+    entry_uuid:
+      name: Entry UUID
+      description: uuid of the entry, from loxone.get_operating_mode_schedule
+      required: true
+      selector:
+        text:
+    name:
+      name: Name
+      required: true
+      example: Christmas Eve
+      selector:
+        text:
+    operating_mode:
+      name: Operating mode
+      description: Id or name of the operating mode, as in Loxone Config
+      required: true
+      example: Holiday
+      selector:
+        text:
+    calendar_mode:
+      name: Calendar mode
+      required: true
+      selector:
+        select:
+          translation_key: calendar_mode
+          options:
+            - yearly_date
+            - easter
+            - specific_date
+            - specific_timespan
+            - yearly_timespan
+            - weekday
+    attributes:
+      name: Attributes
+      description: The dates for the calendar mode, separated by "/"
+      required: true
+      example: "12/24"
+      selector:
+        text:
+
+delete_operating_mode_entry:
+  fields:
+    config_entry_id:
+      name: Miniserver
+      description: Only needed with several Miniservers
+      selector:
+        config_entry:
+          integration: loxone
+    entry_uuid:
+      name: Entry UUID
+      description: uuid of the entry, from loxone.get_operating_mode_schedule
+      required: true
+      selector:
+        text:
