@@ -28,6 +28,7 @@ LOXONE_PLATFORMS: Final[list[Platform]] = [
     Platform.TEXT,
     Platform.UPDATE,
     Platform.REMOTE,
+    Platform.CALENDAR,
 ]
 
 LOXONE_DEFAULT_PORT = 8080

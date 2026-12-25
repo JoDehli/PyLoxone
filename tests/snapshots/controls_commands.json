@@ -431,6 +431,10 @@
     "service": "press"
   },
   {
+    "entity_id": "calendar.pyloxone_test_miniserver_operating_mode_schedule",
+    "skipped": "unavailable after feeding"
+  },
+  {
     "attributes": {
       "category": "Comfort",
       "device_type": "UpDownDigital",
