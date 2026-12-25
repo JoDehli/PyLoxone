@@ -71,6 +71,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Intercom` | `switch` | 🟡 Partial | Sub-controls appear as switches, each its own device below the Intercom; the doorbell is not visible. |
 | `IntercomV2` (Gen 2) | `binary_sensor`, `switch`, `button`, `sensor`, `text` | 🟡 Partial | Experimental. Ringing, bell mute, dismiss, outputs, voice replies and diagnostics. No camera or two-way audio yet. Secured Intercoms and outputs get no entities. Output buttons are untested on hardware. See [Intercom Gen 2](intercom-gen2.md). |
 | `AalEmergency` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Emergency button: status, alarm, trigger, quit and re-enable. |
+| `AalSmartAlarm` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Alarm level and cause, confirm, test alarm and re-enable. |
 
 ## Other
 

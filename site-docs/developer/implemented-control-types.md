@@ -74,6 +74,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Intercom` | `controls/intercoms.py` → `switch.py` | partial | V1 sub-controls (outputs, Pushbutton per the spec; `IntercomSubControl` in structure files) as switches only, each a device with model = its type below the Intercom. The doorbell (`bell` state) and `answer` are not visible; `securedDetails` unused |
 | `IntercomV2` (Gen 2) | `controls/intercom_v2.py` → `intercom/` → `binary_sensor.py`, `switch.py`, `button`, `sensor` | partial | No camera or two-way audio. Intercoms of a trust member and custom devices are skipped. Secured Intercoms and outputs get no entities. The output buttons send `pulse`, which is not documented for Intercom subcontrols, and are untested on hardware |
 | `AalEmergency` | `controls/aal_emergency.py` (specs) | implemented | Status (enum), alarm (binary sensor), disabled-until and reset input. Buttons `trigger`, `quit`, `disable/0`. Disabling for a time (`disable/{seconds}`) only via a direct command |
+| `AalSmartAlarm` | `controls/aal_smart_alarm.py` (specs) | implemented | Alarm level (enum), alarm, cause, reset/leave flags, disabled-until. Buttons `confirm`, `startDrill`, `disable/0`. `disableEndTime` has no unit in the spec; read as seconds since 2009 (unverified) |
 
 ## Timers, central objects and other blocks
 
