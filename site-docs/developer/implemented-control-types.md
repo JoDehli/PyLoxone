@@ -81,6 +81,7 @@ Central objects and other blocks registered in the `controls/` package.
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
 | `CentralLightController` | `controls/central.py` → `light` | partial | One light entity. On and off send `selectedcontrols/{ids}/on` and `.../reset` for all members; no entity without member ids. No states of its own: on if any member light controller is on (`activeMoods`; in the manual mode the circuits decide, as for the light controller itself). Attribute `members`. `setMoods` not implemented |
+| `CentralAlarm`, `CentralAudioZone`, `CentralGate`, `CentralJalousie`, `CentralWindow` | `controls/central_objects.py` → `button` | partial | One button per documented command, sent as `selectedcontrols/{ids}/{command}` to all members. No states (the spec has none). CentralWindow `moveToPosition`, `open`/`close` on/off, `toggle`, `protection` missing; `CentralPresence` has no documented commands and gets no entity |
 
 ## Not implemented
 
