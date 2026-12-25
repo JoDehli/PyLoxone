@@ -70,6 +70,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `AudioZoneV2` | `media_player` | 🟡 Partial | Play, pause, next, previous and volume. Text-to-speech, favorites and presence are missing. |
 | `Intercom` | `switch` | 🟡 Partial | Sub-controls appear as switches; the doorbell is not visible. |
 | `IntercomV2` (Gen 2) | `binary_sensor`, `switch`, `button`, `sensor`, `text` | 🟡 Partial | Experimental. Ringing, bell mute, dismiss, outputs, voice replies and diagnostics. No camera or two-way audio yet. Secured Intercoms and outputs get no entities. Output buttons are untested on hardware. See [Intercom Gen 2](intercom-gen2.md). |
+| `AlarmChain` | `binary_sensor`, `sensor`, `button` | ✅ Supported | Alarm sequence: alarm state, texts, next escalation and acknowledge. |
 
 ## Other
 
@@ -77,7 +78,6 @@ If your control is missing or only partly supported, please open a [feature requ
 |---|---|---|---|
 | Message Center / System Status | `sensor`, repairs | ✅ Supported | See [Message Center and repairs](message-center.md) and the [blueprints](blueprints.md). |
 | Miniserver firmware | `update` | ✅ Supported | Notification only, no install; disabled by default. See [Miniserver firmware update](setup.md#miniserver-firmware-update). |
-| `AlarmChain`, `AlarmClock` | – | ❌ Not supported | |
 
 ## Energy
 
