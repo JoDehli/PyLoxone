@@ -1146,13 +1146,13 @@
   {
     "attributes": {
       "category": "Doors",
-      "current_position": 0,
+      "current_position": null,
       "current_position_loxone_style": -1,
       "current_shade_mode": " ",
       "device_class": "shutter",
       "device_type": "Jalousie",
       "friendly_name": "Living Jalousie",
-      "is_closed": true,
+      "is_closed": null,
       "platform": "loxone",
       "room": "Parlour",
       "supported_features": 15,
@@ -1189,7 +1189,7 @@
       "translation_key": null,
       "unit_of_measurement": null
     },
-    "state": "closed",
+    "state": "unknown",
     "unique_id": "63746c3a-0172-9766-ffff-e67204a616c6000114"
   },
   {
@@ -1248,7 +1248,7 @@
       "device_class": "garage",
       "device_type": "Gate",
       "friendly_name": "Garden Gate",
-      "is_closed": true,
+      "is_closed": null,
       "platform": "loxone",
       "room": "Garden",
       "supported_features": 11,
@@ -1285,7 +1285,7 @@
       "translation_key": null,
       "unit_of_measurement": null
     },
-    "state": "closed",
+    "state": "unknown",
     "unique_id": "63746c3a-017f-9726-ffff-56e204761746000127"
   },
   {
@@ -1293,13 +1293,13 @@
       "auto_state": "off",
       "automatic_text": "",
       "category": "Doors",
-      "current_position": 0,
+      "current_position": null,
       "current_position_loxone_style": -1,
       "current_shade_mode": " ",
       "device_class": "blind",
       "device_type": "Jalousie",
       "friendly_name": "Terrace Jalousie",
-      "is_closed": true,
+      "is_closed": null,
       "is_sun_automation_enabled": "off",
       "platform": "loxone",
       "room": "Parlour",
@@ -1338,7 +1338,7 @@
       "translation_key": null,
       "unit_of_measurement": null
     },
-    "state": "closed",
+    "state": "unknown",
     "unique_id": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0"
   },
   {
