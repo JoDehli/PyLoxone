@@ -64,6 +64,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 |---|---|---|---|
 | `Wallbox2` (Wallbox Gen. 2) | `controls/wallbox2.py` → `wallbox2.py` → `switch.py`, `select.py`, `number.py`, `binary_sensor.py` | implemented | Commands `allow/on`, `allow/off`, `setmode/<id>`, `manualLimit/<kW>`. `min`/`max` are assumed to be kW and verified only on an 11 kW Wallbox Gen. 2 |
 | `LoadManager` | `controls/load_manager.py` → `load_manager.py` (sensor and binary_sensor platforms) | implemented | Read-only; the spec lists no commands. Power names follow `mode` (`currentPower` is "Average power" in Peak and Peak Overload mode, `peakOverloadPower` is "Current power" in Peak Overload mode). `lockedLoads` / `statusLoads` are bitmasks ("First Bit -> First Load"), also verified on firmware 17.3 with twelve loads. `availablePowerPeak`, `reducedLoads` and `isAnalog` are not in the structure file (16.0); their entities are disabled by default. `jLocked` is not exposed |
+| `Fronius` (Energy Monitor) | `controls/fronius.py` (specs) | implemented | Production, consumption, grid and battery power, energy counters (day/month/year/total), battery SoC, earnings, prices, CO2 factor, data source, online. The spec lists no commands. `mode` (available sources) is not used: entities follow the states present |
 
 ## Security, audio, intercom
 
