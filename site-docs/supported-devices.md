@@ -18,6 +18,9 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Dimmer`, `EIBDimmer` | `light` | ✅ Supported | |
 | `ColorPickerV2` | `light` | 🟡 Partial | HSV and color temperature work as a sub-control. Sequences and favorites are missing. The old `ColorPicker` is listed with the V1 lighting controller. |
 | `LightController` (V1), `ColorPicker` (V1) | `light` | 🟡 Partial | The old lighting controller: on, off and its scenes as effects. Its colour pickers are lights of their own. Scenes can not be learned or deleted. |
+| `ColorPickerV2` | `light` | 🟡 Partial | HSV and color temperature work as a sub-control. Sequences and favorites are missing. The old `ColorPicker` is not supported. |
+| `LightController` (V1) | – | ❌ Not supported | |
+| `LightsceneRGB` | `light` | 🟡 Partial | RGB lighting controller: on, off and scenes as effects. The current colour is shown as an attribute; it can not be set (Loxone offers no command for it). |
 
 ## Blinds, windows and gates
 

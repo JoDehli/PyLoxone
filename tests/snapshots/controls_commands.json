@@ -1004,6 +1004,68 @@
   },
   {
     "attributes": {
+      "active_scene": null,
+      "category": "Comfort",
+      "color_mode": null,
+      "device_type": "LightsceneRGB",
+      "effect": null,
+      "effect_list": [],
+      "friendly_name": "Cinema Light 1",
+      "icon": "mdi:palette",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "supported_color_modes": [
+        "onoff"
+      ],
+      "supported_features": 4,
+      "uuid": "1cf643a3-0083-7c35-ffff47167370ed09"
+    },
+    "entity_id": "light.bedroom_cinema_light_1",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "light.bedroom_cinema_light_1",
+    "error": null,
+    "sent": [
+      [
+        "1cf643a3-0083-7c35-ffff47167370ed09",
+        "on",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.bedroom_cinema_light_1",
+    "error": null,
+    "sent": [
+      [
+        "1cf643a3-0083-7c35-ffff47167370ed09",
+        "off",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {
+      "brightness": 128
+    },
+    "entity_id": "light.bedroom_cinema_light_1",
+    "error": null,
+    "sent": [
+      [
+        "1cf643a3-0083-7c35-ffff47167370ed09",
+        "on",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "attributes": {
       "brightness": 127.5,
       "category": "Comfort",
       "color_mode": "brightness",
@@ -1117,6 +1179,68 @@
       [
         "63746c3a-019f-9616-ffff-4616c6f6e652000159",
         50,
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "attributes": {
+      "active_scene": null,
+      "category": "Comfort",
+      "color_mode": null,
+      "device_type": "LightsceneRGB",
+      "effect": null,
+      "effect_list": [],
+      "friendly_name": "Cinema Light 2",
+      "icon": "mdi:palette",
+      "platform": "loxone",
+      "room": "Parlour",
+      "supported_color_modes": [
+        "onoff"
+      ],
+      "supported_features": 4,
+      "uuid": "1d6c95a2-00b6-e46f-ffff0d3a09848c7c"
+    },
+    "entity_id": "light.parlour_cinema_light_2",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "light.parlour_cinema_light_2",
+    "error": null,
+    "sent": [
+      [
+        "1d6c95a2-00b6-e46f-ffff0d3a09848c7c",
+        "on",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.parlour_cinema_light_2",
+    "error": null,
+    "sent": [
+      [
+        "1d6c95a2-00b6-e46f-ffff0d3a09848c7c",
+        "off",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {
+      "brightness": 128
+    },
+    "entity_id": "light.parlour_cinema_light_2",
+    "error": null,
+    "sent": [
+      [
+        "1d6c95a2-00b6-e46f-ffff0d3a09848c7c",
+        "on",
         null
       ]
     ],
