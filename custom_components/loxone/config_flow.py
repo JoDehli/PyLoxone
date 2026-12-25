@@ -9,6 +9,7 @@ import logging
 import re
 from typing import Any, Mapping, cast
 
+import aiohttp
 import voluptuous as vol
 from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.const import (CONF_HOST, CONF_PASSWORD, CONF_PORT,
@@ -39,7 +40,7 @@ from .const import (CONF_IRC_OVERRIDE_HOURS, CONF_IRC_SETPOINT_MODE,
                     DEFAULT_IRC_OVERRIDE_HOURS, DEFAULT_IRC_SETPOINT_MODE,
                     DEFAULT_PORT, DEFAULT_VERIFY_SSL, DOMAIN,
                     IRC_SETPOINT_COMFORT_OFFSET, IRC_SETPOINT_MANUAL_OVERRIDE)
-from .coordinator import CLIENT_INFO, cleared_token_data
+from .coordinator import CLIENT_INFO, cleared_token_data, is_user_blocked
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -194,6 +195,9 @@ _LOGIN_ERRORS = (
     LoxoneOutOfServiceException,
     OSError,
     TimeoutError,
+    aiohttp.ClientError,
+    # An unusable host, or an answer that is not from a Miniserver.
+    ValueError,
 )
 
 
@@ -202,6 +206,9 @@ def _login_error_key(err: BaseException) -> str:
     if isinstance(err, LoxoneTwoStepError):
         _LOGGER.warning("Two-step login refused with code %s (%s)", err.code, err)
         return two_step_error_key(err)
+    if is_user_blocked(err):
+        _LOGGER.warning("The Miniserver has blocked this user for a while: %s", err)
+        return "user_blocked"
     if isinstance(err, LoxoneUnauthorisedError):
         return "invalid_auth"
     _LOGGER.warning("Could not log in to the Miniserver: %s", err)

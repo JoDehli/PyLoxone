@@ -121,6 +121,7 @@
     "error": {
       "invalid_credentials_encoding": "Benutzername und Passwort müssen latin-1-kompatibel sein.",
       "invalid_auth": "Der Miniserver hat Benutzername oder Passwort abgelehnt.",
+      "user_blocked": "Zu viele fehlgeschlagene Anmeldungen: Der Miniserver hat diesen Benutzer vorübergehend gesperrt. Bitte warten, weitere Versuche können die Sperre verlängern.",
       "cannot_connect": "Anmeldung am Miniserver nicht möglich. Adresse und Verbindung prüfen.",
       "otp_required": "Dieser Benutzer braucht einen Zwei-Schritt-Code. Bitte den aktuellen Code aus der Authenticator-App eingeben.",
       "otp_invalid": "Der Code ist falsch oder abgelaufen. Bitte den aktuellen Code aus der Authenticator-App eingeben.",

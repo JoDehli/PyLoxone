@@ -121,6 +121,7 @@
     "error": {
       "invalid_credentials_encoding": "Username and password must be latin-1 compatible.",
       "invalid_auth": "The Miniserver rejected the username or password.",
+      "user_blocked": "Too many failed logins: the Miniserver has blocked this user for a while. Wait before you try again; further attempts can extend the block.",
       "cannot_connect": "Could not log in to the Miniserver. Check the address and the connection.",
       "otp_required": "This user needs a two-step code. Enter the current code from the authenticator app.",
       "otp_invalid": "The code is wrong or expired. Enter the current code from the authenticator app.",

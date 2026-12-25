@@ -10,8 +10,10 @@ import asyncio
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import aiohttp
 import pytest
 import voluptuous as vol
+from pyloxone_api.connection import LoxoneConnection
 from pyloxone_api.exceptions import (
     LoxoneConnectionClosedOk,
     LoxoneConnectionError,
@@ -136,6 +138,21 @@ def _two_step(code, **kwargs):
     return LoxoneTwoStepError(f"code {code}", code=code, **kwargs)
 
 
+def _closed_with(code):
+    """What the library raises for a websocket close code such as 4003."""
+    err = LoxoneUnauthorisedError(f"close code {code}")
+    err.__cause__ = FakeConnectionClosed(code)
+    return err
+
+
+class FakeConnectionClosed(Exception):
+    """Stands in for ``ConnectionClosed``: only ``rcvd.code`` is read."""
+
+    def __init__(self, code):
+        super().__init__(code)
+        self.rcvd = SimpleNamespace(code=code)
+
+
 _STORED_OPTIONS = {
     "host": "10.0.0.2",
     "port": 80,
@@ -199,6 +216,10 @@ class TestWithoutTwoStep:
             (LoxoneOutOfServiceException("reboot"), "cannot_connect"),
             (OSError("unreachable"), "cannot_connect"),
             (TimeoutError(), "cannot_connect"),
+            (aiohttp.ServerDisconnectedError(), "cannot_connect"),
+            (ValueError("Invalid API key response format"), "cannot_connect"),
+            (_closed_with(4003), "user_blocked"),
+            (_closed_with(4006), "invalid_auth"),
         ],
     )
     def test_error_is_shown_on_the_first_form(self, error, key):
@@ -376,6 +397,17 @@ class TestSetup:
         assert result["step_id"] == "user"
         assert result["errors"] == {"base": key}
         assert not hass.config_entries.async_entries("loxone")
+
+    @pytest.mark.parametrize("host", ["", "http://"])
+    async def test_unusable_host_stays_on_the_first_form(
+        self, hass, enable_custom_integrations, monkeypatch, host
+    ):
+        """The library's own constructor refuses the host."""
+        monkeypatch.setattr(config_flow, "LoxoneConnection", LoxoneConnection)
+        flow_id = await _start_setup(hass)
+        result = await _submit(hass, flow_id, {**_SETUP_INPUT, "host": host})
+        assert result["step_id"] == "user"
+        assert result["errors"] == {"base": "cannot_connect"}
 
     async def test_rejected_password_returns_to_the_first_form(
         self, hass, enable_custom_integrations
