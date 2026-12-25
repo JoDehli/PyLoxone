@@ -79,6 +79,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `AalSmartAlarm` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Alarm level and cause, confirm, test alarm and re-enable. |
 | `AlarmChain` | `binary_sensor`, `sensor`, `button` | ✅ Supported | Alarm sequence: alarm state, texts, next escalation and acknowledge. |
 | `AudioZone` (V1, Music Server) | `media_player` | 🟡 Partial | Playback, volume, shuffle, repeat, seek and the zone favourites as sources. No cover art. |
+| `MailBox` (parcel safe) | `binary_sensor`, `sensor`, `button` | ✅ Supported | Parcel and mail received, confirm buttons and re-enabling notifications. |
 
 ## Other
 

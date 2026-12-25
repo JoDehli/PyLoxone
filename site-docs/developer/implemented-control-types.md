@@ -87,6 +87,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `AalSmartAlarm` | `controls/aal_smart_alarm.py` (specs) | implemented | Alarm level (enum), alarm, cause, reset/leave flags, disabled-until. Buttons `confirm`, `startDrill`, `disable/0`. `disableEndTime` has no unit in the spec; read as seconds since 2009 (unverified) |
 | `AlarmChain` | `controls/alarm_chain.py` (specs) | implemented | Alarm, urgent, EMS and acknowledged from the `activeAlarmType` bits; active and next alarm text, next level time, iterations. Button `quit`. The Tracker sub-control is built by `controls/tracker.py` |
 | `AudioZone` (V1, Music Server) | `controls/audio_zone_v1.py` → `media_player` | partial | Play, pause, next/previous, on/off, volume set and step (`volstep`), shuffle (toggle), repeat, seek (`progress`), zone favourites as sources (`source/{1-8}`, names from `sourceList`); metadata and position. Music Server standby (`svpower`), AirPlay/Spotify Connect, event volumes and the cover missing |
+| `MailBox` (parcel safe) | `controls/mailbox.py` (specs) | implemented | Parcel and mail received, notifications disabled (input) and until; buttons `confirmPacket`, `confirmMail`, `disableNotifications/0`. Disabling for a time only via a direct command. The Tracker sub-control is built by `controls/tracker.py` |
 
 ## Timers, central objects and other blocks
 
