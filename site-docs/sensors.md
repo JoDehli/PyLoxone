@@ -8,7 +8,7 @@ Sensors (InfoOnlyAnalog, Meter) are automatically classified based on their unit
 
 | Device class | Detected by |
 |---|---|
-| `temperature` | Unit: °C, °F |
+| `temperature` | Unit: °C, °F, or a bare ° (then the unit set on the Miniserver, `msInfo.tempUnit`; °C when it is not known) |
 | `humidity` | Unit: % **and** category or name contains "humidity", "vlhkost", "feucht", or "humidité" |
 | `battery` | Unit: % **and** name contains "batt", "akku", or "battery" |
 | `energy` | Unit: kWh, Wh, MWh |

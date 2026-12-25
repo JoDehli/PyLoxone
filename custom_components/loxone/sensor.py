@@ -530,6 +530,12 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
         self._format = self._get_format(lox_format)
         self._attr_should_poll = False
         self._attr_native_unit_of_measurement = ha_unit(clean_unit(lox_format)) or None
+        if self._attr_native_unit_of_measurement == "°":
+            # A bare degree sign (%.1f°) is a temperature in the unit set on
+            # the Miniserver (msInfo.tempUnit), like the room controllers.
+            self._attr_native_unit_of_measurement = temperature_unit_from_format(
+                lox_format, kwargs.get("ms_temp_unit")
+            )
         self._parent_id = kwargs.get("parent_id")
 
         precision = self._parse_digits_after_decimal(lox_format)
