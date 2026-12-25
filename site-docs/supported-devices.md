@@ -49,7 +49,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `InfoOnlyText` | `sensor` | ✅ Supported | Also text memory flags once "Use" is ticked in Loxone Config. |
 | `TextState` | `sensor` | ✅ Supported | Read-only. State is limited to 255 characters; the full text is in the `text` attribute. |
 | `Meter` | `sensor` | ✅ Supported | |
-| `PresenceDetector` | `binary_sensor` | ✅ Supported | |
+| `PresenceDetector` | `binary_sensor` | ✅ Supported | Shown as motion (Detected / Clear). |
 | `SmokeAlarm` | `binary_sensor` | ✅ Supported | Read-only; mute and confirm commands are not available. |
 
 ## Climate and ventilation

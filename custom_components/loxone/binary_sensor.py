@@ -26,7 +26,9 @@ NEW_SENSOR = "binairy_sensors"
 DEFAULT_NAME = "Loxone Binary Sensor"
 
 LOXONE_DEVICE_CLASS_MAP: dict[str, BinarySensorDeviceClass] = {
-    "presence": BinarySensorDeviceClass.PRESENCE,
+    # A Loxone presence detector (and the presence input of a Ventilation):
+    # "motion" shows Detected / Clear; "presence" would show Home / Away.
+    "presence": BinarySensorDeviceClass.MOTION,
     "smoke": BinarySensorDeviceClass.SMOKE,
 }
 
