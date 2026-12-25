@@ -42,7 +42,7 @@ def test_room_controller_daytimer_is_a_disabled_sub_device():
     sensors = build(Platform.SENSOR, parent).by_key()
     main = sensors[""]
     assert main.unique_id == f"{IRC}/daytimer"
-    assert main.entity_registry_enabled_default is False
+    assert main.entity_registry_enabled_default is True  # the current value is shown
     assert main.device_info["model"] == "IRCV2Daytimer"
     assert main.device_info["via_device"] == (DOMAIN, IRC)
     assert main.name == "Office Heating and Cooling"
@@ -65,4 +65,36 @@ def test_daytimer_sub_controls_get_their_own_type_below_the_parent(daytimer_type
     main = sensors[""]
     assert main.device_info["model"] == daytimer_type
     assert main.device_info["via_device"] == (DOMAIN, parent_uuid)
-    assert main.entity_registry_enabled_default is False
+    assert main.entity_registry_enabled_default is True  # the current value is shown
+
+
+@pytest.mark.parametrize(("raw", "text", "attributes"), [
+    (57648.0, "22.5 °C (heating)", {"temperature": 22.5, "heating": True, "cooling": False}),
+    (0x4E50, "7.8 °C (cooling)", {"temperature": 7.8, "heating": False, "cooling": True}),
+    (0xE170, "22.5 °C (heating and cooling)", {"temperature": 22.5, "heating": True, "cooling": True}),
+    (0xFFCE30, "-5 °C (heating)", {"temperature": -5.0, "heating": True, "cooling": False}),
+    (1, "Comfort temperature", {"mode": "Comfort temperature"}),
+    (2, "Building protection", {"mode": "Building protection"}),
+])
+async def test_ircv2_daytimer_value_is_decoded(raw, text, attributes):
+    """Structure file 17.3, "Manual Temperature Range in Schedule" (57648 = 22.5 °C, heating only)."""
+    sub = {"name": "Heating and Cooling", "type": "IRCV2Daytimer", "uuidAction": f"{IRC}/daytimer",
+           "details": {"analog": True, "format": "%.1f °"}, "states": {"value": "s-value"}}
+    parent = make_control("IRoomControllerV2", IRC, ["tempActual"], name="Office",
+                          subControls={sub["uuidAction"]: sub})
+    sensors = build(Platform.SENSOR, parent).by_key()
+    value = sensors[""]
+    await push([value], value=raw)
+    assert value.native_value == text
+    assert value.native_unit_of_measurement is None
+    assert {k: v for k, v in value.extra_state_attributes.items() if k in attributes} == attributes
+    assert value.entity_registry_enabled_default is True
+
+
+async def test_ircdaytimer_value_is_the_temperature_id():
+    sub = {"name": "Schedule", "type": "IRCDaytimer", "uuidAction": f"{IRC}/irc1",
+           "details": {"analog": True}, "states": {"value": "s-value"}}
+    parent = make_control("IRoomController", IRC, ["tempActual"], name="Office", subControls={sub["uuidAction"]: sub})
+    value = build(Platform.SENSOR, parent).by_key()[""]
+    await push([value], value=5)
+    assert value.native_value == "Increased heat"

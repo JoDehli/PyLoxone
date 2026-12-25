@@ -91,7 +91,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
 | `CentralLightController` | `light` | 🟡 Partial | One light that switches all member controllers, on if any of them is on. The attribute `members` lists the members and their state. |
-| `Daytimer`, `IRCDaytimer`, `IRCV2Daytimer`, `PoolDaytimer` | `sensor` / `binary_sensor`, `button` | 🟡 Partial | The current schedule value and mode. The schedules inside room and pool controllers appear as their own device below that controller and are **disabled by default**. Schedules can not be edited. |
+| `Daytimer`, `IRCDaytimer`, `IRCV2Daytimer`, `PoolDaytimer` | `sensor` / `binary_sensor`, `button` | 🟡 Partial | The current schedule value and mode. The schedules inside room and pool controllers appear as their own device below that controller; their current value is shown (for a room controller: the temperature mode or the custom target temperature, e.g. "22.5 °C (heating)"), the other entities are **disabled by default**. Schedules can not be edited. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).
