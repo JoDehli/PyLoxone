@@ -4326,7 +4326,7 @@
       "entity_category": "diagnostic",
       "has_entity_name": false,
       "original_device_class": null,
-      "original_icon": null,
+      "original_icon": "mdi:calendar-today",
       "supported_features": 0,
       "translation_key": null,
       "unit_of_measurement": null

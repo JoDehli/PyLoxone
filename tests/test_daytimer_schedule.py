@@ -4,7 +4,7 @@ from homeassistant.const import Platform
 
 from custom_components.loxone.const import DOMAIN
 from custom_components.loxone.controls import SetupContext, build_control_entities
-from custom_components.loxone.controls.daytimer import mode_names_from_list
+from custom_components.loxone.controls.daytimer import mode_name, mode_names_from_list
 from tests.spec_helpers import build, loxconfig, make_control, push
 
 IRC = "ds000000-0000-0000-ffff000000000001"
@@ -76,3 +76,35 @@ async def test_entries_reach_the_schedule_through_the_bus(hass, mock_connection,
     state = hass.states.get(entity.entity_id)
     assert state.state == "1"
     assert list(state.attributes["schedule"].values()) == [["06:00-22:00 Comfort temperature"]]
+
+
+def _operating_mode(control, operating_modes=None):
+    structure = loxconfig(control)
+    if operating_modes:
+        structure["operatingModes"] = operating_modes
+    entities = build_control_entities(Platform.SENSOR, SetupContext(None, None, None, structure, None))
+    for entity in entities:
+        entity.async_write_ha_state = lambda: None
+    return next(e for e in entities if e.unique_id.endswith("-mode"))
+
+
+async def test_room_controller_operating_mode_by_name():
+    """The operating mode of a room controller schedule is a name, not its number."""
+    sub = {"name": "Heating and Cooling", "type": "IRCV2Daytimer", "uuidAction": f"{IRC}/daytimer",
+           "details": {"analog": True, "format": "%.1f °"},
+           "states": {"value": "s-value", "mode": "s-mode", "modeList": "s-modes"}}
+    parent = make_control("IRoomControllerV2", IRC, ["tempActual"], name="Office", subControls={sub["uuidAction"]: sub})
+    sensor = _operating_mode(parent, {"10": "Party"})
+    assert sensor.name == "Office Heating and Cooling Operating mode"
+    assert sensor.entity_registry_enabled_default is False
+    await push([sensor], mode=10)
+    assert sensor.native_value == "Party"
+    assert sensor.extra_state_attributes["mode_id"] == 10
+    await push([sensor], modes='0:mode=1;name=\\"Vacation\\"', mode=1)
+    assert sensor.native_value == "Vacation"
+
+
+def test_mode_name_fallbacks():
+    assert mode_name({3: "Montag"}, 3) == "Montag"
+    assert mode_name({}, 9.0) == "Sunday"
+    assert mode_name({}, 12) == "Mode 12"

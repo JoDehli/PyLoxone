@@ -22,6 +22,11 @@ Details: ``analog`` (analog or digital output), ``format`` (analog),
 ``resetActive``, ``needsActivation``. Commands used: ``pulse`` (activate
 an entry that needs activation), ``stopOverride``.
 
+The sensor "Operating mode" shows the current operating mode (state
+``mode``) by its name, from ``modeList``, the structure's
+``operatingModes`` or the weekday (modes 3-9); the number is the
+attribute ``mode_id``.
+
 The entries (state ``entriesAndDefaultValue``, a daytimer event table) are
 shown by the sensor "Schedule": the number of entries, with the entries per
 operating mode as attributes. Mode names come from ``modeList`` or the
@@ -52,7 +57,7 @@ from homeassistant.util import dt as dt_util
 from .. import operating_mode_schedule as oms
 from .base import ControlEntity, SetupContext
 
-from .spec import BinarySpec, ButtonSpec, SensorSpec, integer, spec_controls, unit_from_format
+from .spec import BinarySpec, ButtonSpec, SensorSpec, spec_controls, unit_from_format
 
 
 # IRCV2Daytimer (structure file 17.3): an entry value is the id of a
@@ -142,6 +147,24 @@ def mode_order_from_list(value: object) -> list[int]:
     return [mode for _, mode in found]
 
 
+WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
+
+def mode_name(names: dict[int, str], mode: object) -> str:
+    """The name of an operating mode: from ``names`` (``modeList``, the
+    structure's ``operatingModes``), else the weekday for modes 3-9, else
+    "Mode N"."""
+    try:
+        mode = int(mode)
+    except (TypeError, ValueError):
+        return str(mode)
+    if mode in names:
+        return names[mode]
+    if 3 <= mode <= 9:
+        return WEEKDAYS[mode - 3]
+    return f"Mode {mode}"
+
+
 def _clock(minutes: object) -> str:
     try:
         hours, mins = divmod(int(minutes), 60)
@@ -202,11 +225,7 @@ class DaytimerSchedule(ControlEntity, SensorEntity):
             self.async_write_ha_state()
 
     def _mode_name(self, mode: object) -> str:
-        try:
-            mode = int(mode)
-        except (TypeError, ValueError):
-            return str(mode)
-        return self._mode_names.get(mode, f"Mode {mode}")
+        return mode_name(self._mode_names, mode)
 
     def _extra_attributes(self) -> dict[str, Any]:
         if self._table is None:
@@ -224,6 +243,45 @@ class DaytimerSchedule(ControlEntity, SensorEntity):
         if (self.control.get("details") or {}).get("analog") or self.control.get("type") in ("IRCDaytimer", "IRCV2Daytimer"):
             attributes["default_value"] = entry_value_text(self.control, self._table.get("default_value"))
         return attributes
+
+
+class DaytimerOperatingMode(ControlEntity, SensorEntity):
+    """The current operating mode (state ``mode``) by its name.
+
+    The name comes from ``modeList``, the structure's ``operatingModes`` or
+    the weekday; the number is the attribute ``mode_id``.
+    """
+
+    _attr_icon = "mdi:calendar-today"
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, control: dict, mode_names: dict[int, str], enabled: bool) -> None:
+        super().__init__(control, key="mode", suffix="Operating mode")
+        states = control.get("states") or {}
+        self._mode_uuid = states.get("mode")
+        self._modes_uuid = states.get("modeList")
+        self._mode_names = dict(mode_names)
+        self._mode: int | None = None
+        self._attr_native_value = None
+        self._attr_entity_registry_enabled_default = enabled
+
+    async def event_handler(self, e) -> None:
+        changed = False
+        if self._modes_uuid and self._modes_uuid in e.data:
+            names = mode_names_from_list(e.data[self._modes_uuid])
+            if names:
+                self._mode_names.update(names)
+                changed = True
+        if self._mode_uuid and self._mode_uuid in e.data:
+            mode = _number(e.data[self._mode_uuid])
+            self._mode = None if mode is None else int(mode)
+            changed = True
+        if changed:
+            self._attr_native_value = None if self._mode is None else mode_name(self._mode_names, self._mode)
+            self.async_write_ha_state()
+
+    def _extra_attributes(self) -> dict[str, Any]:
+        return {} if self._mode is None else {"mode_id": self._mode}
 
 
 # The structure file numbers the weekdays 3 (Monday) to 9 (Sunday) (AlarmClock "modes").
@@ -303,7 +361,7 @@ class DaytimerCalendar(ControlEntity, CalendarEntity):
             self.async_write_ha_state()
 
     def _mode_name(self, mode: int) -> str:
-        return self._mode_names.get(mode, f"Mode {mode}")
+        return mode_name(self._mode_names, mode)
 
     def _entries(self) -> list[dict]:
         entries = []
@@ -391,10 +449,17 @@ def _operating_mode_names(ctx: SetupContext) -> dict[int, str]:
     return names
 
 
-def _schedule(control: dict, ctx: SetupContext) -> list:
-    if not (control.get("states") or {}).get("entriesAndDefaultValue"):
-        return []
-    return [DaytimerSchedule(control, _operating_mode_names(ctx))]
+def _sensors(control: dict, ctx: SetupContext) -> list:
+    """The operating mode by name, and the sensor "Schedule"."""
+    states = control.get("states") or {}
+    names = _operating_mode_names(ctx)
+    entities = []
+    if states.get("mode"):
+        # The room and pool controller schedules: disabled by default.
+        entities.append(DaytimerOperatingMode(control, names, enabled=control.get("type") == "Daytimer"))
+    if states.get("entriesAndDefaultValue"):
+        entities.append(DaytimerSchedule(control, names))
+    return entities
 
 
 def _calendar(control: dict, ctx: SetupContext) -> list:
@@ -412,8 +477,6 @@ def _specs(control_type: str, enabled: bool) -> dict:
         "sensors": (
             # The current value of a schedule is what it is for: always enabled.
             _value_spec(control_type, True),
-            SensorSpec(key="mode", state="mode", name="Operating mode", value=integer, enabled=enabled,
-                       category=EntityCategory.DIAGNOSTIC),
             SensorSpec(key="override", state="override", name="Override remaining",
                        device_class=SensorDeviceClass.DURATION, unit=UnitOfTime.SECONDS, enabled=enabled),
         ),
@@ -434,8 +497,8 @@ def _specs(control_type: str, enabled: bool) -> dict:
     }
 
 
-# The entries: the sensor "Schedule" and the calendar "Schedule".
-_EXTRA = {Platform.SENSOR: _schedule, Platform.CALENDAR: _calendar}
+# The operating mode, and the entries: the sensor and the calendar "Schedule".
+_EXTRA = {Platform.SENSOR: _sensors, Platform.CALENDAR: _calendar}
 
 CONTROLS = (
     *spec_controls(("Daytimer",), subcontrols=True, extra=_EXTRA,

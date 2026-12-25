@@ -16,7 +16,8 @@ async def test_analog_daytimer():
     await push(list(sensors.values()), value=21.5, mode=4, override=120)
     assert sensors[""].native_value == 21.5
     assert sensors[""].native_unit_of_measurement == "°C"
-    assert sensors["mode"].native_value == 4
+    assert sensors["mode"].native_value == "Tuesday"  # modes 3-9 are the weekdays
+    assert sensors["mode"].extra_state_attributes["mode_id"] == 4
     assert sensors["override"].native_value == 120
     assert sensors[""].entity_registry_enabled_default is True
     buttons = build(Platform.BUTTON, control)
