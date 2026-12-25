@@ -106,7 +106,7 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_class": "motion",
+      "device_class": "presence",
       "device_type": "presence",
       "friendly_name": "Kitchen Ventilation Presence",
       "platform": "loxone",
@@ -138,7 +138,7 @@
       "capabilities": null,
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": "motion",
+      "original_device_class": "presence",
       "original_icon": null,
       "supported_features": 0,
       "translation_key": null,

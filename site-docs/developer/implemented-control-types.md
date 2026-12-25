@@ -45,7 +45,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `InfoOnlyText` | `controls/basic.py` → `sensor.py` | implemented | `details.format` ignored; no 255-character cap |
 | `TextState` | `controls/basic.py` → `sensor.py` | implemented | Read-only. State capped at 255 characters, full text in the `text` attribute. `textAndIcon` is treated as plain text and not yet verified against a live event |
 | `Meter` | `controls/meters.py` → `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |
-| `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | Device class `motion` (Detected / Clear; `presence` would show Home / Away), also for the presence input of a Ventilation. Commands `{value}`, `time/{value}`, `presence/{value}`, `deactivate/{value}` missing |
+| `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | Device class `motion` (Detected / Clear; `presence` would show Home / Away); the presence inputs of other blocks (Ventilation, Sauna) stay `presence`. Commands `{value}`, `time/{value}`, `presence/{value}`, `deactivate/{value}` missing |
 | `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | implemented | Alarm state from `level`. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
 
 ## Climate and ventilation

@@ -26,7 +26,8 @@ def _info_only_digital(control: dict, ctx: SetupContext) -> list:
 def _presence(control: dict, ctx: SetupContext) -> list:
     from ..binary_sensor import LoxoneDigitalSensor
 
-    return [LoxoneDigitalSensor({**control, "type": "presence"})]
+    # Motion (Detected / Clear): the device class presence would show Home / Away.
+    return [LoxoneDigitalSensor({**control, "type": "presence", "device_class": "motion"})]
 
 
 def _smoke(control: dict, ctx: SetupContext) -> list:

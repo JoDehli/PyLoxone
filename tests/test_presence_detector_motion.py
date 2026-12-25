@@ -1,5 +1,5 @@
-"""The PresenceDetector and the presence input of a Ventilation are motion
-sensors (Detected / Clear), not presence (Home / Away)."""
+"""The PresenceDetector is a motion sensor (Detected / Clear, not Home /
+Away); the presence input of a Ventilation stays presence."""
 
 from types import SimpleNamespace
 
@@ -21,10 +21,10 @@ def test_presence_detector_is_motion():
     assert sensor.device_class == BinarySensorDeviceClass.MOTION
 
 
-def test_ventilation_presence_is_motion():
+def test_ventilation_presence_stays_presence():
     control = {"name": "Hall ventilation", "type": "Ventilation", "uuidAction": "pm000000-0000-0000-ffff000000000002",
                "room": "", "cat": "", "details": {"hasPresence": True, "hasIndoorHumidity": False,
                                                   "hasAirQuality": False},
                "states": {"presence": "s-presence", "speed": "s-speed", "mode": "s-mode"}}
     (sensor,) = build_control_entities(Platform.BINARY_SENSOR, _ctx(control))
-    assert sensor.device_class == BinarySensorDeviceClass.MOTION
+    assert sensor.device_class == BinarySensorDeviceClass.PRESENCE
