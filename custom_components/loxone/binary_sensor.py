@@ -59,6 +59,21 @@ def smoke_alarm_device_class(details: object) -> BinarySensorDeviceClass:
         return BinarySensorDeviceClass.SMOKE
     return kinds[0] if len(kinds) == 1 else BinarySensorDeviceClass.SAFETY
 
+
+# Structure file, SmokeAlarm: state "level" (0 none, 1 pre-alarm, 2 main
+# alarm) and the bitmask "alarmCause".
+SMOKE_ALARM_LEVELS = {0: "none", 1: "pre_alarm", 2: "main_alarm"}
+SMOKE_ALARM_CAUSES = ((0x01, "smoke"), (0x02, "water"), (0x04, "temperature"), (0x08, "arc_fault"))
+
+
+def smoke_alarm_causes(value: object) -> list[str] | None:
+    """The causes in an ``alarmCause`` bitmask, ``None`` for a non-number."""
+    try:
+        bits = int(float(value))
+    except (TypeError, ValueError):
+        return None
+    return [name for bit, name in SMOKE_ALARM_CAUSES if bits & bit]
+
 async def async_setup_platform(
     hass: HomeAssistant,
     config: ConfigType,
@@ -188,6 +203,8 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
             )
 
     async def event_handler(self, e):
+        if self.type == "smoke":
+            self._update_smoke_attributes(e.data)
         if self._state_uuid in e.data:
             value = e.data[self._state_uuid]
             # A smoke *level* (and any sibling state) above zero is an
@@ -204,6 +221,26 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
             self._state = self._on_state if on else self._off_state
             if not self._attr_available:
                 self._attr_available = True
+            self.async_schedule_update_ha_state()
+
+    def _update_smoke_attributes(self, data) -> None:
+        """``alarm_level`` (none / pre_alarm / main_alarm) and ``alarm_causes``
+        of a SmokeAlarm. The sensor is on from the pre-alarm on, as before;
+        the level tells the two apart."""
+        changed = False
+        level_uuid = self.states.get("level")
+        if level_uuid and level_uuid in data:
+            try:
+                level = SMOKE_ALARM_LEVELS.get(int(float(data[level_uuid])))
+            except (TypeError, ValueError):
+                level = None
+            self._attr_extra_state_attributes["alarm_level"] = level
+            changed = True
+        cause_uuid = self.states.get("alarmCause")
+        if cause_uuid and cause_uuid in data:
+            self._attr_extra_state_attributes["alarm_causes"] = smoke_alarm_causes(data[cause_uuid])
+            changed = True
+        if changed and self._state_uuid not in data:
             self.async_schedule_update_ha_state()
 
     @property
@@ -229,6 +266,26 @@ class LoxoneCustomBinarySensor(LoxoneEntity, BinarySensorEntity):
             self.uuidAction = kwargs["uuidAction"]
         else:
             self.uuidAction = ""
+
+    def _update_smoke_attributes(self, data) -> None:
+        """``alarm_level`` (none / pre_alarm / main_alarm) and ``alarm_causes``
+        of a SmokeAlarm. The sensor is on from the pre-alarm on, as before;
+        the level tells the two apart."""
+        changed = False
+        level_uuid = self.states.get("level")
+        if level_uuid and level_uuid in data:
+            try:
+                level = SMOKE_ALARM_LEVELS.get(int(float(data[level_uuid])))
+            except (TypeError, ValueError):
+                level = None
+            self._attr_extra_state_attributes["alarm_level"] = level
+            changed = True
+        cause_uuid = self.states.get("alarmCause")
+        if cause_uuid and cause_uuid in data:
+            self._attr_extra_state_attributes["alarm_causes"] = smoke_alarm_causes(data[cause_uuid])
+            changed = True
+        if changed and self._state_uuid not in data:
+            self.async_schedule_update_ha_state()
 
     @property
     def is_on(self) -> bool | None:

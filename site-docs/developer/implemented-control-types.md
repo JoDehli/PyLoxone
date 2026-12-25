@@ -60,6 +60,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Tracker` | `controls/tracker.py` (specs, also as sub-control) | implemented | Newest entry as state, all entries in the `entries` attribute. As a sub-control (Alarm, AlarmChain, Irrigation, MailBox, PowerUnit) it gets its own device (model `Tracker`) below the parent device |
 | `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | implemented | Alarm state from `level`. Device class from `availableAlarms`: smoke → `smoke`, water → `moisture`, temperature → `heat`, arc fault or several kinds → `safety`; `smoke` without the detail. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
 | `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | implemented | Device model `SmokeAlarm`. Alarm state from `level`. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
+| `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | implemented | Alarm state from `level`. On from the pre-alarm (level 1); attributes `alarm_level` (`none`, `pre_alarm`, `main_alarm`) and `alarm_causes` (from `alarmCause`: `smoke`, `water`, `temperature`, `arc_fault`). Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
 
 ## Climate and ventilation
 
