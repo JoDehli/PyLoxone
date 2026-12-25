@@ -64,6 +64,7 @@ from . import (
     touch_display_controller,
     tracker,
     up_down_left_right,
+    wall_display_controller,
     wallbox2,
     window_monitor,
 )
@@ -128,6 +129,7 @@ MODULES: tuple[ModuleType, ...] = (
     touch_display_controller,
     tracker,
     up_down_left_right,
+    wall_display_controller,
     wallbox2,
     window_monitor,
 )

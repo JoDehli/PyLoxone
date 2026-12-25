@@ -124,6 +124,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Sequential` | `select` | ✅ Supported | Start or stop a sequence. |
 | `SteakThermo` (Touch & Grill) | `sensor`, `binary_sensor`, `switch`, `number`, `button` | 🟡 Partial | Grill temperatures and targets, alarms, timer and display settings. Sensor targets can not be changed from Home Assistant. |
 | `TouchDisplayController` (Touch Pure display) | `switch`, `number`, `select`, `sensor` | 🟡 Partial | Do not disturb, night and eco mode, display on/off, brightness, volume and rest mode. Settings driven by logic are not offered. The background colour can not be changed. |
+| `WallDisplayController` (Wall Display 10) | `switch`, `number`, `button`, `sensor` | 🟡 Partial | Do not disturb, night and eco mode, brightness, volumes, light mode and the start screen button. Settings driven by logic are not offered. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).
