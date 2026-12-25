@@ -91,6 +91,31 @@ def test_de_translations_cover_en():
     assert _missing_keys(_translation("en"), _translation("de")) == []
 
 
+def test_nl_translations_match_en():
+    """The Dutch translation has every English key, and no key English lacks."""
+    en, nl = _translation("en"), _translation("nl")
+    assert _missing_keys(en, nl) == []
+    assert _missing_keys(nl, en) == []
+
+
+def _strings(node: dict, path: str = ""):
+    for key, value in node.items():
+        here = f"{path}.{key}" if path else key
+        if isinstance(value, dict):
+            yield from _strings(value, here)
+        elif isinstance(value, str):
+            yield here, value
+
+
+def test_nl_translations_keep_the_placeholders():
+    """``{title}`` and the like must survive the translation."""
+    nl = dict(_strings(_translation("nl")))
+    placeholder = re.compile(r"\{[a-z_]+\}")
+    wrong = [path for path, text in _strings(_translation("en"))
+             if sorted(placeholder.findall(text)) != sorted(placeholder.findall(nl.get(path, "")))]
+    assert wrong == []
+
+
 def test_services_yaml_keys_have_en_translations():
     keys = [
         match.group(1)
