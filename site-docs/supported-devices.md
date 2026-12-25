@@ -92,6 +92,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `EnergyFlowMonitor` / `EFM` | `sensor` | 🟡 Partial | Live production, grid and storage power, prices, CO2 factor and the live value of each top-level node. Day/month/year totals are not available. |
 | `EnergyManager` (Gen. 1) | `sensor`, `switch`, `binary_sensor`, `button` | ✅ Supported | Power input and one switch per load (permanent on/off), with its active state. |
 | `EnergyManager2` | `sensor`, `number`, `button` | 🟡 Partial | Grid, production and storage values, minimum charge and maximum storage power. The loads are listed in an attribute and can not be switched. |
+| `Fronius` (Energy Monitor) | `sensor`, `binary_sensor` | ✅ Supported | Production, consumption, grid and battery power and energy, earnings and online state. |
 
 ## Timers, central objects and other blocks
 

@@ -68,6 +68,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `EnergyFlowMonitor` / `EFM` | `controls/energy_flow_monitor.py` (specs) | partial | Production, grid and storage power (unit from `actualFormat`), import/export price, CO2 factor and one sensor per root node with an `actualEfmState` (`actual0`…), named after the node. Both type names are registered; the JSON type of a real block is not confirmed. Statistics (`getNodeValue`, `get`) not used |
 | `EnergyManager` (Gen. 1) | `controls/energy_manager.py` (specs) | implemented | Power (`currentPower`, read as kW; the spec gives no unit) and battery input. Per load: switch (`turnOn/{id}`, `turnOff/{id}`, on = `isPermanentOn`), active binary sensor, trigger button (`trigger/{id}`) when it has a `minOnTime` |
 | `EnergyManager2` | `controls/energy_manager2.py` (specs) | partial | Grid, production and storage power, storage SoC (when `HasSsoc`/`HasSpwr`), numbers `setMinSoc`/`setMaxSpwr` (sensors when the parameter is locked by logic), button `manage`. Loads only as an "active loads" sensor with the `loads` attribute: they are not in the structure, so the per-load commands (`{uuid}/activate`, ...) are missing |
+| `Fronius` (Energy Monitor) | `controls/fronius.py` (specs) | implemented | Production, consumption, grid and battery power, energy counters (day/month/year/total), battery SoC, earnings, prices, CO2 factor, data source, online. The spec lists no commands. `mode` (available sources) is not used: entities follow the states present |
 
 ## Security, audio, intercom
 
