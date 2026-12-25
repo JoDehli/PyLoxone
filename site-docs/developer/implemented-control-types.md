@@ -40,8 +40,8 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `InfoOnlyAnalog` | `controls/basic.py` → `sensor.py` | implemented | State `error` not used. The JSON sometimes uses the type name `analog` |
-| `InfoOnlyDigital` | `controls/basic.py` → `binary_sensor.py` | implemented | `text` / `image` / `color` not used. The JSON sometimes uses the type name `digital`. Reports `unknown` until the first event |
+| `InfoOnlyAnalog` | `controls/basic.py` → `sensor.py` | implemented | Follows the state `value` (falls back to `uuidAction`). State `error` not used. The JSON sometimes uses the type name `analog` |
+| `InfoOnlyDigital` | `controls/basic.py` → `binary_sensor.py` | implemented | Follows the state `active` (falls back to `uuidAction`). `text` / `image` / `color` not used. The JSON sometimes uses the type name `digital`. Reports `unknown` until the first event |
 | `InfoOnlyText` | `controls/basic.py` → `sensor.py` | implemented | `details.format` ignored; no 255-character cap |
 | `TextState` | `controls/basic.py` → `sensor.py` | implemented | Read-only. State capped at 255 characters, full text in the `text` attribute. `textAndIcon` is treated as plain text and not yet verified against a live event |
 | `Meter` | `controls/meters.py` → `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |

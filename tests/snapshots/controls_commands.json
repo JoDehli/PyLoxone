@@ -140,7 +140,7 @@
       "friendly_name": "Breaker 1",
       "platform": "loxone",
       "room": "Bedroom",
-      "state_uuid": "63746c3a-0112-9656-ffff-b657220313a4000018",
+      "state_uuid": "36333734-0113-9336-ffff-d303131322d3000019",
       "uuid": "63746c3a-0112-9656-ffff-b657220313a4000018"
     },
     "entity_id": "binary_sensor.bedroom_breaker_1",
@@ -167,7 +167,7 @@
       "friendly_name": "Main Door",
       "platform": "loxone",
       "room": "Hall",
-      "state_uuid": "63746c3a-0301-96d7-ffff-572617475726000098",
+      "state_uuid": "36333734-0302-9336-ffff-d303131322d3000099",
       "uuid": "63746c3a-0301-96d7-ffff-572617475726000098"
     },
     "entity_id": "binary_sensor.hall_main_door",
