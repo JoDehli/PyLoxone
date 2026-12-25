@@ -169,6 +169,16 @@ SENSOR_TYPES: tuple[LoxoneEntityDescription, ...] = (
     ),
 )
 
+# Loxone spellings of a unit -> the unit Home Assistant accepts for its
+# device class (the illuminance device class only takes "lx").
+UNIT_ALIASES: dict[str, str] = {"Lx": LIGHT_LUX, "LX": LIGHT_LUX, "lux": LIGHT_LUX, "Lux": LIGHT_LUX}
+
+
+def ha_unit(unit: str | None) -> str | None:
+    """The unit as Home Assistant spells it (``Lx`` -> ``lx``)."""
+    return UNIT_ALIASES.get(unit, unit) if unit else unit
+
+
 UNAMBIGUOUS_UNITS: frozenset[str] = frozenset(
     u
     for desc in SENSOR_TYPES
@@ -519,7 +529,7 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
         lox_format = (kwargs.get("details") or {}).get("format") or ""
         self._format = self._get_format(lox_format)
         self._attr_should_poll = False
-        self._attr_native_unit_of_measurement = clean_unit(lox_format) or None
+        self._attr_native_unit_of_measurement = ha_unit(clean_unit(lox_format)) or None
         self._parent_id = kwargs.get("parent_id")
 
         precision = self._parse_digits_after_decimal(lox_format)
