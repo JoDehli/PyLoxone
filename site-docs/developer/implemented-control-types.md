@@ -81,6 +81,7 @@ Central objects and other blocks registered in the `controls/` package.
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
 | `CentralLightController` | `controls/central.py` → `light` | partial | One light entity. On and off send `selectedcontrols/{ids}/on` and `.../reset` for all members; no entity without member ids. No states of its own: on if any member light controller is on (`activeMoods`; in the manual mode the circuits decide, as for the light controller itself). Attribute `members`. `setMoods` not implemented |
+| `Daytimer`, `IRCDaytimer`, `IRCV2Daytimer`, `PoolDaytimer` | `controls/daytimer.py` (specs, also as sub-control) | partial | Value (sensor for analog, binary sensor for digital), operating mode, override remaining, reset/needs activation; buttons `pulse` and `stopOverride`. The room/pool controller daytimers are sub-controls: own device (model = their type) below the parent, disabled by default. Editing entries (`set`), `startOverride`, `default` and the mode names (`modeList`) missing; the IRCV2Daytimer custom temperature entries are not decoded |
 
 ## Not implemented
 
