@@ -2499,6 +2499,39 @@
     "attributes": {
       "category": "Energy",
       "device_class": "energy",
+      "device_type": "Wallbox",
+      "friendly_name": "Wallbox Garage Energy",
+      "platform": "loxone",
+      "room": "Garden",
+      "state_class": "total_increasing",
+      "state_key": "total",
+      "unit_of_measurement": "kWh",
+      "uuid": "63746c3a-01f8-96d7-ffff-f57616c6c626f786761720001d0"
+    },
+    "entity_id": "sensor.garden_wallbox_garage_energy",
+    "state": "1.0"
+  },
+  {
+    "attributes": {
+      "category": "Energy",
+      "device_class": "power",
+      "device_type": "Wallbox",
+      "friendly_name": "Wallbox Garage Power",
+      "icon": "mdi:ev-station",
+      "platform": "loxone",
+      "room": "Garden",
+      "state_class": "measurement",
+      "state_key": "actual",
+      "unit_of_measurement": "W",
+      "uuid": "63746c3a-01f8-96d7-ffff-f57616c6c626f786761720001d0"
+    },
+    "entity_id": "sensor.garden_wallbox_garage_power",
+    "state": "1.0"
+  },
+  {
+    "attributes": {
+      "category": "Energy",
+      "device_class": "energy",
       "device_type": "Sensor analog_sensor",
       "friendly_name": "Energy Kitchenv2",
       "platform": "loxone",

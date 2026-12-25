@@ -102,7 +102,8 @@ If your control is missing or only partly supported, please open a [feature requ
 
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
-| `Wallbox2` (Wallbox Gen. 2) | `switch`, `select`, `number`, `binary_sensor` | ✅ Supported | Charging allow switch, charging mode, manual charging limit in kW, and connected / charging / load shedding / phase switching sensors. The kW range was verified on an 11 kW Wallbox Gen. 2 only. |
+| `Wallbox2` (Wallbox Gen. 2) | `switch`, `select`, `number`, `binary_sensor`, `sensor` | ✅ Supported | Charging allow switch, charging mode, mode after unplugging, manual charging limit in kW, and connected / charging / load shedding / phase switching / priority sensors. Charging power and energy, the current session (energy, with connect/start times, user and price as attributes), prices, why charging is limited and temporary limitations. A wallbox managed by a Wallbox Manager appears as a connected device of the manager. The kW range was verified on an 11 kW Wallbox Gen. 2 only. |
+| `Wallbox` | `sensor` | ✅ Supported | Charging power and energy. |
 | `LoadManager` (Load Manager) | `sensor`, `binary_sensor` | ✅ Supported | Read-only. Current (or average, in the peak modes), available, maximum and maximum technical power in kW, named after the configured mode like in the Loxone app, the number of locked loads (with their names as an attribute), maximum power exceeded, and per load: locked and active (loads with a status input). Undocumented states (available peak power, reduced analog loads) are disabled by default. |
 | `CarCharger` (Wallbox Gen. 1) | `sensor`, `binary_sensor`, `switch`, `select`, `number` | 🟡 Partial | Charging state, power and energy, start/stop, limit mode and limit. BMW Wallbox profiles are not supported. |
 | `EnergyFlowMonitor` / `EFM` | `sensor` | 🟡 Partial | Live production, grid and storage power, prices, CO2 factor and the live value of each top-level node. Day/month/year totals are not available. |
@@ -113,6 +114,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `PVProductionForecast` | `sensor`, `binary_sensor` | ✅ Supported | Predicted PV production for today, tomorrow and the day after. |
 | `SpotPriceOptimizer` | `binary_sensor`, `sensor`, `button` | ✅ Supported | Output state, current price, cycle times, start and cancel. |
 | `WallboxManager` | `sensor` | ✅ Supported | Used and assigned charging power, prices, and per group the assigned power and why charging is limited. |
+| `WallboxManager` | `sensor` | ✅ Supported | Used and assigned charging power, prices, and per group the assigned power and why charging is limited. Its wallboxes are listed (sensor **Wallboxes**) and shown as connected devices on the manager's device page. |
 
 ## Timers, central objects and other blocks
 
