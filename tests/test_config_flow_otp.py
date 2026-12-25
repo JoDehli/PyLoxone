@@ -7,6 +7,8 @@ when the Miniserver wants one, keep the token and drop the password.
 from __future__ import annotations
 
 import asyncio
+import json
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -18,6 +20,7 @@ from pyloxone_api.exceptions import (
     LoxoneConnectionClosedOk,
     LoxoneConnectionError,
     LoxoneOutOfServiceException,
+    LoxoneRemoteConnectDeniedError,
     LoxoneTwoStepError,
     LoxoneUnauthorisedError,
 )
@@ -419,3 +422,26 @@ class TestSetup:
         result = await _submit(hass, flow_id, {"otp": "123456"})
         assert result["step_id"] == "user"
         assert result["errors"] == {"base": "invalid_auth"}
+
+
+@pytest.mark.parametrize(
+    ("code", "key"),
+    [
+        (400, "remote_connect_invalid_serial"),
+        (403, "remote_connect_not_permitted"),
+        (405, "remote_connect_not_reporting"),
+        (409, "remote_connect_unsecure_password"),
+        (412, "remote_connect_port_closed"),
+        (418, "remote_connect_denied"),
+        (None, "remote_connect_denied"),
+    ],
+)
+def test_remote_connect_refusal_has_a_translated_reason(code, key):
+    FakeConnection.outcome = LoxoneRemoteConnectDeniedError("refused", code=code)
+    result = _confirm({"username": "new", "password": "pw"})
+    assert result["step_id"] == "reauth_confirm"
+    assert result["errors"] == {"base": key}
+    translations = Path(config_flow.__file__).parent / "translations"
+    for language in ("en", "de"):
+        texts = json.loads((translations / f"{language}.json").read_text("utf-8"))
+        assert texts["config"]["error"][key]

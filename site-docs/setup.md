@@ -26,7 +26,7 @@ Example:
 
 Change 123456789ABC to your miniserver Serial Number.
 
-For Loxone Remote Connect use `connect.loxonecloud.com/123456789ABC` as the Miniserver Ip. If Loxone refuses to give out the address, the integration stops connecting and shows Loxone's message as a repair issue. Connect over the local network or a VPN instead, then reload the integration.
+For Loxone Remote Connect use `connect.loxonecloud.com/123456789ABC` as the Miniserver Ip. If Loxone refuses to give out the address, the form shows the reason. An integration that is already set up stops connecting and shows Loxone's message as a repair issue. Connect over the local network or a VPN instead, then reload the integration.
 
 ### HTTPS hints
 The integration shows a repair issue when:

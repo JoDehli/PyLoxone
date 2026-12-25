@@ -30,6 +30,7 @@ from pyloxone_api.connection import LoxoneConnection
 from pyloxone_api.exceptions import (LoxoneConnectionClosedOk,
                                      LoxoneConnectionError, LoxoneException,
                                      LoxoneOutOfServiceException,
+                                     LoxoneRemoteConnectDeniedError,
                                      LoxoneTwoStepError,
                                      LoxoneUnauthorisedError)
 
@@ -201,6 +202,17 @@ _LOGIN_ERRORS = (
 )
 
 
+# Status of Loxone Remote Connect -> form error. The library's message is
+# English only, so each reason has its own translated text; the message is logged.
+_REMOTE_CONNECT_ERRORS = {
+    400: "remote_connect_invalid_serial",
+    403: "remote_connect_not_permitted",
+    405: "remote_connect_not_reporting",
+    409: "remote_connect_unsecure_password",
+    412: "remote_connect_port_closed",
+}
+
+
 def _login_error_key(err: BaseException) -> str:
     """Form error for a failed login, logged without credentials."""
     if isinstance(err, LoxoneTwoStepError):
@@ -212,6 +224,8 @@ def _login_error_key(err: BaseException) -> str:
     if isinstance(err, LoxoneUnauthorisedError):
         return "invalid_auth"
     _LOGGER.warning("Could not log in to the Miniserver: %s", err)
+    if isinstance(err, LoxoneRemoteConnectDeniedError):
+        return _REMOTE_CONNECT_ERRORS.get(err.code, "remote_connect_denied")
     return "cannot_connect"
 
 
