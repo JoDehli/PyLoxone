@@ -111,6 +111,7 @@ Central objects and other blocks registered in the `controls/` package.
 | `PulseAt` | `controls/pulse_at.py` (specs) | partial | Output active, start time (`HH:MM`), one-time pulse date, type; pulse duration number (`setPulseDuration`, a sensor when locked by logic); button `pulse`. `setTime`, `setOneTimePulse`, `setType` missing |
 | `Remote` (media controller) | `controls/remote.py` → `remote.py` | implemented | Modes from `modeList` as activities (`mode/{id}`), on (`on`), off (`reset`), state from `mode`. `remote.send_command` sends the key commands; keys with a release command (volume, program, D-pad) get press and release. `favoritePad` and `timeout` not used |
 | `Sequential` | `controls/sequential.py` (specs) → `select` | implemented | Active sequence (`activeSequence`), "Off" and the `sequences` from the details; `triggerSequence/{id}` |
+| `SteakThermo` (Touch & Grill) | `controls/steak_thermo.py` (specs) | partial | Yellow/green temperatures and targets, alarms, alarm text, timer, device state, battery, power source; switches for touch protection and display always on; numbers for display brightness and timer duration; buttons `quitAlarm`, `startTimer`, `stopTimer`, `setThisActive`. `setSensor` (target and name) and `setActive/{index}` missing |
 
 ## Not implemented
 
