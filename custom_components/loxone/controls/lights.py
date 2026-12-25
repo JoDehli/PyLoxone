@@ -37,6 +37,10 @@ def _light_controller(control: dict, ctx: SetupContext) -> list:
     dimmers = []
     color_pickers = []
 
+    # The controller may already carry names instead of uuids.
+    resolved = add_room_and_cat_to_value_values(ctx.loxconfig, light_controller)
+    parent_names = {key: resolved.get(key) or light_controller.get(key) for key in ("room", "cat")}
+
     if "subControls" in light_controller:
         for sub_control_uuid in light_controller["subControls"]:
             if "masterValue" in sub_control_uuid or "masterColor" in sub_control_uuid:
@@ -44,10 +48,19 @@ def _light_controller(control: dict, ctx: SetupContext) -> list:
             sub_control = light_controller["subControls"][sub_control_uuid]
             # Update for all entities
             sub_control = add_room_and_cat_to_value_values(ctx.loxconfig, sub_control)
+            # Circuits carry no room of their own: use the controller's.
+            for key, value in parent_names.items():
+                if not sub_control.get(key):
+                    sub_control[key] = value
             sub_control.update(
                 {
                     "lightcontroller_id": light_controller.get("uuidAction", None),
                     "lightcontroller_name": light_controller.get("name", None),
+                    "device_parent": {
+                        "uuidAction": light_controller.get("uuidAction", ""),
+                        "name": light_controller.get("name", ""),
+                        "type": light_controller.get("type", ""),
+                    },
                     "async_add_devices": ctx.async_add_entities,
                     "enabled_default": generate_subcontrols,
                 }

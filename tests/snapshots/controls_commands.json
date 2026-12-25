@@ -1230,9 +1230,10 @@
   {
     "attributes": {
       "brightness": 204.0,
+      "category": "Comfort",
       "color_mode": "hs",
       "color_temp_kelvin": null,
-      "friendly_name": "Living Light Controller Colour CT",
+      "friendly_name": "Living Light Controller-Colour CT",
       "hs_color": [
         120,
         50
@@ -1246,6 +1247,7 @@
         255,
         128
       ],
+      "room": "Parlour",
       "supported_color_modes": [
         "color_temp",
         "hs"
@@ -1337,9 +1339,10 @@
   {
     "attributes": {
       "brightness": 204,
+      "category": "Comfort",
       "color_mode": "color_temp",
       "color_temp_kelvin": 3000,
-      "friendly_name": "Living Light Controller Colour CT Full",
+      "friendly_name": "Living Light Controller-Colour CT Full",
       "hs_color": [
         27.825,
         56.895
@@ -1353,6 +1356,7 @@
         177,
         110
       ],
+      "room": "Parlour",
       "supported_color_modes": [
         "color_temp"
       ],
@@ -1425,9 +1429,10 @@
   {
     "attributes": {
       "brightness": 204.0,
+      "category": "Comfort",
       "color_mode": "hs",
       "color_temp_kelvin": null,
-      "friendly_name": "Living Light Controller Colour RGB",
+      "friendly_name": "Living Light Controller-Colour RGB",
       "hs_color": [
         120,
         50
@@ -1441,6 +1446,7 @@
         255,
         128
       ],
+      "room": "Parlour",
       "supported_color_modes": [
         "color_temp",
         "hs"
@@ -1532,12 +1538,14 @@
   {
     "attributes": {
       "brightness": 127.5,
+      "category": "Comfort",
       "color_mode": "brightness",
       "device_type": "LightControllerV2",
-      "friendly_name": "Living Light Controller LCV2 Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer",
       "icon": "mdi:brightness-6",
       "light_controller": "Living Light Controller",
       "platform": "loxone",
+      "room": "Parlour",
       "supported_color_modes": [
         "brightness"
       ],
@@ -1590,11 +1598,13 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
       "color_mode": "onoff",
       "device_type": "LightControllerV2",
-      "friendly_name": "Living Light Controller LCV2 Switch",
+      "friendly_name": "Living Light Controller-LCV2 Switch",
       "light_controller": "Living Light Controller",
       "platform": "loxone",
+      "room": "Parlour",
       "supported_color_modes": [
         "onoff"
       ],

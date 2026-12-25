@@ -6,7 +6,7 @@ from homeassistant.const import STATE_UNKNOWN
 
 from ..const import SENDDOMAIN
 from ..controls.base import ControlEntity
-from ..helpers import (get_or_create_device, hass_to_lox, lox2hass_mapped,
+from ..helpers import (get_or_create_device, light_circuit_device, hass_to_lox, lox2hass_mapped,
                        lox_to_hass)
 
 
@@ -41,9 +41,7 @@ class LoxoneDimmer(ControlEntity, LightEntity):
         if self._light_controller_id:
             self.type = "LightControllerV2"
             self._attr_entity_registry_enabled_default = control.get("enabled_default", True)
-            self._attr_device_info = get_or_create_device(
-                self._light_controller_id, self.name, self.type, self.room
-            )
+            self._attr_device_info = light_circuit_device(control, self.name, self.room)
         else:
             self.type = "Dimmer"
             self._attr_device_info = get_or_create_device(
@@ -138,9 +136,7 @@ class EIBDimmer(LoxoneDimmer):
         if self._light_controller_id:
             self.type = "LightControllerV2"
             self._attr_entity_registry_enabled_default = control.get("enabled_default", True)
-            self._attr_device_info = get_or_create_device(
-                self._light_controller_id, self.name, self.type, self.room
-            )
+            self._attr_device_info = light_circuit_device(control, self.name, self.room)
         else:
             self.type = "EIBDimmer"
             self._attr_device_info = get_or_create_device(

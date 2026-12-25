@@ -141,7 +141,9 @@ class ControlEntity(LoxoneEntity):
         sets them; the parent's entities fill in the same values).
         """
         super().add_to_platform_start(hass, platform, parallel_updates)
-        parent = self.control.get("parent") or {}
+        # ``device_parent``: a sub-control that keeps its own naming but whose
+        # device sits below the parent (the light circuits of a light controller).
+        parent = self.control.get("parent") or self.control.get("device_parent") or {}
         config_entry = getattr(platform, "config_entry", None)
         if not parent.get("uuidAction") or config_entry is None:
             return

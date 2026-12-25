@@ -105,6 +105,26 @@ def get_or_create_device(device_uuid, device_name, device_type, device_room, via
     return DeviceInfo(**device_registry[device_uuid])
 
 
+
+def light_circuit_device(control, device_name, device_room):
+    """Device info of a LightControllerV2 light circuit (structure file
+    "LightControllerV2", Subcontrols).
+
+    Each circuit gets its own device, model = the circuit's own type
+    (``Dimmer``, ``EIBDimmer``, ``Switch``, ``ColorPickerV2``), below the
+    light controller's device.
+    """
+    # The entity base class has already stored a plain device for this uuid;
+    # replace it, so the circuit's name, type and parent are kept.
+    device_registry.pop(control["uuidAction"], None)
+    return get_or_create_device(
+        control["uuidAction"],
+        device_name,
+        control.get("type") or "Light",
+        device_room,
+        via_device=control.get("lightcontroller_id"),
+    )
+
 def map_range(value, in_min, in_max, out_min, out_max):
     """Map value from [in_min, in_max] to [out_min, out_max].
 
