@@ -69,3 +69,38 @@ The overlap guard (`tests/test_controls_overlap.py`) and the package scan only s
     ```
 
     The duplicate-entity test fails if Home Assistant drops an entity because another one has the same unique ID.
+
+## Blocks that are just states and commands
+
+Many blocks only map states to values and commands to buttons, switches, numbers or selects. Describe them with specs instead of entity classes (`controls/spec.py`):
+
+```python
+from homeassistant.components.sensor import SensorDeviceClass
+from homeassistant.const import UnitOfTime
+
+from .spec import BinarySpec, ButtonSpec, SensorSpec, spec_controls
+
+CONTROLS = spec_controls(
+    ("Hourcounter",),
+    sensors=(
+        SensorSpec(key="total", state="total", name="Total",
+                   device_class=SensorDeviceClass.DURATION, unit=UnitOfTime.SECONDS),
+    ),
+    binary_sensors=(BinarySpec(key="overdue", state="overdue", name="Overdue"),),
+    buttons=(ButtonSpec(key="reset", command="reset", name="Reset"),),
+)
+```
+
+- A spec with a `state` creates its entity only when the control has that state. `when=lambda control: ...` adds a condition on the details.
+- `key=""` makes the main entity (unique ID `{uuidAction}`), any other key makes `{uuidAction}-{key}`.
+- The value helpers `number`, `flag`, `text`, `loxone_time` (seconds since 2009), `unix_time`, `json_value` and `mapped({...})` convert the raw values and return `None` for anything they cannot read.
+- `extra={Platform.X: factory}` adds a hand-written factory for entities that do not fit a spec.
+
+## Sub-controls
+
+A type that also appears as a sub-control of other blocks (for example a `Tracker` below an `Alarm`, or the daytimer of a room controller) sets `subcontrols=True` on its definition (`spec_controls(..., subcontrols=True)`). The registry then also builds it for every sub-control of that type, whatever the parent's type. The factory gets the sub-control with:
+
+- the parent's room and category when the sub-control has none,
+- a `parent` entry (`uuidAction`, `name`, `type`).
+
+`ControlEntity` gives such a sub-control its own device: model = the sub-control's own type, `via_device` = the parent's device, name = parent name + sub-control name. The entities carry `parent_uuid` and `parent_type` as attributes. The parent's own definition must not handle these sub-controls as well.
