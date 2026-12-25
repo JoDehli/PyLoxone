@@ -47,6 +47,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Meter` | `controls/meters.py` → `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |
 | `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | Commands `{value}`, `time/{value}`, `presence/{value}`, `deactivate/{value}` missing |
 | `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | implemented | Alarm state from `level`. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
+| `Hourcounter` | `controls/hourcounter.py` (specs) | implemented | Total, remaining, overdue since, interval (seconds), last activation (read as seconds since 2009, unverified), active, maintenance due. Buttons `reset`, `resetAll`. `stateUnit` (app display unit) not used |
 
 ## Climate and ventilation
 
