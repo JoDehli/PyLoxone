@@ -32,6 +32,7 @@ from . import (
     meters,
     radio,
     wallbox2,
+    wallbox_manager,
     window_monitor,
 )
 from .base import ControlDef, SetupContext, sub_control
@@ -63,6 +64,7 @@ MODULES: tuple[ModuleType, ...] = (
     meters,
     radio,
     wallbox2,
+    wallbox_manager,
     window_monitor,
 )
 
