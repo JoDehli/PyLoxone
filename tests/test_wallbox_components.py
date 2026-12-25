@@ -9,16 +9,12 @@ from homeassistant.helpers import device_registry as dr
 
 from custom_components.loxone import helpers
 from custom_components.loxone.const import DOMAIN
+from tests.device_info import field
 from tests.spec_helpers import build, make_control, push
 
 MANAGER = "wb000000-0000-0000-ffff000000000001"
 BOX = "wb000000-0000-0000-ffff000000000002"
 OTHER = "wb000000-0000-0000-ffff000000000003"
-
-def field(info, name):
-    """A DeviceInfo field (a dict or a dataclass, by Home Assistant version)."""
-    return info.get(name) if isinstance(info, dict) else getattr(info, name, None)
-
 
 WALLBOX_STATES = ["actual", "total", "connected", "enabled", "active", "loadshed", "phaseSwitching", "mode",
                   "limit", "modeUnplug", "session", "priority", "pricePerHour", "pricePerkWh", "limitedBy",
