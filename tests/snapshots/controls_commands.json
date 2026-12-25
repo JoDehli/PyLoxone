@@ -2283,6 +2283,23 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "IRCV2Daytimer",
+      "friendly_name": "Bedroom Controller Heating and Cooling",
+      "icon": "mdi:calendar-clock",
+      "mode": "Comfort temperature",
+      "parent_type": "IRoomControllerV2",
+      "parent_uuid": "63746c3a-0126-9647-ffff-f6f6d20436f6000038",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "value",
+      "uuid": "7375623a-0138-9647-ffff-f6f6d20436f6000056"
+    },
+    "entity_id": "sensor.bedroom_bedroom_controller_heating_and_cooling",
+    "state": "Comfort temperature"
+  },
+  {
+    "attributes": {
       "device_class": "enum",
       "friendly_name": "Bedroom Controller Override Reason",
       "options": [
