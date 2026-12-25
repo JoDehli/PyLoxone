@@ -42,6 +42,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `ValueSelector` | `number` | ✅ Supported | |
 | `TextInput` | `text`, `sensor` | ✅ Supported | |
 | `Radio` | `select` | ✅ Supported | A locked radio block rejects selections. |
+| `UpDownDigital`, `LeftRightDigital`, `UpDownAnalog`, `LeftRightAnalog` | `button` / `number` | ✅ Supported | Virtual up/down and left/right inputs: two pulse buttons (digital) or a number (analog). |
 
 ## Sensors
 

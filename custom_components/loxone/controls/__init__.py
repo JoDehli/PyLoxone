@@ -63,6 +63,7 @@ from . import (
     steak_thermo,
     touch_display_controller,
     tracker,
+    up_down_left_right,
     wallbox2,
     window_monitor,
 )
@@ -126,6 +127,7 @@ MODULES: tuple[ModuleType, ...] = (
     steak_thermo,
     touch_display_controller,
     tracker,
+    up_down_left_right,
     wallbox2,
     window_monitor,
 )

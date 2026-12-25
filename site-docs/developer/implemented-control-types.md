@@ -38,6 +38,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `ValueSelector` | `controls/basic.py` → `number.py` | implemented | States `increaseOnly`, `jLocked` not used |
 | `TextInput` | `controls/basic.py` → `sensor.py`, `text.py` | implemented | `jLocked` and limits not used |
 | `Radio` | `controls/radio.py` → `select.py` | implemented | `jLocked` is decoded and a locked block rejects selections. Commands `next` / `prev` missing |
+| `UpDownDigital`, `LeftRightDigital`, `UpDownAnalog`, `LeftRightAnalog` | `controls/up_down_left_right.py` (specs) | implemented | Digital: buttons `PulseUp` (up/right) and `PulseDown` (down/left); `UpOn`/`UpOff`/`DownOn`/`DownOff` not used. Analog: number (`{value}`, `min`/`max`/`step`/`format` from the details) and invalid-value binary sensor. `UpDownDigital` is in the test structure; the other three type names are inferred |
 
 ## Sensors
 
