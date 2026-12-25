@@ -112,6 +112,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `CentralAlarm`, `CentralAudioZone`, `CentralGate`, `CentralJalousie`, `CentralWindow` | `button` | 🟡 Partial | One button per central command (for example all blinds up), acting on all members. Central objects report no state. |
 | `Daytimer`, `IRCDaytimer`, `IRCV2Daytimer`, `PoolDaytimer` | `sensor` / `binary_sensor`, `button` | 🟡 Partial | The current schedule value and mode. The schedules inside room and pool controllers appear as their own device below that controller and are **disabled by default**. Schedules can not be edited. |
 | `Irrigation` | `binary_sensor`, `sensor`, `button`, `select` | 🟡 Partial | Running and rain state, precipitation, start/stop and the running zone. Zone durations can not be changed. |
+| `PulseAt` | `binary_sensor`, `sensor`, `number`, `button` | 🟡 Partial | Output state, start time, pulse duration and a manual pulse. The start time can not be changed. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).
