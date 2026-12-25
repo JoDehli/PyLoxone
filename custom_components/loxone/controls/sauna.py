@@ -97,7 +97,7 @@ CONTROLS = spec_controls(
         BinarySpec(key="drying", state="drying", name="Drying", icon="mdi:weather-windy"),
         BinarySpec(key="door", state="doorClosed", name="Door", device_class=BinarySensorDeviceClass.DOOR,
                    is_on=lambda v: None if flag(v) is None else not flag(v), when=_door),
-        BinarySpec(key="presence", state="presence", name="Presence", device_class=BinarySensorDeviceClass.OCCUPANCY),
+        BinarySpec(key="presence", state="presence", name="Presence", device_class=BinarySensorDeviceClass.PRESENCE),
         BinarySpec(key="error", state="error", name="Problem", device_class=BinarySensorDeviceClass.PROBLEM),
         BinarySpec(key="less-water", state="lessWater", name="Water low", device_class=BinarySensorDeviceClass.PROBLEM,
                    when=_vaporizer),
