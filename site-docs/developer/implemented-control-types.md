@@ -44,8 +44,8 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `InfoOnlyAnalog` | `controls/basic.py` → `sensor.py` | implemented | State `error` not used. The JSON sometimes uses the type name `analog` |
-| `InfoOnlyDigital` | `controls/basic.py` → `binary_sensor.py` | implemented | `text` / `image` / `color` not used. The JSON sometimes uses the type name `digital`. Reports `unknown` until the first event |
+| `InfoOnlyAnalog` | `controls/basic.py` → `sensor.py` | implemented | Device model `InfoOnlyAnalog`. State `error` not used. The JSON sometimes uses the type name `analog` |
+| `InfoOnlyDigital` | `controls/basic.py` → `binary_sensor.py` | implemented | Device model `InfoOnlyDigital`. `text` / `image` / `color` not used. The JSON sometimes uses the type name `digital`. Reports `unknown` until the first event |
 | `InfoOnlyText` | `controls/basic.py` → `sensor.py` | implemented | `details.format` ignored; no 255-character cap |
 | `TextState` | `controls/basic.py` → `sensor.py` | implemented | Read-only. State capped at 255 characters, full text in the `text` attribute. `textAndIcon` is treated as plain text and not yet verified against a live event |
 | `Meter` | `controls/meters.py` → `sensor.py` | implemented | Level (`storage`) is `energy_storage`/`volume_storage` with state class `measurement` (never `total_increasing`). With `storageMax` > 0 an extra sensor `storage / storageMax` in %: device class `battery` ("State of charge") for energy units, otherwise "Fill level". `totalDay` / `totalWeek` / …, `displayType`, `powerName` and the `reset` command missing |
@@ -57,6 +57,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `StatusMonitor` | `controls/status_monitor.py` (specs) | implemented | One sensor per configured status (`numState{n}`, `numDef`) named after the status; an inputs sensor with the status of each input (`inputStates`) in the `inputs` attribute. The spec lists no commands |
 | `Tracker` | `controls/tracker.py` (specs, also as sub-control) | implemented | Newest entry as state, all entries in the `entries` attribute. As a sub-control (Alarm, AlarmChain, Irrigation, MailBox, PowerUnit) it gets its own device (model `Tracker`) below the parent device |
 | `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | implemented | Alarm state from `level`. Device class from `availableAlarms`: smoke → `smoke`, water → `moisture`, temperature → `heat`, arc fault or several kinds → `safety`; `smoke` without the detail. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
+| `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | implemented | Device model `SmokeAlarm`. Alarm state from `level`. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
 
 ## Climate and ventilation
 

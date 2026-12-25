@@ -563,8 +563,10 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
             _uuid = self._parent_id
 
         self.type = "Sensor analog"
+        # The device model is the Loxone type (InfoOnlyAnalog) when the
+        # factory gives it; sub-sensors share their parent's device.
         self._attr_device_info = get_or_create_device(
-            _uuid, self.name, self.type, self.room
+            _uuid, self.name, kwargs.get("model") or self.type, self.room
         )
 
     def _parse_digits_after_decimal(self, format_string):
