@@ -86,10 +86,10 @@ def test_structure_without_modes_keeps_the_old_profiles():
     assert fan.entity.preset_modes == ["Low", "Medium", "High", "Auto", "Away"]
 
 
-def test_ventilation_presence_is_presence():
+def test_ventilation_presence_is_motion():
     control = _ventilation("ve000000-0000-0000-ffff000000000005")
     (presence,) = build_control_entities(Platform.BINARY_SENSOR, _structure(control))
-    assert presence.device_class == BinarySensorDeviceClass.PRESENCE
+    assert presence.device_class == BinarySensorDeviceClass.MOTION
 
 
 def test_ventilation_outdoor_temperature_follows_the_miniserver_unit():
@@ -104,9 +104,9 @@ def test_ventilation_outdoor_temperature_follows_the_miniserver_unit():
     assert fahrenheit.native_unit_of_measurement == "°F"
 
 
-def test_presence_detector_is_presence_with_its_own_model():
+def test_presence_detector_is_motion_with_its_own_model():
     control = {"name": "Hallway presence", "type": "PresenceDetector", "uuidAction": "pd000000-0000-0000-ffff000000000001",
                "room": "", "cat": "", "details": {}, "states": {"active": "s-active", "time": "s-time"}}
     (sensor,) = build_control_entities(Platform.BINARY_SENSOR, _structure(control))
-    assert sensor.device_class == BinarySensorDeviceClass.PRESENCE
+    assert sensor.device_class == BinarySensorDeviceClass.MOTION
     assert field(sensor.device_info, "model") == "PresenceDetector"

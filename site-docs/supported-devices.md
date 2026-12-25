@@ -52,14 +52,11 @@ If your control is missing or only partly supported, please open a [feature requ
 | `InfoOnlyText` | `sensor` | ✅ Supported | Also text memory flags once "Use" is ticked in Loxone Config. |
 | `TextState` | `sensor` | ✅ Supported | Read-only. State is limited to 255 characters; the full text is in the `text` attribute. |
 | `Meter` | `sensor` | ✅ Supported | A storage meter (home battery, tank) shows its level and, with a maximum set in Loxone Config, the state of charge or fill level in %. |
-| `PresenceDetector` | `binary_sensor` | ✅ Supported | Device class presence. |
 | `SmokeAlarm` | `binary_sensor` | ✅ Supported | Shown as smoke, moisture (water), heat or safety alarm, after what the block monitors. Read-only; mute and confirm commands are not available. |
 | `Hourcounter` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Maintenance counter: running time, time to maintenance, due flag and reset. |
 | `StatusMonitor` | `sensor` | ✅ Supported | Number of inputs per status, and the status of every input as an attribute. |
 | `Tracker` | `sensor` | ✅ Supported | The newest log entry; all entries are in the `entries` attribute. Trackers inside other blocks (for example the alarm) get their own device below that block. |
-| `Meter` | `sensor` | ✅ Supported | |
 | `PresenceDetector` | `binary_sensor` | ✅ Supported | Shown as motion (Detected / Clear). |
-| `SmokeAlarm` | `binary_sensor` | ✅ Supported | Read-only; mute and confirm commands are not available. |
 
 ## Climate and ventilation
 
