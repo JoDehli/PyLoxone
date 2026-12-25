@@ -86,10 +86,10 @@ def test_structure_without_modes_keeps_the_old_profiles():
     assert fan.entity.preset_modes == ["Low", "Medium", "High", "Auto", "Away"]
 
 
-def test_ventilation_presence_is_motion():
+def test_ventilation_presence_is_presence():
     control = _ventilation("ve000000-0000-0000-ffff000000000005")
     (presence,) = build_control_entities(Platform.BINARY_SENSOR, _structure(control))
-    assert presence.device_class == BinarySensorDeviceClass.MOTION
+    assert presence.device_class == BinarySensorDeviceClass.PRESENCE
 
 
 def test_ventilation_outdoor_temperature_follows_the_miniserver_unit():
