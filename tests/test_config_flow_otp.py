@@ -66,7 +66,8 @@ class FakeConnection:
         self.closed = False
         FakeConnection.instances.append(self)
 
-    async def open(self, session=None, connect_websocket=True):
+    async def open(self, session=None, connect_websocket=True, max_tries=5):
+        self.max_tries = max_tries
         self.session = session
         self.connect_websocket = connect_websocket
         if FakeConnection.outcome is not None:
@@ -184,6 +185,8 @@ class TestWithoutTwoStep:
         assert conn.session == "SESSION"
         # Bootstrap only, like the coordinator: the supervisor opens the socket.
         assert conn.connect_websocket is False
+        # A waiting user gets the error after one try, not after five.
+        assert conn.max_tries == 1
         assert conn.closed
 
     def test_stored_uuid_and_binding_reach_the_library(self):
@@ -200,7 +203,7 @@ class TestWithoutTwoStep:
         assert FakeConnection.instances == []
 
     def test_no_token_saved_is_an_error(self, monkeypatch):
-        async def open_without_token(self, session=None, connect_websocket=True):
+        async def open_without_token(self, session=None, **kwargs):
             return None
 
         monkeypatch.setattr(FakeConnection, "open", open_without_token)

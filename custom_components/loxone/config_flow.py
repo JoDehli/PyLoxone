@@ -443,7 +443,12 @@ class LoxoneFlowHandler(SchemaConfigFlowHandler, domain=DOMAIN):
         )
         try:
             # Bootstrap only, as the coordinator does: no websocket is kept.
-            await api.open(async_get_clientsession(self.hass), connect_websocket=False)
+            # One try: the user is waiting, five with pauses take over a minute.
+            await api.open(
+                async_get_clientsession(self.hass),
+                connect_websocket=False,
+                max_tries=1,
+            )
         finally:
             await api.close()
         if store.token is None or not store.token.get("token"):
