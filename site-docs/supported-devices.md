@@ -91,6 +91,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
 | `CentralLightController` | `light` | 🟡 Partial | One light that switches all member controllers, on if any of them is on. The attribute `members` lists the members and their state. |
+| `SteakThermo` (Touch & Grill) | `sensor`, `binary_sensor`, `switch`, `number`, `button` | 🟡 Partial | Grill temperatures and targets, alarms, timer and display settings. Sensor targets can not be changed from Home Assistant. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).
