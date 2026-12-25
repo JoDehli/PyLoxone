@@ -877,6 +877,50 @@
   },
   {
     "attributes": {
+      "category": "Energy",
+      "device_type": "EnergyManager2",
+      "friendly_name": "Energy Manager 2 Manage now",
+      "icon": "mdi:refresh",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01e8-96d7-ffff-f656e65726779320001b0"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "EnergyManager2",
+      "model_id": null,
+      "name": "Energy Manager 2",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01e8-96d7-ffff-f656e65726779320001b0",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.hall_energy_manager_2_manage_now",
+    "original_name": "Energy Manager 2 Manage now",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:refresh",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01e8-96d7-ffff-f656e65726779320001b0-manage"
+  },
+  {
+    "attributes": {
       "category": "Security",
       "device_type": "IntercomV2",
       "friendly_name": "Entrance Intercom Door Lock",
