@@ -42,3 +42,39 @@ async def test_commands():
     await selects[0].async_select_option("Automatic")
     assert switches.sent == ["charge/on", "charge/off"]
     assert selects.sent == ["limitMode/2"]
+
+
+BMW = make_control("CarCharger", UUID, [*STATES, "showLoadManagement", "profiles", "currentProfile"],
+                   details={"chargerType": 1, "limitAllowed": False}, name="BMW Wallbox")
+
+
+async def test_details_and_load_management():
+    sensors = build(Platform.SENSOR, BMW).by_key()
+    await push([sensors[""]], status=2)
+    assert sensors[""].extra_state_attributes["charger_type"] == "bmw"
+    assert sensors[""].extra_state_attributes["limit_allowed"] is False
+    binary = build(Platform.BINARY_SENSOR, BMW).by_key()
+    await push([binary["load-management"]], showLoadManagement=1)
+    assert binary["load-management"].is_on is True
+
+
+def test_automatic_needs_the_limit_input():
+    selects = build(Platform.SELECT, BMW).by_key()
+    assert selects["limit-mode"].options == ["Maximum", "Manual"]
+    assert build(Platform.SELECT, CONTROL).by_key()["limit-mode"].options == ["Maximum", "Manual", "Automatic"]
+
+
+async def test_bmw_profiles():
+    selects = build(Platform.SELECT, BMW)
+    profile = selects.by_key()["profile"]
+    assert profile.options == ["Profile 1", "Profile 2"]
+    await push([profile], profiles="Home|Work", currentProfile=1)
+    assert profile.options == ["Home", "Work"]
+    assert profile.current_option == "Work"
+    await profile.async_select_option("Home")
+    assert selects.sent == ["profile/0"]
+
+
+def test_no_profile_on_a_keba():
+    keba = make_control("CarCharger", UUID, [*STATES, "currentProfile"], details={"chargerType": 0})
+    assert "profile" not in build(Platform.SELECT, keba).by_key()
