@@ -9,7 +9,7 @@ import datetime
 import json
 import re
 
-from .const import DOMAIN, cfmt
+from .const import DOMAIN, cfmt, normalize_lox_format
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.const import UnitOfTemperature
 from homeassistant.util import dt as dt_util
@@ -250,6 +250,7 @@ def get_all(json_data, name):
 
 def clean_unit(lox_format):
     """Extract the unit string from a Loxone format specifier like '%.1f °C'."""
+    lox_format = normalize_lox_format(lox_format)
     search = re.search(cfmt, lox_format, flags=re.X)
     if search:
         unit = lox_format.replace(search.group(0).strip(), "").strip()

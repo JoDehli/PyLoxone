@@ -38,7 +38,8 @@ from .const import (ATTR_AREA_CREATE, ATTR_CODE, ATTR_DEVICE,
                     DEFAULT_DELAY_SCENE, DEFAULT_IRC_OVERRIDE_HOURS,
                     DEFAULT_IRC_SETPOINT_MODE, DEFAULT_PORT, DEFAULT_VERIFY_SSL,
                     DOMAIN, EVENT, LOXONE_PLATFORMS,
-                    SECUREDSENDDOMAIN, SENDDOMAIN, SERVICE_REFRESH_TOKEN, cfmt)
+                    SECUREDSENDDOMAIN, SENDDOMAIN, SERVICE_REFRESH_TOKEN, cfmt,
+                    normalize_lox_format)
 from .coordinator import (LoxoneCoordinator, clear_stored_token,
                           is_user_blocked, is_user_disabled,
                           user_block_retry_delay)
@@ -1295,6 +1296,7 @@ class LoxoneEntity(Entity):
 
     @staticmethod
     def _clean_unit(lox_format):
+        lox_format = normalize_lox_format(lox_format)
         search = re.search(cfmt, lox_format, flags=re.X)
         if search:
             unit = lox_format.replace(search.group(0).strip(), "").strip()
@@ -1306,6 +1308,7 @@ class LoxoneEntity(Entity):
 
     @staticmethod
     def _get_format(lox_format):
+        lox_format = normalize_lox_format(lox_format)
         search = re.search(cfmt, lox_format, flags=re.X)
         if search:
             return search.group(0).strip()

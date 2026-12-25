@@ -6,6 +6,7 @@ https://github.com/JoDehli/PyLoxone
 """
 
 # Loxone constants
+import re
 from typing import Final
 
 from homeassistant.const import Platform
@@ -118,4 +119,17 @@ cfmt description
 %%) 
 """
 
+
 cfmt = r"(%(?:(?:[-+0 #]{0,5})(?:\d+|\*)?(?:\.(?:\d+|\*))?(?:h|l|ll|w|I|I32|I64)?[cCdiouxXeEfgGaAnpsSZ])|%%)"
+
+
+# The structure file's own example formats are "%.3 kW" / "%.3 kWh"
+# (Meter): a precision without a conversion letter. Read them as "%.3f".
+_PRECISION_WITHOUT_TYPE = re.compile(r"%(\d*\.\d+)(?=\s|$)")
+
+
+def normalize_lox_format(lox_format):
+    """``%.3 kW`` -> ``%.3f kW``; any other format is returned unchanged."""
+    if not lox_format:
+        return lox_format
+    return _PRECISION_WITHOUT_TYPE.sub(r"%\1f", lox_format)
