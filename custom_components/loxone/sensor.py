@@ -44,6 +44,9 @@ NEW_SENSOR = "sensors"
 
 _LOGGER = logging.getLogger(__name__)
 
+# Translation key of the repair issues created from message center entries.
+MESSAGE_CENTER_ISSUE_KEY = "loxone_device_status"
+
 DEFAULT_NAME = "Loxone Sensor"
 
 PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend(
@@ -873,7 +876,15 @@ class LoxoneMessageCenterSensor(LoxoneEntity, SensorEntity):
         self._attr_native_value = max_severity
         self.schedule_update_ha_state()
 
-        cleared = set(id for domain, id in ir.async_get(self.hass).issues if domain == "loxone" and id not in issue_ids)
+        # Only issues of the message center: the integration's own repair issues
+        # (see issues.py) are not in the entry list and must stay.
+        cleared = {
+            id
+            for (domain, id), issue in ir.async_get(self.hass).issues.items()
+            if domain == DOMAIN
+            and issue.translation_key == MESSAGE_CENTER_ISSUE_KEY
+            and id not in issue_ids
+        }
         for id in cleared:
             _LOGGER.warning(f"issue registry has id {id} which is no longer an issue and was never deleted removing")
             ir.async_delete_issue(
@@ -941,7 +952,7 @@ class LoxoneMessageCenterSensor(LoxoneEntity, SensorEntity):
             is_fixable=False,
             is_persistent=True,
             severity=issue_severity,
-            translation_key="loxone_device_status",
+            translation_key=MESSAGE_CENTER_ISSUE_KEY,
             translation_placeholders=translation_placeholders,
             learn_more_url=help_link,
             data=data,
