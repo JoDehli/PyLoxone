@@ -70,7 +70,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `AudioZoneV2` | `media_player` | 🟡 Partial | Play, pause, next, previous and volume. Text-to-speech, favorites and presence are missing. |
 | `Intercom` | `switch` | 🟡 Partial | Sub-controls appear as switches; the doorbell is not visible. |
 | `IntercomV2` (Gen 2) | `binary_sensor`, `switch`, `button`, `sensor`, `text` | 🟡 Partial | Experimental. Ringing, bell mute, dismiss, outputs, voice replies and diagnostics. No camera or two-way audio yet. Secured Intercoms and outputs get no entities. Output buttons are untested on hardware. See [Intercom Gen 2](intercom-gen2.md). |
-| `AudioZone` (V1, Music Server) | `media_player` | 🟡 Partial | Playback, volume, shuffle, repeat, seek and the zone favourites as sources. No cover art. |
+| `AudioZone` (V1, Music Server) | `media_player`, `sensor`, `binary_sensor`, `switch`, `number`, `button` | 🟡 Partial | Playback, volume, shuffle, repeat, seek and the zone favourites as sources. On the zone's device: AirPlay and Spotify Connect switches; default, alarm, bell, buzzer, TTS and group volume; the Music Server and client state, maximum volume and equalizer settings; buttons to wake the Music Server or send it to standby. No cover art. |
 
 ## Other
 
