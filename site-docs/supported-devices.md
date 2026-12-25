@@ -101,6 +101,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `EnergyManager` (Gen. 1) | `sensor`, `switch`, `binary_sensor`, `button` | ✅ Supported | Power input and one switch per load (permanent on/off), with its active state. |
 | `EnergyManager2` | `sensor`, `number`, `button` | 🟡 Partial | Grid, production and storage values, minimum charge and maximum storage power. The loads are listed in an attribute and can not be switched. |
 | `Fronius` (Energy Monitor) | `sensor`, `binary_sensor` | ✅ Supported | Production, consumption, grid and battery power and energy, earnings and online state. |
+| `PowerUnit` (Power Supply & Backup) | `sensor`, `binary_sensor` | ✅ Supported | Output power per fuse, battery, backup mode and fault flags. |
 
 ## Timers, central objects and other blocks
 
