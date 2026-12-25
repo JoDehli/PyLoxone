@@ -66,30 +66,26 @@ If your control is missing or only partly supported, please open a [feature requ
 | `IRoomController` | `climate` | 🟡 Partial | Timer commands are missing. |
 | `AcControl` | `climate` | 🟡 Partial | |
 | `ClimateController`, `ClimateControllerUS` | `sensor` | 🟡 Partial | Only the heating/cooling demand is exposed. |
-| `Ventilation` | `fan` | 🟡 Partial | Speed and the modes of the block as presets (plus Automatic), plus presence, humidity, air-quality and outdoor-temperature sensors. |
+| `Ventilation` | `fan`, `sensor`, `binary_sensor`, `number`, `button` | 🟡 Partial | Speed and the modes of the block as presets (plus Automatic), plus presence, humidity, air-quality, indoor, outdoor and target temperature, speed, ventilation reason and temperature support sensors; the speed limits with and without presence as numbers (as sensors when they are connected to logic in Loxone Config); a button to acknowledge the filter change. |
 | `Heatmixer` | `sensor` | ✅ Supported | Mixing valve: actual and target temperature. |
 | `PoolController` | `sensor`, `binary_sensor`, `switch`, `select`, `number`, `button` | 🟡 Partial | Water temperature and level, modes, cycles, valve, pump, eco, cover and cycle times. Starting a cycle with custom times and the child lock are not available. |
 | `Sauna` / `SaunaVapor` | `switch`, `sensor`, `binary_sensor`, `number`, `select`, `button` | ✅ Supported | Sauna on/off, fan, temperatures, humidity and mode (with evaporator), timer and the next-phase button. |
 | `SolarPumpController` | `sensor`, `binary_sensor` | ✅ Supported | Thermal solar: collector and buffer temperatures and states. |
-| `Ventilation` | `fan`, `sensor`, `binary_sensor`, `number`, `button` | 🟡 Partial | Speed and presets, plus presence, humidity, air-quality, indoor, outdoor and target temperature, speed, ventilation reason and temperature support sensors; the speed limits with and without presence as numbers (as sensors when they are connected to logic in Loxone Config); a button to acknowledge the filter change. |
 
 ## Security, audio and intercom
 
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
 | `Alarm` | `alarm_control_panel` | ✅ Supported | Arm night works like arm home, arm vacation like arm away; the state then shows as armed home or armed away (see [Known limitations](known-limitations.md)). |
-| `AudioZoneV2` | `media_player` | 🟡 Partial | Play, pause, next, previous and volume. Text-to-speech, favorites and presence are missing. |
-| `Intercom` | `switch` | 🟡 Partial | Sub-controls appear as switches, each its own device below the Intercom; the doorbell is not visible. |
 | `AudioZoneV2` | `media_player`, `sensor`, `binary_sensor`, `switch`, `button` | 🟡 Partial | Play, pause, next, previous and volume. On the zone's device: the Audioserver and client state, the default, alarm, bell, buzzer, TTS and maximum volume (read-only), power and the reset input, a Bluetooth switch, and buttons to reset the Bluetooth pairings and to switch presence on or off (when the block uses presence). Text-to-speech and favorites are missing. |
-| `Intercom` | `switch` | 🟡 Partial | Sub-controls appear as switches; the doorbell is not visible. |
+| `Intercom` | `switch` | 🟡 Partial | Sub-controls appear as switches, each its own device below the Intercom; the doorbell is not visible. |
 | `IntercomV2` (Gen 2) | `binary_sensor`, `switch`, `button`, `sensor`, `text` | 🟡 Partial | Experimental. Ringing, bell mute, dismiss, outputs, voice replies and diagnostics. No camera or two-way audio yet. Secured Intercoms and outputs get no entities. Output buttons are untested on hardware. See [Intercom Gen 2](intercom-gen2.md). |
 | `AalEmergency` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Emergency button: status, alarm, trigger, quit and re-enable. |
 | `AalSmartAlarm` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Alarm level and cause, confirm, test alarm and re-enable. |
 | `AlarmChain` | `binary_sensor`, `sensor`, `button` | ✅ Supported | Alarm sequence: alarm state, texts, next escalation and acknowledge. |
-| `AudioZone` (V1, Music Server) | `media_player` | 🟡 Partial | Playback, volume, shuffle, repeat, seek and the zone favourites as sources. No cover art. |
+| `AudioZone` (V1, Music Server) | `media_player`, `sensor`, `binary_sensor`, `switch`, `number`, `button` | 🟡 Partial | Playback, volume, shuffle, repeat, seek and the zone favourites as sources. On the zone's device: AirPlay and Spotify Connect switches; default, alarm, bell, buzzer, TTS and group volume; the Music Server and client state, maximum volume and equalizer settings; buttons to wake the Music Server or send it to standby. No cover art. |
 | `MailBox` (parcel safe) | `binary_sensor`, `sensor`, `button` | ✅ Supported | Parcel and mail received, confirm buttons and re-enabling notifications. |
 | `NfcCodeTouch` | `sensor`, `binary_sensor`, `button` | 🟡 Partial | Last access, online state and one button per access output (not for blocks protected by the visualisation password). Codes can not be managed. |
-| `AudioZone` (V1, Music Server) | `media_player`, `sensor`, `binary_sensor`, `switch`, `number`, `button` | 🟡 Partial | Playback, volume, shuffle, repeat, seek and the zone favourites as sources. On the zone's device: AirPlay and Spotify Connect switches; default, alarm, bell, buzzer, TTS and group volume; the Music Server and client state, maximum volume and equalizer settings; buttons to wake the Music Server or send it to standby. No cover art. |
 
 ## Other
 
