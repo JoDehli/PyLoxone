@@ -40,6 +40,14 @@ data:
 response_variable: note
 ```
 
+## Operating mode calendar
+
+The calendar **Operating mode schedule** on the Miniserver device shows the operating mode schedule of the Miniserver: an all-day event on each day an entry switches an operating mode (holiday, vacation, ...) on. The title is the name of the entry, with the operating mode in brackets; the description names the operating mode. The calendar is read-only and is read again every hour and after a reconnect.
+
+The Miniserver gives the schedule to users with administrative rights only. For another user the calendar stays unavailable, a warning is logged once, and the Miniserver is asked again once a day.
+
+Entries of the kind "yearly timespan" have four numbers, which the Loxone document names `<startYear>/<startMonth>/<endYear>/<endMonth>`. A timespan that repeats every year has no year, so the calendar reads them as start month and day, end month and day. This is not checked against a real Miniserver yet.
+
 ## Moving a blind or window step by step
 
 The action `loxone.step_cover` works like the "up" and "down" buttons in Loxone. It exists for Jalousie and Window covers; a Gate is rejected with an error.

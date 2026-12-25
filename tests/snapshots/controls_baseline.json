@@ -926,6 +926,45 @@
   },
   {
     "attributes": {
+      "friendly_name": "PyLoxone Test Miniserver Operating mode schedule",
+      "icon": "mdi:calendar-clock"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Miniserver (Gen 2)",
+      "model_id": null,
+      "name": "PyLoxone Test Miniserver",
+      "suggested_area": null,
+      "sw_version": "7.1.0.28",
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "calendar",
+    "entity_id": "calendar.pyloxone_test_miniserver_operating_mode_schedule",
+    "original_name": "Operating mode schedule",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:calendar-clock",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "TEST-SERIAL-0001-operating-mode-schedule"
+  },
+  {
+    "attributes": {
       "active_mode": null,
       "active_state": "ActiveState(mode=<ActiveMode.OFF: 4>, value=0)",
       "category": "Comfort",
