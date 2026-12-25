@@ -91,6 +91,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
 | `CentralLightController` | `light` | 🟡 Partial | One light that switches all member controllers, on if any of them is on. The attribute `members` lists the members and their state. |
+| `Irrigation` | `binary_sensor`, `sensor`, `button`, `select` | 🟡 Partial | Running and rain state, precipitation, start/stop and the running zone. Zone durations can not be changed. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).

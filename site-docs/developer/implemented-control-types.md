@@ -81,6 +81,7 @@ Central objects and other blocks registered in the `controls/` package.
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
 | `CentralLightController` | `controls/central.py` → `light` | partial | One light entity. On and off send `selectedcontrols/{ids}/on` and `.../reset` for all members; no entity without member ids. No states of its own: on if any member light controller is on (`activeMoods`; in the manual mode the circuits decide, as for the light controller itself). Attribute `members`. `setMoods` not implemented |
+| `Irrigation` | `controls/irrigation.py` (specs) | partial | Running, rain, expected/maximum precipitation, rain time; buttons `start`, `startForce`, `stop`; zone select (`select/{n}`, names from the `zones` state). Zone durations (`setDuration`, `setDurations`) not exposed. The Tracker sub-control is built by `controls/tracker.py` |
 
 ## Not implemented
 
