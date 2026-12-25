@@ -47,7 +47,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Meter` | `controls/meters.py` → `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |
 | `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | Commands `{value}`, `time/{value}`, `presence/{value}`, `deactivate/{value}` missing |
 | `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | implemented | Alarm state from `level`. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
-| `Tracker` | `controls/tracker.py` (specs, also as sub-control) | implemented | Newest entry as state, all entries in the `entries` attribute. As a sub-control (Alarm, AlarmChain, Irrigation, MailBox, PowerUnit) it gets its own device (model `Tracker`) below the parent device |
+| `Tracker` | `controls/tracker.py` (specs, also as sub-control) | implemented | Newest entry as state, all entries in the `entries` attribute. As a sub-control (Alarm, AlarmChain, Irrigation, MailBox, PowerUnit, Wallbox2) it gets its own device (model `Tracker`) below the parent device. Wallbox2 history entries are JSON sessions: state `<energy> kWh, <connect time>`, attributes `sessions` (connect/disconnect/start as ISO text, price -1337 = None) and `total_energy` |
 
 ## Climate and ventilation
 
