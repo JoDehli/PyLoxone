@@ -44,7 +44,7 @@ from homeassistant.components.sensor import SensorEntity
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.const import EntityCategory, Platform
 
-from ..helpers import LOXONE_EPOCH, clean_unit
+from ..helpers import LOXONE_EPOCH, clean_unit, temperature_unit_from_format
 from .base import ControlDef, ControlEntity, SetupContext
 
 # --- Value helpers ------------------------------------------------------------
@@ -139,6 +139,16 @@ def unit_from_format(*keys: str) -> Callable[[dict], str | None]:
         return None
 
     return unit
+
+
+def temperature_unit(loxconfig: dict | None, format_str: str | None = None) -> str:
+    """Unit of a temperature: from its format, else the Miniserver's ``tempUnit``.
+
+    Blocks such as the sauna or the pool controller have no format for their
+    temperatures; they use the unit set on the Miniserver (msInfo.tempUnit).
+    """
+    ms_unit = ((loxconfig or {}).get("msInfo") or {}).get("tempUnit")
+    return temperature_unit_from_format(format_str, ms_unit)
 
 
 # --- Specs ----------------------------------------------------------------------

@@ -25,6 +25,7 @@ from custom_components.loxone.controls.spec import (
     loxone_time,
     mapped,
     spec_controls,
+    temperature_unit,
     unit_from_format,
 )
 
@@ -217,3 +218,10 @@ def test_value_helpers():
 def test_unknown_spec_group_is_refused():
     with pytest.raises(TypeError):
         spec_controls(("X",), lights=())
+
+
+def test_temperature_unit():
+    assert temperature_unit({"msInfo": {"tempUnit": 1}}) == "°F"
+    assert temperature_unit({"msInfo": {"tempUnit": 0}}) == "°C"
+    assert temperature_unit({}, "%.1f°F") == "°F"
+    assert temperature_unit(None) == "°C"
