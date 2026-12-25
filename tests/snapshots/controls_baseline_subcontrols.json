@@ -1953,6 +1953,136 @@
   {
     "attributes": {
       "category": "Comfort",
+      "device_class": "power",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 2 limit",
+      "icon": "mdi:speedometer",
+      "max": 11.0,
+      "min": 1.4,
+      "mode": {
+        "id": 2,
+        "setByLogic": false
+      },
+      "mode_id": 2,
+      "mode_name": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": false,
+      "step": 0.1,
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Wallbox2",
+      "model_id": null,
+      "name": "Wallbox",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.parlour_wallbox_mode_2_limit",
+    "original_name": "Wallbox Mode 2 limit",
+    "registry": {
+      "capabilities": {
+        "max": 11.0,
+        "min": 1.4,
+        "mode": {
+          "id": 2,
+          "setByLogic": false
+        },
+        "step": 0.1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": "mdi:speedometer",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kW"
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-mode-2-limit"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "power",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 3 limit",
+      "icon": "mdi:speedometer",
+      "max": 11.0,
+      "min": 1.4,
+      "mode": {
+        "id": 3,
+        "name": "Eco",
+        "setByLogic": false
+      },
+      "mode_id": 3,
+      "mode_name": "Eco",
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": false,
+      "step": 0.1,
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Wallbox2",
+      "model_id": null,
+      "name": "Wallbox",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.parlour_wallbox_mode_3_limit",
+    "original_name": "Wallbox Mode 3 limit",
+    "registry": {
+      "capabilities": {
+        "max": 11.0,
+        "min": 1.4,
+        "mode": {
+          "id": 3,
+          "name": "Eco",
+          "setByLogic": false
+        },
+        "step": 0.1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": "mdi:speedometer",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kW"
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-mode-3-limit"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "device_type": "Slider",
       "friendly_name": "Brightness Slider",
       "max": 100.0,
@@ -3416,6 +3546,7 @@
   {
     "attributes": {
       "category": "Comfort",
+      "connected_inputs": null,
       "device_type": "Wallbox2",
       "friendly_name": "Wallbox Charging allowed",
       "platform": "loxone",
@@ -3612,6 +3743,194 @@
     },
     "state": "unavailable",
     "unique_id": "7375623a-0167-9696-ffff-0496e7465726000103"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 1 name",
+      "icon": "mdi:rename",
+      "max": 64,
+      "min": 0,
+      "mode": {
+        "id": 1,
+        "setByLogic": true
+      },
+      "mode_id": 1,
+      "mode_name": null,
+      "pattern": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": true,
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Wallbox2",
+      "model_id": null,
+      "name": "Wallbox",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "text",
+    "entity_id": "text.parlour_wallbox_mode_1_name",
+    "original_name": "Wallbox Mode 1 name",
+    "registry": {
+      "capabilities": {
+        "max": 64,
+        "min": 0,
+        "mode": {
+          "id": 1,
+          "setByLogic": true
+        },
+        "pattern": null
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:rename",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-mode-1-name"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 2 name",
+      "icon": "mdi:rename",
+      "max": 64,
+      "min": 0,
+      "mode": {
+        "id": 2,
+        "setByLogic": false
+      },
+      "mode_id": 2,
+      "mode_name": null,
+      "pattern": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": false,
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Wallbox2",
+      "model_id": null,
+      "name": "Wallbox",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "text",
+    "entity_id": "text.parlour_wallbox_mode_2_name",
+    "original_name": "Wallbox Mode 2 name",
+    "registry": {
+      "capabilities": {
+        "max": 64,
+        "min": 0,
+        "mode": {
+          "id": 2,
+          "setByLogic": false
+        },
+        "pattern": null
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:rename",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-mode-2-name"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 3 name",
+      "icon": "mdi:rename",
+      "max": 64,
+      "min": 0,
+      "mode": {
+        "id": 3,
+        "name": "Eco",
+        "setByLogic": false
+      },
+      "mode_id": 3,
+      "mode_name": "Eco",
+      "pattern": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": false,
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Wallbox2",
+      "model_id": null,
+      "name": "Wallbox",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "text",
+    "entity_id": "text.parlour_wallbox_mode_3_name",
+    "original_name": "Wallbox Mode 3 name",
+    "registry": {
+      "capabilities": {
+        "max": 64,
+        "min": 0,
+        "mode": {
+          "id": 3,
+          "name": "Eco",
+          "setByLogic": false
+        },
+        "pattern": null
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:rename",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "Eco",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-mode-3-name"
   },
   {
     "attributes": {
