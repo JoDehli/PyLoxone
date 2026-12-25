@@ -81,6 +81,7 @@ Central objects and other blocks registered in the `controls/` package.
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
 | `CentralLightController` | `controls/central.py` → `light` | partial | One light entity. On and off send `selectedcontrols/{ids}/on` and `.../reset` for all members; no entity without member ids. No states of its own: on if any member light controller is on (`activeMoods`; in the manual mode the circuits decide, as for the light controller itself). Attribute `members`. `setMoods` not implemented |
+| `WallDisplayController` (Wall Display 10) | `controls/wall_display_controller.py` (specs) | partial | Switches for do not disturb, night, eco, inputs disabled, light mode, header style, adaptive brightness, ambient mode, screensaver; numbers for brightness, screensaver brightness, speaker/alarm/bell volume and ambient reactivation; button `navigateToEntryPoint`; background image sensor. Without `deviceUUID` no controls (commands are rejected); inputs/parameters driven by logic get no control. `navigateTo`, `setBackgroundImage`, `setQuickAccessControls` missing |
 
 ## Not implemented
 
