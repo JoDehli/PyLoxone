@@ -45,7 +45,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `InfoOnlyText` | `controls/basic.py` → `sensor.py` | implemented | `details.format` ignored; no 255-character cap |
 | `TextState` | `controls/basic.py` → `sensor.py` | implemented | Read-only. State capped at 255 characters, full text in the `text` attribute. `textAndIcon` is treated as plain text and not yet verified against a live event |
 | `Meter` | `controls/meters.py` → `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |
-| `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | Commands `{value}`, `time/{value}`, `presence/{value}`, `deactivate/{value}` missing |
+| `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | Device class `occupancy` (a room is occupied; `presence` would mean home/away), device model `PresenceDetector`. `locked`, `infoText`, `activeSince` and `time` unused; commands `{value}`, `time/{value}`, `presence/{value}`, `deactivate/{value}` missing |
 | `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | implemented | Alarm state from `level`. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
 
 ## Climate and ventilation
@@ -56,7 +56,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `IRoomController` | `controls/hvac.py` → `climate.py` | partial | Timer commands, `stop` / `error` / `manualMode` missing; undocumented valve/prepare states to verify |
 | `AcControl` | `controls/hvac.py` → `climate.py` | partial | Direct state access, `minTemp` / `maxTemp` ignored, stray `setMode` on power-off; no real instance tested |
 | `ClimateController`, `ClimateControllerUS` | `controls/hvac.py` → `sensor.py` | partial | Only the request/demand relay. The mode numbering differs between the two types |
-| `Ventilation` | `controls/fans.py` → `fan.py` | partial | Speed and presets on the fan platform, plus presence (binary sensor) and humidity, air-quality and outdoor-temperature (sensors) as sub-entities, which older versions created on the fan platform. `setMode/2..6` is undocumented and the preset ids are hardcoded |
+| `Ventilation` | `controls/fans.py` → `fan.py` | partial | Speed and presets on the fan platform, plus presence (binary sensor) and humidity, air-quality and outdoor-temperature (sensors) as sub-entities, which older versions created on the fan platform. Device model and `device_type` `Ventilation`; the presence input is `occupancy`; the outdoor temperature in the Miniserver's unit (`msInfo.tempUnit`). Presets are the modes of `details.modes` plus "Automatic" (`activeTimerProfile` -2, sent as `setTimer/0`); a mode or speed is a manual timer `setTimer/3600/{speed}/{modeId}/-1`, off is speed 0. Without `details.modes` (older structures) the old hardcoded profiles and `setMode/2..6`, which is not in the structure file, are kept. `temperatureIndoor`, `ventReason`, `controlInfo`, the presence/absence limits, timer profiles and `ackFilterChange` unused |
 
 ## Energy
 

@@ -26,7 +26,7 @@ def _info_only_digital(control: dict, ctx: SetupContext) -> list:
 def _presence(control: dict, ctx: SetupContext) -> list:
     from ..binary_sensor import LoxoneDigitalSensor
 
-    return [LoxoneDigitalSensor({**control, "type": "presence"})]
+    return [LoxoneDigitalSensor({**control, "type": "presence", "model": control.get("type")})]
 
 
 def _smoke(control: dict, ctx: SetupContext) -> list:

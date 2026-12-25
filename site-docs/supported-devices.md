@@ -49,7 +49,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `InfoOnlyText` | `sensor` | ✅ Supported | Also text memory flags once "Use" is ticked in Loxone Config. |
 | `TextState` | `sensor` | ✅ Supported | Read-only. State is limited to 255 characters; the full text is in the `text` attribute. |
 | `Meter` | `sensor` | ✅ Supported | |
-| `PresenceDetector` | `binary_sensor` | ✅ Supported | |
+| `PresenceDetector` | `binary_sensor` | ✅ Supported | Shown as occupancy (Detected / Clear). |
 | `SmokeAlarm` | `binary_sensor` | ✅ Supported | Read-only; mute and confirm commands are not available. |
 
 ## Climate and ventilation
@@ -60,7 +60,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `IRoomController` | `climate` | 🟡 Partial | Timer commands are missing. |
 | `AcControl` | `climate` | 🟡 Partial | |
 | `ClimateController`, `ClimateControllerUS` | `sensor` | 🟡 Partial | Only the heating/cooling demand is exposed. |
-| `Ventilation` | `fan` | 🟡 Partial | Speed and presets, plus presence, humidity, air-quality and outdoor-temperature sensors. |
+| `Ventilation` | `fan` | 🟡 Partial | Speed and the modes of the block as presets (plus Automatic), plus occupancy, humidity, air-quality and outdoor-temperature sensors. |
 
 ## Security, audio and intercom
 
