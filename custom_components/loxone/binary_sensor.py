@@ -26,9 +26,9 @@ NEW_SENSOR = "binairy_sensors"
 DEFAULT_NAME = "Loxone Binary Sensor"
 
 LOXONE_DEVICE_CLASS_MAP: dict[str, BinarySensorDeviceClass] = {
-    # A Loxone presence detector (and the presence input of a Ventilation):
-    # "motion" shows Detected / Clear; "presence" would show Home / Away.
-    "presence": BinarySensorDeviceClass.MOTION,
+    # Presence inputs (Ventilation, ...). The PresenceDetector block asks for
+    # "motion" itself (see controls/basic.py).
+    "presence": BinarySensorDeviceClass.PRESENCE,
     "smoke": BinarySensorDeviceClass.SMOKE,
 }
 
@@ -173,7 +173,14 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
         self._on_state = STATE_ON
         self._off_state = STATE_OFF
         self._attr_available = True
-        if self.type == "smoke":
+        try:
+            # Asked for by the factory (the PresenceDetector is a motion sensor).
+            requested = BinarySensorDeviceClass(control.get("device_class"))
+        except ValueError:
+            requested = None
+        if requested is not None:
+            self._attr_device_class = requested
+        elif self.type == "smoke":
             self._attr_device_class = smoke_alarm_device_class(self.details)
         elif self.type in LOXONE_DEVICE_CLASS_MAP:
             self._attr_device_class = LOXONE_DEVICE_CLASS_MAP[self.type]
