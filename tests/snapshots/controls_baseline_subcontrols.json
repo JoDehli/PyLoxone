@@ -3285,6 +3285,55 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "IRCV2Daytimer",
+      "friendly_name": "Bedroom Controller Heating and Cooling Schedule",
+      "icon": "mdi:calendar-week",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "uuid": "7375623a-0138-9647-ffff-f6f6d20436f6000056"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "IRCV2Daytimer",
+      "model_id": null,
+      "name": "Bedroom Controller Heating and Cooling",
+      "suggested_area": "Bedroom",
+      "sw_version": null,
+      "via_device": [
+        [
+          "63746c3a-0126-9647-ffff-f6f6d20436f6000038",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "7375623a-0138-9647-ffff-f6f6d20436f6000056",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.bedroom_bedroom_controller_heating_and_cooling_schedule",
+    "original_name": "Bedroom Controller Heating and Cooling Schedule",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:calendar-week",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "7375623a-0138-9647-ffff-f6f6d20436f6000056-schedule"
+  },
+  {
+    "attributes": {
       "device_class": "timestamp",
       "friendly_name": "PyLoxone Test Miniserver Loxone Last Keep Alive Message",
       "icon": "mdi:information-outline",

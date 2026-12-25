@@ -9,6 +9,10 @@ The connection to the Miniserver is not part of this repository. It lives in the
 
 The integration only consumes this package. Everything that talks to the Miniserver protocol belongs in `pyloxone-api`; everything that maps controls to Home Assistant entities belongs in `custom_components/loxone/`. The [connection flow](connection-flow.md) describes what the package does step by step.
 
+## Daytimer and weather tables
+
+The integration opens the connection with `forward_daytimer_weather=True`, so the daytimer event tables (the entries of the schedules) reach its callback and are fired on the `loxone_event` bus like the value states, as `{uuid: {"default_value": ..., "entries": [...]}}`. The weather tables come along; no entity uses them.
+
 ## Version pinning
 
 The version must be identical in two places:

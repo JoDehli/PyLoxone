@@ -223,6 +223,10 @@ class LoxoneCoordinator(DataUpdateCoordinator):
             # connection) and saves every new token through the store.
             token_store=_ConfigEntryTokenStore(self.hass, self.config_entry),
             client_info=CLIENT_INFO,
+            # The entries of the schedules come as daytimer event tables,
+            # which reach the callback only when asked for (with the weather
+            # tables, which no entity uses).
+            forward_daytimer_weather=True,
         )
         try:
             session = async_get_clientsession(self.hass)
