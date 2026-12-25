@@ -73,6 +73,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `AudioZoneV2` | `controls/alarm_media.py` → `media_player.py` | partial | Transport only (play, pause, next, previous, volume, step; stop maps to pause). Missing: `tts`, favorites, presence/bluetooth, availability from `serverState`. Zones with `volumeModes: 2` get wrong absolute-volume commands |
 | `Intercom` | `controls/intercoms.py` → `switch.py` | partial | V1 sub-controls as switches only. The doorbell (`bell` state) and `answer` are not visible; `securedDetails` unused |
 | `IntercomV2` (Gen 2) | `controls/intercom_v2.py` → `intercom/` → `binary_sensor.py`, `switch.py`, `button`, `sensor` | partial | No camera or two-way audio. Intercoms of a trust member and custom devices are skipped. Secured Intercoms and outputs get no entities. The output buttons send `pulse`, which is not documented for Intercom subcontrols, and are untested on hardware |
+| `NfcCodeTouch` | `controls/nfc_code_touch.py` (specs) | partial | Last access and code change (unix ms), authentication type, online and NFC available (`deviceState` bits). One button per access output (`output/{n}`), not for a secured block (no visualisation password is sent). History, code management and NFC learning missing |
 
 ## Timers, central objects and other blocks
 

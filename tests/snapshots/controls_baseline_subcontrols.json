@@ -105,6 +105,96 @@
   },
   {
     "attributes": {
+      "category": "Security",
+      "device_type": "NfcCodeTouch",
+      "friendly_name": "Entry NFC NFC available",
+      "icon": "mdi:nfc",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "deviceState",
+      "uuid": "13a9fb56-01bb-fda5-ffff47167370ed09"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "NfcCodeTouch",
+      "model_id": null,
+      "name": "Entry NFC",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "13a9fb56-01bb-fda5-ffff47167370ed09",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.hall_entry_nfc_nfc_available",
+    "original_name": "Entry NFC NFC available",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:nfc",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "13a9fb56-01bb-fda5-ffff47167370ed09-nfc-available"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "connectivity",
+      "device_type": "NfcCodeTouch",
+      "friendly_name": "Entry NFC Online",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "deviceState",
+      "uuid": "13a9fb56-01bb-fda5-ffff47167370ed09"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "NfcCodeTouch",
+      "model_id": null,
+      "name": "Entry NFC",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "13a9fb56-01bb-fda5-ffff47167370ed09",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.hall_entry_nfc_online",
+    "original_name": "Entry NFC Online",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "connectivity",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "13a9fb56-01bb-fda5-ffff47167370ed09-online"
+  },
+  {
+    "attributes": {
       "category": "Comfort",
       "device_class": "presence",
       "device_type": "presence",
@@ -2124,6 +2214,157 @@
     },
     "state": "unknown",
     "unique_id": "63746c3a-016e-96e7-ffff-96c6174696f6000110"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "enum",
+      "device_type": "NfcCodeTouch",
+      "friendly_name": "Entry NFC Authentication",
+      "options": [
+        "two_factor",
+        "code_or_nfc",
+        "nfc",
+        "code",
+        "ocpp"
+      ],
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "keyPadAuthType",
+      "uuid": "13a9fb56-01bb-fda5-ffff47167370ed09"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "NfcCodeTouch",
+      "model_id": null,
+      "name": "Entry NFC",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "13a9fb56-01bb-fda5-ffff47167370ed09",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.hall_entry_nfc_authentication",
+    "original_name": "Entry NFC Authentication",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "two_factor",
+          "code_or_nfc",
+          "nfc",
+          "code",
+          "ocpp"
+        ]
+      },
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "13a9fb56-01bb-fda5-ffff47167370ed09-auth-type"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "timestamp",
+      "device_type": "NfcCodeTouch",
+      "friendly_name": "Entry NFC Codes changed",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "codeDate",
+      "uuid": "13a9fb56-01bb-fda5-ffff47167370ed09"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "NfcCodeTouch",
+      "model_id": null,
+      "name": "Entry NFC",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "13a9fb56-01bb-fda5-ffff47167370ed09",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.hall_entry_nfc_codes_changed",
+    "original_name": "Entry NFC Codes changed",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "13a9fb56-01bb-fda5-ffff47167370ed09-codes-changed"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "timestamp",
+      "device_type": "NfcCodeTouch",
+      "friendly_name": "Entry NFC Last access",
+      "icon": "mdi:history",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "historyDate",
+      "uuid": "13a9fb56-01bb-fda5-ffff47167370ed09"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "NfcCodeTouch",
+      "model_id": null,
+      "name": "Entry NFC",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "13a9fb56-01bb-fda5-ffff47167370ed09",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.hall_entry_nfc_last_access",
+    "original_name": "Entry NFC Last access",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": "mdi:history",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "13a9fb56-01bb-fda5-ffff47167370ed09-last-access"
   },
   {
     "attributes": {
