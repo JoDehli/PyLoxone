@@ -13,7 +13,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from homeassistant.const import Platform
+from homeassistant.const import EntityCategory, Platform
 
 from custom_components.loxone.controls.spec import LOXONE_EPOCH
 from custom_components.loxone.switch import LoxoneSwitch
@@ -92,6 +92,23 @@ def test_switch_without_locked_on_has_no_attribute():
     switch = _switch({"active": "s-active"})
     asyncio.run(switch.event_handler(SimpleNamespace(data={"s-active": 1.0})))
     assert "locked_on" not in switch.extra_state_attributes
+
+
+async def test_switch_locked_on_is_a_diagnostic_binary_sensor():
+    control = make_control("Switch", "sw000000-0000-0000-ffff000000000001", ["active", "lockedOn"])
+    sensors = build(Platform.BINARY_SENSOR, control).by_key()
+    locked = sensors["locked-on"]
+    assert locked.entity_category == EntityCategory.DIAGNOSTIC
+    assert locked.name == "Switch Locked on"
+    await push([locked], lockedOn=1)
+    assert locked.is_on is True
+    await push([locked], lockedOn=0)
+    assert locked.is_on is False
+
+
+def test_switch_without_locked_on_has_no_binary_sensor():
+    control = make_control("Switch", "sw000000-0000-0000-ffff000000000002", ["active"])
+    assert build(Platform.BINARY_SENSOR, control).by_key() == {}
 
 
 VENTILATION_STATES = ["speed", "ventReason", "controlInfo", "mode", "presence"]

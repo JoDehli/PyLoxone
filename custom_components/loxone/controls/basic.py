@@ -6,9 +6,10 @@ package at their top, so a top-level import of them would be circular.
 
 from __future__ import annotations
 
-from homeassistant.const import Platform
+from homeassistant.const import EntityCategory, Platform
 
 from .base import ControlDef, SetupContext
+from .spec import BinarySpec, spec_controls
 
 
 def _info_only_analog(control: dict, ctx: SetupContext) -> list:
@@ -81,6 +82,12 @@ CONTROLS = (
     ControlDef(types=("TextState",), platform=Platform.SENSOR, factory=_text_state),
     ControlDef(types=("TextInput",), platform=Platform.TEXT, factory=_text),
     ControlDef(types=("Switch",), platform=Platform.SWITCH, factory=_switch),
+    # Spec (Switch): "lockedOn" is active when the switch can't be deactivated
+    # because of a constant on by logic. Also the switch's attribute locked_on.
+    *spec_controls(("Switch",), binary_sensors=(
+        BinarySpec(key="locked-on", state="lockedOn", name="Locked on", icon="mdi:lock-check",
+                   category=EntityCategory.DIAGNOSTIC),
+    )),
     ControlDef(types=("TimedSwitch",), platform=Platform.SWITCH, factory=_timed_switch),
     ControlDef(types=("Pushbutton",), platform=Platform.BUTTON, factory=_button),
     ControlDef(types=("Slider", "ValueSelector"), platform=Platform.NUMBER, factory=_number),

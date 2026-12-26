@@ -36,7 +36,7 @@ If your control is missing or only partly supported, please open a [feature requ
 
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
-| `Switch` | `switch` | ✅ Supported | The attribute `locked_on` shows when logic keeps the switch on. |
+| `Switch` | `switch`, `binary_sensor` | ✅ Supported | The diagnostic binary sensor **Locked on** (and the attribute `locked_on`) shows when logic keeps the switch on. |
 | `TimedSwitch` | `switch` | ✅ Supported | Turning on sends a pulse. |
 | `Pushbutton` | `button` | ✅ Supported | Buttons are stateless, see [Known limitations](known-limitations.md). |
 | `Slider` | `number` | ✅ Supported | |
