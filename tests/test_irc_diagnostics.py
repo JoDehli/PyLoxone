@@ -79,6 +79,24 @@ def test_absent_states_are_distinct_from_zero():
     assert attrs["open_window"] is True
 
 
+def test_invalid_optional_states_are_omitted():
+    attrs = _controller(
+        overrideReason="bad",
+        active=float("inf"),
+        useOutdoor=0.5,
+        shadingHeatTemp=True,
+        shadingOut=float("nan"),
+        fan="bad",
+        ventMode=None,
+        airDeviceState=-1,
+    ).extra_state_attributes
+    assert attrs["is_overridden"] is False
+    assert {
+        "override_reason", "active", "use_outdoor", "shading_heat_temperature",
+        "shading_output", "fan", "vent_mode", "air_device_state",
+    }.isdisjoint(attrs)
+
+
 def test_override_entries_preserve_context_and_timer_end():
     raw = json.dumps(
         [
@@ -136,29 +154,6 @@ async def test_irc_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
     from homeassistant.helpers import entity_registry as er
 
     room = next(c for c in loxapp3["controls"].values() if c["type"] == "IRoomControllerV2")
-    states = {
-        name: f"63746c3a-0121-9696-ffff-0000000000{i:02d}{i:04d}"
-        for i, name in enumerate(
-            (
-                "tempTarget",
-                "comfortTemperatureOffset",
-                "comfortTolerance",
-                "excessEnergyTempOffset",
-                "temperatureBoundaryInfo",
-                "capabilities",
-                "openWindow",
-                "overrideEntries",
-            ),
-            10,
-        )
-    }
-    for name, uuid in states.items():
-        monkeypatch.setitem(room["states"], name, uuid)
-    entry = await setup_loxone_entry(mock_entry)
-    registry = er.async_get(hass)
-    entity_id = registry.async_get_entity_id("climate", "loxone", room["uuidAction"])
-    assert entity_id
-    sent = list(mock_connection.sent)
     values = {
         "tempTarget": 22.5,
         "comfortTemperatureOffset": 0.0,
@@ -168,7 +163,27 @@ async def test_irc_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
         "capabilities": 3.0,
         "openWindow": 1.0,
         "overrideEntries": '[{"reason":2,"start":1,"end":0,"isTimer":false}]',
+        "overrideReason": 2.0,
+        "shadingHeatTemp": 23.0,
+        "shadingCoolTemp": 25.5,
+        "shadingOut": 0.0,
+        "fan": 1.0,
+        "ventMode": 2.0,
+        "airDeviceState": 0.0,
+        "useOutdoor": 0.0,
+        "active": 1.0,
     }
+    states = {
+        name: f"63746c3a-0121-9696-ffff-0000000000{i:02d}{i:04d}"
+        for i, name in enumerate(values, 10)
+    }
+    for name, uuid in states.items():
+        monkeypatch.setitem(room["states"], name, uuid)
+    entry = await setup_loxone_entry(mock_entry)
+    registry = er.async_get(hass)
+    entity_id = registry.async_get_entity_id("climate", "loxone", room["uuidAction"])
+    assert entity_id
+    sent = list(mock_connection.sent)
     for name, value in values.items():
         mock_connection.feed(states[name], value)
     await hass.async_block_till_done()
@@ -180,6 +195,16 @@ async def test_irc_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
     assert attrs["temperature_boundary_info"] == 1
     assert attrs["capabilities"] == 3
     assert attrs["open_window"] is True
+    assert attrs["override_reason"] == 2
+    assert attrs["is_overridden"] is True
+    assert attrs["shading_heat_temperature"] == 23
+    assert attrs["shading_cool_temperature"] == 25.5
+    assert attrs["shading_output"] == 0
+    assert attrs["fan"] == 1
+    assert attrs["vent_mode"] == 2
+    assert attrs["air_device_state"] == 0
+    assert attrs["use_outdoor"] == 0
+    assert attrs["active"] == 1
     assert attrs["override_entries"] == [
         {"reason": 2, "start": "2009-01-01T00:00:01+00:00", "end": None, "is_timer": False}
     ]
