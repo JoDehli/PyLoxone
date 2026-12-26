@@ -205,6 +205,20 @@
   },
   {
     "attributes": {
+      "category": "Security",
+      "device_type": "Pushbutton",
+      "friendly_name": "Introduce Pushbutton Active",
+      "icon": "mdi:gesture-tap-button",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "active",
+      "uuid": "63746c3a-0161-9747-ffff-f64756365205000097"
+    },
+    "entity_id": "binary_sensor.hall_introduce_pushbutton_active",
+    "state": "on"
+  },
+  {
+    "attributes": {
       "category": "Doors",
       "device_type": "digital",
       "friendly_name": "Main Door",
@@ -797,6 +811,84 @@
       [
         "63746c3a-01ac-9746-ffff-8656e2056656000172",
         "ackFilterChange",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Radio",
+      "friendly_name": "Ventilation Radio All off",
+      "icon": "mdi:power-off",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "uuid": "63746c3a-016e-96e7-ffff-96c6174696f6000110"
+    },
+    "entity_id": "button.kitchen_ventilation_radio_all_off",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.kitchen_ventilation_radio_all_off",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-016e-96e7-ffff-96c6174696f6000110",
+        "reset",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Radio",
+      "friendly_name": "Ventilation Radio Next output",
+      "icon": "mdi:skip-next",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "uuid": "63746c3a-016e-96e7-ffff-96c6174696f6000110"
+    },
+    "entity_id": "button.kitchen_ventilation_radio_next_output",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.kitchen_ventilation_radio_next_output",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-016e-96e7-ffff-96c6174696f6000110",
+        "next",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Radio",
+      "friendly_name": "Ventilation Radio Previous output",
+      "icon": "mdi:skip-previous",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "uuid": "63746c3a-016e-96e7-ffff-96c6174696f6000110"
+    },
+    "entity_id": "button.kitchen_ventilation_radio_previous_output",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.kitchen_ventilation_radio_previous_output",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-016e-96e7-ffff-96c6174696f6000110",
+        "prev",
         null
       ]
     ],
@@ -2930,6 +3022,57 @@
   {
     "attributes": {
       "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer Position",
+      "icon": "mdi:brightness-percent",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "63746c3a-0183-9766-ffff-e67204c69676000131",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "position",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "7375623a-018c-9766-ffff-e67204c69676000140"
+    },
+    "entity_id": "number.parlour_living_light_controller_lcv2_dimmer_position",
+    "state": "50.0"
+  },
+  {
+    "data": {
+      "value": 0
+    },
+    "entity_id": "number.parlour_living_light_controller_lcv2_dimmer_position",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-018c-9766-ffff-e67204c69676000140",
+        "0",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 100
+    },
+    "entity_id": "number.parlour_living_light_controller_lcv2_dimmer_position",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-018c-9766-ffff-e67204c69676000140",
+        "100",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "device_type": "AudioZoneV2",
       "friendly_name": "Parlour Audio Zone Volume",
       "icon": "mdi:volume-high",
@@ -3441,6 +3584,21 @@
     "attributes": {
       "category": "Comfort",
       "device_type": "EIBDimmer",
+      "friendly_name": "EIB Dimmer Position",
+      "icon": "mdi:brightness-percent",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "position",
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-01a3-9422-ffff-4696d6d65723000163"
+    },
+    "entity_id": "sensor.bedroom_eib_dimmer_position",
+    "state": "50.0"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "EIBDimmer",
       "friendly_name": "EIB Dimmer Step",
       "platform": "loxone",
       "room": "Bedroom",
@@ -3478,6 +3636,21 @@
     },
     "entity_id": "sensor.bedroom_standalone_dimmer_minimum_position",
     "state": "1.0"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Standalone Dimmer Position",
+      "icon": "mdi:brightness-percent",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "position",
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-019f-9616-ffff-4616c6f6e652000159"
+    },
+    "entity_id": "sensor.bedroom_standalone_dimmer_position",
+    "state": "50.0"
   },
   {
     "attributes": {
@@ -3565,6 +3738,19 @@
     },
     "entity_id": "sensor.garden_device_tracker",
     "state": "unknown"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "Tracker",
+      "friendly_name": "Device Tracker Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Garden",
+      "uuid": "63746c3a-01c4-96d7-ffff-f726636b6572000194"
+    },
+    "entity_id": "sensor.garden_device_tracker_maximum_entries",
+    "state": "5"
   },
   {
     "attributes": {
@@ -3682,6 +3868,19 @@
   {
     "attributes": {
       "category": "Security",
+      "device_type": "Tracker",
+      "friendly_name": "Home Alarm Alarm Sensors Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01a7-96d6-ffff-0416c61726d3000167/sensors"
+    },
+    "entity_id": "sensor.hall_home_alarm_alarm_sensors_maximum_entries",
+    "state": "40"
+  },
+  {
+    "attributes": {
+      "category": "Security",
       "device_class": "timestamp",
       "device_type": "Alarm",
       "friendly_name": "Home Alarm Next level at",
@@ -3692,6 +3891,25 @@
     },
     "entity_id": "sensor.hall_home_alarm_next_level_at",
     "state": "unknown"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "enum",
+      "device_type": "Pushbutton",
+      "friendly_name": "Introduce Pushbutton Button type",
+      "icon": "mdi:gesture-tap-button",
+      "options": [
+        "push_button",
+        "scene",
+        "virtual_input"
+      ],
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-0161-9747-ffff-f64756365205000097"
+    },
+    "entity_id": "sensor.hall_introduce_pushbutton_button_type",
+    "state": "push_button"
   },
   {
     "attributes": {
@@ -3731,6 +3949,27 @@
   {
     "attributes": {
       "category": "Comfort",
+      "device_class": "enum",
+      "device_type": "Radio",
+      "friendly_name": "Ventilation Radio Active output",
+      "icon": "mdi:radiobox-marked",
+      "options": [
+        "Uit",
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "platform": "loxone",
+      "room": "Kitchen",
+      "state_key": "activeOutput",
+      "uuid": "63746c3a-016e-96e7-ffff-96c6174696f6000110"
+    },
+    "entity_id": "sensor.kitchen_ventilation_radio_active_output",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "device_type": "LightControllerV2",
       "friendly_name": "Living Light Controller Active moods",
       "icon": "mdi:lightbulb-multiple",
@@ -3740,6 +3979,71 @@
       "uuid": "63746c3a-0183-9766-ffff-e67204c69676000131"
     },
     "entity_id": "sensor.parlour_living_light_controller_active_moods",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer Maximum position",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "63746c3a-0183-9766-ffff-e67204c69676000131",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "max",
+      "unit_of_measurement": "%",
+      "uuid": "7375623a-018c-9766-ffff-e67204c69676000140"
+    },
+    "entity_id": "sensor.parlour_living_light_controller_lcv2_dimmer_maximum_position",
+    "state": "1.0"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer Minimum position",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "63746c3a-0183-9766-ffff-e67204c69676000131",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "min",
+      "unit_of_measurement": "%",
+      "uuid": "7375623a-018c-9766-ffff-e67204c69676000140"
+    },
+    "entity_id": "sensor.parlour_living_light_controller_lcv2_dimmer_minimum_position",
+    "state": "1.0"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer Position",
+      "icon": "mdi:brightness-percent",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "63746c3a-0183-9766-ffff-e67204c69676000131",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "position",
+      "unit_of_measurement": "%",
+      "uuid": "7375623a-018c-9766-ffff-e67204c69676000140"
+    },
+    "entity_id": "sensor.parlour_living_light_controller_lcv2_dimmer_position",
+    "state": "50.0"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer Step",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "63746c3a-0183-9766-ffff-e67204c69676000131",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "step",
+      "unit_of_measurement": "%",
+      "uuid": "7375623a-018c-9766-ffff-e67204c69676000140"
+    },
+    "entity_id": "sensor.parlour_living_light_controller_lcv2_dimmer_step",
     "state": "unknown"
   },
   {

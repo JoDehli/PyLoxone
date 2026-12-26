@@ -12,13 +12,28 @@ PARENT = "aa000000-0000-0000-ffff000000000004"
 
 async def test_standalone_tracker_shows_newest_entry():
     tracker = make_control("Tracker", UUID, ["entries"], details={"maxEntries": 5}, name="Log")
-    (sensor,) = build(Platform.SENSOR, tracker)
+    sensors = build(Platform.SENSOR, tracker).by_key()
+    sensor = sensors[""]
     await push([sensor], entries="12:00 Door\x14opened|11:00 Window")
     assert sensor.native_value == "12:00 Door opened"
     assert sensor.extra_state_attributes["entries"] == ["12:00 Door\nopened", "11:00 Window"]
     assert sensor.extra_state_attributes["max_entries"] == 5
     await push([sensor], entries="")
     assert sensor.native_value is None
+
+
+async def test_max_entries_is_a_diagnostic_sensor():
+    from homeassistant.const import EntityCategory
+
+    tracker = make_control("Tracker", UUID, ["entries"], details={"maxEntries": 5}, name="Log")
+    sensors = build(Platform.SENSOR, tracker).by_key()
+    maximum = sensors["max-entries"]
+    assert maximum.native_value == 5
+    assert maximum.entity_category == EntityCategory.DIAGNOSTIC
+    assert maximum.name == "Log Maximum entries"
+    assert field(maximum.device_info, "identifiers") == field(sensors[""].device_info, "identifiers")
+    # No maxEntries, no sensor.
+    assert set(build(Platform.SENSOR, make_control("Tracker", UUID, ["entries"])).by_key()) == {""}
 
 
 async def test_tracker_below_a_parent_gets_its_own_device():

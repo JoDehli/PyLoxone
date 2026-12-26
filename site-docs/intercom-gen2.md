@@ -17,6 +17,11 @@ one Intercom are grouped on one device below the Miniserver:
 | Online binary sensor | Whether the Intercom device is ready |
 | Device status sensor | `unknown`, `online`, `rebooting` or `initializing` |
 | Firmware sensor | Diagnostic entity, disabled by default; the firmware is also shown in the device information |
+| Device type, Serial number, Device name sensors | Diagnostic: the details Loxone gives for the Intercom |
+| Device UUID sensor | Diagnostic, disabled by default |
+| IP address sensor | Diagnostic: the address the Miniserver resolved for the Intercom |
+| Locked binary sensor | Diagnostic: on while the control is locked in Loxone; attributes `locked_by` (`visualisation` or `logic`) and `reason` |
+| Internal / External video settings sensors | Diagnostic, disabled by default: the current frame rate and resolution as text, e.g. `15 fps, 720p` |
 
 Only the states and outputs Loxone exposes to the configured account become
 entities. An output pulse does not report whether a door is actually unlocked.

@@ -28,6 +28,7 @@ from homeassistant.helpers.entity import Entity, EntityCategory
 
 from .. import connection_state_signal, intercom_state_signal
 from ..const import DOMAIN
+from ..helpers import parse_control_lock
 from .device import intercom_devices
 
 _LOGGER = logging.getLogger(__name__)
@@ -35,6 +36,10 @@ COMMAND_TIMEOUT = 10
 MAX_REPLIES = 32
 # Spec (Structure File, IntercomV2): state ``deviceState``.
 DEVICE_STATES = {0: "unknown", 1: "online", 2: "rebooting", 3: "initializing"}
+# Spec: ``details.deviceType`` 0 = Custom/Unknown, 1 = Intercom.
+DEVICE_TYPES = {0: "custom", 1: "intercom"}
+# Structure file, "Locking controls": ``jLocked`` ``locked`` 1 = by the visualisation, 2 = by logic.
+LOCKED_BY = {1: "visualisation", 2: "logic"}
 
 
 def binary_value(value):
@@ -217,6 +222,95 @@ class IntercomFirmware(IntercomEntity, SensorEntity):
     @property
     def native_value(self):
         return self.value if isinstance(self.value, str) and self.value else None
+
+
+class IntercomDetail(IntercomEntity, SensorEntity):
+    """A value of the control's ``details`` (diagnostic; fixed until the
+    structure changes)."""
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, device, key, name, value, *, icon=None, enabled=True):
+        super().__init__(device, key, name)
+        self._attr_native_value = value
+        self._attr_icon = icon
+        self._attr_entity_registry_enabled_default = enabled
+
+
+class IntercomDeviceType(IntercomDetail):
+    """``details.deviceType``: custom (0) or intercom (1)."""
+
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = list(DEVICE_TYPES.values())
+
+    def __init__(self, device):
+        raw = device.details.get("deviceType")
+        number = device_state(raw) if raw is not None else None
+        super().__init__(device, "device_type", "Device type", DEVICE_TYPES.get(number), icon="mdi:doorbell-video")
+
+
+class IntercomAddress(IntercomEntity, SensorEntity):
+    """``address``: the resolved IP address of the Intercom."""
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_icon = "mdi:ip-network"
+
+    def __init__(self, device):
+        super().__init__(device, "address", "IP address", "address")
+
+    @property
+    def native_value(self):
+        return self.value if isinstance(self.value, str) and self.value else None
+
+
+class IntercomLocked(IntercomEntity, BinarySensorEntity):
+    """``jLocked``: on while the control is locked (by the visualisation or
+    by logic); then the Intercom's controls are unavailable."""
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_icon = "mdi:lock"
+
+    def __init__(self, device):
+        super().__init__(device, "locked", "Locked", "jLocked")
+
+    @property
+    def is_on(self):
+        if self.device.states.get("jLocked") not in self._values:
+            return None
+        return parse_control_lock(self.value)[0] != 0
+
+    @property
+    def extra_state_attributes(self):
+        locked, reason = parse_control_lock(self.value)
+        return {**self._attr_extra_state_attributes, "locked_by": LOCKED_BY.get(locked), "reason": reason or None}
+
+
+class IntercomVideoSettings(IntercomEntity, SensorEntity):
+    """``videoSettingsIntern`` / ``Extern`` as text, e.g. "15 fps, 720p";
+    disabled by default (the selects set them)."""
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_entity_registry_enabled_default = False
+    _attr_icon = "mdi:video-box"
+
+    def __init__(self, device, internal):
+        where = "internal" if internal else "external"
+        super().__init__(device, f"{where}-video", f"{where.capitalize()} video settings",
+                         "videoSettingsIntern" if internal else "videoSettingsExtern")
+
+    def _part(self, part):
+        number = video_setting(self.value, part)
+        return None if number is None else video_options(self.device, part).get(number, str(number))
+
+    @property
+    def native_value(self):
+        framerate, resolution = self._part("framerate"), self._part("resolution")
+        return None if framerate is None else f"{framerate}, {resolution}"
+
+    @property
+    def extra_state_attributes(self):
+        return {**self._attr_extra_state_attributes, "framerate": video_setting(self.value, "framerate"),
+                "resolution": video_setting(self.value, "resolution")}
 
 
 class IntercomActor(IntercomEntity):
@@ -492,6 +586,25 @@ def device_binary_sensors(device):
         entities.append(IntercomRinging(device))
     if device.states.get("deviceState"):
         entities.append(IntercomOnline(device))
+    if device.states.get("jLocked"):
+        entities.append(IntercomLocked(device))
+    return entities
+
+
+def detail_sensors(device):
+    """The control's details as diagnostic sensors (spec: deviceType,
+    serialNo, deviceName, deviceUuid; real files write serialNr)."""
+    details = device.details
+    entities = []
+    if "deviceType" in details:
+        entities.append(IntercomDeviceType(device))
+    if serial := details.get("serialNo") or details.get("serialNr"):
+        entities.append(IntercomDetail(device, "serial_number", "Serial number", str(serial), icon="mdi:barcode"))
+    if name := details.get("deviceName"):
+        entities.append(IntercomDetail(device, "device_name", "Device name", str(name), icon="mdi:tag"))
+    if uuid := details.get("deviceUuid"):
+        entities.append(IntercomDetail(device, "device_uuid", "Device UUID", str(uuid), icon="mdi:identifier",
+                                       enabled=False))
     return entities
 
 
@@ -501,7 +614,12 @@ def device_sensors(device):
         entities.append(IntercomDeviceStatus(device))
     if device.states.get("version"):
         entities.append(IntercomFirmware(device))
-    return entities
+    if device.states.get("address"):
+        entities.append(IntercomAddress(device))
+    for internal, state in ((True, "videoSettingsIntern"), (False, "videoSettingsExtern")):
+        if device.states.get(state):
+            entities.append(IntercomVideoSettings(device, internal))
+    return entities + detail_sensors(device)
 
 
 def device_switches(device):

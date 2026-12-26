@@ -1117,6 +1117,51 @@
   },
   {
     "attributes": {
+      "category": "Category 9",
+      "device_type": "Pushbutton",
+      "friendly_name": "Pushbutton 1 Active",
+      "icon": "mdi:gesture-tap-button",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_key": "active",
+      "uuid": "1f00014e-0000-4000-ffff00000000014e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Pushbutton",
+      "model_id": null,
+      "name": "Pushbutton 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00014e-0000-4000-ffff00000000014e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.room_1_pushbutton_1_active",
+    "original_name": "Pushbutton 1 Active",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:gesture-tap-button",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00014e-0000-4000-ffff00000000014e-active"
+  },
+  {
+    "attributes": {
       "category": "Category 11",
       "device_class": "problem",
       "device_type": "PvProductionForecast",
@@ -2375,6 +2420,57 @@
     },
     "state": "unavailable",
     "unique_id": "TEST-SERIAL-0001-heating-period"
+  },
+  {
+    "attributes": {
+      "category": "Category 9",
+      "device_type": "IntercomV2",
+      "friendly_name": "IntercomV2 1 Locked",
+      "icon": "mdi:lock",
+      "locked_by": null,
+      "platform": "loxone",
+      "reason": null,
+      "room": "Room 5",
+      "uuid": "1f0000e6-0000-4000-ffff0000000000e6"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.room_5_intercomv2_1_locked",
+    "original_name": "Locked",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:lock",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-locked"
   },
   {
     "attributes": {
@@ -3997,6 +4093,138 @@
     },
     "state": "unknown",
     "unique_id": "1f00014e-0000-4000-ffff00000000014e"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_type": "Radio",
+      "friendly_name": "Radio 1 All off",
+      "icon": "mdi:power-off",
+      "platform": "loxone",
+      "room": "Room 3",
+      "uuid": "1f00015d-0000-4000-ffff00000000015d"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Radio",
+      "model_id": null,
+      "name": "Radio 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00015d-0000-4000-ffff00000000015d",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.room_3_radio_1_all_off",
+    "original_name": "Radio 1 All off",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:power-off",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00015d-0000-4000-ffff00000000015d-all-off"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_type": "Radio",
+      "friendly_name": "Radio 1 Next output",
+      "icon": "mdi:skip-next",
+      "platform": "loxone",
+      "room": "Room 3",
+      "uuid": "1f00015d-0000-4000-ffff00000000015d"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Radio",
+      "model_id": null,
+      "name": "Radio 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00015d-0000-4000-ffff00000000015d",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.room_3_radio_1_next_output",
+    "original_name": "Radio 1 Next output",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:skip-next",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00015d-0000-4000-ffff00000000015d-next"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_type": "Radio",
+      "friendly_name": "Radio 1 Previous output",
+      "icon": "mdi:skip-previous",
+      "platform": "loxone",
+      "room": "Room 3",
+      "uuid": "1f00015d-0000-4000-ffff00000000015d"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Radio",
+      "model_id": null,
+      "name": "Radio 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00015d-0000-4000-ffff00000000015d",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.room_3_radio_1_previous_output",
+    "original_name": "Radio 1 Previous output",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:skip-previous",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00015d-0000-4000-ffff00000000015d-prev"
   },
   {
     "attributes": {
@@ -5815,6 +6043,68 @@
     },
     "state": "unknown",
     "unique_id": "1f00002b-0000-4000-ffff00000000002b-volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 1",
+      "device_type": "Dimmer",
+      "friendly_name": "LightControllerV2 1-Dimmer AI2 Position",
+      "icon": "mdi:brightness-percent",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "1f000048-0000-4000-ffff000000000048",
+      "platform": "loxone",
+      "room": "Room 3",
+      "state_key": "position",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000048-0000-4000-ffff000000000048/AI2"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "LightControllerV2 1-Dimmer AI2",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000048-0000-4000-ffff000000000048",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000048-0000-4000-ffff000000000048/AI2",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_3_lightcontrollerv2_1_dimmer_ai2_position",
+    "original_name": "LightControllerV2 1-Dimmer AI2 Position",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:brightness-percent",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000048-0000-4000-ffff000000000048/AI2-position"
   },
   {
     "attributes": {
@@ -7817,6 +8107,55 @@
   {
     "attributes": {
       "category": "Category 8",
+      "device_type": "Tracker",
+      "friendly_name": "AalEmergency 1 Tracker events Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 6",
+      "uuid": "1f000008-0000-4000-ffff000000000008/events"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "AalEmergency 1 Tracker events",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000001-0000-4000-ffff000000000001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000008-0000-4000-ffff000000000008/events",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_aalemergency_1_tracker_events_maximum_entries",
+    "original_name": "AalEmergency 1 Tracker events Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "20",
+    "unique_id": "1f000008-0000-4000-ffff000000000008/events-max-entries"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
       "device_class": "enum",
       "device_type": "Alarm",
       "friendly_name": "Alarm 1 Next alarm level",
@@ -8066,6 +8405,55 @@
     },
     "state": "unknown",
     "unique_id": "1f000009-0000-4000-ffff000000000009/sensors"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_type": "Tracker",
+      "friendly_name": "Alarm 1 Tracker sensors Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 6",
+      "uuid": "1f000009-0000-4000-ffff000000000009/sensors"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "Alarm 1 Tracker sensors",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000009-0000-4000-ffff000000000009",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000009-0000-4000-ffff000000000009/sensors",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_alarm_1_tracker_sensors_maximum_entries",
+    "original_name": "Alarm 1 Tracker sensors Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "40",
+    "unique_id": "1f000009-0000-4000-ffff000000000009/sensors-max-entries"
   },
   {
     "attributes": {
@@ -9038,6 +9426,215 @@
     },
     "state": "unknown",
     "unique_id": "1f000048-0000-4000-ffff000000000048-daylight"
+  },
+  {
+    "attributes": {
+      "category": "Category 1",
+      "device_type": "Dimmer",
+      "friendly_name": "LightControllerV2 1-Dimmer AI2 Maximum position",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "1f000048-0000-4000-ffff000000000048",
+      "platform": "loxone",
+      "room": "Room 3",
+      "state_key": "max",
+      "unit_of_measurement": "%",
+      "uuid": "1f000048-0000-4000-ffff000000000048/AI2"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "LightControllerV2 1-Dimmer AI2",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000048-0000-4000-ffff000000000048",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000048-0000-4000-ffff000000000048/AI2",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_lightcontrollerv2_1_dimmer_ai2_maximum_position",
+    "original_name": "LightControllerV2 1-Dimmer AI2 Maximum position",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000048-0000-4000-ffff000000000048/AI2-max"
+  },
+  {
+    "attributes": {
+      "category": "Category 1",
+      "device_type": "Dimmer",
+      "friendly_name": "LightControllerV2 1-Dimmer AI2 Minimum position",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "1f000048-0000-4000-ffff000000000048",
+      "platform": "loxone",
+      "room": "Room 3",
+      "state_key": "min",
+      "unit_of_measurement": "%",
+      "uuid": "1f000048-0000-4000-ffff000000000048/AI2"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "LightControllerV2 1-Dimmer AI2",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000048-0000-4000-ffff000000000048",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000048-0000-4000-ffff000000000048/AI2",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_lightcontrollerv2_1_dimmer_ai2_minimum_position",
+    "original_name": "LightControllerV2 1-Dimmer AI2 Minimum position",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000048-0000-4000-ffff000000000048/AI2-min"
+  },
+  {
+    "attributes": {
+      "category": "Category 1",
+      "device_type": "Dimmer",
+      "friendly_name": "LightControllerV2 1-Dimmer AI2 Position",
+      "icon": "mdi:brightness-percent",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "1f000048-0000-4000-ffff000000000048",
+      "platform": "loxone",
+      "room": "Room 3",
+      "state_key": "position",
+      "unit_of_measurement": "%",
+      "uuid": "1f000048-0000-4000-ffff000000000048/AI2"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "LightControllerV2 1-Dimmer AI2",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000048-0000-4000-ffff000000000048",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000048-0000-4000-ffff000000000048/AI2",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_lightcontrollerv2_1_dimmer_ai2_position",
+    "original_name": "LightControllerV2 1-Dimmer AI2 Position",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:brightness-percent",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000048-0000-4000-ffff000000000048/AI2-position-state"
+  },
+  {
+    "attributes": {
+      "category": "Category 1",
+      "device_type": "Dimmer",
+      "friendly_name": "LightControllerV2 1-Dimmer AI2 Step",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "1f000048-0000-4000-ffff000000000048",
+      "platform": "loxone",
+      "room": "Room 3",
+      "state_key": "step",
+      "unit_of_measurement": "%",
+      "uuid": "1f000048-0000-4000-ffff000000000048/AI2"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "LightControllerV2 1-Dimmer AI2",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000048-0000-4000-ffff000000000048",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000048-0000-4000-ffff000000000048/AI2",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_lightcontrollerv2_1_dimmer_ai2_step",
+    "original_name": "LightControllerV2 1-Dimmer AI2 Step",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000048-0000-4000-ffff000000000048/AI2-step"
   },
   {
     "attributes": {
@@ -12176,6 +12773,55 @@
   },
   {
     "attributes": {
+      "category": "Category 5",
+      "device_type": "Tracker",
+      "friendly_name": "PresenceDetector 1 Tracker sensors Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 3",
+      "uuid": "1f000145-0000-4000-ffff000000000145/sensors"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "PresenceDetector 1 Tracker sensors",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f00005e-0000-4000-ffff00000000005e",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000145-0000-4000-ffff000000000145/sensors",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_presencedetector_1_tracker_sensors_maximum_entries",
+    "original_name": "PresenceDetector 1 Tracker sensors Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "20",
+    "unique_id": "1f000145-0000-4000-ffff000000000145/sensors-max-entries"
+  },
+  {
+    "attributes": {
       "category": "Category 12",
       "device_class": "timestamp",
       "device_type": "PulseAt",
@@ -12307,6 +12953,65 @@
     },
     "state": "unknown",
     "unique_id": "1f000146-0000-4000-ffff000000000146-type"
+  },
+  {
+    "attributes": {
+      "category": "Category 9",
+      "control_history": true,
+      "device_class": "enum",
+      "device_type": "Pushbutton",
+      "friendly_name": "Pushbutton 1 Button type",
+      "has_history": 0,
+      "icon": "mdi:gesture-tap-button",
+      "lockable": true,
+      "options": [
+        "push_button",
+        "scene",
+        "virtual_input"
+      ],
+      "platform": "loxone",
+      "room": "Room 1",
+      "uuid": "1f00014e-0000-4000-ffff00000000014e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Pushbutton",
+      "model_id": null,
+      "name": "Pushbutton 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00014e-0000-4000-ffff00000000014e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_pushbutton_1_button_type",
+    "original_name": "Pushbutton 1 Button type",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "push_button",
+          "scene",
+          "virtual_input"
+        ]
+      },
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:gesture-tap-button",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "push_button",
+    "unique_id": "1f00014e-0000-4000-ffff00000000014e-button-type"
   },
   {
     "attributes": {
@@ -12586,6 +13291,69 @@
     },
     "state": "unknown",
     "unique_id": "1f000151-0000-4000-ffff000000000151-tomorrow"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_class": "enum",
+      "device_type": "Radio",
+      "friendly_name": "Radio 1 Active output",
+      "icon": "mdi:radiobox-marked",
+      "options": [
+        "Auto",
+        "Output 2",
+        "Output 3",
+        "Output 4",
+        "Output 5",
+        "Output 6"
+      ],
+      "platform": "loxone",
+      "room": "Room 3",
+      "state_key": "activeOutput",
+      "uuid": "1f00015d-0000-4000-ffff00000000015d"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Radio",
+      "model_id": null,
+      "name": "Radio 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00015d-0000-4000-ffff00000000015d",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_radio_1_active_output",
+    "original_name": "Radio 1 Active output",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "Auto",
+          "Output 2",
+          "Output 3",
+          "Output 4",
+          "Output 5",
+          "Output 6"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:radiobox-marked",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00015d-0000-4000-ffff00000000015d-active-output"
   },
   {
     "attributes": {
@@ -12989,6 +13757,55 @@
     },
     "state": "unknown",
     "unique_id": "1f000161-0000-4000-ffff000000000161/sensors"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_type": "Tracker",
+      "friendly_name": "SmokeAlarm 1 Tracker sensors Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 6",
+      "uuid": "1f000161-0000-4000-ffff000000000161/sensors"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "SmokeAlarm 1 Tracker sensors",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000161-0000-4000-ffff000000000161",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000161-0000-4000-ffff000000000161/sensors",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_smokealarm_1_tracker_sensors_maximum_entries",
+    "original_name": "SmokeAlarm 1 Tracker sensors Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "40",
+    "unique_id": "1f000161-0000-4000-ffff000000000161/sensors-max-entries"
   },
   {
     "attributes": {
@@ -13978,6 +14795,55 @@
     },
     "state": "unknown",
     "unique_id": "1f00019a-0000-4000-ffff00000000019a/events"
+  },
+  {
+    "attributes": {
+      "category": "Category 7",
+      "device_type": "Tracker",
+      "friendly_name": "SteakThermo 1 Tracker events Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 2",
+      "uuid": "1f00019a-0000-4000-ffff00000000019a/events"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "SteakThermo 1 Tracker events",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f00017e-0000-4000-ffff00000000017e",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00019a-0000-4000-ffff00000000019a/events",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_2_steakthermo_1_tracker_events_maximum_entries",
+    "original_name": "SteakThermo 1 Tracker events Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "20",
+    "unique_id": "1f00019a-0000-4000-ffff00000000019a/events-max-entries"
   },
   {
     "attributes": {
@@ -15317,6 +16183,55 @@
   },
   {
     "attributes": {
+      "category": "Category 11",
+      "device_type": "Tracker",
+      "friendly_name": "Wallbox2 1 Tracker history Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 4",
+      "uuid": "1f0001d2-0000-4000-ffff0000000001d2/history"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "Wallbox2 1 Tracker history",
+      "suggested_area": "Room 4",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000093-0000-4000-ffff000000000093",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f0001d2-0000-4000-ffff0000000001d2/history",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_4_wallbox2_1_tracker_history_maximum_entries",
+    "original_name": "Wallbox2 1 Tracker history Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "100",
+    "unique_id": "1f0001d2-0000-4000-ffff0000000001d2/history-max-entries"
+  },
+  {
+    "attributes": {
       "device_class": "enum",
       "device_type": "WindowMonitor",
       "friendly_name": "WindowMonitor 2 State",
@@ -16214,6 +17129,104 @@
   {
     "attributes": {
       "category": "Category 9",
+      "device_type": "IntercomV2",
+      "friendly_name": "IntercomV2 1 IP address",
+      "icon": "mdi:ip-network",
+      "platform": "loxone",
+      "room": "Room 5",
+      "uuid": "1f0000e6-0000-4000-ffff0000000000e6"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_5_intercomv2_1_ip_address",
+    "original_name": "IP address",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:ip-network",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-address"
+  },
+  {
+    "attributes": {
+      "category": "Category 9",
+      "device_type": "IntercomV2",
+      "friendly_name": "IntercomV2 1 Device name",
+      "icon": "mdi:tag",
+      "platform": "loxone",
+      "room": "Room 5",
+      "uuid": "1f0000e6-0000-4000-ffff0000000000e6"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_5_intercomv2_1_device_name",
+    "original_name": "Device name",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:tag",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "IntercomV2 1",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-device_name"
+  },
+  {
+    "attributes": {
+      "category": "Category 9",
       "device_class": "enum",
       "device_type": "IntercomV2",
       "friendly_name": "IntercomV2 1 Device status",
@@ -16274,6 +17287,147 @@
     "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-device_state"
   },
   {
+    "attributes": {
+      "category": "Category 9",
+      "device_class": "enum",
+      "device_type": "IntercomV2",
+      "friendly_name": "IntercomV2 1 Device type",
+      "icon": "mdi:doorbell-video",
+      "options": [
+        "custom",
+        "intercom"
+      ],
+      "platform": "loxone",
+      "room": "Room 5",
+      "uuid": "1f0000e6-0000-4000-ffff0000000000e6"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_5_intercomv2_1_device_type",
+    "original_name": "Device type",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "custom",
+          "intercom"
+        ]
+      },
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": "enum",
+      "original_icon": "mdi:doorbell-video",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "intercom",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-device_type"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.room_5_intercomv2_1_device_uuid",
+    "original_name": "Device UUID",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:identifier",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-device_uuid"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.room_5_intercomv2_1_external_video_settings",
+    "original_name": "External video settings",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:video-box",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-external-video"
+  },
+  {
     "attributes": {},
     "device": {
       "entry_type": "None",
@@ -16313,6 +17467,96 @@
     },
     "state": null,
     "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-firmware"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.room_5_intercomv2_1_internal_video_settings",
+    "original_name": "Internal video settings",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:video-box",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-internal-video"
+  },
+  {
+    "attributes": {
+      "category": "Category 9",
+      "device_type": "IntercomV2",
+      "friendly_name": "IntercomV2 1 Serial number",
+      "icon": "mdi:barcode",
+      "platform": "loxone",
+      "room": "Room 5",
+      "uuid": "1f0000e6-0000-4000-ffff0000000000e6"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_5_intercomv2_1_serial_number",
+    "original_name": "Serial number",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:barcode",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "504F94000002",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-serial_number"
   },
   {
     "attributes": {
