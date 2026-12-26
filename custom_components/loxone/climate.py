@@ -680,6 +680,10 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
             ("comfort_temperature_offset", "comfortTemperatureOffset"),
             ("comfort_tolerance", "comfortTolerance"),
             ("excess_energy_temp_offset", "excessEnergyTempOffset"),
+            ("shading_heat_temperature", "shadingHeatTemp"),
+            ("shading_cool_temperature", "shadingCoolTemp"),
+            ("shading_output", "shadingOut"),
+            ("fan", "fan"),
         ):
             value = self.get_state_value(state)
             if (
@@ -692,6 +696,11 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
         for attribute, state in (
             ("temperature_boundary_info", "temperatureBoundaryInfo"),
             ("capabilities", "capabilities"),
+            ("override_reason", "overrideReason"),
+            ("use_outdoor", "useOutdoor"),
+            ("active", "active"),
+            ("vent_mode", "ventMode"),
+            ("air_device_state", "airDeviceState"),
         ):
             value = parse_loxone_state_code(self.get_state_value(state))
             if value is not None and value >= 0:
@@ -720,7 +729,8 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
 
     @property
     def is_overridden(self) -> bool:
-        return self.get_state_value("overrideReason", 0) > 0
+        reason = parse_loxone_state_code(self.get_state_value("overrideReason"))
+        return reason is not None and reason > 0
 
     @property
     def active_mode(self) -> ActiveMode:
