@@ -39,7 +39,7 @@ def test_every_sub_entity_of_a_17_3_structure():
         "Living ventilation Speed", "Living ventilation Ventilation reason", "Living ventilation Override until",
         "Living ventilation Temperature support", "Living ventilation Maximum humidity",
         "Living ventilation Maximum air quality", "Living ventilation Frost protection temperature",
-        "Living ventilation Stopped by",
+        "Living ventilation Stopped by", "Living ventilation Control info",
         # Connected to logic: shown, not settable.
         "Living ventilation Minimum speed with presence",
     }
