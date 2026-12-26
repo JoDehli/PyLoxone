@@ -182,6 +182,7 @@ UNCHECKED = {
     "LoxoneMessageCenterSensor": "needs a structured value and a message center control; dummy values are ignored",
     "LoxoneNotificationsSensor": "needs a structured value; dummy values are ignored",
     "LoxoneVersionSensor": "does not read the message",
+    "DirectionSwitch": "UpDownDigital / LeftRightDigital have no states; the switches keep the last command",
 }
 
 

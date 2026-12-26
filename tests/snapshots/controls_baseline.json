@@ -3150,6 +3150,52 @@
   },
   {
     "attributes": {
+      "category": "Security",
+      "device_type": "Tracker",
+      "entries": [],
+      "friendly_name": "Device Tracker",
+      "icon": "mdi:format-list-bulleted-type",
+      "max_entries": 5,
+      "platform": "loxone",
+      "room": "Garden",
+      "uuid": "63746c3a-01c4-96d7-ffff-f726636b6572000194"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "Device Tracker",
+      "suggested_area": "Garden",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01c4-96d7-ffff-f726636b6572000194",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.garden_device_tracker",
+    "original_name": "Device Tracker",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-bulleted-type",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "0",
+    "unique_id": "63746c3a-01c4-96d7-ffff-f726636b6572000194"
+  },
+  {
+    "attributes": {
       "device_class": "timestamp",
       "friendly_name": "PyLoxone Test Miniserver Loxone Last Keep Alive Message",
       "icon": "mdi:information-outline",
@@ -3433,6 +3479,92 @@
     },
     "state": "unavailable",
     "unique_id": "63746c3a-015d-96f7-ffff-054696d65642000093"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownDigital",
+      "friendly_name": "Stairwell Down",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01c2-96d7-ffff-f5726172626c000192"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "UpDownDigital",
+      "model_id": null,
+      "name": "Stairwell",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.hall_stairwell_down",
+    "original_name": "Stairwell Down",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "off",
+    "unique_id": "63746c3a-01c2-96d7-ffff-f5726172626c000192-down"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownDigital",
+      "friendly_name": "Stairwell Up",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01c2-96d7-ffff-f5726172626c000192"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "UpDownDigital",
+      "model_id": null,
+      "name": "Stairwell",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.hall_stairwell_up",
+    "original_name": "Stairwell Up",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "off",
+    "unique_id": "63746c3a-01c2-96d7-ffff-f5726172626c000192-up"
   },
   {
     "attributes": {

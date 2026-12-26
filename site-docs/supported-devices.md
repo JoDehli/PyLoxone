@@ -17,7 +17,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `LightControllerV2` | `light`, `switch` | 🟡 Partial | Moods are exposed as light effects, plus master brightness (also for a controller with a single dimmer circuit, where Loxone adds no master). Sub-controls (dimmers, color pickers, switches) are created but **disabled by default**. Favorite and additional moods are not used. Presence detection can be switched with the `loxone.set_presence_detection` action; the attribute `presence` holds the current bits (value 2: switched on). |
 | `Dimmer`, `EIBDimmer` | `light` | ✅ Supported | |
 | `ColorPickerV2` | `light` | 🟡 Partial | HSV and color temperature work as a sub-control. Sequences and favorites are missing. The old `ColorPicker` is not supported. |
-| `LightController` (V1) | – | ❌ Not supported | |
+| `LightController` (V1) | `select` | 🟡 Partial | Scenes are select options, named from the Miniserver. Only the scenes and their names; no `plus` / `minus`. No real instance to test with. |
 
 ## Blinds, windows and gates
 
@@ -37,8 +37,10 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Pushbutton` | `button` | ✅ Supported | Buttons are stateless, see [Known limitations](known-limitations.md). |
 | `Slider` | `number` | ✅ Supported | |
 | `ValueSelector` | `number` | ✅ Supported | |
+| `UpDownAnalog`, `LeftRightAnalog` | `number` | ✅ Supported | Value is unknown while the Miniserver reports an error. |
 | `TextInput` | `text`, `sensor` | ✅ Supported | |
 | `Radio` | `select` | ✅ Supported | A locked radio block rejects selections. |
+| `UpDownDigital`, `LeftRightDigital` | `switch` | ✅ Supported | Two switches per control. Turning one on turns the other off. |
 
 ## Sensors
 
@@ -48,6 +50,8 @@ If your control is missing or only partly supported, please open a [feature requ
 | `InfoOnlyDigital` | `binary_sensor` | ✅ Supported | Shows `unknown` until the first value arrives. |
 | `InfoOnlyText` | `sensor` | ✅ Supported | Also text memory flags once "Use" is ticked in Loxone Config. |
 | `TextState` | `sensor` | ✅ Supported | Read-only. State is limited to 255 characters; the full text is in the `text` attribute. |
+| `Webpage` | `sensor` | ✅ Supported | Read-only. The state is the URL. |
+| `Tracker` | `sensor` | ✅ Supported | Read-only. The state is the number of recent events; the events are in the `entries` attribute. |
 | `Meter` | `sensor` | ✅ Supported | |
 | `PresenceDetector` | `binary_sensor` | ✅ Supported | |
 | `SmokeAlarm` | `binary_sensor` | ✅ Supported | Read-only; mute and confirm commands are not available. |

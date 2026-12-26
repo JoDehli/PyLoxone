@@ -13,7 +13,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `LightControllerV2` | `controls/lights.py` → `light.py`, `switch.py` | partial | Moods as effects, master brightness (a single Dimmer/EIBDimmer circuit acts as master when there is no `masterValue`), on/off from moods and master value. `favoriteMoods` / `additionalMoods` unused; mood-maintenance commands missing. Presence detection is switched with the action `loxone.set_presence_detection` (`presence/on`, `presence/off`) |
 | `Dimmer`, `EIBDimmer` | `controls/dimmers.py` → `light.py` (classes in `lights/dimmer.py`) | implemented | Cosmetic only: no min/max/step attributes |
 | `ColorPickerV2` (also `ColorPicker`) | `light.py` (sub-control) | partial | HSV and color temperature work. Sequences and favorites missing; V1 `ColorPicker` unsupported |
-| `LightController` | – | missing | |
+| `LightController` | `select.py` (legacy, outside the registry) | partial | Scenes as select options, names from `sceneList`. `plus` / `minus`, `learn` / `delete` and the `movementScene` detail missing. No real instance |
 
 ## Blinds, windows, gates
 
@@ -35,6 +35,8 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `ValueSelector` | `controls/basic.py` → `number.py` | implemented | States `increaseOnly`, `jLocked` not used |
 | `TextInput` | `controls/basic.py` → `sensor.py`, `text.py` | implemented | `jLocked` and limits not used |
 | `Radio` | `controls/radio.py` → `select.py` | implemented | `jLocked` is decoded and a locked block rejects selections. Commands `next` / `prev` missing |
+| `UpDownDigital`, `LeftRightDigital` | `controls/inputs.py` → `switch.py` | implemented | Two switches per control (Up/Down, Right/Left). No states from the Miniserver, so the direction state is kept in HA. `PulseUp` / `PulseDown` (since Config 8.0) not used |
+| `UpDownAnalog`, `LeftRightAnalog` | `controls/basic.py` → `number.py` | implemented | `error` state makes the value `unknown`. `format` not used |
 
 ## Sensors
 
@@ -45,6 +47,8 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `InfoOnlyText` | `controls/basic.py` → `sensor.py` | implemented | `details.format` ignored; no 255-character cap |
 | `TextState` | `controls/basic.py` → `sensor.py` | implemented | Read-only. State capped at 255 characters, full text in the `text` attribute. `textAndIcon` is treated as plain text and not yet verified against a live event |
 | `Meter` | `controls/meters.py` → `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |
+| `Webpage` | `controls/info.py` → `sensor.py` | implemented | Read-only. State is the low-resolution URL, `urlHd` is the attribute `url_hd`. `image` and `iconColor` not used |
+| `Tracker` | `controls/info.py` → `sensor.py` | implemented | Read-only. State is the number of recent events, the events are the attribute `entries`. Not yet shown as attributes of a `PresenceDetector` subcontrol |
 | `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | Commands `{value}`, `time/{value}`, `presence/{value}`, `deactivate/{value}` missing |
 | `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | implemented | Alarm state from `level`. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
 
@@ -84,7 +88,7 @@ Central objects and other blocks registered in the `controls/` package.
 
 ## Not implemented
 
-`AlarmChain`, `AlarmClock`, `LightController`.
+`AlarmChain`, `AlarmClock`.
 
 ## Sources
 

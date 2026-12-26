@@ -2110,6 +2110,21 @@
   },
   {
     "attributes": {
+      "category": "Security",
+      "device_type": "Tracker",
+      "entries": [],
+      "friendly_name": "Device Tracker",
+      "icon": "mdi:format-list-bulleted-type",
+      "max_entries": 5,
+      "platform": "loxone",
+      "room": "Garden",
+      "uuid": "63746c3a-01c4-96d7-ffff-f726636b6572000194"
+    },
+    "entity_id": "sensor.garden_device_tracker",
+    "state": "0"
+  },
+  {
+    "attributes": {
       "category": "Energy",
       "device_class": "energy",
       "device_type": "Sensor analog_sensor",
@@ -2448,6 +2463,108 @@
       [
         "63746c3a-015d-96f7-ffff-054696d65642000093",
         "pulse",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownDigital",
+      "friendly_name": "Stairwell Down",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01c2-96d7-ffff-f5726172626c000192"
+    },
+    "entity_id": "switch.hall_stairwell_down",
+    "state": "off"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.hall_stairwell_down",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "DownOn",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.hall_stairwell_down",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "DownOff",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.hall_stairwell_down",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "DownOn",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownDigital",
+      "friendly_name": "Stairwell Up",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01c2-96d7-ffff-f5726172626c000192"
+    },
+    "entity_id": "switch.hall_stairwell_up",
+    "state": "off"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.hall_stairwell_up",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "UpOn",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.hall_stairwell_up",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "UpOff",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.hall_stairwell_up",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "UpOn",
         null
       ]
     ],
