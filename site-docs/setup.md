@@ -50,10 +50,6 @@ The integration option **"Generate sub-controls for LightControllerV2"** control
 
 The integration option **"Show schedules and alarm clocks as calendars"** (off by default) adds a calendar to every schedule and alarm clock, see [Schedule calendars](advanced.md#schedule-calendars). Every schedule gets its own calendar, so with many schedules the calendar view gets full; the option keeps them out unless you want them.
 
-## Audioserver connection
-
-The integration option **"Connect to the Audioserver"** (off by default) connects Home Assistant to the Loxone Audioserver of your Audio zones (AudioZoneV2), for what they play, seek, shuffle, repeat, favourites by name, the queue and loudness. See [Audioserver connection](advanced.md#audioserver-connection) for what it does and why it is off by default.
-
 ## Room controller: set temperature
 
 These two integration options control what happens when a temperature is set on an `IRoomControllerV2` while it runs in an automatic mode, for example from the thermostat card or by voice ("Alexa, set the kitchen to 22 degrees").
@@ -80,6 +76,19 @@ data:
 ```
 
 The room controller must be in an automatic operating mode; in a manual mode or when it is off there is no schedule to return to, and the call fails. The duration must be between one minute and 24 hours.
+
+## Audioserver (PyLoxone-Audio)
+
+Every `AudioZoneV2` media player is built on [PyLoxone-Audio](https://github.com/davehocking/PyLoxone-Audio) (0.1.1, installed with the integration). Without the options below it works through the Miniserver only.
+
+- **"Audioserver host"** (optional; the bare host name or IP address, no port, URL or credentials; port 7091 is used): the zones also show the track title, artist, album, cover art, position, shuffle and repeat from the Audioserver, and next/previous are hidden while a radio stream plays.
+- **"Use Audio Server player play/pause"** (experimental, off by default, needs the host): play and pause go to the Audioserver instead of the Miniserver, and the zones also get announcements of a media file or URL (`media_player.play_media` with `announce: true`), radio and catalogue browsing and search, the last sources as **Source**, seek, shuffle and repeat. It logs in with the Miniserver user's token. A request whose outcome is not confirmed is not retried and does not fall back to the Miniserver.
+
+Favourites and texts to speak (`favorite`, `tts`) always go through the Miniserver.
+
+The Audioserver connection is not encrypted (`ws://`, port 7091 on the local network; the Audioserver has no TLS port) and its API is not published by Loxone, see [Audioserver connection](advanced.md#audioserver-connection).
+
+The hidden diagnostic switch **Audio diagnostics** (off by default) records Audioserver commands and feedback on the Home Assistant host for 24 hours, without audio, titles or announcement texts. While it is on, the entry's diagnostics download contains this record next to the structure file.
 
 ## Mood scenes
 

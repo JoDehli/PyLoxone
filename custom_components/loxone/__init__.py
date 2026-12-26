@@ -32,7 +32,7 @@ from homeassistant.setup import async_setup_component
 
 from .const import (ATTR_AREA_CREATE, ATTR_CODE, ATTR_DEVICE,
                     ATTR_UUID, ATTR_VALUE, CONF_IRC_OVERRIDE_HOURS,
-                    CONF_IRC_SETPOINT_MODE, CONF_SCHEDULE_CALENDARS, CONF_AUDIOSERVER, DEFAULT_AUDIOSERVER,
+                    CONF_IRC_SETPOINT_MODE, CONF_SCHEDULE_CALENDARS,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
                     CONF_SCENE_GEN_DELAY, CONF_VERIFY_SSL, DEFAULT,
                     DEFAULT_DELAY_SCENE, DEFAULT_IRC_OVERRIDE_HOURS,
@@ -557,7 +557,6 @@ async def async_set_options(hass, config_entry):
         CONF_SCHEDULE_CALENDARS: options_in.pop(
             CONF_SCHEDULE_CALENDARS, DEFAULT_SCHEDULE_CALENDARS
         ),
-        CONF_AUDIOSERVER: options_in.pop(CONF_AUDIOSERVER, DEFAULT_AUDIOSERVER),
     }
     hass.config_entries.async_update_entry(
         config_entry, data=config_entry.data, options=options
@@ -760,6 +759,16 @@ async def async_setup_entry(hass, config_entry):
     migrate_config_entry(hass, config_entry, [d.key for d in intercom_devices(coordinator, config_entry)])
     move_ventilation_sensors(hass, config_entry, coordinator.miniserver.lox_config.json)
 
+    # Audio diagnostics (opt-in, off by default; the switch "Audio diagnostics"):
+    # local evidence of Audioserver commands and feedback for this entry.
+    # The external pyloxone-api connection has no send hook, so commands
+    # are seen through the service calls, not on the socket.
+    from .audio_diagnostics import EntryAudioDiagnostics
+
+    coordinator.audio_diagnostics = EntryAudioDiagnostics(
+        hass, config_entry, coordinator.miniserver.lox_config.json)
+    await coordinator.audio_diagnostics.async_start()
+
     # Config-entry platforms only. The extra ``async_load_platform``
     # per platform (with the ConfigEntry passed as ``hass_config``) ran
     # every ``async_setup_platform`` a second time with an empty config,
@@ -924,6 +933,11 @@ async def async_setup_entry(hass, config_entry):
 
     async def message_callback(message):
         """Fire message on HomeAssistant Bus."""
+        try:
+            if coordinator.audio_diagnostics is not None and coordinator.audio_diagnostics.enabled:
+                coordinator.audio_diagnostics.miniserver_feedback(message)
+        except Exception:
+            pass  # Optional evidence cannot interrupt the existing feedback path.
         # Lazy %-args — this runs for every Miniserver event, so the dict
         # must not be stringified unless DEBUG is enabled. G004 already
         # bans the f-string variant; do not "simplify" it back.

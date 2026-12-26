@@ -8896,12 +8896,17 @@
   },
   {
     "attributes": {
+      "audio_event": null,
+      "audio_event_active": null,
+      "audio_position_frozen": null,
+      "audio_track_id": null,
       "category": "Category 4",
       "device_class": "speaker",
       "disabled_features": [
         "spotify",
         "airplay"
       ],
+      "entity_picture": "/api/media_player_proxy/media_player.room_9_audiozonev2_10?<token>",
       "friendly_name": "AudioZoneV2 10",
       "group_member_uuids": [
         "1f000014-0000-4000-ffff000000000014"
@@ -8911,7 +8916,6 @@
         "media_player.room_6_audiozonev2_7"
       ],
       "group_name": "AudioZoneV2 8",
-      "media_content_type": "music",
       "platform": "loxone",
       "player_group": "1f000011-0000-4000-ffff000000000011",
       "room": "Room 9",
@@ -8961,12 +8965,17 @@
   },
   {
     "attributes": {
+      "audio_event": null,
+      "audio_event_active": null,
+      "audio_position_frozen": null,
+      "audio_track_id": null,
       "category": "Category 4",
       "device_class": "speaker",
       "disabled_features": [
         "spotify",
         "airplay"
       ],
+      "entity_picture": "/api/media_player_proxy/media_player.room_6_audiozonev2_7?<token>",
       "friendly_name": "AudioZoneV2 7",
       "group_member_uuids": [
         "1f000013-0000-4000-ffff000000000013"
@@ -8976,7 +8985,6 @@
         "media_player.room_9_audiozonev2_10"
       ],
       "group_name": "AudioZoneV2 8",
-      "media_content_type": "music",
       "platform": "loxone",
       "player_group": "1f000011-0000-4000-ffff000000000011",
       "room": "Room 6",
@@ -9026,12 +9034,17 @@
   },
   {
     "attributes": {
+      "audio_event": null,
+      "audio_event_active": null,
+      "audio_position_frozen": null,
+      "audio_track_id": null,
       "category": "Category 4",
       "device_class": "speaker",
       "disabled_features": [
         "spotify",
         "airplay"
       ],
+      "entity_picture": "/api/media_player_proxy/media_player.room_8_audiozonev2_9?<token>",
       "friendly_name": "AudioZoneV2 9",
       "group_member_uuids": [
         "1f000018-0000-4000-ffff000000000018",
@@ -9043,7 +9056,6 @@
         "media_player.room_5_audiozonev2_6"
       ],
       "group_name": "AudioZoneV2 5",
-      "media_content_type": "music",
       "platform": "loxone",
       "player_group": "1f000016-0000-4000-ffff000000000016",
       "room": "Room 8",
@@ -9093,12 +9105,17 @@
   },
   {
     "attributes": {
+      "audio_event": null,
+      "audio_event_active": null,
+      "audio_position_frozen": null,
+      "audio_track_id": null,
       "category": "Category 4",
       "device_class": "speaker",
       "disabled_features": [
         "spotify",
         "airplay"
       ],
+      "entity_picture": "/api/media_player_proxy/media_player.room_4_audiozonev2_4?<token>",
       "friendly_name": "AudioZoneV2 4",
       "group_member_uuids": [
         "1f000017-0000-4000-ffff000000000017",
@@ -9110,7 +9127,6 @@
         "media_player.room_5_audiozonev2_6"
       ],
       "group_name": "AudioZoneV2 5",
-      "media_content_type": "music",
       "platform": "loxone",
       "player_group": "1f000016-0000-4000-ffff000000000016",
       "room": "Room 4",
@@ -9160,12 +9176,17 @@
   },
   {
     "attributes": {
+      "audio_event": null,
+      "audio_event_active": null,
+      "audio_position_frozen": null,
+      "audio_track_id": null,
       "category": "Category 4",
       "device_class": "speaker",
       "disabled_features": [
         "spotify",
         "airplay"
       ],
+      "entity_picture": "/api/media_player_proxy/media_player.room_5_audiozonev2_6?<token>",
       "friendly_name": "AudioZoneV2 6",
       "group_member_uuids": [
         "1f000017-0000-4000-ffff000000000017",
@@ -9177,7 +9198,6 @@
         "media_player.room_4_audiozonev2_4"
       ],
       "group_name": "AudioZoneV2 5",
-      "media_content_type": "music",
       "platform": "loxone",
       "player_group": "1f000016-0000-4000-ffff000000000016",
       "room": "Room 5",
@@ -9227,12 +9247,17 @@
   },
   {
     "attributes": {
+      "audio_event": null,
+      "audio_event_active": null,
+      "audio_position_frozen": null,
+      "audio_track_id": null,
       "category": "Category 4",
       "device_class": "speaker",
       "disabled_features": [
         "spotify",
         "airplay"
       ],
+      "entity_picture": "/api/media_player_proxy/media_player.room_2_audiozonev2_1?<token>",
       "friendly_name": "AudioZoneV2 1",
       "group_member_uuids": [
         "1f00001e-0000-4000-ffff00000000001e"
@@ -9242,7 +9267,6 @@
         "media_player.room_2_audiozonev2_11"
       ],
       "group_name": "AudioZoneV2 2",
-      "media_content_type": "music",
       "platform": "loxone",
       "player_group": "1f00001b-0000-4000-ffff00000000001b",
       "room": "Room 2",
@@ -9292,12 +9316,17 @@
   },
   {
     "attributes": {
+      "audio_event": null,
+      "audio_event_active": null,
+      "audio_position_frozen": null,
+      "audio_track_id": null,
       "category": "Category 4",
       "device_class": "speaker",
       "disabled_features": [
         "spotify",
         "airplay"
       ],
+      "entity_picture": "/api/media_player_proxy/media_player.room_2_audiozonev2_11?<token>",
       "friendly_name": "AudioZoneV2 11",
       "group_member_uuids": [
         "1f00001d-0000-4000-ffff00000000001d"
@@ -9307,7 +9336,6 @@
         "media_player.room_2_audiozonev2_1"
       ],
       "group_name": "AudioZoneV2 2",
-      "media_content_type": "music",
       "platform": "loxone",
       "player_group": "1f00001b-0000-4000-ffff00000000001b",
       "room": "Room 2",
@@ -24564,50 +24592,6 @@
   },
   {
     "attributes": {
-      "friendly_name": "AudioZoneV2 10 Loudness",
-      "icon": "mdi:equalizer"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 10",
-      "suggested_area": "Room 9",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000013-0000-4000-ffff000000000013",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "switch",
-    "entity_id": "switch.room_9_audiozonev2_10_loudness",
-    "original_name": "AudioZoneV2 10 Loudness",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "config",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:equalizer",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": null
-    },
-    "state": "unavailable",
-    "unique_id": "1f000013-0000-4000-ffff000000000013-loudness"
-  },
-  {
-    "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 7 Bluetooth",
@@ -24655,50 +24639,6 @@
     },
     "state": "unknown",
     "unique_id": "1f000014-0000-4000-ffff000000000014-bluetooth"
-  },
-  {
-    "attributes": {
-      "friendly_name": "AudioZoneV2 7 Loudness",
-      "icon": "mdi:equalizer"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 7",
-      "suggested_area": "Room 6",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000013-0000-4000-ffff000000000013",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000014-0000-4000-ffff000000000014",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "switch",
-    "entity_id": "switch.room_6_audiozonev2_7_loudness",
-    "original_name": "AudioZoneV2 7 Loudness",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "config",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:equalizer",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": null
-    },
-    "state": "unavailable",
-    "unique_id": "1f000014-0000-4000-ffff000000000014-loudness"
   },
   {
     "attributes": {
@@ -24752,50 +24692,6 @@
   },
   {
     "attributes": {
-      "friendly_name": "AudioZoneV2 9 Loudness",
-      "icon": "mdi:equalizer"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 9",
-      "suggested_area": "Room 8",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000017-0000-4000-ffff000000000017",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "switch",
-    "entity_id": "switch.room_8_audiozonev2_9_loudness",
-    "original_name": "AudioZoneV2 9 Loudness",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "config",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:equalizer",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": null
-    },
-    "state": "unavailable",
-    "unique_id": "1f000017-0000-4000-ffff000000000017-loudness"
-  },
-  {
-    "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 4 Bluetooth",
@@ -24843,50 +24739,6 @@
     },
     "state": "unknown",
     "unique_id": "1f000018-0000-4000-ffff000000000018-bluetooth"
-  },
-  {
-    "attributes": {
-      "friendly_name": "AudioZoneV2 4 Loudness",
-      "icon": "mdi:equalizer"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 4",
-      "suggested_area": "Room 4",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000017-0000-4000-ffff000000000017",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000018-0000-4000-ffff000000000018",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "switch",
-    "entity_id": "switch.room_4_audiozonev2_4_loudness",
-    "original_name": "AudioZoneV2 4 Loudness",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "config",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:equalizer",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": null
-    },
-    "state": "unavailable",
-    "unique_id": "1f000018-0000-4000-ffff000000000018-loudness"
   },
   {
     "attributes": {
@@ -24940,50 +24792,6 @@
   },
   {
     "attributes": {
-      "friendly_name": "AudioZoneV2 6 Loudness",
-      "icon": "mdi:equalizer"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 6",
-      "suggested_area": "Room 5",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000017-0000-4000-ffff000000000017",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000019-0000-4000-ffff000000000019",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "switch",
-    "entity_id": "switch.room_5_audiozonev2_6_loudness",
-    "original_name": "AudioZoneV2 6 Loudness",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "config",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:equalizer",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": null
-    },
-    "state": "unavailable",
-    "unique_id": "1f000019-0000-4000-ffff000000000019-loudness"
-  },
-  {
-    "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 1 Bluetooth",
@@ -25034,50 +24842,6 @@
   },
   {
     "attributes": {
-      "friendly_name": "AudioZoneV2 1 Loudness",
-      "icon": "mdi:equalizer"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 1",
-      "suggested_area": "Room 2",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f00001d-0000-4000-ffff00000000001d",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "switch",
-    "entity_id": "switch.room_2_audiozonev2_1_loudness",
-    "original_name": "AudioZoneV2 1 Loudness",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "config",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:equalizer",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": null
-    },
-    "state": "unavailable",
-    "unique_id": "1f00001d-0000-4000-ffff00000000001d-loudness"
-  },
-  {
-    "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 11 Bluetooth",
@@ -25125,50 +24889,6 @@
     },
     "state": "unknown",
     "unique_id": "1f00001e-0000-4000-ffff00000000001e-bluetooth"
-  },
-  {
-    "attributes": {
-      "friendly_name": "AudioZoneV2 11 Loudness",
-      "icon": "mdi:equalizer"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 11",
-      "suggested_area": "Room 2",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f00001d-0000-4000-ffff00000000001d",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f00001e-0000-4000-ffff00000000001e",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "switch",
-    "entity_id": "switch.room_2_audiozonev2_11_loudness",
-    "original_name": "AudioZoneV2 11 Loudness",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "config",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:equalizer",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": null
-    },
-    "state": "unavailable",
-    "unique_id": "1f00001e-0000-4000-ffff00000000001e-loudness"
   },
   {
     "attributes": {
@@ -25795,6 +25515,36 @@
     },
     "state": "unknown",
     "unique_id": "1f000229-0000-4000-ffff000000000229-night-mode"
+  },
+  {
+    "attributes": {
+      "collection_status": "off",
+      "dropped_queue": 0,
+      "friendly_name": "Audio diagnostics",
+      "icon": "mdi:bug-outline",
+      "pending_preference": null,
+      "preference_restart_risk": false,
+      "retention_hours": 24,
+      "storage_failures": 0
+    },
+    "device": {},
+    "device_identifiers": [],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.audio_diagnostics",
+    "original_name": "Audio diagnostics",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:bug-outline",
+      "supported_features": 0,
+      "translation_key": "audio_diagnostics",
+      "unit_of_measurement": null
+    },
+    "state": "off",
+    "unique_id": "<entry_id>_audio_diagnostics"
   },
   {
     "attributes": {

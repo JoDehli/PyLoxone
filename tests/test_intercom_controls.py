@@ -376,7 +376,8 @@ async def test_secured_intercom_has_feedback_but_no_actors(hass, loxapp3, mock_c
     assert not any(
         entity.domain in {"switch", "button"}
         for entity in er.async_get(hass).entities.values()
-        if entity.config_entry_id == mock_entry.entry_id
+        # The entry's own switch "Audio diagnostics" is no Intercom actor.
+        if entity.config_entry_id == mock_entry.entry_id and not entity.unique_id.endswith("_audio_diagnostics")
     )
     assert mock_connection.sent == []
 

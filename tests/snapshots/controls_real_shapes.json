@@ -5723,11 +5723,15 @@
   },
   {
     "attributes": {
+      "audio_event": null,
+      "audio_event_active": null,
+      "audio_position_frozen": null,
+      "audio_track_id": null,
       "category": "Category 4",
       "device_class": "speaker",
       "disabled_features": [],
+      "entity_picture": "/api/media_player_proxy/media_player.room_2_audiozonev2_1?<token>",
       "friendly_name": "AudioZoneV2 1",
-      "media_content_type": "music",
       "platform": "loxone",
       "room": "Room 2",
       "supported_features": 22197,
@@ -17966,45 +17970,6 @@
   },
   {
     "attributes": {
-      "friendly_name": "AudioZoneV2 1 Loudness",
-      "icon": "mdi:equalizer"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 1",
-      "suggested_area": "Room 2",
-      "sw_version": null,
-      "via_device": null
-    },
-    "device_identifiers": [
-      [
-        "1f00002b-0000-4000-ffff00000000002b",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "switch",
-    "entity_id": "switch.room_2_audiozonev2_1_loudness",
-    "original_name": "AudioZoneV2 1 Loudness",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "config",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:equalizer",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": null
-    },
-    "state": "unavailable",
-    "unique_id": "1f00002b-0000-4000-ffff00000000002b-loudness"
-  },
-  {
-    "attributes": {
       "category": "Category 3",
       "device_type": "ClimateControllerUS",
       "friendly_name": "ClimateControllerUS 1 Emergency heat",
@@ -18605,6 +18570,36 @@
     },
     "state": "unavailable",
     "unique_id": "1f00019b-0000-4000-ffff00000000019b"
+  },
+  {
+    "attributes": {
+      "collection_status": "off",
+      "dropped_queue": 0,
+      "friendly_name": "Audio diagnostics",
+      "icon": "mdi:bug-outline",
+      "pending_preference": null,
+      "preference_restart_risk": false,
+      "retention_hours": 24,
+      "storage_failures": 0
+    },
+    "device": {},
+    "device_identifiers": [],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.audio_diagnostics",
+    "original_name": "Audio diagnostics",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:bug-outline",
+      "supported_features": 0,
+      "translation_key": "audio_diagnostics",
+      "unit_of_measurement": null
+    },
+    "state": "off",
+    "unique_id": "<entry_id>_audio_diagnostics"
   },
   {
     "attributes": {

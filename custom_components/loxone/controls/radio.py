@@ -3,10 +3,11 @@
 The select is built in select.py (radio_entities). On the same device also:
 
 - the sensor "Active output": the name of ``activeOutput`` (the all-off name
-  for 0, when the block has ``allOff``), an enum of the select's options,
+  for 0, when the block has a non-empty ``allOff``), an enum of the select's options,
   with the attribute ``output_id``;
-- the buttons "All off" (``reset``, only when the block has ``allOff``, the
-  same rule as the select), "Next output" (``next``) and "Previous output"
+- the buttons "All off" (``reset``, only when the block has a non-empty
+  ``allOff``, the same rule as the select; empty means all off is not an
+  option), "Next output" (``next``) and "Previous output"
   (``prev``; both since 13.3.1.10, they respect the Sk0 parameter).
 """
 

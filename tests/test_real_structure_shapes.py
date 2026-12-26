@@ -26,7 +26,10 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.loxone.audioserver import AudioServer, audioserver_hosts, zone_player
+from homeassistant.helpers.entity_platform import async_get_platforms
+
+from custom_components.loxone.audio import AudioMetadataCoordinator
+from custom_components.loxone.const import CONF_AUDIOSERVER_HOST
 from tests.test_controls_baseline import _collect
 
 HERE = Path(__file__).parent
@@ -78,12 +81,23 @@ def _types_by_uuid(structure: dict) -> dict[str, str]:
 async def real_entry(hass, mock_connection, mock_entry, setup_loxone_entry, monkeypatch, caplog):
     caplog.set_level(logging.WARNING, logger="custom_components.loxone")
     started = []
-    monkeypatch.setattr(AudioServer, "start", lambda self, create: started.append(self.host))
+    # PyLoxone-Audio with an Audioserver host (metadata only): its listener is not started.
+    monkeypatch.setattr(AudioMetadataCoordinator, "async_start", lambda self, hass, entry: started.append(self))
     entry = MockConfigEntry(domain="loxone", version=mock_entry.version, data=dict(mock_entry.data),
-                            options={**mock_entry.options, "audioserver": True, "generate_schedule_calendars": True,
+                            options={**mock_entry.options, CONF_AUDIOSERVER_HOST: "audioserver.local",
+                                     "generate_schedule_calendars": True,
                                      "generate_lightcontroller_subcontrols": True})
     entry.audioservers_started = started
     return await setup_loxone_entry(entry)
+
+
+def _zone_player(hass, unique_id: str):
+    """The media player entity object of an AudioZoneV2."""
+    for platform in async_get_platforms(hass, "loxone"):
+        for entity in platform.entities.values():
+            if entity.unique_id == unique_id and platform.domain == "media_player":
+                return entity
+    raise AssertionError(unique_id)
 
 
 def _entity(hass, domain: str, unique_id: str) -> str:
@@ -154,16 +168,17 @@ async def test_light_controller_master_and_mood(hass, real_entry, loxapp3):
 @pytest.mark.parametrize("loxapp3", ["one"], indirect=True)
 async def test_a_zone_outside_a_group(hass, real_entry, loxapp3):
     ((uuid, control),) = _controls_of(loxapp3, "AudioZoneV2")
-    server, player = zone_player(control)
-    assert player == 1 and audioserver_hosts(loxapp3)[server].endswith(":7091")
-    assert loxapp3["mediaServer"][server]["deviceType"] == "Wireless Speaker"
+    # PyLoxone-Audio binds the zone to its Audioserver player by details.playerid.
+    player = _zone_player(hass, uuid)
+    assert player._audio_player_id == control["details"]["playerid"] == 1
+    assert player._audio_metadata is real_entry.audioservers_started[0]
+    assert loxapp3["mediaServer"][control["details"]["server"]]["deviceType"] == "Wireless Speaker"
     zone = hass.states.get(_entity(hass, "media_player", uuid))
     # playerGroup is the all-zero uuid: not in a group.
     assert "player_group" not in zone.attributes and "group_members" not in zone.attributes
     assert er.async_get(hass).async_get_entity_id("sensor", "loxone", f"{uuid}-group") is None
     speakers = hass.states.get(_entity(hass, "sensor", f"{uuid}-speaker_config"))
     assert speakers.state == "Stereo extension, Any speaker, Bluetooth supported"
-    assert _entity(hass, "switch", f"{uuid}-loudness")
 
 
 @pytest.mark.parametrize("loxapp3", ["two"], indirect=True)
@@ -181,8 +196,8 @@ async def test_zones_in_player_groups(hass, real_entry, loxapp3):
         group = hass.states.get(_entity(hass, "sensor", f"{uuid}-group"))
         assert group.state == details["groupName"]
         assert group.attributes["zone_uuids"] == linked
-        # Every zone is on the one Audioserver, also those whose server is the all-zero uuid.
-        assert _entity(hass, "switch", f"{uuid}-loudness")
+        # Every zone is on the one Audioserver of the options, also those whose server is the all-zero uuid.
+        assert _zone_player(hass, uuid)._audio_player_id == details["playerid"]
     assert sum(1 for _, c in zones if c["details"]["server"].strip("0-") == "") == 2
     assert len(real_entry.audioservers_started) == 1
     # The zones of a group are connected devices of one zone of the group.

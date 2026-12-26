@@ -7640,6 +7640,36 @@
   },
   {
     "attributes": {
+      "collection_status": "off",
+      "dropped_queue": 0,
+      "friendly_name": "Audio diagnostics",
+      "icon": "mdi:bug-outline",
+      "pending_preference": null,
+      "preference_restart_risk": false,
+      "retention_hours": 24,
+      "storage_failures": 0
+    },
+    "device": {},
+    "device_identifiers": [],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.audio_diagnostics",
+    "original_name": "Audio diagnostics",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:bug-outline",
+      "supported_features": 0,
+      "translation_key": "audio_diagnostics",
+      "unit_of_measurement": null
+    },
+    "state": "off",
+    "unique_id": "<entry_id>_audio_diagnostics"
+  },
+  {
+    "attributes": {
       "category": "Comfort",
       "device_type": "Wallbox2",
       "friendly_name": "Wallbox Mode 1 name",

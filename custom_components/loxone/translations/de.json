@@ -66,6 +66,11 @@
           "unlocked": "Aufgeschlossen"
         }
       }
+    },
+    "switch": {
+      "audio_diagnostics": {
+        "name": "Audiodiagnose"
+      }
     }
   },
   "config": {
@@ -88,10 +93,11 @@
           "generate_scenes": "Scenen generieren",
           "generate_lightcontroller_subcontrols": "LightControllerV2-Subcontrols standardmäßig aktivieren",
           "generate_schedule_calendars": "Schaltuhren und Wecker als Kalender anzeigen",
-          "audioserver": "Mit dem Audioserver verbinden (Wiedergabe, Spulen, Favoriten; unverschlüsselte lokale Verbindung)",
           "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
           "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
-          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden"
+          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden",
+          "audioserver_host": "Audioserver-Host (optional; Port 7091)",
+          "audioserver_playback": "Play/Pause des Audio Server Players verwenden (experimentell; standardmäßig deaktiviert)"
         },
         "data_description": {
           "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect."
@@ -134,7 +140,9 @@
       "otp_required": "Dieser Benutzer braucht einen Zwei-Schritt-Code. Bitte den aktuellen Code aus der Authenticator-App eingeben.",
       "otp_invalid": "Der Code ist falsch oder abgelaufen. Bitte den aktuellen Code aus der Authenticator-App eingeben.",
       "otp_blocked": "Zu viele falsche Codes: Der Benutzer ist vorübergehend gesperrt. Bitte warten und erneut versuchen.",
-      "otp_failed": "Der Miniserver hat die Zwei-Schritt-Anmeldung abgelehnt. Es werden nur Codes aus einer Authenticator-App (TOTP) unterstützt; Zwei-Schritt-Einstellungen des Benutzers und die Uhrzeit des Miniservers prüfen."
+      "otp_failed": "Der Miniserver hat die Zwei-Schritt-Anmeldung abgelehnt. Es werden nur Codes aus einer Authenticator-App (TOTP) unterstützt; Zwei-Schritt-Einstellungen des Benutzers und die Uhrzeit des Miniservers prüfen.",
+      "invalid_audioserver_host": "Geben Sie einen einfachen Audioserver-Hostnamen oder eine IP-Adresse ohne Port, URL, Pfad oder Zugangsdaten ein.",
+      "audioserver_playback_requires_host": "Legen Sie den Audioserver-Host fest, bevor Play/Pause des Players aktiviert wird."
     }
   },
   "options": {
@@ -148,11 +156,12 @@
           "generate_scenes": "Scenen generieren",
           "generate_lightcontroller_subcontrols": "LightControllerV2-Subcontrols standardmäßig aktivieren",
           "generate_schedule_calendars": "Schaltuhren und Wecker als Kalender anzeigen",
-          "audioserver": "Mit dem Audioserver verbinden (Wiedergabe, Spulen, Favoriten; unverschlüsselte lokale Verbindung)",
           "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
           "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
           "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden",
-          "sensor_device_class_keywords": "Sensoren: zusätzliche Schlüsselwörter für die Geräteklasse"
+          "sensor_device_class_keywords": "Sensoren: zusätzliche Schlüsselwörter für die Geräteklasse",
+          "audioserver_host": "Audioserver-Host (optional; Port 7091)",
+          "audioserver_playback": "Play/Pause des Audio Server Players verwenden (experimentell; standardmäßig deaktiviert)"
         },
         "description": "PyLoxone Einstellungen editieren:",
         "title": "PyLoxone Einstellungen",
@@ -163,7 +172,9 @@
       }
     },
     "error": {
-      "invalid_sensor_keywords": "Ungültige Sensor-Regel. Format: Schlüsselwort=Geräteklasse mit einer Home-Assistant-Sensor-Geräteklasse, z. B. feuchte=humidity."
+      "invalid_sensor_keywords": "Ungültige Sensor-Regel. Format: Schlüsselwort=Geräteklasse mit einer Home-Assistant-Sensor-Geräteklasse, z. B. feuchte=humidity.",
+      "invalid_audioserver_host": "Geben Sie einen einfachen Audioserver-Hostnamen oder eine IP-Adresse ohne Port, URL, Pfad oder Zugangsdaten ein.",
+      "audioserver_playback_requires_host": "Legen Sie den Audioserver-Host fest, bevor Play/Pause des Players aktiviert wird."
     }
   },
   "selector": {
@@ -1025,6 +1036,26 @@
           }
         }
       }
+    }
+  },
+  "exceptions": {
+    "audioserver_announcement_unavailable": {
+      "message": "Audio Server-Durchsagen sind nicht verfügbar oder eine frühere Anfrage ist noch ungeklärt. Es wurde keine neue Durchsage gesendet."
+    },
+    "audioserver_announcement_failed": {
+      "message": "Die Audio Server-Durchsage wurde nicht zuverlässig abgeschlossen. Eine Wiedergabe kann erfolgt sein. Es wurde nicht automatisch erneut versucht."
+    },
+    "audioserver_seek_unavailable": {
+      "message": "Suchen ist für diesen Titel oder diese Position nicht verfügbar."
+    },
+    "audioserver_seek_failed": {
+      "message": "Die neue Position wurde für den aktuellen Titel nicht bestätigt. Es wurde weder erneut versucht noch die Wiedergabe gestartet."
+    },
+    "audioserver_playback_failed": {
+      "message": "Die Wiedergabe über den Audio Server wurde nicht bestätigt. Es wurde weder auf eine andere Quelle ausgewichen noch automatisch erneut versucht."
+    },
+    "audioserver_playback_unavailable": {
+      "message": "Die Wiedergabe über den Audio Server ist nicht verfügbar. Es wurde kein Startbefehl für die Raum-Standardquelle gesendet."
     }
   }
 }

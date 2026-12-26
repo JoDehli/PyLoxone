@@ -39,6 +39,8 @@ LOXONE_DEFAULT_PORT = 8080
 ERROR_VALUE = -1
 DEFAULT_PORT = 8080
 DEFAULT_VERIFY_SSL = True
+CONF_AUDIOSERVER_HOST = "audioserver_host"
+CONF_AUDIOSERVER_PLAYBACK = "audioserver_playback"
 DEFAULT_DELAY_SCENE = 3
 DEFAULT_IP = ""
 
@@ -75,9 +77,6 @@ CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN = "generate_lightcontroller_subcontrols"
 # default: every schedule adds its own calendar.
 CONF_SCHEDULE_CALENDARS = "generate_schedule_calendars"
 DEFAULT_SCHEDULE_CALENDARS = False
-# Connect to the Audioserver for what the AudioZoneV2 zones play (audioserver.py).
-CONF_AUDIOSERVER = "audioserver"
-DEFAULT_AUDIOSERVER = False
 CONF_VERIFY_SSL = "verify_ssl"
 # One-time code (TOTP) typed in the reauth flow. Used once for a login and
 # never stored: the token replaces it.

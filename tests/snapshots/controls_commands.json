@@ -4331,6 +4331,41 @@
   },
   {
     "attributes": {
+      "collection_status": "off",
+      "dropped_queue": 0,
+      "friendly_name": "Audio diagnostics",
+      "icon": "mdi:bug-outline",
+      "pending_preference": null,
+      "preference_restart_risk": false,
+      "retention_hours": 24,
+      "storage_failures": 0
+    },
+    "entity_id": "switch.audio_diagnostics",
+    "state": "off"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.audio_diagnostics",
+    "error": null,
+    "sent": [],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.audio_diagnostics",
+    "error": null,
+    "sent": [],
+    "service": "turn_off"
+  },
+  {
+    "data": {},
+    "entity_id": "switch.audio_diagnostics",
+    "error": null,
+    "sent": [],
+    "service": "turn_on"
+  },
+  {
+    "attributes": {
       "device_type": "RoomControllerOverride",
       "friendly_name": "Bedroom Controller Comfort Override",
       "platform": "loxone",
