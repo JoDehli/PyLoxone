@@ -2652,6 +2652,61 @@
   },
   {
     "attributes": {
+      "category": "Security",
+      "device_class": "duration",
+      "device_type": "PresenceDetector",
+      "friendly_name": "Hallway Presence Overrun time",
+      "max": 86400,
+      "min": 0,
+      "mode": "box",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "time",
+      "step": 1,
+      "unit_of_measurement": "s",
+      "uuid": "63746c3a-014c-96c6-ffff-761792050726000076"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PresenceDetector",
+      "model_id": null,
+      "name": "Hallway Presence",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-014c-96c6-ffff-761792050726000076",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.hall_hallway_presence_overrun_time",
+    "original_name": "Hallway Presence Overrun time",
+    "registry": {
+      "capabilities": {
+        "max": 86400,
+        "min": 0,
+        "mode": "box",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": "duration",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "s"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-014c-96c6-ffff-761792050726000076-time"
+  },
+  {
+    "attributes": {
       "category": "Comfort",
       "device_type": "Slider",
       "friendly_name": "Brightness Slider",

@@ -56,7 +56,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Hourcounter` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Maintenance counter: running time, time to maintenance, due flag and reset. |
 | `StatusMonitor` | `sensor` | ✅ Supported | Number of inputs per status, and the status of every input as an attribute. |
 | `Tracker` | `sensor` | ✅ Supported | The newest log entry; all entries are in the `entries` attribute. Trackers inside other blocks (for example the alarm) get their own device below that block. The charging history of a Wallbox Gen. 2 shows the newest session (energy and time); all sessions are in the `sessions` attribute. |
-| `PresenceDetector` | `binary_sensor` | ✅ Supported | Shown as motion (Detected / Clear). |
+| `PresenceDetector` | `binary_sensor`, `sensor`, `number` | ✅ Supported | Shown as motion (Detected / Clear), with the most tracker entries as attribute `max_entries`. Also: **Active since** (when presence started), **Locked** and **Lock reason** (why it is locked), and the **Overrun time** in seconds, which can be changed unless the logic sets it. Switching presence on or off for a duration is not supported. |
 
 ## Climate and ventilation
 

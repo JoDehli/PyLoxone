@@ -1977,6 +1977,55 @@
   },
   {
     "attributes": {
+      "category": "Security",
+      "device_class": "duration",
+      "device_type": "PresenceDetector",
+      "friendly_name": "Hallway Presence Overrun time",
+      "max": 86400,
+      "min": 0,
+      "mode": "box",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "time",
+      "step": 1,
+      "unit_of_measurement": "s",
+      "uuid": "63746c3a-014c-96c6-ffff-761792050726000076"
+    },
+    "entity_id": "number.hall_hallway_presence_overrun_time",
+    "state": "unknown"
+  },
+  {
+    "data": {
+      "value": 0
+    },
+    "entity_id": "number.hall_hallway_presence_overrun_time",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-014c-96c6-ffff-761792050726000076",
+        "time/0",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 86400
+    },
+    "entity_id": "number.hall_hallway_presence_overrun_time",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-014c-96c6-ffff-761792050726000076",
+        "time/86400",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
       "category": "Comfort",
       "device_type": "Slider",
       "friendly_name": "Brightness Slider",
