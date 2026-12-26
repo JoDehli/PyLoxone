@@ -4,6 +4,10 @@ outdoor-temperature sensors.
 The fan lives on the fan platform, the presence sensor on the binary sensor
 platform and the other sensors on the sensor platform. The classes stay in
 fan.py, sensor.py and binary_sensor.py; the factories import them lazily.
+
+``controlInfo`` (JSON ``{level, title, desc, link, action}``) is the
+diagnostic sensor "Control info": the level (ok, error, warning, info), with
+the title, the description, the link and the action's name as attributes.
 """
 
 from __future__ import annotations
@@ -15,8 +19,8 @@ from homeassistant.const import (CONCENTRATION_PARTS_PER_MILLION, PERCENTAGE,
 from ..helpers import get_or_create_device
 from .base import ControlDef, SetupContext
 from .spec import (ButtonSpec, NumberSpec, SensorSpec, SpecButton, SpecNumber,
-                   SpecSensor, build_spec_entities, mapped, temperature_unit,
-                   text, unix_time)
+                   SpecSensor, build_spec_entities, integer, json_value, mapped,
+                   temperature_unit, text, unix_time)
 
 # State of a Ventilation control -> platform of the sensor that shows it.
 SUB_ENTITY_PLATFORMS = (
@@ -65,6 +69,23 @@ def _write_device(fan: dict) -> None:
     factory of a Ventilation calls this first.
     """
     get_or_create_device(fan["uuidAction"], fan["name"], "Ventilation", fan.get("room", ""))
+
+
+CONTROL_INFO_LEVELS = {0: "ok", 1: "error", 2: "warning", 3: "info"}
+
+
+def _control_info_level(value):
+    info = json_value(value)
+    return CONTROL_INFO_LEVELS.get(integer(info.get("level"))) if isinstance(info, dict) else None
+
+
+def _control_info_attributes(value, control: dict) -> dict:
+    info = json_value(value)
+    if not isinstance(info, dict):
+        return {}
+    action = info.get("action") if isinstance(info.get("action"), dict) else {}
+    return {"title": text(info.get("title")) or None, "description": text(info.get("desc")) or None,
+            "link": text(info.get("link")) or None, "action": text(action.get("name")) or None}
 
 
 def _ventilation(control: dict, ctx: SetupContext) -> list:
@@ -197,6 +218,10 @@ def _spec_sensors(ctx: SetupContext) -> list[SensorSpec]:
         SensorSpec(key="frost_temperature", state="frostTemp", name="Frost protection temperature",
                    device_class=SensorDeviceClass.TEMPERATURE, unit=unit, **settings),
         SensorSpec(key="stopped_by", state="stoppedBy", name="Stopped by", value=text, **settings),
+        # JSON {level, title, desc, link, action: {name, cmd}}; level 0 ok, 1 error, 2 warning, 3 info.
+        SensorSpec(key="control_info", state="controlInfo", name="Control info", device_class=SensorDeviceClass.ENUM,
+                   options=list(CONTROL_INFO_LEVELS.values()), value=_control_info_level,
+                   attributes=_control_info_attributes, **settings),
         # Unix time; 0 when no timer runs.
         SensorSpec(key="overwrite_until", state="overwriteUntil", name="Override until",
                    device_class=SensorDeviceClass.TIMESTAMP, value=unix_time, icon="mdi:timer-outline"),

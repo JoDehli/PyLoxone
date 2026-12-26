@@ -673,12 +673,23 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
             ("absent_max_offset", "absentMaxOffset"),
             ("frost_protect_temperature", "frostProtectTemperature"),
             ("heat_protect_temperature", "heatProtectTemperature"),
+            # Shading starts above these (set with shading_cooling /
+            # shading_heating), the tolerance since 15.1 (comfort_tolerance).
+            ("shading_cool_temperature", "shadingCoolTemp"),
+            ("shading_heat_temperature", "shadingHeatTemp"),
+            ("comfort_tolerance", "comfortTolerance"),
+            # Offset to the planned target forced by a heating or cooling source.
+            ("excess_energy_temp_offset", "excessEnergyTempOffset"),
         ):
             # Missing on some firmware, e.g. comfortTemperatureCool before 12.1.
             try:
                 attrs[attribute] = float(self.get_state_value(state))
             except (TypeError, ValueError):
                 pass
+        # Spec: "Status of shading output".
+        shading = self.get_state_value("shadingOut")
+        if shading is not None:
+            attrs["shading_out"] = bool(shading)
         return attrs
 
     def _positive_value(self, name, maximum):

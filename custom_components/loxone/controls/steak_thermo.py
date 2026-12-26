@@ -24,6 +24,12 @@ binary sensors "Yellow connected" / "Green connected" come from
 ``setActive/{index}``. ``currentTemperatures`` (JSON list) is the
 diagnostic sensor "Temperatures" (disabled by default: the two temperature
 sensors show the same values).
+
+The alarm events are diagnostic sensors: "Sensor alarms" (``sensorAlarms``,
+JSON ``[{text, time, ringing}]``) shows how many ring, with the list as the
+attribute ``alarms``; "Timer alarm at" (``timerAlarm``, JSON ``{text, time,
+ringing}``) shows when the timer alarm went off, with ``text`` and
+``ringing``. ``time`` is seconds since 2009.
 """
 
 from __future__ import annotations
@@ -37,6 +43,7 @@ from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, Sen
 from homeassistant.components.text import TextEntity
 from homeassistant.const import PERCENTAGE, EntityCategory, Platform, UnitOfTime
 from homeassistant.exceptions import ServiceValidationError
+from homeassistant.util import dt as dt_util
 
 from .base import MultiStateEntity, SetupContext
 from .spec import (
@@ -50,6 +57,7 @@ from .spec import (
     build_spec_entities,
     integer,
     json_value,
+    loxone_time,
     mapped,
     number,
     spec_controls,
@@ -61,6 +69,35 @@ DEVICE_STATE = {0: "running", 1: "offline", 2: "off", 3: "error", 4: "asleep"}
 # Index in sensorInfo / setSensor -> (key prefix, name prefix, target state).
 SENSORS = ((0, "yellow", "Yellow", "targetYellow"), (1, "green", "Green", "targetGreen"))
 POWER_MODE = {1: "dc", 2: "battery"}
+
+
+def _alarm(entry: Any) -> dict | None:
+    """One alarm event {text, time, ringing}; time as a local ISO string."""
+    if not isinstance(entry, dict):
+        return None
+    at = loxone_time(entry.get("time"))
+    return {"text": text(entry.get("text")) or None, "time": dt_util.as_local(at).isoformat() if at else None,
+            "ringing": bool(entry.get("ringing"))}
+
+
+def _sensor_alarms(value: Any) -> int | None:
+    alarms = json_value(value)
+    return sum(1 for a in alarms if isinstance(a, dict) and a.get("ringing")) if isinstance(alarms, list) else None
+
+
+def _sensor_alarm_attributes(value: Any, control: dict) -> dict:
+    alarms = json_value(value)
+    return {"alarms": [a for a in map(_alarm, alarms) if a]} if isinstance(alarms, list) else {}
+
+
+def _timer_alarm_at(value: Any):
+    alarm = json_value(value)
+    return loxone_time(alarm.get("time")) if isinstance(alarm, dict) else None
+
+
+def _timer_alarm_attributes(value: Any, control: dict) -> dict:
+    alarm = _alarm(json_value(value))
+    return {"text": alarm["text"], "ringing": alarm["ringing"]} if alarm else {}
 
 
 def _timer_duration(value: Any) -> float | None:
@@ -282,6 +319,11 @@ CONTROLS = spec_controls(
                    unit=PERCENTAGE, state_class=SensorStateClass.MEASUREMENT, category=EntityCategory.DIAGNOSTIC),
         SensorSpec(key="power-mode", state="powerMode", name="Power source", device_class=SensorDeviceClass.ENUM,
                    options=tuple(POWER_MODE.values()), value=mapped(POWER_MODE), category=EntityCategory.DIAGNOSTIC),
+        SensorSpec(key="sensor-alarms", state="sensorAlarms", name="Sensor alarms", value=_sensor_alarms,
+                   attributes=_sensor_alarm_attributes, icon="mdi:bell-alert", category=EntityCategory.DIAGNOSTIC),
+        SensorSpec(key="timer-alarm-at", state="timerAlarm", name="Timer alarm at",
+                   device_class=SensorDeviceClass.TIMESTAMP, value=_timer_alarm_at,
+                   attributes=_timer_alarm_attributes, category=EntityCategory.DIAGNOSTIC),
     ),
     binary_sensors=(
         # deviceState: 0 running and 3 error (it reports), 1 offline, 2 turned off; 4 asleep is unknown.

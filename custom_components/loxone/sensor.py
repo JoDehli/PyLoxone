@@ -640,6 +640,8 @@ class LoxoneMeterSensor(LoxoneSensor, SensorEntity):
         device_info = kwargs.get("device_info")
         if device_info:
             self._attr_device_info = device_info
+        if kwargs.get("enabled_default") is False:
+            self._attr_entity_registry_enabled_default = False
         if kwargs.get("storage"):
             # Structure file, Meter: "storage" is the current fill level of a
             # storage meter (a battery, a tank). It goes up and down, so it is

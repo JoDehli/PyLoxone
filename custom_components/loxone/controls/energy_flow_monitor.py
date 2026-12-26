@@ -1,11 +1,14 @@
 """Energy flow monitor, structure file 17.3 "EnergyFlowMonitor".
 
 The section is called EnergyFlowMonitor; the text and the Loxone app call the
-block EFM. Both type names are registered (the JSON type of a real block is
-not confirmed here).
+block EFM. Both type names are registered; real structure files use
+``EFM``.
 
 Details: ``nodes`` (root nodes carry ``title`` and ``actualEfmState``, the
-name of their live state), ``actualFormat`` (unit of the power values).
+name of their live state), ``actualFormat`` (unit of the power values). The
+spec calls ``actualEfmState`` the name of the state property; both real
+structure files carry the UUID of the state (that of ``actual0`` ...)
+instead, so either is accepted.
 States: ``Ppwr``, ``Gpwr``, ``Spwr`` (power, unit from ``actualFormat``),
 ``Pre``, ``Pri`` (export/import price per kWh), ``CO2`` (kg/kWh),
 ``actual0`` ... ``actualN`` (live value of the root nodes).
@@ -50,11 +53,22 @@ POWER_SPECS = (
 )
 
 
+def _node_state(control: dict, value) -> str | None:
+    """Return the name of a root node's live state: ``actualEfmState`` is a
+    state name (spec) or the UUID of one of the control's states (real files)."""
+    if not isinstance(value, str) or not value:
+        return None
+    states = control.get("states") or {}
+    if value in states:
+        return value
+    return next((name for name, uuid in states.items() if uuid == value), None)
+
+
 def _sensors(control: dict, ctx: SetupContext) -> list:
     specs = list(POWER_SPECS)
     for node in (control.get("details") or {}).get("nodes") or []:
-        if isinstance(node, dict) and node.get("actualEfmState"):
-            state = node["actualEfmState"]
+        state = _node_state(control, node.get("actualEfmState")) if isinstance(node, dict) else None
+        if state:
             specs.append(_power(state.lower(), state, node.get("title") or state))
     return build_spec_entities(control, specs, FlowSensor)
 

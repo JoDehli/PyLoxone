@@ -17453,6 +17453,545 @@
   {
     "attributes": {
       "category": "Category 10",
+      "device_class": "power",
+      "device_type": "EFM",
+      "friendly_name": "EFM 1 EFM 2",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_class": "measurement",
+      "state_key": "actual0",
+      "unit_of_measurement": "kW",
+      "uuid": "1f0000da-0000-4000-ffff0000000000da"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "EFM",
+      "model_id": null,
+      "name": "EFM 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000da-0000-4000-ffff0000000000da",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_efm_1_efm_2",
+    "original_name": "EFM 1 EFM 2",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kW"
+    },
+    "state": "unknown",
+    "unique_id": "1f0000da-0000-4000-ffff0000000000da-actual0"
+  },
+  {
+    "attributes": {
+      "category": "Category 10",
+      "device_class": "power",
+      "device_type": "EFM",
+      "friendly_name": "EFM 1 EFM 26",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_class": "measurement",
+      "state_key": "actual1",
+      "unit_of_measurement": "kW",
+      "uuid": "1f0000da-0000-4000-ffff0000000000da"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "EFM",
+      "model_id": null,
+      "name": "EFM 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000da-0000-4000-ffff0000000000da",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_efm_1_efm_26",
+    "original_name": "EFM 1 EFM 26",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kW"
+    },
+    "state": "unknown",
+    "unique_id": "1f0000da-0000-4000-ffff0000000000da-actual1"
+  },
+  {
+    "attributes": {
+      "category": "Category 10",
+      "device_class": "power",
+      "device_type": "EFM",
+      "friendly_name": "EFM 1 EFM 36",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_class": "measurement",
+      "state_key": "actual10",
+      "unit_of_measurement": "kW",
+      "uuid": "1f0000da-0000-4000-ffff0000000000da"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "EFM",
+      "model_id": null,
+      "name": "EFM 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000da-0000-4000-ffff0000000000da",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_efm_1_efm_36",
+    "original_name": "EFM 1 EFM 36",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kW"
+    },
+    "state": "unknown",
+    "unique_id": "1f0000da-0000-4000-ffff0000000000da-actual10"
+  },
+  {
+    "attributes": {
+      "category": "Category 10",
+      "device_class": "power",
+      "device_type": "EFM",
+      "friendly_name": "EFM 1 EFM 28",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_class": "measurement",
+      "state_key": "actual2",
+      "unit_of_measurement": "kW",
+      "uuid": "1f0000da-0000-4000-ffff0000000000da"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "EFM",
+      "model_id": null,
+      "name": "EFM 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000da-0000-4000-ffff0000000000da",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_efm_1_efm_28",
+    "original_name": "EFM 1 EFM 28",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kW"
+    },
+    "state": "unknown",
+    "unique_id": "1f0000da-0000-4000-ffff0000000000da-actual2"
+  },
+  {
+    "attributes": {
+      "category": "Category 10",
+      "device_class": "power",
+      "device_type": "EFM",
+      "friendly_name": "EFM 1 EFM 29",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_class": "measurement",
+      "state_key": "actual3",
+      "unit_of_measurement": "kW",
+      "uuid": "1f0000da-0000-4000-ffff0000000000da"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "EFM",
+      "model_id": null,
+      "name": "EFM 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000da-0000-4000-ffff0000000000da",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_efm_1_efm_29",
+    "original_name": "EFM 1 EFM 29",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kW"
+    },
+    "state": "unknown",
+    "unique_id": "1f0000da-0000-4000-ffff0000000000da-actual3"
+  },
+  {
+    "attributes": {
+      "category": "Category 10",
+      "device_class": "power",
+      "device_type": "EFM",
+      "friendly_name": "EFM 1 EFM 30",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_class": "measurement",
+      "state_key": "actual4",
+      "unit_of_measurement": "kW",
+      "uuid": "1f0000da-0000-4000-ffff0000000000da"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "EFM",
+      "model_id": null,
+      "name": "EFM 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000da-0000-4000-ffff0000000000da",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_efm_1_efm_30",
+    "original_name": "EFM 1 EFM 30",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kW"
+    },
+    "state": "unknown",
+    "unique_id": "1f0000da-0000-4000-ffff0000000000da-actual4"
+  },
+  {
+    "attributes": {
+      "category": "Category 10",
+      "device_class": "power",
+      "device_type": "EFM",
+      "friendly_name": "EFM 1 EFM 31",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_class": "measurement",
+      "state_key": "actual5",
+      "unit_of_measurement": "kW",
+      "uuid": "1f0000da-0000-4000-ffff0000000000da"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "EFM",
+      "model_id": null,
+      "name": "EFM 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000da-0000-4000-ffff0000000000da",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_efm_1_efm_31",
+    "original_name": "EFM 1 EFM 31",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kW"
+    },
+    "state": "unknown",
+    "unique_id": "1f0000da-0000-4000-ffff0000000000da-actual5"
+  },
+  {
+    "attributes": {
+      "category": "Category 10",
+      "device_class": "power",
+      "device_type": "EFM",
+      "friendly_name": "EFM 1 EFM 32",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_class": "measurement",
+      "state_key": "actual6",
+      "unit_of_measurement": "kW",
+      "uuid": "1f0000da-0000-4000-ffff0000000000da"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "EFM",
+      "model_id": null,
+      "name": "EFM 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000da-0000-4000-ffff0000000000da",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_efm_1_efm_32",
+    "original_name": "EFM 1 EFM 32",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kW"
+    },
+    "state": "unknown",
+    "unique_id": "1f0000da-0000-4000-ffff0000000000da-actual6"
+  },
+  {
+    "attributes": {
+      "category": "Category 10",
+      "device_class": "power",
+      "device_type": "EFM",
+      "friendly_name": "EFM 1 EFM 33",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_class": "measurement",
+      "state_key": "actual7",
+      "unit_of_measurement": "kW",
+      "uuid": "1f0000da-0000-4000-ffff0000000000da"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "EFM",
+      "model_id": null,
+      "name": "EFM 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000da-0000-4000-ffff0000000000da",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_efm_1_efm_33",
+    "original_name": "EFM 1 EFM 33",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kW"
+    },
+    "state": "unknown",
+    "unique_id": "1f0000da-0000-4000-ffff0000000000da-actual7"
+  },
+  {
+    "attributes": {
+      "category": "Category 10",
+      "device_class": "power",
+      "device_type": "EFM",
+      "friendly_name": "EFM 1 EFM 34",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_class": "measurement",
+      "state_key": "actual8",
+      "unit_of_measurement": "kW",
+      "uuid": "1f0000da-0000-4000-ffff0000000000da"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "EFM",
+      "model_id": null,
+      "name": "EFM 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000da-0000-4000-ffff0000000000da",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_efm_1_efm_34",
+    "original_name": "EFM 1 EFM 34",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kW"
+    },
+    "state": "unknown",
+    "unique_id": "1f0000da-0000-4000-ffff0000000000da-actual8"
+  },
+  {
+    "attributes": {
+      "category": "Category 10",
+      "device_class": "power",
+      "device_type": "EFM",
+      "friendly_name": "EFM 1 EFM 35",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_class": "measurement",
+      "state_key": "actual9",
+      "unit_of_measurement": "kW",
+      "uuid": "1f0000da-0000-4000-ffff0000000000da"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "EFM",
+      "model_id": null,
+      "name": "EFM 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000da-0000-4000-ffff0000000000da",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_efm_1_efm_35",
+    "original_name": "EFM 1 EFM 35",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kW"
+    },
+    "state": "unknown",
+    "unique_id": "1f0000da-0000-4000-ffff0000000000da-actual9"
+  },
+  {
+    "attributes": {
+      "category": "Category 10",
       "device_type": "EFM",
       "friendly_name": "EFM 1 CO2 factor",
       "icon": "mdi:molecule-co2",
@@ -18478,6 +19017,158 @@
     "unique_id": "1f0001ac-0000-4000-ffff0000000001ac"
   },
   {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Unidirectional Meter",
+      "model_id": null,
+      "name": "Meter 1",
+      "suggested_area": null,
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000f4-0000-4000-ffff0000000000f4",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.meter_1_total_today",
+    "original_name": "Meter 1 Total today",
+    "registry": {
+      "capabilities": {
+        "state_class": "total_increasing"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "energy",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kWh"
+    },
+    "state": null,
+    "unique_id": "1f0001ad-0000-4000-ffff0000000001ad"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Unidirectional Meter",
+      "model_id": null,
+      "name": "Meter 1",
+      "suggested_area": null,
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000f4-0000-4000-ffff0000000000f4",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.meter_1_total_this_week",
+    "original_name": "Meter 1 Total this week",
+    "registry": {
+      "capabilities": {
+        "state_class": "total_increasing"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "energy",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kWh"
+    },
+    "state": null,
+    "unique_id": "1f0001ae-0000-4000-ffff0000000001ae"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Unidirectional Meter",
+      "model_id": null,
+      "name": "Meter 1",
+      "suggested_area": null,
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000f4-0000-4000-ffff0000000000f4",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.meter_1_total_this_month",
+    "original_name": "Meter 1 Total this month",
+    "registry": {
+      "capabilities": {
+        "state_class": "total_increasing"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "energy",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kWh"
+    },
+    "state": null,
+    "unique_id": "1f0001af-0000-4000-ffff0000000001af"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Unidirectional Meter",
+      "model_id": null,
+      "name": "Meter 1",
+      "suggested_area": null,
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000f4-0000-4000-ffff0000000000f4",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.meter_1_total_this_year",
+    "original_name": "Meter 1 Total this year",
+    "registry": {
+      "capabilities": {
+        "state_class": "total_increasing"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "energy",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kWh"
+    },
+    "state": null,
+    "unique_id": "1f0001b0-0000-4000-ffff0000000001b0"
+  },
+  {
     "attributes": {
       "category": "Category 8",
       "device_class": "enum",
@@ -19413,6 +20104,64 @@
     },
     "state": "unknown",
     "unique_id": "1f00023d-0000-4000-ffff00000000023d-air_quality_max"
+  },
+  {
+    "attributes": {
+      "category": "Category 3",
+      "device_class": "enum",
+      "device_type": "Ventilation",
+      "friendly_name": "Ventilation 1 Control info",
+      "options": [
+        "ok",
+        "error",
+        "warning",
+        "info"
+      ],
+      "platform": "loxone",
+      "room": "Room 3",
+      "state_key": "controlInfo",
+      "uuid": "1f00023d-0000-4000-ffff00000000023d"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Ventilation",
+      "model_id": null,
+      "name": "Ventilation 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00023d-0000-4000-ffff00000000023d",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_ventilation_1_control_info",
+    "original_name": "Ventilation 1 Control info",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "ok",
+          "error",
+          "warning",
+          "info"
+        ]
+      },
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00023d-0000-4000-ffff00000000023d-control_info"
   },
   {
     "attributes": {
