@@ -7,7 +7,7 @@ belongs to and the ``factory`` that creates its entities.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -19,6 +19,38 @@ from homeassistant.const import Platform
 from .. import LoxoneEntity
 from ..const import SENDDOMAIN
 from ..helpers import get_or_create_device
+
+
+def _strings(value: Any) -> Iterator[str]:
+    """Every string in a nested structure of dicts, lists and tuples."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for item in value.values():
+            yield from _strings(item)
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            yield from _strings(item)
+
+
+def collect_uuids(control: dict) -> set[str]:
+    """Return every UUID the structure file assigns to one control.
+
+    That is the control's ``uuidAction``, all values of its ``states`` (also
+    when nested in lists or dicts) and, recursively, the same for its
+    ``subControls``. Empty strings are dropped: a state the Miniserver leaves
+    empty has no UUID.
+
+    Not included: references that are no value states, such as ``room``,
+    ``cat``, ``lightcontroller_id`` and ``links``. A message router that
+    delivers by this set needs ``tests/test_handler_subscription.py`` to show
+    that no handler reacts to anything outside it.
+    """
+    uuids = {control["uuidAction"]} if control.get("uuidAction") else set()
+    uuids |= {value for value in _strings(control.get("states") or {}) if value}
+    for sub_control in (control.get("subControls") or {}).values():
+        uuids |= collect_uuids(sub_control)
+    return uuids
 
 
 @dataclass(frozen=True)
