@@ -37,18 +37,19 @@ homeassistant:
 
 ## Heating diagnostics
 
-Loxone documents the native states `stage`, `currentStatus`, `demandHeat`,
-`demandCool`, and `threshold` for `ClimateControllerUS`. A plain
-`ClimateController` may omit them. PyLoxone exposes these diagnostics when
-the Miniserver reports the corresponding states.
+PyLoxone supports heating diagnostics on both `ClimateController` and
+`ClimateControllerUS` when the Miniserver reports the corresponding native
+states: `stage`, `currentStatus`, `demandHeat`, `demandCool`, and `threshold`.
+Availability depends on the controller and firmware. Loxone's V17 structure
+file lists these states under `ClimateControllerUS`.
 
 The HVAC summary sensor exposes `stage` (0 off, 1 first stage, 2 second
-stage) and `current_status` (the native status bitmask). The derived
-`current_status_flags` list names the documented
-active flags (e.g. `heating_stage_1`, `minimum_off_time_delay`,
-`insufficient_heating_demand`). Zero is an empty list; unknown bits remain
-in the numeric status and are not given speculative names. The existing `heat_demand` and `cool_demand` attributes
-count linked rooms requesting heat or cooling.
+stage) and `current_status` (the native status bitmask) as independent values.
+`current_status_flags` decodes the status bitmask using the documented flag
+names, such as `heating_stage_1` and `insufficient_heating_demand`. A zero
+status yields an empty list. Unknown bits remain available in the raw
+`current_status`. The `heat_demand` and `cool_demand` attributes count linked
+rooms requesting heat or cooling.
 
 The **Heating demand**, **Cooling demand**, and **Switch-on threshold**
 diagnostic sensors are read-only percentages and disabled

@@ -157,14 +157,15 @@ def test_invalid_diagnostics_do_not_reset_linked_room_demand():
     hass.bus.async_fire.assert_called_once_with(CLIMATE_EVENT, {"uuid": "room", "value": 1})
 
 
+@pytest.mark.parametrize("controller_type", ["ClimateController", "ClimateControllerUS"])
 async def test_heating_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
-    hass, loxapp3, monkeypatch, mock_connection, mock_entry, setup_loxone_entry
+    hass, loxapp3, monkeypatch, mock_connection, mock_entry, setup_loxone_entry, controller_type
 ):
     """Use the upstream offline HA harness, mocking only the connection."""
     from homeassistant.helpers import entity_registry as er
 
     controls = loxapp3["controls"]
-    source = next(c for c in controls.values() if c["type"] == "ClimateControllerUS")
+    source = next(c for c in controls.values() if c["type"] == controller_type)
     room = next(c for c in controls.values() if c["type"] == "IRoomControllerV2")
     test_states = {
         "controls": "63746c3a-0121-9696-ffff-0000000000010001",
@@ -209,39 +210,44 @@ async def test_heating_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
     await hass.async_block_till_done()
 
 
+@pytest.mark.parametrize("controller_type", ["ClimateController", "ClimateControllerUS"])
 async def test_hvac_percentage_sensors_are_opt_in(  # noqa: PLR0913
-    hass, loxapp3, monkeypatch, mock_connection, mock_entry, setup_loxone_entry
+    hass, loxapp3, monkeypatch, mock_connection, mock_entry, setup_loxone_entry, controller_type
 ):
     """Enable registered diagnostics and exercise live-style value messages."""
     from homeassistant.helpers import entity_registry as er
 
     controls = loxapp3["controls"].values()
-    hvac = next(control for control in controls if control["type"] == "ClimateController")
-    hvac_us = next(control for control in controls if control["type"] == "ClimateControllerUS")
+    hvac = next(control for control in controls if control["type"] == controller_type)
+    without_states = next(
+        control for control in controls
+        if control["type"] in ("ClimateController", "ClimateControllerUS")
+        and control["type"] != controller_type
+    )
     sources = (
         ("demandHeat", "heat-demand-percent", "heat", 37.5, "measurement"),
         ("demandCool", "cool-demand-percent", "cool", 0, "measurement"),
         ("threshold", "demand-threshold-percent", "threshold", 100, None),
     )
     for state, _, uuid, _, _ in sources:
-        monkeypatch.setitem(hvac_us["states"], state, uuid)
+        monkeypatch.setitem(hvac["states"], state, uuid)
 
     entry = await setup_loxone_entry(mock_entry)
     registry = er.async_get(hass)
-    plain_uuid = hvac["uuidAction"]
-    plain_id = registry.async_get_entity_id("sensor", "loxone", plain_uuid)
-    assert plain_id is not None
-    plain_summary = hass.states.get(plain_id)
-    assert plain_summary is not None
-    assert "stage" not in plain_summary.attributes
-    assert "current_status" not in plain_summary.attributes
-    assert "current_status_flags" not in plain_summary.attributes
+    other_uuid = without_states["uuidAction"]
+    other_id = registry.async_get_entity_id("sensor", "loxone", other_uuid)
+    assert other_id is not None
+    other_summary = hass.states.get(other_id)
+    assert other_summary is not None
+    assert "stage" not in other_summary.attributes
+    assert "current_status" not in other_summary.attributes
+    assert "current_status_flags" not in other_summary.attributes
 
-    parent_uuid = hvac_us["uuidAction"]
+    parent_uuid = hvac["uuidAction"]
     parent_id = registry.async_get_entity_id("sensor", "loxone", parent_uuid)
     registered = []
     for _, key, uuid, value, state_class in sources:
-        assert registry.async_get_entity_id("sensor", "loxone", f"{plain_uuid}-{key}") is None
+        assert registry.async_get_entity_id("sensor", "loxone", f"{other_uuid}-{key}") is None
         entity_id = registry.async_get_entity_id("sensor", "loxone", f"{parent_uuid}-{key}")
         entity = registry.async_get(entity_id)
         assert entity.device_id == registry.async_get(parent_id).device_id
