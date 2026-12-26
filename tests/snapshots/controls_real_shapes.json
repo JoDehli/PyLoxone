@@ -1566,6 +1566,50 @@
   {
     "attributes": {
       "category": "Category 7",
+      "device_type": "SteakThermo",
+      "friendly_name": "SteakThermo 1 Green connected",
+      "icon": "mdi:thermometer-probe",
+      "platform": "loxone",
+      "room": "Room 2",
+      "uuid": "1f00017e-0000-4000-ffff00000000017e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SteakThermo",
+      "model_id": null,
+      "name": "SteakThermo 1",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00017e-0000-4000-ffff00000000017e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.room_2_steakthermo_1_green_connected",
+    "original_name": "SteakThermo 1 Green connected",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:thermometer-probe",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00017e-0000-4000-ffff00000000017e-green-connected"
+  },
+  {
+    "attributes": {
+      "category": "Category 7",
       "device_class": "connectivity",
       "device_type": "SteakThermo",
       "friendly_name": "SteakThermo 1 Online",
@@ -1697,6 +1741,50 @@
     },
     "state": "unknown",
     "unique_id": "1f00017e-0000-4000-ffff00000000017e-yellow-alarm"
+  },
+  {
+    "attributes": {
+      "category": "Category 7",
+      "device_type": "SteakThermo",
+      "friendly_name": "SteakThermo 1 Yellow connected",
+      "icon": "mdi:thermometer-probe",
+      "platform": "loxone",
+      "room": "Room 2",
+      "uuid": "1f00017e-0000-4000-ffff00000000017e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SteakThermo",
+      "model_id": null,
+      "name": "SteakThermo 1",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00017e-0000-4000-ffff00000000017e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.room_2_steakthermo_1_yellow_connected",
+    "original_name": "SteakThermo 1 Yellow connected",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:thermometer-probe",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00017e-0000-4000-ffff00000000017e-yellow-connected"
   },
   {
     "attributes": {
@@ -3328,6 +3416,104 @@
   },
   {
     "attributes": {
+      "category": "Category 5",
+      "device_type": "PresenceDetector",
+      "friendly_name": "PresenceDetector 1 Presence off",
+      "icon": "mdi:account-off",
+      "platform": "loxone",
+      "room": "Room 3",
+      "uuid": "1f00005e-0000-4000-ffff00000000005e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PresenceDetector",
+      "model_id": null,
+      "name": "PresenceDetector 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f00005c-0000-4000-ffff00000000005c",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00005e-0000-4000-ffff00000000005e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.room_3_presencedetector_1_presence_off",
+    "original_name": "PresenceDetector 1 Presence off",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:account-off",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00005e-0000-4000-ffff00000000005e-presence-off"
+  },
+  {
+    "attributes": {
+      "category": "Category 5",
+      "device_type": "PresenceDetector",
+      "friendly_name": "PresenceDetector 1 Presence on",
+      "icon": "mdi:account-check",
+      "platform": "loxone",
+      "room": "Room 3",
+      "uuid": "1f00005e-0000-4000-ffff00000000005e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PresenceDetector",
+      "model_id": null,
+      "name": "PresenceDetector 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f00005c-0000-4000-ffff00000000005c",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00005e-0000-4000-ffff00000000005e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.room_3_presencedetector_1_presence_on",
+    "original_name": "PresenceDetector 1 Presence on",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:account-check",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00005e-0000-4000-ffff00000000005e-presence-on"
+  },
+  {
+    "attributes": {
       "category": "Category 3",
       "device_type": "ClimateControllerUS",
       "friendly_name": "ClimateControllerUS 1 Stop emergency heat timer",
@@ -3720,6 +3906,51 @@
     },
     "state": "unknown",
     "unique_id": "1f000146-0000-4000-ffff000000000146-pulse"
+  },
+  {
+    "attributes": {
+      "category": "Category 12",
+      "device_type": "PulseAt",
+      "friendly_name": "PulseAt 1 Pulse daily",
+      "icon": "mdi:calendar-refresh",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "oneTimePulseDate",
+      "uuid": "1f000146-0000-4000-ffff000000000146"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PulseAt",
+      "model_id": null,
+      "name": "PulseAt 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000146-0000-4000-ffff000000000146",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.room_6_pulseat_1_pulse_daily",
+    "original_name": "PulseAt 1 Pulse daily",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:calendar-refresh",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000146-0000-4000-ffff000000000146-pulse-daily"
   },
   {
     "attributes": {
@@ -4694,6 +4925,50 @@
   },
   {
     "attributes": {
+      "category": "Category 12",
+      "device_type": "PulseAt",
+      "friendly_name": "PulseAt 1 One-time pulse",
+      "icon": "mdi:calendar-clock",
+      "platform": "loxone",
+      "room": "Room 6",
+      "uuid": "1f000146-0000-4000-ffff000000000146"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PulseAt",
+      "model_id": null,
+      "name": "PulseAt 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000146-0000-4000-ffff000000000146",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "datetime",
+    "entity_id": "datetime.room_6_pulseat_1_one_time_pulse",
+    "original_name": "PulseAt 1 One-time pulse",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:calendar-clock",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000146-0000-4000-ffff000000000146-one-time-pulse-set"
+  },
+  {
+    "attributes": {
       "category": "Category 6",
       "device_type": "Ventilation",
       "friendly_name": "Ventilation 1",
@@ -5546,6 +5821,66 @@
       "category": "Category 5",
       "device_class": "duration",
       "device_type": "PresenceDetector",
+      "friendly_name": "PresenceDetector 1 Presence duration",
+      "icon": "mdi:timer-cog-outline",
+      "max": 86400,
+      "min": 1,
+      "mode": "box",
+      "platform": "loxone",
+      "room": "Room 3",
+      "step": 1,
+      "unit_of_measurement": "s",
+      "uuid": "1f00005e-0000-4000-ffff00000000005e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PresenceDetector",
+      "model_id": null,
+      "name": "PresenceDetector 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f00005c-0000-4000-ffff00000000005c",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00005e-0000-4000-ffff00000000005e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_3_presencedetector_1_presence_duration",
+    "original_name": "PresenceDetector 1 Presence duration",
+    "registry": {
+      "capabilities": {
+        "max": 86400,
+        "min": 1,
+        "mode": "box",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": "duration",
+      "original_icon": "mdi:timer-cog-outline",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "s"
+    },
+    "state": "300.0",
+    "unique_id": "1f00005e-0000-4000-ffff00000000005e-presence-duration"
+  },
+  {
+    "attributes": {
+      "category": "Category 5",
+      "device_class": "duration",
+      "device_type": "PresenceDetector",
       "friendly_name": "PresenceDetector 1 Overrun time",
       "max": 86400,
       "min": 0,
@@ -6001,6 +6336,60 @@
   },
   {
     "attributes": {
+      "category": "Category 12",
+      "device_type": "PulseAt",
+      "friendly_name": "PulseAt 1 Type",
+      "icon": "mdi:shape-outline",
+      "max": 99,
+      "min": 0,
+      "mode": "box",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "type",
+      "step": 1,
+      "uuid": "1f000146-0000-4000-ffff000000000146"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PulseAt",
+      "model_id": null,
+      "name": "PulseAt 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000146-0000-4000-ffff000000000146",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_6_pulseat_1_type",
+    "original_name": "PulseAt 1 Type",
+    "registry": {
+      "capabilities": {
+        "max": 99,
+        "min": 0,
+        "mode": "box",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:shape-outline",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000146-0000-4000-ffff000000000146-type"
+  },
+  {
+    "attributes": {
       "category": "Category 7",
       "device_type": "SteakThermo",
       "friendly_name": "SteakThermo 1 Display brightness",
@@ -6057,6 +6446,60 @@
   {
     "attributes": {
       "category": "Category 7",
+      "device_type": "SteakThermo",
+      "friendly_name": "SteakThermo 1 Green target",
+      "icon": "mdi:thermometer-check",
+      "max": 300,
+      "min": 0,
+      "mode": "box",
+      "platform": "loxone",
+      "room": "Room 2",
+      "step": 1,
+      "unit_of_measurement": "\u00b0C",
+      "uuid": "1f00017e-0000-4000-ffff00000000017e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SteakThermo",
+      "model_id": null,
+      "name": "SteakThermo 1",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00017e-0000-4000-ffff00000000017e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_2_steakthermo_1_green_target",
+    "original_name": "SteakThermo 1 Green target",
+    "registry": {
+      "capabilities": {
+        "max": 300,
+        "min": 0,
+        "mode": "box",
+        "step": 1
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:thermometer-check",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "\u00b0C"
+    },
+    "state": "unknown",
+    "unique_id": "1f00017e-0000-4000-ffff00000000017e-green-target-set"
+  },
+  {
+    "attributes": {
+      "category": "Category 7",
       "device_class": "duration",
       "device_type": "SteakThermo",
       "friendly_name": "SteakThermo 1 Timer duration",
@@ -6108,6 +6551,60 @@
     },
     "state": "unknown",
     "unique_id": "1f00017e-0000-4000-ffff00000000017e-timer-duration"
+  },
+  {
+    "attributes": {
+      "category": "Category 7",
+      "device_type": "SteakThermo",
+      "friendly_name": "SteakThermo 1 Yellow target",
+      "icon": "mdi:thermometer-check",
+      "max": 300,
+      "min": 0,
+      "mode": "box",
+      "platform": "loxone",
+      "room": "Room 2",
+      "step": 1,
+      "unit_of_measurement": "\u00b0C",
+      "uuid": "1f00017e-0000-4000-ffff00000000017e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SteakThermo",
+      "model_id": null,
+      "name": "SteakThermo 1",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00017e-0000-4000-ffff00000000017e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_2_steakthermo_1_yellow_target",
+    "original_name": "SteakThermo 1 Yellow target",
+    "registry": {
+      "capabilities": {
+        "max": 300,
+        "min": 0,
+        "mode": "box",
+        "step": 1
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:thermometer-check",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "\u00b0C"
+    },
+    "state": "unknown",
+    "unique_id": "1f00017e-0000-4000-ffff00000000017e-yellow-target-set"
   },
   {
     "attributes": {
@@ -6328,6 +6825,59 @@
     },
     "state": "unknown",
     "unique_id": "1f00019f-0000-4000-ffff00000000019f-presencemin"
+  },
+  {
+    "attributes": {
+      "friendly_name": "IntercomV2 1 Bell images",
+      "icon": "mdi:image-multiple",
+      "max": 100,
+      "min": 0,
+      "mode": "box",
+      "step": 1
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_5_intercomv2_1_bell_images",
+    "original_name": "Bell images",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "box",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:image-multiple",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-bell-images"
   },
   {
     "attributes": {
@@ -6552,6 +7102,66 @@
   },
   {
     "attributes": {
+      "category": "Category 3",
+      "device_type": "ClimateControllerUS",
+      "friendly_name": "ClimateControllerUS 1 Service mode",
+      "icon": "mdi:wrench",
+      "options": [
+        "Off",
+        "Standby",
+        "Heating on",
+        "Cooling on",
+        "Fan on"
+      ],
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "serviceMode",
+      "uuid": "1f000071-0000-4000-ffff000000000071"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "ClimateControllerUS",
+      "model_id": null,
+      "name": "ClimateControllerUS 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000071-0000-4000-ffff000000000071",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "select",
+    "entity_id": "select.room_6_climatecontrollerus_1_service_mode",
+    "original_name": "ClimateControllerUS 1 Service mode",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "Off",
+          "Standby",
+          "Heating on",
+          "Cooling on",
+          "Fan on"
+        ]
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:wrench",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000071-0000-4000-ffff000000000071-service-mode"
+  },
+  {
+    "attributes": {
       "category": "Category 11",
       "device_type": "Wallbox2",
       "friendly_name": "Wallbox2 1 Charging mode",
@@ -6733,6 +7343,276 @@
     },
     "state": "unknown",
     "unique_id": "1f00015d-0000-4000-ffff00000000015d"
+  },
+  {
+    "attributes": {
+      "friendly_name": "SteakThermo 1 Active control",
+      "icon": "mdi:remote",
+      "options": []
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SteakThermo",
+      "model_id": null,
+      "name": "SteakThermo 1",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00017e-0000-4000-ffff00000000017e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "select",
+    "entity_id": "select.room_2_steakthermo_1_active_control",
+    "original_name": "SteakThermo 1 Active control",
+    "registry": {
+      "capabilities": {
+        "options": []
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:remote",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "1f00017e-0000-4000-ffff00000000017e-active-control"
+  },
+  {
+    "attributes": {
+      "friendly_name": "IntercomV2 1 External frame rate",
+      "icon": "mdi:filmstrip",
+      "options": [
+        "IntercomV2 2",
+        "IntercomV2 3",
+        "IntercomV2 4",
+        "IntercomV2 5"
+      ]
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "select",
+    "entity_id": "select.room_5_intercomv2_1_external_frame_rate",
+    "original_name": "External frame rate",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "IntercomV2 2",
+          "IntercomV2 3",
+          "IntercomV2 4",
+          "IntercomV2 5"
+        ]
+      },
+      "entity_category": "config",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:filmstrip",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-external-framerate"
+  },
+  {
+    "attributes": {
+      "friendly_name": "IntercomV2 1 External resolution",
+      "icon": "mdi:video-high-definition",
+      "options": [
+        "IntercomV2 6",
+        "IntercomV2 7",
+        "IntercomV2 8",
+        "IntercomV2 9"
+      ]
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "select",
+    "entity_id": "select.room_5_intercomv2_1_external_resolution",
+    "original_name": "External resolution",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "IntercomV2 6",
+          "IntercomV2 7",
+          "IntercomV2 8",
+          "IntercomV2 9"
+        ]
+      },
+      "entity_category": "config",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:video-high-definition",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-external-resolution"
+  },
+  {
+    "attributes": {
+      "friendly_name": "IntercomV2 1 Internal frame rate",
+      "icon": "mdi:filmstrip",
+      "options": [
+        "IntercomV2 2",
+        "IntercomV2 3",
+        "IntercomV2 4",
+        "IntercomV2 5"
+      ]
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "select",
+    "entity_id": "select.room_5_intercomv2_1_internal_frame_rate",
+    "original_name": "Internal frame rate",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "IntercomV2 2",
+          "IntercomV2 3",
+          "IntercomV2 4",
+          "IntercomV2 5"
+        ]
+      },
+      "entity_category": "config",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:filmstrip",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-internal-framerate"
+  },
+  {
+    "attributes": {
+      "friendly_name": "IntercomV2 1 Internal resolution",
+      "icon": "mdi:video-high-definition",
+      "options": [
+        "IntercomV2 6",
+        "IntercomV2 7",
+        "IntercomV2 8",
+        "IntercomV2 9"
+      ]
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "select",
+    "entity_id": "select.room_5_intercomv2_1_internal_resolution",
+    "original_name": "Internal resolution",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "IntercomV2 6",
+          "IntercomV2 7",
+          "IntercomV2 8",
+          "IntercomV2 9"
+        ]
+      },
+      "entity_category": "config",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:video-high-definition",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-internal-resolution"
   },
   {
     "attributes": {
@@ -6933,6 +7813,207 @@
     },
     "state": "unknown",
     "unique_id": "1f000008-0000-4000-ffff000000000008/events"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_class": "enum",
+      "device_type": "Alarm",
+      "friendly_name": "Alarm 1 Next alarm level",
+      "icon": "mdi:stairs-up",
+      "options": [
+        "none",
+        "silent",
+        "acoustic",
+        "optical",
+        "internal",
+        "external",
+        "remote"
+      ],
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "nextLevel",
+      "uuid": "1f000009-0000-4000-ffff000000000009"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Alarm",
+      "model_id": null,
+      "name": "Alarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000009-0000-4000-ffff000000000009",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_alarm_1_next_alarm_level",
+    "original_name": "Alarm 1 Next alarm level",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "none",
+          "silent",
+          "acoustic",
+          "optical",
+          "internal",
+          "external",
+          "remote"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:stairs-up",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000009-0000-4000-ffff000000000009-next-level"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_class": "timestamp",
+      "device_type": "Alarm",
+      "friendly_name": "Alarm 1 Next level at",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "nextLevelAt",
+      "uuid": "1f000009-0000-4000-ffff000000000009"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Alarm",
+      "model_id": null,
+      "name": "Alarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000009-0000-4000-ffff000000000009",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_alarm_1_next_level_at",
+    "original_name": "Alarm 1 Next level at",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000009-0000-4000-ffff000000000009-next-level-at"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_class": "duration",
+      "device_type": "Alarm",
+      "friendly_name": "Alarm 1 Next level delay total",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "nextLevelDelayTotal",
+      "unit_of_measurement": "s",
+      "uuid": "1f000009-0000-4000-ffff000000000009"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Alarm",
+      "model_id": null,
+      "name": "Alarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000009-0000-4000-ffff000000000009",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_alarm_1_next_level_delay_total",
+    "original_name": "Alarm 1 Next level delay total",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "duration",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "s"
+    },
+    "state": "unknown",
+    "unique_id": "1f000009-0000-4000-ffff000000000009-next-level-delay-total"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_class": "timestamp",
+      "device_type": "Alarm",
+      "friendly_name": "Alarm 1 Alarm started",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "startTime",
+      "uuid": "1f000009-0000-4000-ffff000000000009"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Alarm",
+      "model_id": null,
+      "name": "Alarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000009-0000-4000-ffff000000000009",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_alarm_1_alarm_started",
+    "original_name": "Alarm 1 Alarm started",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000009-0000-4000-ffff000000000009-start-time"
   },
   {
     "attributes": {
@@ -8483,6 +9564,177 @@
   {
     "attributes": {
       "category": "Category 3",
+      "device_class": "enum",
+      "device_type": "ClimateControllerUS",
+      "friendly_name": "ClimateControllerUS 1 Outdoor temperature data",
+      "options": [
+        "not_enough_data",
+        "ok",
+        "no_data"
+      ],
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "outdoorTempInfo",
+      "uuid": "1f000071-0000-4000-ffff000000000071"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "ClimateControllerUS",
+      "model_id": null,
+      "name": "ClimateControllerUS 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000071-0000-4000-ffff000000000071",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_climatecontrollerus_1_outdoor_temperature_data",
+    "original_name": "ClimateControllerUS 1 Outdoor temperature data",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "not_enough_data",
+          "ok",
+          "no_data"
+        ]
+      },
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000071-0000-4000-ffff000000000071-outdoor-temp-info"
+  },
+  {
+    "attributes": {
+      "category": "Category 3",
+      "device_class": "enum",
+      "device_type": "ClimateControllerUS",
+      "friendly_name": "ClimateControllerUS 1 Outdoor temperature used",
+      "options": [
+        "not_used",
+        "average_48h",
+        "expected_48h",
+        "current"
+      ],
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "outdoorTempMode",
+      "uuid": "1f000071-0000-4000-ffff000000000071"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "ClimateControllerUS",
+      "model_id": null,
+      "name": "ClimateControllerUS 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000071-0000-4000-ffff000000000071",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_climatecontrollerus_1_outdoor_temperature_used",
+    "original_name": "ClimateControllerUS 1 Outdoor temperature used",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "not_used",
+          "average_48h",
+          "expected_48h",
+          "current"
+        ]
+      },
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000071-0000-4000-ffff000000000071-outdoor-temp-mode"
+  },
+  {
+    "attributes": {
+      "category": "Category 3",
+      "device_class": "enum",
+      "device_type": "ClimateControllerUS",
+      "friendly_name": "ClimateControllerUS 1 Stage",
+      "icon": "mdi:stairs",
+      "options": [
+        "off",
+        "first_stage",
+        "second_stage"
+      ],
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "stage",
+      "uuid": "1f000071-0000-4000-ffff000000000071"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "ClimateControllerUS",
+      "model_id": null,
+      "name": "ClimateControllerUS 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000071-0000-4000-ffff000000000071",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_climatecontrollerus_1_stage",
+    "original_name": "ClimateControllerUS 1 Stage",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "off",
+          "first_stage",
+          "second_stage"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:stairs",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000071-0000-4000-ffff000000000071-stage"
+  },
+  {
+    "attributes": {
+      "category": "Category 3",
       "device_type": "ClimateControllerUS",
       "friendly_name": "ClimateControllerUS 1 Threshold",
       "platform": "loxone",
@@ -9804,6 +11056,49 @@
     },
     "state": "unknown",
     "unique_id": "1f0000f5-0000-4000-ffff0000000000f5-device-state"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Jalousie",
+      "model_id": null,
+      "name": "Jalousie 1",
+      "suggested_area": "Room 7",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000f5-0000-4000-ffff0000000000f5",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.room_7_jalousie_1_end_position_outputs",
+    "original_name": "Jalousie 1 End position outputs",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "off",
+          "down",
+          "up",
+          "both"
+        ]
+      },
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:arrow-expand-vertical",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "1f0000f5-0000-4000-ffff0000000000f5-end-position-outputs"
   },
   {
     "attributes": {
@@ -11183,6 +12478,51 @@
   {
     "attributes": {
       "category": "Category 11",
+      "device_class": "timestamp",
+      "device_type": "SpotPriceOptimizer",
+      "friendly_name": "SpotPriceOptimizer 1 Forecast time",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "forecastsTimestamp",
+      "uuid": "1f00016e-0000-4000-ffff00000000016e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SpotPriceOptimizer",
+      "model_id": null,
+      "name": "SpotPriceOptimizer 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00016e-0000-4000-ffff00000000016e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_spotpriceoptimizer_1_forecast_time",
+    "original_name": "SpotPriceOptimizer 1 Forecast time",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00016e-0000-4000-ffff00000000016e-forecasts-time"
+  },
+  {
+    "attributes": {
+      "category": "Category 11",
       "device_type": "SpotPriceOptimizer",
       "friendly_name": "SpotPriceOptimizer 1 Maximum price",
       "platform": "loxone",
@@ -11670,6 +13010,42 @@
     "unique_id": "1f00017e-0000-4000-ffff00000000017e-power-mode"
   },
   {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SteakThermo",
+      "model_id": null,
+      "name": "SteakThermo 1",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00017e-0000-4000-ffff00000000017e",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.room_2_steakthermo_1_temperatures",
+    "original_name": "SteakThermo 1 Temperatures",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:thermometer-lines",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "1f00017e-0000-4000-ffff00000000017e-temperatures"
+  },
+  {
     "attributes": {
       "category": "Category 7",
       "device_class": "duration",
@@ -12043,6 +13419,52 @@
     },
     "state": "unknown",
     "unique_id": "1f00019f-0000-4000-ffff00000000019f-humidity_max"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_class": "timestamp",
+      "device_type": "Ventilation",
+      "friendly_name": "Ventilation 1 Override until",
+      "icon": "mdi:timer-outline",
+      "platform": "loxone",
+      "room": "Room 3",
+      "state_key": "overwriteUntil",
+      "uuid": "1f00019f-0000-4000-ffff00000000019f"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Ventilation",
+      "model_id": null,
+      "name": "Ventilation 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00019f-0000-4000-ffff00000000019f",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_ventilation_1_override_until",
+    "original_name": "Ventilation 1 Override until",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": "mdi:timer-outline",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00019f-0000-4000-ffff00000000019f-overwrite_until"
   },
   {
     "attributes": {
@@ -14095,6 +15517,51 @@
   },
   {
     "attributes": {
+      "category": "Category 8",
+      "device_type": "Alarm",
+      "friendly_name": "Alarm 1 Motion detection",
+      "icon": "mdi:motion-sensor",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "disabledMove",
+      "uuid": "1f000009-0000-4000-ffff000000000009"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Alarm",
+      "model_id": null,
+      "name": "Alarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000009-0000-4000-ffff000000000009",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.room_6_alarm_1_motion_detection",
+    "original_name": "Alarm 1 Motion detection",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:motion-sensor",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000009-0000-4000-ffff000000000009-motion"
+  },
+  {
+    "attributes": {
       "category": "Category 10",
       "device_type": "AlarmClock",
       "friendly_name": "AlarmClock 1 Wake alarm sloping",
@@ -14457,6 +15924,114 @@
     "unique_id": "1f0000f5-0000-4000-ffff0000000000f5-automatic"
   },
   {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Jalousie",
+      "model_id": null,
+      "name": "Jalousie 1",
+      "suggested_area": "Room 7",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000f5-0000-4000-ffff0000000000f5",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "switch",
+    "entity_id": "switch.room_7_jalousie_1_end_position_adjustment",
+    "original_name": "Jalousie 1 End position adjustment",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:arrow-expand-vertical",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "1f0000f5-0000-4000-ffff0000000000f5-end-position-adjustment"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Jalousie",
+      "model_id": null,
+      "name": "Jalousie 1",
+      "suggested_area": "Room 7",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000f5-0000-4000-ffff0000000000f5",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "switch",
+    "entity_id": "switch.room_7_jalousie_1_adjust_down",
+    "original_name": "Jalousie 1 Adjust down",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:arrow-down-bold",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "1f0000f5-0000-4000-ffff0000000000f5-end-position-down"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Jalousie",
+      "model_id": null,
+      "name": "Jalousie 1",
+      "suggested_area": "Room 7",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f0000f5-0000-4000-ffff0000000000f5",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "switch",
+    "entity_id": "switch.room_7_jalousie_1_adjust_up",
+    "original_name": "Jalousie 1 Adjust up",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:arrow-up-bold",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "1f0000f5-0000-4000-ffff0000000000f5-end-position-up"
+  },
+  {
     "attributes": {
       "friendly_name": "LightControllerV2 1 Presence Detection"
     },
@@ -14719,6 +16294,50 @@
   },
   {
     "attributes": {
+      "friendly_name": "IntercomV2 1 Live video on bell",
+      "icon": "mdi:video"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.room_5_intercomv2_1_live_video_on_bell",
+    "original_name": "Live video on bell",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:video",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-bell-preview"
+  },
+  {
+    "attributes": {
       "friendly_name": "IntercomV2 1 Mute doorbell",
       "icon": "mdi:bell-off"
     },
@@ -14821,6 +16440,209 @@
     },
     "state": "",
     "unique_id": "1f000093-0000-4000-ffff000000000093-mode-1-name"
+  },
+  {
+    "attributes": {
+      "category": "Category 7",
+      "device_type": "SteakThermo",
+      "friendly_name": "SteakThermo 1 Green name",
+      "icon": "mdi:rename",
+      "max": 64,
+      "min": 0,
+      "mode": "text",
+      "pattern": null,
+      "platform": "loxone",
+      "room": "Room 2",
+      "uuid": "1f00017e-0000-4000-ffff00000000017e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SteakThermo",
+      "model_id": null,
+      "name": "SteakThermo 1",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00017e-0000-4000-ffff00000000017e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "text",
+    "entity_id": "text.room_2_steakthermo_1_green_name",
+    "original_name": "SteakThermo 1 Green name",
+    "registry": {
+      "capabilities": {
+        "max": 64,
+        "min": 0,
+        "mode": "text",
+        "pattern": null
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:rename",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00017e-0000-4000-ffff00000000017e-green-name"
+  },
+  {
+    "attributes": {
+      "category": "Category 7",
+      "device_type": "SteakThermo",
+      "friendly_name": "SteakThermo 1 Yellow name",
+      "icon": "mdi:rename",
+      "max": 64,
+      "min": 0,
+      "mode": "text",
+      "pattern": null,
+      "platform": "loxone",
+      "room": "Room 2",
+      "uuid": "1f00017e-0000-4000-ffff00000000017e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SteakThermo",
+      "model_id": null,
+      "name": "SteakThermo 1",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00017e-0000-4000-ffff00000000017e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "text",
+    "entity_id": "text.room_2_steakthermo_1_yellow_name",
+    "original_name": "SteakThermo 1 Yellow name",
+    "registry": {
+      "capabilities": {
+        "max": 64,
+        "min": 0,
+        "mode": "text",
+        "pattern": null
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:rename",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00017e-0000-4000-ffff00000000017e-yellow-name"
+  },
+  {
+    "attributes": {
+      "friendly_name": "IntercomV2 1 Voice replies",
+      "icon": "mdi:account-voice",
+      "max": 255,
+      "min": 0,
+      "mode": "text",
+      "pattern": null
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "text",
+    "entity_id": "text.room_5_intercomv2_1_voice_replies",
+    "original_name": "Voice replies",
+    "registry": {
+      "capabilities": {
+        "max": 255,
+        "min": 0,
+        "mode": "text",
+        "pattern": null
+      },
+      "entity_category": "config",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:account-voice",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-replies"
+  },
+  {
+    "attributes": {
+      "category": "Category 12",
+      "device_type": "PulseAt",
+      "friendly_name": "PulseAt 1 Start time",
+      "icon": "mdi:clock-edit-outline",
+      "platform": "loxone",
+      "room": "Room 6",
+      "uuid": "1f000146-0000-4000-ffff000000000146"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PulseAt",
+      "model_id": null,
+      "name": "PulseAt 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000146-0000-4000-ffff000000000146",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "time",
+    "entity_id": "time.room_6_pulseat_1_start_time",
+    "original_name": "PulseAt 1 Start time",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:clock-edit-outline",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000146-0000-4000-ffff000000000146-start-time-set"
   },
   {
     "attributes": {},

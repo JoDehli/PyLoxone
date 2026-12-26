@@ -305,6 +305,13 @@ async def async_setup_entry(
         platform.async_register_entity_service(
             name, schema, partial(async_handle_action, method=method, fields=[str(key) for key in schema])
         )
+    # The loads of an energy manager (controls/energy_manager2.py).
+    from .controls.energy_manager2 import ACTIONS as LOAD_ACTIONS, async_handle_action as handle_load_action
+
+    for name, (schema, method) in LOAD_ACTIONS.items():
+        platform.async_register_entity_service(
+            name, schema, partial(handle_load_action, method=method, fields=[str(key) for key in schema])
+        )
 
 
 class LoxoneCustomSensor(LoxoneEntity, SensorEntity):

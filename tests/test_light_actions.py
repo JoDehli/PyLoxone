@@ -522,3 +522,38 @@ def test_presence_detection_needs_the_state():
     with pytest.raises(ServiceValidationError):
         controller.set_presence_detection(True)
     assert sent == []
+
+
+@pytest.mark.parametrize(("mood_list", "command"),
+                         [("moods", "moveMood"), ("favorite", "moveFavoriteMood"), ("additional", "moveAdditionalMood")])
+def test_move_mood_within_a_list(mood_list, command):
+    controller, sent, _ = _lc()
+    data = vol.Schema(ACTIONS["move_mood"][0])({"mood_id": 3, "position": 1, "list": mood_list})
+    controller.move_mood(**data)
+    assert sent == [f"{command}/3/1"]
+
+
+def test_move_mood_list_defaults_to_the_mood_list():
+    assert vol.Schema(ACTIONS["move_mood"][0])({"mood_id": 3, "position": 1})["list"] == "moods"
+
+
+def test_mood_id_and_short_name():
+    controller, sent, _ = _lc()
+    controller.set_mood_id(2, 5)
+    controller.set_mood_short_name(3, "Eve")
+    assert sent == ["setmoodid/2/5", "setmoodshortname/3/Eve"]
+    with pytest.raises(ServiceValidationError):
+        controller.set_mood_id(777, 5)  # static
+    with pytest.raises(ServiceValidationError):
+        controller.set_mood_id(2, 778)  # reserved
+
+
+def test_favourite_sequence_and_daylight_type():
+    controller, sent, sent_to = _lc()
+    controller.set_favorite_sequence("masterColor", 1, 60, ["hsv(0,100,100)", "hsv(120,100,100)"])
+    controller.set_daylight_type("AI14", "indirect")
+    assert sent == ["setFavSequence/1/60/hsv(0,100,100)/hsv(120,100,100)", "daylighttype(5)"]
+    assert sent_to == [f"{UUID}/masterColor", f"{UUID}/AI14"]
+    with pytest.raises(vol.Invalid):
+        vol.Schema(ACTIONS["set_favorite_sequence"][0])(
+            {"circuit": "AI14", "slot": 0, "interval": 60, "colors": ["hsv(0,100,100)"] * 7})

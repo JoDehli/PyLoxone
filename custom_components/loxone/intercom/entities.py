@@ -15,6 +15,9 @@ import logging
 
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass, BinarySensorEntity
 from homeassistant.components.button import ButtonEntity
+from homeassistant.components.number import NumberMode, RestoreNumber
+from homeassistant.components.select import SelectEntity
+from homeassistant.components.text import TextEntity
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.core import callback
@@ -312,6 +315,160 @@ class IntercomReply(IntercomActionButton):
         self._attr_extra_state_attributes["message"] = replies[self._index] if self._index < len(replies) else None
 
 
+REPLY_SEPARATOR = " | "
+
+
+class IntercomReplies(IntercomActor, TextEntity):
+    """All voice replies, separated by " | " (``setAnswers/{a0}/{a1}/...``).
+
+    The spec allows no empty reply between two others, so empty parts are
+    dropped; a "/" would split a reply and is refused.
+    """
+
+    _attr_icon = "mdi:account-voice"
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_native_max = 255
+
+    def __init__(self, device):
+        super().__init__(device, "replies", "Voice replies", "answers")
+
+    @property
+    def native_value(self):
+        return REPLY_SEPARATOR.join(text for text in voice_replies(self.value) if text)
+
+    async def async_set_value(self, value):
+        replies = [part.strip() for part in value.split("|") if part.strip()]
+        if any("/" in reply for reply in replies):
+            raise HomeAssistantError("A voice reply must not contain '/'")
+        await self._command("setAnswers/" + "/".join(replies))
+
+
+class IntercomBellPreview(IntercomActor, SwitchEntity):
+    """Live video instead of a still image on bell (``bellPreviewMode``, ``setbellpreview/{0|1}``, 17.1)."""
+
+    _attr_icon = "mdi:video"
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, device):
+        super().__init__(device, "bell-preview", "Live video on bell", "bellPreviewMode")
+
+    @property
+    def is_on(self):
+        return binary_value(self.value)
+
+    async def async_turn_on(self, **kwargs):
+        await self._command("setbellpreview/1")
+
+    async def async_turn_off(self, **kwargs):
+        await self._command("setbellpreview/0")
+
+
+def video_setting(value, part):
+    """``videoSettingsIntern`` / ``Extern``: bytes 0-1 the frame rate, bytes 2-3 the resolution."""
+    try:
+        number = int(float(value))
+    except (TypeError, ValueError):
+        return None
+    return number & 0xFFFF if part == "framerate" else (number >> 16) & 0xFFFF
+
+
+def video_options(device, part):
+    """{id: name} of ``details.optionsFramerate`` / ``optionsResolution``."""
+    raw = device.details.get("optionsFramerate" if part == "framerate" else "optionsResolution")
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except (ValueError, RecursionError):
+            raw = None
+    options = {}
+    for item in raw if isinstance(raw, list) else []:
+        if isinstance(item, dict) and isinstance(item.get("id"), (int, float)) and not isinstance(item.get("id"), bool):
+            options[int(item["id"])] = str(item.get("name") or item["id"])
+    return options
+
+
+class IntercomVideoSetting(IntercomActor, SelectEntity):
+    """Frame rate or resolution of the internal or external stream
+    (``setframerate/{internal 1|0}/{id}``, ``setresolution/{internal 1|0}/{id}``)."""
+
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, device, internal, part):
+        where = "internal" if internal else "external"
+        label = "frame rate" if part == "framerate" else "resolution"
+        super().__init__(device, f"{where}-{part}", f"{where.capitalize()} {label}",
+                         "videoSettingsIntern" if internal else "videoSettingsExtern")
+        self._internal = internal
+        self._part = part
+        self._options = video_options(device, part)
+        self._attr_options = list(dict.fromkeys(self._options.values()))
+        self._attr_icon = "mdi:filmstrip" if part == "framerate" else "mdi:video-high-definition"
+
+    @property
+    def current_option(self):
+        return self._options.get(video_setting(self.value, self._part))
+
+    async def async_select_option(self, option):
+        for ident, name in self._options.items():
+            if name == option:
+                command = "setframerate" if self._part == "framerate" else "setresolution"
+                await self._command(f"{command}/{1 if self._internal else 0}/{ident}")
+                return
+        raise HomeAssistantError(f"Unknown option {option!r}")
+
+
+class IntercomBellImages(IntercomActor, RestoreNumber):
+    """How many images are kept per bell (``setnumberbellimages/{n}``).
+
+    The structure file has no state for it (``getnumberbellimages`` is a
+    request), so it shows the last value set here.
+    """
+
+    _attr_icon = "mdi:image-multiple"
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_native_min_value = 0
+    _attr_native_max_value = 100
+    _attr_native_step = 1
+    _attr_mode = NumberMode.BOX
+
+    def __init__(self, device):
+        super().__init__(device, "bell-images", "Bell images")
+        self._attr_native_value = None
+
+    async def async_added_to_hass(self):
+        await super().async_added_to_hass()
+        if (last := await self.async_get_last_number_data()) and last.native_value is not None:
+            self._attr_native_value = last.native_value
+
+    async def async_set_native_value(self, value):
+        await self._command(f"setnumberbellimages/{int(value)}")
+        self._attr_native_value = int(value)
+        self.async_write_ha_state()
+
+
+def _writable(device):
+    return not device.control.get("isSecured")
+
+
+def device_texts(device):
+    return [IntercomReplies(device)] if _writable(device) and device.states.get("answers") else []
+
+
+def device_selects(device):
+    if not _writable(device):
+        return []
+    entities = []
+    for internal, state in ((True, "videoSettingsIntern"), (False, "videoSettingsExtern")):
+        if device.states.get(state):
+            entities += [IntercomVideoSetting(device, internal, part) for part in ("framerate", "resolution")
+                         if video_options(device, part)]
+    return entities
+
+
+def device_numbers(device):
+    return [IntercomBellImages(device)] if _writable(device) else []
+
+
 def _devices(hass, entry):
     return list(intercom_devices(hass.data[DOMAIN][entry.entry_id], entry))
 
@@ -348,9 +505,12 @@ def device_sensors(device):
 
 
 def device_switches(device):
+    entities = []
     if device.states.get("muted") and not device.control.get("isSecured"):
-        return [IntercomMute(device)]
-    return []
+        entities.append(IntercomMute(device))
+    if device.states.get("bellPreviewMode") and _writable(device):
+        entities.append(IntercomBellPreview(device))
+    return entities
 
 
 def device_buttons(hass, device, async_add_entities):

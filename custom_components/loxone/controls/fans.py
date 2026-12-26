@@ -16,7 +16,7 @@ from ..helpers import get_or_create_device
 from .base import ControlDef, SetupContext
 from .spec import (ButtonSpec, NumberSpec, SensorSpec, SpecButton, SpecNumber,
                    SpecSensor, build_spec_entities, mapped, temperature_unit,
-                   text)
+                   text, unix_time)
 
 # State of a Ventilation control -> platform of the sensor that shows it.
 SUB_ENTITY_PLATFORMS = (
@@ -197,6 +197,9 @@ def _spec_sensors(ctx: SetupContext) -> list[SensorSpec]:
         SensorSpec(key="frost_temperature", state="frostTemp", name="Frost protection temperature",
                    device_class=SensorDeviceClass.TEMPERATURE, unit=unit, **settings),
         SensorSpec(key="stopped_by", state="stoppedBy", name="Stopped by", value=text, **settings),
+        # Unix time; 0 when no timer runs.
+        SensorSpec(key="overwrite_until", state="overwriteUntil", name="Override until",
+                   device_class=SensorDeviceClass.TIMESTAMP, value=unix_time, icon="mdi:timer-outline"),
         *(SensorSpec(key=state.lower(), state=state, name=name, unit=PERCENTAGE, icon="mdi:fan",
                      when=lambda c, d=detail: _connected(c, d), **settings)
           for state, detail, _, name in LIMITS),

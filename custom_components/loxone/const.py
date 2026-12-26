@@ -31,6 +31,7 @@ LOXONE_PLATFORMS: Final[list[Platform]] = [
     Platform.CALENDAR,
     Platform.DATETIME,
     Platform.CAMERA,
+    Platform.TIME,
 ]
 
 LOXONE_DEFAULT_PORT = 8080

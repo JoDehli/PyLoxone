@@ -7,8 +7,11 @@ States: ``rainActive``, ``expectedPrecipitation``, ``maxExpectedPrecipitation``
 
 Commands used: ``start`` (only when it has not rained enough),
 ``startForce``, ``stop``, ``select/{n}`` (n = zone id + 1; 0 deactivates
-all, 9 activates all). Zone durations (``setDuration``, ``setDurations``) are
-not exposed; they are listed in the ``zones`` attribute of the zone select.
+all, 9 activates all), ``setDuration/{zone id}={s}``: the numbers "Zone 1
+duration" ... "Zone 8 duration", unavailable until the zone is in ``zones``
+and while the logic sets it (``setByLogic``); the zone's name is the
+attribute ``zone_name``. ``setDurations`` (several at once) is the same as
+one ``setDuration`` per zone and not used.
 
 The zones are only known from the ``zones`` state, so the select starts with
 "Zone 1" ... "Zone 8" and takes the zone names once the state arrives.
@@ -20,11 +23,13 @@ from __future__ import annotations
 from typing import Any
 
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
+from homeassistant.components.number import NumberDeviceClass, NumberEntity, NumberMode
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
-from homeassistant.const import Platform, UnitOfTime
+from homeassistant.const import EntityCategory, Platform, UnitOfTime
 
-from .base import SetupContext
-from .spec import BinarySpec, ButtonSpec, SelectSpec, SensorSpec, SpecSelect, integer, json_value, spec_controls
+from .base import MultiStateEntity, SetupContext
+from .spec import (BinarySpec, ButtonSpec, SelectSpec, SensorSpec, SpecSelect, integer, json_value, number,
+                   spec_controls)
 
 OFF, ALL = "Off", "All zones"
 ZONES = 8
@@ -78,6 +83,50 @@ class ZoneSelect(SpecSelect):
         return {**super()._extra_attributes(), "zones": self._zones}
 
 
+class ZoneDuration(MultiStateEntity, NumberEntity):
+    """How long one zone runs: ``zones[id].duration``, ``setDuration/{id}={seconds}``."""
+
+    _attr_device_class = NumberDeviceClass.DURATION
+    _attr_native_unit_of_measurement = UnitOfTime.SECONDS
+    _attr_native_min_value = 0
+    _attr_native_max_value = 86400
+    _attr_native_step = 1
+    _attr_mode = NumberMode.BOX
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, control: dict, zone_id: int) -> None:
+        super().__init__(control, key=f"zone-{zone_id + 1}-duration", name=f"Zone {zone_id + 1} duration",
+                         icon="mdi:timer-cog-outline", uses=("zones",))
+        self._zone_id = zone_id
+
+    @property
+    def _zone(self) -> dict | None:
+        return next((z for z in zones(self._values.get("zones")) if integer(z["id"]) == self._zone_id), None)
+
+    @property
+    def available(self) -> bool:
+        zone = self._zone
+        return zone is not None and not zone.get("setByLogic") and super().available
+
+    @property
+    def native_value(self) -> float | None:
+        zone = self._zone
+        return None if zone is None else number(zone.get("duration"))
+
+    def _extra_attributes(self) -> dict[str, Any]:
+        zone = self._zone or {}
+        return {"zone_name": zone.get("name"), "set_by_logic": bool(zone.get("setByLogic"))}
+
+    async def async_set_native_value(self, value: float) -> None:
+        self.send(f"setDuration/{self._zone_id}={int(value)}")
+
+
+def _durations(control: dict, ctx: SetupContext) -> list:
+    if not (control.get("states") or {}).get("zones"):
+        return []
+    return [ZoneDuration(control, zone_id) for zone_id in range(ZONES)]
+
+
 def _select(control: dict, ctx: SetupContext) -> list:
     return [ZoneSelect(control)] if (control.get("states") or {}).get("currentZone") else []
 
@@ -102,5 +151,5 @@ CONTROLS = spec_controls(
         ButtonSpec(key="start-force", command="startForce", name="Start (ignore rain)", icon="mdi:play-circle"),
         ButtonSpec(key="stop", command="stop", name="Stop", icon="mdi:stop"),
     ),
-    extra={Platform.SELECT: _select},
+    extra={Platform.SELECT: _select, Platform.NUMBER: _durations},
 )

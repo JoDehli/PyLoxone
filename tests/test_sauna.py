@@ -48,6 +48,7 @@ def test_sauna_without_evaporator_or_door():
 
 async def test_buttons():
     buttons = build(Platform.BUTTON, make_control("Sauna", UUID, STATES))
+    await push(buttons, tempTarget=80)
     for button in buttons:
         await button.async_press()
-    assert buttons.sent == ["pulse", "starttimer"]
+    assert buttons.sent == ["pulse", "starttimer", "ontemp/80"]

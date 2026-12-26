@@ -36,7 +36,7 @@ def test_every_sub_entity_of_a_17_3_structure():
     assert entities[Platform.SENSOR] == {
         "Living ventilation - Humidity", "Living ventilation - Air Quality", "Living ventilation - Temperature",
         "Living ventilation Indoor temperature", "Living ventilation Target temperature",
-        "Living ventilation Speed", "Living ventilation Ventilation reason",
+        "Living ventilation Speed", "Living ventilation Ventilation reason", "Living ventilation Override until",
         "Living ventilation Temperature support", "Living ventilation Maximum humidity",
         "Living ventilation Maximum air quality", "Living ventilation Frost protection temperature",
         "Living ventilation Stopped by",

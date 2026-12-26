@@ -14,17 +14,21 @@ logic sets it, ``parameterConnections`` bit 0). Details: ``maxEntries``
 sensor). The tracker (``trackerSubcontrol``) is a Tracker sub-control,
 see ``tracker.py``.
 
-Not exposed: ``{value}`` (the virtual input), ``presence/{value}`` and
-``deactivate/{value}`` (presence on or off for a duration).
+``presence/{s}`` and ``deactivate/{s}`` (presence on, or off, for a
+duration): the buttons "Presence on" and "Presence off", for the duration of
+the number "Presence duration" (kept in Home Assistant, default 300 s).
+
+Not used: ``{value}`` (the analog virtual input: the spec gives no limits).
 """
 
 from __future__ import annotations
 
-from homeassistant.components.number import NumberDeviceClass, NumberMode
+from homeassistant.components.button import ButtonEntity
+from homeassistant.components.number import NumberDeviceClass, NumberMode, RestoreNumber
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import EntityCategory, Platform, UnitOfTime
 
-from .base import SetupContext
+from .base import ControlEntity, SetupContext
 from .spec import BinarySpec, NumberSpec, SensorSpec, integer, loxone_time, spec_controls, text
 
 # parameterConnections bit 0: the overrun time is set by the logic.
@@ -34,6 +38,65 @@ MAX_OVERRUN = 24 * 3600
 
 def _time_by_logic(control: dict) -> bool:
     return bool((integer((control.get("details") or {}).get("parameterConnections")) or 0) & TIME_BY_LOGIC)
+
+
+DEFAULT_PRESENCE_DURATION = 300.0
+
+
+# The duration per detector (uuidAction), shared by its number and its two
+# buttons; the platforms are set up separately.
+PRESENCE_DURATIONS: dict[str, float] = {}
+
+
+class PresenceDuration(ControlEntity, RestoreNumber):
+    """How long "Presence on" / "Presence off" last (Home Assistant only)."""
+
+    _attr_device_class = NumberDeviceClass.DURATION
+    _attr_native_unit_of_measurement = UnitOfTime.SECONDS
+    _attr_native_min_value = 1
+    _attr_native_max_value = MAX_OVERRUN
+    _attr_native_step = 1
+    _attr_mode = NumberMode.BOX
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, control: dict) -> None:
+        super().__init__(control, key="presence-duration", suffix="Presence duration", icon="mdi:timer-cog-outline")
+        self._attr_native_value = PRESENCE_DURATIONS.setdefault(control["uuidAction"], DEFAULT_PRESENCE_DURATION)
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        if (last := await self.async_get_last_number_data()) and last.native_value is not None:
+            self._store(last.native_value)
+
+    def _store(self, value: float) -> None:
+        self._attr_native_value = value
+        PRESENCE_DURATIONS[self.control["uuidAction"]] = value
+
+    async def async_set_native_value(self, value: float) -> None:
+        self._store(value)
+        self.async_write_ha_state()
+
+
+class PresenceButton(ControlEntity, ButtonEntity):
+    """``presence/{s}`` or ``deactivate/{s}`` for the duration of "Presence duration"."""
+
+    def __init__(self, control: dict, *, on: bool) -> None:
+        super().__init__(control, key="presence-on" if on else "presence-off",
+                         suffix="Presence on" if on else "Presence off",
+                         icon="mdi:account-check" if on else "mdi:account-off")
+        self._command = "presence" if on else "deactivate"
+
+    async def async_press(self) -> None:
+        seconds = int(PRESENCE_DURATIONS.get(self.control["uuidAction"], DEFAULT_PRESENCE_DURATION))
+        self.send(f"{self._command}/{seconds}")
+
+
+def _duration_number(control: dict, ctx: SetupContext) -> list:
+    return [PresenceDuration(control)]
+
+
+def _presence_buttons(control: dict, ctx: SetupContext) -> list:
+    return [PresenceButton(control, on=True), PresenceButton(control, on=False)]
 
 
 def _presence(control: dict, ctx: SetupContext) -> list:
@@ -50,7 +113,7 @@ def _presence(control: dict, ctx: SetupContext) -> list:
 
 CONTROLS = spec_controls(
     ("PresenceDetector",),
-    extra={Platform.BINARY_SENSOR: _presence},
+    extra={Platform.BINARY_SENSOR: _presence, Platform.NUMBER: _duration_number, Platform.BUTTON: _presence_buttons},
     sensors=(
         SensorSpec(key="active-since", state="activeSince", name="Active since",
                    device_class=SensorDeviceClass.TIMESTAMP, value=loxone_time, icon="mdi:motion-sensor"),

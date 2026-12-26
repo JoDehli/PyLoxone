@@ -20,21 +20,23 @@ async def test_states_and_commands():
     binary = build(Platform.BINARY_SENSOR, control)
     sensors = build(Platform.SENSOR, control).by_key()
     numbers = build(Platform.NUMBER, control)
+    duration = numbers.by_key()["pulse-duration"]
     await push([*binary, *sensors.values(), *numbers], isActive=1, startTime=28800, oneTimePulseDate=0,
                pulseDuration=5)
     assert binary[0].is_on is True
     assert sensors["start-time"].native_value == "08:00"
     assert sensors["one-time-pulse"].native_value is None
     assert "pulse-duration" not in sensors
-    assert numbers[0].native_value == 5
-    await numbers[0].async_set_native_value(10)
+    assert duration.native_value == 5
+    await duration.async_set_native_value(10)
     buttons = build(Platform.BUTTON, control)
-    await buttons[0].async_press()
+    for button in buttons:
+        await button.async_press()
     assert numbers.sent == ["setPulseDuration/10"]
-    assert buttons.sent == ["pulse"]
+    assert buttons.sent == ["pulse", "setOneTimePulse/0"]
 
 
 def test_locked_duration_is_a_sensor():
     control = make_control("PulseAt", UUID, STATES, details={"pulseDurationLocked": True})
-    assert build(Platform.NUMBER, control) == []
+    assert list(build(Platform.NUMBER, control).by_key()) == ["type"]
     assert "pulse-duration" in build(Platform.SENSOR, control).by_key()

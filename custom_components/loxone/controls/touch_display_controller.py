@@ -13,15 +13,18 @@ Switches: ``setDoNotDisturb``, ``setNightMode``, ``setEco``,
 Numbers: ``setManualBrightness`` (0-100 %), ``setBrightnessGain`` and
 ``setRestModeBrightnessDelta`` (-5..5), ``setDefaultSpeakerVolume`` (0-100 %),
 ``setRestModeActivateAfterSeconds``. Select: ``setRestMode/{0-4}``.
-Sensor: ``backgroundColor``. Not exposed: ``setBackgroundColor`` and the
-``setSettings`` POST.
+Sensor: ``backgroundColor``; text "Background colour" (``#RRGGBB``,
+``setBackgroundColor/{value}``). Not used: the ``setSettings`` POST (an HTTP
+request that sets the same values as the commands above).
 """
 
 from __future__ import annotations
 
 from homeassistant.components.number import NumberDeviceClass, NumberMode
-from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfTime
+from homeassistant.components.text import TextEntity
+from homeassistant.const import PERCENTAGE, EntityCategory, Platform, UnitOfTime
 
+from .base import MultiStateEntity, SetupContext
 from .spec import NumberSpec, SelectSpec, SensorSpec, SwitchSpec, integer, spec_controls, text
 
 REST_MODES = {0: "Eco", 1: "Time", 2: "Date", 3: "Temperature", 4: "Humidity"}
@@ -47,8 +50,34 @@ def _setting(key, state, name, command, minimum, maximum, bit, unit=None, **kw):
                       **kw)
 
 
+class BackgroundColorText(MultiStateEntity, TextEntity):
+    """``backgroundColor``; ``setBackgroundColor/#RRGGBB``."""
+
+    _attr_pattern = r"^#[0-9A-Fa-f]{6}$"
+    _attr_native_min = 7
+    _attr_native_max = 7
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, control: dict) -> None:
+        super().__init__(control, key="background-set", name="Background colour", icon="mdi:palette",
+                         uses=("backgroundColor",))
+
+    @property
+    def native_value(self) -> str | None:
+        value = text(self._values.get("backgroundColor"))
+        return value if value and len(value) == 7 and value.startswith("#") else None
+
+    async def async_set_value(self, value: str) -> None:
+        self.send(f"setBackgroundColor/{value.upper()}")
+
+
+def _background(control: dict, ctx: SetupContext) -> list:
+    return [BackgroundColorText(control)] if (control.get("states") or {}).get("backgroundColor") else []
+
+
 CONTROLS = spec_controls(
     ("TouchDisplayController",),
+    extra={Platform.TEXT: _background},
     switches=(
         _switch("do-not-disturb", "isDoNotDisturbActive", "Do not disturb", "setDoNotDisturb", "mdi:minus-circle"),
         _switch("night-mode", "isInNightMode", "Night mode", "setNightMode", "mdi:weather-night"),
