@@ -102,6 +102,10 @@ To keep the events in Home Assistant's own **Local Calendar**, an automation can
 ## Heating and cooling period
 The binary sensors **Heating period** and **Cooling period** on the Miniserver device are on while today lies in the heating or cooling period set on the Miniserver (Loxone document "Operating Mode Schedule"). The attributes `start` and `end` give the first and the last day as `MM-DD`; a period can span New Year, such as `10-15` to `04-15`. Without a period both attributes are empty and the sensor is off. The periods are read every hour and after a reconnect; any Miniserver user may read them.
 
+## Miniserver settings
+
+The diagnostic sensors **Time server**, **Time zone offset** and **Update channel** on the Miniserver device show the Miniserver's time server, its time zone offset and its firmware update channel, as the Miniserver reports them (`jdev/cfg/ntp`, `jdev/cfg/timezoneoffset`, `jdev/cfg/updatelevel`). They are read every 6 hours and after a reconnect. A setting the Miniserver does not report stays unknown. These commands come from the community [Loxone API documentation](https://github.com/mr-manuel/Loxone_api_documentation), not from the Loxone documents.
+
 ## Moving a blind or window step by step
 
 The action `loxone.step_cover` works like the "up" and "down" buttons in Loxone. It exists for Jalousie and Window covers; a Gate is rejected with an error.

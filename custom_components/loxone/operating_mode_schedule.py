@@ -72,9 +72,15 @@ LAST_OCCURRENCE = 5  # weekDayInMonth: the last such weekday of the month
 
 
 def _reply_matcher(command: str) -> re.Pattern:
-    """The ``LL`` reply to ``command`` (``control`` echoes the command)."""
-    name = command.split("/")[2]
-    return re.compile(r'\s*\{\s*"LL"\s*:.*?"control"\s*:\s*"j?dev/sps/' + re.escape(name), re.S)
+    """The ``LL`` reply to ``command`` (``control`` echoes the command).
+
+    ``jdev/sps/...`` and ``jdev/cfg/...`` commands.
+    """
+    parts = command.split("/")
+    group, name = parts[1], parts[2]
+    return re.compile(
+        r'\s*\{\s*"LL"\s*:.*?"control"\s*:\s*"j?dev/' + re.escape(group) + "/" + re.escape(name), re.S
+    )
 
 
 def parse_reply(body: str | bytes, name: str) -> Any:

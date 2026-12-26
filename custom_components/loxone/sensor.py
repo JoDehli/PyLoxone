@@ -281,6 +281,11 @@ async def async_setup_entry(
         async_dispatcher_connect(hass, miniserver.async_signal_new_device(NEW_SENSOR), async_add_sensors)
     )
 
+    # Settings of the Miniserver itself (not a control).
+    from .miniserver_config import miniserver_config_entities
+
+    entities.extend(miniserver_config_entities(hass, config_entry, miniserver))
+
     entities.extend(
         build_control_entities(
             Platform.SENSOR,
