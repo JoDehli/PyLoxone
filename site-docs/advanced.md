@@ -29,6 +29,48 @@ response_variable: log
 
 The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
 
+## Note of a control
+
+The service `loxone.get_control_notes` returns the note (help text) entered for a control in Loxone. Specify the control with `device` or `uuid`, as for the activity log. The answer is `notes`, which is empty if the control has none.
+
+```yaml
+action: loxone.get_control_notes
+data:
+  device: light.living_room
+response_variable: note
+```
+
+## Moving a blind or window step by step
+
+The action `loxone.step_cover` works like the "up" and "down" buttons in Loxone. It exists for Jalousie and Window covers; a Gate is rejected with an error.
+
+- `direction`: `open` or `close`.
+- `action`: `pulse` (default) is a tap and moves a short step. While the cover is moving, a tap stops it. `start` moves the cover until `stop` is sent with the same direction.
+
+```yaml
+action: loxone.step_cover
+target:
+  entity_id: cover.office_door
+data:
+  direction: close
+```
+
+Use `start` and `stop` for a button that moves the cover only while it is held down. If `stop` is never sent, the cover keeps moving.
+
+## Automations for closed covers after a restart
+
+After a start of Home Assistant or a reload of the integration, blinds, gates and windows are `unknown` until the Miniserver sends the first position. A cover that is closed then changes from `unknown` to `closed`, which also fires a trigger with only `to: closed`. Exclude `unknown` and `unavailable` if the automation should only run when the cover really closes:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: cover.garden_gate
+    not_from:
+      - unknown
+      - unavailable
+    to: closed
+```
+
 ## Some examples
 
 ### Using a TextInput to control a block's API Connector

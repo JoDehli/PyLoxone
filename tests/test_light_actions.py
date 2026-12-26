@@ -503,3 +503,22 @@ def test_manual_mood_is_off_when_the_colour_circuit_has_no_brightness():
     kinds = {"sw": "active", "pos": "position", "col": "color"}
     assert _manual({"sw": 0, "pos": 0.0, "col": "hsv(0,88,0)"}, kinds) is False
     assert _manual({"sw": 0, "pos": 0.0, "col": ""}, kinds) is False
+
+
+# --- presence ----------------------------------------------------------------
+
+
+@pytest.mark.parametrize(("enabled", "command"), [(True, "presence/on"), (False, "presence/off")])
+def test_set_presence_detection(enabled, command):
+    controller, sent, sent_to = _lc()
+    controller.states = {**controller.states, "presence": "presence-state-uuid"}
+    controller.set_presence_detection(enabled)
+    assert sent == [command] and sent_to == [UUID]
+
+
+def test_presence_detection_needs_the_state():
+    controller, sent, _ = _lc()
+    controller.states = {}
+    with pytest.raises(ServiceValidationError):
+        controller.set_presence_detection(True)
+    assert sent == []

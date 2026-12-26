@@ -18,6 +18,7 @@ move_mood                             ``moveMood/<id>/<position, from 0>``
 set_next_mood                         ``addToFavoriteMood/<id>`` /
                                       ``removeFromFavoriteMood/<id>``
 next_mood / previous_mood             ``plus`` / ``minus`` (spec only)
+set_presence_detection                ``presence/on`` / ``presence/off``
 rename_circuit                        ``setcircuitnames/{"<uuid>/AI2":"x",...}``
                                       (always ALL names, compact JSON)
 set_circuit (switch)                  ``AI2/on`` / ``AI2/off``
@@ -110,6 +111,10 @@ ACTIONS: dict[str, tuple[dict, str]] = {
     "set_next_mood": (
         {**MOOD_ID, vol.Required("enabled"): cv.boolean},
         "set_next_mood",
+    ),
+    "set_presence_detection": (
+        {vol.Required("enabled"): cv.boolean},
+        "set_presence_detection",
     ),
     "next_mood": ({}, "next_mood"),
     "previous_mood": ({}, "previous_mood"),
@@ -290,6 +295,18 @@ class LightControllerActionsMixin:
     def previous_mood(self) -> None:
         """NOT checked on a Miniserver (Structure File: ``minus``)."""
         self._send_command("minus")
+        self.schedule_update_ha_state()
+
+    # --- presence --------------------------------------------------------
+
+    def set_presence_detection(self, enabled: bool) -> None:
+        """Whether the controller reacts to its presence and motion detectors.
+
+        The current setting is bit 2 (value 2) of the ``presence`` attribute.
+        """
+        if "presence" not in self.states:
+            raise ServiceValidationError(f"{self.entity_id} has no presence detection")
+        self._send_command(f"presence/{'on' if enabled else 'off'}")
         self.schedule_update_ha_state()
 
     # --- circuits --------------------------------------------------------

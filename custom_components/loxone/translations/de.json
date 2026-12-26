@@ -95,17 +95,44 @@
           "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect."
         }
       },
+      "user_otp": {
+        "title": "Zwei-Schritt-Verifizierung",
+        "description": "Bitte den aktuellen 6-stelligen Code aus der Authenticator-App eingeben. Der Code wird einmal für die Anmeldung genutzt und nicht gespeichert.",
+        "data": {
+          "otp": "Zwei-Schritt-Code"
+        }
+      },
       "reauth_confirm": {
         "title": "Loxone erneut anmelden",
-        "description": "Der Miniserver hat Benutzername oder Passwort abgelehnt. Bitte die aktuellen Zugangsdaten eingeben.",
+        "description": "Der Miniserver hat die Anmeldung abgelehnt oder verlangt sie erneut. Bitte die aktuellen Zugangsdaten eingeben. Bei Zwei-Schritt-Verifizierung wird anschließend der Code abgefragt.",
         "data": {
           "username": "Benutzer",
           "password": "Passwort"
         }
+      },
+      "reauth_otp": {
+        "title": "Zwei-Schritt-Verifizierung",
+        "description": "Bitte den aktuellen 6-stelligen Code aus der Authenticator-App eingeben. Der Code wird einmal für die Anmeldung genutzt und nicht gespeichert.",
+        "data": {
+          "otp": "Zwei-Schritt-Code"
+        }
       }
     },
     "error": {
-      "invalid_credentials_encoding": "Benutzername und Passwort müssen latin-1-kompatibel sein."
+      "invalid_credentials_encoding": "Benutzername und Passwort müssen latin-1-kompatibel sein.",
+      "invalid_auth": "Der Miniserver hat Benutzername oder Passwort abgelehnt.",
+      "user_blocked": "Zu viele fehlgeschlagene Anmeldungen: Der Miniserver hat diesen Benutzer vorübergehend gesperrt. Bitte warten, weitere Versuche können die Sperre verlängern.",
+      "cannot_connect": "Anmeldung am Miniserver nicht möglich. Adresse und Verbindung prüfen.",
+      "remote_connect_invalid_serial": "Loxone Remote Connect kennt diese Seriennummer nicht. Bitte die Seriennummer in der Adresse prüfen.",
+      "remote_connect_not_permitted": "Loxone Remote Connect erlaubt diesen Zugriff nicht, zum Beispiel weil der Fernzugriff nur für die Loxone App und Loxone Config freigegeben ist. Bitte die lokale IP-Adresse des Miniservers oder ein VPN in sein Netzwerk verwenden.",
+      "remote_connect_not_reporting": "Der Miniserver meldet sich nicht bei der Loxone Cloud. Bitte seine Internetverbindung und die Remote-Connect-Einstellungen prüfen oder seine lokale IP-Adresse verwenden.",
+      "remote_connect_unsecure_password": "Loxone sperrt den Fernzugriff, weil ein Passwort auf dem Miniserver unsicher ist. Bitte das Passwort ändern oder die lokale IP-Adresse des Miniservers verwenden.",
+      "remote_connect_port_closed": "Der Port des Miniservers ist für den Fernzugriff nicht geöffnet. Bitte die Portweiterleitung prüfen oder die lokale IP-Adresse des Miniservers verwenden.",
+      "remote_connect_denied": "Loxone Remote Connect hat die Verbindung abgelehnt. Der Grund steht im Protokoll von Home Assistant. Bitte die lokale IP-Adresse des Miniservers oder ein VPN in sein Netzwerk verwenden.",
+      "otp_required": "Dieser Benutzer braucht einen Zwei-Schritt-Code. Bitte den aktuellen Code aus der Authenticator-App eingeben.",
+      "otp_invalid": "Der Code ist falsch oder abgelaufen. Bitte den aktuellen Code aus der Authenticator-App eingeben.",
+      "otp_blocked": "Zu viele falsche Codes: Der Benutzer ist vorübergehend gesperrt. Bitte warten und erneut versuchen.",
+      "otp_failed": "Der Miniserver hat die Zwei-Schritt-Anmeldung abgelehnt. Es werden nur Codes aus einer Authenticator-App (TOTP) unterstützt; Zwei-Schritt-Einstellungen des Benutzers und die Uhrzeit des Miniservers prüfen."
     }
   },
   "options": {
@@ -164,6 +191,34 @@
     }
   },
   "services": {
+    "step_cover": {
+      "name": "Ein Stück fahren",
+      "description": "Fährt eine Loxone-Beschattung oder ein Fenster ein kurzes Stück, wie ein Tipp auf den Knopf in Loxone. Während der Fahrt hält er an.",
+      "fields": {
+        "direction": {
+          "name": "Richtung",
+          "description": "open öffnet, close schließt."
+        },
+        "action": {
+          "name": "Aktion",
+          "description": "pulse ist ein Tipp; start fährt, bis stop gesendet wird."
+        }
+      }
+    },
+    "get_control_notes": {
+      "name": "Hinweistext abrufen",
+      "description": "Liefert den Hinweistext, der in Loxone zu einem Baustein hinterlegt ist. Er ist leer, wenn es keinen gibt. Gib eine Entität oder eine UUID an.",
+      "fields": {
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID des Bausteins."
+        },
+        "device": {
+          "name": "Entität",
+          "description": "Entität des Bausteins. Hat Vorrang vor der UUID."
+        }
+      }
+    },
     "get_control_history": {
       "name": "Aktivitätsprotokoll abrufen",
       "description": "Liefert das Aktivitätsprotokoll, das der Miniserver zu einem Baustein führt: was wann durch wen passiert ist. Die Einträge können Benutzernamen enthalten. Gib eine Entität oder eine UUID an.",
@@ -427,6 +482,16 @@
         "enabled": {
           "name": "Aktiv",
           "description": "Ob die Stimmung verwendet wird."
+        }
+      }
+    },
+    "set_presence_detection": {
+      "name": "Anwesenheitserkennung schalten",
+      "description": "Legt fest, ob der Lichtregler auf seine Präsenz- und Bewegungsmelder reagiert.",
+      "fields": {
+        "enabled": {
+          "name": "Aktiv",
+          "description": "Ob die Anwesenheitserkennung eingeschaltet ist."
         }
       }
     },

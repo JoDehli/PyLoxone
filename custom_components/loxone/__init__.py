@@ -57,6 +57,7 @@ from pyloxone_api.exceptions import (LoxoneAuthEscalatedError,
                                       LoxoneServiceUnAvailableError,
                                       LoxoneTimeOutError,
                                       LoxoneTokenError,
+                                      LoxoneTwoStepError,
                                       LoxoneUnauthorisedError)
 
 REQUIREMENTS = ["websockets", "pycryptodome", "numpy"]
@@ -229,8 +230,8 @@ async def _async_handle_secured_websocket_command(
     await coordinator.api.send_secured_websocket_command(entity_uuid, value, code)
 
 
-async def _async_handle_get_control_history(hass: HomeAssistant, call) -> dict:
-    """Return the activity log the Miniserver keeps for a control."""
+def _resolve_control(hass: HomeAssistant, call) -> tuple[LoxoneCoordinator, str]:
+    """The coordinator and the control's own uuid for an entity or uuid."""
     coordinator, uuid = _resolve_command_target(hass, call)
     entity_id = call.data.get(ATTR_DEVICE)
     if entity_id is not None:
@@ -239,6 +240,22 @@ async def _async_handle_get_control_history(hass: HomeAssistant, call) -> dict:
         # control's own. Without a state (disabled entity) the unique ID stays.
         state = hass.states.get(entity_id)
         uuid = (state.attributes.get("uuid") if state else None) or uuid
+    return coordinator, uuid
+
+
+def _has_control_notes(structure_file: dict, uuid: str) -> bool:
+    controls = list((structure_file.get("controls") or {}).items())
+    while controls:
+        key, control = controls.pop()
+        if key == uuid:
+            return bool(control.get("hasControlNotes"))
+        controls.extend((control.get("subControls") or {}).items())
+    return False
+
+
+async def _async_handle_get_control_history(hass: HomeAssistant, call) -> dict:
+    """Return the activity log the Miniserver keeps for a control."""
+    coordinator, uuid = _resolve_control(hass, call)
     try:
         entries = await coordinator.api.get_control_history(uuid)
     except (
@@ -251,6 +268,25 @@ async def _async_handle_get_control_history(hass: HomeAssistant, call) -> dict:
             f"Could not get the activity log of '{uuid}': {err}"
         ) from err
     return {"entries": entries}
+
+
+async def _async_handle_get_control_notes(hass: HomeAssistant, call) -> dict:
+    """Return the note ("help text") of a control, empty if it has none."""
+    coordinator, uuid = _resolve_control(hass, call)
+    if not _has_control_notes(coordinator.api.structure_file or {}, uuid):
+        return {"notes": ""}
+    try:
+        notes = await coordinator.api.get_control_notes(uuid)
+    except (
+        LoxoneCommandError,
+        LoxoneConnectionError,
+        LoxoneTimeOutError,
+        ValueError,
+    ) as err:
+        raise HomeAssistantError(
+            f"Could not get the note of '{uuid}': {err}"
+        ) from err
+    return {"notes": notes}
 
 
 async def _async_sync_areas_with_loxone(hass: HomeAssistant, data={}) -> None:
@@ -419,6 +455,13 @@ async def async_setup(hass, config):
             DOMAIN,
             "get_control_history",
             partial(_async_handle_get_control_history, hass),
+            supports_response=SupportsResponse.ONLY,
+        )
+    if not hass.services.has_service(DOMAIN, "get_control_notes"):
+        hass.services.async_register(
+            DOMAIN,
+            "get_control_notes",
+            partial(_async_handle_get_control_notes, hass),
             supports_response=SupportsResponse.ONLY,
         )
 
@@ -607,6 +650,15 @@ async def async_setup_entry(hass, config_entry):
             host,
         )
         raise ConfigEntryNotReady from err
+    except LoxoneTwoStepError as err:
+        if coordinator.api is not None:
+            await coordinator.api.close()
+        # The user has two-step verification: the login needs a one-time
+        # code, which only the reauth flow can ask for.
+        raise ConfigEntryAuthFailed(
+            "Loxone Miniserver asks for a two-step verification code "
+            f"(code {err.code})"
+        ) from err
     except LoxoneUnauthorisedError as err:
         if coordinator.api is not None:
             await coordinator.api.close()

@@ -66,6 +66,22 @@ get_control_history:
         entity:
           integration: loxone
 
+get_control_notes:
+  fields:
+    uuid:
+      name: UUID
+      description: Uuid of the control whose note you want
+      example: 0f1e0b31-0178-7f77-ffff402fb0c34b9e
+      selector:
+        text:
+    device:
+      name: Entity
+      description: Entity whose note you want
+      example: light.living_room
+      selector:
+        entity:
+          integration: loxone
+
 sync_areas:
   description:
     Applies areas to the loxone entites based on the room from loxone. If area not exists entites will not be
@@ -117,6 +133,30 @@ quick_shade:
   target:
     entity:
       domain: cover
+
+step_cover:
+  description: Move a Loxone blind or window one short step, like tapping the button in Loxone.
+  target:
+    entity:
+      integration: loxone
+      domain: cover
+  fields:
+    direction:
+      required: true
+      example: open
+      selector:
+        select:
+          options:
+            - open
+            - close
+    action:
+      default: pulse
+      selector:
+        select:
+          options:
+            - pulse
+            - start
+            - stop
 
 window_slightly_open:
   description: Move a Loxone Window to its partially open (ventilation) position.
@@ -359,6 +399,17 @@ set_next_mood:
       required: true
       selector:
         number: {min: 0, max: 100000, mode: box}
+    enabled:
+      required: true
+      selector:
+        boolean:
+
+set_presence_detection:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
     enabled:
       required: true
       selector:

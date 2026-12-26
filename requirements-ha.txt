@@ -4,4 +4,4 @@
 # pins an older Home Assistant (2026.10.4) and the tests run in their own
 # virtualenv (`.venv-test`, see scripts/test). The dev container runs the newest
 # release. Bump this pin together with requirements-ha-integrations.txt.
-homeassistant==2026.12.2
+homeassistant==2026.12.3

@@ -21,6 +21,8 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from homeassistant.const import Platform
+import voluptuous as vol
+from homeassistant.exceptions import ServiceValidationError
 from .const import (SENDDOMAIN, SERVICE_DISABLE_SUN_AUTOMATION,
                     SERVICE_ENABLE_SUN_AUTOMATION, SERVICE_QUICK_SHADE,
                     SERVICE_WINDOW_SLIGHTLY_OPEN, SUPPORT_QUICK_SHADE,
@@ -33,6 +35,16 @@ from .miniserver import get_miniserver_from_hass
 _LOGGER = logging.getLogger(__name__)
 
 NEW_COVERS = "covers"
+
+
+async def _async_step_cover(entity, call) -> None:
+    """Like the "up" and "down" buttons of the Loxone web interface.
+
+    A tap sends "pulse"; holding the button sends "start" and, on release, "stop".
+    """
+    if not hasattr(entity, "step"):
+        raise ServiceValidationError(f"{entity.entity_id} cannot be moved step by step")
+    entity.step(call.data["direction"], call.data.get("action", "pulse"))
 
 
 async def async_setup_platform(
@@ -89,6 +101,15 @@ async def async_setup_entry(
         "quick_shade",
     )
 
+    platform.async_register_entity_service(
+        "step_cover",
+        {
+            vol.Required("direction"): vol.In(["open", "close"]),
+            vol.Optional("action", default="pulse"): vol.In(["pulse", "start", "stop"]),
+        },
+        _async_step_cover,
+    )
+
     # Only Window entities advertise SUPPORT_SLIGHTLY_OPEN, so the service
     # rejects Gates and Jalousies instead of failing on a missing method.
     platform.async_register_entity_service(
@@ -112,10 +133,8 @@ class LoxoneGate(ControlEntity, CoverEntity):
         self._is_opening = False
         self._is_closing = False
 
-        if self._position is None:
-            self._closed = True
-        else:
-            self._closed = self.current_cover_position <= 0
+        # Unknown until the first position event arrives.
+        self._closed = None
 
     @property
     def supported_features(self):
@@ -414,6 +433,14 @@ class LoxoneWindow(ControlEntity, CoverEntity):
             dict(uuid=self.uuidAction, value="moveToPosition/{}".format(position)),
         )
 
+    def step(self, direction: str, action: str = "pulse") -> None:
+        """A tap starts and stops at once."""
+        states = {"pulse": ("on", "off"), "start": ("on",), "stop": ("off",)}[action]
+        for state in states:
+            self.hass.bus.fire(
+                SENDDOMAIN, dict(uuid=self.uuidAction, value=f"{direction}/{state}")
+            )
+
     def slightly_open(self, **kwargs: Any) -> None:
         """Move the window to its partially open position (spec: slightlyOpen/)."""
         self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="slightlyOpen/"))
@@ -438,7 +465,8 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
         self._auto_text_uuid = self.states.get("infoText") or self.states.get(
             "autoInfoText"
         )
-        self._position = 0
+        # Unknown until the first position event arrives.
+        self._position = None
         self._position_loxone = -1
         self._tilt_position_loxone = 1
         self._target_position = None
@@ -460,20 +488,19 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
         if "animation" in self.details:
             self._animation = self.details["animation"]
 
-        if self._position is None:
-            self._closed = True
-        else:
-            self._closed = self.current_cover_position <= 0
+        self._closed = None
 
     @property
     def supported_features(self):
         """Flag supported features."""
+        # SET_POSITION does not depend on a received position: HomeKit picks
+        # the accessory type from the features it sees at startup.
         supported_features = (
-            CoverEntityFeature.OPEN | CoverEntityFeature.CLOSE | CoverEntityFeature.STOP
+            CoverEntityFeature.OPEN
+            | CoverEntityFeature.CLOSE
+            | CoverEntityFeature.STOP
+            | CoverEntityFeature.SET_POSITION
         )
-
-        if self.current_cover_position is not None:
-            supported_features |= CoverEntityFeature.SET_POSITION
 
         if (
             self.current_cover_tilt_position is not None
@@ -621,7 +648,11 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
     @property
     def shade_postion_as_text(self):
         """Returns shade postionn as text"""
-        if self.current_cover_tilt_position == 100 and self.current_cover_position < 10:
+        if (
+            self.current_cover_tilt_position == 100
+            and self.current_cover_position is not None
+            and self.current_cover_position < 10
+        ):
             return "shading on"
         else:
             return " "
@@ -656,10 +687,6 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
         """Close the cover."""
         if self._position == 0:
             return
-        elif self._position is None:
-            self._closed = True
-            self.schedule_update_ha_state()
-            return
 
         self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="FullDown"))
         self.schedule_update_ha_state()
@@ -667,10 +694,6 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
     def open_cover(self, **kwargs):
         """Open the cover."""
         if self._position == 100.0:
-            return
-        elif self._position is None:
-            self._closed = False
-            self.schedule_update_ha_state()
             return
         self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="FullUp"))
         self.schedule_update_ha_state()
@@ -721,6 +744,13 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
     def disable_sun_automation(self, **kwargs):
         """Set sun automation."""
         self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="NoAuto"))
+
+    def step(self, direction: str, action: str = "pulse") -> None:
+        """The "up" (open) or "down" (close) input: pulse, on or off."""
+        way = "up" if direction == "open" else "down"
+        off = "UpOff" if way == "up" else "DownOff"
+        command = {"pulse": f"{way}/pulse", "start": way, "stop": off}[action]
+        self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=command))
 
     def quick_shade(self, **kwargs: Any) -> None:
         """Set sun automation."""
