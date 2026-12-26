@@ -749,6 +749,12 @@ async def async_setup_entry(hass, config_entry):
     # HA from YAML independently of this.
     await hass.config_entries.async_forward_entry_setups(config_entry, LOXONE_PLATFORMS)
 
+    # The members of the central objects (CentralJalousie, ...) as their
+    # connected devices: their devices exist now.
+    from .central_members import link_central_members
+
+    link_central_members(hass, config_entry, coordinator.miniserver.lox_config.json)
+
     async def _reload_after_delay(delay: float) -> None:
         await coordinator.api.close()
         await asyncio.sleep(delay)
