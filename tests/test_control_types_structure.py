@@ -35,7 +35,7 @@ EXPECTED = {
     "Intercom": {"switch": {"LoxoneIntercomSubControl"}},
     "PresenceDetector": {"binary_sensor": {"LoxoneDigitalSensor"}},
     "Slider": {"number": {"LoxoneNumber"}},
-    "SmokeAlarm": {"binary_sensor": {"LoxoneDigitalSensor"}},
+    "SmokeAlarm": {"binary_sensor": {"LoxoneDigitalSensor", "SpecBinarySensor"}},
     "TimedSwitch": {"switch": {"LoxoneTimedSwitch"}},
     "ValueSelector": {"number": {"LoxoneNumber"}},
     "Ventilation": {"fan": {"LoxoneVentilation"}, "binary_sensor": None, "sensor": None},

@@ -2597,6 +2597,141 @@
   },
   {
     "attributes": {
+      "category": "Category 6",
+      "device_class": "sound",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Acoustic alarm",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_key": "acousticAlarm",
+      "uuid": "1f000216-0000-4000-ffff000000000216"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000216-0000-4000-ffff000000000216",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.room_1_smokealarm_1_acoustic_alarm",
+    "original_name": "SmokeAlarm 1 Acoustic alarm",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "sound",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000216-0000-4000-ffff000000000216-acoustic-alarm"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Alarm signals off",
+      "icon": "mdi:bell-off",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_key": "areAlarmSignalsOff",
+      "uuid": "1f000216-0000-4000-ffff000000000216"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000216-0000-4000-ffff000000000216",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.room_1_smokealarm_1_alarm_signals_off",
+    "original_name": "SmokeAlarm 1 Alarm signals off",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:bell-off",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000216-0000-4000-ffff000000000216-signals-off"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_class": "running",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Test alarm",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_key": "testAlarm",
+      "uuid": "1f000216-0000-4000-ffff000000000216"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000216-0000-4000-ffff000000000216",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.room_1_smokealarm_1_test_alarm",
+    "original_name": "SmokeAlarm 1 Test alarm",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "running",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000216-0000-4000-ffff000000000216-test-alarm"
+  },
+  {
+    "attributes": {
       "category": "Category 3",
       "device_class": "presence",
       "device_type": "presence",
@@ -7374,6 +7509,138 @@
     },
     "state": "unknown",
     "unique_id": "1f00020e-0000-4000-ffff00000000020e"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Acknowledge",
+      "icon": "mdi:check-circle",
+      "platform": "loxone",
+      "room": "Room 1",
+      "uuid": "1f000216-0000-4000-ffff000000000216"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000216-0000-4000-ffff000000000216",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.room_1_smokealarm_1_acknowledge",
+    "original_name": "SmokeAlarm 1 Acknowledge",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:check-circle",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000216-0000-4000-ffff000000000216-confirm"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Mute",
+      "icon": "mdi:volume-off",
+      "platform": "loxone",
+      "room": "Room 1",
+      "uuid": "1f000216-0000-4000-ffff000000000216"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000216-0000-4000-ffff000000000216",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.room_1_smokealarm_1_mute",
+    "original_name": "SmokeAlarm 1 Mute",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-off",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000216-0000-4000-ffff000000000216-mute"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Start test alarm",
+      "icon": "mdi:fire-alert",
+      "platform": "loxone",
+      "room": "Room 1",
+      "uuid": "1f000216-0000-4000-ffff000000000216"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000216-0000-4000-ffff000000000216",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.room_1_smokealarm_1_start_test_alarm",
+    "original_name": "SmokeAlarm 1 Start test alarm",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:fire-alert",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000216-0000-4000-ffff000000000216-start-drill"
   },
   {
     "attributes": {
@@ -17961,6 +18228,357 @@
   {
     "attributes": {
       "category": "Category 6",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Alarm cause",
+      "icon": "mdi:alert",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_key": "alarmCause",
+      "uuid": "1f000216-0000-4000-ffff000000000216"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000216-0000-4000-ffff000000000216",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_smokealarm_1_alarm_cause",
+    "original_name": "SmokeAlarm 1 Alarm cause",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:alert",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000216-0000-4000-ffff000000000216-cause"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_class": "enum",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Alarm level",
+      "icon": "mdi:fire-alert",
+      "options": [
+        "none",
+        "pre_alarm",
+        "main_alarm"
+      ],
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_key": "level",
+      "uuid": "1f000216-0000-4000-ffff000000000216"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000216-0000-4000-ffff000000000216",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_smokealarm_1_alarm_level",
+    "original_name": "SmokeAlarm 1 Alarm level",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "none",
+          "pre_alarm",
+          "main_alarm"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:fire-alert",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000216-0000-4000-ffff000000000216-level"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_class": "enum",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Next alarm level",
+      "icon": "mdi:stairs-up",
+      "options": [
+        "none",
+        "silent",
+        "acoustic",
+        "optical",
+        "internal",
+        "external",
+        "remote"
+      ],
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_key": "nextLevel",
+      "uuid": "1f000216-0000-4000-ffff000000000216"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000216-0000-4000-ffff000000000216",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_smokealarm_1_next_alarm_level",
+    "original_name": "SmokeAlarm 1 Next alarm level",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "none",
+          "silent",
+          "acoustic",
+          "optical",
+          "internal",
+          "external",
+          "remote"
+        ]
+      },
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:stairs-up",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000216-0000-4000-ffff000000000216-next-level"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_class": "duration",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Next level delay",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_key": "nextLevelDelay",
+      "unit_of_measurement": "s",
+      "uuid": "1f000216-0000-4000-ffff000000000216"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000216-0000-4000-ffff000000000216",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_smokealarm_1_next_level_delay",
+    "original_name": "SmokeAlarm 1 Next level delay",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "duration",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "s"
+    },
+    "state": "unknown",
+    "unique_id": "1f000216-0000-4000-ffff000000000216-next-level-delay"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_class": "duration",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Next level delay total",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_key": "nextLevelDelayTotal",
+      "unit_of_measurement": "s",
+      "uuid": "1f000216-0000-4000-ffff000000000216"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000216-0000-4000-ffff000000000216",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_smokealarm_1_next_level_delay_total",
+    "original_name": "SmokeAlarm 1 Next level delay total",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "duration",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "s"
+    },
+    "state": "unknown",
+    "unique_id": "1f000216-0000-4000-ffff000000000216-next-level-delay-total"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_class": "duration",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Service mode remaining",
+      "icon": "mdi:wrench-clock",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_key": "timeServiceMode",
+      "unit_of_measurement": "s",
+      "uuid": "1f000216-0000-4000-ffff000000000216"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000216-0000-4000-ffff000000000216",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_smokealarm_1_service_mode_remaining",
+    "original_name": "SmokeAlarm 1 Service mode remaining",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "duration",
+      "original_icon": "mdi:wrench-clock",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "s"
+    },
+    "state": "unknown",
+    "unique_id": "1f000216-0000-4000-ffff000000000216-service-mode-remaining"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_class": "timestamp",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Alarm started",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_key": "startTime",
+      "uuid": "1f000216-0000-4000-ffff000000000216"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000216-0000-4000-ffff000000000216",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_smokealarm_1_alarm_started",
+    "original_name": "SmokeAlarm 1 Alarm started",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000216-0000-4000-ffff000000000216-start-time"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
       "device_type": "Tracker",
       "friendly_name": "SmokeAlarm 1 Tracker sensors",
       "icon": "mdi:format-list-bulleted",
@@ -21648,6 +22266,51 @@
     },
     "state": "unavailable",
     "unique_id": "1f00019f-0000-4000-ffff00000000019f"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Service mode",
+      "icon": "mdi:wrench",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_key": "timeServiceMode",
+      "uuid": "1f000216-0000-4000-ffff000000000216"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000216-0000-4000-ffff000000000216",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.room_1_smokealarm_1_service_mode",
+    "original_name": "SmokeAlarm 1 Service mode",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:wrench",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000216-0000-4000-ffff000000000216-service-mode"
   },
   {
     "attributes": {

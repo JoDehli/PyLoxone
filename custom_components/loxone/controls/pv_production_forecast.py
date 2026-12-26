@@ -36,7 +36,8 @@ def _bit(mask: int):
 
 
 CONTROLS = spec_controls(
-    ("PVProductionForecast",),
+    # The structure file documentation writes PVProductionForecast; Miniservers send PvProductionForecast.
+    ("PVProductionForecast", "PvProductionForecast"),
     sensors=(
         _forecast("today", "today", "Today",
                   attributes=lambda v, c: {"max_power_kwp": (c.get("details") or {}).get("maxPower")}),

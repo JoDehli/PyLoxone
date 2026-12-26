@@ -54,7 +54,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `InfoOnlyText` | `sensor` | ✅ Supported | Also text memory flags once "Use" is ticked in Loxone Config. |
 | `TextState` | `sensor` | ✅ Supported | Read-only. State is limited to 255 characters; the full text is in the `text` attribute. |
 | `Meter` | `sensor` | ✅ Supported | A storage meter (home battery, tank) shows its level and, with a maximum set in Loxone Config, the state of charge or fill level in %. |
-| `SmokeAlarm` | `binary_sensor` | ✅ Supported | Shown as smoke, moisture (water), heat or safety alarm, after what the block monitors. Read-only; mute and confirm commands are not available. |
+| `SmokeAlarm` | `binary_sensor`, `sensor`, `switch`, `button` | ✅ Supported | Shown as smoke, moisture (water), heat or safety alarm, after what the block monitors. On its device also: the sensors **Alarm level**, **Alarm cause**, **Alarm started**, and (diagnostic) **Next alarm level**, **Next level delay**, **Next level delay total** and **Service mode remaining**; the binary sensors **Acoustic alarm**, **Test alarm** and **Alarm signals off**; the switch **Service mode** (on without end, or off); the buttons **Mute**, **Acknowledge** and **Start test alarm**. |
 | `Hourcounter` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Maintenance counter: running time, time to maintenance, due flag and reset. |
 | `StatusMonitor` | `sensor` | ✅ Supported | Number of inputs per status, and the status of every input as an attribute. |
 | `Tracker` | `sensor` | ✅ Supported | The newest log entry; all entries are in the `entries` attribute. Trackers inside other blocks (for example the alarm) get their own device below that block. The charging history of a Wallbox Gen. 2 shows the newest session (energy and time); all sessions are in the `sessions` attribute. |
@@ -115,7 +115,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `EnergyManager2` | `sensor`, `number`, `button`, `select` | ✅ Supported | Grid, production and storage values, minimum charge and maximum storage power. The loads are listed in an attribute, and each load gets a select (Automatic, On until midnight, Off until midnight) once the Miniserver first reports it. |
 | `Fronius` (Energy Monitor) | `sensor`, `binary_sensor` | ✅ Supported | Production, consumption, grid and battery power and energy, earnings and online state. |
 | `PowerUnit` (Power Supply & Backup) | `sensor`, `binary_sensor` | ✅ Supported | Output power per fuse, battery, backup mode and fault flags. |
-| `PVProductionForecast` | `sensor`, `binary_sensor` | ✅ Supported | Predicted PV production for today, tomorrow and the day after. |
+| `PVProductionForecast`, `PvProductionForecast` | `sensor`, `binary_sensor` | ✅ Supported | Predicted PV production for today, tomorrow and the day after. |
 | `SpotPriceOptimizer` | `binary_sensor`, `sensor`, `button` | ✅ Supported | Output state, current price, cycle times, start and cancel. |
 | `WallboxManager` | `sensor` | ✅ Supported | Used and assigned charging power, prices, and per group the assigned power and why charging is limited. Its wallboxes are listed (sensor **Wallboxes**) and shown as connected devices on the manager's device page. Every group and wallbox in the manager gets its used power, every child its assigned power and limit reason, groups their fuse power, wallboxes demand and priority demand (asked from the Miniserver every 30 seconds). |
 

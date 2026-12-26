@@ -136,6 +136,20 @@
   },
   {
     "attributes": {
+      "category": "Security",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "Bathroom Smoke Alarm signals off",
+      "icon": "mdi:bell-off",
+      "platform": "loxone",
+      "room": "Bathroom",
+      "state_key": "areAlarmSignalsOff",
+      "uuid": "63746c3a-0152-9746-ffff-26f6f6d20536000082"
+    },
+    "entity_id": "binary_sensor.bathroom_bathroom_smoke_alarm_signals_off",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
       "category": "Energy",
       "device_type": "digital",
       "friendly_name": "Breaker 1",
@@ -421,6 +435,84 @@
   {
     "entity_id": "binary_sensor.pyloxone_test_miniserver_heating_period",
     "skipped": "unavailable after feeding"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "Bathroom Smoke Acknowledge",
+      "icon": "mdi:check-circle",
+      "platform": "loxone",
+      "room": "Bathroom",
+      "uuid": "63746c3a-0152-9746-ffff-26f6f6d20536000082"
+    },
+    "entity_id": "button.bathroom_bathroom_smoke_acknowledge",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.bathroom_bathroom_smoke_acknowledge",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0152-9746-ffff-26f6f6d20536000082",
+        "confirm",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "Bathroom Smoke Mute",
+      "icon": "mdi:volume-off",
+      "platform": "loxone",
+      "room": "Bathroom",
+      "uuid": "63746c3a-0152-9746-ffff-26f6f6d20536000082"
+    },
+    "entity_id": "button.bathroom_bathroom_smoke_mute",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.bathroom_bathroom_smoke_mute",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0152-9746-ffff-26f6f6d20536000082",
+        "mute",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "Bathroom Smoke Start test alarm",
+      "icon": "mdi:fire-alert",
+      "platform": "loxone",
+      "room": "Bathroom",
+      "uuid": "63746c3a-0152-9746-ffff-26f6f6d20536000082"
+    },
+    "entity_id": "button.bathroom_bathroom_smoke_start_test_alarm",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.bathroom_bathroom_smoke_start_test_alarm",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0152-9746-ffff-26f6f6d20536000082",
+        "startDrill",
+        null
+      ]
+    ],
+    "service": "press"
   },
   {
     "attributes": {
@@ -3055,6 +3147,26 @@
       ]
     ],
     "service": "select_option"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "enum",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "Bathroom Smoke Alarm level",
+      "icon": "mdi:fire-alert",
+      "options": [
+        "none",
+        "pre_alarm",
+        "main_alarm"
+      ],
+      "platform": "loxone",
+      "room": "Bathroom",
+      "state_key": "level",
+      "uuid": "63746c3a-0152-9746-ffff-26f6f6d20536000082"
+    },
+    "entity_id": "sensor.bathroom_bathroom_smoke_alarm_level",
+    "state": "unknown"
   },
   {
     "attributes": {
