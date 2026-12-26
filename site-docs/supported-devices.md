@@ -38,11 +38,11 @@ If your control is missing or only partly supported, please open a [feature requ
 |---|---|---|---|
 | `Switch` | `switch`, `binary_sensor` | ✅ Supported | The diagnostic binary sensor **Locked on** (and the attribute `locked_on`) shows when logic keeps the switch on. |
 | `TimedSwitch` | `switch` | ✅ Supported | Turning on sends a pulse. |
-| `Pushbutton` | `button` | ✅ Supported | Buttons are stateless, see [Known limitations](known-limitations.md). |
+| `Pushbutton` | `button`, `binary_sensor`, `sensor` | ✅ Supported | The button itself is stateless, see [Known limitations](known-limitations.md); the binary sensor **Active** shows the current state from Loxone. Diagnostic sensor **Button type** (push button, scene or virtual input) with the other details (lockable, history) as attributes. |
 | `Slider` | `number` | ✅ Supported | |
 | `ValueSelector` | `number` | ✅ Supported | |
 | `TextInput` | `text`, `sensor` | ✅ Supported | |
-| `Radio` | `select` | ✅ Supported | A locked radio block rejects selections. |
+| `Radio` | `select`, `sensor`, `button` | ✅ Supported | A locked radio block rejects selections. Also the sensor **Active output** (the name of the active output) and the buttons **All off** (when the block has an all-off entry), **Next output** and **Previous output**. |
 | `UpDownDigital`, `LeftRightDigital`, `UpDownAnalog`, `LeftRightAnalog` | `button` / `number` | ✅ Supported | Virtual up/down and left/right inputs: two pulse buttons (digital) or a number (analog). |
 
 ## Sensors

@@ -34,11 +34,11 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 |---|---|---|---|
 | `Switch` | `controls/basic.py` → `switch.py`, `binary_sensor.py` | implemented | `lockedOn` (on by logic, can't be switched off) is the diagnostic binary sensor `locked-on` ("Locked on", only when the switch has the state) and the attribute `locked_on`, once the Miniserver sent it. `jLocked` not used |
 | `TimedSwitch` | `controls/basic.py` → `switch.py` | implemented | `turn_on` only sends `pulse`; the permanent `on` command is missing |
-| `Pushbutton` | `controls/basic.py` → `button.py` | implemented | Only `pulse`; `on` / `off` missing |
+| `Pushbutton` | `controls/basic.py` → `button.py`, `binary_sensor.py`, `sensor.py` | implemented | Only `pulse`; `on` / `off` missing. Binary sensor `active` (state `active`). Diagnostic enum sensor `button-type` from `details.type` (511 `scene`, 71 `virtual_input`, missing `push_button`), attributes `raw_type`, `lockable` (`jLockable`), `control_history`, `has_history` (both not in the spec, seen in real files). Top-level blocks only; the Pushbutton outputs of an Intercom stay buttons |
 | `Slider` | `controls/basic.py` → `number.py` | implemented | States `error`, `jLocked` not used |
 | `ValueSelector` | `controls/basic.py` → `number.py` | implemented | States `increaseOnly`, `jLocked` not used |
 | `TextInput` | `controls/basic.py` → `sensor.py`, `text.py` | implemented | `jLocked` and limits not used |
-| `Radio` | `controls/radio.py` → `select.py` | implemented | `jLocked` is decoded and a locked block rejects selections. Commands `next` / `prev` missing |
+| `Radio` | `controls/radio.py` → `select.py` | implemented | `jLocked` is decoded and a locked block rejects selections. Enum sensor `active-output` (`activeOutput` as the output name, the options of the select, attribute `output_id`); buttons `all-off` (`reset`, when `allOff` is in the details, the select's rule: an empty `allOff` is shown as "All off", although the spec says empty means all off is not an option), `next`, `prev` (since 13.3.1.10) |
 | `UpDownDigital`, `LeftRightDigital`, `UpDownAnalog`, `LeftRightAnalog` | `controls/up_down_left_right.py` (specs) | implemented | Digital: buttons `PulseUp` (up/right) and `PulseDown` (down/left); `UpOn`/`UpOff`/`DownOn`/`DownOff` not used. Analog: number (`{value}`, `min`/`max`/`step`/`format` from the details) and invalid-value binary sensor. `UpDownDigital` is in the test structure; the other three type names are inferred |
 
 ## Sensors

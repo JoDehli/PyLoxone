@@ -1015,6 +1015,51 @@
   },
   {
     "attributes": {
+      "category": "Security",
+      "device_type": "Pushbutton",
+      "friendly_name": "Introduce Pushbutton Active",
+      "icon": "mdi:gesture-tap-button",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "active",
+      "uuid": "63746c3a-0161-9747-ffff-f64756365205000097"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Pushbutton",
+      "model_id": null,
+      "name": "Introduce Pushbutton",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0161-9747-ffff-f64756365205000097",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.hall_introduce_pushbutton_active",
+    "original_name": "Introduce Pushbutton Active",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:gesture-tap-button",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0161-9747-ffff-f64756365205000097-active"
+  },
+  {
+    "attributes": {
       "category": "Doors",
       "device_type": "digital",
       "friendly_name": "Main Door",
@@ -1444,6 +1489,138 @@
     },
     "state": "unknown",
     "unique_id": "63746c3a-0161-9747-ffff-f64756365205000097"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Radio",
+      "friendly_name": "Ventilation Radio All off",
+      "icon": "mdi:power-off",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "uuid": "63746c3a-016e-96e7-ffff-96c6174696f6000110"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Radio",
+      "model_id": null,
+      "name": "Ventilation Radio",
+      "suggested_area": "Kitchen",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-016e-96e7-ffff-96c6174696f6000110",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.kitchen_ventilation_radio_all_off",
+    "original_name": "Ventilation Radio All off",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:power-off",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-016e-96e7-ffff-96c6174696f6000110-all-off"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Radio",
+      "friendly_name": "Ventilation Radio Next output",
+      "icon": "mdi:skip-next",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "uuid": "63746c3a-016e-96e7-ffff-96c6174696f6000110"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Radio",
+      "model_id": null,
+      "name": "Ventilation Radio",
+      "suggested_area": "Kitchen",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-016e-96e7-ffff-96c6174696f6000110",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.kitchen_ventilation_radio_next_output",
+    "original_name": "Ventilation Radio Next output",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:skip-next",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-016e-96e7-ffff-96c6174696f6000110-next"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Radio",
+      "friendly_name": "Ventilation Radio Previous output",
+      "icon": "mdi:skip-previous",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "uuid": "63746c3a-016e-96e7-ffff-96c6174696f6000110"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Radio",
+      "model_id": null,
+      "name": "Ventilation Radio",
+      "suggested_area": "Kitchen",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-016e-96e7-ffff-96c6174696f6000110",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.kitchen_ventilation_radio_previous_output",
+    "original_name": "Ventilation Radio Previous output",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:skip-previous",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-016e-96e7-ffff-96c6174696f6000110-prev"
   },
   {
     "attributes": {
@@ -5698,6 +5875,121 @@
     },
     "state": "unknown",
     "unique_id": "63746c3a-0152-9746-ffff-26f6f6d20536000082-level"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "enum",
+      "device_type": "Pushbutton",
+      "friendly_name": "Introduce Pushbutton Button type",
+      "icon": "mdi:gesture-tap-button",
+      "options": [
+        "push_button",
+        "scene",
+        "virtual_input"
+      ],
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-0161-9747-ffff-f64756365205000097"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Pushbutton",
+      "model_id": null,
+      "name": "Introduce Pushbutton",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0161-9747-ffff-f64756365205000097",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.hall_introduce_pushbutton_button_type",
+    "original_name": "Introduce Pushbutton Button type",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "push_button",
+          "scene",
+          "virtual_input"
+        ]
+      },
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:gesture-tap-button",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "push_button",
+    "unique_id": "63746c3a-0161-9747-ffff-f64756365205000097-button-type"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "enum",
+      "device_type": "Radio",
+      "friendly_name": "Ventilation Radio Active output",
+      "icon": "mdi:radiobox-marked",
+      "options": [
+        "Uit",
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "platform": "loxone",
+      "room": "Kitchen",
+      "state_key": "activeOutput",
+      "uuid": "63746c3a-016e-96e7-ffff-96c6174696f6000110"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Radio",
+      "model_id": null,
+      "name": "Ventilation Radio",
+      "suggested_area": "Kitchen",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-016e-96e7-ffff-96c6174696f6000110",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.kitchen_ventilation_radio_active_output",
+    "original_name": "Ventilation Radio Active output",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "Uit",
+          "Low",
+          "Medium",
+          "High"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:radiobox-marked",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-016e-96e7-ffff-96c6174696f6000110-active-output"
   },
   {
     "attributes": {},

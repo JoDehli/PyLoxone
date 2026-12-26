@@ -1117,6 +1117,51 @@
   },
   {
     "attributes": {
+      "category": "Category 9",
+      "device_type": "Pushbutton",
+      "friendly_name": "Pushbutton 1 Active",
+      "icon": "mdi:gesture-tap-button",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_key": "active",
+      "uuid": "1f00014e-0000-4000-ffff00000000014e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Pushbutton",
+      "model_id": null,
+      "name": "Pushbutton 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00014e-0000-4000-ffff00000000014e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.room_1_pushbutton_1_active",
+    "original_name": "Pushbutton 1 Active",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:gesture-tap-button",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00014e-0000-4000-ffff00000000014e-active"
+  },
+  {
+    "attributes": {
       "category": "Category 11",
       "device_class": "problem",
       "device_type": "PvProductionForecast",
@@ -4004,6 +4049,138 @@
     },
     "state": "unknown",
     "unique_id": "1f00014e-0000-4000-ffff00000000014e"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_type": "Radio",
+      "friendly_name": "Radio 1 All off",
+      "icon": "mdi:power-off",
+      "platform": "loxone",
+      "room": "Room 3",
+      "uuid": "1f00015d-0000-4000-ffff00000000015d"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Radio",
+      "model_id": null,
+      "name": "Radio 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00015d-0000-4000-ffff00000000015d",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.room_3_radio_1_all_off",
+    "original_name": "Radio 1 All off",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:power-off",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00015d-0000-4000-ffff00000000015d-all-off"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_type": "Radio",
+      "friendly_name": "Radio 1 Next output",
+      "icon": "mdi:skip-next",
+      "platform": "loxone",
+      "room": "Room 3",
+      "uuid": "1f00015d-0000-4000-ffff00000000015d"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Radio",
+      "model_id": null,
+      "name": "Radio 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00015d-0000-4000-ffff00000000015d",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.room_3_radio_1_next_output",
+    "original_name": "Radio 1 Next output",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:skip-next",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00015d-0000-4000-ffff00000000015d-next"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_type": "Radio",
+      "friendly_name": "Radio 1 Previous output",
+      "icon": "mdi:skip-previous",
+      "platform": "loxone",
+      "room": "Room 3",
+      "uuid": "1f00015d-0000-4000-ffff00000000015d"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Radio",
+      "model_id": null,
+      "name": "Radio 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00015d-0000-4000-ffff00000000015d",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.room_3_radio_1_previous_output",
+    "original_name": "Radio 1 Previous output",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:skip-previous",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00015d-0000-4000-ffff00000000015d-prev"
   },
   {
     "attributes": {
@@ -12588,6 +12765,65 @@
   },
   {
     "attributes": {
+      "category": "Category 9",
+      "control_history": true,
+      "device_class": "enum",
+      "device_type": "Pushbutton",
+      "friendly_name": "Pushbutton 1 Button type",
+      "has_history": 0,
+      "icon": "mdi:gesture-tap-button",
+      "lockable": true,
+      "options": [
+        "push_button",
+        "scene",
+        "virtual_input"
+      ],
+      "platform": "loxone",
+      "room": "Room 1",
+      "uuid": "1f00014e-0000-4000-ffff00000000014e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Pushbutton",
+      "model_id": null,
+      "name": "Pushbutton 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00014e-0000-4000-ffff00000000014e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_pushbutton_1_button_type",
+    "original_name": "Pushbutton 1 Button type",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "push_button",
+          "scene",
+          "virtual_input"
+        ]
+      },
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:gesture-tap-button",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "push_button",
+    "unique_id": "1f00014e-0000-4000-ffff00000000014e-button-type"
+  },
+  {
+    "attributes": {
       "category": "Category 11",
       "device_class": "energy",
       "device_type": "PvProductionForecast",
@@ -12864,6 +13100,69 @@
     },
     "state": "unknown",
     "unique_id": "1f000151-0000-4000-ffff000000000151-tomorrow"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_class": "enum",
+      "device_type": "Radio",
+      "friendly_name": "Radio 1 Active output",
+      "icon": "mdi:radiobox-marked",
+      "options": [
+        "Auto",
+        "Output 2",
+        "Output 3",
+        "Output 4",
+        "Output 5",
+        "Output 6"
+      ],
+      "platform": "loxone",
+      "room": "Room 3",
+      "state_key": "activeOutput",
+      "uuid": "1f00015d-0000-4000-ffff00000000015d"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Radio",
+      "model_id": null,
+      "name": "Radio 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f00015d-0000-4000-ffff00000000015d",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_radio_1_active_output",
+    "original_name": "Radio 1 Active output",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "Auto",
+          "Output 2",
+          "Output 3",
+          "Output 4",
+          "Output 5",
+          "Output 6"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:radiobox-marked",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f00015d-0000-4000-ffff00000000015d-active-output"
   },
   {
     "attributes": {
