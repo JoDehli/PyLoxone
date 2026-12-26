@@ -66,10 +66,12 @@ def test_external_volume_pulses_only_step():
 
 
 def test_group_attributes():
-    zone, _ = _zone(groupName="Downstairs", groupObjects=[{"uuid": "a"}, {"uuid": "b"}], validOutputs=True)
+    zone, _ = _zone(groupName="Downstairs", groupObjects=[{"uuid": "a"}, {"uuid": "b"}], validOutputs=True,
+                    playerGroup="g-1")
     attributes = zone.extra_state_attributes
     assert attributes["group_name"] == "Downstairs"
-    assert attributes["group_members"] == ["a", "b"]
+    assert attributes["group_member_uuids"] == ["a", "b"]
+    assert attributes["player_group"] == "g-1"
     assert attributes["valid_outputs"] is True
 
 

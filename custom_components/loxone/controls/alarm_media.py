@@ -2,8 +2,10 @@
 
 An AudioZoneV2 also gets, on the zone's device: buttons for play, pause,
 next, previous and volume up/down and a number "Volume" (not with external
-volume pulses), the same as the media player's controls; the Audioserver
-and client state and the event volumes (sensors; no 17.3 command sets them), the
+volume pulses), the same as the media player's controls; sensors of the
+play state and current volume, and of the settings in ``details``
+(speaker configuration, disabled features, group: ``groupName``,
+``playerGroup``, ``groupObjects``); the Audioserver and client state and the event volumes (sensors; no 17.3 command sets them), the
 client power and the reset input (binary sensors), Bluetooth (switch,
 ``bluetooth/{1|0}``), and buttons for ``resetbluetoothpairings`` and
 ``presence/{on,off}`` (the latter when the block uses presence).
@@ -14,12 +16,14 @@ factories import them lazily.
 
 from __future__ import annotations
 
+from typing import Any
+
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.components.number import NumberMode
-from homeassistant.components.sensor import SensorDeviceClass
+from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 from homeassistant.const import PERCENTAGE, EntityCategory, Platform
 
-from .base import ControlDef, SetupContext
+from .base import ControlDef, ControlEntity, SetupContext
 from .spec import (BinarySpec, ButtonSpec, NumberSpec, SensorSpec, SwitchSpec, flag,
                    integer, online, mapped, spec_controls)
 
@@ -54,7 +58,69 @@ def _presence_used(control: dict) -> bool:
     return bool((integer((control.get("details") or {}).get("presence")) or 0) & 0x04)
 
 
+PLAY_STATES = {0: "stopped", 1: "paused", 2: "playing"}
+
+# details.speakerConfig bits (0 = no speakers).
+SPEAKER_CONFIG = {1: "Stereo extension", 2: "Master speakers", 3: "Audioserver channel", 9: "Subwoofer",
+                  10: "Client speaker", 11: "Any speaker", 12: "Bluetooth supported"}
+
+
+def speaker_config(mask: Any) -> list[str] | None:
+    """The names of the bits of ``details.speakerConfig``; [] for no speakers."""
+    value = integer(mask)
+    if value is None:
+        return None
+    return [name for bit, name in SPEAKER_CONFIG.items() if value & (1 << bit)]
+
+
+class ZoneDetailSensor(ControlEntity, SensorEntity):
+    """A setting of the zone from the structure file (``details``); it has no state.
+
+    It changes when Loxone Config changes it and the structure is read again.
+    """
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, control: dict, key: str, name: str, value: Any, attributes: dict, icon: str) -> None:
+        super().__init__(control, key=key, suffix=name, icon=icon)
+        self._attr_native_value = value
+        self._detail_attributes = attributes
+
+    def _extra_attributes(self) -> dict[str, Any]:
+        return {**super()._extra_attributes(), **self._detail_attributes}
+
+
+def _zone_details(control: dict, ctx: SetupContext) -> list:
+    from ..media_player import disabled_features, group_object_uuids
+
+    details = control.get("details") or {}
+    entities = []
+    if "speakerConfig" in details:
+        speakers = speaker_config(details["speakerConfig"]) or []
+        entities.append(ZoneDetailSensor(control, "speaker_config", "Speaker configuration",
+                                         ", ".join(speakers) if speakers else "none",
+                                         {"speakers": speakers, "raw": details["speakerConfig"]}, "mdi:speaker"))
+    if "disableFeature" in details:
+        disabled = disabled_features(details["disableFeature"]) or []
+        entities.append(ZoneDetailSensor(control, "disabled_features", "Disabled features",
+                                         ", ".join(disabled) if disabled else "none",
+                                         {"features": disabled, "raw": details["disableFeature"]},
+                                         "mdi:cancel"))
+    uuids = group_object_uuids(details)
+    if details.get("groupName") or details.get("playerGroup") or uuids:
+        controls = (ctx.loxconfig or {}).get("controls") or {}
+        names = [(controls.get(uuid) or {}).get("name") or uuid for uuid in uuids]
+        entities.append(ZoneDetailSensor(control, "group", "Group", details.get("groupName") or None,
+                                         {"player_group": details.get("playerGroup") or None,
+                                          "zones": names, "zone_uuids": uuids}, "mdi:speaker-multiple"))
+    return entities
+
+
 AUDIO_ZONE_V2_SENSORS = (
+    SensorSpec(key="play_state", state="playState", name="Play state", device_class=SensorDeviceClass.ENUM,
+               options=list(PLAY_STATES.values()), value=mapped(PLAY_STATES), icon="mdi:play-pause"),
+    SensorSpec(key="volume_level", state="volume", name="Current volume", unit=PERCENTAGE,
+               icon="mdi:volume-high", **_DIAG),
     SensorSpec(key="server_state", state="serverState", name="Audioserver state", device_class=SensorDeviceClass.ENUM,
                options=list(SERVER_STATES.values()), value=mapped(SERVER_STATES), **_DIAG),
     SensorSpec(key="client_state", state="clientState", name="Client state", device_class=SensorDeviceClass.ENUM,
@@ -114,6 +180,7 @@ CONTROLS = (
 ) + spec_controls(
     ("AudioZoneV2",),
     sensors=AUDIO_ZONE_V2_SENSORS,
+    extra={Platform.SENSOR: _zone_details},
     binary_sensors=AUDIO_ZONE_V2_BINARY_SENSORS,
     switches=AUDIO_ZONE_V2_SWITCHES,
     buttons=AUDIO_ZONE_V2_BUTTONS,

@@ -16,11 +16,12 @@ from homeassistant.components.media_player import (
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from . import LoxoneEntity
-from .const import DEFAULT_AUDIO_ZONE_V2_PLAY_STATE, SENDDOMAIN
+from .const import DEFAULT_AUDIO_ZONE_V2_PLAY_STATE, DOMAIN, SENDDOMAIN
 from homeassistant.const import Platform
 from .controls import SetupContext, build_control_entities
 from .helpers import get_or_create_device
@@ -127,6 +128,7 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
     only steps. ``play_media`` plays a zone favourite (media type
     ``favorite``, id = its number: ``playZoneFav/{id}``) or speaks a text
     (media type ``tts``, or ``announce`` with a text: ``tts/{text}``).
+    ``group_members``: this zone and the zones of ``details.groupObjects``.
     """
 
     _attr_media_content_type = MediaType.MUSIC
@@ -145,14 +147,16 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
         self.type = "AudioZoneV2"
         self._attr_device_info = get_or_create_device(self.unique_id, self.name, self.type, self.room)
         details = getattr(self, "details", None) or {}
-        group = details.get("groupObjects")
+        self._group_uuids = group_object_uuids(details)
         self._attr_extra_state_attributes.update(
             {
                 key: value
                 for key, value in (
                     ("group_name", details.get("groupName") or None),
-                    ("group_members", [g.get("uuid") for g in group if isinstance(g, dict)]
-                     if isinstance(group, list) else None),
+                    ("player_group", details.get("playerGroup") or None),
+                    # The linked zones (details.groupObjects); ``group_members``
+                    # gives their media players.
+                    ("group_member_uuids", self._group_uuids or None),
                     ("valid_outputs", details.get("validOutputs")),
                     ("disabled_features", disabled_features(details.get("disableFeature"))),
                 )
@@ -163,6 +167,31 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
     @property
     def _details(self) -> dict:
         return getattr(self, "details", None) or {}
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        attributes = dict(self._attr_extra_state_attributes)
+        # Home Assistant adds group_members only for players that can join and
+        # leave groups; Loxone has no command for that, so it is added here.
+        if (members := self.group_members) is not None:
+            attributes["group_members"] = members
+        return attributes
+
+    @property
+    def group_members(self) -> list[str] | None:
+        """This zone and the zones linked with it (``groupObjects``), as media players."""
+        if not self._group_uuids or getattr(self, "entity_id", None) is None:
+            return None
+        try:
+            registry = er.async_get(self.hass)
+        except (AttributeError, KeyError, TypeError):
+            return None
+        members = [self.entity_id]
+        for uuid in self._group_uuids:
+            entity_id = registry.async_get_entity_id("media_player", DOMAIN, uuid)
+            if entity_id and entity_id not in members:
+                members.append(entity_id)
+        return members
 
     async def event_handler(self, event):
         should_update = False
@@ -265,6 +294,17 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
     async def async_play_media(self, media_type: str, media_id: str, **kwargs) -> None:
         """A zone favourite (``favorite``) or a spoken text (``tts``)."""
         self._send(audio_zone_play_media_command(media_type, media_id, kwargs.get("announce")))
+
+
+def group_object_uuids(details: dict) -> list[str]:
+    """The uuids of ``details.groupObjects`` (the linked zones of a group)."""
+    group = details.get("groupObjects") if isinstance(details, dict) else None
+    uuids = []
+    for item in group if isinstance(group, list) else []:
+        uuid = item.get("uuid") if isinstance(item, dict) else None
+        if isinstance(uuid, str) and uuid and uuid not in uuids:
+            uuids.append(uuid)
+    return uuids
 
 
 # details.disableFeature: the features switched off in Loxone Config (no command switches them).

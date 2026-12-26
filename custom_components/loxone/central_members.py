@@ -11,6 +11,9 @@ object's device lists them as connected devices. A member whose device
 already has a parent (a sub-control) keeps it, and a member of several
 central objects sits below the first one (structure order). The device of
 a central object without entities (``CentralPresence``) is created here.
+
+The zones of an audio group (``AudioZoneV2`` ``details.groupObjects``) are
+put below the first zone of the group the same way (``link_audio_groups``).
 """
 
 from __future__ import annotations
@@ -85,5 +88,45 @@ def link_central_members(hass, config_entry, loxconfig: Any) -> int:
             if device is None or device.id == central.id or device.via_device_id is not None:
                 continue
             registry.async_update_device(device.id, via_device_id=central.id)
+            linked += 1
+    return linked
+
+
+AUDIO_ZONE_TYPE = "AudioZoneV2"
+
+
+def link_audio_groups(hass, config_entry, loxconfig: Any) -> int:
+    """Put the zones of an audio group below the zone that lists them.
+
+    An ``AudioZoneV2`` in a group lists its linked zones in
+    ``details.groupObjects``. The first zone of a group (structure order)
+    becomes the parent of the others: a zone that already has a parent, or
+    that is this zone's own parent, is left as it is. Returns how many
+    zone devices were linked.
+    """
+    controls = (loxconfig or {}).get("controls") if isinstance(loxconfig, dict) else None
+    if not isinstance(controls, dict):
+        return 0
+    registry = dr.async_get(hass)
+    entry_id = config_entry.entry_id
+    linked = 0
+    for control in controls.values():
+        if not isinstance(control, dict) or control.get("type") != AUDIO_ZONE_TYPE:
+            continue
+        uuid = control.get("uuidAction")
+        group = (control.get("details") or {}).get("groupObjects")
+        if not isinstance(uuid, str) or not isinstance(group, list):
+            continue
+        zone = registry.async_get_device_by_identifier((DOMAIN, uuid), entry_id)
+        if zone is None:
+            continue
+        for item in group:
+            member_uuid = item.get("uuid") if isinstance(item, dict) else None
+            if not isinstance(member_uuid, str) or member_uuid == uuid:
+                continue
+            device = registry.async_get_device_by_identifier((DOMAIN, member_uuid), entry_id)
+            if device is None or device.via_device_id is not None or zone.via_device_id == device.id:
+                continue
+            registry.async_update_device(device.id, via_device_id=zone.id)
             linked += 1
     return linked

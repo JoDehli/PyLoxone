@@ -17,6 +17,7 @@ def _zone(states=STATES, **details):
 def test_sub_entities():
     names = lambda platform, control: {e.name for e in build(platform, control)}
     assert names(Platform.SENSOR, _zone()) == {
+        "Parlour Play state", "Parlour Current volume",
         "Parlour Audioserver state", "Parlour Client state", "Parlour Default volume", "Parlour Alarm volume",
         "Parlour Bell volume", "Parlour Buzzer volume", "Parlour TTS volume", "Parlour Maximum volume"}
     assert names(Platform.BINARY_SENSOR, _zone()) == {"Parlour Power", "Parlour Locked", "Parlour Audioserver online",

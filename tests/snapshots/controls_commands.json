@@ -3271,6 +3271,41 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Current volume",
+      "icon": "mdi:volume-high",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "volume",
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "entity_id": "sensor.parlour_parlour_audio_zone_current_volume",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "enum",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Play state",
+      "icon": "mdi:play-pause",
+      "options": [
+        "stopped",
+        "paused",
+        "playing"
+      ],
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "playState",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "entity_id": "sensor.parlour_parlour_audio_zone_play_state",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
       "device_type": "WindowMonitor",
       "friendly_name": "Second Window Monitor Open",
       "platform": "loxone",
