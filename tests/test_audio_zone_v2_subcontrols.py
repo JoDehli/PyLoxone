@@ -24,7 +24,7 @@ def test_sub_entities():
                                                       "Parlour Client online"}
     assert names(Platform.SWITCH, _zone()) == {"Parlour Bluetooth"}
     transport = {"Parlour Play", "Parlour Pause", "Parlour Next", "Parlour Previous", "Parlour Volume up",
-                 "Parlour Volume down"}
+                 "Parlour Volume down", "Parlour Next favourite"}
     assert names(Platform.BUTTON, _zone()) == {"Parlour Reset Bluetooth pairings", *transport}
     assert names(Platform.BUTTON, _zone(presence=7)) == {
         "Parlour Reset Bluetooth pairings", "Parlour Presence on", "Parlour Presence off", *transport}
@@ -57,4 +57,4 @@ async def test_values_and_commands():
         await button.async_press()
     assert switches.sent == ["bluetooth/1"]
     assert sorted(buttons.sent) == sorted(["presence/off", "presence/on", "resetbluetoothpairings", "play", "pause",
-                                           "next", "prev", "volUp", "volDown"])
+                                           "next", "prev", "volUp", "volDown", "roomfav/plus"])

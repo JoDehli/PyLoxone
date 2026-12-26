@@ -165,6 +165,9 @@ AUDIO_ZONE_V2_BUTTONS = (
     ButtonSpec(key="previous", name="Previous", command="prev", icon="mdi:skip-previous"),
     ButtonSpec(key="volume_up", name="Volume up", command="volUp", icon="mdi:volume-plus"),
     ButtonSpec(key="volume_down", name="Volume down", command="volDown", icon="mdi:volume-minus"),
+    # Not in the structure file 17.3; from the community API documentation
+    # (mr-manuel/Loxone_api_documentation): the next zone favourite in turn.
+    ButtonSpec(key="next_favorite", name="Next favourite", command="roomfav/plus", icon="mdi:playlist-play"),
     ButtonSpec(key="reset_bluetooth", name="Reset Bluetooth pairings", command="resetbluetoothpairings",
                state="bluetooth", icon="mdi:bluetooth-off", enabled=False, **_CONFIG),
     # presence/{on,off} has no state: two buttons, when the block uses presence.

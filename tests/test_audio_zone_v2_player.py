@@ -101,7 +101,7 @@ async def test_controls_on_the_device():
     buttons = build(Platform.BUTTON, control)
     for button in buttons:
         await button.async_press()
-    assert buttons.sent == ["play", "pause", "next", "prev", "volUp", "volDown"]
+    assert buttons.sent == ["play", "pause", "next", "prev", "volUp", "volDown", "roomfav/plus"]
     numbers = build(Platform.NUMBER, control)
     (volume,) = numbers
     await push([volume], volume=35)

@@ -662,6 +662,32 @@
     "attributes": {
       "category": "Comfort",
       "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Next favourite",
+      "icon": "mdi:playlist-play",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "entity_id": "button.parlour_parlour_audio_zone_next_favourite",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_parlour_audio_zone_next_favourite",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "roomfav/plus",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
       "friendly_name": "Parlour Audio Zone Pause",
       "icon": "mdi:pause",
       "platform": "loxone",

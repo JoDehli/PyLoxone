@@ -1536,6 +1536,50 @@
     "attributes": {
       "category": "Comfort",
       "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Next favourite",
+      "icon": "mdi:playlist-play",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "Parlour Audio Zone",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_parlour_audio_zone_next_favourite",
+    "original_name": "Parlour Audio Zone Next favourite",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:playlist-play",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01b6-9726-ffff-f75722041756000182-next_favorite"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
       "friendly_name": "Parlour Audio Zone Pause",
       "icon": "mdi:pause",
       "platform": "loxone",
