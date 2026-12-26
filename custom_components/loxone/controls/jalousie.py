@@ -38,7 +38,7 @@ from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import PERCENTAGE, EntityCategory
 
-from .spec import BinarySpec, ButtonSpec, SensorSpec, SwitchSpec, integer, mapped, number, spec_controls, text
+from .spec import BinarySpec, ButtonSpec, online, SensorSpec, SwitchSpec, integer, mapped, number, spec_controls, text
 
 BLINDS, SHUTTERS, CURTAIN_BOTH, NOT_SUPPORTED, CURTAIN_LEFT, CURTAIN_RIGHT = 0, 1, 2, 3, 4, 5
 ROOF_SHADE_TYPE = 502
@@ -110,6 +110,8 @@ CONTROLS = spec_controls(
                    when=is_automatic, icon="mdi:weather-sunny"),
     ),
     binary_sensors=(
+        # deviceState: 0 no device, 1 offline, 2 online.
+        online("deviceState", (2,), unknown=(0,)),
         BinarySpec(key="locked", state="locked", name="Locked", icon="mdi:lock"),
         BinarySpec(key="safety", state="safetyActive", name="Safety shutdown",
                    device_class=BinarySensorDeviceClass.SAFETY),

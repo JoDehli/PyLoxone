@@ -20,7 +20,8 @@ def test_sub_entities():
     assert names(Platform.SENSOR) == {"Kitchen Music Server state", "Kitchen Maximum volume",
                                       "Kitchen Equalizer settings"}
     assert "Kitchen Client state" in names(Platform.SENSOR, clientType=1)  # UPnP clients only
-    assert names(Platform.BINARY_SENSOR) == {"Kitchen Power"}
+    assert names(Platform.BINARY_SENSOR) == {"Kitchen Power", "Kitchen Music Server online"}
+    assert "Kitchen Client online" in names(Platform.BINARY_SENSOR, clientType=1)  # UPnP clients only
     assert names(Platform.SWITCH) == {"Kitchen AirPlay", "Kitchen Spotify Connect"}
     assert names(Platform.NUMBER) == {"Kitchen Default volume", "Kitchen Alarm volume", "Kitchen Bell volume",
                                       "Kitchen Buzzer volume", "Kitchen TTS volume", "Kitchen Group volume"}

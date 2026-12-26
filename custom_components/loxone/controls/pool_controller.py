@@ -38,6 +38,7 @@ from homeassistant.const import PERCENTAGE, EntityCategory, Platform, UnitOfTime
 from .base import SetupContext
 from .spec import (
     BinarySpec,
+    online,
     ButtonSpec,
     NumberSpec,
     SelectSpec,
@@ -148,6 +149,8 @@ CONTROLS = spec_controls(
         _enum("error", "error", "Error", ERRORS, category=EntityCategory.DIAGNOSTIC),
     ),
     binary_sensors=(
+        # error 3: the device is offline.
+        online("error", (0, 1, 2)),
         BinarySpec(key="temp-cycle", state="tempModeCycleActive", name="Temperature regulation active",
                    device_class=BinarySensorDeviceClass.RUNNING),
         BinarySpec(key="pump", state="pump", name="Pump", device_class=BinarySensorDeviceClass.RUNNING,

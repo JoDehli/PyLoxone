@@ -4,6 +4,8 @@ Current state of the Loxone control types from the [Loxone Structure File](https
 
 Status: **implemented** = covers the Structure File spec, **partial** = works, with the gaps listed, **missing** = no entity.
 
+Online states: `spec.online(state, online_values, unknown=...)` makes the diagnostic connectivity binary sensor `online` (on for `online_values`, unknown for `unknown`, off otherwise). Used for `Jalousie` `deviceState` (2; 0 unknown), `SteakThermo` `deviceState` (0, 3; 4 unknown), `AlarmClock` `deviceState` (key `nightlight-online`, 2; 0 unknown; with `hasNightLight`), `AudioZone` and `AudioZoneV2` `serverState` / `clientState` (keys `server-online` / `client-online`, 2; -1 unknown; V1 client only for UPnP), `CarCharger` `status` (2), `PoolController` `error` (off for 3). `Fronius` (`online`, 0), `NfcCodeTouch` (`deviceState` bit 0) and the Intercom (`deviceState`) have their own.
+
 Types marked `controls/…` are registered in the `controls/` package (see [Adding a control type](adding-a-control-type.md)). The File column names the registry module first, then the platform module that holds the entity class.
 
 ## Lighting

@@ -30,6 +30,7 @@ from homeassistant.const import EntityCategory, Platform, UnitOfEnergy, UnitOfPo
 from .base import ControlEntity, SetupContext
 from .spec import (
     BinarySpec,
+    online,
     NumberSpec,
     SelectSpec,
     SensorSpec,
@@ -167,6 +168,8 @@ CONTROLS = spec_controls(
                    unit=UnitOfPower.KILO_WATT, category=EntityCategory.DIAGNOSTIC),
     ),
     binary_sensors=(
+        # status: 0 offline, 1 initializing, 2 online.
+        online("status", (2,)),
         BinarySpec(key="connected", state="connected", name="Connected", device_class=BinarySensorDeviceClass.PLUG),
         BinarySpec(key="charging", state="charging", name="Charging",
                    device_class=BinarySensorDeviceClass.BATTERY_CHARGING),

@@ -36,7 +36,7 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
-from homeassistant.components.binary_sensor import BinarySensorEntity
+from homeassistant.components.binary_sensor import BinarySensorDeviceClass, BinarySensorEntity
 from homeassistant.components.button import ButtonEntity
 from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.components.select import SelectEntity
@@ -181,6 +181,33 @@ class BinarySpec(_Spec):
     state: str
     device_class: Any = None
     is_on: Callable[[Any], bool | None] = field(default=flag, compare=False)
+
+
+def online(
+    state: str,
+    online_values: Iterable[int],
+    *,
+    key: str = "online",
+    name: str = "Online",
+    unknown: Iterable[int] = (),
+    when: Callable[[dict], bool] | None = None,
+) -> BinarySpec:
+    """The diagnostic "Online" (connectivity) of a device that reports it.
+
+    ``state`` is the control's online / device state; it is on for the
+    values in ``online_values``, unknown for the values in ``unknown`` (e.g.
+    "no device connected") and off for every other number.
+    """
+    on_values, unknown_values = frozenset(online_values), frozenset(unknown)
+
+    def is_on(value: Any) -> bool | None:
+        number_value = integer(value)
+        if number_value is None or number_value in unknown_values:
+            return None
+        return number_value in on_values
+
+    return BinarySpec(key=key, state=state, name=name, device_class=BinarySensorDeviceClass.CONNECTIVITY,
+                      is_on=is_on, category=EntityCategory.DIAGNOSTIC, when=when)
 
 
 @dataclass(frozen=True, kw_only=True)

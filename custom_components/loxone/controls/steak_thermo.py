@@ -28,6 +28,7 @@ from homeassistant.const import PERCENTAGE, EntityCategory, Platform, UnitOfTime
 from .base import SetupContext
 from .spec import (
     BinarySpec,
+    online,
     ButtonSpec,
     NumberSpec,
     SensorSpec,
@@ -87,6 +88,8 @@ CONTROLS = spec_controls(
                    options=tuple(POWER_MODE.values()), value=mapped(POWER_MODE), category=EntityCategory.DIAGNOSTIC),
     ),
     binary_sensors=(
+        # deviceState: 0 running and 3 error (it reports), 1 offline, 2 turned off; 4 asleep is unknown.
+        online("deviceState", (0, 3), unknown=(4,)),
         BinarySpec(key="yellow-alarm", state="yellowAlarmActive", name="Yellow alarm",
                    device_class=BinarySensorDeviceClass.SOUND),
         BinarySpec(key="green-alarm", state="greenAlarmActive", name="Green alarm",

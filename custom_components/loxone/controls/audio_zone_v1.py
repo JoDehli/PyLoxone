@@ -40,7 +40,7 @@ from homeassistant.util import dt as dt_util
 
 from .base import ControlDef, ControlEntity, SetupContext
 from .spec import (BinarySpec, ButtonSpec, NumberSpec, SensorSpec, SwitchSpec,
-                   flag, integer, json_value, mapped, number, spec_controls,
+                   flag, online, integer, json_value, mapped, number, spec_controls,
                    text)
 
 REPEAT = {0: RepeatMode.OFF, 1: RepeatMode.ALL, 3: RepeatMode.ONE}
@@ -255,6 +255,8 @@ SENSORS = (
 
 BINARY_SENSORS = (
     BinarySpec(key="power", state="power", name="Power", device_class=BinarySensorDeviceClass.POWER, **_DIAG),
+    online("serverState", (2,), key="server-online", name="Music Server online", unknown=(-1,)),
+    online("clientState", (2,), key="client-online", name="Client online", when=_upnp),
 )
 
 SWITCHES = (

@@ -42,6 +42,7 @@ from .daytimer import OPERATING_MODE_SCHEDULE, ScheduleCalendar, _number, _opera
 
 from .spec import (
     BinarySpec,
+    online,
     ButtonSpec,
     NumberSpec,
     SensorSpec,
@@ -209,6 +210,9 @@ CONTROLS = spec_controls(
                    when=lambda c: (c.get("details") or {}).get("hasNightLight", False)),
     ),
     binary_sensors=(
+        # The Touch Nightlight: 0 none connected, 1 offline, 2 online.
+        online("deviceState", (2,), key="nightlight-online", name="Nightlight online", unknown=(0,),
+               when=lambda c: (c.get("details") or {}).get("hasNightLight", False)),
         BinarySpec(key="", state="isAlarmActive", name="", device_class=BinarySensorDeviceClass.SOUND,
                    icon="mdi:alarm-bell"),
         BinarySpec(key="enabled", state="isEnabled", name="Enabled", icon="mdi:alarm-check"),

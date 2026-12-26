@@ -18,7 +18,7 @@ from homeassistant.const import PERCENTAGE, EntityCategory, Platform
 
 from .base import ControlDef, SetupContext
 from .spec import (BinarySpec, ButtonSpec, SensorSpec, SwitchSpec, flag,
-                   integer, mapped, spec_controls)
+                   integer, online, mapped, spec_controls)
 
 
 def _alarm(control: dict, ctx: SetupContext) -> list:
@@ -65,6 +65,8 @@ AUDIO_ZONE_V2_SENSORS = (
 )
 
 AUDIO_ZONE_V2_BINARY_SENSORS = (
+    online("serverState", (2,), key="server-online", name="Audioserver online", unknown=(-1,)),
+    online("clientState", (2,), key="client-online", name="Client online", unknown=(-1,)),
     BinarySpec(key="power", state="power", name="Power", device_class=BinarySensorDeviceClass.POWER, **_DIAG),
     BinarySpec(key="locked", state="isLocked", name="Locked", device_class=BinarySensorDeviceClass.LOCK,
                is_on=lambda v: None if flag(v) is None else not flag(v), **_DIAG),

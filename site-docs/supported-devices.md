@@ -8,6 +8,8 @@ This page lists the Loxone control types and the Home Assistant entities they be
 | 🟡 Partial | Works for the common use cases; some functions are missing (see Notes) |
 | ❌ Not supported | No entity is created |
 
+Devices that report whether they are online have a diagnostic binary sensor **Online** (connectivity) on their device: blinds (`Jalousie`), the Steak thermometer, the Touch Nightlight of an alarm clock (**Nightlight online**), the Music Server and Audioserver zones (**Music Server online** / **Audioserver online**, and **Client online**), the Wallbox (`CarCharger`), the pool controller, Fronius, the NFC Code Touch and the Intercom. It is unknown while the device reports no state (e.g. no device connected).
+
 If your control is missing or only partly supported, please open a [feature request](https://github.com/JoDehli/PyLoxone/issues).
 
 ## Lighting

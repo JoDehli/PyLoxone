@@ -19,7 +19,8 @@ def test_sub_entities():
     assert names(Platform.SENSOR, _zone()) == {
         "Parlour Audioserver state", "Parlour Client state", "Parlour Default volume", "Parlour Alarm volume",
         "Parlour Bell volume", "Parlour Buzzer volume", "Parlour TTS volume", "Parlour Maximum volume"}
-    assert names(Platform.BINARY_SENSOR, _zone()) == {"Parlour Power", "Parlour Locked"}
+    assert names(Platform.BINARY_SENSOR, _zone()) == {"Parlour Power", "Parlour Locked", "Parlour Audioserver online",
+                                                      "Parlour Client online"}
     assert names(Platform.SWITCH, _zone()) == {"Parlour Bluetooth"}
     assert names(Platform.BUTTON, _zone()) == {"Parlour Reset Bluetooth pairings"}
     assert names(Platform.BUTTON, _zone(presence=7)) == {
