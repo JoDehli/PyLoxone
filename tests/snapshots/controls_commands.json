@@ -2904,6 +2904,57 @@
   {
     "attributes": {
       "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer Position",
+      "icon": "mdi:brightness-percent",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "63746c3a-0183-9766-ffff-e67204c69676000131",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "position",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "7375623a-018c-9766-ffff-e67204c69676000140"
+    },
+    "entity_id": "number.parlour_living_light_controller_lcv2_dimmer_position",
+    "state": "50.0"
+  },
+  {
+    "data": {
+      "value": 0
+    },
+    "entity_id": "number.parlour_living_light_controller_lcv2_dimmer_position",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-018c-9766-ffff-e67204c69676000140",
+        "0",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 100
+    },
+    "entity_id": "number.parlour_living_light_controller_lcv2_dimmer_position",
+    "error": null,
+    "sent": [
+      [
+        "7375623a-018c-9766-ffff-e67204c69676000140",
+        "100",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "device_type": "AudioZoneV2",
       "friendly_name": "Parlour Audio Zone Volume",
       "icon": "mdi:volume-high",
@@ -3415,6 +3466,21 @@
     "attributes": {
       "category": "Comfort",
       "device_type": "EIBDimmer",
+      "friendly_name": "EIB Dimmer Position",
+      "icon": "mdi:brightness-percent",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "position",
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-01a3-9422-ffff-4696d6d65723000163"
+    },
+    "entity_id": "sensor.bedroom_eib_dimmer_position",
+    "state": "50.0"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "EIBDimmer",
       "friendly_name": "EIB Dimmer Step",
       "platform": "loxone",
       "room": "Bedroom",
@@ -3452,6 +3518,21 @@
     },
     "entity_id": "sensor.bedroom_standalone_dimmer_minimum_position",
     "state": "1.0"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Standalone Dimmer Position",
+      "icon": "mdi:brightness-percent",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "position",
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-019f-9616-ffff-4616c6f6e652000159"
+    },
+    "entity_id": "sensor.bedroom_standalone_dimmer_position",
+    "state": "50.0"
   },
   {
     "attributes": {
@@ -3714,6 +3795,71 @@
       "uuid": "63746c3a-0183-9766-ffff-e67204c69676000131"
     },
     "entity_id": "sensor.parlour_living_light_controller_active_moods",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer Maximum position",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "63746c3a-0183-9766-ffff-e67204c69676000131",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "max",
+      "unit_of_measurement": "%",
+      "uuid": "7375623a-018c-9766-ffff-e67204c69676000140"
+    },
+    "entity_id": "sensor.parlour_living_light_controller_lcv2_dimmer_maximum_position",
+    "state": "1.0"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer Minimum position",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "63746c3a-0183-9766-ffff-e67204c69676000131",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "min",
+      "unit_of_measurement": "%",
+      "uuid": "7375623a-018c-9766-ffff-e67204c69676000140"
+    },
+    "entity_id": "sensor.parlour_living_light_controller_lcv2_dimmer_minimum_position",
+    "state": "1.0"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer Position",
+      "icon": "mdi:brightness-percent",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "63746c3a-0183-9766-ffff-e67204c69676000131",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "position",
+      "unit_of_measurement": "%",
+      "uuid": "7375623a-018c-9766-ffff-e67204c69676000140"
+    },
+    "entity_id": "sensor.parlour_living_light_controller_lcv2_dimmer_position",
+    "state": "50.0"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer Step",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "63746c3a-0183-9766-ffff-e67204c69676000131",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "step",
+      "unit_of_measurement": "%",
+      "uuid": "7375623a-018c-9766-ffff-e67204c69676000140"
+    },
+    "entity_id": "sensor.parlour_living_light_controller_lcv2_dimmer_step",
     "state": "unknown"
   },
   {

@@ -1,14 +1,19 @@
 """Top-level dimmers (Dimmer, EIBDimmer), structure file 17.3 "Dimmer".
 
-Dimmers that belong to a light controller are still created by light.py from
-the controller's subControls. Only the standalone blocks are described here.
-The entity classes stay in lights/dimmer.py.
+The lights of dimmers that belong to a light controller (circuits of a
+LightControllerV2) are still created by light.py from the controller's
+subControls. Their number and sensors are made here too, on the circuit's
+own device (the light's), and follow the option
+``generate_lightcontroller_subcontrols`` like the light. The controller's
+master brightness (``details.masterValue``) is left out: it is a light on the
+controller's device. The entity classes stay in lights/dimmer.py.
 
 The light: ``on`` (the last position), ``off``, ``{pos}`` (the brightness
 as 0-100; the Miniserver keeps it between ``min`` and ``max``); attributes
 ``position``, ``min``, ``max``, ``step``. On the dimmer's device also the
 number "Position" (``{pos}``, 0-100) and the
-diagnostic sensors "Minimum position", "Maximum position" and "Step". The
+diagnostic sensors "Position" (the ``position`` state), "Minimum position",
+"Maximum position" and "Step". The
 EIBDimmer is not in the structure file; it gets what its states allow.
 """
 
@@ -23,6 +28,8 @@ from .spec import NumberSpec, SensorSpec, SpecNumber, SpecSensor, build_spec_ent
 _DIAG = {"category": EntityCategory.DIAGNOSTIC}
 
 SENSORS = (
+    SensorSpec(key="position-state", state="position", name="Position", unit=PERCENTAGE, value=number,
+               icon="mdi:brightness-percent", **_DIAG),
     SensorSpec(key="min", state="min", name="Minimum position", unit=PERCENTAGE, value=number, **_DIAG),
     SensorSpec(key="max", state="max", name="Maximum position", unit=PERCENTAGE, value=number, **_DIAG),
     SensorSpec(key="step", state="step", name="Step", unit=PERCENTAGE, value=number, **_DIAG),
@@ -39,12 +46,54 @@ def _with_light_model(control: dict) -> dict:
     return {**control, "device_model": "Dimmer"}
 
 
+def _circuit_of(control: dict) -> dict | None:
+    """The LightControllerV2 a dimmer is a circuit of; None for a standalone
+    dimmer. Raises LookupError for a dimmer that gets no entities here."""
+    parent = control.get("parent")
+    if not parent:
+        return None
+    if parent.get("type") != "LightControllerV2" or "masterValue" in control["uuidAction"] \
+            or "masterColor" in control["uuidAction"]:
+        raise LookupError
+    return parent
+
+
+def _build(control: dict, ctx: SetupContext, specs, cls) -> list:
+    try:
+        parent = _circuit_of(control)
+    except LookupError:
+        return []
+    entities = build_spec_entities(_with_light_model(control), specs, cls)
+    if parent is not None:
+        from ..helpers import light_circuit_device
+
+        # The light's device: named "{controller}-{circuit}" like the light.
+        name = f"{parent.get('name', '')}-{control.get('name', '')}"
+        device = light_circuit_device({**control, "lightcontroller_id": parent.get("uuidAction")}, name,
+                                      control.get("room", ""))
+        enabled = bool(ctx.config_entry.options.get("generate_lightcontroller_subcontrols", False)) \
+            if ctx.config_entry is not None else True
+        # ControlEntity names a sub-control "{controller} {circuit} ..."; the
+        # device is "{controller}-{circuit}", so use that as the prefix (or
+        # Home Assistant puts the device name in front once more).
+        prefix = control.get("name", "")
+        if parent.get("name") and not prefix.startswith(parent["name"]):
+            prefix = f"{parent['name']} {prefix}".strip()
+        for entity in entities:
+            if entity._attr_name and entity._attr_name.startswith(prefix):  # noqa: SLF001
+                entity._attr_name = name + entity._attr_name[len(prefix):]  # noqa: SLF001
+            entity._attr_device_info = device  # noqa: SLF001
+            if not enabled:
+                entity._attr_entity_registry_enabled_default = False  # noqa: SLF001
+    return entities
+
+
 def _sensors(control: dict, ctx: SetupContext) -> list:
-    return build_spec_entities(_with_light_model(control), SENSORS, SpecSensor)
+    return _build(control, ctx, SENSORS, SpecSensor)
 
 
 def _numbers(control: dict, ctx: SetupContext) -> list:
-    return build_spec_entities(_with_light_model(control), NUMBERS, SpecNumber)
+    return _build(control, ctx, NUMBERS, SpecNumber)
 
 
 def _dimmer(control: dict, ctx: SetupContext) -> list:
@@ -59,4 +108,5 @@ CONTROLS = (
 ) + spec_controls(
     ("Dimmer", "EIBDimmer"),
     extra={Platform.SENSOR: _sensors, Platform.NUMBER: _numbers},
+    subcontrols=True,
 )
