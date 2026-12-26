@@ -8,10 +8,15 @@ fan.py, sensor.py and binary_sensor.py; the factories import them lazily.
 
 from __future__ import annotations
 
-from homeassistant.const import Platform
+from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
+from homeassistant.const import (CONCENTRATION_PARTS_PER_MILLION, PERCENTAGE,
+                                 EntityCategory, Platform)
 
 from ..helpers import get_or_create_device
 from .base import ControlDef, SetupContext
+from .spec import (ButtonSpec, NumberSpec, SensorSpec, SpecButton, SpecNumber,
+                   SpecSensor, build_spec_entities, mapped, temperature_unit,
+                   text)
 
 # State of a Ventilation control -> platform of the sensor that shows it.
 SUB_ENTITY_PLATFORMS = (
@@ -32,6 +37,26 @@ def sub_entity_platforms(control: dict) -> dict[str, Platform]:
     return {states[key]: platform for key, platform in SUB_ENTITY_PLATFORMS if key in states}
 
 
+def _has(fan: dict, *names: str) -> bool:
+    """Whether a detail flag allows a sub-entity; a missing flag does.
+
+    Structure file 17.3 spells the humidity flag ``hasIndorHumidity`` (older
+    structures ``hasIndoorHumidity``) and has no ``hasAirQuality``; the
+    state alone then decides. Reading them with ``details[...]`` raised a
+    KeyError and lost every sensor of the block.
+    """
+    details = fan.get("details") or {}
+    for name in names:
+        if name in details:
+            return bool(details[name])
+    return True
+
+
+def _connected(fan: dict, name: str) -> bool:
+    """Whether a parameter is connected to logic (then the app cannot set it)."""
+    return bool((fan.get("details") or {}).get(name))
+
+
 def _write_device(fan: dict) -> None:
     """Write the fan's device before any sensor does.
 
@@ -39,7 +64,7 @@ def _write_device(fan: dict) -> None:
     written first. The platforms are set up in no fixed order, so every
     factory of a Ventilation calls this first.
     """
-    get_or_create_device(fan["uuidAction"], fan["name"], "Fan", fan.get("room", ""))
+    get_or_create_device(fan["uuidAction"], fan["name"], "Ventilation", fan.get("room", ""))
 
 
 def _ventilation(control: dict, ctx: SetupContext) -> list:
@@ -63,7 +88,7 @@ def _presence(control: dict, ctx: SetupContext) -> list:
 
     fan = control
     _write_device(fan)
-    if not (fan["details"]["hasPresence"] and "presence" in fan["states"]):
+    if not (_has(fan, "hasPresence") and "presence" in fan["states"]):
         return []
     presence = {
         "parent_id": fan["uuidAction"],
@@ -85,7 +110,7 @@ def _sensors(control: dict, ctx: SetupContext) -> list:
     fan = control
     _write_device(fan)
     entities = []
-    if fan["details"]["hasIndoorHumidity"] and "humidityIndoor" in fan["states"]:
+    if _has(fan, "hasIndorHumidity", "hasIndoorHumidity") and "humidityIndoor" in fan["states"]:
         humidity = {
             "parent_id": fan["uuidAction"],
             "uuidAction": fan["states"]["humidityIndoor"],
@@ -99,7 +124,7 @@ def _sensors(control: dict, ctx: SetupContext) -> list:
             "config_entry": ctx.config_entry,
         }
         entities.append(LoxoneSensor(**humidity))
-    if fan["details"]["hasAirQuality"] and "airQualityIndoor" in fan["states"]:
+    if _has(fan, "hasAirQuality") and "airQualityIndoor" in fan["states"]:
         air_quality = {
             "parent_id": fan["uuidAction"],
             "uuidAction": fan["states"]["airQualityIndoor"],
@@ -121,17 +146,89 @@ def _sensors(control: dict, ctx: SetupContext) -> list:
             "room": fan.get("room", ""),
             "cat": fan.get("cat", ""),
             "name": fan["name"] + " - Temperature",
-            "details": {"format": "%.1f°C"},
+            # The Miniserver sends temperatures in its own unit (msInfo.tempUnit).
+            "details": {"format": "%.1f°F" if getattr(ctx.miniserver, "temp_unit", None) == 1 else "%.1f°C"},
             "device_class": "temperature",
             "async_add_devices": ctx.async_add_entities,
             "config_entry": ctx.config_entry,
         }
         entities.append(LoxoneSensor(**temperature))
+    entities.extend(build_spec_entities(fan, _spec_sensors(ctx), SpecSensor))
     return entities
+
+
+# ventReason (structure file 17.3); 2 and 3 are reserved.
+VENT_REASONS = {
+    0: "basic_ventilation", 1: "increased_ventilation", 4: "stop", 5: "window_open", 6: "turbo",
+    7: "manual", 8: "exhaust", 9: "fall_asleep", 10: "frost_protection",
+}
+TEMPERATURE_SUPPORT = {-1: "cooling", 0: "off", 1: "heating"}
+
+# Ventilation limits in %: a number when the app may set them, a sensor when
+# the parameter is connected to logic (details has<Name>).
+LIMITS = (
+    ("presenceMin", "hasPresenceMin", "setPresenceMin", "Minimum speed with presence"),
+    ("presenceMax", "hasPresenceMax", "setPresenceMax", "Maximum speed with presence"),
+    ("absenceMin", "hasAbsenceMin", "setAbsenceMin", "Minimum speed without presence"),
+    ("absenceMax", "hasAbsenceMax", "setAbsenceMax", "Maximum speed without presence"),
+)
+
+
+def _spec_sensors(ctx: SetupContext) -> list[SensorSpec]:
+    unit = temperature_unit(ctx.loxconfig)
+    temperature = {"device_class": SensorDeviceClass.TEMPERATURE, "unit": unit,
+                   "state_class": SensorStateClass.MEASUREMENT}
+    settings = {"category": EntityCategory.DIAGNOSTIC}
+    return [
+        SensorSpec(key="temperature_indoor", state="temperatureIndoor", name="Indoor temperature", **temperature),
+        SensorSpec(key="temperature_target", state="temperatureTarget", name="Target temperature", **temperature),
+        SensorSpec(key="speed", state="speed", name="Speed", unit=PERCENTAGE, icon="mdi:fan",
+                   state_class=SensorStateClass.MEASUREMENT),
+        SensorSpec(key="vent_reason", state="ventReason", name="Ventilation reason",
+                   device_class=SensorDeviceClass.ENUM, options=list(VENT_REASONS.values()),
+                   value=mapped(VENT_REASONS)),
+        SensorSpec(key="temperature_support", state="temperatureSupport", name="Temperature support",
+                   device_class=SensorDeviceClass.ENUM, options=list(TEMPERATURE_SUPPORT.values()),
+                   value=mapped(TEMPERATURE_SUPPORT)),
+        SensorSpec(key="humidity_max", state="humidityMax", name="Maximum humidity", unit=PERCENTAGE,
+                   device_class=SensorDeviceClass.HUMIDITY, **settings),
+        SensorSpec(key="air_quality_max", state="airQualityMax", name="Maximum air quality",
+                   unit=CONCENTRATION_PARTS_PER_MILLION, device_class=SensorDeviceClass.CO2, **settings),
+        SensorSpec(key="frost_temperature", state="frostTemp", name="Frost protection temperature",
+                   device_class=SensorDeviceClass.TEMPERATURE, unit=unit, **settings),
+        SensorSpec(key="stopped_by", state="stoppedBy", name="Stopped by", value=text, **settings),
+        *(SensorSpec(key=state.lower(), state=state, name=name, unit=PERCENTAGE, icon="mdi:fan",
+                     when=lambda c, d=detail: _connected(c, d), **settings)
+          for state, detail, _, name in LIMITS),
+    ]
+
+
+NUMBERS = tuple(
+    NumberSpec(key=state.lower(), state=state, name=name, command=command + "/{value}", unit=PERCENTAGE,
+               icon="mdi:fan", category=EntityCategory.CONFIG, when=lambda c, d=detail: not _connected(c, d))
+    for state, detail, command, name in LIMITS
+)
+
+BUTTONS = (
+    ButtonSpec(key="ack_filter_change", name="Acknowledge filter change", command="ackFilterChange",
+               icon="mdi:air-filter", category=EntityCategory.CONFIG),
+)
+
+
+def _numbers(control: dict, ctx: SetupContext) -> list:
+    _write_device(control)
+    return build_spec_entities(control, NUMBERS, SpecNumber)
+
+
+def _buttons(control: dict, ctx: SetupContext) -> list:
+    _write_device(control)
+    return build_spec_entities(control, BUTTONS, SpecButton)
 
 
 CONTROLS = (
     ControlDef(types=("Ventilation",), platform=Platform.FAN, factory=_ventilation),
     ControlDef(types=("Ventilation",), platform=Platform.BINARY_SENSOR, factory=_presence),
     ControlDef(types=("Ventilation",), platform=Platform.SENSOR, factory=_sensors),
+    ControlDef(types=("Ventilation",), platform=Platform.NUMBER, factory=_numbers),
+    ControlDef(types=("Ventilation",), platform=Platform.BUTTON, factory=_buttons),
 )

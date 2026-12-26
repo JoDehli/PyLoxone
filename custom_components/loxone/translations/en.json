@@ -87,6 +87,7 @@
           "verify_ssl": "Verify the Miniserver TLS certificate",
           "generate_scenes": "generate scenes",
           "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
+          "generate_schedule_calendars": "Show schedules and alarm clocks as calendars",
           "generate_scenes_delay": "Delay for the scene generation if enabled",
           "irc_setpoint_mode": "Room controller: set temperature as",
           "irc_override_hours": "Room controller: manual override length in hours"
@@ -145,6 +146,7 @@
           "verify_ssl": "Verify the Miniserver TLS certificate",
           "generate_scenes": "Generate scenes",
           "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
+          "generate_schedule_calendars": "Show schedules and alarm clocks as calendars",
           "generate_scenes_delay": "Delay for the scene generation if enabled",
           "irc_setpoint_mode": "Room controller: set temperature as",
           "irc_override_hours": "Room controller: manual override length in hours"
@@ -187,6 +189,16 @@
         "heating": "Heating",
         "cooling": "Cooling",
         "off": "Off"
+      }
+    },
+    "calendar_mode": {
+      "options": {
+        "yearly_date": "Yearly date",
+        "easter": "Easter",
+        "specific_date": "Specific date",
+        "specific_timespan": "Specific timespan",
+        "yearly_timespan": "Yearly timespan",
+        "weekday": "Weekday"
       }
     }
   },
@@ -672,6 +684,126 @@
         "mode": {
           "name": "Mode",
           "description": "Operating mode."
+        }
+      }
+    },
+    "get_operating_mode_schedule": {
+      "name": "Get operating mode schedule",
+      "description": "Returns the entries of the Miniserver's operating mode schedule (when which operating mode is active) and the operating modes. Needs a user with administrative rights.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Only needed with several Miniservers."
+        }
+      }
+    },
+    "create_operating_mode_entry": {
+      "name": "Create operating mode entry",
+      "description": "Adds an entry to the Miniserver's operating mode schedule. Needs a user with administrative rights.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Only needed with several Miniservers."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name of the entry."
+        },
+        "operating_mode": {
+          "name": "Operating mode",
+          "description": "Id or name of the operating mode, as in Loxone Config."
+        },
+        "calendar_mode": {
+          "name": "Calendar mode",
+          "description": "When the entry is active."
+        },
+        "attributes": {
+          "name": "Attributes",
+          "description": "The dates for the calendar mode, separated by \"/\": yearly date MONTH/DAY; Easter OFFSET (days before (-) or after Easter Sunday); specific date YEAR/MONTH/DAY; specific timespan YEAR/MONTH/DAY/YEAR/MONTH/DAY; yearly timespan MONTH/DAY/MONTH/DAY; weekday MONTH/WEEKDAY/OCCURRENCE (MONTH 13 = every month, WEEKDAY 0 = Monday, OCCURRENCE 0 = every, 1-4 = nth, 5 = last)."
+        }
+      }
+    },
+    "update_operating_mode_entry": {
+      "name": "Update operating mode entry",
+      "description": "Changes an entry of the Miniserver's operating mode schedule. Needs a user with administrative rights.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Only needed with several Miniservers."
+        },
+        "entry_uuid": {
+          "name": "Entry UUID",
+          "description": "UUID of the entry, as loxone.get_operating_mode_schedule returns it."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name of the entry."
+        },
+        "operating_mode": {
+          "name": "Operating mode",
+          "description": "Id or name of the operating mode, as in Loxone Config."
+        },
+        "calendar_mode": {
+          "name": "Calendar mode",
+          "description": "When the entry is active."
+        },
+        "attributes": {
+          "name": "Attributes",
+          "description": "The dates for the calendar mode, separated by \"/\": yearly date MONTH/DAY; Easter OFFSET (days before (-) or after Easter Sunday); specific date YEAR/MONTH/DAY; specific timespan YEAR/MONTH/DAY/YEAR/MONTH/DAY; yearly timespan MONTH/DAY/MONTH/DAY; weekday MONTH/WEEKDAY/OCCURRENCE (MONTH 13 = every month, WEEKDAY 0 = Monday, OCCURRENCE 0 = every, 1-4 = nth, 5 = last)."
+        }
+      }
+    },
+    "delete_operating_mode_entry": {
+      "name": "Delete operating mode entry",
+      "description": "Removes an entry from the Miniserver's operating mode schedule. Needs a user with administrative rights.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Only needed with several Miniservers."
+        },
+        "entry_uuid": {
+          "name": "Entry UUID",
+          "description": "UUID of the entry, as loxone.get_operating_mode_schedule returns it."
+        }
+      }
+    },
+    "set_alarm_clock_entry": {
+      "name": "Set alarm clock entry",
+      "description": "Adds an alarm to a Loxone alarm clock, or changes one. Target the alarm clock's Entries sensor. Fields left out keep their value.",
+      "fields": {
+        "entry": {
+          "name": "Entry",
+          "description": "Id or name of the entry to change; leave out to add an entry."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name of the alarm."
+        },
+        "time": {
+          "name": "Time",
+          "description": "When the alarm rings."
+        },
+        "active": {
+          "name": "Active",
+          "description": "Whether the alarm is switched on."
+        },
+        "modes": {
+          "name": "Operating modes",
+          "description": "Ids or names of the operating modes the alarm rings on, as in Loxone Config (Monday to Sunday are 3 to 9)."
+        },
+        "daily": {
+          "name": "Daily",
+          "description": "Ring every day: for entries with a nightlight, else all weekdays are added."
+        }
+      }
+    },
+    "delete_alarm_clock_entry": {
+      "name": "Delete alarm clock entry",
+      "description": "Removes an alarm from a Loxone alarm clock. Target the alarm clock's Entries sensor.",
+      "fields": {
+        "entry": {
+          "name": "Entry",
+          "description": "Id or name of the entry."
         }
       }
     }

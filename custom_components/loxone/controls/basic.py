@@ -14,25 +14,21 @@ from .base import ControlDef, SetupContext
 def _info_only_analog(control: dict, ctx: SetupContext) -> list:
     from ..sensor import LoxoneSensor
 
-    return [LoxoneSensor(**{**control, "type": "analog"})]
+    # The Miniserver's temperature unit, for a bare degree sign (%.1f°).
+    ms_temp_unit = getattr(ctx.miniserver, "temp_unit", None)
+    return [LoxoneSensor(**{**control, "type": "analog", "ms_temp_unit": ms_temp_unit, "model": control.get("type")})]
 
 
 def _info_only_digital(control: dict, ctx: SetupContext) -> list:
     from ..binary_sensor import LoxoneDigitalSensor
 
-    return [LoxoneDigitalSensor({**control, "type": "digital"})]
-
-
-def _presence(control: dict, ctx: SetupContext) -> list:
-    from ..binary_sensor import LoxoneDigitalSensor
-
-    return [LoxoneDigitalSensor({**control, "type": "presence"})]
+    return [LoxoneDigitalSensor({**control, "type": "digital", "model": control.get("type")})]
 
 
 def _smoke(control: dict, ctx: SetupContext) -> list:
     from ..binary_sensor import LoxoneDigitalSensor
 
-    return [LoxoneDigitalSensor({**control, "type": "smoke"})]
+    return [LoxoneDigitalSensor({**control, "type": "smoke", "model": control.get("type")})]
 
 
 def _text_sensor(control: dict, ctx: SetupContext) -> list:
@@ -86,7 +82,6 @@ def _number(control: dict, ctx: SetupContext) -> list:
 CONTROLS = (
     ControlDef(types=("InfoOnlyAnalog",), platform=Platform.SENSOR, factory=_info_only_analog),
     ControlDef(types=("InfoOnlyDigital",), platform=Platform.BINARY_SENSOR, factory=_info_only_digital),
-    ControlDef(types=("PresenceDetector",), platform=Platform.BINARY_SENSOR, factory=_presence),
     ControlDef(types=("SmokeAlarm",), platform=Platform.BINARY_SENSOR, factory=_smoke),
     ControlDef(types=("TextInput",), platform=Platform.SENSOR, factory=_text_sensor),
     ControlDef(types=("InfoOnlyText",), platform=Platform.SENSOR, factory=_info_only_text),

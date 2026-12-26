@@ -13,11 +13,12 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.const import Platform
 
 from .. import LoxoneEntity
-from ..const import SENDDOMAIN
+from ..const import DOMAIN, SENDDOMAIN
 from ..helpers import get_or_create_device
 
 
@@ -56,6 +57,31 @@ class ControlDef:
     # entities once (the first one wins); None skips the control. For controls
     # that share one device, e.g. a duplicated structure entry.
     identity: Callable[[dict, SetupContext], Any] | None = field(default=None, compare=False)
+    # Also create entities for controls of these types that are sub-controls
+    # of another control (for example a Tracker below an Alarm), whatever the
+    # parent's type. The factory gets the sub-control with a ``parent`` entry,
+    # see ``sub_control``. The parent's own definition must not handle them too.
+    subcontrols: bool = False
+
+
+def sub_control(sub: dict, parent: dict) -> dict:
+    """A copy of ``sub`` prepared like a top-level control.
+
+    Room and category come from the parent when the sub-control has none
+    (sub-controls usually have none). ``parent`` holds the parent's uuid, name
+    and type; ``ControlEntity`` uses it to give the sub-control its own device
+    (model = the sub-control's type) below the parent's device.
+    """
+    control = dict(sub)
+    for key in ("room", "cat"):
+        if not control.get(key) and parent.get(key):
+            control[key] = parent[key]
+    control["parent"] = {
+        "uuidAction": parent.get("uuidAction", ""),
+        "name": parent.get("name", ""),
+        "type": parent.get("type", ""),
+    }
+    return control
 
 
 class ControlEntity(LoxoneEntity):
@@ -80,6 +106,13 @@ class ControlEntity(LoxoneEntity):
         model: str | None = None,
     ) -> None:
         name = control.get("name", "")
+        parent = control.get("parent") or {}
+        # A sub-control is named after its parent too ("Alarm Sensors" of
+        # "Home Alarm" -> "Home Alarm Alarm Sensors"): its device carries
+        # that name, and Home Assistant puts the device name in front of an
+        # entity name that does not start with it.
+        if parent.get("name") and not name.startswith(parent["name"]):
+            name = f"{parent['name']} {name}".strip()
         super().__init__(
             uuidAction=control["uuidAction"],
             name=f"{name} {suffix}" if suffix else name,
@@ -92,7 +125,40 @@ class ControlEntity(LoxoneEntity):
         if icon:
             self._attr_icon = icon
         self._attr_device_info = get_or_create_device(
-            control["uuidAction"], name, model or self.type, control.get("room", "")
+            control["uuidAction"],
+            name,
+            model or self.type,
+            control.get("room", ""),
+            via_device=parent.get("uuidAction") or None,
+        )
+
+    def add_to_platform_start(self, hass, platform, parallel_updates) -> None:
+        """Make sure the parent's device exists before this sub-control's device.
+
+        Home Assistant resolves ``via_device`` when it creates the device. The
+        parent's own entities may be on a platform that is set up later, so
+        the parent device is created here (fields as ``get_or_create_device``
+        sets them; the parent's entities fill in the same values).
+        """
+        super().add_to_platform_start(hass, platform, parallel_updates)
+        # ``device_parent``: a sub-control that keeps its own naming but whose
+        # device sits below the parent (the light circuits of a light controller).
+        parent = self.control.get("parent") or self.control.get("device_parent") or {}
+        config_entry = getattr(platform, "config_entry", None)
+        if not parent.get("uuidAction") or config_entry is None:
+            return
+        registry = dr.async_get(hass)
+        # Made already (by the parent's own entities, or another sub-control):
+        # leave it, so a platform set up later does not overwrite its model.
+        if registry.async_get_device(identifiers={(DOMAIN, parent["uuidAction"])}) is not None:
+            return
+        registry.async_get_or_create(
+            config_entry_id=config_entry.entry_id,
+            identifiers={(DOMAIN, parent["uuidAction"])},
+            name=parent.get("name") or None,
+            manufacturer="Loxone",
+            model=parent.get("type") or None,
+            suggested_area=self.control.get("room") or None,
         )
 
     @property

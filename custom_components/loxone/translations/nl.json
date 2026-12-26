@@ -1,0 +1,844 @@
+{
+  "entity": {
+    "climate": {
+      "room_controller_v2": {
+        "state_attributes": {
+          "active_mode": {
+            "name": "Actieve modus (Loxone)"
+          },
+          "active_state": {
+            "name": "Actieve toestand"
+          },
+          "co2": {
+            "name": "CO2"
+          },
+          "co2_target": {
+            "name": "CO2-doel"
+          },
+          "current_mode": {
+            "name": "Huidige modus"
+          },
+          "demand": {
+            "name": "Vraag"
+          },
+          "is_overridden": {
+            "name": "Overschreven"
+          },
+          "op_mode": {
+            "name": "Bedrijfsmodus"
+          },
+          "operating_mode": {
+            "name": "Bedrijfsmodus (Loxone)"
+          },
+          "override_until": {
+            "name": "Overschreven tot"
+          },
+          "preset_mode": {
+            "state": {
+              "schedule": "Schema",
+              "paused_door_window": "Gepauzeerd (deur/raam)"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "override_reason": {
+        "state": {
+          "none": "Geen",
+          "presence": "Aanwezigheid",
+          "window_open": "Raam open",
+          "comfort_override": "Comfort-override",
+          "eco_override": "Eco-override",
+          "eco_plus_override": "Eco+-override",
+          "prepare_heat_up": "Voorbereiden opwarmen",
+          "prepare_cool_down": "Voorbereiden afkoelen",
+          "overridden_by_source": "Overschreven door bron",
+          "fixed": "Vaste setpoint"
+        }
+      },
+      "window_state": {
+        "state": {
+          "closed": "Gesloten",
+          "tilted": "Gekanteld",
+          "open": "Open",
+          "locked": "Vergrendeld",
+          "unlocked": "Ontgrendeld"
+        }
+      }
+    }
+  },
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Al geconfigureerd. Er is maar één configuratie mogelijk.",
+      "already_configured": "Deze Miniserver is al geconfigureerd.",
+      "invalid_import": "De loxone:-configuratie in configuration.yaml kon niet worden geïmporteerd: gebruikersnaam en wachtwoord moeten latin-1-compatibel zijn.",
+      "reauth_successful": "De inloggegevens zijn bijgewerkt."
+    },
+    "step": {
+      "user": {
+        "title": "Loxone instellen",
+        "description": "Configureer de verbinding met je Loxone Miniserver",
+        "data": {
+          "username": "Gebruiker",
+          "port": "Poort",
+          "host": "IP-adres of hostnaam van de Miniserver",
+          "password": "Wachtwoord",
+          "verify_ssl": "Het TLS-certificaat van de Miniserver controleren",
+          "generate_scenes": "Scènes aanmaken",
+          "generate_lightcontroller_subcontrols": "Subcontrols van de LightControllerV2 standaard inschakelen",
+          "generate_schedule_calendars": "Schakelklokken en wekkers als agenda's tonen",
+          "generate_scenes_delay": "Vertraging voor het aanmaken van scènes (indien ingeschakeld)",
+          "irc_setpoint_mode": "Ruimteregelaar: temperatuur instellen als",
+          "irc_override_hours": "Ruimteregelaar: duur van de handmatige override in uren"
+        },
+        "data_description": {
+          "host": "Lokaal IP-adres of hostnaam van de Miniserver, `https://…` voor TLS, of `connect.loxonecloud.com/` gevolgd door het serienummer voor Loxone Remote Connect."
+        }
+      },
+      "user_otp": {
+        "title": "Verificatie in twee stappen",
+        "description": "Voer de huidige 6-cijferige code uit de authenticator-app in. De code wordt één keer gebruikt om in te loggen en wordt niet opgeslagen.",
+        "data": {
+          "otp": "Tweestapscode"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Loxone opnieuw verifiëren",
+        "description": "De Miniserver heeft de login geweigerd of vraagt er opnieuw om. Voer de huidige inloggegevens in. Bij een gebruiker met verificatie in twee stappen wordt daarna om de code gevraagd.",
+        "data": {
+          "username": "Gebruiker",
+          "password": "Wachtwoord"
+        }
+      },
+      "reauth_otp": {
+        "title": "Verificatie in twee stappen",
+        "description": "Voer de huidige 6-cijferige code uit de authenticator-app in. De code wordt één keer gebruikt om in te loggen en wordt niet opgeslagen.",
+        "data": {
+          "otp": "Tweestapscode"
+        }
+      }
+    },
+    "error": {
+      "invalid_credentials_encoding": "Gebruikersnaam en wachtwoord moeten latin-1-compatibel zijn.",
+      "invalid_auth": "De Miniserver heeft de gebruikersnaam of het wachtwoord geweigerd.",
+      "user_blocked": "Te veel mislukte logins: de Miniserver heeft deze gebruiker tijdelijk geblokkeerd. Wacht voordat je het opnieuw probeert; nieuwe pogingen kunnen de blokkade verlengen.",
+      "cannot_connect": "Inloggen op de Miniserver is mislukt. Controleer het adres en de verbinding.",
+      "remote_connect_invalid_serial": "Loxone Remote Connect kent dit serienummer niet. Controleer het serienummer in het adres.",
+      "remote_connect_not_permitted": "Loxone Remote Connect staat deze toegang niet toe, bijvoorbeeld omdat toegang op afstand alleen is toegestaan voor de Loxone App en Loxone Config. Gebruik het lokale IP-adres van de Miniserver, of een VPN naar zijn netwerk.",
+      "remote_connect_not_reporting": "De Miniserver meldt zich niet bij de Loxone Cloud. Controleer zijn internetverbinding en zijn Remote Connect-instellingen, of gebruik zijn lokale IP-adres.",
+      "remote_connect_unsecure_password": "Loxone blokkeert toegang op afstand omdat een wachtwoord op de Miniserver niet veilig is. Wijzig het wachtwoord, of gebruik het lokale IP-adres van de Miniserver.",
+      "remote_connect_port_closed": "De poort van de Miniserver is niet open voor toegang op afstand. Controleer de port forwarding, of gebruik het lokale IP-adres van de Miniserver.",
+      "remote_connect_denied": "Loxone Remote Connect heeft de verbinding geweigerd. Het Home Assistant-logboek toont de reden. Gebruik het lokale IP-adres van de Miniserver, of een VPN naar zijn netwerk.",
+      "otp_required": "Deze gebruiker heeft een tweestapscode nodig. Voer de huidige code uit de authenticator-app in.",
+      "otp_invalid": "De code is onjuist of verlopen. Voer de huidige code uit de authenticator-app in.",
+      "otp_blocked": "Te veel onjuiste codes: de gebruiker is tijdelijk geblokkeerd. Wacht even en probeer het opnieuw.",
+      "otp_failed": "De Miniserver heeft de login in twee stappen geweigerd. Alleen codes uit een authenticator-app (TOTP) worden ondersteund; controleer de tweestapsinstellingen van de gebruiker en of de klok van de Miniserver goed staat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "username": "Gebruiker",
+          "port": "Poort",
+          "host": "IP-adres Miniserver",
+          "verify_ssl": "Het TLS-certificaat van de Miniserver controleren",
+          "generate_scenes": "Scènes aanmaken",
+          "generate_lightcontroller_subcontrols": "Subcontrols van de LightControllerV2 standaard inschakelen",
+          "generate_schedule_calendars": "Schakelklokken en wekkers als agenda's tonen",
+          "generate_scenes_delay": "Vertraging voor het aanmaken van scènes (indien ingeschakeld)",
+          "irc_setpoint_mode": "Ruimteregelaar: temperatuur instellen als",
+          "irc_override_hours": "Ruimteregelaar: duur van de handmatige override in uren"
+        },
+        "description": "PyLoxone-instellingen bewerken:",
+        "title": "PyLoxone-instellingen",
+        "data_description": {
+          "host": "Lokaal IP-adres of hostnaam van de Miniserver, `https://…` voor TLS, of `connect.loxonecloud.com/` gevolgd door het serienummer voor Loxone Remote Connect."
+        }
+      }
+    }
+  },
+  "selector": {
+    "irc_setpoint_mode": {
+      "options": {
+        "comfort_offset": "Aanpassing van de comforttemperatuur (tot de comfortperiode eindigt)",
+        "manual_override": "Handmatige override (vaste setpoint)"
+      }
+    },
+    "irc_temperature_mode": {
+      "options": {
+        "comfort": "Comfort",
+        "eco": "Eco",
+        "building_protection": "Gebouwbescherming"
+      }
+    },
+    "irc_temperature_setting": {
+      "options": {
+        "comfort_heating": "Comfort verwarmen",
+        "comfort_cooling": "Comfort koelen",
+        "eco_heating_offset": "Eco-afwijking verwarmen",
+        "eco_cooling_offset": "Eco-afwijking koelen",
+        "frost_protection": "Vorstbeveiliging",
+        "heat_protection": "Hittebeveiliging"
+      }
+    },
+    "irc_operating_mode": {
+      "options": {
+        "auto": "Automatisch",
+        "heating": "Verwarmen",
+        "cooling": "Koelen",
+        "off": "Uit"
+      }
+    },
+    "calendar_mode": {
+      "options": {
+        "yearly_date": "Jaarlijkse datum",
+        "easter": "Pasen",
+        "specific_date": "Specifieke datum",
+        "specific_timespan": "Specifieke periode",
+        "yearly_timespan": "Jaarlijkse periode",
+        "weekday": "Weekdag"
+      }
+    }
+  },
+  "services": {
+    "step_cover": {
+      "name": "Eén stap bewegen",
+      "description": "Beweegt een Loxone-zonwering of -raam een korte stap, zoals een tik op de knop in Loxone. Tijdens het bewegen stopt dit de beweging.",
+      "fields": {
+        "direction": {
+          "name": "Richting",
+          "description": "open of close."
+        },
+        "action": {
+          "name": "Actie",
+          "description": "pulse is een tik; start beweegt tot stop wordt gestuurd."
+        }
+      }
+    },
+    "get_control_notes": {
+      "name": "Notitie ophalen",
+      "description": "Geeft de notitie (helptekst) die in Loxone voor een control is ingevoerd. Leeg als er geen is. Geef een entiteit of een UUID op.",
+      "fields": {
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID van de control."
+        },
+        "device": {
+          "name": "Entiteit",
+          "description": "Entiteit van de control. Gaat voor de UUID."
+        }
+      }
+    },
+    "get_control_history": {
+      "name": "Activiteitenlog ophalen",
+      "description": "Geeft het activiteitenlog dat de Miniserver voor een control bijhoudt: wat er gebeurde, wanneer en door wie. Regels kunnen gebruikersnamen bevatten. Geef een entiteit of een UUID op.",
+      "fields": {
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID van de control."
+        },
+        "device": {
+          "name": "Entiteit",
+          "description": "Entiteit van de control. Gaat voor de UUID."
+        }
+      }
+    },
+    "reload": {
+      "name": "PyLoxone herladen",
+      "description": "Herlaadt de Loxone-integratie door opnieuw met de Miniserver te verbinden en alle entiteiten te vernieuwen. Handig na wijzigingen in Loxone Config of bij verbindingsproblemen. Alle huidige toestanden worden opnieuw van de Miniserver gesynchroniseerd."
+    },
+    "refresh_token": {
+      "name": "Miniserver-token vernieuwen",
+      "description": "Vernieuwt direct het authenticatietoken voor de gekozen Loxone-configuratie en wacht tot de Miniserver het nieuwe token bevestigt.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Loxone-configuratie",
+          "description": "Kies welke geconfigureerde Miniserver zijn token moet vernieuwen."
+        }
+      }
+    },
+    "event_websocket_command": {
+      "name": "Websocket-commando sturen",
+      "description": "Stuurt websocket-commando's naar de Loxone-server. Je kunt een commando sturen via een entiteit of een UUID. Geef je beide op, dan gaat het commando naar de entiteit. Meer informatie en commando's staan op de website van Loxone.",
+      "fields": {
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID van de entiteit waarnaar je een commando wilt sturen."
+        },
+        "device": {
+          "name": "Entiteit",
+          "description": "Apparaat waarnaar je een commando wilt sturen"
+        },
+        "value": {
+          "name": "Commando",
+          "description": "Commando dat je wilt sturen"
+        }
+      }
+    },
+    "event_secured_websocket_command": {
+      "name": "Beveiligd websocket-commando sturen",
+      "description": "Stuurt websocket-commando's naar de Loxone-server. Je kunt een commando sturen via een entiteit of een UUID. Geef je beide op, dan gaat het commando naar de entiteit. Meer informatie en commando's staan op de website van Loxone.",
+      "fields": {
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID van de entiteit waarnaar je een commando wilt sturen."
+        },
+        "device": {
+          "name": "Entiteit",
+          "description": "Apparaat waarnaar je een commando wilt sturen"
+        },
+        "value": {
+          "name": "Commando",
+          "description": "Commando dat je wilt sturen"
+        },
+        "code": {
+          "name": "Wachtwoord",
+          "description": "Visueel wachtwoord voor deze entiteit."
+        }
+      }
+    },
+    "sync_areas": {
+      "name": "Ruimtes synchroniseren",
+      "description": "Wijst ruimtes toe aan de Loxone-entiteiten op basis van de ruimte in Loxone. Bestaat een ruimte niet, dan blijven de entiteiten ongewijzigd.",
+      "fields": {
+        "create_areas": {
+          "name": "Ruimtes aanmaken",
+          "description": "Ruimtes aanmaken als ze in Home Assistant nog niet bestaan"
+        }
+      }
+    },
+    "enable_sun_automation": {
+      "name": "Zonautomaat inschakelen",
+      "description": "Schakelt de zonautomaat van een Loxone-jaloezie in"
+    },
+    "disable_sun_automation": {
+      "name": "Zonautomaat uitschakelen",
+      "description": "Schakelt de zonautomaat van een Loxone-jaloezie uit"
+    },
+    "quick_shade": {
+      "name": "Snel schaduw",
+      "description": "Zet een Loxone-jaloezie in de schaduwstand. Loxone bepaalt de stand op basis van meerdere waarden."
+    },
+    "window_slightly_open": {
+      "name": "Raam op een kier",
+      "description": "Zet een Loxone-raam in de gedeeltelijk geopende (ventilatie)stand."
+    },
+    "set_temporary_temperature": {
+      "name": "Tijdelijke temperatuur instellen",
+      "description": "Houdt een Intelligent Room Controller V2 een tijd lang op een vaste temperatuur met de timer voor handmatige override van Loxone. Na afloop zet de Miniserver de ruimteregelaar terug op zijn schema. Werkt alleen in een automatische bedrijfsmodus.",
+      "fields": {
+        "temperature": {
+          "name": "Temperatuur",
+          "description": "Vaste doeltemperatuur zolang de override loopt."
+        },
+        "duration": {
+          "name": "Duur",
+          "description": "Hoe lang de temperatuur wordt vastgehouden (minstens een minuut, hoogstens 24 uur). Standaard de integratie-optie \"Ruimteregelaar: duur van de handmatige override in uren\"."
+        }
+      }
+    },
+    "set_temperature_mode": {
+      "name": "Temperatuurmodus instellen",
+      "description": "Start comfort, eco of gebouwbescherming van een Intelligent Room Controller V2 tot het opgegeven tijdstip. Werkt alleen in een automatische bedrijfsmodus.",
+      "fields": {
+        "mode": {
+          "name": "Modus",
+          "description": "Temperatuurmodus die start."
+        },
+        "until": {
+          "name": "Tot",
+          "description": "Wanneer de modus eindigt. Daarna keert de Miniserver terug naar het schema."
+        }
+      }
+    },
+    "set_override_end": {
+      "name": "Eindtijd wijzigen",
+      "description": "Geeft de lopende override van een Intelligent Room Controller V2 een nieuwe eindtijd.",
+      "fields": {
+        "until": {
+          "name": "Tot",
+          "description": "Nieuw einde van de override."
+        }
+      }
+    },
+    "set_fixed_setpoint": {
+      "name": "Vaste setpoint instellen",
+      "description": "Houdt een Intelligent Room Controller V2 op een vaste temperatuur tot het opgegeven tijdstip, of onbeperkt zonder eindtijd (dit schakelt naar de handmatige bedrijfsmodus).",
+      "fields": {
+        "temperature": {
+          "name": "Temperatuur",
+          "description": "Vaste doeltemperatuur."
+        },
+        "until": {
+          "name": "Tot",
+          "description": "Wanneer de setpoint eindigt. Leeg laten voor onbeperkt."
+        }
+      }
+    },
+    "return_to_schedule": {
+      "name": "Terug naar schema",
+      "description": "Beëindigt de lopende override van een Intelligent Room Controller V2, of verlaat de handmatige bedrijfsmodus."
+    },
+    "step_temperature": {
+      "name": "Temperatuur een stap wijzigen",
+      "description": "Verhoogt of verlaagt de doeltemperatuur van een Intelligent Room Controller V2 met een stap, zoals de knoppen − en + in de Loxone-app.",
+      "fields": {
+        "step": {
+          "name": "Stap",
+          "description": "Positief om te verhogen, negatief om te verlagen."
+        }
+      }
+    },
+    "set_temperature_setting": {
+      "name": "Opgeslagen temperatuur instellen",
+      "description": "Wijzigt een van de opgeslagen temperaturen van een Intelligent Room Controller V2.",
+      "fields": {
+        "setting": {
+          "name": "Instelling",
+          "description": "Welke temperatuur wordt gewijzigd."
+        },
+        "value": {
+          "name": "Waarde",
+          "description": "Nieuwe waarde. Voor de eco-instellingen is dit de afwijking van de comforttemperatuur, minstens 0,5."
+        }
+      }
+    },
+    "select_mood": {
+      "name": "Stemming kiezen",
+      "description": "Activeert één stemming van een Light Controller V2 en deactiveert de andere.",
+      "fields": {
+        "mood_id": {
+          "name": "Stemming",
+          "description": "Id van de stemming (zie het attribuut \"moods\")."
+        }
+      }
+    },
+    "add_mood": {
+      "name": "Stemming toevoegen",
+      "description": "Mengt een stemming bij de actieve stemmingen van een Light Controller V2.",
+      "fields": {
+        "mood_id": {
+          "name": "Stemming",
+          "description": "Id van de stemming (zie het attribuut \"moods\")."
+        }
+      }
+    },
+    "remove_mood": {
+      "name": "Stemming verwijderen",
+      "description": "Haalt een stemming uit de actieve stemmingen; de andere blijven.",
+      "fields": {
+        "mood_id": {
+          "name": "Stemming",
+          "description": "Id van de stemming (zie het attribuut \"moods\")."
+        }
+      }
+    },
+    "create_mood": {
+      "name": "Stemming aanmaken",
+      "description": "Leert de huidige uitgangen van de circuits aan als nieuwe stemming. Zoek de nieuwe stemming daarna op haar naam.",
+      "fields": {
+        "name": {
+          "name": "Naam",
+          "description": "Naam van de nieuwe stemming."
+        }
+      }
+    },
+    "save_mood": {
+      "name": "Stemming opslaan",
+      "description": "Overschrijft een stemming met de huidige uitgangen van de circuits.",
+      "fields": {
+        "mood_id": {
+          "name": "Stemming",
+          "description": "Id van de stemming (zie het attribuut \"moods\")."
+        }
+      }
+    },
+    "rename_mood": {
+      "name": "Stemming hernoemen",
+      "description": "Hernoemt een stemming. Nog niet op een Miniserver gecontroleerd.",
+      "fields": {
+        "mood_id": {
+          "name": "Stemming",
+          "description": "Id van de stemming (zie het attribuut \"moods\")."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Nieuwe naam."
+        }
+      }
+    },
+    "delete_mood": {
+      "name": "Stemming wissen",
+      "description": "Wist een stemming. Vaste stemmingen kunnen niet worden gewist.",
+      "fields": {
+        "mood_id": {
+          "name": "Stemming",
+          "description": "Id van de stemming (zie het attribuut \"moods\")."
+        }
+      }
+    },
+    "move_mood": {
+      "name": "Stemming verplaatsen",
+      "description": "Verplaatst een stemming naar een positie in de lijst met stemmingen.",
+      "fields": {
+        "mood_id": {
+          "name": "Stemming",
+          "description": "Id van de stemming (zie het attribuut \"moods\")."
+        },
+        "position": {
+          "name": "Positie",
+          "description": "Nieuwe positie, geteld vanaf 0."
+        }
+      }
+    },
+    "set_next_mood": {
+      "name": "Gebruiken voor volgende stemming",
+      "description": "Stelt in of \"volgende stemming\" langs deze stemming gaat.",
+      "fields": {
+        "mood_id": {
+          "name": "Stemming",
+          "description": "Id van de stemming (zie het attribuut \"moods\")."
+        },
+        "enabled": {
+          "name": "Ingeschakeld",
+          "description": "Of de stemming wordt gebruikt."
+        }
+      }
+    },
+    "set_presence_detection": {
+      "name": "Aanwezigheidsdetectie instellen",
+      "description": "Stelt in of de lichtregelaar reageert op zijn aanwezigheids- en bewegingsmelders.",
+      "fields": {
+        "enabled": {
+          "name": "Ingeschakeld",
+          "description": "Of aanwezigheidsdetectie aan staat."
+        }
+      }
+    },
+    "next_mood": {
+      "name": "Volgende stemming",
+      "description": "Gaat naar de volgende stemming. Nog niet op een Miniserver gecontroleerd.",
+      "fields": {}
+    },
+    "previous_mood": {
+      "name": "Vorige stemming",
+      "description": "Gaat naar de vorige stemming. Nog niet op een Miniserver gecontroleerd.",
+      "fields": {}
+    },
+    "rename_circuit": {
+      "name": "Lichtcircuit hernoemen",
+      "description": "Hernoemt één lichtcircuit van een Light Controller V2.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Sleutel van het circuit, bijvoorbeeld AI2 (zie het attribuut \"circuits\")."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Nieuwe naam."
+        }
+      }
+    },
+    "set_circuit": {
+      "name": "Lichtcircuit instellen",
+      "description": "Schakelt een circuit aan of uit, of zet een dimmer op een helderheid.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Sleutel van het circuit, bijvoorbeeld AI2."
+        },
+        "on": {
+          "name": "Aan",
+          "description": "Aan- of uitschakelen (een dimmer kan zo alleen worden uitgeschakeld)."
+        },
+        "brightness": {
+          "name": "Helderheid",
+          "description": "Helderheid van een dimmer in procent."
+        }
+      }
+    },
+    "set_master_brightness": {
+      "name": "Hoofdhelderheid instellen",
+      "description": "Stelt de hoofdhelderheid van een Light Controller V2 in.",
+      "fields": {
+        "brightness": {
+          "name": "Helderheid",
+          "description": "Helderheid in procent."
+        }
+      }
+    },
+    "set_color": {
+      "name": "Kleur instellen",
+      "description": "Stelt een kleur (tint en verzadiging) of een wittint (Kelvin) in van een kleurcircuit of de hoofdkleur.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Sleutel van een kleurcircuit, bijvoorbeeld AI14, of masterColor voor de hoofdkleur."
+        },
+        "hue": {
+          "name": "Tint",
+          "description": "Tint in graden (0-360). Heeft de verzadiging nodig."
+        },
+        "saturation": {
+          "name": "Verzadiging",
+          "description": "Verzadiging in procent."
+        },
+        "color_temp_kelvin": {
+          "name": "Wittint",
+          "description": "Wittint in Kelvin in plaats van een kleur."
+        },
+        "brightness": {
+          "name": "Helderheid",
+          "description": "Helderheid in procent."
+        }
+      }
+    },
+    "start_daylight": {
+      "name": "Daglichtregeling starten",
+      "description": "Laat de wittint het daglicht volgen. Stel een kleur of wittint in om dit te stoppen.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Sleutel van een kleurcircuit, bijvoorbeeld AI14, of masterColor voor de hoofdkleur."
+        },
+        "brightness": {
+          "name": "Helderheid",
+          "description": "Helderheid in procent."
+        }
+      }
+    },
+    "set_daylight_config": {
+      "name": "Daglichttijden instellen",
+      "description": "Stelt in wanneer de daglichtregeling loopt: van zonsopgang tot zonsondergang, of tussen twee tijden.",
+      "fields": {
+        "mode": {
+          "name": "Modus",
+          "description": "Zonsopgang tot zonsondergang, of eigen tijden."
+        },
+        "from_minutes": {
+          "name": "Van",
+          "description": "Begin in minuten na middernacht. Weggelaten blijft de waarde behouden."
+        },
+        "until_minutes": {
+          "name": "Tot",
+          "description": "Einde in minuten na middernacht. Weggelaten blijft de waarde behouden."
+        }
+      }
+    },
+    "set_color_sequence": {
+      "name": "Kleurwisselaar instellen",
+      "description": "Laat een kleurcircuit of de hoofdkleur door kleuren wisselen.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Sleutel van een kleurcircuit, bijvoorbeeld AI14, of masterColor voor de hoofdkleur."
+        },
+        "interval": {
+          "name": "Interval",
+          "description": "Seconden tot de volgende kleur (1-3600)."
+        },
+        "colors": {
+          "name": "Kleuren",
+          "description": "Minstens twee kleuren zoals hsv(313,86,100) of temp(82,4586)."
+        }
+      }
+    },
+    "set_favorite_color": {
+      "name": "Favoriete kleur opslaan",
+      "description": "Slaat een kleur op als favoriet van een kleurcircuit of de hoofdkleur.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Sleutel van een kleurcircuit, bijvoorbeeld AI14, of masterColor voor de hoofdkleur."
+        },
+        "slot": {
+          "name": "Plaats",
+          "description": "Nummer van de favorietenplaats. De plaatsen kunnen niet van de Miniserver worden gelezen."
+        },
+        "color": {
+          "name": "Kleur",
+          "description": "Een kleur zoals hsv(313,86,100) of temp(82,4586)."
+        }
+      }
+    },
+    "remove_favorite_color": {
+      "name": "Favoriete kleur verwijderen",
+      "description": "Verwijdert een favoriete kleur van een kleurcircuit of de hoofdkleur.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Sleutel van een kleurcircuit, bijvoorbeeld AI14, of masterColor voor de hoofdkleur."
+        },
+        "slot": {
+          "name": "Plaats",
+          "description": "Nummer van de favorietenplaats. De plaatsen kunnen niet van de Miniserver worden gelezen."
+        }
+      }
+    },
+    "set_operating_mode": {
+      "name": "Bedrijfsmodus instellen",
+      "description": "Stelt de bedrijfsmodus van een Intelligent Room Controller V2 in: automatisch verwarmen en koelen, verwarmen, koelen of uit.",
+      "fields": {
+        "mode": {
+          "name": "Modus",
+          "description": "Bedrijfsmodus."
+        }
+      }
+    },
+    "get_operating_mode_schedule": {
+      "name": "Schema van bedrijfsmodi ophalen",
+      "description": "Geeft de items van het schema van bedrijfsmodi van de Miniserver (wanneer welke bedrijfsmodus actief is) en de bedrijfsmodi. Vereist een gebruiker met beheerdersrechten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Alleen nodig bij meerdere Miniservers."
+        }
+      }
+    },
+    "create_operating_mode_entry": {
+      "name": "Item bedrijfsmodus aanmaken",
+      "description": "Voegt een item toe aan het schema van bedrijfsmodi van de Miniserver. Vereist een gebruiker met beheerdersrechten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Alleen nodig bij meerdere Miniservers."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Naam van het item."
+        },
+        "operating_mode": {
+          "name": "Bedrijfsmodus",
+          "description": "Id of naam van de bedrijfsmodus, zoals in Loxone Config."
+        },
+        "calendar_mode": {
+          "name": "Kalendermodus",
+          "description": "Wanneer het item actief is."
+        },
+        "attributes": {
+          "name": "Attributen",
+          "description": "De datums voor de kalendermodus, gescheiden door \"/\": jaarlijkse datum MAAND/DAG; Pasen VERSCHUIVING (dagen voor (-) of na Paaszondag); specifieke datum JAAR/MAAND/DAG; specifieke periode JAAR/MAAND/DAG/JAAR/MAAND/DAG; jaarlijkse periode MAAND/DAG/MAAND/DAG; weekdag MAAND/WEEKDAG/VOORKOMEN (MAAND 13 = elke maand, WEEKDAG 0 = maandag, VOORKOMEN 0 = elke, 1-4 = n-de, 5 = laatste)."
+        }
+      }
+    },
+    "update_operating_mode_entry": {
+      "name": "Item bedrijfsmodus wijzigen",
+      "description": "Wijzigt een item van het schema van bedrijfsmodi van de Miniserver. Vereist een gebruiker met beheerdersrechten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Alleen nodig bij meerdere Miniservers."
+        },
+        "entry_uuid": {
+          "name": "UUID van het item",
+          "description": "UUID van het item, zoals loxone.get_operating_mode_schedule het teruggeeft."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Naam van het item."
+        },
+        "operating_mode": {
+          "name": "Bedrijfsmodus",
+          "description": "Id of naam van de bedrijfsmodus, zoals in Loxone Config."
+        },
+        "calendar_mode": {
+          "name": "Kalendermodus",
+          "description": "Wanneer het item actief is."
+        },
+        "attributes": {
+          "name": "Attributen",
+          "description": "De datums voor de kalendermodus, gescheiden door \"/\": jaarlijkse datum MAAND/DAG; Pasen VERSCHUIVING (dagen voor (-) of na Paaszondag); specifieke datum JAAR/MAAND/DAG; specifieke periode JAAR/MAAND/DAG/JAAR/MAAND/DAG; jaarlijkse periode MAAND/DAG/MAAND/DAG; weekdag MAAND/WEEKDAG/VOORKOMEN (MAAND 13 = elke maand, WEEKDAG 0 = maandag, VOORKOMEN 0 = elke, 1-4 = n-de, 5 = laatste)."
+        }
+      }
+    },
+    "delete_operating_mode_entry": {
+      "name": "Item bedrijfsmodus verwijderen",
+      "description": "Verwijdert een item uit het schema van bedrijfsmodi van de Miniserver. Vereist een gebruiker met beheerdersrechten.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Alleen nodig bij meerdere Miniservers."
+        },
+        "entry_uuid": {
+          "name": "UUID van het item",
+          "description": "UUID van het item, zoals loxone.get_operating_mode_schedule het teruggeeft."
+        }
+      }
+    },
+    "set_alarm_clock_entry": {
+      "name": "Wekkeritem instellen",
+      "description": "Voegt een alarm toe aan een Loxone-wekker, of wijzigt er een. Kies de sensor Entries van de wekker. Velden die je weglaat, houden hun waarde.",
+      "fields": {
+        "entry": {
+          "name": "Item",
+          "description": "Id of naam van het item om te wijzigen; laat leeg om een item toe te voegen."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Naam van het alarm."
+        },
+        "time": {
+          "name": "Tijd",
+          "description": "Wanneer het alarm afgaat."
+        },
+        "active": {
+          "name": "Actief",
+          "description": "Of het alarm aan staat."
+        },
+        "modes": {
+          "name": "Bedrijfsmodi",
+          "description": "Id's of namen van de bedrijfsmodi waarop het alarm afgaat, zoals in Loxone Config (maandag tot zondag zijn 3 tot 9)."
+        },
+        "daily": {
+          "name": "Dagelijks",
+          "description": "Elke dag afgaan: voor items met een nachtlampje, anders worden alle weekdagen toegevoegd."
+        }
+      }
+    },
+    "delete_alarm_clock_entry": {
+      "name": "Wekkeritem verwijderen",
+      "description": "Verwijdert een alarm van een Loxone-wekker. Kies de sensor Entries van de wekker.",
+      "fields": {
+        "entry": {
+          "name": "Item",
+          "description": "Id of naam van het item."
+        }
+      }
+    }
+  },
+  "issues": {
+    "loxone_status": {
+      "title": "{title}",
+      "description": "{description}"
+    },
+    "loxone_device_status": {
+      "title": "{title}: {name}",
+      "description": "{description}"
+    },
+    "https_available": {
+      "title": "Loxone Miniserver ondersteunt HTTPS ({title})",
+      "description": "De Miniserver ondersteunt versleutelde HTTPS/WSS-verbindingen, maar de integratie verbindt via onversleuteld HTTP. Wijzig voor TLS de host in de opties van de integratie in `https://{hostname}`."
+    },
+    "certificate_expired": {
+      "title": "Certificaat van de Loxone Miniserver verlopen ({title})",
+      "description": "Het TLS-certificaat van de Miniserver is verlopen. Verbind de Miniserver met internet zodat hij het certificaat kan vernieuwen, of werk zijn firmware bij."
+    },
+    "remote_connect_denied": {
+      "title": "Loxone Remote Connect heeft de verbinding geweigerd ({title})",
+      "description": "Loxone Remote Connect heeft het adres van de Miniserver niet gegeven (status {code}):\n\n> {message}\n\nDe integratie maakt geen verbinding meer. Verbind via het lokale netwerk (host = lokaal IP-adres van de Miniserver) of via een VPN naar zijn netwerk, en herlaad daarna de integratie."
+    },
+    "public_key_changed": {
+      "title": "Loxone Miniserver toont een andere publieke sleutel ({title})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "De nieuwe publieke sleutel accepteren?",
+            "description": "Bij de eerste verbinding heeft de integratie de publieke sleutel van de Miniserver vastgelegd. Hij toont nu een andere sleutel, daarom maakt de integratie geen verbinding meer:\n\n> {message}\n\nDit is te verwachten nadat de Miniserver is vervangen of gereset. Anders antwoordt misschien een ander apparaat in het netwerk in zijn plaats.\n\nBevestig alleen als je weet waarom de sleutel is veranderd: de integratie vergeet dan de oude sleutel en legt de sleutel vast die de Miniserver bij de volgende verbinding toont."
+          }
+        }
+      }
+    }
+  }
+}

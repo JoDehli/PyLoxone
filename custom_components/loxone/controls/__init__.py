@@ -16,8 +16,63 @@ from typing import Any
 from homeassistant.const import Platform
 
 from ..helpers import add_room_and_cat_to_value_values, get_all
-from . import alarm_media, basic, central, covers, dimmers, fans, hvac, intercom_v2, intercoms, lights, load_manager, meters, radio, wallbox2, window_monitor
-from .base import ControlDef, SetupContext
+# One module per line, sorted, so parallel changes touch different lines.
+from . import (
+    aal_emergency,
+    aal_smart_alarm,
+    alarm_chain,
+    alarm_clock,
+    alarm_media,
+    audio_zone_v1,
+    basic,
+    car_charger,
+    central,
+    central_objects,
+    climate_controller,
+    covers,
+    daytimer,
+    dimmers,
+    energy_flow_monitor,
+    energy_manager,
+    energy_manager2,
+    fans,
+    fronius,
+    heatmixer,
+    hourcounter,
+    hvac,
+    intercom_v2,
+    intercoms,
+    irrigation,
+    jalousie,
+    light_controller_v1,
+    lights,
+    lightscene_rgb,
+    load_manager,
+    mailbox,
+    meters,
+    nfc_code_touch,
+    pool_controller,
+    power_unit,
+    presence_detector,
+    pulse_at,
+    pv_production_forecast,
+    radio,
+    remote,
+    sauna,
+    sequential,
+    solar_pump_controller,
+    spot_price_optimizer,
+    status_monitor,
+    steak_thermo,
+    touch_display_controller,
+    tracker,
+    up_down_left_right,
+    wall_display_controller,
+    wallbox2,
+    wallbox_manager,
+    window_monitor,
+)
+from .base import ControlDef, SetupContext, sub_control
 
 __all__ = [
     "INDEX",
@@ -32,8 +87,59 @@ _LOGGER = logging.getLogger(__name__)
 
 # Control modules, listed explicitly. Add a module here when it is implemented.
 MODULES: tuple[ModuleType, ...] = (
-    alarm_media, basic, central, covers, dimmers, fans, hvac, intercom_v2, intercoms, lights, load_manager, meters, radio,
-    wallbox2, window_monitor,
+    aal_emergency,
+    aal_smart_alarm,
+    alarm_chain,
+    alarm_clock,
+    alarm_media,
+    audio_zone_v1,
+    basic,
+    car_charger,
+    central,
+    central_objects,
+    climate_controller,
+    covers,
+    daytimer,
+    dimmers,
+    energy_flow_monitor,
+    energy_manager,
+    energy_manager2,
+    fans,
+    fronius,
+    heatmixer,
+    hourcounter,
+    hvac,
+    intercom_v2,
+    intercoms,
+    irrigation,
+    jalousie,
+    light_controller_v1,
+    lights,
+    lightscene_rgb,
+    load_manager,
+    mailbox,
+    meters,
+    nfc_code_touch,
+    pool_controller,
+    power_unit,
+    presence_detector,
+    pulse_at,
+    pv_production_forecast,
+    radio,
+    remote,
+    sauna,
+    sequential,
+    solar_pump_controller,
+    spot_price_optimizer,
+    status_monitor,
+    steak_thermo,
+    touch_display_controller,
+    tracker,
+    up_down_left_right,
+    wall_display_controller,
+    wallbox2,
+    wallbox_manager,
+    window_monitor,
 )
 
 
@@ -78,9 +184,15 @@ def build_control_entities(platform: Platform, ctx: SetupContext) -> list[Any]:
             continue
         seen.add(id(definition))
         identities: set[Any] = set()
-        for raw in get_all(ctx.loxconfig, list(definition.types)):
+        candidates = [(raw, None) for raw in get_all(ctx.loxconfig, list(definition.types))]
+        if definition.subcontrols:
+            candidates.extend(_sub_controls(ctx.loxconfig, definition.types))
+        for raw, parent in candidates:
             try:
                 control = add_room_and_cat_to_value_values(ctx.loxconfig, copy.deepcopy(raw))
+                if parent is not None:
+                    parent = add_room_and_cat_to_value_values(ctx.loxconfig, copy.deepcopy(parent))
+                    control = sub_control(control, parent)
                 if definition.identity is not None:
                     identity = definition.identity(control, ctx)
                     if identity is None or identity in identities:
@@ -95,3 +207,27 @@ def build_control_entities(platform: Platform, ctx: SetupContext) -> list[Any]:
                     raw.get("uuidAction", "?"),
                 )
     return entities
+
+
+def _sub_controls(loxconfig: dict, types: Iterable[str]) -> list[tuple[dict, dict]]:
+    """``(sub-control, parent)`` for every sub-control of one of ``types``.
+
+    Walks the sub-controls of all controls, at any depth. The parent is the
+    control that directly contains the sub-control.
+    """
+    wanted = set(types)
+    found: list[tuple[dict, dict]] = []
+    stack = [
+        control
+        for control in ((loxconfig or {}).get("controls") or {}).values()
+        if isinstance(control, dict)
+    ]
+    while stack:
+        parent = stack.pop(0)
+        for sub in (parent.get("subControls") or {}).values():
+            if not isinstance(sub, dict):
+                continue
+            if sub.get("type") in wanted:
+                found.append((sub, parent))
+            stack.append(sub)
+    return found

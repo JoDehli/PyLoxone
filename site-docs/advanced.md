@@ -40,6 +40,68 @@ data:
 response_variable: note
 ```
 
+## Alarm clock entries
+
+The sensor **Entries** of a Loxone alarm clock shows its alarms by time, for example "Work 06:30, Weekend 09:00" ("off" after one that is switched off). The attribute `entries` lists them in detail: each with `id`, `name`, `time`, `active`, `modes` (the operating modes by name), `mode_ids`, `summary` ("Work 06:30 (Monday, Tuesday)") and, with a nightlight, `daily`; `entry_count` is their number. Two actions change them; target the **Entries** sensor.
+
+- `loxone.set_alarm_clock_entry` adds an alarm when `entry` is left out (then `name`, `time` and `modes` or `daily` are needed), else changes the entry `entry` (its id or name); fields left out keep their value. `modes` are the operating modes it rings on, by id or name (Monday to Sunday are 3 to 9); `daily` adds all weekdays, or for an entry with a nightlight rings every day. A name can not contain "/".
+- `loxone.delete_alarm_clock_entry` removes the entry `entry` (its id or name).
+
+```yaml
+action: loxone.set_alarm_clock_entry
+target:
+  entity_id: sensor.bedroom_alarm_entries
+data:
+  name: Work
+  time: "06:30:00"
+  modes: [Monday, Tuesday, Wednesday, Thursday, Friday]
+```
+
+## Operating mode schedule
+
+The Miniserver switches operating modes (holiday, vacation, ...) on at dates kept in its operating mode schedule (Loxone document "Operating Mode Schedule"). These actions read and change it. The Miniserver allows them to users with administrative rights only; for other users they fail with an error. With several Miniservers, give the Miniserver with `config_entry_id`.
+
+- `loxone.get_operating_mode_schedule` answers with `entries` (each with `uuid`, `name`, `operatingMode`, `calMode` and the dates, as the Miniserver sends them, plus `operatingModeName`) and `operating_modes` (id → name, from the structure file).
+- `loxone.create_operating_mode_entry` adds an entry: `name`, `operating_mode` (id or name), `calendar_mode` and `attributes`.
+- `loxone.update_operating_mode_entry` changes the entry `entry_uuid`, with the same fields.
+- `loxone.delete_operating_mode_entry` removes the entry `entry_uuid`.
+
+| `calendar_mode` | `attributes` |
+| --- | --- |
+| `yearly_date` (0) | `<month>/<day>` |
+| `easter` (1) | days before (negative) or after Easter Sunday, e.g. `1` for Easter Monday |
+| `specific_date` (2) | `<year>/<month>/<day>` |
+| `specific_timespan` (3) | `<year>/<month>/<day>/<year>/<month>/<day>` |
+| `yearly_timespan` (4) | four numbers; the Loxone document names them `<startYear>/<startMonth>/<endYear>/<endMonth>` |
+| `weekday` (5) | `<month>/<weekday>/<occurrence>`: month 1–12 or 13 for every month, weekday 0 (Monday) – 6 (Sunday), occurrence 0 every, 1–4 the first to fourth, 5 the last |
+
+```yaml
+action: loxone.create_operating_mode_entry
+data:
+  name: Christmas Eve
+  operating_mode: Holiday
+  calendar_mode: yearly_date
+  attributes: "12/24"
+```
+## Operating mode calendar
+The calendar **Operating mode schedule** on the Miniserver device shows the operating mode schedule of the Miniserver: an all-day event on each day an entry switches an operating mode (holiday, vacation, ...) on. The title is the name of the entry, with the operating mode in brackets; the description names the operating mode. The calendar is read-only and is read again every hour and after a reconnect.
+The Miniserver gives the schedule to users with administrative rights only. For another user the calendar stays unavailable, a warning is logged once, and the Miniserver is asked again once a day.
+Entries of the kind "yearly timespan" have four numbers, which the Loxone document names `<startYear>/<startMonth>/<endYear>/<endMonth>`. A timespan that repeats every year has no year, so the calendar reads them as start month and day, end month and day. This is not checked against a real Miniserver yet.
+## Schedule calendars
+With the integration option **"Show schedules and alarm clocks as calendars"** (off by default), every schedule (Loxone "Schedule" block, and the schedules inside the intelligent room controllers and the pool controller) and every alarm clock has a calendar **Schedule** on its device. Turning the option off again removes these calendars; the operating mode calendar stays.
+
+A schedule's calendar shows its entries as events. The title starts with the name of the schedule, so the events of all calendars can be told apart: for a room controller the temperature profile, such as "Office Heating and Cooling: Comfort temperature" from 06:00 to 22:00 or "Office Heating and Cooling: 22.5 °C (heating)"; for a digital schedule the "on" text of the block. The description names the operating mode, and says "Needs activation" for an entry that waits for an activation.
+A day shows the entries of one operating mode:
+- today: the operating mode the Miniserver reports for the schedule;
+- another day: an operating mode that the operating mode schedule switches on that day (holiday, vacation, ...) and that the schedule has entries for. If there are several, the order of the schedule's mode list decides. Otherwise the weekday (Loxone modes 3 to 9, Monday to Sunday).
+
+The other days need the [operating mode calendar](#operating-mode-calendar), and so a user with administrative rights. For another user they show the weekday entries only. The calendar is read-only: the entries are changed in the Loxone app or in Loxone Config. How the Miniserver chooses between operating modes is not documented by Loxone. The choice above is checked with tests only, not against a real Miniserver: on another day the calendar can differ from what the Miniserver does.
+An alarm clock's calendar shows its alarms, titled "<alarm clock>: <alarm name>", from the alarm time for the ring duration (at least a minute). An alarm set to every day rings each day; another rings on the days of its operating modes, chosen as above (an operating mode of the operating mode schedule that one of its alarms uses, else the weekday). A switched off alarm clock has no events.
+
+To keep the events in Home Assistant's own **Local Calendar**, an automation can copy them with `calendar.get_events` and `calendar.create_event`.
+## Heating and cooling period
+The binary sensors **Heating period** and **Cooling period** on the Miniserver device are on while today lies in the heating or cooling period set on the Miniserver (Loxone document "Operating Mode Schedule"). The attributes `start` and `end` give the first and the last day as `MM-DD`; a period can span New Year, such as `10-15` to `04-15`. Without a period both attributes are empty and the sensor is off. The periods are read every hour and after a reconnect; any Miniserver user may read them.
+
 ## Moving a blind or window step by step
 
 The action `loxone.step_cover` works like the "up" and "down" buttons in Loxone. It exists for Jalousie and Window covers; a Gate is rejected with an error.

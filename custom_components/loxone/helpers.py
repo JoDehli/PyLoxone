@@ -9,7 +9,7 @@ import datetime
 import json
 import re
 
-from .const import DOMAIN, cfmt
+from .const import DOMAIN, cfmt, normalize_lox_format
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.const import UnitOfTemperature
 from homeassistant.util import dt as dt_util
@@ -84,7 +84,12 @@ device_registry = {}
 def get_device(device_uuid, default = None):
     return device_registry.get(device_uuid, default)
 
-def get_or_create_device(device_uuid, device_name, device_type, device_room):
+def get_or_create_device(device_uuid, device_name, device_type, device_room, via_device=None):
+    """Device info of a control, created once per ``device_uuid``.
+
+    ``via_device`` is the uuid of the parent control's device, for a
+    sub-control that gets a device of its own (model = its own type).
+    """
     if device_uuid not in device_registry:
         device_registry[device_uuid] = {
             "identifiers": {(DOMAIN, device_uuid)},
@@ -93,10 +98,32 @@ def get_or_create_device(device_uuid, device_name, device_type, device_room):
             "model": device_type,
             "suggested_area": device_room,
         }
+        if via_device:
+            device_registry[device_uuid]["via_device"] = (DOMAIN, via_device)
     # DeviceInfo, not the stored dict: Home Assistant compares device info as a
     # dataclass, and passing a mapping is deprecated.
     return DeviceInfo(**device_registry[device_uuid])
 
+
+
+def light_circuit_device(control, device_name, device_room):
+    """Device info of a LightControllerV2 light circuit (structure file
+    "LightControllerV2", Subcontrols).
+
+    Each circuit gets its own device, model = the circuit's own type
+    (``Dimmer``, ``EIBDimmer``, ``Switch``, ``ColorPickerV2``), below the
+    light controller's device.
+    """
+    # The entity base class has already stored a plain device for this uuid;
+    # replace it, so the circuit's name, type and parent are kept.
+    device_registry.pop(control["uuidAction"], None)
+    return get_or_create_device(
+        control["uuidAction"],
+        device_name,
+        control.get("type") or "Light",
+        device_room,
+        via_device=control.get("lightcontroller_id"),
+    )
 
 def map_range(value, in_min, in_max, out_min, out_max):
     """Map value from [in_min, in_max] to [out_min, out_max].
@@ -223,6 +250,7 @@ def get_all(json_data, name):
 
 def clean_unit(lox_format):
     """Extract the unit string from a Loxone format specifier like '%.1f °C'."""
+    lox_format = normalize_lox_format(lox_format)
     search = re.search(cfmt, lox_format, flags=re.X)
     if search:
         unit = lox_format.replace(search.group(0).strip(), "").strip()

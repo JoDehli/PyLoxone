@@ -8,7 +8,7 @@ https://github.com/JoDehli/PyLoxone
 import json
 import logging
 import re
-from functools import cached_property
+from functools import cached_property, partial
 from typing import Any
 
 import homeassistant.helpers.config_validation as cv
@@ -26,6 +26,7 @@ from homeassistant.const import (CONF_DEVICE_CLASS, CONF_NAME,
                                  UnitOfVolumeFlowRate, EntityCategory)
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir, entity_registry as er
+from homeassistant.helpers import entity_platform
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -169,6 +170,16 @@ SENSOR_TYPES: tuple[LoxoneEntityDescription, ...] = (
     ),
 )
 
+# Loxone spellings of a unit -> the unit Home Assistant accepts for its
+# device class (the illuminance device class only takes "lx").
+UNIT_ALIASES: dict[str, str] = {"Lx": LIGHT_LUX, "LX": LIGHT_LUX, "lux": LIGHT_LUX, "Lux": LIGHT_LUX}
+
+
+def ha_unit(unit: str | None) -> str | None:
+    """The unit as Home Assistant spells it (``Lx`` -> ``lx``)."""
+    return UNIT_ALIASES.get(unit, unit) if unit else unit
+
+
 UNAMBIGUOUS_UNITS: frozenset[str] = frozenset(
     u
     for desc in SENSOR_TYPES
@@ -277,6 +288,18 @@ async def async_setup_entry(
         )
     )
     async_add_entities(entities, update_before_add=True)
+
+    # The alarm clock entries (controls/alarm_clock.py).
+    from .controls.alarm_clock import ACTIONS as ALARM_ACTIONS, async_handle_action
+
+    try:
+        platform = entity_platform.async_get_current_platform()
+    except RuntimeError:  # called directly, not by a platform (tests)
+        return
+    for name, (schema, method) in ALARM_ACTIONS.items():
+        platform.async_register_entity_service(
+            name, schema, partial(async_handle_action, method=method, fields=[str(key) for key in schema])
+        )
 
 
 class LoxoneCustomSensor(LoxoneEntity, SensorEntity):
@@ -393,10 +416,9 @@ class LoxoneTextSensor(LoxoneEntity, SensorEntity):
             self._state = str(e.data[text_uuid])
             self.async_schedule_update_ha_state()
 
-    @property
-    def device_class(self):
-        """Return the class of this device, from component DEVICE_CLASSES."""
-        return self.type
+    # No device class: text has none in Home Assistant. The Loxone type
+    # (InfoOnlyText, TextState, TextInput) was passed as one, which is not
+    # a valid sensor device class; it stays in the ``device_type`` attribute.
 
     @property
     def native_value(self):
@@ -520,8 +542,18 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
         lox_format = (kwargs.get("details") or {}).get("format") or ""
         self._format = self._get_format(lox_format)
         self._attr_should_poll = False
-        self._attr_native_unit_of_measurement = clean_unit(lox_format) or None
+        self._attr_native_unit_of_measurement = ha_unit(clean_unit(lox_format)) or None
+        if self._attr_native_unit_of_measurement == "°":
+            # A bare degree sign (%.1f°) is a temperature in the unit set on
+            # the Miniserver (msInfo.tempUnit), like the room controllers.
+            self._attr_native_unit_of_measurement = temperature_unit_from_format(
+                lox_format, kwargs.get("ms_temp_unit")
+            )
         self._parent_id = kwargs.get("parent_id")
+        # Structure file, InfoOnlyAnalog: the value is the state "value".
+        # Usually the same uuid as uuidAction; sub-sensors (Meter, Ventilation)
+        # have no states and are addressed by their state uuid as uuidAction.
+        self._value_uuid = (kwargs.get("states") or {}).get("value") or self.uuidAction
 
         precision = self._parse_digits_after_decimal(lox_format)
         if precision:
@@ -548,8 +580,10 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
             _uuid = self._parent_id
 
         self.type = "Sensor analog"
+        # The device model is the Loxone type (InfoOnlyAnalog) when the
+        # factory gives it; sub-sensors share their parent's device.
         self._attr_device_info = get_or_create_device(
-            _uuid, self.name, self.type, self.room
+            _uuid, self.name, kwargs.get("model") or self.type, self.room
         )
 
     def _parse_digits_after_decimal(self, format_string):
@@ -573,8 +607,9 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
             return value
 
     async def event_handler(self, e):
-        if self.uuidAction in e.data:
-            self._attr_native_value = e.data[self.uuidAction]
+        uuid = getattr(self, "_value_uuid", self.uuidAction)
+        if uuid in e.data:
+            self._attr_native_value = e.data[uuid]
             self.async_schedule_update_ha_state()
 
     @property
@@ -586,12 +621,31 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
         }
 
 
+ENERGY_UNITS = frozenset(
+    {UnitOfEnergy.WATT_HOUR, UnitOfEnergy.KILO_WATT_HOUR, UnitOfEnergy.MEGA_WATT_HOUR}
+)
+VOLUME_UNITS = frozenset({UnitOfVolume.LITERS, UnitOfVolume.CUBIC_METERS})
+
+
 class LoxoneMeterSensor(LoxoneSensor, SensorEntity):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         device_info = kwargs.get("device_info")
         if device_info:
             self._attr_device_info = device_info
+        if kwargs.get("storage"):
+            # Structure file, Meter: "storage" is the current fill level of a
+            # storage meter (a battery, a tank). It goes up and down, so it is
+            # a measurement and never a total (an energy "total_increasing"
+            # would read every discharge as a meter reset).
+            unit = self._attr_native_unit_of_measurement
+            self._attr_state_class = SensorStateClass.MEASUREMENT
+            if unit in ENERGY_UNITS:
+                self._attr_device_class = SensorDeviceClass.ENERGY_STORAGE
+            elif unit in VOLUME_UNITS:
+                self._attr_device_class = SensorDeviceClass.VOLUME_STORAGE
+            else:
+                self._attr_device_class = None
 
     @staticmethod
     def create_device_info_from_sensor(sensor) -> DeviceInfo:
@@ -606,6 +660,39 @@ class LoxoneMeterSensor(LoxoneSensor, SensorEntity):
             manufacturer="Loxone",
             model=model,
         )
+
+class LoxoneMeterChargeSensor(LoxoneMeterSensor):
+    """Fill level of a storage meter in percent: ``storage`` / ``storageMax``.
+
+    Structure file, Meter: ``storageMax`` "equals 100% filled storage". For
+    an energy storage (a battery) this is the state of charge.
+    """
+
+    def __init__(self, *, storage_max: float, **kwargs):
+        super().__init__(**kwargs)
+        energy = self._attr_native_unit_of_measurement in ENERGY_UNITS
+        self._storage_max = storage_max
+        self._attr_native_unit_of_measurement = PERCENTAGE
+        self._attr_device_class = SensorDeviceClass.BATTERY if energy else None
+        self._attr_state_class = SensorStateClass.MEASUREMENT
+        self._attr_suggested_display_precision = 0
+        self._attr_icon = None if energy else "mdi:gauge"
+        if not energy and self._attr_name.endswith(" State of charge"):
+            self._attr_name = self._attr_name.removesuffix(" State of charge") + " Fill level"
+
+    @property
+    def unique_id(self) -> str:
+        return f"{self.uuidAction}-charge"
+
+    async def event_handler(self, e):
+        if self.uuidAction in e.data:
+            try:
+                level = float(e.data[self.uuidAction]) / self._storage_max * 100
+            except (TypeError, ValueError):
+                return
+            self._attr_native_value = round(max(0.0, min(level, 100.0)), 1)
+            self.async_schedule_update_ha_state()
+
 
 class LoxoneRoomControllerTemperatureSensor(SensorEntity):
     """Sensor for IRoomControllerV2 comfort temperature states."""
@@ -661,7 +748,8 @@ class LoxoneRoomControllerOverrideSensor(SensorEntity):
         self._uuid = uuid
         self._attr_unique_id = uuid
         self._attr_device_info = device_info
-        self._attr_native_value = "None"
+        # Unknown until the Miniserver sends the reason ("None" is reason 0).
+        self._attr_native_value = None
         self._attr_options = list(OVERRIDE_REASONS.values())
         self._parent_uuid = parent_uuid
 
@@ -698,8 +786,8 @@ class LoxoneClimateController(LoxoneEntity, SensorEntity):
         # Last demand fired per room controller. The Miniserver resends the
         # whole control list every second or so, mostly unchanged. Shared via
         # hass.data so room controllers added later can read the current value.
-        self._last_demand: dict[str, int] = self.hass.data.setdefault(
-            CLIMATE_DEMAND_KEY, {}
+        self._last_demand: dict[str, int] = (
+            self.hass.data.setdefault(CLIMATE_DEMAND_KEY, {}) if self.hass is not None else {}
         )
         self.type = "ClimateController"
 

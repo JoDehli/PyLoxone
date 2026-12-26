@@ -72,3 +72,4 @@ docs/CommunicatingWithMiniserver.txt
 # Generated in the docs workflow (rendered from docs/CONNECTION_FLOW.md)
 site-docs/developer/connection-flow-light.svg
 site-docs/developer/connection-flow-dark.svg
+.ha-latest-report.json

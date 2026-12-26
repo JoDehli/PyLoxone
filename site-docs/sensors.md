@@ -8,14 +8,14 @@ Sensors (InfoOnlyAnalog, Meter) are automatically classified based on their unit
 
 | Device class | Detected by |
 |---|---|
-| `temperature` | Unit: °C, °F |
+| `temperature` | Unit: °C, °F, or a bare ° (then the unit set on the Miniserver, `msInfo.tempUnit`; °C when it is not known) |
 | `humidity` | Unit: % **and** category or name contains "humidity", "vlhkost", "feucht", or "humidité" |
 | `battery` | Unit: % **and** name contains "batt", "akku", or "battery" |
 | `energy` | Unit: kWh, Wh, MWh |
 | `power` | Unit: W, kW |
 | `volume_flow_rate` | Unit: L/h, L/min |
 | `water` | Unit: L |
-| `illuminance` | Unit: lx, Lx, lux |
+| `illuminance` | Unit: lx, Lx, lux (always reported as `lx`, the only unit Home Assistant accepts for it) |
 | `carbon_dioxide` | Unit: ppm |
 | `wind_speed` | Unit: km/h |
 
