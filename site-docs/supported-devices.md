@@ -42,7 +42,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `ValueSelector` | `number` | ✅ Supported | |
 | `UpDownAnalog`, `LeftRightAnalog` | `number` | ✅ Supported | Value is unknown while the Miniserver reports an error. |
 | `TextInput` | `text`, `sensor` | ✅ Supported | |
-| `Radio` | `select`, `sensor`, `button` | ✅ Supported | A locked radio block rejects selections. Also the sensor **Active output** (the name of the active output) and the buttons **All off** (when the block has an all-off entry), **Next output** and **Previous output**. |
+| `Radio` | `select`, `sensor`, `button` | ✅ Supported | A locked radio block rejects selections. Also the sensor **Active output** (the name of the active output) and the buttons **All off** (when the block has an all-off entry, i.e. a name for it in Loxone Config), **Next output** and **Previous output**. |
 | `UpDownDigital`, `LeftRightDigital`, `UpDownAnalog`, `LeftRightAnalog` | `button` / `number` | ✅ Supported | Virtual up/down and left/right inputs: two pulse buttons (digital) or a number (analog). |
 
 ## Sensors

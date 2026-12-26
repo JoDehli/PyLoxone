@@ -37,7 +37,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Slider` | `controls/basic.py` → `number.py` | implemented | States `error`, `jLocked` not used |
 | `ValueSelector` | `controls/basic.py` → `number.py` | implemented | States `increaseOnly`, `jLocked` not used |
 | `TextInput` | `controls/basic.py` → `sensor.py`, `text.py` | implemented | `jLocked` and limits not used |
-| `Radio` | `controls/radio.py` → `select.py` | implemented | `jLocked` is decoded and a locked block rejects selections. Enum sensor `active-output` (`activeOutput` as the output name, the options of the select, attribute `output_id`); buttons `all-off` (`reset`, when `allOff` is in the details, the select's rule: an empty `allOff` is shown as "All off", although the spec says empty means all off is not an option), `next`, `prev` (since 13.3.1.10) |
+| `Radio` | `controls/radio.py` → `select.py` | implemented | `jLocked` is decoded and a locked block rejects selections. Enum sensor `active-output` (`activeOutput` as the output name, the options of the select, attribute `output_id`); buttons `all-off` (`reset`, only with a non-empty `allOff`, the select's rule: per the spec an empty `allOff` means all off is not an option, so the select has no all-off entry then either), `next`, `prev` (since 13.3.1.10) |
 | `UpDownDigital`, `LeftRightDigital`, `UpDownAnalog`, `LeftRightAnalog` | `controls/up_down_left_right.py` (specs) | implemented | Digital: buttons `PulseUp` (up/right) and `PulseDown` (down/left); `UpOn`/`UpOff`/`DownOn`/`DownOff` not used. Analog: number (`{value}`, `min`/`max`/`step`/`format` from the details) and invalid-value binary sensor. `UpDownDigital` is in the test structure; the other three type names are inferred |
 
 ## Sensors

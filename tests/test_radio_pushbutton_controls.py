@@ -35,6 +35,7 @@ async def test_without_all_off_zero_is_unknown():
 
 @pytest.mark.parametrize("details, expected", [
     ({"allOff": "Off"}, ["all-off", "next", "prev"]),
+    ({"allOff": ""}, ["next", "prev"]),
     ({}, ["next", "prev"]),
 ])
 async def test_buttons(details, expected):
