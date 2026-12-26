@@ -1583,7 +1583,9 @@
       "friendly_name": "EIB Dimmer",
       "icon": "mdi:brightness-4",
       "platform": "loxone",
+      "position": 50,
       "room": "Bedroom",
+      "step": 1,
       "supported_color_modes": [
         "brightness"
       ],
@@ -1642,8 +1644,12 @@
       "device_type": "Dimmer",
       "friendly_name": "Standalone Dimmer",
       "icon": "mdi:brightness-6",
+      "max": 1,
+      "min": 1,
       "platform": "loxone",
+      "position": 50,
       "room": "Bedroom",
+      "step": 1,
       "supported_color_modes": [
         "brightness"
       ],
@@ -2203,8 +2209,12 @@
       "friendly_name": "Living Light Controller-LCV2 Dimmer",
       "icon": "mdi:brightness-6",
       "light_controller": "Living Light Controller",
+      "max": 1,
+      "min": 1,
       "platform": "loxone",
+      "position": 50,
       "room": "Parlour",
+      "step": 1,
       "supported_color_modes": [
         "brightness"
       ],
@@ -2354,6 +2364,104 @@
       ]
     ],
     "service": "media_pause"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "EIBDimmer",
+      "friendly_name": "EIB Dimmer Position",
+      "icon": "mdi:brightness-percent",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "position",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-01a3-9422-ffff-4696d6d65723000163"
+    },
+    "entity_id": "number.bedroom_eib_dimmer_position",
+    "state": "50.0"
+  },
+  {
+    "data": {
+      "value": 0
+    },
+    "entity_id": "number.bedroom_eib_dimmer_position",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01a3-9422-ffff-4696d6d65723000163",
+        "0",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 100
+    },
+    "entity_id": "number.bedroom_eib_dimmer_position",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01a3-9422-ffff-4696d6d65723000163",
+        "100",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Standalone Dimmer Position",
+      "icon": "mdi:brightness-percent",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "position",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-019f-9616-ffff-4616c6f6e652000159"
+    },
+    "entity_id": "number.bedroom_standalone_dimmer_position",
+    "state": "50.0"
+  },
+  {
+    "data": {
+      "value": 0
+    },
+    "entity_id": "number.bedroom_standalone_dimmer_position",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-019f-9616-ffff-4616c6f6e652000159",
+        "0",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 100
+    },
+    "entity_id": "number.bedroom_standalone_dimmer_position",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-019f-9616-ffff-4616c6f6e652000159",
+        "100",
+        null
+      ]
+    ],
+    "service": "set_value"
   },
   {
     "attributes": {
@@ -2943,6 +3051,48 @@
     },
     "entity_id": "sensor.bedroom_bedroom_controller_override_reason",
     "state": "None"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "EIBDimmer",
+      "friendly_name": "EIB Dimmer Step",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "step",
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-01a3-9422-ffff-4696d6d65723000163"
+    },
+    "entity_id": "sensor.bedroom_eib_dimmer_step",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Standalone Dimmer Maximum position",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "max",
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-019f-9616-ffff-4616c6f6e652000159"
+    },
+    "entity_id": "sensor.bedroom_standalone_dimmer_maximum_position",
+    "state": "1.0"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Standalone Dimmer Minimum position",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "min",
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-019f-9616-ffff-4616c6f6e652000159"
+    },
+    "entity_id": "sensor.bedroom_standalone_dimmer_minimum_position",
+    "state": "1.0"
   },
   {
     "attributes": {
