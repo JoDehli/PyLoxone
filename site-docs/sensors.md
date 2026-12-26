@@ -1,39 +1,6 @@
 # Sensors
 
-How the integration decides the device class of a sensor and how to override it.
-
-## Sensor Device Class Detection
-
-Sensors (InfoOnlyAnalog, Meter) are automatically classified based on their unit and Loxone category/name. The following device classes are detected:
-
-| Device class | Detected by |
-|---|---|
-| `temperature` | Unit: °C, °F |
-| `humidity` | Unit: % **and** category or name contains "humidity", "vlhkost", "feucht", or "humidité" |
-| `battery` | Unit: % **and** name contains "batt", "akku", or "battery" |
-| `energy` | Unit: kWh, Wh, MWh |
-| `power` | Unit: W, kW |
-| `volume_flow_rate` | Unit: L/h, L/min |
-| `water` | Unit: L |
-| `illuminance` | Unit: lx, Lx, lux |
-| `carbon_dioxide` | Unit: ppm |
-| `wind_speed` | Unit: km/h |
-
-Sensors with `%` unit that don't match any keyword are left without a device class.
-
-### Overriding the detected device class
-
-If the automatic detection assigns the wrong device class (or you want to set one for an unclassified sensor), use Home Assistant's built-in [entity customization](https://www.home-assistant.io/docs/configuration/customizing-devices/) in `configuration.yaml`:
-
-```yaml
-homeassistant:
-  customize:
-    sensor.my_percentage_sensor:
-      device_class: battery
-  customize_glob:
-    sensor.*humidity*:
-      device_class: humidity
-```
+Room controller diagnostics and how to configure sensor device classes.
 
 ## Room controller diagnostics
 
@@ -68,3 +35,36 @@ source or weather integration, so the room entity does not duplicate them.
 The diagnostics do not change the standard climate state, its commands
 or target/range semantics. See the [Loxone structure-file specification](https://www.loxone.com/enen/wp-content/uploads/sites/3/2026/04/1700_Structure-File.pdf)
 (pp. 73–76).
+
+## Sensor Device Class Detection
+
+Sensors (InfoOnlyAnalog, Meter) are automatically classified based on their unit and Loxone category/name. The following device classes are detected:
+
+| Device class | Detected by |
+|---|---|
+| `temperature` | Unit: °C, °F |
+| `humidity` | Unit: % **and** category or name contains "humidity", "vlhkost", "feucht", or "humidité" |
+| `battery` | Unit: % **and** name contains "batt", "akku", or "battery" |
+| `energy` | Unit: kWh, Wh, MWh |
+| `power` | Unit: W, kW |
+| `volume_flow_rate` | Unit: L/h, L/min |
+| `water` | Unit: L |
+| `illuminance` | Unit: lx, Lx, lux |
+| `carbon_dioxide` | Unit: ppm |
+| `wind_speed` | Unit: km/h |
+
+Sensors with `%` unit that don't match any keyword are left without a device class.
+
+### Overriding the detected device class
+
+If the automatic detection assigns the wrong device class (or you want to set one for an unclassified sensor), use Home Assistant's built-in [entity customization](https://www.home-assistant.io/docs/configuration/customizing-devices/) in `configuration.yaml`:
+
+```yaml
+homeassistant:
+  customize:
+    sensor.my_percentage_sensor:
+      device_class: battery
+  customize_glob:
+    sensor.*humidity*:
+      device_class: humidity
+```
