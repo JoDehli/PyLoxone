@@ -756,6 +756,46 @@
           "description": "UUID des Eintrags, wie loxone.get_operating_mode_schedule sie liefert."
         }
       }
+    },
+    "set_alarm_clock_entry": {
+      "name": "Weckereintrag setzen",
+      "description": "Fügt einem Loxone-Wecker einen Alarm hinzu oder ändert einen. Ziel ist der Sensor Entries des Weckers. Weggelassene Felder behalten ihren Wert.",
+      "fields": {
+        "entry": {
+          "name": "Eintrag",
+          "description": "Id oder Name des zu ändernden Eintrags; leer lassen, um einen Eintrag hinzuzufügen."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name des Alarms."
+        },
+        "time": {
+          "name": "Zeit",
+          "description": "Wann der Alarm klingelt."
+        },
+        "active": {
+          "name": "Aktiv",
+          "description": "Ob der Alarm eingeschaltet ist."
+        },
+        "modes": {
+          "name": "Betriebsmodi",
+          "description": "Ids oder Namen der Betriebsmodi, an denen der Alarm klingelt, wie in Loxone Config (Montag bis Sonntag sind 3 bis 9)."
+        },
+        "daily": {
+          "name": "Täglich",
+          "description": "Jeden Tag klingeln: für Einträge mit Nachtlicht, sonst werden alle Wochentage hinzugefügt."
+        }
+      }
+    },
+    "delete_alarm_clock_entry": {
+      "name": "Weckereintrag löschen",
+      "description": "Entfernt einen Alarm von einem Loxone-Wecker. Ziel ist der Sensor Entries des Weckers.",
+      "fields": {
+        "entry": {
+          "name": "Eintrag",
+          "description": "Id oder Name des Eintrags."
+        }
+      }
     }
   },
   "issues": {

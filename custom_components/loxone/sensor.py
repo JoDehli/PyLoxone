@@ -8,7 +8,7 @@ https://github.com/JoDehli/PyLoxone
 import json
 import logging
 import re
-from functools import cached_property
+from functools import cached_property, partial
 from typing import Any
 
 import homeassistant.helpers.config_validation as cv
@@ -26,6 +26,7 @@ from homeassistant.const import (CONF_DEVICE_CLASS, CONF_NAME,
                                  UnitOfVolumeFlowRate, EntityCategory)
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir, entity_registry as er
+from homeassistant.helpers import entity_platform
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -287,6 +288,18 @@ async def async_setup_entry(
         )
     )
     async_add_entities(entities, update_before_add=True)
+
+    # The alarm clock entries (controls/alarm_clock.py).
+    from .controls.alarm_clock import ACTIONS as ALARM_ACTIONS, async_handle_action
+
+    try:
+        platform = entity_platform.async_get_current_platform()
+    except RuntimeError:  # called directly, not by a platform (tests)
+        return
+    for name, (schema, method) in ALARM_ACTIONS.items():
+        platform.async_register_entity_service(
+            name, schema, partial(async_handle_action, method=method, fields=[str(key) for key in schema])
+        )
 
 
 class LoxoneCustomSensor(LoxoneEntity, SensorEntity):
@@ -772,8 +785,8 @@ class LoxoneClimateController(LoxoneEntity, SensorEntity):
         # Last demand fired per room controller. The Miniserver resends the
         # whole control list every second or so, mostly unchanged. Shared via
         # hass.data so room controllers added later can read the current value.
-        self._last_demand: dict[str, int] = self.hass.data.setdefault(
-            CLIMATE_DEMAND_KEY, {}
+        self._last_demand: dict[str, int] = (
+            self.hass.data.setdefault(CLIMATE_DEMAND_KEY, {}) if self.hass is not None else {}
         )
         self.type = "ClimateController"
 

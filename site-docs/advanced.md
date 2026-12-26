@@ -40,6 +40,23 @@ data:
 response_variable: note
 ```
 
+## Alarm clock entries
+
+The alarms of a Loxone alarm clock are listed in the attribute `entries` of its sensor **Entries**: each with `id`, `name`, `time`, `active`, `modes` (the operating modes by name), `mode_ids` and, with a nightlight, `daily`. Two actions change them; target the **Entries** sensor.
+
+- `loxone.set_alarm_clock_entry` adds an alarm when `entry` is left out (then `name`, `time` and `modes` or `daily` are needed), else changes the entry `entry` (its id or name); fields left out keep their value. `modes` are the operating modes it rings on, by id or name (Monday to Sunday are 3 to 9); `daily` adds all weekdays, or for an entry with a nightlight rings every day. A name can not contain "/".
+- `loxone.delete_alarm_clock_entry` removes the entry `entry` (its id or name).
+
+```yaml
+action: loxone.set_alarm_clock_entry
+target:
+  entity_id: sensor.bedroom_alarm_entries
+data:
+  name: Work
+  time: "06:30:00"
+  modes: [Monday, Tuesday, Wednesday, Thursday, Friday]
+```
+
 ## Operating mode schedule
 
 The Miniserver switches operating modes (holiday, vacation, ...) on at dates kept in its operating mode schedule (Loxone document "Operating Mode Schedule"). These actions read and change it. The Miniserver allows them to users with administrative rights only; for other users they fail with an error. With several Miniservers, give the Miniserver with `config_entry_id`.

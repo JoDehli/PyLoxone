@@ -708,3 +708,56 @@ delete_operating_mode_entry:
       required: true
       selector:
         text:
+
+set_alarm_clock_entry:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    entry:
+      name: Entry
+      description: Id or name of the entry to change; leave out to add an entry
+      example: Work
+      selector:
+        text:
+    name:
+      name: Name
+      example: Work
+      selector:
+        text:
+    time:
+      name: Time
+      example: "06:30:00"
+      selector:
+        time:
+    active:
+      name: Active
+      selector:
+        boolean:
+    modes:
+      name: Operating modes
+      description: Ids or names of the operating modes, as in Loxone Config (Monday to Sunday are 3 to 9)
+      example: '["Monday", "Tuesday"]'
+      selector:
+        text:
+          multiple: true
+    daily:
+      name: Daily
+      description: Every day (for entries with a nightlight, else all weekdays)
+      selector:
+        boolean:
+
+delete_alarm_clock_entry:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    entry:
+      name: Entry
+      description: Id or name of the entry
+      required: true
+      example: Work
+      selector:
+        text:
