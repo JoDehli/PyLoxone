@@ -2685,10 +2685,12 @@
       "category": "Comfort",
       "device_class": "speaker",
       "friendly_name": "Parlour Audio Zone",
+      "media_content_type": "music",
       "platform": "loxone",
       "room": "Parlour",
-      "supported_features": 21557,
-      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+      "supported_features": 22197,
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182",
+      "volume_level": 0
     },
     "device": {
       "entry_type": "None",
@@ -2717,11 +2719,11 @@
       "has_entity_name": false,
       "original_device_class": "speaker",
       "original_icon": null,
-      "supported_features": 21557,
+      "supported_features": 22197,
       "translation_key": null,
       "unit_of_measurement": null
     },
-    "state": "off",
+    "state": "idle",
     "unique_id": "63746c3a-01b6-9726-ffff-f75722041756000182"
   },
   {

@@ -4,14 +4,18 @@ from __future__ import annotations
 
 import logging
 
+from urllib.parse import quote
+
 from homeassistant.components.media_player import (
     MediaPlayerDeviceClass,
     MediaPlayerEntity,
     MediaPlayerEntityFeature,
     MediaPlayerState,
+    MediaType,
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
@@ -39,6 +43,13 @@ SUPPORT_LOXONE_AUDIO_ZONE = (
     | MediaPlayerEntityFeature.VOLUME_STEP
     | MediaPlayerEntityFeature.STOP
 )
+
+
+# play_media media types: a zone favourite (its number) and a text to speak.
+MEDIA_TYPE_FAVORITE = "favorite"
+MEDIA_TYPE_TTS = "tts"
+# details.volumeModes bit 2: the volume is changed by external up/down pulses.
+EXTERNAL_VOLUME_PULSES = 0x04
 
 
 def _state_uuid(states: dict, name: str) -> str | None:
@@ -106,7 +117,19 @@ async def async_setup_entry(
 
 
 class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
-    """Representation of a AudioZoneV2 Loxone device."""
+    """A Music Server zone (AudioZoneV2, structure file 17.3) as a speaker.
+
+    State: ``off`` while the client's power is off (``power``), else from
+    ``playState`` (0 stopped = idle, 1 paused, 2 playing; -1 unknown =
+    idle, so the controls stay). Turning on sends ``play``, which turns the
+    client on. Volume: ``volume`` (0-100), the step from ``volumeStep``; a
+    zone with external up/down volume pulses (``details.volumeModes`` bit 2)
+    only steps. ``play_media`` plays a zone favourite (media type
+    ``favorite``, id = its number: ``playZoneFav/{id}``) or speaks a text
+    (media type ``tts``, or ``announce`` with a text: ``tts/{text}``).
+    """
+
+    _attr_media_content_type = MediaType.MUSIC
 
     def __init__(self, **kwargs):
         _LOGGER.debug("Input AudioZoneV2 uuidAction=%s", kwargs.get("uuidAction"))
@@ -114,21 +137,54 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
         self.hass = kwargs["hass"]
 
         self._attr_device_class = MediaPlayerDeviceClass.SPEAKER
-        self._state = play_state_to_media_player_state(DEFAULT_AUDIO_ZONE_V2_PLAY_STATE)
+        self._play_state = DEFAULT_AUDIO_ZONE_V2_PLAY_STATE
+        self._power: bool | None = None
         self._volume = 0
+        self._volume_step: float | None = None
 
         self.type = "AudioZoneV2"
         self._attr_device_info = get_or_create_device(self.unique_id, self.name, self.type, self.room)
+        details = getattr(self, "details", None) or {}
+        group = details.get("groupObjects")
+        self._attr_extra_state_attributes.update(
+            {
+                key: value
+                for key, value in (
+                    ("group_name", details.get("groupName") or None),
+                    ("group_members", [g.get("uuid") for g in group if isinstance(g, dict)]
+                     if isinstance(group, list) else None),
+                    ("valid_outputs", details.get("validOutputs")),
+                )
+                if value is not None
+            }
+        )
+
+    @property
+    def _details(self) -> dict:
+        return getattr(self, "details", None) or {}
 
     async def event_handler(self, event):
         should_update = False
+        states = getattr(self, "states", None) or {}
 
-        if (u := _state_uuid(self.states, "volume")) and u in event.data:
+        if (u := _state_uuid(states, "volume")) and u in event.data:
             self._volume = float(event.data[u]) / 100
             should_update = True
 
-        if (u := _state_uuid(self.states, "playState")) and u in event.data:
-            self._state = play_state_to_media_player_state(event.data[u])
+        if (u := _state_uuid(states, "playState")) and u in event.data:
+            self._play_state = event.data[u]
+            should_update = True
+
+        if (u := _state_uuid(states, "power")) and u in event.data:
+            self._power = bool(event.data[u])
+            should_update = True
+
+        if (u := _state_uuid(states, "volumeStep")) and u in event.data:
+            try:
+                step = float(event.data[u])
+            except (TypeError, ValueError):
+                step = 0
+            self._volume_step = step / 100 if step > 0 else None
             should_update = True
 
         if should_update:
@@ -138,7 +194,11 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
     @property
     def state(self) -> MediaPlayerState:
         """Return the playback state."""
-        return self._state
+        play_state = play_state_to_media_player_state(self._play_state)
+        if self._power is False and play_state != MediaPlayerState.PLAYING:
+            return MediaPlayerState.OFF
+        # -1 is "unknown": the zone is there, keep its controls.
+        return MediaPlayerState.IDLE if play_state == MediaPlayerState.OFF else play_state
 
     @property
     def volume_level(self) -> float | None:
@@ -146,48 +206,82 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
         return self._volume
 
     @property
+    def volume_step(self) -> float:
+        """One volume step (``volumeStep``), else Home Assistant's default."""
+        return self._volume_step if self._volume_step is not None else super().volume_step
+
+    @property
     def supported_features(self) -> MediaPlayerEntityFeature:
         """Flag media player features that are supported."""
-        return SUPPORT_LOXONE_AUDIO_ZONE
+        features = SUPPORT_LOXONE_AUDIO_ZONE | MediaPlayerEntityFeature.TURN_ON | MediaPlayerEntityFeature.PLAY_MEDIA
+        modes = self._details.get("volumeModes")
+        if isinstance(modes, int) and not isinstance(modes, bool) and modes & EXTERNAL_VOLUME_PULSES:
+            # The volume is set by up/down pulses only.
+            features &= ~MediaPlayerEntityFeature.VOLUME_SET
+        return features
 
     # commands
+    def _send(self, value: str) -> None:
+        self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=value))
+        self.async_schedule_update_ha_state()
+
+    async def async_turn_on(self) -> None:
+        """``play`` turns the client on."""
+        self._send("play")
+
     async def async_media_play(self) -> None:
         """Send play command to device."""
-        self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="play"))
-        self.async_schedule_update_ha_state()
+        self._send("play")
 
     async def async_media_pause(self) -> None:
         """Send pause command to device."""
-        self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="pause"))
-        self.async_schedule_update_ha_state()
+        self._send("pause")
 
     async def async_media_stop(self) -> None:
         """Send stop command to device."""
-        self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=audio_zone_stop_value()))
-        self.async_schedule_update_ha_state()
+        self._send(audio_zone_stop_value())
 
     async def async_media_next_track(self) -> None:
         """Send next track command to device."""
-        self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="next"))
-        self.async_schedule_update_ha_state()
+        self._send("next")
 
     async def async_media_previous_track(self) -> None:
         """Send previous track command to device."""
-        self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="prev"))
-        self.async_schedule_update_ha_state()
+        self._send("prev")
 
     async def async_set_volume_level(self, volume: float) -> None:
         """Send new volume_level to device."""
-        volume_int = int(volume * 100)
-        self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=f"volume/{volume_int}"))
-        self.async_schedule_update_ha_state()
+        self._send(f"volume/{int(volume * 100)}")
 
     async def async_volume_up(self) -> None:
         """Send volume UP to device."""
-        self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="volUp"))
-        self.async_schedule_update_ha_state()
+        self._send("volUp")
 
     async def async_volume_down(self) -> None:
         """Send volume DOWN to device."""
-        self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="volDown"))
-        self.async_schedule_update_ha_state()
+        self._send("volDown")
+
+    async def async_play_media(self, media_type: str, media_id: str, **kwargs) -> None:
+        """A zone favourite (``favorite``) or a spoken text (``tts``)."""
+        self._send(audio_zone_play_media_command(media_type, media_id, kwargs.get("announce")))
+
+
+def audio_zone_play_media_command(media_type: str, media_id: str, announce: bool | None = None) -> str:
+    """The AudioZoneV2 command for ``media_player.play_media``.
+
+    ``favorite``: ``playZoneFav/{id}`` (the number of the zone favourite);
+    ``tts`` (or an announcement with a plain text): ``tts/{text}``.
+    """
+    media_id = str(media_id).strip()
+    if media_type == MEDIA_TYPE_FAVORITE:
+        if not media_id.isdigit():
+            raise ServiceValidationError(f"A zone favourite is its number, not {media_id!r}")
+        return f"playZoneFav/{media_id}"
+    if media_type == MEDIA_TYPE_TTS or (announce and "://" not in media_id):
+        if not media_id:
+            raise ServiceValidationError("No text to speak")
+        return f"tts/{quote(media_id, safe='')}"
+    raise ServiceValidationError(
+        f"The Loxone zone plays favourites (media type {MEDIA_TYPE_FAVORITE!r}) and texts "
+        f"(media type {MEDIA_TYPE_TTS!r}), not {media_type!r}"
+    )
