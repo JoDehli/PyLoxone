@@ -20,8 +20,11 @@ ClimateControllerUS (Miniserver 12.1; the spec counts bits from 1): select
 ``mode`` (``setMode/{mode}``, a sensor when the logic sets it:
 ``connectedInputs`` bit 1); sensors ``currentStatus`` (the active bits),
 ``humidity``, ``actualOutdoorTemp``, ``threshold``, ``demandHeat``,
-``demandCool``, ``fanTimerUntil``, ``modeTimerUntil``,
-``emergencyTimerUntil``; numbers ``minimumTempCooling`` /
+``demandCool``, ``thresholdH`` / ``thresholdC`` (17.1, separate thresholds),
+``stage`` (off, first, second), ``outdoorTempInfo`` (not enough data, ok, no
+data) and ``outdoorTempMode`` (not used, 48 h average, expected 48 h,
+current), ``fanTimerUntil``, ``modeTimerUntil``, ``emergencyTimerUntil``;
+select ``serviceMode`` (``setServiceMode/{n}``, 15.1); numbers ``minimumTempCooling`` /
 ``maximumTempHeating`` (``setMinimumTempCooling/{t}``,
 ``setMaximumTempHeating/{t}``; sensors when ``connectedParameters`` bits 6 /
 7 are set); switches ``fan`` (``ventilation/{1|0}``) and
@@ -38,8 +41,6 @@ mode): it keeps the current mode until the picked time and then switches
 to the mode of the select "Mode after timer" (kept in Home Assistant only).
 ``until`` is in seconds since 2009 (UTC); stop = 0. A timer without an end
 (-1) shows no time and the attribute ``endless``.
-
-Not exposed: the US service mode (no state).
 """
 
 from __future__ import annotations
@@ -105,6 +106,9 @@ US_STATUS = {1: "Heating first stage", 2: "Heating second stage", 3: "Heating em
              10: "Delayed by minimum off time", 11: "Heat needed but too hot outside",
              12: "Cool needed but too cold outside", 13: "Cooling demand too low", 14: "Heating demand too low"}
 US_INPUT_MODE, US_INPUT_EMERGENCY = 1, 5
+US_STAGES = {0: "off", 1: "first_stage", 2: "second_stage"}
+OUTDOOR_TEMP_INFO = {0: "not_enough_data", 1: "ok", 2: "no_data"}
+OUTDOOR_TEMP_MODES = {0: "not_used", 1: "average_48h", 2: "expected_48h", 3: "current"}
 US_PARAM_MIN_COOLING, US_PARAM_MAX_HEATING = 6, 7
 NO_TEMPERATURE = -1000
 
@@ -429,6 +433,16 @@ CONTROLS = spec_controls(
                    state_class=SensorStateClass.MEASUREMENT, icon="mdi:fire"),
         SensorSpec(key="demand-cool", state="demandCool", name="Cooling demand", unit=PERCENTAGE,
                    state_class=SensorStateClass.MEASUREMENT, icon="mdi:snowflake"),
+        SensorSpec(key="threshold-heat", state="thresholdH", name="Heating threshold", unit=PERCENTAGE, **_DIAG),
+        SensorSpec(key="threshold-cool", state="thresholdC", name="Cooling threshold", unit=PERCENTAGE, **_DIAG),
+        SensorSpec(key="stage", state="stage", name="Stage", device_class=SensorDeviceClass.ENUM,
+                   options=tuple(US_STAGES.values()), value=mapped(US_STAGES), icon="mdi:stairs"),
+        SensorSpec(key="outdoor-temp-info", state="outdoorTempInfo", name="Outdoor temperature data",
+                   device_class=SensorDeviceClass.ENUM, options=tuple(OUTDOOR_TEMP_INFO.values()),
+                   value=mapped(OUTDOOR_TEMP_INFO), **_DIAG),
+        SensorSpec(key="outdoor-temp-mode", state="outdoorTempMode", name="Outdoor temperature used",
+                   device_class=SensorDeviceClass.ENUM, options=tuple(OUTDOOR_TEMP_MODES.values()),
+                   value=mapped(OUTDOOR_TEMP_MODES), **_DIAG),
         SensorSpec(key="fan-timer", state="fanTimerUntil", name="Fan timer until",
                    device_class=SensorDeviceClass.TIMESTAMP, value=_timer, attributes=_timer_attributes),
         SensorSpec(key="mode-timer", state="modeTimerUntil", name="Mode timer until",
@@ -439,6 +453,8 @@ CONTROLS = spec_controls(
     selects=(
         SelectSpec(key="mode", state="mode", name="Mode", command="setMode/{value}", options=US_MODES,
                    when=_not(_bit("connectedInputs", US_INPUT_MODE - 1)), icon="mdi:thermostat-auto"),
+        SelectSpec(key="service-mode", state="serviceMode", name="Service mode", command="setServiceMode/{value}",
+                   options=SERVICE_MODES, category=EntityCategory.CONFIG, icon="mdi:wrench"),
     ),
     binary_sensors=(
         BinarySpec(key="excess-heat", state="ExcessEnergy", name="Excess heat", is_on=_flag_bit(0), icon="mdi:fire"),

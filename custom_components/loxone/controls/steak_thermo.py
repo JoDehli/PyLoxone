@@ -12,20 +12,33 @@ Sensors are counted from left (yellow) to right (green). States used:
 Commands used: ``quitAlarm``, ``startTimer``, ``stopTimer``,
 ``setThisActive``, ``setTimerDuration/{s}``, ``setTouchProtection/{0|1}``,
 ``setDisplayAlwaysOnBat/{0|1}``, ``setDisplayAlwaysOnDc/{0|1}``,
-``setDisplayBrightness/{0-100}``. Not exposed: ``setSensor`` (target and
-name of a sensor) and ``setActive/{index}``.
+``setDisplayBrightness/{0-100}``.
+
+The sensors' targets and names (``sensorInfo``, JSON ``[{name, connected,
+target}]``, left to right) are the numbers "Yellow target" / "Green target"
+and the texts "Yellow name" / "Green name"; both send
+``setSensor/{index}/{target}/{name}`` with the other value as it is. The
+binary sensors "Yellow connected" / "Green connected" come from
+``sensorInfo`` too. The select "Active control" lists ``availableControls``
+(JSON ``[{name, uuid}]``) and shows ``activeControl`` (index);
+``setActive/{index}``. ``currentTemperatures`` (JSON list) is the
+diagnostic sensor "Temperatures" (disabled by default: the two temperature
+sensors show the same values).
 """
 
 from __future__ import annotations
 
 from typing import Any
 
-from homeassistant.components.binary_sensor import BinarySensorDeviceClass
-from homeassistant.components.number import NumberDeviceClass, NumberMode
-from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
+from homeassistant.components.binary_sensor import BinarySensorDeviceClass, BinarySensorEntity
+from homeassistant.components.number import NumberDeviceClass, NumberEntity, NumberMode
+from homeassistant.components.select import SelectEntity
+from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
+from homeassistant.components.text import TextEntity
 from homeassistant.const import PERCENTAGE, EntityCategory, Platform, UnitOfTime
+from homeassistant.exceptions import ServiceValidationError
 
-from .base import SetupContext
+from .base import MultiStateEntity, SetupContext
 from .spec import (
     BinarySpec,
     online,
@@ -35,6 +48,7 @@ from .spec import (
     SpecSensor,
     SwitchSpec,
     build_spec_entities,
+    integer,
     json_value,
     mapped,
     number,
@@ -44,6 +58,8 @@ from .spec import (
 )
 
 DEVICE_STATE = {0: "running", 1: "offline", 2: "off", 3: "error", 4: "asleep"}
+# Index in sensorInfo / setSensor -> (key prefix, name prefix, target state).
+SENSORS = ((0, "yellow", "Yellow", "targetYellow"), (1, "green", "Green", "targetGreen"))
 POWER_MODE = {1: "dc", 2: "battery"}
 
 
@@ -65,6 +81,186 @@ def _temperatures(control: dict, ctx: SetupContext) -> list:
         temp("yellow-target", "targetYellow", "Yellow target"),
         temp("green-target", "targetGreen", "Green target"),
     ), SpecSensor)
+
+
+class _SteakEntity(MultiStateEntity):
+    """Reads several states of the control (``_uses``)."""
+
+    def _sensor_info(self, index: int) -> dict:
+        info = json_value(self._values.get("sensorInfo"))
+        if isinstance(info, list) and index < len(info) and isinstance(info[index], dict):
+            return info[index]
+        return {}
+
+
+class _SensorSetting(_SteakEntity):
+    _uses = ("sensorInfo",)
+
+    def __init__(self, control: dict, index: int, target_state: str, *, key: str, name: str, icon: str) -> None:
+        super().__init__(control, key=key, name=name, icon=icon, uses=("sensorInfo", target_state))
+        self._index = index
+        self._target_state = target_state
+        self._attr_entity_category = EntityCategory.CONFIG
+
+    @property
+    def _target(self) -> float | None:
+        target = number(self._values.get(self._target_state))
+        return target if target is not None else number(self._sensor_info(self._index).get("target"))
+
+    @property
+    def _sensor_name(self) -> str:
+        return str(self._sensor_info(self._index).get("name") or "")
+
+    def _set_sensor(self, target: float | None, name: str) -> None:
+        if target is None:
+            raise ServiceValidationError("The target temperature of the sensor is not known yet")
+        if "/" in name:
+            raise ServiceValidationError("The name must not contain '/'")
+        self.send(f"setSensor/{self._index}/{target:g}/{name}")
+
+
+class SteakTargetNumber(_SensorSetting, NumberEntity):
+    """The target temperature of a sensor (``setSensor``, keeps its name)."""
+
+    def __init__(self, control: dict, index: int, key: str, name: str, target_state: str, unit: str) -> None:
+        super().__init__(control, index, target_state, key=f"{key}-target-set", name=f"{name} target",
+                         icon="mdi:thermometer-check")
+        self._attr_native_unit_of_measurement = unit
+        self._attr_native_min_value = 0
+        self._attr_native_max_value = 300 if unit != "°F" else 572
+        self._attr_native_step = 1
+        self._attr_mode = NumberMode.BOX
+        self._attr_entity_category = None
+
+    @property
+    def native_value(self) -> float | None:
+        return self._target
+
+    async def async_set_native_value(self, value: float) -> None:
+        self._set_sensor(value, self._sensor_name)
+
+
+class SteakNameText(_SensorSetting, TextEntity):
+    """The name of a sensor (``setSensor``, keeps its target)."""
+
+    _attr_native_max = 64
+
+    def __init__(self, control: dict, index: int, key: str, name: str, target_state: str) -> None:
+        super().__init__(control, index, target_state, key=f"{key}-name", name=f"{name} name", icon="mdi:rename")
+
+    @property
+    def native_value(self) -> str | None:
+        return self._sensor_name if "sensorInfo" in self._values else None
+
+    async def async_set_value(self, value: str) -> None:
+        self._set_sensor(self._target, value)
+
+
+class SteakConnectedSensor(_SteakEntity, BinarySensorEntity):
+    """``sensorInfo[i].connected``."""
+
+    _uses = ("sensorInfo",)
+
+    def __init__(self, control: dict, index: int, key: str, name: str) -> None:
+        super().__init__(control, key=f"{key}-connected", name=f"{name} connected", icon="mdi:thermometer-probe")
+        self._index = index
+        self._attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    @property
+    def is_on(self) -> bool | None:
+        connected = self._sensor_info(self._index).get("connected")
+        return None if connected is None else bool(connected)
+
+
+class SteakActiveControlSelect(_SteakEntity, SelectEntity):
+    """The control the device shows: ``availableControls`` by name, ``setActive/{index}``."""
+
+    _uses = ("availableControls", "activeControl")
+
+    def __init__(self, control: dict) -> None:
+        super().__init__(control, key="active-control", name="Active control", icon="mdi:remote")
+        self._attr_entity_category = EntityCategory.CONFIG
+
+    @property
+    def _controls(self) -> list[str]:
+        controls = json_value(self._values.get("availableControls"))
+        if not isinstance(controls, list):
+            return []
+        return [str(c.get("name") or c.get("uuid") or i) if isinstance(c, dict) else str(c)
+                for i, c in enumerate(controls)]
+
+    @property
+    def available(self) -> bool:
+        # No options before the Miniserver sends availableControls.
+        return bool(self._controls) and super().available
+
+    @property
+    def options(self) -> list[str]:
+        return list(dict.fromkeys(self._controls))
+
+    @property
+    def current_option(self) -> str | None:
+        index = integer(self._values.get("activeControl"))
+        controls = self._controls
+        return controls[index] if index is not None and 0 <= index < len(controls) else None
+
+    async def async_select_option(self, option: str) -> None:
+        if option not in self._controls:
+            raise ServiceValidationError(f"Unknown control {option!r}")
+        self.send(f"setActive/{self._controls.index(option)}")
+
+
+class SteakTemperaturesSensor(_SteakEntity, SensorEntity):
+    """``currentTemperatures``: the temperatures left to right, as text; the list as attribute."""
+
+    _uses = ("currentTemperatures",)
+
+    def __init__(self, control: dict) -> None:
+        super().__init__(control, key="temperatures", name="Temperatures", icon="mdi:thermometer-lines")
+        self._attr_entity_category = EntityCategory.DIAGNOSTIC
+        self._attr_entity_registry_enabled_default = False
+
+    @property
+    def _list(self) -> list[float | None]:
+        values = json_value(self._values.get("currentTemperatures"))
+        return [number(v) for v in values] if isinstance(values, list) else []
+
+    @property
+    def native_value(self) -> str | None:
+        values = self._list
+        return ", ".join("-" if v is None else f"{v:g}" for v in values) if values else None
+
+    def _extra_attributes(self) -> dict[str, Any]:
+        return {"temperatures": self._list}
+
+
+def _has(control: dict, *states: str) -> bool:
+    return all((control.get("states") or {}).get(state) for state in states)
+
+
+def _sensor_settings(platform):
+    def factory(control: dict, ctx: SetupContext) -> list:
+        unit = temperature_unit(ctx.loxconfig)
+        if platform == Platform.NUMBER:
+            return [SteakTargetNumber(control, i, key, name, state, unit)
+                    for i, key, name, state in SENSORS if _has(control, "sensorInfo")]
+        if platform == Platform.TEXT:
+            return [SteakNameText(control, i, key, name, state)
+                    for i, key, name, state in SENSORS if _has(control, "sensorInfo")]
+        if platform == Platform.BINARY_SENSOR:
+            return [SteakConnectedSensor(control, i, key, name)
+                    for i, key, name, _ in SENSORS if _has(control, "sensorInfo")]
+        if platform == Platform.SELECT:
+            return [SteakActiveControlSelect(control)] if _has(control, "availableControls", "activeControl") else []
+        return []
+    return factory
+
+
+def _sensors(control: dict, ctx: SetupContext) -> list:
+    entities = _temperatures(control, ctx)
+    if _has(control, "currentTemperatures"):
+        entities.append(SteakTemperaturesSensor(control))
+    return entities
 
 
 def _switch(key, state, name, command, icon):
@@ -119,5 +315,7 @@ CONTROLS = spec_controls(
         ButtonSpec(key="stop-timer", command="stopTimer", name="Stop timer", icon="mdi:timer-stop"),
         ButtonSpec(key="set-active", command="setThisActive", name="Make active", icon="mdi:check-circle"),
     ),
-    extra={Platform.SENSOR: _temperatures},
+    extra={Platform.SENSOR: _sensors,
+           **{platform: _sensor_settings(platform)
+              for platform in (Platform.NUMBER, Platform.TEXT, Platform.BINARY_SENSOR, Platform.SELECT)}},
 )

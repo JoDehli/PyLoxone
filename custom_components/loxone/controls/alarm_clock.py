@@ -30,7 +30,13 @@ with ``nightLight`` takes ``daily``, the others their modes. NOT checked on
 a Miniserver: ``isActive`` is sent as 1 / 0 and the name as it is (a "/" is
 refused).
 
-Not exposed: the nightlight settings (``deviceSettings``).
+Nightlight settings (``deviceSettings``, JSON; only with
+``details.hasNightLight``): the switch "Nightlight buzzer" (``beepUsed``,
+``setBeepOn/{1|0}``) and the numbers "Display brightness inactive" /
+"Display brightness active" (``brightInactive`` / ``brightActive``,
+``setBrightnessInactive/{0-100}``, ``setBrightnessActive/{0-100}``; not
+when the logic sets them: ``brightInactiveConnected`` /
+``brightActiveConnected``).
 
 With the option "Show schedules and alarm clocks as calendars", the
 calendar "Schedule" shows the alarms as events, titled "<alarm clock>:
@@ -130,6 +136,10 @@ def _sound_setting(key: str, convert):
         return convert(decoded.get(key)) if isinstance(decoded, dict) else None
 
     return value
+
+
+def _has_night_light(control: dict) -> bool:
+    return bool((control.get("details") or {}).get("hasNightLight", False))
 
 
 def _seconds(key: str, state: str, name: str, command: str, minimum: float = 0) -> NumberSpec:
@@ -551,11 +561,23 @@ CONTROLS = spec_controls(
                    command="setWakeAlarmVolume/{value}", min=0, max=100, step=1, unit="%",
                    value=_sound_setting("volume", number), category=EntityCategory.CONFIG,
                    when=_not_connected("wakeAlarmVolumeConnected"), icon="mdi:volume-high"),
+        *(NumberSpec(key=f"nightlight-{key}", state="deviceSettings", name=name, command=f"{command}/{{value}}",
+                     min=0, max=100, step=1, unit="%", value=_sound_setting(setting, number),
+                     category=EntityCategory.CONFIG, icon="mdi:brightness-6",
+                     when=lambda c, connected=connected: _has_night_light(c) and _not_connected(connected)(c))
+          for key, setting, name, command, connected in (
+              ("brightness-inactive", "brightInactive", "Display brightness inactive", "setBrightnessInactive",
+               "brightInactiveConnected"),
+              ("brightness-active", "brightActive", "Display brightness active", "setBrightnessActive",
+               "brightActiveConnected"))),
     ),
     switches=(
         SwitchSpec(key="sloping", state="wakeAlarmSoundSettings", name="Wake alarm sloping",
                    on="setWakeAlarmSlopingOn/1", off="setWakeAlarmSlopingOn/0",
                    is_on=_sound_setting("isSloping", flag), category=EntityCategory.CONFIG,
                    when=_not_connected("wakeAlarmSlopingConnected"), icon="mdi:volume-plus"),
+        SwitchSpec(key="nightlight-beep", state="deviceSettings", name="Nightlight buzzer", on="setBeepOn/1",
+                   off="setBeepOn/0", is_on=_sound_setting("beepUsed", flag), category=EntityCategory.CONFIG,
+                   when=lambda c: _has_night_light(c), icon="mdi:bullhorn"),
     ),
 )

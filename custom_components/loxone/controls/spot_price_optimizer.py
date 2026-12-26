@@ -3,8 +3,10 @@
 
 Details: ``format`` (unit of the price, e.g. ``%.3f€/kWh``). States:
 ``active`` (output on), ``current`` (price), ``demand``, ``period``,
-``minRuntime`` (parameters), ``manualMax``, ``forecastsTimestamp``,
-``cycleFrom``, ``cycleUntil`` (seconds since 2009).
+``minRuntime`` (parameters), ``manualMax``, ``forecastsTimestamp`` (the
+diagnostic sensor "Forecast time"; "timestamp", read as seconds since 2009
+like the others, unverified), ``cycleFrom``, ``cycleUntil`` (seconds since
+2009).
 
 Commands used: ``cancel``, ``start/{demand h}/{period h}``. The start button
 uses the current ``demand`` and ``period`` parameters (0 for a demand set by
@@ -79,6 +81,8 @@ CONTROLS = spec_controls(
                    value=loxone_time),
         SensorSpec(key="cycle-until", state="cycleUntil", name="Cycle end", device_class=SensorDeviceClass.TIMESTAMP,
                    value=loxone_time),
+        SensorSpec(key="forecasts-time", state="forecastsTimestamp", name="Forecast time",
+                   device_class=SensorDeviceClass.TIMESTAMP, value=loxone_time, category=EntityCategory.DIAGNOSTIC),
     ),
     buttons=(ButtonSpec(key="cancel", command="cancel", name="Cancel cycle", icon="mdi:stop"),),
     extra={Platform.BUTTON: _start},

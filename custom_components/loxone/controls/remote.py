@@ -2,7 +2,8 @@
 
 Details: ``modeList`` (``{"1": {"name": "Mode One", ...}}``), ``favoritePad``.
 States: ``mode`` (key of the current mode; 0 = no mode, all off),
-``active`` (the Miniserver is sending commands to switch modes), ``timeout``.
+``active`` (the Miniserver is sending commands to switch modes), ``timeout``
+(ms; the attribute ``timeout_ms``).
 
 It is a Home Assistant remote:
 
@@ -33,7 +34,7 @@ from homeassistant.components.remote import (
 from homeassistant.const import Platform
 
 from .base import ControlDef, ControlEntity, SetupContext
-from .spec import flag, integer
+from .spec import flag, integer, number
 
 # Keys that have a separate release command ``{key}off``.
 PRESS_RELEASE = frozenset({"volplus", "volminus", "prgplus", "prgminus", "dirup", "dirdown", "dirleft", "dirright"})
@@ -58,6 +59,8 @@ class LoxoneRemote(ControlEntity, RemoteEntity):
         states = control.get("states") or {}
         self._mode_uuid = states.get("mode")
         self._active_uuid = states.get("active")
+        self._timeout_uuid = states.get("timeout")
+        self._timeout: float | None = None
         self._modes = modes(control)
         self._mode: int | None = None
         self._active: bool | None = None
@@ -78,6 +81,9 @@ class LoxoneRemote(ControlEntity, RemoteEntity):
             changed = True
         if self._active_uuid in e.data:
             self._active = flag(e.data[self._active_uuid])
+            changed = True
+        if self._timeout_uuid and self._timeout_uuid in e.data:
+            self._timeout = number(e.data[self._timeout_uuid])
             changed = True
         if changed:
             self.async_write_ha_state()
@@ -111,7 +117,7 @@ class LoxoneRemote(ControlEntity, RemoteEntity):
                     await asyncio.sleep(delay)
 
     def _extra_attributes(self) -> dict[str, Any]:
-        return {"mode": self._mode, "sending": self._active}
+        return {"mode": self._mode, "sending": self._active, "timeout_ms": self._timeout}
 
 
 def _remote(control: dict, ctx: SetupContext) -> list:

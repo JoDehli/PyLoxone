@@ -2,7 +2,8 @@
 
 States (all times in seconds): ``total``, ``remaining`` (0 when due),
 ``lastActivation`` (timestamp), ``overdue``, ``maintenanceInterval``,
-``stateUnit`` (display unit of the app only), ``active``, ``overdueSince``.
+``stateUnit`` (the unit the app shows; the diagnostic sensor "Display unit":
+seconds, minutes, hours, days), ``active``, ``overdueSince``.
 Commands: ``reset`` (remaining back to the interval, overdue cleared),
 ``resetAll`` (also total and last activation).
 
@@ -16,7 +17,9 @@ from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.const import EntityCategory, UnitOfTime
 
-from .spec import BinarySpec, ButtonSpec, SensorSpec, loxone_time, spec_controls
+from .spec import BinarySpec, ButtonSpec, SensorSpec, loxone_time, mapped, spec_controls
+
+STATE_UNITS = {0: "seconds", 1: "minutes", 2: "hours", 3: "days"}
 
 
 def _duration(key, state, name, **kw):
@@ -33,6 +36,9 @@ CONTROLS = spec_controls(
         _duration("interval", "maintenanceInterval", "Maintenance interval", category=EntityCategory.DIAGNOSTIC),
         SensorSpec(key="last-activation", state="lastActivation", name="Last activation",
                    device_class=SensorDeviceClass.TIMESTAMP, value=loxone_time),
+        SensorSpec(key="state-unit", state="stateUnit", name="Display unit", device_class=SensorDeviceClass.ENUM,
+                   options=tuple(STATE_UNITS.values()), value=mapped(STATE_UNITS), icon="mdi:ruler",
+                   category=EntityCategory.DIAGNOSTIC),
     ),
     binary_sensors=(
         BinarySpec(key="active", state="active", name="Active", device_class=BinarySensorDeviceClass.RUNNING),

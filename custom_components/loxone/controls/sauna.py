@@ -13,17 +13,20 @@ Details: ``hasVaporizer``, ``hasDoorSensor``. States: ``active``, ``power``
 Commands: ``on``, ``off`` (switch), ``fanon``, ``fanoff`` (switch),
 ``temp/{t}`` and ``humidity/{h}`` (numbers), ``mode/{n}`` (select),
 ``pulse`` (next phase: off, on, drying, airing) and ``starttimer``
-(buttons). ``ontemp/{t}`` is not used.
+(buttons). ``ontemp/{t}`` (on with a target temperature): the button "On at
+target temperature" sends it with the current ``tempTarget``.
 """
 
 from __future__ import annotations
 
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
+from homeassistant.components.button import ButtonEntity
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.components.number import NumberDeviceClass, NumberMode
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.const import PERCENTAGE, Platform, UnitOfTime
 
-from .base import SetupContext
+from .base import MultiStateEntity, SetupContext
 from .spec import (
     BinarySpec,
     ButtonSpec,
@@ -36,6 +39,7 @@ from .spec import (
     build_spec_entities,
     flag,
     mapped,
+    number,
     spec_controls,
     temperature_unit,
 )
@@ -44,6 +48,24 @@ TYPES = ("Sauna", "SaunaVapor")
 MODES = {0: "Off", 1: "Finnish manual", 2: "Humidity manual", 3: "Finnish automatic",
          4: "Herbal automatic", 5: "Soft steam bath automatic", 6: "Warm air bath automatic"}
 ERRORS = {0: "none", 1: "too_hot"}
+
+
+class OnAtTargetButton(MultiStateEntity, ButtonEntity):
+    """``ontemp/{t}``: on, with the current target temperature."""
+
+    def __init__(self, control: dict) -> None:
+        super().__init__(control, key="on-at-target", name="On at target temperature", icon="mdi:hot-tub",
+                         uses=("tempTarget",))
+
+    async def async_press(self) -> None:
+        target = number(self._values.get("tempTarget"))
+        if target is None:
+            raise ServiceValidationError("The target temperature is not known yet")
+        self.send(f"ontemp/{target:g}")
+
+
+def _on_at_target(control: dict, ctx: SetupContext) -> list:
+    return [OnAtTargetButton(control)] if (control.get("states") or {}).get("tempTarget") else []
 
 
 def _vaporizer(control: dict) -> bool:
@@ -113,5 +135,5 @@ CONTROLS = spec_controls(
         ButtonSpec(key="next-phase", command="pulse", name="Next phase", icon="mdi:skip-next"),
         ButtonSpec(key="start-timer", command="starttimer", name="Start timer", icon="mdi:timer-sand"),
     ),
-    extra={Platform.SENSOR: _temperatures, Platform.NUMBER: _target},
+    extra={Platform.SENSOR: _temperatures, Platform.NUMBER: _target, Platform.BUTTON: _on_at_target},
 )

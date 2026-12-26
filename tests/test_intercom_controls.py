@@ -25,7 +25,8 @@ from custom_components.loxone import connection_state_signal
 from custom_components.loxone.const import DOMAIN
 from custom_components.loxone.intercom import entities as controls
 
-STATE_NAMES = ("bell", "muted", "deviceState", "version", "address", "answers", "jLocked")
+STATE_NAMES = ("bell", "muted", "deviceState", "version", "address", "answers", "jLocked", "videoSettingsIntern",
+               "videoSettingsExtern", "bellPreviewMode")
 
 
 def intercom_controls() -> dict:
@@ -36,7 +37,9 @@ def intercom_controls() -> dict:
         "uuidAction": "front-control",
         "room": "hall",
         "cat": "entrance",
-        "details": {"deviceType": 1, "deviceUuid": "front-hardware", "serialNo": "TEST-INTERCOM"},
+        "details": {"deviceType": 1, "deviceUuid": "front-hardware", "serialNo": "TEST-INTERCOM",
+                    "optionsFramerate": [{"id": 5, "name": "5 fps"}, {"id": 15, "name": "15 fps"}],
+                    "optionsResolution": [{"id": 480, "name": "480p"}, {"id": 720, "name": "720p"}]},
         "states": {name: "front-" + name for name in STATE_NAMES},
         "subControls": {
             "release": {"type": "Pushbutton", "name": "Door release", "uuidAction": "release-control"},
@@ -134,6 +137,32 @@ async def test_discovery_groups_entities_on_one_device(hass, intercom):
     assert not any(e.domain == "camera" for e in registry.entities.values())
     # Discovery does not change the structure file.
     assert coordinator.miniserver.lox_config.json["controls"] == intercom_controls()
+
+
+async def test_replies_video_settings_preview_and_bell_images(hass, intercom, mock_connection):
+    entry, coordinator = intercom
+    await initial_states(hass, coordinator)
+    # Frame rate in bytes 0-1, resolution in bytes 2-3.
+    await push(hass, coordinator, videoSettingsIntern=float(15 | (720 << 16)), bellPreviewMode=0.0)
+    replies = entity_id(hass, entry, "replies")
+    assert hass.states.get(replies).state == "Please wait | Leave the parcel"
+    assert hass.states.get(entity_id(hass, entry, "internal-framerate")).state == "15 fps"
+    assert hass.states.get(entity_id(hass, entry, "internal-resolution")).state == "720p"
+    assert hass.states.get(entity_id(hass, entry, "bell-preview")).state == STATE_OFF
+    await hass.services.async_call("text", "set_value", {"entity_id": replies, "value": "Wait | | Back soon"},
+                                   blocking=True)
+    await hass.services.async_call("select", "select_option", {
+        "entity_id": entity_id(hass, entry, "external-resolution"), "option": "480p"}, blocking=True)
+    await hass.services.async_call("switch", "turn_on", {"entity_id": entity_id(hass, entry, "bell-preview")},
+                                   blocking=True)
+    await hass.services.async_call("number", "set_value", {"entity_id": entity_id(hass, entry, "bell-images"),
+                                                           "value": 3}, blocking=True)
+    assert sent(mock_connection) == [("front-control", "setAnswers/Wait/Back soon"),
+                                     ("front-control", "setresolution/0/480"),
+                                     ("front-control", "setbellpreview/1"),
+                                     ("front-control", "setnumberbellimages/3")]
+    with pytest.raises(HomeAssistantError):
+        await hass.services.async_call("text", "set_value", {"entity_id": replies, "value": "a/b"}, blocking=True)
 
 
 async def test_reconnect_follows_changed_state_uuids(hass, intercom):

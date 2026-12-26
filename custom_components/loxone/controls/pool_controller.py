@@ -24,8 +24,11 @@ and the ``has*`` details:
 * buttons: ``filter``, ``backwash``, ``circulate``, ``drain``, ``coverOpen``,
   ``coverClose`` (``hasCover``), ``skipDelay``, ``ackError``
 
-Not exposed: ``startCycle`` with custom times, ``reset``, ``disable``
-(child lock). The schedule is a PoolDaytimer sub-control (controls/daytimer.py).
+* buttons "Reset" (``reset``, a pulse) and "Child lock on" / "Child lock
+  off" (``disable/{1|0}``; the spec has no state for it)
+
+Not used: ``startCycle`` with custom times (set the cycle time, then start
+the cycle). The schedule is a PoolDaytimer sub-control (controls/daytimer.py).
 """
 
 from __future__ import annotations
@@ -203,6 +206,11 @@ CONTROLS = spec_controls(
                    icon="mdi:skip-next"),
         ButtonSpec(key="ack-error", command="ackError", name="Acknowledge error", state="error",
                    icon="mdi:alert-remove"),
+        ButtonSpec(key="reset", command="reset", name="Reset", icon="mdi:restart", category=EntityCategory.CONFIG),
+        ButtonSpec(key="child-lock-on", command="disable/1", name="Child lock on", icon="mdi:lock",
+                   category=EntityCategory.CONFIG),
+        ButtonSpec(key="child-lock-off", command="disable/0", name="Child lock off", icon="mdi:lock-open",
+                   category=EntityCategory.CONFIG),
     ),
     extra={Platform.SENSOR: _temperatures, Platform.NUMBER: _target},
 )

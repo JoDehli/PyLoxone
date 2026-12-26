@@ -187,3 +187,27 @@ class ControlEntity(LoxoneEntity):
         return {}
 
 
+
+
+class MultiStateEntity(ControlEntity):
+    """A control entity that reads several states (``_uses``) into ``_values``."""
+
+    _uses: tuple[str, ...] = ()
+
+    def __init__(self, control: dict, *, key: str, name: str, icon: str | None = None,
+                 uses: tuple[str, ...] | None = None) -> None:
+        super().__init__(control, key=key, suffix=name, icon=icon)
+        if uses is not None:
+            self._uses = uses
+        states = control.get("states") or {}
+        self._uuids = {states[state]: state for state in self._uses if states.get(state)}
+        self._values: dict[str, Any] = {}
+
+    async def event_handler(self, e) -> None:
+        changed = False
+        for uuid, state in self._uuids.items():
+            if uuid in e.data:
+                self._values[state] = e.data[uuid]
+                changed = True
+        if changed:
+            self.async_write_ha_state()

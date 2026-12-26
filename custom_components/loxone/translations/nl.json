@@ -180,7 +180,10 @@
         "eco_heating_offset": "Eco-afwijking verwarmen",
         "eco_cooling_offset": "Eco-afwijking koelen",
         "frost_protection": "Vorstbeveiliging",
-        "heat_protection": "Hittebeveiliging"
+        "heat_protection": "Hittebeveiliging",
+        "shading_cooling": "Zonweringstemperatuur koelen",
+        "shading_heating": "Zonweringstemperatuur verwarmen",
+        "comfort_tolerance": "Comforttolerantie"
       }
     },
     "irc_operating_mode": {
@@ -490,6 +493,10 @@
         "position": {
           "name": "Positie",
           "description": "Nieuwe positie, geteld vanaf 0."
+        },
+        "list": {
+          "name": "Lijst",
+          "description": "moods: de sfeerlijst; favorite / additional: binnen de favoriete of extra sferen (nog niet getest op een Miniserver)."
         }
       }
     },
@@ -804,6 +811,166 @@
         "entry": {
           "name": "Item",
           "description": "Id of naam van het item."
+        }
+      }
+    },
+    "set_position_and_tilt": {
+      "name": "Positie en lamellen instellen",
+      "description": "Zet een Loxone-jaloezie in één opdracht op een positie en draait de lamellen (manualPosBlind).",
+      "fields": {
+        "position": {
+          "name": "Positie",
+          "description": "Positie, 0 dicht tot 100 open."
+        },
+        "tilt_position": {
+          "name": "Lamelpositie",
+          "description": "Lamellen, 0 dicht tot 100 open (horizontaal)."
+        }
+      }
+    },
+    "set_mood_id": {
+      "name": "Sfeer-id wijzigen",
+      "description": "Geeft een sfeer een ander id; is het nieuwe id bezet, dan wisselen de twee sferen van id. Id's onder 8 horen bij de T5-ingangen. Nog niet getest op een Miniserver.",
+      "fields": {
+        "mood_id": {
+          "name": "Stemming",
+          "description": "Id van de stemming (zie het attribuut \"moods\")."
+        },
+        "new_id": {
+          "name": "Nieuw id",
+          "description": "Het nieuwe id van de sfeer."
+        }
+      }
+    },
+    "set_mood_short_name": {
+      "name": "Korte naam van sfeer instellen",
+      "description": "Stelt de korte naam van een sfeer in. Nog niet getest op een Miniserver.",
+      "fields": {
+        "mood_id": {
+          "name": "Stemming",
+          "description": "Id van de stemming (zie het attribuut \"moods\")."
+        },
+        "name": {
+          "name": "Korte naam",
+          "description": "Nieuwe korte naam."
+        }
+      }
+    },
+    "activate_presence_schedule": {
+      "name": "Aanwezigheidsschema activeren",
+      "description": "Zet een Intelligent Room Controller V2 op zijn schema op basis van aanwezigheid (activatePresenceSchedule). Nog niet getest op een Miniserver."
+    },
+    "ac_start_pause": {
+      "name": "Airco pauzeren",
+      "description": "Pauzeert een Loxone-aircobesturing een tijd (startpause).",
+      "fields": {
+        "duration": {
+          "name": "Duur",
+          "description": "Seconden."
+        }
+      }
+    },
+    "ac_set_override": {
+      "name": "Airco overschrijven",
+      "description": "Laat een Loxone-aircobesturing een tijd met andere instellingen draaien (setoverride). 0 houdt een waarde.",
+      "fields": {
+        "duration": {
+          "name": "Duur",
+          "description": "Seconden."
+        },
+        "mode": {
+          "name": "Modus",
+          "description": "Id van de modus, 0 houdt hem."
+        },
+        "fan_speed": {
+          "name": "Ventilatorsnelheid",
+          "description": "Id van de snelheid, 0 houdt hem."
+        },
+        "airflow": {
+          "name": "Luchtstroom",
+          "description": "Id van de luchtstroom, 0 houdt hem."
+        },
+        "temperature": {
+          "name": "Doeltemperatuur",
+          "description": "0 houdt hem."
+        }
+      }
+    },
+    "ac_rename": {
+      "name": "Airco-instelling hernoemen",
+      "description": "Hernoemt een modus, ventilatorsnelheid of luchtstroom van een Loxone-aircobesturing.",
+      "fields": {
+        "kind": {
+          "name": "Soort",
+          "description": "mode, fan_speed of airflow."
+        },
+        "id": {
+          "name": "Id",
+          "description": "Id van de modus, snelheid of luchtstroom."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Nieuwe naam."
+        }
+      }
+    },
+    "set_favorite_sequence": {
+      "name": "Favoriete kleurenreeks instellen",
+      "description": "Slaat een favoriete kleurenreeks op voor een kleurcircuit of de masterkleur. Nog niet getest op een Miniserver.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Sleutel van een kleurcircuit, bijvoorbeeld AI14, of masterColor voor de hoofdkleur."
+        },
+        "slot": {
+          "name": "Plaats",
+          "description": "Index van de favoriete reeks."
+        },
+        "interval": {
+          "name": "Interval",
+          "description": "Seconden tot de volgende kleur (1-3600)."
+        },
+        "colors": {
+          "name": "Kleuren",
+          "description": "Hoogstens zes kleuren, zoals hsv(313,86,100) of temp(82,4586)."
+        }
+      }
+    },
+    "set_daylight_type": {
+      "name": "Daglichttype instellen",
+      "description": "Direct of indirect daglicht voor een kleurcircuit. Nog niet getest op een Miniserver.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Sleutel van een kleurcircuit, bijvoorbeeld AI14, of masterColor voor de hoofdkleur."
+        },
+        "type": {
+          "name": "Type",
+          "description": "direct of indirect."
+        }
+      }
+    },
+    "set_energy_manager_load": {
+      "name": "Verbruiker van energiemanager instellen",
+      "description": "Schakelt een verbruiker van een Loxone-energiemanager tot middernacht in of uit, of zet hem terug op automatisch.",
+      "fields": {
+        "load": {
+          "name": "Verbruiker",
+          "description": "Naam, uuid of id van de verbruiker (zie het attribuut \"loads\")."
+        },
+        "action": {
+          "name": "Actie",
+          "description": "activate, deactivate of automatic."
+        }
+      }
+    },
+    "set_energy_manager_load_order": {
+      "name": "Volgorde van verbruikers instellen",
+      "description": "Stelt de prioriteit van alle verbruikers van een Loxone-energiemanager in, hoogste eerst.",
+      "fields": {
+        "loads": {
+          "name": "Verbruikers",
+          "description": "Elke verbruiker één keer (naam, uuid of id), hoogste prioriteit eerst."
         }
       }
     }

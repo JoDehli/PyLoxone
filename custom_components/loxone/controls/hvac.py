@@ -104,5 +104,6 @@ CONTROLS = (
     ControlDef(types=("IRoomControllerV2",), platform=Platform.SENSOR, factory=_irc_v2_sensors),
     ControlDef(types=("IRoomControllerV2",), platform=Platform.SWITCH, factory=_irc_v2_override),
     ControlDef(types=("IRoomController",), platform=Platform.CLIMATE, factory=_irc_v1),
-    ControlDef(types=("AcControl",), platform=Platform.CLIMATE, factory=_ac_control),
+    # The documentation writes ACControl; Miniservers may send AcControl.
+    ControlDef(types=("AcControl", "ACControl"), platform=Platform.CLIMATE, factory=_ac_control),
 )

@@ -11,19 +11,30 @@ Commands used: ``manage``, ``setMinSoc/{value}``, ``setMaxSpwr/{value}``
 (numbers, only when the parameter is not locked; a locked parameter is a
 sensor). The loads are only known from the ``loads`` state, not from the
 structure, so they are one sensor (number of active loads) with the loads
-as an attribute; the per-load commands (``{uuid}/activate``, ...) are not
-exposed.
+as an attribute. Actions on that sensor: ``loxone.set_energy_manager_load``
+(``{uuid}/activate`` and ``{uuid}/deactivate``: until midnight;
+``{uuid}/automatic``) and ``loxone.set_energy_manager_load_order``
+(``order/{uuid},{uuid},...``, highest priority first; every load once). A
+load is given by its name, uuid or id. Not used: the expert-mode editing
+(``{uuid}/edit/...``) and ``getStorageSettingDescriptions`` (requests).
 """
 
 from __future__ import annotations
 
 from typing import Any
 
+import voluptuous as vol
 from homeassistant.components.number import NumberDeviceClass, NumberMode
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
-from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfPower
+from homeassistant.const import PERCENTAGE, EntityCategory, Platform, UnitOfPower
+from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import config_validation as cv
 
-from .spec import ButtonSpec, NumberSpec, SensorSpec, json_value, spec_controls
+from .base import SetupContext
+from .spec import (ButtonSpec, NumberSpec, SensorSpec, SpecSensor, build_spec_entities, json_value,
+                   spec_controls)
+
+LOAD_ACTIONS = ("activate", "deactivate", "automatic")
 
 
 def _detail(name: str, default: bool):
@@ -44,6 +55,54 @@ def _power(key: str, state: str, name: str, **kw) -> SensorSpec:
                       unit=UnitOfPower.KILO_WATT, state_class=SensorStateClass.MEASUREMENT, **kw)
 
 
+LOADS = SensorSpec(key="loads", state="loads", name="Active loads", state_class=SensorStateClass.MEASUREMENT,
+                   value=lambda v: sum(1 for load in _loads(v) if load.get("active")),
+                   attributes=lambda v, c: {"loads": _loads(v)}, icon="mdi:format-list-checks")
+
+
+class LoadsSensor(SpecSensor):
+    """The active loads; the per-load actions."""
+
+    def _load_uuid(self, load: str) -> str:
+        wanted = str(load).strip()
+        for item in _loads(self._raw):
+            if wanted in (str(item.get("uuid")), str(item.get("name")), str(item.get("id"))):
+                if item.get("uuid"):
+                    return str(item["uuid"])
+        raise ServiceValidationError(f"{self.entity_id} has no load {load!r}")
+
+    def set_load(self, load: str, action: str) -> None:
+        self.send(f"{self._load_uuid(load)}/{action}")
+
+    def set_load_order(self, loads: list[str]) -> None:
+        uuids = [self._load_uuid(load) for load in loads]
+        known = {str(item["uuid"]) for item in _loads(self._raw) if item.get("uuid")}
+        if len(set(uuids)) != len(uuids) or set(uuids) != known:
+            raise ServiceValidationError("Give every load exactly once, highest priority first")
+        self.send("order/" + ",".join(uuids))
+
+
+ACTIONS = {
+    "set_energy_manager_load": (
+        {vol.Required("load"): cv.string, vol.Required("action"): vol.In(list(LOAD_ACTIONS))},
+        "set_load",
+    ),
+    "set_energy_manager_load_order": ({vol.Required("loads"): vol.All(cv.ensure_list, [cv.string])},
+                                      "set_load_order"),
+}
+
+
+async def async_handle_action(entity: Any, call, method: str, fields: list[str]) -> None:
+    """Registered for the whole sensor platform: other sensors get a clear error."""
+    if not isinstance(entity, LoadsSensor):
+        raise ServiceValidationError(f"{entity.entity_id} is not the Active loads sensor of a Loxone energy manager")
+    getattr(entity, method)(**{name: call.data[name] for name in fields if name in call.data})
+
+
+def _loads_sensor(control: dict, ctx: SetupContext) -> list:
+    return build_spec_entities(control, (LOADS,), LoadsSensor)
+
+
 MIN_SOC_LOCKED = _detail("MinSocLocked", False)
 MAX_SPWR_LOCKED = _detail("MaxSpwrLocked", False)
 
@@ -60,10 +119,8 @@ CONTROLS = spec_controls(
                    category=EntityCategory.DIAGNOSTIC, when=MIN_SOC_LOCKED),
         _power("max-storage-power", "MaxSpwr", "Maximum storage power", category=EntityCategory.DIAGNOSTIC,
                when=MAX_SPWR_LOCKED),
-        SensorSpec(key="loads", state="loads", name="Active loads", state_class=SensorStateClass.MEASUREMENT,
-                   value=lambda v: sum(1 for load in _loads(v) if load.get("active")),
-                   attributes=lambda v, c: {"loads": _loads(v)}, icon="mdi:format-list-checks"),
     ),
+    extra={Platform.SENSOR: _loads_sensor},
     numbers=(
         NumberSpec(key="min-soc", state="MinSoc", name="Minimum state of charge", command="setMinSoc/{value}",
                    min=0, max=100, step=1, unit=PERCENTAGE, mode=NumberMode.BOX, category=EntityCategory.CONFIG,

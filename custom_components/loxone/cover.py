@@ -112,6 +112,17 @@ async def async_setup_entry(
         _async_step_cover,
     )
 
+    # Blinds with slats: position and slats in one command (manualPosBlind).
+    platform.async_register_entity_service(
+        "set_position_and_tilt",
+        {
+            vol.Required("position"): vol.All(vol.Coerce(float), vol.Range(min=0, max=100)),
+            vol.Required("tilt_position"): vol.All(vol.Coerce(float), vol.Range(min=0, max=100)),
+        },
+        "set_position_and_tilt",
+        [CoverEntityFeature.SET_TILT_POSITION],
+    )
+
     # Only Window entities advertise SUPPORT_SLIGHTLY_OPEN, so the service
     # rejects Gates and Jalousies instead of failing on a missing method.
     platform.async_register_entity_service(
@@ -760,6 +771,12 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
         self.hass.bus.fire(
             SENDDOMAIN, dict(uuid=self.uuidAction, value=f"manualLamelle/{position}")
         )
+
+    def set_position_and_tilt(self, position: float, tilt_position: float) -> None:
+        """``manualPosBlind/{position}/{slats}``: both at once (Home Assistant 100 = open / horizontal)."""
+        pos = round(map_range(position, 0, 100, 100, 0), 1)
+        slats = round(map_range(tilt_position, 0, 100, 100, 0), 1)
+        self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=f"manualPosBlind/{pos:g}/{slats:g}"))
 
     def set_cover_tilt_position(self, **kwargs):
         """Move the cover tilt to a specific position."""

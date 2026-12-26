@@ -1,5 +1,11 @@
 """Alarm panels (Alarm) and audio zones (AudioZoneV2).
 
+An Alarm also gets, on its device: sensors Next alarm level (``nextLevel``:
+silent ... remote), Next level at (``nextLevelAt``, unix time), Next level
+delay total (``nextLevelDelayTotal`` s) and Alarm started (``startTime``),
+and the switch Motion detection (``disabledMove`` off = on; ``dismv/1``
+enables, ``dismv/0`` disables the motion sensors).
+
 An AudioZoneV2 also gets, on the zone's device: buttons for play, pause,
 next, previous and volume up/down and a number "Volume" (not with external
 volume pulses), the same as the media player's controls; sensors of the
@@ -21,11 +27,13 @@ from typing import Any
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.components.number import NumberMode
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
-from homeassistant.const import PERCENTAGE, EntityCategory, Platform
+from homeassistant.const import PERCENTAGE, EntityCategory, Platform, UnitOfTime
+from homeassistant.util import dt as dt_util
 
 from .base import ControlDef, ControlEntity, SetupContext
+from .smoke_alarm import NEXT_LEVELS, alarm_time
 from .spec import (BinarySpec, ButtonSpec, NumberSpec, SensorSpec, SwitchSpec, flag,
-                   integer, online, mapped, spec_controls)
+                   integer, loxone_time, number, online, mapped, spec_controls, text, unix_time)
 
 
 def _alarm(control: dict, ctx: SetupContext) -> list:
@@ -118,6 +126,25 @@ def _zone_details(control: dict, ctx: SetupContext) -> list:
     return entities
 
 
+def presence_time(value: Any) -> str | None:
+    """``presenceFrom`` / ``presenceTo``: the spec only says "time".
+
+    A text is shown as it is; a number below a day as the time of day
+    (seconds after midnight, HH:MM), a larger one as a Loxone time (seconds
+    since 2009, local ISO time). 0 and less: no value.
+    """
+    if isinstance(value, str) and number(value) is None:
+        return text(value.strip()) or None
+    seconds = number(value)
+    if seconds is None or seconds < 0:
+        return None
+    if seconds < 86400:
+        minutes = int(seconds) // 60
+        return f"{minutes // 60:02d}:{minutes % 60:02d}"
+    moment = loxone_time(seconds)
+    return dt_util.as_local(moment).isoformat(timespec="minutes") if moment else None
+
+
 AUDIO_ZONE_V2_SENSORS = (
     SensorSpec(key="play_state", state="playState", name="Play state", device_class=SensorDeviceClass.ENUM,
                options=list(PLAY_STATES.values()), value=mapped(PLAY_STATES), icon="mdi:play-pause"),
@@ -133,6 +160,10 @@ AUDIO_ZONE_V2_SENSORS = (
     _event_volume("buzzer_volume", "buzzerVolume", "Buzzer volume"),
     _event_volume("tts_volume", "ttsVolume", "TTS volume"),
     _event_volume("max_volume", "maxVolume", "Maximum volume"),
+    SensorSpec(key="presence_from", state="presenceFrom", name="Presence simulation from", value=presence_time,
+               attributes=lambda v, c: {"raw": v}, icon="mdi:clock-start", **_DIAG),
+    SensorSpec(key="presence_to", state="presenceTo", name="Presence simulation to", value=presence_time,
+               attributes=lambda v, c: {"raw": v}, icon="mdi:clock-end", **_DIAG),
 )
 
 AUDIO_ZONE_V2_BINARY_SENSORS = (
@@ -176,7 +207,23 @@ AUDIO_ZONE_V2_BUTTONS = (
                when=_presence_used, **_CONFIG),
 )
 
-CONTROLS = (
+ALARM_SENSORS = (
+    SensorSpec(key="next-level", state="nextLevel", name="Next alarm level", device_class=SensorDeviceClass.ENUM,
+               options=tuple(NEXT_LEVELS.values()), value=mapped(NEXT_LEVELS), icon="mdi:stairs-up"),
+    SensorSpec(key="next-level-at", state="nextLevelAt", name="Next level at", device_class=SensorDeviceClass.TIMESTAMP,
+               value=unix_time),
+    SensorSpec(key="next-level-delay-total", state="nextLevelDelayTotal", name="Next level delay total",
+               device_class=SensorDeviceClass.DURATION, unit=UnitOfTime.SECONDS, **_DIAG),
+    SensorSpec(key="start-time", state="startTime", name="Alarm started", device_class=SensorDeviceClass.TIMESTAMP,
+               value=alarm_time),
+)
+ALARM_SWITCHES = (
+    SwitchSpec(key="motion", state="disabledMove", name="Motion detection", on="dismv/1", off="dismv/0",
+               is_on=lambda v: None if flag(v) is None else not flag(v), icon="mdi:motion-sensor",
+               category=EntityCategory.CONFIG),
+)
+
+CONTROLS = spec_controls(("Alarm",), sensors=ALARM_SENSORS, switches=ALARM_SWITCHES) + (
     ControlDef(types=("Alarm",), platform=Platform.ALARM_CONTROL_PANEL, factory=_alarm),
     ControlDef(types=("AudioZoneV2",), platform=Platform.MEDIA_PLAYER, factory=_audio_zone),
 ) + spec_controls(

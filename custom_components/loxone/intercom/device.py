@@ -10,7 +10,8 @@ from ..helpers import get_cat_name_from_cat_uuid, get_room_name_from_room_uuid
 
 # States the Intercom entities read. ``version`` and ``jLocked`` are not in
 # the structure file documentation; they were observed on a real device.
-STATE_KEYS = frozenset({"address", "deviceState", "version", "bell", "muted", "answers", "jLocked"})
+STATE_KEYS = frozenset({"address", "deviceState", "version", "bell", "muted", "answers", "jLocked",
+                        "videoSettingsIntern", "videoSettingsExtern", "bellPreviewMode"})
 
 
 def miniserver_identifier(coordinator, entry):

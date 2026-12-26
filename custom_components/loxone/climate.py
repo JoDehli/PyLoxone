@@ -184,6 +184,45 @@ async def async_setup_entry(
             schema,
             partial(async_handle_action, method=method, fields=[str(key) for key in schema]),
         )
+    for name, (schema, method) in AC_ACTIONS.items():
+        platform.async_register_entity_service(
+            name,
+            schema,
+            partial(_async_handle_ac_action, method=method, fields=[str(key) for key in schema]),
+        )
+
+
+# AC control actions: name -> (schema, method of LoxoneAcControl).
+AC_RENAME_COMMANDS = {"mode": "setmodename", "fan_speed": "setfanspeedname", "airflow": "setairflowname"}
+_AC_ID = vol.All(vol.Coerce(int), vol.Range(min=0))
+_AC_DURATION = vol.All(vol.Coerce(int), vol.Range(min=1))
+AC_ACTIONS: dict[str, tuple[dict, str]] = {
+    "ac_start_pause": ({vol.Required("duration"): _AC_DURATION}, "start_pause"),
+    "ac_set_override": (
+        {
+            vol.Required("duration"): _AC_DURATION,
+            vol.Optional("mode", default=0): _AC_ID,
+            vol.Optional("fan_speed", default=0): _AC_ID,
+            vol.Optional("airflow", default=0): _AC_ID,
+            vol.Optional("temperature", default=0): vol.Coerce(float),
+        },
+        "set_override",
+    ),
+    "ac_rename": (
+        {
+            vol.Required("kind"): vol.In(list(AC_RENAME_COMMANDS)),
+            vol.Required("id"): _AC_ID,
+            vol.Required("name"): vol.All(str, vol.Length(min=1, max=64), vol.Match(r"^[^/\x00-\x1f]+$")),
+        },
+        "rename",
+    ),
+}
+
+
+async def _async_handle_ac_action(entity, call, method: str, fields: list[str]) -> None:
+    if not isinstance(entity, LoxoneAcControl):
+        raise ServiceValidationError(f"{entity.entity_id} is not a Loxone AC control")
+    getattr(entity, method)(**{name: call.data[name] for name in fields if name in call.data})
 
 
 ATTR_TEMPERATURE = "temperature"
@@ -215,6 +254,9 @@ async def _async_set_temporary_temperature(entity, call: ServiceCall) -> None:
         call.data[ATTR_TEMPERATURE], call.data.get(ATTR_DURATION)
     )
 
+
+# IRoomController v1 ``manualMode``: what overrides the schedule.
+IRC_MANUAL_MODES = {0: "off", 1: "comfort", 2: "economy", 3: "timer", 4: "presence"}
 
 # IRoomController (legacy, V1) per the structure file spec. "mode" state and
 # command: 0 = automatic (by heating/cooling period), 1/2 = automatic,
@@ -324,6 +366,12 @@ class LoxoneRoomController(LoxoneEntity, ClimateEntity, ABC):
             "open_window": self.get_state_value("openWindow"),
             "curr_heat_temp_ix": self.get_state_value("currHeatTempIx"),
             "curr_cool_temp_ix": self.get_state_value("currCoolTempIx"),
+            # The other v1 states of the spec, as they come.
+            "override_total": self.get_state_value("overrideTotal"),
+            "manual_mode": IRC_MANUAL_MODES.get(_irc_int(self.get_state_value("manualMode"))),
+            "error": self.get_state_value("error"),
+            "outputs_stopped": self.get_state_value("stop"),
+            "temperatures": self.get_state_value("temperatures"),
         }
 
     @property
@@ -1157,6 +1205,22 @@ class LoxoneAcControl(LoxoneEntity, ClimateEntity, ABC):
     @property
     def target_temperature(self):
         return self.native_target_temperature
+
+    def _send_ac(self, command: str) -> None:
+        self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=command))
+
+    def start_pause(self, duration: int) -> None:
+        """``startpause/{seconds}``."""
+        self._send_ac(f"startpause/{duration}")
+
+    def set_override(self, duration: int, mode: int = 0, fan_speed: int = 0, airflow: int = 0,
+                     temperature: float = 0) -> None:
+        """``setoverride/{s}/{mode}/{fanspeed}/{airflow}/{target}`` (15.1); 0 keeps a value."""
+        self._send_ac(f"setoverride/{duration}/{mode}/{fan_speed}/{airflow}/{temperature:g}")
+
+    def rename(self, kind: str, id: int, name: str) -> None:  # noqa: A002
+        """``setmodename`` / ``setfanspeedname`` / ``setairflowname``: ``/{id}/{name}``."""
+        self._send_ac(f"{AC_RENAME_COMMANDS[kind]}/{id}/{name.strip()}")
 
     def set_temperature(self, **kwargs):
         """Set new target temperature"""
