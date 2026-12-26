@@ -79,3 +79,29 @@ def test_play_media_commands():
         audio_zone_play_media_command("favorite", "Jazz")
     with pytest.raises(ServiceValidationError):
         audio_zone_play_media_command("music", "media-source://radio")
+
+
+def test_disabled_features():
+    zone, _ = _zone(disableFeature=0b10011)
+    assert zone.extra_state_attributes["disabled_features"] == ["spotify", "airplay", "equalizer"]
+    assert "disabled_features" not in _zone()[0].extra_state_attributes
+
+
+async def test_controls_on_the_device():
+    from homeassistant.const import Platform
+
+    from tests.spec_helpers import build, make_control, push
+
+    control = make_control("AudioZoneV2", UUID, ["playState", "volume"], name="Kitchen")
+    buttons = build(Platform.BUTTON, control)
+    for button in buttons:
+        await button.async_press()
+    assert buttons.sent == ["play", "pause", "next", "prev", "volUp", "volDown"]
+    numbers = build(Platform.NUMBER, control)
+    (volume,) = numbers
+    await push([volume], volume=35)
+    assert volume.native_value == 35
+    await volume.async_set_native_value(50)
+    assert numbers.sent == ["volume/50"]
+    pulses = make_control("AudioZoneV2", UUID, ["volume"], details={"volumeModes": 4}, name="Kitchen")
+    assert build(Platform.NUMBER, pulses) == []

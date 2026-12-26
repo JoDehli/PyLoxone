@@ -22,12 +22,14 @@ def test_sub_entities():
     assert names(Platform.BINARY_SENSOR, _zone()) == {"Parlour Power", "Parlour Locked", "Parlour Audioserver online",
                                                       "Parlour Client online"}
     assert names(Platform.SWITCH, _zone()) == {"Parlour Bluetooth"}
-    assert names(Platform.BUTTON, _zone()) == {"Parlour Reset Bluetooth pairings"}
+    transport = {"Parlour Play", "Parlour Pause", "Parlour Next", "Parlour Previous", "Parlour Volume up",
+                 "Parlour Volume down"}
+    assert names(Platform.BUTTON, _zone()) == {"Parlour Reset Bluetooth pairings", *transport}
     assert names(Platform.BUTTON, _zone(presence=7)) == {
-        "Parlour Reset Bluetooth pairings", "Parlour Presence on", "Parlour Presence off"}
+        "Parlour Reset Bluetooth pairings", "Parlour Presence on", "Parlour Presence off", *transport}
     # Before 15.0 there is no Bluetooth state.
     old = _zone([s for s in STATES if s != "bluetooth"])
-    assert names(Platform.SWITCH, old) == set() and names(Platform.BUTTON, old) == set()
+    assert names(Platform.SWITCH, old) == set() and names(Platform.BUTTON, old) == transport
     # The media player is still there.
     assert names(Platform.MEDIA_PLAYER, _zone()) == {"Parlour"}
 
@@ -53,4 +55,5 @@ async def test_values_and_commands():
     for button in buttons:
         await button.async_press()
     assert switches.sent == ["bluetooth/1"]
-    assert sorted(buttons.sent) == ["presence/off", "presence/on", "resetbluetoothpairings"]
+    assert sorted(buttons.sent) == sorted(["presence/off", "presence/on", "resetbluetoothpairings", "play", "pause",
+                                           "next", "prev", "volUp", "volDown"])

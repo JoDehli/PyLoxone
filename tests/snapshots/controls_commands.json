@@ -634,6 +634,162 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Next",
+      "icon": "mdi:skip-next",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "entity_id": "button.parlour_parlour_audio_zone_next",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_parlour_audio_zone_next",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "next",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Pause",
+      "icon": "mdi:pause",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "entity_id": "button.parlour_parlour_audio_zone_pause",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_parlour_audio_zone_pause",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "pause",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Play",
+      "icon": "mdi:play",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "entity_id": "button.parlour_parlour_audio_zone_play",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_parlour_audio_zone_play",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "play",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Previous",
+      "icon": "mdi:skip-previous",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "entity_id": "button.parlour_parlour_audio_zone_previous",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_parlour_audio_zone_previous",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "prev",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Volume down",
+      "icon": "mdi:volume-minus",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "entity_id": "button.parlour_parlour_audio_zone_volume_down",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_parlour_audio_zone_volume_down",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "volDown",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Volume up",
+      "icon": "mdi:volume-plus",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "entity_id": "button.parlour_parlour_audio_zone_volume_up",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_parlour_audio_zone_volume_up",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "volUp",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
       "category": "Doors",
       "device_type": "Jalousie",
       "friendly_name": "Terrace Jalousie Full down",
@@ -2290,6 +2446,55 @@
       [
         "63746c3a-016a-9696-ffff-8746e6573732000106",
         "100.0",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Volume",
+      "icon": "mdi:volume-high",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "volume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "entity_id": "number.parlour_parlour_audio_zone_volume",
+    "state": "unknown"
+  },
+  {
+    "data": {
+      "value": 0
+    },
+    "entity_id": "number.parlour_parlour_audio_zone_volume",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "volume/0",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 100
+    },
+    "entity_id": "number.parlour_parlour_audio_zone_volume",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "volume/100",
         null
       ]
     ],

@@ -1,7 +1,9 @@
 """Alarm panels (Alarm) and audio zones (AudioZoneV2).
 
-An AudioZoneV2 also gets, on the zone's device: the Audioserver and client
-state and the event volumes (sensors; no 17.3 command sets them), the
+An AudioZoneV2 also gets, on the zone's device: buttons for play, pause,
+next, previous and volume up/down and a number "Volume" (not with external
+volume pulses), the same as the media player's controls; the Audioserver
+and client state and the event volumes (sensors; no 17.3 command sets them), the
 client power and the reset input (binary sensors), Bluetooth (switch,
 ``bluetooth/{1|0}``), and buttons for ``resetbluetoothpairings`` and
 ``presence/{on,off}`` (the latter when the block uses presence).
@@ -13,11 +15,12 @@ factories import them lazily.
 from __future__ import annotations
 
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
+from homeassistant.components.number import NumberMode
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import PERCENTAGE, EntityCategory, Platform
 
 from .base import ControlDef, SetupContext
-from .spec import (BinarySpec, ButtonSpec, SensorSpec, SwitchSpec, flag,
+from .spec import (BinarySpec, ButtonSpec, NumberSpec, SensorSpec, SwitchSpec, flag,
                    integer, online, mapped, spec_controls)
 
 
@@ -77,7 +80,25 @@ AUDIO_ZONE_V2_SWITCHES = (
                icon="mdi:bluetooth", **_CONFIG),
 )
 
+def _absolute_volume(control: dict) -> bool:
+    """Not with external up/down volume pulses (details.volumeModes bit 2)."""
+    return not (integer((control.get("details") or {}).get("volumeModes")) or 0) & 0x04
+
+
+# The transport and volume of the media player, also as buttons and a number
+# on the zone's device (Home Assistant shows a media player there as a state).
+AUDIO_ZONE_V2_NUMBERS = (
+    NumberSpec(key="volume", state="volume", name="Volume", command="volume/{value}", min=0, max=100, step=1,
+               unit=PERCENTAGE, mode=NumberMode.SLIDER, when=_absolute_volume, icon="mdi:volume-high"),
+)
+
 AUDIO_ZONE_V2_BUTTONS = (
+    ButtonSpec(key="play", name="Play", command="play", icon="mdi:play"),
+    ButtonSpec(key="pause", name="Pause", command="pause", icon="mdi:pause"),
+    ButtonSpec(key="next", name="Next", command="next", icon="mdi:skip-next"),
+    ButtonSpec(key="previous", name="Previous", command="prev", icon="mdi:skip-previous"),
+    ButtonSpec(key="volume_up", name="Volume up", command="volUp", icon="mdi:volume-plus"),
+    ButtonSpec(key="volume_down", name="Volume down", command="volDown", icon="mdi:volume-minus"),
     ButtonSpec(key="reset_bluetooth", name="Reset Bluetooth pairings", command="resetbluetoothpairings",
                state="bluetooth", icon="mdi:bluetooth-off", enabled=False, **_CONFIG),
     # presence/{on,off} has no state: two buttons, when the block uses presence.
@@ -96,4 +117,5 @@ CONTROLS = (
     binary_sensors=AUDIO_ZONE_V2_BINARY_SENSORS,
     switches=AUDIO_ZONE_V2_SWITCHES,
     buttons=AUDIO_ZONE_V2_BUTTONS,
+    numbers=AUDIO_ZONE_V2_NUMBERS,
 )

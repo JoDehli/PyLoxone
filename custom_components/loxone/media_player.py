@@ -154,6 +154,7 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
                     ("group_members", [g.get("uuid") for g in group if isinstance(g, dict)]
                      if isinstance(group, list) else None),
                     ("valid_outputs", details.get("validOutputs")),
+                    ("disabled_features", disabled_features(details.get("disableFeature"))),
                 )
                 if value is not None
             }
@@ -264,6 +265,17 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
     async def async_play_media(self, media_type: str, media_id: str, **kwargs) -> None:
         """A zone favourite (``favorite``) or a spoken text (``tts``)."""
         self._send(audio_zone_play_media_command(media_type, media_id, kwargs.get("announce")))
+
+
+# details.disableFeature: the features switched off in Loxone Config (no command switches them).
+DISABLED_FEATURES = {0: "spotify", 1: "airplay", 2: "bluetooth", 3: "wlan", 4: "equalizer"}
+
+
+def disabled_features(mask) -> list[str] | None:
+    """The names of the bits of ``details.disableFeature``, or None without it."""
+    if isinstance(mask, bool) or not isinstance(mask, (int, float)):
+        return None
+    return [name for bit, name in DISABLED_FEATURES.items() if int(mask) & (1 << bit)]
 
 
 def audio_zone_play_media_command(media_type: str, media_id: str, announce: bool | None = None) -> str:
