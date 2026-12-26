@@ -169,7 +169,7 @@ async def test_irc_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
         "shadingOut": 0.0,
         "fan": 1.0,
         "ventMode": 2.0,
-        "airDeviceState": 0.0,
+        "airDeviceState": 255.0,
         "useOutdoor": 0.0,
         "active": 1.0,
     }
@@ -202,7 +202,7 @@ async def test_irc_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
     assert attrs["shading_output"] == 0
     assert attrs["fan"] == 1
     assert attrs["vent_mode"] == 2
-    assert attrs["air_device_state"] == 0
+    assert attrs["air_device_state"] == 255
     assert attrs["use_outdoor"] == 0
     assert attrs["active"] == 1
     assert attrs["override_entries"] == [
