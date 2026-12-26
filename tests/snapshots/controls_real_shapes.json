@@ -6108,6 +6108,68 @@
   },
   {
     "attributes": {
+      "category": "Category 1",
+      "device_type": "Dimmer",
+      "friendly_name": "LightControllerV2 1 Master brightness Position",
+      "icon": "mdi:brightness-percent",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "1f000048-0000-4000-ffff000000000048",
+      "platform": "loxone",
+      "room": "Room 3",
+      "state_key": "position",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000048-0000-4000-ffff000000000048/masterValue"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightControllerV2",
+      "model_id": null,
+      "name": "LightControllerV2 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000046-0000-4000-ffff000000000046",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000048-0000-4000-ffff000000000048",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_3_lightcontrollerv2_1_master_brightness_position",
+    "original_name": "LightControllerV2 1 Master brightness Position",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:brightness-percent",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000048-0000-4000-ffff000000000048/masterValue-position"
+  },
+  {
+    "attributes": {
       "category": "Category 5",
       "device_class": "duration",
       "device_type": "PresenceDetector",
@@ -9635,6 +9697,215 @@
     },
     "state": "unknown",
     "unique_id": "1f000048-0000-4000-ffff000000000048/AI2-step"
+  },
+  {
+    "attributes": {
+      "category": "Category 1",
+      "device_type": "Dimmer",
+      "friendly_name": "LightControllerV2 1 Master brightness Maximum position",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "1f000048-0000-4000-ffff000000000048",
+      "platform": "loxone",
+      "room": "Room 3",
+      "state_key": "max",
+      "unit_of_measurement": "%",
+      "uuid": "1f000048-0000-4000-ffff000000000048/masterValue"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightControllerV2",
+      "model_id": null,
+      "name": "LightControllerV2 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000046-0000-4000-ffff000000000046",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000048-0000-4000-ffff000000000048",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_lightcontrollerv2_1_master_brightness_maximum_position",
+    "original_name": "LightControllerV2 1 Master brightness Maximum position",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000048-0000-4000-ffff000000000048/masterValue-max"
+  },
+  {
+    "attributes": {
+      "category": "Category 1",
+      "device_type": "Dimmer",
+      "friendly_name": "LightControllerV2 1 Master brightness Minimum position",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "1f000048-0000-4000-ffff000000000048",
+      "platform": "loxone",
+      "room": "Room 3",
+      "state_key": "min",
+      "unit_of_measurement": "%",
+      "uuid": "1f000048-0000-4000-ffff000000000048/masterValue"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightControllerV2",
+      "model_id": null,
+      "name": "LightControllerV2 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000046-0000-4000-ffff000000000046",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000048-0000-4000-ffff000000000048",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_lightcontrollerv2_1_master_brightness_minimum_position",
+    "original_name": "LightControllerV2 1 Master brightness Minimum position",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000048-0000-4000-ffff000000000048/masterValue-min"
+  },
+  {
+    "attributes": {
+      "category": "Category 1",
+      "device_type": "Dimmer",
+      "friendly_name": "LightControllerV2 1 Master brightness Position",
+      "icon": "mdi:brightness-percent",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "1f000048-0000-4000-ffff000000000048",
+      "platform": "loxone",
+      "room": "Room 3",
+      "state_key": "position",
+      "unit_of_measurement": "%",
+      "uuid": "1f000048-0000-4000-ffff000000000048/masterValue"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightControllerV2",
+      "model_id": null,
+      "name": "LightControllerV2 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000046-0000-4000-ffff000000000046",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000048-0000-4000-ffff000000000048",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_lightcontrollerv2_1_master_brightness_position",
+    "original_name": "LightControllerV2 1 Master brightness Position",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:brightness-percent",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000048-0000-4000-ffff000000000048/masterValue-position-state"
+  },
+  {
+    "attributes": {
+      "category": "Category 1",
+      "device_type": "Dimmer",
+      "friendly_name": "LightControllerV2 1 Master brightness Step",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "1f000048-0000-4000-ffff000000000048",
+      "platform": "loxone",
+      "room": "Room 3",
+      "state_key": "step",
+      "unit_of_measurement": "%",
+      "uuid": "1f000048-0000-4000-ffff000000000048/masterValue"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightControllerV2",
+      "model_id": null,
+      "name": "LightControllerV2 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000046-0000-4000-ffff000000000046",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000048-0000-4000-ffff000000000048",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_lightcontrollerv2_1_master_brightness_step",
+    "original_name": "LightControllerV2 1 Master brightness Step",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000048-0000-4000-ffff000000000048/masterValue-step"
   },
   {
     "attributes": {
