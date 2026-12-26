@@ -2378,6 +2378,57 @@
   },
   {
     "attributes": {
+      "category": "Category 9",
+      "device_type": "IntercomV2",
+      "friendly_name": "IntercomV2 1 Locked",
+      "icon": "mdi:lock",
+      "locked_by": null,
+      "platform": "loxone",
+      "reason": null,
+      "room": "Room 5",
+      "uuid": "1f0000e6-0000-4000-ffff0000000000e6"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.room_5_intercomv2_1_locked",
+    "original_name": "Locked",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:lock",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-locked"
+  },
+  {
+    "attributes": {
       "device_class": "connectivity",
       "friendly_name": "IntercomV2 1 Online"
     },
@@ -16053,6 +16104,104 @@
   {
     "attributes": {
       "category": "Category 9",
+      "device_type": "IntercomV2",
+      "friendly_name": "IntercomV2 1 IP address",
+      "icon": "mdi:ip-network",
+      "platform": "loxone",
+      "room": "Room 5",
+      "uuid": "1f0000e6-0000-4000-ffff0000000000e6"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_5_intercomv2_1_ip_address",
+    "original_name": "IP address",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:ip-network",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-address"
+  },
+  {
+    "attributes": {
+      "category": "Category 9",
+      "device_type": "IntercomV2",
+      "friendly_name": "IntercomV2 1 Device name",
+      "icon": "mdi:tag",
+      "platform": "loxone",
+      "room": "Room 5",
+      "uuid": "1f0000e6-0000-4000-ffff0000000000e6"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_5_intercomv2_1_device_name",
+    "original_name": "Device name",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:tag",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "IntercomV2 1",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-device_name"
+  },
+  {
+    "attributes": {
+      "category": "Category 9",
       "device_class": "enum",
       "device_type": "IntercomV2",
       "friendly_name": "IntercomV2 1 Device status",
@@ -16113,6 +16262,147 @@
     "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-device_state"
   },
   {
+    "attributes": {
+      "category": "Category 9",
+      "device_class": "enum",
+      "device_type": "IntercomV2",
+      "friendly_name": "IntercomV2 1 Device type",
+      "icon": "mdi:doorbell-video",
+      "options": [
+        "custom",
+        "intercom"
+      ],
+      "platform": "loxone",
+      "room": "Room 5",
+      "uuid": "1f0000e6-0000-4000-ffff0000000000e6"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_5_intercomv2_1_device_type",
+    "original_name": "Device type",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "custom",
+          "intercom"
+        ]
+      },
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": "enum",
+      "original_icon": "mdi:doorbell-video",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "intercom",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-device_type"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.room_5_intercomv2_1_device_uuid",
+    "original_name": "Device UUID",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:identifier",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-device_uuid"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.room_5_intercomv2_1_external_video_settings",
+    "original_name": "External video settings",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:video-box",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-external-video"
+  },
+  {
     "attributes": {},
     "device": {
       "entry_type": "None",
@@ -16152,6 +16442,96 @@
     },
     "state": null,
     "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-firmware"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.room_5_intercomv2_1_internal_video_settings",
+    "original_name": "Internal video settings",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:video-box",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-internal-video"
+  },
+  {
+    "attributes": {
+      "category": "Category 9",
+      "device_type": "IntercomV2",
+      "friendly_name": "IntercomV2 1 Serial number",
+      "icon": "mdi:barcode",
+      "platform": "loxone",
+      "room": "Room 5",
+      "uuid": "1f0000e6-0000-4000-ffff0000000000e6"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Intercom Gen 2",
+      "model_id": null,
+      "name": "IntercomV2 1",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_5_intercomv2_1_serial_number",
+    "original_name": "Serial number",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:barcode",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "504F94000002",
+    "unique_id": "TEST-SERIAL-0001_1f0000e9-0000-4000-ffff0000000000e9-serial_number"
   },
   {
     "attributes": {
