@@ -99,6 +99,24 @@ The other days need the [operating mode calendar](#operating-mode-calendar), and
 An alarm clock's calendar shows its alarms, titled "<alarm clock>: <alarm name>", from the alarm time for the ring duration (at least a minute). An alarm set to every day rings each day; another rings on the days of its operating modes, chosen as above (an operating mode of the operating mode schedule that one of its alarms uses, else the weekday). A switched off alarm clock has no events.
 
 To keep the events in Home Assistant's own **Local Calendar**, an automation can copy them with `calendar.get_events` and `calendar.create_event`.
+## Audioserver connection
+
+The Miniserver does not tell what an Audio zone (AudioZoneV2) plays: only the Audioserver knows, on its own connection. With the integration option **"Connect to the Audioserver"** (off by default), Home Assistant opens that connection to every Audioserver of the structure file, with the user and the token of the Miniserver connection, and then shows on each zone's media player:
+
+- the title, artist, album, cover, position and duration of what plays, and its source (Spotify, Radio, AirPlay, ...);
+- seek, shuffle and repeat;
+- the zone favourites by name as sources (choosing one plays it, through the Miniserver);
+- a media browser with the favourites and the queue (playing a queue item jumps to it).
+
+Each zone also gets the switch **Loudness** (Audioserver 18.1 or newer; unavailable on older versions).
+
+Why it is off by default:
+
+- **The Audioserver's API is not published by Loxone.** This uses what the community found out (the [Loxone API documentation](https://github.com/mr-manuel/Loxone_api_documentation) and PyLoxone issues #523 and #525, measured on Audioserver 17.2). A firmware update may change it.
+- **The connection is not encrypted** (`ws://`, port 7091 on the local network; the Audioserver has no TLS port). The Miniserver token is sent encrypted, but with a key the Audioserver itself hands out, so someone on your network who can intercept the traffic could pose as the Audioserver. Do not make port 7091 reachable from the internet.
+
+Linking and unlinking zones (grouping) is not offered: no documented command does it.
+
 ## Heating and cooling period
 The binary sensors **Heating period** and **Cooling period** on the Miniserver device are on while today lies in the heating or cooling period set on the Miniserver (Loxone document "Operating Mode Schedule"). The attributes `start` and `end` give the first and the last day as `MM-DD`; a period can span New Year, such as `10-15` to `04-15`. Without a period both attributes are empty and the sensor is off. The periods are read every hour and after a reconnect; any Miniserver user may read them.
 

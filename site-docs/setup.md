@@ -50,6 +50,10 @@ The integration option **"Generate sub-controls for LightControllerV2"** control
 
 The integration option **"Show schedules and alarm clocks as calendars"** (off by default) adds a calendar to every schedule and alarm clock, see [Schedule calendars](advanced.md#schedule-calendars). Every schedule gets its own calendar, so with many schedules the calendar view gets full; the option keeps them out unless you want them.
 
+## Audioserver connection
+
+The integration option **"Connect to the Audioserver"** (off by default) connects Home Assistant to the Loxone Audioserver of your Audio zones (AudioZoneV2), for what they play, seek, shuffle, repeat, favourites by name, the queue and loudness. See [Audioserver connection](advanced.md#audioserver-connection) for what it does and why it is off by default.
+
 ## Room controller: set temperature
 
 These two integration options control what happens when a temperature is set on an `IRoomControllerV2` while it runs in an automatic mode, for example from the thermostat card or by voice ("Alexa, set the kitchen to 22 degrees").

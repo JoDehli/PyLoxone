@@ -35,9 +35,19 @@ def _alarm(control: dict, ctx: SetupContext) -> list:
 
 
 def _audio_zone(control: dict, ctx: SetupContext) -> list:
+    from ..audioserver import audioserver_for
     from ..media_player import LoxoneAudioZoneV2
 
-    return [LoxoneAudioZoneV2(**{**control, "hass": ctx.hass})]
+    server, player = audioserver_for(ctx, control)
+    return [LoxoneAudioZoneV2(**{**control, "hass": ctx.hass, "audioserver": server, "playerid": player})]
+
+
+def _loudness(control: dict, ctx: SetupContext) -> list:
+    from ..audioserver import audioserver_for
+    from .audio_loudness import LoudnessSwitch
+
+    server, player = audioserver_for(ctx, control)
+    return [LoudnessSwitch(control, server, player)] if server is not None else []
 
 
 # AudioZoneV2 (structure file 17.3): the states next to the media player.
@@ -183,7 +193,7 @@ CONTROLS = (
 ) + spec_controls(
     ("AudioZoneV2",),
     sensors=AUDIO_ZONE_V2_SENSORS,
-    extra={Platform.SENSOR: _zone_details},
+    extra={Platform.SENSOR: _zone_details, Platform.SWITCH: _loudness},
     binary_sensors=AUDIO_ZONE_V2_BINARY_SENSORS,
     switches=AUDIO_ZONE_V2_SWITCHES,
     buttons=AUDIO_ZONE_V2_BUTTONS,

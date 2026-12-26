@@ -32,7 +32,7 @@ from homeassistant.setup import async_setup_component
 
 from .const import (ATTR_AREA_CREATE, ATTR_CODE, ATTR_DEVICE,
                     ATTR_UUID, ATTR_VALUE, CONF_IRC_OVERRIDE_HOURS,
-                    CONF_IRC_SETPOINT_MODE, CONF_SCHEDULE_CALENDARS,
+                    CONF_IRC_SETPOINT_MODE, CONF_SCHEDULE_CALENDARS, CONF_AUDIOSERVER, DEFAULT_AUDIOSERVER,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
                     CONF_SCENE_GEN_DELAY, CONF_VERIFY_SSL, DEFAULT,
                     DEFAULT_DELAY_SCENE, DEFAULT_IRC_OVERRIDE_HOURS,
@@ -556,6 +556,7 @@ async def async_set_options(hass, config_entry):
         CONF_SCHEDULE_CALENDARS: options_in.pop(
             CONF_SCHEDULE_CALENDARS, DEFAULT_SCHEDULE_CALENDARS
         ),
+        CONF_AUDIOSERVER: options_in.pop(CONF_AUDIOSERVER, DEFAULT_AUDIOSERVER),
     }
     hass.config_entries.async_update_entry(
         config_entry, data=config_entry.data, options=options

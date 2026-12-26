@@ -8,11 +8,14 @@ from typing import Any
 from urllib.parse import quote
 
 from homeassistant.components.media_player import (
+    BrowseMedia,
+    MediaClass,
     MediaPlayerDeviceClass,
     MediaPlayerEntity,
     MediaPlayerEntityFeature,
     MediaPlayerState,
     MediaType,
+    RepeatMode,
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -21,7 +24,11 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
+from homeassistant.util import dt as dt_util
+
 from . import LoxoneEntity
+from .audioserver import (AUDIO_TYPES, CONNECTION, FAVORITES, STATE, AudioServerError, cover_url, favorites,
+                          queue_items)
 from .const import DEFAULT_AUDIO_ZONE_V2_PLAY_STATE, DOMAIN, SENDDOMAIN
 from homeassistant.const import Platform
 from .controls import SetupContext, build_control_entities
@@ -50,6 +57,11 @@ SUPPORT_LOXONE_AUDIO_ZONE = (
 # play_media media types: a zone favourite (its number) and a text to speak.
 MEDIA_TYPE_FAVORITE = "favorite"
 MEDIA_TYPE_TTS = "tts"
+# With the Audioserver connection: a queue item (its unique id) and the browse folders.
+MEDIA_TYPE_QUEUE = "queue"
+BROWSE_ROOT, BROWSE_FAVORITES, BROWSE_QUEUE = "root", "favorites", "queue_folder"
+# plrepeat of an audio_event <-> Home Assistant.
+REPEAT_MODES = {0: RepeatMode.OFF, 1: RepeatMode.ALL, 3: RepeatMode.ONE}
 # details.volumeModes bit 2: the volume is changed by external up/down pulses.
 EXTERNAL_VOLUME_PULSES = 0x04
 
@@ -130,6 +142,14 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
     ``favorite``, id = its number: ``playZoneFav/{id}``) or speaks a text
     (media type ``tts``, or ``announce`` with a text: ``tts/{text}``).
     ``group_members``: this zone and the zones of ``details.groupObjects``.
+
+    With the Audioserver connection (option ``audioserver``, see
+    audioserver.py) also: what plays (title, artist, album, cover, position,
+    duration, source) from its ``audio_event``, seek
+    (``audio/{player}/position/{s}``), shuffle (``shuffle/1|0``), repeat
+    (``repeat/0|1|3``), the zone favourites by name as sources (playing one
+    is the Miniserver's ``playZoneFav/{slot}``) and a media browser with the
+    favourites and the queue (``queue/play/{id}``).
     """
 
     _attr_media_content_type = MediaType.MUSIC
@@ -147,6 +167,9 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
 
         self.type = "AudioZoneV2"
         self._attr_device_info = get_or_create_device(self.unique_id, self.name, self.type, self.room)
+        self._audioserver = kwargs.get("audioserver")
+        self._player = kwargs.get("playerid")
+        self._favorites: list[dict] = []
         details = getattr(self, "details", None) or {}
         self._group_uuids = group_object_uuids(details)
         self._attr_extra_state_attributes.update(
@@ -193,6 +216,152 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
             if entity_id and entity_id not in members:
                 members.append(entity_id)
         return members
+
+    # Audioserver
+    @property
+    def _audio(self) -> dict:
+        """The zone's last ``audio_event`` while the Audioserver is connected."""
+        server = self._audioserver
+        if server is None or not server.connected or self._player is None:
+            return {}
+        return server.zones.get(self._player) or {}
+
+    async def async_added_to_hass(self):
+        await super().async_added_to_hass()
+        server = self._audioserver
+        if server is not None and self._player is not None:
+            # Told about its zone, and (as every listener) about the connection.
+            self.async_on_remove(server.add_listener(self._player, self._audio_changed))
+            if server.connected:
+                self.hass.async_create_task(self._load_favorites())
+
+    def _audio_changed(self, kind: str) -> None:
+        if kind in (FAVORITES, CONNECTION) and self._audioserver.connected:
+            self.hass.async_create_task(self._load_favorites())
+        if kind in (STATE, CONNECTION, FAVORITES) and self.hass is not None and self.entity_id:
+            self.async_write_ha_state()
+
+    async def _load_favorites(self) -> None:
+        try:
+            self._favorites = favorites(await self._audioserver.request(f"audio/cfg/getroomfavs/{self._player}/0/50"))
+        except AudioServerError as err:
+            _LOGGER.debug("Zone favourites of %s: %s", self.entity_id, err)
+            return
+        if self.entity_id:
+            self.async_write_ha_state()
+
+    async def _audio_send(self, command: str) -> None:
+        try:
+            await self._audioserver.send(f"audio/{self._player}/{command}")
+        except AudioServerError as err:
+            raise ServiceValidationError(str(err)) from err
+
+    @property
+    def media_title(self) -> str | None:
+        audio = self._audio
+        return audio.get("title") or audio.get("station") or None
+
+    @property
+    def media_artist(self) -> str | None:
+        audio = self._audio
+        # A radio station has no artist; it is named in station while title is the song.
+        return audio.get("artist") or (audio.get("station") if audio.get("title") else None) or None
+
+    @property
+    def media_album_name(self) -> str | None:
+        return self._audio.get("album") or None
+
+    @property
+    def media_image_url(self) -> str | None:
+        audio = self._audio
+        return cover_url(self._audioserver.host, audio.get("coverurl")) if audio else None
+
+    @property
+    def media_image_remotely_accessible(self) -> bool:
+        return False
+
+    @property
+    def media_content_id(self) -> str | None:
+        return self._audio.get("audiopath") or None
+
+    @property
+    def media_duration(self) -> float | None:
+        return _seconds(self._audio.get("duration"))
+
+    @property
+    def media_position(self) -> float | None:
+        return _seconds(self._audio.get("time")) if self._audio.get("duration") else None
+
+    @property
+    def media_position_updated_at(self):
+        if self.media_position is None:
+            return None
+        return dt_util.utc_from_timestamp(self._audioserver.updated.get(self._player, 0))
+
+    @property
+    def shuffle(self) -> bool | None:
+        value = self._audio.get("plshuffle")
+        return None if value is None else bool(value)
+
+    @property
+    def repeat(self) -> RepeatMode | None:
+        return REPEAT_MODES.get(self._audio.get("plrepeat"))
+
+    @property
+    def source_list(self) -> list[str] | None:
+        if self._audioserver is None or not self._audioserver.connected:
+            return None
+        return [favorite["name"] for favorite in self._favorites] or None
+
+    @property
+    def source(self) -> str | None:
+        audio = self._audio
+        if not audio:
+            return None
+        for favorite in self._favorites:
+            if favorite["name"] in (audio.get("station"), audio.get("title")):
+                return favorite["name"]
+        return audio.get("sourceName") or AUDIO_TYPES.get(audio.get("audiotype"))
+
+    async def async_media_seek(self, position: float) -> None:
+        await self._audio_send(f"position/{max(0, int(position))}")
+
+    async def async_set_shuffle(self, shuffle: bool) -> None:
+        await self._audio_send(f"shuffle/{1 if shuffle else 0}")
+
+    async def async_set_repeat(self, repeat: RepeatMode) -> None:
+        mode = {value: key for key, value in REPEAT_MODES.items()}[RepeatMode(repeat)]
+        await self._audio_send(f"repeat/{mode}")
+
+    async def async_select_source(self, source: str) -> None:
+        for favorite in self._favorites:
+            if favorite["name"] == source:
+                self._send(f"playZoneFav/{favorite['id']}")
+                return
+        raise ServiceValidationError(f"{source!r} is not a favourite of this zone")
+
+    async def async_browse_media(self, media_content_type=None, media_content_id=None) -> BrowseMedia:
+        if self._audioserver is None or not self._audioserver.connected:
+            raise ServiceValidationError("The Audioserver is not connected")
+        host = self._audioserver.host
+        if media_content_id in (None, "", BROWSE_ROOT):
+            return _folder(BROWSE_ROOT, "Loxone", [_folder(BROWSE_FAVORITES, "Favorites"),
+                                                   _folder(BROWSE_QUEUE, "Queue")])
+        if media_content_id == BROWSE_FAVORITES:
+            await self._load_favorites()
+            children = [_item(MEDIA_TYPE_FAVORITE, str(f["id"]), f["name"], cover_url(host, f["cover"]))
+                        for f in self._favorites]
+            return _folder(BROWSE_FAVORITES, "Favorites", children)
+        if media_content_id == BROWSE_QUEUE:
+            try:
+                items = queue_items(await self._audioserver.request(f"audio/{self._player}/getqueue/0/50"))
+            except AudioServerError as err:
+                raise ServiceValidationError(str(err)) from err
+            children = [_item(MEDIA_TYPE_QUEUE, str(i["id"]),
+                              f"{i['name']} - {i['artist']}" if i["artist"] else i["name"], cover_url(host, i["cover"]))
+                        for i in items]
+            return _folder(BROWSE_QUEUE, "Queue", children)
+        raise ServiceValidationError(f"Unknown folder {media_content_id!r}")
 
     async def event_handler(self, event):
         should_update = False
@@ -249,6 +418,11 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
         if isinstance(modes, int) and not isinstance(modes, bool) and modes & EXTERNAL_VOLUME_PULSES:
             # The volume is set by up/down pulses only.
             features &= ~MediaPlayerEntityFeature.VOLUME_SET
+        if self._audioserver is not None and self._audioserver.connected and self._player is not None:
+            features |= (MediaPlayerEntityFeature.SEEK | MediaPlayerEntityFeature.SHUFFLE_SET
+                         | MediaPlayerEntityFeature.REPEAT_SET | MediaPlayerEntityFeature.BROWSE_MEDIA)
+            if self._favorites:
+                features |= MediaPlayerEntityFeature.SELECT_SOURCE
         return features
 
     # commands
@@ -293,10 +467,34 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
         self._send("volDown")
 
     async def async_play_media(self, media_type: str, media_id: str, **kwargs) -> None:
-        """A zone favourite (``favorite``) or a spoken text (``tts``)."""
+        """A zone favourite (``favorite``), a spoken text (``tts``) or a queue item (``queue``)."""
+        if media_type == MEDIA_TYPE_QUEUE:
+            if self._audioserver is None:
+                raise ServiceValidationError("Queue items need the Audioserver connection")
+            await self._audio_send(f"queue/play/{quote(str(media_id), safe='')}")
+            return
         extra = kwargs.get("extra") or {}
         self._send(audio_zone_play_media_command(media_type, media_id, kwargs.get("announce"),
                                                  volume=extra.get("volume")))
+
+
+def _seconds(value: Any) -> float | None:
+    try:
+        seconds = float(value)
+    except (TypeError, ValueError):
+        return None
+    return seconds if seconds >= 0 else None
+
+
+def _folder(ident: str, title: str, children: list | None = None) -> BrowseMedia:
+    return BrowseMedia(media_class=MediaClass.DIRECTORY, media_content_id=ident, media_content_type="folder",
+                       title=title, can_play=False, can_expand=True, children=children,
+                       children_media_class=MediaClass.MUSIC if children else None)
+
+
+def _item(media_type: str, ident: str, title: str, thumbnail: str | None) -> BrowseMedia:
+    return BrowseMedia(media_class=MediaClass.MUSIC, media_content_id=ident, media_content_type=media_type,
+                       title=title, can_play=True, can_expand=False, thumbnail=thumbnail)
 
 
 def group_object_uuids(details: dict) -> list[str]:

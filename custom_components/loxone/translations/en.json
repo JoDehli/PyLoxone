@@ -88,6 +88,7 @@
           "generate_scenes": "generate scenes",
           "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
           "generate_schedule_calendars": "Show schedules and alarm clocks as calendars",
+          "audioserver": "Connect to the Audioserver (what is playing, seek, favourites; unencrypted local connection)",
           "generate_scenes_delay": "Delay for the scene generation if enabled",
           "irc_setpoint_mode": "Room controller: set temperature as",
           "irc_override_hours": "Room controller: manual override length in hours"
@@ -147,6 +148,7 @@
           "generate_scenes": "Generate scenes",
           "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
           "generate_schedule_calendars": "Show schedules and alarm clocks as calendars",
+          "audioserver": "Connect to the Audioserver (what is playing, seek, favourites; unencrypted local connection)",
           "generate_scenes_delay": "Delay for the scene generation if enabled",
           "irc_setpoint_mode": "Room controller: set temperature as",
           "irc_override_hours": "Room controller: manual override length in hours"
