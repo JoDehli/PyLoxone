@@ -27,13 +27,20 @@ KEY = RSA.generate(1024)
 
 
 def test_hosts_and_zone():
+    # As a Miniserver sends them: an Audioserver by host name and a wireless
+    # speaker by address, both with the port, no localIP.
     structure = {"mediaServer": {
-        "s1": {"type": 2, "host": "192.168.1.20:7091", "localIP": "192.168.1.21"},
-        "s2": {"type": 2, "host": "audio.local:80"},
+        "as": {"type": 2, "subType": 1, "deviceType": "Audioserver", "host": "audioserver.local:7091"},
+        "sp": {"type": 2, "subType": 40, "deviceType": "Wireless Speaker", "host": "10.0.0.10:7091"},
+        "ip": {"type": 2, "host": "192.168.1.20:7091", "localIP": "192.168.1.21"},
+        "np": {"type": 2, "host": "audio.local"},
         "m": {"type": 1, "host": "10.0.0.1"},
         "v6": {"type": "2", "host": "[fe80::1]:7091"},
+        "bad": {"type": 2, "host": "x:port"},
     }}
-    assert audioserver_hosts(structure) == {"s1": "192.168.1.21", "s2": "audio.local", "v6": "[fe80::1]"}
+    assert audioserver_hosts(structure) == {"as": "audioserver.local:7091", "sp": "10.0.0.10:7091",
+                                            "ip": "192.168.1.21:7091", "np": "audio.local:7091",
+                                            "v6": "[fe80::1]:7091"}  # an unreadable port is skipped
     assert audioserver_hosts({}) == {}
     assert zone_player({"details": {"server": "s1", "playerid": "3"}}) == ("s1", 3)
     assert zone_player({"details": {"playerid": True}}) == (None, None)
@@ -79,9 +86,9 @@ def test_item_lists_and_loudness():
     assert queue_items(queue) == [{"id": "q1", "name": "Song", "artist": "Band", "cover": None}]
     assert [loudness(v) for v in (True, 0, "on", [{"loudness": 1}], {"x": 1}, "?")] == [True, False, True, True,
                                                                                          None, None]
-    assert cover_url("10.0.0.2", "/imgcache/1.jpg") == "http://10.0.0.2:7091/imgcache/1.jpg"
-    assert cover_url("10.0.0.2", "https://i.scdn.co/x") == "https://i.scdn.co/x"
-    assert cover_url("10.0.0.2", "") is None
+    assert cover_url("10.0.0.2:7091", "/imgcache/1.jpg") == "http://10.0.0.2:7091/imgcache/1.jpg"
+    assert cover_url("10.0.0.2:7091", "https://i.scdn.co/x") == "https://i.scdn.co/x"
+    assert cover_url("10.0.0.2:7091", "") is None
 
 
 class FakeWebSocket:
@@ -131,7 +138,7 @@ class FakeSession:
 
 async def _connected(ws: FakeWebSocket, credentials=("ha", "jwt")) -> tuple[AudioServer, FakeSession]:
     session = FakeSession(ws)
-    server = AudioServer(None, "10.0.0.2", lambda: credentials, session)
+    server = AudioServer(None, "10.0.0.2:7091", lambda: credentials, session)
     server.start(lambda coro, name: asyncio.ensure_future(coro))
     for _ in range(100):
         if server.connected or len(ws.sent) >= 2:
@@ -176,7 +183,7 @@ async def test_client_refused_login_stays_disconnected():
 async def test_client_waits_for_a_token():
     ws = FakeWebSocket()
     session = FakeSession(ws)
-    server = AudioServer(None, "10.0.0.2", lambda: ("ha", None), session)
+    server = AudioServer(None, "10.0.0.2:7091", lambda: ("ha", None), session)
     server.start(lambda coro, name: asyncio.ensure_future(coro))
     await asyncio.sleep(0.05)
     assert session.calls == [] and not server.connected
@@ -184,7 +191,7 @@ async def test_client_waits_for_a_token():
 
 
 class FakeServer:
-    host = "10.0.0.2"
+    host = "10.0.0.2:7091"
 
     def __init__(self, zone: dict | None = None) -> None:
         self.connected = True
@@ -313,7 +320,8 @@ FIXTURE = __import__("pathlib").Path(__file__).parent / "fixtures" / "LoxAPP3_ha
 @pytest.fixture
 def loxapp3() -> dict:
     structure = json.loads(FIXTURE.read_text(encoding="utf-8"))
-    structure["mediaServer"] = {"srv1": {"type": 2, "host": "192.168.1.20:7091", "localIP": "192.168.1.20"}}
+    structure["mediaServer"] = {"srv1": {"type": 2, "subType": 40, "deviceType": "Wireless Speaker",
+                                         "host": "192.168.1.20:7091"}}
     structure["controls"][ZONE]["details"].update({"server": "srv1", "playerid": 3})
     return structure
 
@@ -337,7 +345,7 @@ async def test_the_option_connects_the_zones(hass, mock_connection, mock_entry, 
     await setup_loxone_entry(entry)
     registry = er.async_get(hass)
     loudness_id = registry.async_get_entity_id("switch", "loxone", f"{ZONE}-loudness")
-    assert started == (["192.168.1.20"] if enabled else [])
+    assert started == (["192.168.1.20:7091"] if enabled else [])
     assert (loudness_id is not None) is enabled
     await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()

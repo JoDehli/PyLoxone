@@ -177,7 +177,8 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
                 key: value
                 for key, value in (
                     ("group_name", details.get("groupName") or None),
-                    ("player_group", details.get("playerGroup") or None),
+                    # Not in a group: Miniservers send the all-zero uuid.
+                    ("player_group", player_group(details)),
                     # The linked zones (details.groupObjects); ``group_members``
                     # gives their media players.
                     ("group_member_uuids", self._group_uuids or None),
@@ -495,6 +496,12 @@ def _folder(ident: str, title: str, children: list | None = None) -> BrowseMedia
 def _item(media_type: str, ident: str, title: str, thumbnail: str | None) -> BrowseMedia:
     return BrowseMedia(media_class=MediaClass.MUSIC, media_content_id=ident, media_content_type=media_type,
                        title=title, can_play=True, can_expand=False, thumbnail=thumbnail)
+
+
+def player_group(details: dict) -> str | None:
+    """``details.playerGroup``, or None when it is empty or the all-zero uuid."""
+    value = details.get("playerGroup") if isinstance(details, dict) else None
+    return value if isinstance(value, str) and value.strip("0-") else None
 
 
 def group_object_uuids(details: dict) -> list[str]:

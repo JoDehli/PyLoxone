@@ -2791,10 +2791,7 @@
       "icon": "mdi:speedometer",
       "max": 11.0,
       "min": 1.4,
-      "mode": {
-        "id": 2,
-        "setByLogic": false
-      },
+      "mode": "box",
       "mode_id": 2,
       "mode_name": null,
       "platform": "loxone",
@@ -2846,11 +2843,7 @@
       "icon": "mdi:speedometer",
       "max": 11.0,
       "min": 1.4,
-      "mode": {
-        "id": 3,
-        "name": "Eco",
-        "setByLogic": false
-      },
+      "mode": "box",
       "mode_id": 3,
       "mode_name": "Eco",
       "platform": "loxone",
@@ -3145,7 +3138,7 @@
       ]
     },
     "entity_id": "sensor.bedroom_bedroom_controller_override_reason",
-    "state": "None"
+    "state": "unknown"
   },
   {
     "attributes": {
@@ -3995,10 +3988,7 @@
       "icon": "mdi:rename",
       "max": 64,
       "min": 0,
-      "mode": {
-        "id": 1,
-        "setByLogic": true
-      },
+      "mode": "text",
       "mode_id": 1,
       "mode_name": null,
       "pattern": null,
@@ -4027,10 +4017,7 @@
       "icon": "mdi:rename",
       "max": 64,
       "min": 0,
-      "mode": {
-        "id": 2,
-        "setByLogic": false
-      },
+      "mode": "text",
       "mode_id": 2,
       "mode_name": null,
       "pattern": null,
@@ -4059,11 +4046,7 @@
       "icon": "mdi:rename",
       "max": 64,
       "min": 0,
-      "mode": {
-        "id": 3,
-        "name": "Eco",
-        "setByLogic": false
-      },
+      "mode": "text",
       "mode_id": 3,
       "mode_name": "Eco",
       "pattern": null,

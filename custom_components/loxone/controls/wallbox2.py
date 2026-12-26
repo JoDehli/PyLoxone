@@ -203,26 +203,26 @@ class WallboxModeEntity(ControlEntity):
         super().__init__(control, key=f"mode-{mode_id}-{self._field}", suffix=f"Mode {mode_id} {self._label}")
         self.mode_id = mode_id
         self._modes_uuid = (control.get("states") or {}).get("modes")
-        self.mode: dict = configured_modes((control.get("details") or {}).get("modes")).get(mode_id, {"id": mode_id})
+        self._charging_mode: dict = configured_modes((control.get("details") or {}).get("modes")).get(mode_id, {"id": mode_id})
         self._attr_entity_category = EntityCategory.CONFIG
 
     async def event_handler(self, e) -> None:
         if self._modes_uuid and self._modes_uuid in e.data:
             mode = configured_modes(e.data[self._modes_uuid]).get(self.mode_id)
             if mode is not None:
-                self.mode = mode
+                self._charging_mode = mode
                 self.async_write_ha_state()
 
     def _update(self, **changes) -> None:
         try:
-            command = update_mode_command(self.mode, **changes)
+            command = update_mode_command(self._charging_mode, **changes)
         except ValueError as err:
             raise HomeAssistantError(f"{self.name}: {err}") from err
         self.send(command)
 
     def _extra_attributes(self) -> dict[str, Any]:
-        return {"mode_id": self.mode_id, "mode_name": (self.mode.get("name") or "").strip() or None,
-                "set_by_logic": bool(self.mode.get("setByLogic"))}
+        return {"mode_id": self.mode_id, "mode_name": (self._charging_mode.get("name") or "").strip() or None,
+                "set_by_logic": bool(self._charging_mode.get("setByLogic"))}
 
 
 class WallboxModeLimit(WallboxModeEntity, NumberEntity):
@@ -244,7 +244,7 @@ class WallboxModeLimit(WallboxModeEntity, NumberEntity):
 
     @property
     def native_value(self) -> float | None:
-        return number(self.mode.get("value"))
+        return number(self._charging_mode.get("value"))
 
     async def async_set_native_value(self, value: float) -> None:
         value = min(max(float(value), self._attr_native_min_value), self._attr_native_max_value)
@@ -264,7 +264,7 @@ class WallboxModePrice(WallboxModeEntity, NumberEntity):
 
     @property
     def native_value(self) -> float | None:
-        return price(self.mode.get("price"))
+        return price(self._charging_mode.get("price"))
 
     async def async_set_native_value(self, value: float) -> None:
         self._update(price=round(float(value), 4))
@@ -280,7 +280,7 @@ class WallboxModeName(WallboxModeEntity, TextEntity):
 
     @property
     def native_value(self) -> str | None:
-        return self.mode.get("name") or ""
+        return self._charging_mode.get("name") or ""
 
     async def async_set_value(self, value: str) -> None:
         self._update(name=value)

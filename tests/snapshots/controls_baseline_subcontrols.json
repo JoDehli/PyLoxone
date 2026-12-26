@@ -3330,10 +3330,7 @@
       "icon": "mdi:speedometer",
       "max": 11.0,
       "min": 1.4,
-      "mode": {
-        "id": 2,
-        "setByLogic": false
-      },
+      "mode": "box",
       "mode_id": 2,
       "mode_name": null,
       "platform": "loxone",
@@ -3368,10 +3365,7 @@
       "capabilities": {
         "max": 11.0,
         "min": 1.4,
-        "mode": {
-          "id": 2,
-          "setByLogic": false
-        },
+        "mode": "box",
         "step": 0.1
       },
       "entity_category": "config",
@@ -3394,11 +3388,7 @@
       "icon": "mdi:speedometer",
       "max": 11.0,
       "min": 1.4,
-      "mode": {
-        "id": 3,
-        "name": "Eco",
-        "setByLogic": false
-      },
+      "mode": "box",
       "mode_id": 3,
       "mode_name": "Eco",
       "platform": "loxone",
@@ -3433,11 +3423,7 @@
       "capabilities": {
         "max": 11.0,
         "min": 1.4,
-        "mode": {
-          "id": 3,
-          "name": "Eco",
-          "setByLogic": false
-        },
+        "mode": "box",
         "step": 0.1
       },
       "entity_category": "config",
@@ -4302,7 +4288,7 @@
       "translation_key": null,
       "unit_of_measurement": null
     },
-    "state": "None",
+    "state": "unknown",
     "unique_id": "36333734-0135-9336-ffff-d303132362d3000053"
   },
   {
@@ -6285,10 +6271,7 @@
       "icon": "mdi:rename",
       "max": 64,
       "min": 0,
-      "mode": {
-        "id": 1,
-        "setByLogic": true
-      },
+      "mode": "text",
       "mode_id": 1,
       "mode_name": null,
       "pattern": null,
@@ -6322,10 +6305,7 @@
       "capabilities": {
         "max": 64,
         "min": 0,
-        "mode": {
-          "id": 1,
-          "setByLogic": true
-        },
+        "mode": "text",
         "pattern": null
       },
       "entity_category": "config",
@@ -6347,10 +6327,7 @@
       "icon": "mdi:rename",
       "max": 64,
       "min": 0,
-      "mode": {
-        "id": 2,
-        "setByLogic": false
-      },
+      "mode": "text",
       "mode_id": 2,
       "mode_name": null,
       "pattern": null,
@@ -6384,10 +6361,7 @@
       "capabilities": {
         "max": 64,
         "min": 0,
-        "mode": {
-          "id": 2,
-          "setByLogic": false
-        },
+        "mode": "text",
         "pattern": null
       },
       "entity_category": "config",
@@ -6409,11 +6383,7 @@
       "icon": "mdi:rename",
       "max": 64,
       "min": 0,
-      "mode": {
-        "id": 3,
-        "name": "Eco",
-        "setByLogic": false
-      },
+      "mode": "text",
       "mode_id": 3,
       "mode_name": "Eco",
       "pattern": null,
@@ -6447,11 +6417,7 @@
       "capabilities": {
         "max": 64,
         "min": 0,
-        "mode": {
-          "id": 3,
-          "name": "Eco",
-          "setByLogic": false
-        },
+        "mode": "text",
         "pattern": null
       },
       "entity_category": "config",

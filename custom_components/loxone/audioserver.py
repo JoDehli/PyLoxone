@@ -8,7 +8,7 @@ published by Loxone: what is used here comes from the community
 documentation (https://github.com/mr-manuel/Loxone_api_documentation) and
 PyLoxone issues #523 and #525, measured on Audioserver 17.2:
 
-- ``ws://{host}:7091/`` with the subprotocol ``remotecontrol``; the first
+- ``ws://{host}:{port}/`` (``mediaServer.host``, 7091) with the subprotocol ``remotecontrol``; the first
   frame is the greeting ``LWSS V ... | Session-Token: {token}``;
 - a paired Audioserver answers every command with "command not allowed when
   paired" until ``secure/authenticate/{user}/{rsa}/{aes}``: ``rsa`` is
@@ -67,22 +67,30 @@ class AudioServerError(Exception):
 
 
 def audioserver_hosts(structure: dict | None) -> dict[str, str]:
-    """``{mediaServer uuid: host}`` of the Audioservers (type 2) of the structure file.
+    """``{mediaServer uuid: "host:port"}`` of the Audioservers (type 2) of the structure file.
 
-    ``localIP`` (the resolved address) wins over ``host``; the port of
-    ``host`` is the Miniserver's, the websocket is always on 7091.
+    ``host`` is "IP and port used for communicating with the server"
+    (Miniservers send ``192.168.1.20:7091``, or a host name with the port);
+    ``localIP`` (17.3: the resolved address, not always sent) wins for the
+    address. Without a port 7091 is used. Type 2 also covers the Miniserver
+    Compact and Loxone's wireless speakers (``subType``, ``deviceType``),
+    which serve the same API.
     """
     hosts = {}
     servers = (structure or {}).get("mediaServer") or {}
     for uuid, server in servers.items() if isinstance(servers, dict) else ():
         if not isinstance(server, dict) or str(server.get("type")) != "2":
             continue
-        host = server.get("localIP") or server.get("host")
-        if not isinstance(host, str) or not host.strip():
-            continue
-        host = urlsplit(f"//{host.strip()}").hostname
+        given = server.get("host") if isinstance(server.get("host"), str) else ""
+        local = server.get("localIP") if isinstance(server.get("localIP"), str) else ""
+        try:
+            parsed = urlsplit(f"//{given.strip()}") if given.strip() else None
+            port = (parsed.port if parsed else None) or AUDIOSERVER_PORT
+        except ValueError:
+            parsed, port = None, AUDIOSERVER_PORT
+        host = urlsplit(f"//{local.strip()}").hostname if local.strip() else (parsed.hostname if parsed else None)
         if host:
-            hosts[uuid] = f"[{host}]" if ":" in host else host
+            hosts[uuid] = f"{f'[{host}]' if ':' in host else host}:{port}"
     return hosts
 
 
@@ -151,13 +159,13 @@ def result_of(message: dict, command: str, exact: bool = True) -> tuple[bool, An
 
 
 def cover_url(host: str, url: Any) -> str | None:
-    """An absolute cover url (a relative one is on the Audioserver's http port)."""
+    """An absolute cover url (a relative one is on the Audioserver, ``host`` is "host:port")."""
     if not isinstance(url, str) or not url.strip():
         return None
     url = url.strip()
     if "://" in url:
         return url
-    return f"http://{host}:{AUDIOSERVER_PORT}/{url.lstrip('/')}"
+    return f"http://{host}/{url.lstrip('/')}"
 
 
 def favorites(result: Any) -> list[dict]:
@@ -231,7 +239,7 @@ class AudioServer:
 
     @property
     def url(self) -> str:
-        return f"ws://{self.host}:{AUDIOSERVER_PORT}/"
+        return f"ws://{self.host}/"
 
     # listeners
     def add_listener(self, player: int | None, callback: Callable[[str], None]) -> Callable[[], None]:
