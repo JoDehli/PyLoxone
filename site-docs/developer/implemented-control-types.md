@@ -24,7 +24,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Jalousie` | `controls/covers.py` → `cover.py` | implemented | `up/pulse`, `down/pulse`, `up`/`UpOff` and `down`/`DownOff` are used by the action `loxone.step_cover`. Commands `manualPosBlind`, `setAdjustingEndPos`, `endPosAdjustment` not used |
 | `Window` | `controls/covers.py` → `cover.py` | implemented | `open/on`, `open/off`, `close/on` and `close/off` are used by the action `loxone.step_cover`. `slightlyOpen/` is exposed as the service `loxone.window_slightly_open`; `lockedReason` and the window type are read as attributes |
 | `Gate` | `controls/covers.py` → `cover.py` | implemented | Commands `forceOpen`, `forceClose`, `PartiallyOpen`, `getState`, `stop` not used |
-| `WindowMonitor` | `controls/window_monitor.py` → `binary_sensor.py`, `sensor.py` | implemented | |
+| `WindowMonitor` | `controls/window_monitor.py` → `window_monitor.py` | implemented | Main binary sensor (unique id = monitor uuid, device class `window`): on while a window of `details.windows` is open/tilted (`windowStates` bitmask), attributes `windows` (name (installPlace) → state) and `open_windows`. Per window (deduplicated by uuid, the first monitor feeds it): binary sensor `-window` and enum sensor `-state`; the window's device has `via_device` = that monitor (created first in `add_to_platform_start`), except a window that is a control of its own (shared device). Motorised `Window`/`Gate`/`Jalousie` uuids are skipped. Counters `num*` |
 
 ## Switches and inputs
 

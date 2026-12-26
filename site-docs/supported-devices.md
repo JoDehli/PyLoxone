@@ -28,7 +28,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Jalousie` | `cover` | ✅ Supported | Can also be moved step by step with the `loxone.step_cover` action. |
 | `Window` | `cover` | ✅ Supported | Includes the partially open (ventilation) position as the `loxone.window_slightly_open` service. Can also be moved step by step with the `loxone.step_cover` action. |
 | `Gate` | `cover` | ✅ Supported | |
-| `WindowMonitor` | `binary_sensor`, `sensor` | ✅ Supported | |
+| `WindowMonitor` | `binary_sensor`, `sensor` | ✅ Supported | The monitor's own sensor is on while one of its windows or doors is open or tilted; the attribute `windows` gives the state of each (closed, tilted, open, locked, unlocked), `open_windows` the open ones. Every window and door is a device connected to the monitor, with a window sensor and a **State** sensor; a window in several monitors (a room and a central one) sits below the first. A window that is a Loxone control of its own (e.g. a digital input) keeps that control's device. Counters of open, tilted, closed, locked, unlocked and offline windows. |
 
 ## Switches and inputs
 

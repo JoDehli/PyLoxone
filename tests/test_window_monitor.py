@@ -326,3 +326,54 @@ def test_icon_follows_the_effective_device_class(registry_device_class, value, i
     if registry_device_class is not None:
         entity.registry_entry = SimpleNamespace(device_class=registry_device_class)
     assert entity.icon == icon
+
+
+CENTRAL_MONITOR = "63746c3a-0220-96d7-ffff-f77696e646f77000220"
+ROOM_MONITOR = "63746c3a-0210-96d7-ffff-f77696e646f77000210"
+
+
+async def test_windows_are_connected_devices_of_their_monitor(
+    hass, mock_connection, mock_entry, enable_custom_integrations
+):
+    await _setup(hass, mock_entry)
+    registry = er.async_get(hass)
+    devices = dr.async_get(hass)
+    central = devices.async_get_device_by_identifier(("loxone", CENTRAL_MONITOR), mock_entry.entry_id)
+    room = devices.async_get_device_by_identifier(("loxone", ROOM_MONITOR), mock_entry.entry_id)
+    assert central.model == "WindowMonitor"
+
+    def parent(entity_id):
+        return devices.async_get(registry.async_get(entity_id).device_id).via_device_id
+
+    assert parent("binary_sensor.office_office_window") == central.id
+    assert parent("binary_sensor.garden_garden_door") == central.id
+    # Fed by the room monitor, which lists it first.
+    assert parent("binary_sensor.bathroom_fenster_bad") == room.id
+    # A window that is a control of its own keeps its own device.
+    assert parent("binary_sensor.hall_main_door_contact") is None
+    await _unload(hass, mock_entry)
+
+
+async def test_monitor_state_is_the_state_of_its_windows(
+    hass, mock_connection, mock_entry, enable_custom_integrations
+):
+    await _setup(hass, mock_entry)
+    entity_id = _entity(hass, "binary_sensor", CENTRAL_MONITOR)
+    assert hass.states.get(entity_id).attributes["device_class"] == "window"
+    mock_connection.feed(CENTRAL_STATES, "1,2,1,16,8")
+    await hass.async_block_till_done()
+    state = hass.states.get(entity_id)
+    assert state.state == STATE_ON
+    assert state.attributes["windows"] == {
+        "Fenster Bad": "closed",
+        "Office Window (North wall)": "tilted",
+        "Kitchen Window": "closed",
+        "Main Door": "unlocked",
+        "Garden Door": "locked",
+    }
+    assert state.attributes["open_windows"] == ["Office Window (North wall)"]
+    mock_connection.feed(CENTRAL_STATES, "1,1,1,8,8")
+    await hass.async_block_till_done()
+    assert hass.states.get(entity_id).state == STATE_OFF
+    assert hass.states.get(entity_id).attributes["open_windows"] == []
+    await _unload(hass, mock_entry)

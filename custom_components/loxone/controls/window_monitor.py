@@ -1,7 +1,8 @@
 """Window and door monitors (WindowMonitor, #524).
 
-Per monitor: one contact sensor and one position sensor per contact it feeds,
-plus its counter sensors. A contact that an earlier monitor lists is fed by
+Per monitor: its own window sensor (on while a window is open), one contact
+sensor and one position sensor per contact it feeds (a connected device of
+the monitor), plus its counter sensors. A contact that an earlier monitor lists is fed by
 that monitor (see window_monitor.contacts_fed_by).
 
 The entity classes stay in binary_sensor.py, sensor.py and window_monitor.py;
@@ -24,9 +25,15 @@ def _contacts(ctx: SetupContext) -> list:
 
 
 def _contact_sensors(control: dict, ctx: SetupContext) -> list:
-    from ..window_monitor import LoxoneWindowContactSensor, contacts_fed_by
+    from ..window_monitor import LoxoneWindowContactSensor, LoxoneWindowMonitorSensor, contacts_fed_by, monitor_for
 
-    return [LoxoneWindowContactSensor(contact) for contact in contacts_fed_by(ctx.loxconfig, control, _contacts(ctx))]
+    # The monitor first: its device is the parent of the windows' devices.
+    entities = []
+    states = control.get("states") or {}
+    if monitor_for(control) is not None and states.get("windowStates"):
+        entities.append(LoxoneWindowMonitorSensor(control))
+    entities += [LoxoneWindowContactSensor(contact) for contact in contacts_fed_by(ctx.loxconfig, control, _contacts(ctx))]
+    return entities
 
 
 def _position_and_count_sensors(control: dict, ctx: SetupContext) -> list:
