@@ -1117,6 +1117,140 @@
   },
   {
     "attributes": {
+      "category": "Category 11",
+      "device_class": "problem",
+      "device_type": "PvProductionForecast",
+      "friendly_name": "PvProductionForecast 1 Internet error",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "errorInfo",
+      "uuid": "1f000151-0000-4000-ffff000000000151"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PvProductionForecast",
+      "model_id": null,
+      "name": "PvProductionForecast 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000151-0000-4000-ffff000000000151",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.room_6_pvproductionforecast_1_internet_error",
+    "original_name": "PvProductionForecast 1 Internet error",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "problem",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000151-0000-4000-ffff000000000151-internet-error"
+  },
+  {
+    "attributes": {
+      "category": "Category 11",
+      "device_type": "PvProductionForecast",
+      "friendly_name": "PvProductionForecast 1 Ready",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "ready",
+      "uuid": "1f000151-0000-4000-ffff000000000151"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PvProductionForecast",
+      "model_id": null,
+      "name": "PvProductionForecast 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000151-0000-4000-ffff000000000151",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.room_6_pvproductionforecast_1_ready",
+    "original_name": "PvProductionForecast 1 Ready",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000151-0000-4000-ffff000000000151-ready"
+  },
+  {
+    "attributes": {
+      "category": "Category 11",
+      "device_class": "problem",
+      "device_type": "PvProductionForecast",
+      "friendly_name": "PvProductionForecast 1 Weather service error",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "errorInfo",
+      "uuid": "1f000151-0000-4000-ffff000000000151"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PvProductionForecast",
+      "model_id": null,
+      "name": "PvProductionForecast 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000151-0000-4000-ffff000000000151",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.room_6_pvproductionforecast_1_weather_service_error",
+    "original_name": "PvProductionForecast 1 Weather service error",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "problem",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000151-0000-4000-ffff000000000151-weather-error"
+  },
+  {
+    "attributes": {
       "category": "Category 8",
       "device_class": "safety",
       "device_type": "smoke",
@@ -1159,6 +1293,141 @@
     },
     "state": "unknown",
     "unique_id": "1f000161-0000-4000-ffff000000000161"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_class": "sound",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Acoustic alarm",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "acousticAlarm",
+      "uuid": "1f000161-0000-4000-ffff000000000161"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000161-0000-4000-ffff000000000161",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.room_6_smokealarm_1_acoustic_alarm",
+    "original_name": "SmokeAlarm 1 Acoustic alarm",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "sound",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000161-0000-4000-ffff000000000161-acoustic-alarm"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Alarm signals off",
+      "icon": "mdi:bell-off",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "areAlarmSignalsOff",
+      "uuid": "1f000161-0000-4000-ffff000000000161"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000161-0000-4000-ffff000000000161",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.room_6_smokealarm_1_alarm_signals_off",
+    "original_name": "SmokeAlarm 1 Alarm signals off",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:bell-off",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000161-0000-4000-ffff000000000161-signals-off"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_class": "running",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Test alarm",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "testAlarm",
+      "uuid": "1f000161-0000-4000-ffff000000000161"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000161-0000-4000-ffff000000000161",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.room_6_smokealarm_1_test_alarm",
+    "original_name": "SmokeAlarm 1 Test alarm",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "running",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000161-0000-4000-ffff000000000161-test-alarm"
   },
   {
     "attributes": {
@@ -3453,6 +3722,138 @@
     },
     "state": "unknown",
     "unique_id": "1f00014e-0000-4000-ffff00000000014e"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Acknowledge",
+      "icon": "mdi:check-circle",
+      "platform": "loxone",
+      "room": "Room 6",
+      "uuid": "1f000161-0000-4000-ffff000000000161"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000161-0000-4000-ffff000000000161",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.room_6_smokealarm_1_acknowledge",
+    "original_name": "SmokeAlarm 1 Acknowledge",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:check-circle",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000161-0000-4000-ffff000000000161-confirm"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Mute",
+      "icon": "mdi:volume-off",
+      "platform": "loxone",
+      "room": "Room 6",
+      "uuid": "1f000161-0000-4000-ffff000000000161"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000161-0000-4000-ffff000000000161",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.room_6_smokealarm_1_mute",
+    "original_name": "SmokeAlarm 1 Mute",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-off",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000161-0000-4000-ffff000000000161-mute"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Start test alarm",
+      "icon": "mdi:fire-alert",
+      "platform": "loxone",
+      "room": "Room 6",
+      "uuid": "1f000161-0000-4000-ffff000000000161"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000161-0000-4000-ffff000000000161",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.room_6_smokealarm_1_start_test_alarm",
+    "original_name": "SmokeAlarm 1 Start test alarm",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:fire-alert",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000161-0000-4000-ffff000000000161-start-drill"
   },
   {
     "attributes": {
@@ -9919,6 +10320,636 @@
   },
   {
     "attributes": {
+      "category": "Category 11",
+      "device_class": "energy",
+      "device_type": "PvProductionForecast",
+      "friendly_name": "PvProductionForecast 1 Day after tomorrow",
+      "icon": "mdi:solar-power-variant",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "after",
+      "unit_of_measurement": "kWh",
+      "uuid": "1f000151-0000-4000-ffff000000000151"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PvProductionForecast",
+      "model_id": null,
+      "name": "PvProductionForecast 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000151-0000-4000-ffff000000000151",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_pvproductionforecast_1_day_after_tomorrow",
+    "original_name": "PvProductionForecast 1 Day after tomorrow",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "energy",
+      "original_icon": "mdi:solar-power-variant",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kWh"
+    },
+    "state": "unknown",
+    "unique_id": "1f000151-0000-4000-ffff000000000151-after"
+  },
+  {
+    "attributes": {
+      "category": "Category 11",
+      "device_class": "duration",
+      "device_type": "PvProductionForecast",
+      "friendly_name": "PvProductionForecast 1 Period",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "inputperiod",
+      "unit_of_measurement": "h",
+      "uuid": "1f000151-0000-4000-ffff000000000151"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PvProductionForecast",
+      "model_id": null,
+      "name": "PvProductionForecast 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000151-0000-4000-ffff000000000151",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_pvproductionforecast_1_period",
+    "original_name": "PvProductionForecast 1 Period",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "duration",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "h"
+    },
+    "state": "unknown",
+    "unique_id": "1f000151-0000-4000-ffff000000000151-input-period"
+  },
+  {
+    "attributes": {
+      "category": "Category 11",
+      "device_class": "energy",
+      "device_type": "PvProductionForecast",
+      "friendly_name": "PvProductionForecast 1 Next period",
+      "icon": "mdi:solar-power-variant",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "period",
+      "unit_of_measurement": "kWh",
+      "uuid": "1f000151-0000-4000-ffff000000000151"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PvProductionForecast",
+      "model_id": null,
+      "name": "PvProductionForecast 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000151-0000-4000-ffff000000000151",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_pvproductionforecast_1_next_period",
+    "original_name": "PvProductionForecast 1 Next period",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "energy",
+      "original_icon": "mdi:solar-power-variant",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kWh"
+    },
+    "state": "unknown",
+    "unique_id": "1f000151-0000-4000-ffff000000000151-period"
+  },
+  {
+    "attributes": {
+      "category": "Category 11",
+      "device_class": "timestamp",
+      "device_type": "PvProductionForecast",
+      "friendly_name": "PvProductionForecast 1 Forecast time",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "timestamp",
+      "uuid": "1f000151-0000-4000-ffff000000000151"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PvProductionForecast",
+      "model_id": null,
+      "name": "PvProductionForecast 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000151-0000-4000-ffff000000000151",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_pvproductionforecast_1_forecast_time",
+    "original_name": "PvProductionForecast 1 Forecast time",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000151-0000-4000-ffff000000000151-timestamp"
+  },
+  {
+    "attributes": {
+      "category": "Category 11",
+      "device_class": "energy",
+      "device_type": "PvProductionForecast",
+      "friendly_name": "PvProductionForecast 1 Today",
+      "icon": "mdi:solar-power-variant",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "today",
+      "unit_of_measurement": "kWh",
+      "uuid": "1f000151-0000-4000-ffff000000000151"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PvProductionForecast",
+      "model_id": null,
+      "name": "PvProductionForecast 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000151-0000-4000-ffff000000000151",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_pvproductionforecast_1_today",
+    "original_name": "PvProductionForecast 1 Today",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "energy",
+      "original_icon": "mdi:solar-power-variant",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kWh"
+    },
+    "state": "unknown",
+    "unique_id": "1f000151-0000-4000-ffff000000000151-today"
+  },
+  {
+    "attributes": {
+      "category": "Category 11",
+      "device_class": "energy",
+      "device_type": "PvProductionForecast",
+      "friendly_name": "PvProductionForecast 1 Tomorrow",
+      "icon": "mdi:solar-power-variant",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "tomorrow",
+      "unit_of_measurement": "kWh",
+      "uuid": "1f000151-0000-4000-ffff000000000151"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PvProductionForecast",
+      "model_id": null,
+      "name": "PvProductionForecast 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000151-0000-4000-ffff000000000151",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_pvproductionforecast_1_tomorrow",
+    "original_name": "PvProductionForecast 1 Tomorrow",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "energy",
+      "original_icon": "mdi:solar-power-variant",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kWh"
+    },
+    "state": "unknown",
+    "unique_id": "1f000151-0000-4000-ffff000000000151-tomorrow"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Alarm cause",
+      "icon": "mdi:alert",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "alarmCause",
+      "uuid": "1f000161-0000-4000-ffff000000000161"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000161-0000-4000-ffff000000000161",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_smokealarm_1_alarm_cause",
+    "original_name": "SmokeAlarm 1 Alarm cause",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:alert",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000161-0000-4000-ffff000000000161-cause"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_class": "enum",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Alarm level",
+      "icon": "mdi:fire-alert",
+      "options": [
+        "none",
+        "pre_alarm",
+        "main_alarm"
+      ],
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "level",
+      "uuid": "1f000161-0000-4000-ffff000000000161"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000161-0000-4000-ffff000000000161",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_smokealarm_1_alarm_level",
+    "original_name": "SmokeAlarm 1 Alarm level",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "none",
+          "pre_alarm",
+          "main_alarm"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:fire-alert",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000161-0000-4000-ffff000000000161-level"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_class": "enum",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Next alarm level",
+      "icon": "mdi:stairs-up",
+      "options": [
+        "none",
+        "silent",
+        "acoustic",
+        "optical",
+        "internal",
+        "external",
+        "remote"
+      ],
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "nextLevel",
+      "uuid": "1f000161-0000-4000-ffff000000000161"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000161-0000-4000-ffff000000000161",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_smokealarm_1_next_alarm_level",
+    "original_name": "SmokeAlarm 1 Next alarm level",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "none",
+          "silent",
+          "acoustic",
+          "optical",
+          "internal",
+          "external",
+          "remote"
+        ]
+      },
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:stairs-up",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000161-0000-4000-ffff000000000161-next-level"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_class": "duration",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Next level delay",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "nextLevelDelay",
+      "unit_of_measurement": "s",
+      "uuid": "1f000161-0000-4000-ffff000000000161"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000161-0000-4000-ffff000000000161",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_smokealarm_1_next_level_delay",
+    "original_name": "SmokeAlarm 1 Next level delay",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "duration",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "s"
+    },
+    "state": "unknown",
+    "unique_id": "1f000161-0000-4000-ffff000000000161-next-level-delay"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_class": "duration",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Next level delay total",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "nextLevelDelayTotal",
+      "unit_of_measurement": "s",
+      "uuid": "1f000161-0000-4000-ffff000000000161"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000161-0000-4000-ffff000000000161",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_smokealarm_1_next_level_delay_total",
+    "original_name": "SmokeAlarm 1 Next level delay total",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "duration",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "s"
+    },
+    "state": "unknown",
+    "unique_id": "1f000161-0000-4000-ffff000000000161-next-level-delay-total"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_class": "duration",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Service mode remaining",
+      "icon": "mdi:wrench-clock",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "timeServiceMode",
+      "unit_of_measurement": "s",
+      "uuid": "1f000161-0000-4000-ffff000000000161"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000161-0000-4000-ffff000000000161",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_smokealarm_1_service_mode_remaining",
+    "original_name": "SmokeAlarm 1 Service mode remaining",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "duration",
+      "original_icon": "mdi:wrench-clock",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "s"
+    },
+    "state": "unknown",
+    "unique_id": "1f000161-0000-4000-ffff000000000161-service-mode-remaining"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_class": "timestamp",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Alarm started",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "startTime",
+      "uuid": "1f000161-0000-4000-ffff000000000161"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000161-0000-4000-ffff000000000161",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_smokealarm_1_alarm_started",
+    "original_name": "SmokeAlarm 1 Alarm started",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000161-0000-4000-ffff000000000161-start-time"
+  },
+  {
+    "attributes": {
       "category": "Category 8",
       "device_type": "Tracker",
       "friendly_name": "SmokeAlarm 1 Tracker sensors",
@@ -13267,6 +14298,51 @@
     },
     "state": "unavailable",
     "unique_id": "1f000113-0000-4000-ffff000000000113"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "SmokeAlarm 1 Service mode",
+      "icon": "mdi:wrench",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "timeServiceMode",
+      "uuid": "1f000161-0000-4000-ffff000000000161"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "SmokeAlarm 1",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000161-0000-4000-ffff000000000161",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.room_6_smokealarm_1_service_mode",
+    "original_name": "SmokeAlarm 1 Service mode",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:wrench",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000161-0000-4000-ffff000000000161-service-mode"
   },
   {
     "attributes": {

@@ -970,6 +970,51 @@
   },
   {
     "attributes": {
+      "category": "Security",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "Bathroom Smoke Alarm signals off",
+      "icon": "mdi:bell-off",
+      "platform": "loxone",
+      "room": "Bathroom",
+      "state_key": "areAlarmSignalsOff",
+      "uuid": "63746c3a-0152-9746-ffff-26f6f6d20536000082"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "Bathroom Smoke",
+      "suggested_area": "Bathroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0152-9746-ffff-26f6f6d20536000082",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.bathroom_bathroom_smoke_alarm_signals_off",
+    "original_name": "Bathroom Smoke Alarm signals off",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:bell-off",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0152-9746-ffff-26f6f6d20536000082-signals-off"
+  },
+  {
+    "attributes": {
       "category": "Doors",
       "device_type": "digital",
       "friendly_name": "Main Door",
@@ -1089,6 +1134,138 @@
     },
     "state": "unavailable",
     "unique_id": "TEST-SERIAL-0001-heating-period"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "Bathroom Smoke Acknowledge",
+      "icon": "mdi:check-circle",
+      "platform": "loxone",
+      "room": "Bathroom",
+      "uuid": "63746c3a-0152-9746-ffff-26f6f6d20536000082"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "Bathroom Smoke",
+      "suggested_area": "Bathroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0152-9746-ffff-26f6f6d20536000082",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.bathroom_bathroom_smoke_acknowledge",
+    "original_name": "Bathroom Smoke Acknowledge",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:check-circle",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0152-9746-ffff-26f6f6d20536000082-confirm"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "Bathroom Smoke Mute",
+      "icon": "mdi:volume-off",
+      "platform": "loxone",
+      "room": "Bathroom",
+      "uuid": "63746c3a-0152-9746-ffff-26f6f6d20536000082"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "Bathroom Smoke",
+      "suggested_area": "Bathroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0152-9746-ffff-26f6f6d20536000082",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.bathroom_bathroom_smoke_mute",
+    "original_name": "Bathroom Smoke Mute",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-off",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0152-9746-ffff-26f6f6d20536000082-mute"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "Bathroom Smoke Start test alarm",
+      "icon": "mdi:fire-alert",
+      "platform": "loxone",
+      "room": "Bathroom",
+      "uuid": "63746c3a-0152-9746-ffff-26f6f6d20536000082"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "Bathroom Smoke",
+      "suggested_area": "Bathroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0152-9746-ffff-26f6f6d20536000082",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.bathroom_bathroom_smoke_start_test_alarm",
+    "original_name": "Bathroom Smoke Start test alarm",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:fire-alert",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0152-9746-ffff-26f6f6d20536000082-start-drill"
   },
   {
     "attributes": {
@@ -4929,6 +5106,63 @@
     },
     "state": "Idle",
     "unique_id": "63746c3a-0121-9696-ffff-1746520436f6000033"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "enum",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "Bathroom Smoke Alarm level",
+      "icon": "mdi:fire-alert",
+      "options": [
+        "none",
+        "pre_alarm",
+        "main_alarm"
+      ],
+      "platform": "loxone",
+      "room": "Bathroom",
+      "state_key": "level",
+      "uuid": "63746c3a-0152-9746-ffff-26f6f6d20536000082"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "Bathroom Smoke",
+      "suggested_area": "Bathroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0152-9746-ffff-26f6f6d20536000082",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.bathroom_bathroom_smoke_alarm_level",
+    "original_name": "Bathroom Smoke Alarm level",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "none",
+          "pre_alarm",
+          "main_alarm"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:fire-alert",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0152-9746-ffff-26f6f6d20536000082-level"
   },
   {
     "attributes": {
