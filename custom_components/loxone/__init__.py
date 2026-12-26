@@ -119,6 +119,20 @@ async def _async_handle_refresh_token(hass: HomeAssistant, call) -> None:
         ) from err
 
 
+def entry_platforms(structure: dict | None) -> list:
+    """The platforms to set up: all, but the camera only with an Intercom camera.
+
+    The camera platform loads Home Assistant's camera component and its
+    packages; a Miniserver without a camera does not need them.
+    """
+    from homeassistant.const import Platform
+
+    controls = (structure or {}).get("controls") or {}
+    has_camera = any(isinstance(c, dict) and c.get("type") == "Intercom" and c.get("securedDetails")
+                     for c in controls.values())
+    return [p for p in LOXONE_PLATFORMS if p is not Platform.CAMERA or has_camera]
+
+
 def connection_state_signal(entry_id: str) -> str:
     """Dispatcher signal sent when the entry's connection goes up or down."""
     return f"{DOMAIN}_connection_state_{entry_id}"
@@ -411,6 +425,7 @@ async def async_unload_entry(hass, config_entry):
             _LOGGER.warning("Error closing connection: %s", err, exc_info=True)
 
         hass.data[DOMAIN].pop(config_entry.entry_id, None)
+    platforms = getattr(coordinator, "platforms", None) or LOXONE_PLATFORMS
 
     # Services are not removed here: the integration-wide ones are
     # registered once in ``async_setup`` and route per call, and the
@@ -418,9 +433,7 @@ async def async_unload_entry(hass, config_entry):
     # Removing them would break every other loaded Miniserver.
 
     # Unload
-    unload_ok = await hass.config_entries.async_unload_platforms(
-        config_entry, LOXONE_PLATFORMS
-    )
+    unload_ok = await hass.config_entries.async_unload_platforms(config_entry, platforms)
     return unload_ok
 
 
@@ -750,7 +763,8 @@ async def async_setup_entry(hass, config_entry):
     # every ``async_setup_platform`` a second time with an empty config,
     # where they do nothing; YAML-defined custom sensors are loaded by
     # HA from YAML independently of this.
-    await hass.config_entries.async_forward_entry_setups(config_entry, LOXONE_PLATFORMS)
+    coordinator.platforms = entry_platforms(coordinator.miniserver.lox_config.json)
+    await hass.config_entries.async_forward_entry_setups(config_entry, coordinator.platforms)
 
     # The members of the central objects (CentralJalousie, ...) as their
     # connected devices: their devices exist now.

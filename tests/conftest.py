@@ -28,6 +28,19 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
 
+import sys
+import types
+
+# The camera component imports PyTurboJPEG (a native library) for scaling
+# images. Home Assistant installs it when a camera platform loads; the test
+# environments do not, so a stand-in is used when it is missing.
+try:
+    import turbojpeg  # noqa: F401
+except ImportError:
+    _turbojpeg = types.ModuleType("turbojpeg")
+    _turbojpeg.TurboJPEG = type("TurboJPEG", (), {})
+    sys.modules["turbojpeg"] = _turbojpeg
+
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
