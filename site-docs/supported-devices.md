@@ -56,7 +56,7 @@ If your control is missing or only partly supported, please open a [feature requ
 
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
-| `IRoomControllerV2` | `climate`, `switch`, `sensor` | 🟡 Partial | A fixed temperature for a chosen time is available as the `loxone.set_temporary_temperature` service. The comfort, economy offset and protection temperatures, and the preparation state, are read-only attributes. |
+| `IRoomControllerV2` | `climate`, `switch`, `sensor` | 🟡 Partial | A fixed temperature for a chosen time is available as the `loxone.set_temporary_temperature` service. The comfort, economy offset and protection temperatures are read-only attributes. |
 | `IRoomController` | `climate` | 🟡 Partial | Timer commands are missing. |
 | `AcControl` | `climate` | 🟡 Partial | |
 | `ClimateController`, `ClimateControllerUS` | `sensor` | 🟡 Partial | Linked-room demand counts. [Stage, status, demand percentages and switch-on threshold](sensors.md#heating-diagnostics) are exposed on both types when reported. |

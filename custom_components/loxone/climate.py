@@ -608,6 +608,9 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
             # "mode_list": self._modeList,
             # **extra,
         }
+        prepare_state = parse_loxone_state_code(self.get_state_value("prepareState"))
+        if prepare_state is not None:
+            attrs["prepare_state"] = prepare_state
         # CO2 in ppm, only added if the controller delivers a valid value
         # (controllers without a CO2 sensor deliver no meaningful value).
         co2 = self._positive_value("co2", 10000)
@@ -631,9 +634,6 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
                 attrs[attribute] = float(self.get_state_value(state))
             except (TypeError, ValueError):
                 pass
-        prepare_state = parse_loxone_state_code(self.get_state_value("prepareState"))
-        if prepare_state is not None:
-            attrs["prepare_state"] = prepare_state
         return attrs
 
     def _positive_value(self, name, maximum):
