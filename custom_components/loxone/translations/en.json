@@ -766,6 +766,46 @@
           "description": "UUID of the entry, as loxone.get_operating_mode_schedule returns it."
         }
       }
+    },
+    "set_alarm_clock_entry": {
+      "name": "Set alarm clock entry",
+      "description": "Adds an alarm to a Loxone alarm clock, or changes one. Target the alarm clock's Entries sensor. Fields left out keep their value.",
+      "fields": {
+        "entry": {
+          "name": "Entry",
+          "description": "Id or name of the entry to change; leave out to add an entry."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name of the alarm."
+        },
+        "time": {
+          "name": "Time",
+          "description": "When the alarm rings."
+        },
+        "active": {
+          "name": "Active",
+          "description": "Whether the alarm is switched on."
+        },
+        "modes": {
+          "name": "Operating modes",
+          "description": "Ids or names of the operating modes the alarm rings on, as in Loxone Config (Monday to Sunday are 3 to 9)."
+        },
+        "daily": {
+          "name": "Daily",
+          "description": "Ring every day: for entries with a nightlight, else all weekdays are added."
+        }
+      }
+    },
+    "delete_alarm_clock_entry": {
+      "name": "Delete alarm clock entry",
+      "description": "Removes an alarm from a Loxone alarm clock. Target the alarm clock's Entries sensor.",
+      "fields": {
+        "entry": {
+          "name": "Entry",
+          "description": "Id or name of the entry."
+        }
+      }
     }
   },
   "issues": {

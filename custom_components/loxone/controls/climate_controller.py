@@ -29,9 +29,17 @@ ClimateControllerUS (Miniserver 12.1; the spec counts bits from 1): select
 them (``connectedInputs``); binary sensors excess heat / cool
 (``ExcessEnergy`` bits 1 / 2).
 
-Not exposed: the timers' start commands (``startVentilationTimer``,
-``startmodetimer``, ``startEmergencyTimer``) and the US service mode (no
-state).
+The US timers are date and time pickers (``datetime``), with a stop
+button each: "Fan timer" (``startVentilationTimer/{until}``), "Emergency
+heat timer" (``startEmergencyTimer/{until}``, not when the logic sets the
+emergency input) and "Mode timer"
+(``startmodetimer/{mode}/{until}/{modeend}``, not when the logic sets the
+mode): it keeps the current mode until the picked time and then switches
+to the mode of the select "Mode after timer" (kept in Home Assistant only).
+``until`` is in seconds since 2009 (UTC); stop = 0. A timer without an end
+(-1) shows no time and the attribute ``endless``.
+
+Not exposed: the US service mode (no state).
 """
 
 from __future__ import annotations
@@ -44,7 +52,18 @@ from homeassistant.components.number import NumberDeviceClass, NumberMode
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.const import PERCENTAGE, EntityCategory, Platform
 
-from .base import SetupContext
+import datetime as dt
+
+from homeassistant.components.button import ButtonEntity
+from homeassistant.components.datetime import DateTimeEntity
+from homeassistant.components.select import SelectEntity
+from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.restore_state import RestoreEntity
+
+from ..const import DOMAIN
+from ..helpers import LOXONE_EPOCH
+from .base import ControlEntity, SetupContext
 from .spec import (
     BinarySpec,
     ButtonSpec,
@@ -186,6 +205,173 @@ def _numbers(control: dict, ctx: SetupContext) -> list:
 
 
 _EXTRA = {Platform.SENSOR: _climate_controller_sensor, Platform.NUMBER: _numbers}
+
+# --- ClimateControllerUS timers --------------------------------------------------
+TIMER_ENDLESS = -1
+MODE_AFTER_TIMER_KEY = "mode-after-timer"
+
+
+def _loxone_seconds(value: dt.datetime) -> int:
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=dt.UTC)
+    return int((value - LOXONE_EPOCH).total_seconds())
+
+
+class ClimateTimer(ControlEntity, DateTimeEntity):
+    """When a timer of the controller ends; picking a time starts it."""
+
+    def __init__(self, control: dict, *, key: str, state: str, name: str, command: str, icon: str) -> None:
+        super().__init__(control, key=key, suffix=name, icon=icon)
+        states = control.get("states") or {}
+        self._uuid = states.get(state)
+        self._mode_uuid = states.get("mode")
+        self._command = command
+        self._raw: Any = None
+        self._mode: int | None = None
+        self._attr_native_value = None
+
+    async def event_handler(self, e) -> None:
+        changed = False
+        if self._uuid in e.data:
+            self._raw = e.data[self._uuid]
+            self._attr_native_value = loxone_time(self._raw)
+            changed = True
+        if self._mode_uuid and self._mode_uuid in e.data:
+            self._mode = integer(e.data[self._mode_uuid])
+            changed = True
+        if changed:
+            self.async_write_ha_state()
+
+    def _extra_attributes(self) -> dict[str, Any]:
+        return {"endless": integer(self._raw) == TIMER_ENDLESS}
+
+    def command(self, until: int) -> str:
+        return self._command.format(until=until)
+
+    async def async_set_value(self, value: dt.datetime) -> None:
+        until = _loxone_seconds(value)
+        if until <= _loxone_seconds(dt.datetime.now(dt.UTC)):
+            raise ServiceValidationError("The timer must end in the future")
+        self.send(self.command(until))
+
+
+class _ModeTimerCommand:
+    """``startmodetimer/{mode}/{until}/{modeend}``: the current mode, then
+    the mode of the select "Mode after timer" (``until`` 0 stops the timer
+    and switches to that mode too)."""
+
+    control: dict
+    _mode: int | None
+
+    def _mode_after(self) -> int:
+        name = None
+        hass = getattr(self, "hass", None)
+        if hass is not None:
+            entity_id = er.async_get(hass).async_get_entity_id(
+                "select", DOMAIN, f"{self.control['uuidAction']}-{MODE_AFTER_TIMER_KEY}")
+            state = hass.states.get(entity_id) if entity_id else None
+            name = state.state if state else None
+        for mode, option in US_MODES.items():
+            if option == name:
+                return mode
+        return 1 if self._mode is None else self._mode  # Heating and cooling
+
+    def _mode_timer_command(self, until: int) -> str:
+        if self._mode is None:
+            raise ServiceValidationError("The current mode of the controller is not known yet")
+        return f"startmodetimer/{self._mode}/{until}/{self._mode_after()}"
+
+
+class ModeTimer(_ModeTimerCommand, ClimateTimer):
+    """The current mode until the picked time, then "Mode after timer"."""
+
+    def command(self, until: int) -> str:
+        return self._mode_timer_command(until)
+
+
+class ModeTimerStop(_ModeTimerCommand, ControlEntity, ButtonEntity):
+    """Ends the mode timer now; the controller switches to "Mode after timer"."""
+
+    _attr_icon = "mdi:timer-off-outline"
+
+    def __init__(self, control: dict) -> None:
+        super().__init__(control, key="mode-timer-stop", suffix="Stop mode timer")
+        self._mode_uuid = (control.get("states") or {}).get("mode")
+        self._mode = None
+
+    async def event_handler(self, e) -> None:
+        if self._mode_uuid in e.data:
+            self._mode = integer(e.data[self._mode_uuid])
+
+    async def async_press(self) -> None:
+        self.send(self._mode_timer_command(0))
+
+
+class ModeAfterTimerSelect(ControlEntity, SelectEntity, RestoreEntity):
+    """The mode after the mode timer; only kept in Home Assistant."""
+
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_icon = "mdi:timer-cog-outline"
+    _attr_options = list(US_MODES.values())
+
+    def __init__(self, control: dict) -> None:
+        super().__init__(control, key=MODE_AFTER_TIMER_KEY, suffix="Mode after timer")
+        self._attr_current_option = US_MODES[1]
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        if (last := await self.async_get_last_state()) and last.state in self._attr_options:
+            self._attr_current_option = last.state
+
+    async def event_handler(self, e) -> None:
+        """Nothing from the Miniserver."""
+
+    async def async_select_option(self, option: str) -> None:
+        if option not in self._attr_options:
+            raise ServiceValidationError(f"Unknown mode {option!r}")
+        self._attr_current_option = option
+        self.async_write_ha_state()
+
+
+def _mode_by_logic(control: dict) -> bool:
+    return _bit("connectedInputs", US_INPUT_MODE - 1)(control)
+
+
+def _emergency_by_logic(control: dict) -> bool:
+    return _bit("connectedInputs", US_INPUT_EMERGENCY - 1)(control)
+
+
+def _timers(control: dict, ctx: SetupContext) -> list:
+    states = control.get("states") or {}
+    timers = []
+    if states.get("fanTimerUntil"):
+        timers.append(ClimateTimer(control, key="fan-timer", state="fanTimerUntil", name="Fan timer",
+                                   command="startVentilationTimer/{until}", icon="mdi:fan-clock"))
+    if states.get("emergencyTimerUntil") and not _emergency_by_logic(control):
+        timers.append(ClimateTimer(control, key="emergency-timer", state="emergencyTimerUntil",
+                                   name="Emergency heat timer", command="startEmergencyTimer/{until}",
+                                   icon="mdi:fire-alert"))
+    if _has_mode_timer(control):
+        timers.append(ModeTimer(control, key="mode-timer", state="modeTimerUntil", name="Mode timer",
+                                command="", icon="mdi:timer-outline"))
+    return timers
+
+
+def _has_mode_timer(control: dict) -> bool:
+    states = control.get("states") or {}
+    return bool(states.get("modeTimerUntil") and states.get("mode")) and not _mode_by_logic(control)
+
+
+def _mode_after_timer(control: dict, ctx: SetupContext) -> list:
+    return [ModeAfterTimerSelect(control)] if _has_mode_timer(control) else []
+
+
+def _mode_timer_stop(control: dict, ctx: SetupContext) -> list:
+    return [ModeTimerStop(control)] if _has_mode_timer(control) else []
+
+
+_US_EXTRA = {**_EXTRA, Platform.DATETIME: _timers, Platform.SELECT: _mode_after_timer,
+             Platform.BUTTON: _mode_timer_stop}
 _DIAG = {"category": EntityCategory.DIAGNOSTIC}
 
 
@@ -231,7 +417,7 @@ CONTROLS = spec_controls(
     ),
 ) + spec_controls(
     ("ClimateControllerUS",),
-    extra=_EXTRA,
+    extra=_US_EXTRA,
     sensors=(
         _enum("mode", "mode", "Mode", US_MODES, when=_bit("connectedInputs", US_INPUT_MODE - 1)),
         SensorSpec(key="current-status", state="currentStatus", name="Current status",
@@ -260,6 +446,13 @@ CONTROLS = spec_controls(
                    icon="mdi:snowflake"),
         BinarySpec(key="emergency", state="emergencyOverride", name="Emergency heat",
                    when=_bit("connectedInputs", US_INPUT_EMERGENCY - 1), device_class=BinarySensorDeviceClass.HEAT),
+    ),
+    buttons=(
+        ButtonSpec(key="fan-timer-stop", command="startVentilationTimer/0", name="Stop fan timer",
+                   state="fanTimerUntil", icon="mdi:timer-off-outline"),
+        ButtonSpec(key="emergency-timer-stop", command="startEmergencyTimer/0", name="Stop emergency heat timer",
+                   state="emergencyTimerUntil", when=_not(_bit("connectedInputs", US_INPUT_EMERGENCY - 1)),
+                   icon="mdi:timer-off-outline"),
     ),
     switches=(
         SwitchSpec(key="fan", state="fan", name="Fan", on="ventilation/1", off="ventilation/0", icon="mdi:fan"),

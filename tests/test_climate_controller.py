@@ -2,6 +2,9 @@
 
 import datetime as dt
 
+import pytest
+from homeassistant.exceptions import ServiceValidationError
+
 from homeassistant.const import Platform
 
 from tests.spec_helpers import build, make_control, push
@@ -112,3 +115,45 @@ def test_us_mode_set_by_logic_is_a_sensor():
     assert "mode" not in built[Platform.SELECT].by_key() and "mode" in built[Platform.SENSOR].by_key()
     assert "emergency" not in built[Platform.SWITCH].by_key()
     assert "emergency" in built[Platform.BINARY_SENSOR].by_key()
+
+
+async def test_us_timers_are_date_time_pickers():
+    control = make_control("ClimateControllerUS", UUID, US_STATES, details={"connectedInputs": 0}, name="HVAC")
+    timers = build(Platform.DATETIME, control)
+    by_key = timers.by_key()
+    assert set(by_key) == {"fan-timer", "emergency-timer", "mode-timer"}
+    # 2027-01-01 00:00 UTC is 567993600 seconds after 2009-01-01.
+    await push(list(by_key.values()), fanTimerUntil=567993600, emergencyTimerUntil=-1, modeTimerUntil=0, mode=2)
+    assert by_key["fan-timer"].native_value == dt.datetime(2027, 1, 1, tzinfo=dt.UTC)
+    assert by_key["emergency-timer"].native_value is None
+    assert by_key["emergency-timer"].extra_state_attributes["endless"] is True
+    until = dt.datetime(2030, 1, 1, 12, tzinfo=dt.UTC)
+    seconds = int((until - dt.datetime(2009, 1, 1, tzinfo=dt.UTC)).total_seconds())
+    await by_key["fan-timer"].async_set_value(until)
+    await by_key["emergency-timer"].async_set_value(until)
+    # No "Mode after timer" select in this test: the current mode stays.
+    await by_key["mode-timer"].async_set_value(until)
+    assert timers.sent == [f"startVentilationTimer/{seconds}", f"startEmergencyTimer/{seconds}",
+                           f"startmodetimer/2/{seconds}/2"]
+    with pytest.raises(ServiceValidationError):
+        await by_key["fan-timer"].async_set_value(dt.datetime(2020, 1, 1, tzinfo=dt.UTC))
+
+
+async def test_us_timer_stop_buttons():
+    control = make_control("ClimateControllerUS", UUID, US_STATES, details={"connectedInputs": 0}, name="HVAC")
+    buttons = build(Platform.BUTTON, control)
+    by_key = buttons.by_key()
+    await push(list(by_key.values()), mode=3)
+    for key in ("fan-timer-stop", "emergency-timer-stop", "mode-timer-stop"):
+        await by_key[key].async_press()
+    assert buttons.sent == ["startVentilationTimer/0", "startEmergencyTimer/0", "startmodetimer/3/0/3"]
+    selects = build(Platform.SELECT, control).by_key()
+    assert selects["mode-after-timer"].options == ["Off", "Heating and cooling", "Heating", "Cooling"]
+
+
+def test_us_timers_set_by_logic_are_not_controls():
+    control = make_control("ClimateControllerUS", UUID, US_STATES, details={"connectedInputs": 0b10001},
+                           name="HVAC")
+    assert set(build(Platform.DATETIME, control).by_key()) == {"fan-timer"}
+    assert set(build(Platform.BUTTON, control).by_key()) == {"fan-timer-stop"}
+    assert "mode-after-timer" not in build(Platform.SELECT, control).by_key()

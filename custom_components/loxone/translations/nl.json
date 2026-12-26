@@ -766,6 +766,46 @@
           "description": "UUID van het item, zoals loxone.get_operating_mode_schedule het teruggeeft."
         }
       }
+    },
+    "set_alarm_clock_entry": {
+      "name": "Wekkeritem instellen",
+      "description": "Voegt een alarm toe aan een Loxone-wekker, of wijzigt er een. Kies de sensor Entries van de wekker. Velden die je weglaat, houden hun waarde.",
+      "fields": {
+        "entry": {
+          "name": "Item",
+          "description": "Id of naam van het item om te wijzigen; laat leeg om een item toe te voegen."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Naam van het alarm."
+        },
+        "time": {
+          "name": "Tijd",
+          "description": "Wanneer het alarm afgaat."
+        },
+        "active": {
+          "name": "Actief",
+          "description": "Of het alarm aan staat."
+        },
+        "modes": {
+          "name": "Bedrijfsmodi",
+          "description": "Id's of namen van de bedrijfsmodi waarop het alarm afgaat, zoals in Loxone Config (maandag tot zondag zijn 3 tot 9)."
+        },
+        "daily": {
+          "name": "Dagelijks",
+          "description": "Elke dag afgaan: voor items met een nachtlampje, anders worden alle weekdagen toegevoegd."
+        }
+      }
+    },
+    "delete_alarm_clock_entry": {
+      "name": "Wekkeritem verwijderen",
+      "description": "Verwijdert een alarm van een Loxone-wekker. Kies de sensor Entries van de wekker.",
+      "fields": {
+        "entry": {
+          "name": "Item",
+          "description": "Id of naam van het item."
+        }
+      }
     }
   },
   "issues": {
