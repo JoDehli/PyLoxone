@@ -5,6 +5,7 @@ from types import SimpleNamespace
 from homeassistant.const import EntityCategory, Platform
 
 from custom_components.loxone.controls import SetupContext, build_control_entities
+from tests.device_info import field
 from tests.spec_helpers import build, loxconfig, make_control, push
 
 UUID = "d1000000-0000-0000-ffff000000000001"
@@ -72,9 +73,9 @@ async def test_light_controller_circuit_gets_position_number_and_sensors():
     assert sent == ["30"]
     # On the light's device, below the controller, named like the light.
     device = position.device_info
-    assert device["identifiers"] == {("loxone", CIRCUIT)}
-    assert device["name"] == "Kitchen-Dimmer AI1"
-    assert device["via_device"] == ("loxone", LC_UUID)
+    assert field(device, "identifiers") == {("loxone", CIRCUIT)}
+    assert field(device, "name") == "Kitchen-Dimmer AI1"
+    assert field(device, "via_device") == ("loxone", LC_UUID)
     assert position.name == "Kitchen-Dimmer AI1 Position"
     assert all(e.entity_registry_enabled_default for e in (*numbers, *sensors))
 
