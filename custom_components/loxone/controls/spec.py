@@ -265,7 +265,10 @@ class SpecEntity(ControlEntity):
     """One state (and its commands) of a control, described by a spec."""
 
     def __init__(self, control: dict, spec: _Spec) -> None:
-        super().__init__(control, key=spec.key or None, suffix=spec.name or None, icon=spec.icon)
+        # ``device_model``: the model another entity of the control already
+        # gives the shared device (the first one wins, see get_or_create_device).
+        super().__init__(control, key=spec.key or None, suffix=spec.name or None, icon=spec.icon,
+                         model=control.get("device_model"))
         self.spec = spec
         self._state_uuid = (control.get("states") or {}).get(getattr(spec, "state", None) or "")
         self._raw: Any = None

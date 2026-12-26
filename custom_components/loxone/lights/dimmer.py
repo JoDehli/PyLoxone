@@ -23,6 +23,7 @@ class LoxoneDimmer(ControlEntity, LightEntity):
         self.states = control.get("states") or {}
         self._attr_is_on = STATE_UNKNOWN
         self._position = 0.0
+        self._position_value = None
         self._step = 1
         self._min_uuid = self.states.get("min", None)
         self._max_uuid = self.states.get("max", None)
@@ -61,7 +62,12 @@ class LoxoneDimmer(ControlEntity, LightEntity):
 
     @property
     def extra_state_attributes(self) -> dict:
-        return {**super().extra_state_attributes, "device_type": self._device_type}
+        attributes = {**super().extra_state_attributes, "device_type": self._device_type}
+        for key, value in (("position", self._position_value), ("min", self._min), ("max", self._max),
+                           ("step", self._step)):
+            if value not in (None, STATE_UNKNOWN):
+                attributes[key] = value
+        return attributes
 
     @cached_property
     def unique_id(self) -> str:
@@ -100,6 +106,7 @@ class LoxoneDimmer(ControlEntity, LightEntity):
             request_update = True
 
         if self._position_uuid in e.data:
+            self._position_value = e.data[self._position_uuid]
             if (
                 self._min is not None
                 and self._max is not None
