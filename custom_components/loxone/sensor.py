@@ -24,7 +24,7 @@ from homeassistant.const import (CONF_DEVICE_CLASS, CONF_NAME,
                                  UnitOfEnergy, UnitOfPower, UnitOfRatio,
                                  UnitOfSpeed, UnitOfTemperature, UnitOfVolume,
                                  UnitOfVolumeFlowRate, EntityCategory)
-from homeassistant.core import HomeAssistant, callback
+from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir, entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import DeviceInfo
@@ -35,8 +35,10 @@ from homeassistant.util import dt as dt_util
 from homeassistant.const import Platform
 from .const import CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, THROTTLE_KEEP_ALIVE_TIME
 from .controls import SetupContext, build_control_entities
+from .controls.base import ControlEntity
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
-                      get_or_create_device, temperature_unit_from_format)
+                      get_or_create_device, parse_loxone_state_code,
+                      temperature_unit_from_format)
 from .miniserver import get_miniserver_from_hass
 from custom_components.loxone import LoxoneEntity, miniserver
 
@@ -680,6 +682,33 @@ class LoxoneRoomControllerOverrideSensor(SensorEntity):
                 self._attr_options.append(self._attr_native_value)
             self.async_schedule_update_ha_state()
 
+# Structure File V17.0, p. 51, ClimateControllerUS currentStatus.
+# The documented bit numbers are one-based; unknown bits stay in the raw code.
+_HVAC_STATUS_FLAGS = (
+    "heating_stage_1",
+    "heating_stage_2",
+    "emergency_heating",
+    "cooling_stage_1",
+    "cooling_stage_2",
+    "switching_to_cooling",
+    "switching_to_heating",
+    "reversing_valve_delay",
+    "fan_overrun_delay",
+    "minimum_off_time_delay",
+    "heating_outdoor_temperature_limit",
+    "cooling_outdoor_temperature_limit",
+    "insufficient_cooling_demand",
+    "insufficient_heating_demand",
+)
+
+
+def _hvac_status_flags(status: int) -> list[str]:
+    """Decode known set bits; the raw code remains independently available."""
+    return [
+        flag for bit, flag in enumerate(_HVAC_STATUS_FLAGS) if status & (1 << bit)
+    ]
+
+
 class LoxoneClimateController(LoxoneEntity, SensorEntity):
     """Climate controller sensor that fires demand events for IRoomControllerV2.
 
@@ -713,7 +742,11 @@ class LoxoneClimateController(LoxoneEntity, SensorEntity):
         for key in set(self._stateAttribUuids.values()) & e.data.keys():
             raw = e.data[key]
             # Parse JSON control lists from the Miniserver
-            if isinstance(raw, str) and raw.startswith("["):
+            if (
+                key == self._stateAttribUuids.get("controls")
+                and isinstance(raw, str)
+                and raw.startswith("[")
+            ):
                 try:
                     parsed = json.loads(raw)
                     self._stateAttribValues[key] = parsed
@@ -757,13 +790,59 @@ class LoxoneClimateController(LoxoneEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self):
-        """Return detailed demand attributes."""
-        return {
+        """Return linked-room counts and native HVAC diagnostics."""
+        attrs = {
             **self._attr_extra_state_attributes,
             "heat_demand": self._heat_demand,
             "cool_demand": self._cool_demand,
             "device_type": self.type,
         }
+        for state_name, attribute_name in (
+            ("stage", "stage"),
+            ("currentStatus", "current_status"),
+        ):
+            state_uuid = self._stateAttribUuids.get(state_name)
+            value = parse_loxone_state_code(self._stateAttribValues.get(state_uuid))
+            if value is not None:
+                attrs[attribute_name] = value
+        status = attrs.get("current_status")
+        if status is not None and status >= 0:
+            attrs["current_status_flags"] = _hvac_status_flags(status)
+        return attrs
+
+class LoxoneHVACPercentageSensor(ControlEntity, SensorEntity):
+    """An optional diagnostic sensor for a native HVAC percentage."""
+
+    _attr_native_unit_of_measurement = PERCENTAGE
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_entity_registry_enabled_default = False
+
+    def __init__(
+        self,
+        control: dict,
+        state_uuid: str,
+        *,
+        key: str,
+        label: str,
+        state_class: SensorStateClass | None,
+    ) -> None:
+        """Follow one native state while sharing the parent HVAC device."""
+        super().__init__(control, key=key, suffix=label)
+        self._state_uuid = state_uuid
+        self._attr_state_class = state_class
+
+    async def event_handler(self, event: Event) -> None:
+        """Store a valid percentage when the Miniserver pushes its state."""
+        value = event.data.get(self._state_uuid)
+        if (
+            isinstance(value, (int, float))
+            and not isinstance(value, bool)
+            and 0 <= value <= 100  # noqa: PLR2004
+            and value != self.native_value
+        ):
+            self._attr_native_value = value
+            self.async_write_ha_state()
+
 
 class LoxoneNotificationsSensor(LoxoneEntity, SensorEntity):
     _attr_should_poll = False

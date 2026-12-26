@@ -34,3 +34,31 @@ homeassistant:
     sensor.*humidity*:
       device_class: humidity
 ```
+
+## Heating diagnostics
+
+PyLoxone supports heating diagnostics on both `ClimateController` and
+`ClimateControllerUS` when the Miniserver reports the corresponding native
+states: `stage`, `currentStatus`, `demandHeat`, `demandCool`, and `threshold`.
+Availability depends on the controller and firmware. Loxone's V17 structure
+file lists these states under `ClimateControllerUS`.
+
+The HVAC summary sensor exposes `stage` (0 off, 1 first stage, 2 second
+stage) and `current_status` (the native status bitmask) as independent values.
+`current_status_flags` decodes the status bitmask using the documented flag
+names, such as `heating_stage_1` and `insufficient_heating_demand`. A zero
+status yields an empty list. Unknown bits remain available in the raw
+`current_status`. The `heat_demand` and `cool_demand` attributes count linked
+rooms requesting heat or cooling.
+
+The **Heating demand**, **Cooling demand**, and **Switch-on threshold**
+diagnostic sensors are read-only percentages and disabled
+by default. Enable them from the HVAC device's entity list in Home Assistant.
+The two demand sensors support Home Assistant long-term statistics. The
+threshold is a setting and has regular state history when Recorder includes
+the sensor.
+
+The `IRoomControllerV2` climate entity exposes `prepare_state` (-1 cooling
+down, 0 idle, 1 heating up). Diagnostic attributes appear when their native
+values are available. See the [Loxone structure file specification](https://www.loxone.com/enen/wp-content/uploads/sites/3/2026/04/1700_Structure-File.pdf)
+for the status flags and controller state definitions.
