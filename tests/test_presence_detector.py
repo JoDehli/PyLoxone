@@ -3,6 +3,7 @@
 import datetime as dt
 
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
+from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import Platform
 
 from tests.spec_helpers import build, make_control, push
@@ -35,6 +36,20 @@ async def test_all_states_are_shown():
     assert numbers["time"].native_value == 300
     await numbers["time"].async_set_native_value(600)
     assert built_numbers.sent == ["time/600"]
+
+
+async def test_active_until_and_locked_until_are_timestamps():
+    # Not in the structure file 17.3; both real structure files carry them.
+    control = make_control("PresenceDetector", UUID, [*STATES, "activeUntil", "lockedUntil"], details={})
+    sensors = build(Platform.SENSOR, control).by_key()
+    assert {"active-until", "locked-until"} <= set(sensors)
+    assert sensors["active-until"].device_class == SensorDeviceClass.TIMESTAMP
+    await push(list(sensors.values()), activeUntil=86400 + 300, lockedUntil=2 * 86400)
+    assert sensors["active-until"].native_value == dt.datetime(2009, 1, 2, 0, 5, tzinfo=dt.UTC)
+    assert sensors["locked-until"].native_value == dt.datetime(2009, 1, 3, tzinfo=dt.UTC)
+    await push(list(sensors.values()), activeUntil=0, lockedUntil=0)
+    assert sensors["active-until"].native_value is None
+    assert sensors["locked-until"].native_value is None
 
 
 def test_overrun_time_set_by_the_logic_is_read_only():
