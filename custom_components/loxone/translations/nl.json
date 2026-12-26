@@ -806,6 +806,28 @@
           "description": "Id of naam van het item."
         }
       }
+    },
+    "import_statistics": {
+      "name": "Statistieken importeren",
+      "description": "Importeert de uurgeschiedenis van de tellers van een Loxone-besturing (statisticV2, bijvoorbeeld de energie van een meter) van de Miniserver in de langetermijnstatistieken van Home Assistant, als loxone:uuid_output.",
+      "fields": {
+        "entity_id": {
+          "name": "Entiteit",
+          "description": "Een entiteit van de besturing, bijvoorbeeld de sensor van de meter."
+        },
+        "uuid": {
+          "name": "UUID van de besturing",
+          "description": "In plaats van de entiteit, de uuid van de besturing."
+        },
+        "allow_unencrypted": {
+          "name": "Onversleuteld toestaan",
+          "description": "De statistieken via gewoon HTTP lezen, waarbij het wachtwoord onversleuteld wordt verstuurd."
+        },
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Alleen nodig bij meerdere Miniservers."
+        }
+      }
     }
   },
   "issues": {

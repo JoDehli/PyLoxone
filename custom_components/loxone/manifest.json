@@ -4,6 +4,7 @@
   "codeowners": ["@JoDehli"],
   "config_flow": true,
   "dependencies": [],
+  "after_dependencies": ["recorder"],
   "documentation": "https://github.com/JoDehli/PyLoxone",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/JoDehli/PyLoxone/issues",

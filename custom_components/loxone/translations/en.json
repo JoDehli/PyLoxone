@@ -806,6 +806,28 @@
           "description": "Id or name of the entry."
         }
       }
+    },
+    "import_statistics": {
+      "name": "Import statistics",
+      "description": "Imports the hourly history of a Loxone control's counters (statisticV2, for example a meter's energy) from the Miniserver into Home Assistant's long-term statistics, as loxone:uuid_output.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "An entity of the control, for example the meter's sensor."
+        },
+        "uuid": {
+          "name": "Control UUID",
+          "description": "Instead of the entity, the control's uuid."
+        },
+        "allow_unencrypted": {
+          "name": "Allow unencrypted",
+          "description": "Read the statistics over plain HTTP, which sends the password unencrypted."
+        },
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Only needed with several Miniservers."
+        }
+      }
     }
   },
   "issues": {

@@ -796,6 +796,28 @@
           "description": "Id oder Name des Eintrags."
         }
       }
+    },
+    "import_statistics": {
+      "name": "Statistiken importieren",
+      "description": "Importiert den stündlichen Verlauf der Zähler eines Loxone-Bausteins (statisticV2, zum Beispiel die Energie eines Zählers) vom Miniserver in die Langzeitstatistiken von Home Assistant, als loxone:uuid_output.",
+      "fields": {
+        "entity_id": {
+          "name": "Entität",
+          "description": "Eine Entität des Bausteins, zum Beispiel der Sensor des Zählers."
+        },
+        "uuid": {
+          "name": "UUID des Bausteins",
+          "description": "Statt der Entität die uuid des Bausteins."
+        },
+        "allow_unencrypted": {
+          "name": "Unverschlüsselt erlauben",
+          "description": "Die Statistiken über einfaches HTTP lesen, wobei das Passwort unverschlüsselt gesendet wird."
+        },
+        "config_entry_id": {
+          "name": "Miniserver",
+          "description": "Nur bei mehreren Miniservern nötig."
+        }
+      }
     }
   },
   "issues": {

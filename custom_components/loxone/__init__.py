@@ -470,6 +470,9 @@ async def async_setup(hass, config):
     from .schedule_actions import async_register_schedule_actions
 
     async_register_schedule_actions(hass)
+    from .statistics_import import async_register_statistics_actions
+
+    async_register_statistics_actions(hass)
 
     if DOMAIN in config:
         hass.async_create_task(
