@@ -77,6 +77,17 @@ data:
 
 The room controller must be in an automatic operating mode; in a manual mode or when it is off there is no schedule to return to, and the call fails. The duration must be between one minute and 24 hours.
 
+## Audioserver (PyLoxone-Audio)
+
+Every `AudioZoneV2` media player is built on [PyLoxone-Audio](https://github.com/davehocking/PyLoxone-Audio) (0.1.1, installed with the integration). Without the options below it works through the Miniserver only.
+
+- **"Audioserver host"** (optional; the bare host name or IP address, no port, URL or credentials; port 7091 is used): the zones also show the track title, artist, album, cover art, position, shuffle and repeat from the Audioserver, and next/previous are hidden while a radio stream plays.
+- **"Use Audio Server player play/pause"** (experimental, off by default, needs the host): play and pause go to the Audioserver instead of the Miniserver, and the zones also get announcements of a media file or URL (`media_player.play_media` with `announce: true`), radio and catalogue browsing and search, the last sources as **Source**, seek, shuffle and repeat. It logs in with the Miniserver user's token. A request whose outcome is not confirmed is not retried and does not fall back to the Miniserver.
+
+Favourites and texts to speak (`favorite`, `tts`) always go through the Miniserver.
+
+The hidden diagnostic switch **Audio diagnostics** (off by default) records Audioserver commands and feedback on the Home Assistant host for 24 hours, without audio, titles or announcement texts. While it is on, the entry's diagnostics download contains this record next to the structure file.
+
 ## Mood scenes
 
 With the integration option **"Generate scenes"** turned on, the integration creates a scene for every mood of every `LightControllerV2`, named `<controller>-<mood>` (for example `Kitchen-Evening`). Activating the scene switches the controller to that mood. The scenes are created after a short delay, set by **"Delay for the scene generation if enabled"**, so that the light entities exist first.

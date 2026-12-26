@@ -43,9 +43,10 @@ def _alarm(control: dict, ctx: SetupContext) -> list:
 
 
 def _audio_zone(control: dict, ctx: SetupContext) -> list:
-    from ..media_player import LoxoneAudioZoneV2
+    # With an Audioserver host in the options: the zone with its features.
+    from ..media_player import audio_zone_entity
 
-    return [LoxoneAudioZoneV2(**{**control, "hass": ctx.hass})]
+    return [audio_zone_entity(ctx.hass, ctx.config_entry, {**control, "hass": ctx.hass})]
 
 
 # AudioZoneV2 (structure file 17.3): the states next to the media player.

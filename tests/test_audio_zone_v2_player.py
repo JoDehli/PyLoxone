@@ -15,7 +15,8 @@ STATES = {name: f"s-{name}" for name in ("playState", "power", "volume", "volume
 
 def _zone(**details):
     sent = []
-    hass = SimpleNamespace(bus=SimpleNamespace(async_fire=lambda domain, data: sent.append(data["value"])))
+    # ``data``: the player checks the Spotify fences of PyLoxone-Audio there.
+    hass = SimpleNamespace(data={}, bus=SimpleNamespace(async_fire=lambda domain, data: sent.append(data["value"])))
     zone = LoxoneAudioZoneV2(name="Kitchen", uuidAction=UUID, type="AudioZoneV2", room="Kitchen", cat="",
                              details=details, states=STATES, hass=hass)
     zone.async_schedule_update_ha_state = lambda *a, **k: None

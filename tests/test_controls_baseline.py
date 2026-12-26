@@ -69,7 +69,9 @@ def _collect(hass) -> list[dict]:
         records.append(
             {
                 "domain": entry.domain,
-                "unique_id": entry.unique_id,
+                # Entry-level entities (the switch "Audio diagnostics") carry the
+                # random config entry id; the snapshot keeps a placeholder.
+                "unique_id": entry.unique_id.replace(entry.config_entry_id or "\0", "<entry_id>"),
                 "entity_id": entry.entity_id,
                 "original_name": entry.original_name,
                 "disabled": entry.disabled_by is not None,
