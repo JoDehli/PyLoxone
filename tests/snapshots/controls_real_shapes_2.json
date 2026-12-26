@@ -17109,6 +17109,57 @@
   {
     "attributes": {
       "category": "Category 5",
+      "device_class": "timestamp",
+      "device_type": "PresenceDetector",
+      "friendly_name": "PresenceDetector 1 Active until",
+      "icon": "mdi:timer-sand",
+      "platform": "loxone",
+      "room": "Room 3",
+      "state_key": "activeUntil",
+      "uuid": "1f0000b6-0000-4000-ffff0000000000b6"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PresenceDetector",
+      "model_id": null,
+      "name": "PresenceDetector 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f0000b4-0000-4000-ffff0000000000b4",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f0000b6-0000-4000-ffff0000000000b6",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_presencedetector_1_active_until",
+    "original_name": "PresenceDetector 1 Active until",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": "mdi:timer-sand",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f0000b6-0000-4000-ffff0000000000b6-active-until"
+  },
+  {
+    "attributes": {
+      "category": "Category 5",
       "device_type": "PresenceDetector",
       "friendly_name": "PresenceDetector 1 Lock reason",
       "icon": "mdi:information-outline",
@@ -17155,6 +17206,57 @@
     },
     "state": "unknown",
     "unique_id": "1f0000b6-0000-4000-ffff0000000000b6-info-text"
+  },
+  {
+    "attributes": {
+      "category": "Category 5",
+      "device_class": "timestamp",
+      "device_type": "PresenceDetector",
+      "friendly_name": "PresenceDetector 1 Locked until",
+      "icon": "mdi:lock-clock",
+      "platform": "loxone",
+      "room": "Room 3",
+      "state_key": "lockedUntil",
+      "uuid": "1f0000b6-0000-4000-ffff0000000000b6"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PresenceDetector",
+      "model_id": null,
+      "name": "PresenceDetector 1",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f0000b4-0000-4000-ffff0000000000b4",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f0000b6-0000-4000-ffff0000000000b6",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_presencedetector_1_locked_until",
+    "original_name": "PresenceDetector 1 Locked until",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": "mdi:lock-clock",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f0000b6-0000-4000-ffff0000000000b6-locked-until"
   },
   {
     "attributes": {

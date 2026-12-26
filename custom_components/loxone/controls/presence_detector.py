@@ -6,7 +6,10 @@ presence inputs of other blocks (Ventilation, Sauna) are made there and
 stay ``presence``.
 
 States used: ``active`` (presence), ``activeSince`` (seconds since 2009:
-the sensor "Active since"), ``locked`` (binary sensor "Locked"),
+the sensor "Active since"), ``activeUntil`` / ``lockedUntil`` (seconds
+since 2009, 0 = none: the sensors "Active until" / "Locked until"; not in
+the structure file 17.3, but in both real structure files and the
+community API documentation), ``locked`` (binary sensor "Locked"),
 ``infoText`` (sensor "Lock reason": why it is locked), ``time`` (the
 overrun time in seconds: a number, ``time/{value}``; a sensor when the
 logic sets it, ``parameterConnections`` bit 0). Details: ``maxEntries``
@@ -117,6 +120,10 @@ CONTROLS = spec_controls(
     sensors=(
         SensorSpec(key="active-since", state="activeSince", name="Active since",
                    device_class=SensorDeviceClass.TIMESTAMP, value=loxone_time, icon="mdi:motion-sensor"),
+        SensorSpec(key="active-until", state="activeUntil", name="Active until",
+                   device_class=SensorDeviceClass.TIMESTAMP, value=loxone_time, icon="mdi:timer-sand"),
+        SensorSpec(key="locked-until", state="lockedUntil", name="Locked until",
+                   device_class=SensorDeviceClass.TIMESTAMP, value=loxone_time, icon="mdi:lock-clock"),
         SensorSpec(key="info-text", state="infoText", name="Lock reason", value=text,
                    icon="mdi:information-outline"),
         SensorSpec(key="time", state="time", name="Overrun time", device_class=SensorDeviceClass.DURATION,
