@@ -772,8 +772,8 @@ class LoxoneClimateController(LoxoneEntity, SensorEntity):
         # Last demand fired per room controller. The Miniserver resends the
         # whole control list every second or so, mostly unchanged. Shared via
         # hass.data so room controllers added later can read the current value.
-        self._last_demand: dict[str, int] = self.hass.data.setdefault(
-            CLIMATE_DEMAND_KEY, {}
+        self._last_demand: dict[str, int] = (
+            self.hass.data.setdefault(CLIMATE_DEMAND_KEY, {}) if self.hass is not None else {}
         )
         self.type = "ClimateController"
 
