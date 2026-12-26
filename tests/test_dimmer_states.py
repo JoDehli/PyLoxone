@@ -61,9 +61,8 @@ def _build(platform, generate_subcontrols):
 
 
 async def test_light_controller_circuit_gets_position_number_and_sensors():
-    numbers = _build(Platform.NUMBER, True)
-    sensors = _build(Platform.SENSOR, True)
-    # The circuit only; the master brightness stays a light on the controller's device.
+    numbers = [n for n in _build(Platform.NUMBER, True) if n.unique_id.startswith(CIRCUIT)]
+    sensors = [s for s in _build(Platform.SENSOR, True) if s.unique_id.startswith(CIRCUIT)]
     assert [n.unique_id for n in numbers] == [f"{CIRCUIT}-position"]
     assert {s.unique_id for s in sensors} == {f"{CIRCUIT}-{key}" for key in ("position-state", "min", "max", "step")}
     (position,) = numbers
@@ -81,6 +80,23 @@ async def test_light_controller_circuit_gets_position_number_and_sensors():
 
 
 def test_light_controller_circuit_entities_follow_the_subcontrol_option():
-    entities = [*_build(Platform.NUMBER, False), *_build(Platform.SENSOR, False)]
+    entities = [e for e in (*_build(Platform.NUMBER, False), *_build(Platform.SENSOR, False))
+                if e.unique_id.startswith(CIRCUIT)]
     assert entities and not any(e.entity_registry_enabled_default for e in entities)
+
+
+async def test_master_brightness_gets_position_number_on_the_controller_device():
+    # Enabled like the "Master brightness" light, also without the sub-control option.
+    numbers = [n for n in _build(Platform.NUMBER, False) if n.unique_id.startswith(MASTER)]
+    sensors = [s for s in _build(Platform.SENSOR, False) if s.unique_id.startswith(MASTER)]
+    assert [n.unique_id for n in numbers] == [f"{MASTER}-position"]
+    assert {s.unique_id for s in sensors} == {f"{MASTER}-{key}" for key in ("position-state", "min", "max", "step")}
+    (position,) = numbers
+    assert position.name == "Kitchen Master brightness Position"
+    assert field(position.device_info, "identifiers") == {("loxone", LC_UUID)}
+    assert all(e.entity_registry_enabled_default for e in (*numbers, *sensors))
+    sent = []
+    position.send = sent.append
+    await position.async_set_native_value(80)
+    assert sent == ["80"]
 
