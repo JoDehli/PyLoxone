@@ -8063,6 +8063,55 @@
   {
     "attributes": {
       "category": "Category 8",
+      "device_type": "Tracker",
+      "friendly_name": "AalEmergency 1 Tracker events Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 6",
+      "uuid": "1f000008-0000-4000-ffff000000000008/events"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "AalEmergency 1 Tracker events",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000001-0000-4000-ffff000000000001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000008-0000-4000-ffff000000000008/events",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_aalemergency_1_tracker_events_maximum_entries",
+    "original_name": "AalEmergency 1 Tracker events Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "20",
+    "unique_id": "1f000008-0000-4000-ffff000000000008/events-max-entries"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
       "device_class": "enum",
       "device_type": "Alarm",
       "friendly_name": "Alarm 1 Next alarm level",
@@ -8312,6 +8361,55 @@
     },
     "state": "unknown",
     "unique_id": "1f000009-0000-4000-ffff000000000009/sensors"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_type": "Tracker",
+      "friendly_name": "Alarm 1 Tracker sensors Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 6",
+      "uuid": "1f000009-0000-4000-ffff000000000009/sensors"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "Alarm 1 Tracker sensors",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000009-0000-4000-ffff000000000009",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000009-0000-4000-ffff000000000009/sensors",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_alarm_1_tracker_sensors_maximum_entries",
+    "original_name": "Alarm 1 Tracker sensors Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "40",
+    "unique_id": "1f000009-0000-4000-ffff000000000009/sensors-max-entries"
   },
   {
     "attributes": {
@@ -12631,6 +12729,55 @@
   },
   {
     "attributes": {
+      "category": "Category 5",
+      "device_type": "Tracker",
+      "friendly_name": "PresenceDetector 1 Tracker sensors Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 3",
+      "uuid": "1f000145-0000-4000-ffff000000000145/sensors"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "PresenceDetector 1 Tracker sensors",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f00005e-0000-4000-ffff00000000005e",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000145-0000-4000-ffff000000000145/sensors",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_presencedetector_1_tracker_sensors_maximum_entries",
+    "original_name": "PresenceDetector 1 Tracker sensors Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "20",
+    "unique_id": "1f000145-0000-4000-ffff000000000145/sensors-max-entries"
+  },
+  {
+    "attributes": {
       "category": "Category 12",
       "device_class": "timestamp",
       "device_type": "PulseAt",
@@ -13566,6 +13713,55 @@
     },
     "state": "unknown",
     "unique_id": "1f000161-0000-4000-ffff000000000161/sensors"
+  },
+  {
+    "attributes": {
+      "category": "Category 8",
+      "device_type": "Tracker",
+      "friendly_name": "SmokeAlarm 1 Tracker sensors Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 6",
+      "uuid": "1f000161-0000-4000-ffff000000000161/sensors"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "SmokeAlarm 1 Tracker sensors",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000161-0000-4000-ffff000000000161",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000161-0000-4000-ffff000000000161/sensors",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_smokealarm_1_tracker_sensors_maximum_entries",
+    "original_name": "SmokeAlarm 1 Tracker sensors Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "40",
+    "unique_id": "1f000161-0000-4000-ffff000000000161/sensors-max-entries"
   },
   {
     "attributes": {
@@ -14555,6 +14751,55 @@
     },
     "state": "unknown",
     "unique_id": "1f00019a-0000-4000-ffff00000000019a/events"
+  },
+  {
+    "attributes": {
+      "category": "Category 7",
+      "device_type": "Tracker",
+      "friendly_name": "SteakThermo 1 Tracker events Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 2",
+      "uuid": "1f00019a-0000-4000-ffff00000000019a/events"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "SteakThermo 1 Tracker events",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f00017e-0000-4000-ffff00000000017e",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00019a-0000-4000-ffff00000000019a/events",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_2_steakthermo_1_tracker_events_maximum_entries",
+    "original_name": "SteakThermo 1 Tracker events Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "20",
+    "unique_id": "1f00019a-0000-4000-ffff00000000019a/events-max-entries"
   },
   {
     "attributes": {
@@ -15891,6 +16136,55 @@
     },
     "state": "unknown",
     "unique_id": "1f0001d2-0000-4000-ffff0000000001d2/history"
+  },
+  {
+    "attributes": {
+      "category": "Category 11",
+      "device_type": "Tracker",
+      "friendly_name": "Wallbox2 1 Tracker history Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 4",
+      "uuid": "1f0001d2-0000-4000-ffff0000000001d2/history"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "Wallbox2 1 Tracker history",
+      "suggested_area": "Room 4",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000093-0000-4000-ffff000000000093",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f0001d2-0000-4000-ffff0000000001d2/history",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_4_wallbox2_1_tracker_history_maximum_entries",
+    "original_name": "Wallbox2 1 Tracker history Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "100",
+    "unique_id": "1f0001d2-0000-4000-ffff0000000001d2/history-max-entries"
   },
   {
     "attributes": {

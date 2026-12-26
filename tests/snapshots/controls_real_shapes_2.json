@@ -11562,6 +11562,55 @@
   },
   {
     "attributes": {
+      "category": "Category 6",
+      "device_type": "Tracker",
+      "friendly_name": "Alarm 1 Tracker sensors Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 1",
+      "uuid": "1f000001-0000-4000-ffff000000000001/sensors"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "Alarm 1 Tracker sensors",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000001-0000-4000-ffff000000000001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000001-0000-4000-ffff000000000001/sensors",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_alarm_1_tracker_sensors_maximum_entries",
+    "original_name": "Alarm 1 Tracker sensors Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "40",
+    "unique_id": "1f000001-0000-4000-ffff000000000001/sensors-max-entries"
+  },
+  {
+    "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 10 Alarm volume",
@@ -19892,6 +19941,55 @@
   },
   {
     "attributes": {
+      "category": "Category 10",
+      "device_type": "Tracker",
+      "friendly_name": "PowerUnit 1 Tracker events Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 1",
+      "uuid": "1f0001cb-0000-4000-ffff0000000001cb/events"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "PowerUnit 1 Tracker events",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f0001bd-0000-4000-ffff0000000001bd",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f0001cb-0000-4000-ffff0000000001cb/events",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_powerunit_1_tracker_events_maximum_entries",
+    "original_name": "PowerUnit 1 Tracker events Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "100",
+    "unique_id": "1f0001cb-0000-4000-ffff0000000001cb/events-max-entries"
+  },
+  {
+    "attributes": {
       "category": "Category 5",
       "device_type": "Tracker",
       "friendly_name": "PresenceDetector 1 Tracker sensors",
@@ -19941,6 +20039,55 @@
     },
     "state": "unknown",
     "unique_id": "1f00020d-0000-4000-ffff00000000020d/sensors"
+  },
+  {
+    "attributes": {
+      "category": "Category 5",
+      "device_type": "Tracker",
+      "friendly_name": "PresenceDetector 1 Tracker sensors Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 3",
+      "uuid": "1f00020d-0000-4000-ffff00000000020d/sensors"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "PresenceDetector 1 Tracker sensors",
+      "suggested_area": "Room 3",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f0000b6-0000-4000-ffff0000000000b6",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00020d-0000-4000-ffff00000000020d/sensors",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_3_presencedetector_1_tracker_sensors_maximum_entries",
+    "original_name": "PresenceDetector 1 Tracker sensors Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "50",
+    "unique_id": "1f00020d-0000-4000-ffff00000000020d/sensors-max-entries"
   },
   {
     "attributes": {
@@ -20466,6 +20613,55 @@
     },
     "state": "unknown",
     "unique_id": "1f000216-0000-4000-ffff000000000216/sensors"
+  },
+  {
+    "attributes": {
+      "category": "Category 6",
+      "device_type": "Tracker",
+      "friendly_name": "SmokeAlarm 1 Tracker sensors Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 1",
+      "uuid": "1f000216-0000-4000-ffff000000000216/sensors"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "SmokeAlarm 1 Tracker sensors",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000216-0000-4000-ffff000000000216",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000216-0000-4000-ffff000000000216/sensors",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_1_smokealarm_1_tracker_sensors_maximum_entries",
+    "original_name": "SmokeAlarm 1 Tracker sensors Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "40",
+    "unique_id": "1f000216-0000-4000-ffff000000000216/sensors-max-entries"
   },
   {
     "attributes": {
@@ -21250,6 +21446,55 @@
     },
     "state": "unknown",
     "unique_id": "1f00026e-0000-4000-ffff00000000026e/history"
+  },
+  {
+    "attributes": {
+      "category": "Category 10",
+      "device_type": "Tracker",
+      "friendly_name": "Wallbox2 1 Tracker history Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Room 6",
+      "uuid": "1f00026e-0000-4000-ffff00000000026e/history"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "Wallbox2 1 Tracker history",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000125-0000-4000-ffff000000000125",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00026e-0000-4000-ffff00000000026e/history",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.room_6_wallbox2_1_tracker_history_maximum_entries",
+    "original_name": "Wallbox2 1 Tracker history Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "100",
+    "unique_id": "1f00026e-0000-4000-ffff00000000026e/history-max-entries"
   },
   {
     "attributes": {

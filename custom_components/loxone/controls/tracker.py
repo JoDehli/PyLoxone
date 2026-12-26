@@ -9,7 +9,8 @@ AlarmChain, Irrigation, MailBox, PowerUnit). As a sub-control a tracker gets
 its own device (model ``Tracker``) below the parent's device.
 
 The sensor shows the first entry (the newest, as the Loxone app shows it);
-all entries are in the ``entries`` attribute.
+all entries are in the ``entries`` attribute. ``details.maxEntries`` is also
+the diagnostic sensor "Maximum entries" on the tracker's device.
 
 The tracker of a Wallbox2 (its charging history) has one JSON object per
 entry, a session as the wallbox's ``session`` state. Those entries are
@@ -23,7 +24,10 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from .spec import SensorSpec, number, spec_controls, unix_time
+from homeassistant.const import Platform
+
+from .base import SetupContext
+from .spec import SensorSpec, integer, number, spec_controls, unix_time
 
 
 def entries(value: Any) -> list[str]:
@@ -85,6 +89,17 @@ def _attributes(value: Any, control: dict) -> dict:
     return attributes
 
 
+def _max_entries(control: dict, ctx: SetupContext) -> list:
+    """``details.maxEntries`` as a diagnostic sensor (no state: it changes
+    with the structure)."""
+    from .alarm_media import ZoneDetailSensor
+
+    value = integer((control.get("details") or {}).get("maxEntries"))
+    if value is None:
+        return []
+    return [ZoneDetailSensor(control, "max-entries", "Maximum entries", value, {}, "mdi:format-list-numbered")]
+
+
 CONTROLS = spec_controls(
     ("Tracker",),
     subcontrols=True,
@@ -92,4 +107,5 @@ CONTROLS = spec_controls(
         SensorSpec(key="", state="entries", name="", value=_latest, attributes=_attributes,
                    icon="mdi:format-list-bulleted"),
     ),
+    extra={Platform.SENSOR: _max_entries},
 )
