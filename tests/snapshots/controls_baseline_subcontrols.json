@@ -699,6 +699,50 @@
     "attributes": {
       "device_class": "window",
       "device_type": "WindowMonitor",
+      "friendly_name": "Window Monitor",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec704-0003-4a7b-9c3d-1a2b3c4d5e93",
+      "uuid": "5e1ec704-0001-4a7b-9c3d-1a2b3c4d5e91"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "WindowMonitor",
+      "model_id": null,
+      "name": "Window Monitor",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0001-4a7b-9c3d-1a2b3c4d5e91",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.parlour_window_monitor",
+    "original_name": null,
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": true,
+      "original_device_class": "window",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0001-4a7b-9c3d-1a2b3c4d5e91"
+  },
+  {
+    "attributes": {
+      "device_class": "window",
+      "device_type": "WindowMonitor",
       "friendly_name": "Test Window",
       "install_place": "Window",
       "monitor": "Window Monitor",
@@ -716,7 +760,12 @@
       "name": "Test Window",
       "suggested_area": "Parlour",
       "sw_version": null,
-      "via_device": null
+      "via_device": [
+        [
+          "5e1ec704-0001-4a7b-9c3d-1a2b3c4d5e91",
+          "loxone"
+        ]
+      ]
     },
     "device_identifiers": [
       [
@@ -740,6 +789,50 @@
     },
     "state": "unknown",
     "unique_id": "5e1ec704-0002-4a7b-9c3d-1a2b3c4d5e92-window"
+  },
+  {
+    "attributes": {
+      "device_class": "window",
+      "device_type": "WindowMonitor",
+      "friendly_name": "Second Window Monitor",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec704-0006-4a7b-9c3d-1a2b3c4d5ea6",
+      "uuid": "5e1ec704-0005-4a7b-9c3d-1a2b3c4d5ea5"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "WindowMonitor",
+      "model_id": null,
+      "name": "Second Window Monitor",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0005-4a7b-9c3d-1a2b3c4d5ea5",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.parlour_second_window_monitor",
+    "original_name": null,
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": true,
+      "original_device_class": "window",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0005-4a7b-9c3d-1a2b3c4d5ea5"
   },
   {
     "attributes": {
@@ -3684,7 +3777,12 @@
       "name": "Test Window",
       "suggested_area": "Parlour",
       "sw_version": null,
-      "via_device": null
+      "via_device": [
+        [
+          "5e1ec704-0001-4a7b-9c3d-1a2b3c4d5e91",
+          "loxone"
+        ]
+      ]
     },
     "device_identifiers": [
       [

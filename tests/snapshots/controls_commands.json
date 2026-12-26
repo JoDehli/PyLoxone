@@ -308,6 +308,25 @@
     "attributes": {
       "device_class": "window",
       "device_type": "WindowMonitor",
+      "friendly_name": "Second Window Monitor",
+      "open_windows": [
+        "Test Window (Window)"
+      ],
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec704-0006-4a7b-9c3d-1a2b3c4d5ea6",
+      "uuid": "5e1ec704-0005-4a7b-9c3d-1a2b3c4d5ea5",
+      "windows": {
+        "Test Window (Window)": "tilted"
+      }
+    },
+    "entity_id": "binary_sensor.parlour_second_window_monitor",
+    "state": "on"
+  },
+  {
+    "attributes": {
+      "device_class": "window",
+      "device_type": "WindowMonitor",
       "friendly_name": "Test Window",
       "icon": "mdi:window-open-variant",
       "install_place": "Window",
@@ -374,6 +393,25 @@
       "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
     },
     "entity_id": "binary_sensor.parlour_wallbox_vehicle_connected",
+    "state": "on"
+  },
+  {
+    "attributes": {
+      "device_class": "window",
+      "device_type": "WindowMonitor",
+      "friendly_name": "Window Monitor",
+      "open_windows": [
+        "Test Window (Window)"
+      ],
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec704-0003-4a7b-9c3d-1a2b3c4d5e93",
+      "uuid": "5e1ec704-0001-4a7b-9c3d-1a2b3c4d5e91",
+      "windows": {
+        "Test Window (Window)": "tilted"
+      }
+    },
+    "entity_id": "binary_sensor.parlour_window_monitor",
     "state": "on"
   },
   {
