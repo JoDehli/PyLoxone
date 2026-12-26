@@ -11,8 +11,10 @@ Commands used: ``manage``, ``setMinSoc/{value}``, ``setMaxSpwr/{value}``
 (numbers, only when the parameter is not locked; a locked parameter is a
 sensor). The loads are only known from the ``loads`` state, not from the
 structure, so they are one sensor (number of active loads) with the loads
-as an attribute; the per-load commands (``{uuid}/activate``, ...) are not
-exposed.
+as an attribute, and a select per load, added when the load first appears
+in ``loads``: Automatic (``{load uuid}/automatic``), On until midnight
+(``{load uuid}/activate``), Off until midnight (``{load uuid}/deactivate``).
+The select shows ``activatedManually`` / ``deactivatedManually``.
 """
 
 from __future__ import annotations
@@ -20,9 +22,15 @@ from __future__ import annotations
 from typing import Any
 
 from homeassistant.components.number import NumberDeviceClass, NumberMode
+from homeassistant.components.select import SelectEntity
+from homeassistant.const import Platform
+from homeassistant.core import callback
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfPower
 
+from ..const import EVENT
+from .base import ControlEntity, SetupContext
 from .spec import ButtonSpec, NumberSpec, SensorSpec, json_value, spec_controls
 
 
@@ -44,11 +52,84 @@ def _power(key: str, state: str, name: str, **kw) -> SensorSpec:
                       unit=UnitOfPower.KILO_WATT, state_class=SensorStateClass.MEASUREMENT, **kw)
 
 
+LOAD_AUTOMATIC, LOAD_ON, LOAD_OFF = "Automatic", "On until midnight", "Off until midnight"
+LOAD_COMMANDS = {LOAD_AUTOMATIC: "automatic", LOAD_ON: "activate", LOAD_OFF: "deactivate"}
+
+
+def load_mode(load: dict) -> str:
+    if load.get("activatedManually"):
+        return LOAD_ON
+    if load.get("deactivatedManually"):
+        return LOAD_OFF
+    return LOAD_AUTOMATIC
+
+
+class EnergyLoadSelect(ControlEntity, SelectEntity):
+    """One managed load: automatic, or on / off until midnight."""
+
+    _attr_options = list(LOAD_COMMANDS)
+    _attr_icon = "mdi:power-plug-outline"
+
+    def __init__(self, control: dict, load: dict) -> None:
+        self._load_uuid = str(load["uuid"])
+        super().__init__(control, key=f"load-{self._load_uuid}", suffix=str(load.get("name") or self._load_uuid))
+        self._loads_uuid = (control.get("states") or {}).get("loads")
+        self._load = load
+        self._attr_current_option = load_mode(load)
+
+    async def event_handler(self, e) -> None:
+        if self._loads_uuid not in e.data:
+            return
+        load = next((item for item in _loads(e.data[self._loads_uuid])
+                     if str(item.get("uuid")) == self._load_uuid), None)
+        self._load = load or {}
+        self._attr_current_option = load_mode(load) if load else None
+        self.async_write_ha_state()
+
+    @property
+    def available(self) -> bool:
+        return super().available and bool(self._load)
+
+    def _extra_attributes(self) -> dict[str, Any]:
+        keys = ("id", "prio", "pwr", "active", "activeDueToDailyRuntime", "minimumActiveUntil")
+        return {"load_uuid": self._load_uuid, **{key: self._load[key] for key in keys if key in self._load}}
+
+    async def async_select_option(self, option: str) -> None:
+        if option not in LOAD_COMMANDS:
+            raise ServiceValidationError(f"Unknown load mode {option!r}")
+        self.send(f"{self._load_uuid}/{LOAD_COMMANDS[option]}")
+
+
+def _load_selects(control: dict, ctx: SetupContext) -> list:
+    """Selects are added as the loads appear in the ``loads`` state."""
+    loads_uuid = (control.get("states") or {}).get("loads")
+    if not loads_uuid or ctx.hass is None or ctx.config_entry is None:
+        return []
+    created: set[str] = set()
+
+    @callback
+    def discover(event) -> None:
+        if loads_uuid not in event.data:
+            return
+        new = []
+        for load in _loads(event.data[loads_uuid]):
+            uuid = load.get("uuid")
+            if isinstance(uuid, str) and uuid and uuid not in created:
+                created.add(uuid)
+                new.append(EnergyLoadSelect(control, load))
+        if new:
+            ctx.async_add_entities(new)
+
+    ctx.config_entry.async_on_unload(ctx.hass.bus.async_listen(EVENT, discover))
+    return []
+
+
 MIN_SOC_LOCKED = _detail("MinSocLocked", False)
 MAX_SPWR_LOCKED = _detail("MaxSpwrLocked", False)
 
 CONTROLS = spec_controls(
     ("EnergyManager2",),
+    extra={Platform.SELECT: _load_selects},
     sensors=(
         _power("grid-power", "Gpwr", "Grid power"),
         _power("production-power", "Ppwr", "Production power"),

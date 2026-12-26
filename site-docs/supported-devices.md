@@ -110,7 +110,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `CarCharger` (Wallbox Gen. 1) | `sensor`, `binary_sensor`, `switch`, `select`, `number` | ✅ Supported | Charging state, power and energy, start/stop, limit mode and limit, load management, the charger type, and the profile of a BMW Wallbox. Without a wired limit input the limit mode Automatic is not offered. |
 | `EnergyFlowMonitor` / `EFM` | `sensor` | 🟡 Partial | Live production, grid and storage power, prices, CO2 factor and the live value of each top-level node. Day/month/year totals are not available. |
 | `EnergyManager` (Gen. 1) | `sensor`, `switch`, `binary_sensor`, `button` | ✅ Supported | Power input and one switch per load (permanent on/off), with its active state. |
-| `EnergyManager2` | `sensor`, `number`, `button` | 🟡 Partial | Grid, production and storage values, minimum charge and maximum storage power. The loads are listed in an attribute and can not be switched. |
+| `EnergyManager2` | `sensor`, `number`, `button`, `select` | ✅ Supported | Grid, production and storage values, minimum charge and maximum storage power. The loads are listed in an attribute, and each load gets a select (Automatic, On until midnight, Off until midnight) once the Miniserver first reports it. |
 | `Fronius` (Energy Monitor) | `sensor`, `binary_sensor` | ✅ Supported | Production, consumption, grid and battery power and energy, earnings and online state. |
 | `PowerUnit` (Power Supply & Backup) | `sensor`, `binary_sensor` | ✅ Supported | Output power per fuse, battery, backup mode and fault flags. |
 | `PVProductionForecast` | `sensor`, `binary_sensor` | ✅ Supported | Predicted PV production for today, tomorrow and the day after. |
