@@ -2733,6 +2733,51 @@
   {
     "attributes": {
       "category": "Category 3",
+      "device_type": "Switch",
+      "friendly_name": "Switch 1 Locked on",
+      "icon": "mdi:lock-check",
+      "platform": "loxone",
+      "room": "Room 1",
+      "state_key": "lockedOn",
+      "uuid": "1f000223-0000-4000-ffff000000000223"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Switch",
+      "model_id": null,
+      "name": "Switch 1",
+      "suggested_area": "Room 1",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1f000223-0000-4000-ffff000000000223",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.room_1_switch_1_locked_on",
+    "original_name": "Switch 1 Locked on",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:lock-check",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1f000223-0000-4000-ffff000000000223-locked-on"
+  },
+  {
+    "attributes": {
+      "category": "Category 3",
       "device_class": "presence",
       "device_type": "presence",
       "friendly_name": "Ventilation 1 Presence",

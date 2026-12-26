@@ -32,7 +32,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `Switch` | `controls/basic.py` → `switch.py` | implemented | `lockedOn` (on by logic, can't be switched off) is the attribute `locked_on`, once the Miniserver sent it. `jLocked` not used |
+| `Switch` | `controls/basic.py` → `switch.py`, `binary_sensor.py` | implemented | `lockedOn` (on by logic, can't be switched off) is the diagnostic binary sensor `locked-on` ("Locked on", only when the switch has the state) and the attribute `locked_on`, once the Miniserver sent it. `jLocked` not used |
 | `TimedSwitch` | `controls/basic.py` → `switch.py` | implemented | `turn_on` only sends `pulse`; the permanent `on` command is missing |
 | `Pushbutton` | `controls/basic.py` → `button.py` | implemented | Only `pulse`; `on` / `off` missing |
 | `Slider` | `controls/basic.py` → `number.py` | implemented | States `error`, `jLocked` not used |
