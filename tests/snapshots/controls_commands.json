@@ -556,6 +556,188 @@
   },
   {
     "attributes": {
+      "category": "Doors",
+      "device_type": "Jalousie",
+      "friendly_name": "Living Jalousie Full down",
+      "icon": "mdi:arrow-collapse-down",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-0172-9766-ffff-e67204a616c6000114"
+    },
+    "entity_id": "button.parlour_living_jalousie_full_down",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_living_jalousie_full_down",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0172-9766-ffff-e67204a616c6000114",
+        "FullDown",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Jalousie",
+      "friendly_name": "Living Jalousie Full up",
+      "icon": "mdi:arrow-collapse-up",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-0172-9766-ffff-e67204a616c6000114"
+    },
+    "entity_id": "button.parlour_living_jalousie_full_up",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_living_jalousie_full_up",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0172-9766-ffff-e67204a616c6000114",
+        "FullUp",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Jalousie",
+      "friendly_name": "Living Jalousie Stop",
+      "icon": "mdi:stop",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-0172-9766-ffff-e67204a616c6000114"
+    },
+    "entity_id": "button.parlour_living_jalousie_stop",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_living_jalousie_stop",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-0172-9766-ffff-e67204a616c6000114",
+        "stop",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Jalousie",
+      "friendly_name": "Terrace Jalousie Full down",
+      "icon": "mdi:arrow-collapse-down",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0"
+    },
+    "entity_id": "button.parlour_terrace_jalousie_full_down",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_terrace_jalousie_full_down",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-019b-9766-ffff-6a616c6f756e3000c0",
+        "FullDown",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Jalousie",
+      "friendly_name": "Terrace Jalousie Full up",
+      "icon": "mdi:arrow-collapse-up",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0"
+    },
+    "entity_id": "button.parlour_terrace_jalousie_full_up",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_terrace_jalousie_full_up",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-019b-9766-ffff-6a616c6f756e3000c0",
+        "FullUp",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Jalousie",
+      "friendly_name": "Terrace Jalousie Shade",
+      "icon": "mdi:blinds",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0"
+    },
+    "entity_id": "button.parlour_terrace_jalousie_shade",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_terrace_jalousie_shade",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-019b-9766-ffff-6a616c6f756e3000c0",
+        "shade",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Jalousie",
+      "friendly_name": "Terrace Jalousie Stop",
+      "icon": "mdi:stop",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0"
+    },
+    "entity_id": "button.parlour_terrace_jalousie_stop",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_terrace_jalousie_stop",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-019b-9766-ffff-6a616c6f756e3000c0",
+        "stop",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
       "category": "Comfort",
       "device_type": "IRCV2Daytimer",
       "friendly_name": "Bedroom Controller Heating and Cooling Schedule",
@@ -906,6 +1088,7 @@
       "device_type": "Jalousie",
       "friendly_name": "Living Jalousie",
       "is_closed": false,
+      "open_direction": "up",
       "platform": "loxone",
       "room": "Parlour",
       "supported_features": 15,
@@ -982,6 +1165,7 @@
       "friendly_name": "Terrace Jalousie",
       "is_closed": false,
       "is_sun_automation_enabled": "off",
+      "open_direction": "up",
       "platform": "loxone",
       "room": "Parlour",
       "supported_features": 3263,
@@ -2918,6 +3102,21 @@
     },
     "entity_id": "sensor.parlour_temperature_parlour",
     "state": "1"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Jalousie",
+      "friendly_name": "Terrace Jalousie Target position",
+      "icon": "mdi:target",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "targetPosition",
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0"
+    },
+    "entity_id": "sensor.parlour_terrace_jalousie_target_position",
+    "state": "-4900.0"
   },
   {
     "attributes": {

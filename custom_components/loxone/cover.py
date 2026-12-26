@@ -29,6 +29,8 @@ from .const import (SENDDOMAIN, SERVICE_DISABLE_SUN_AUTOMATION,
                     SUPPORT_SLIGHTLY_OPEN, SUPPORT_SUN_AUTOMATION)
 from .controls import SetupContext, build_control_entities
 from .controls.base import ControlEntity
+from .controls.jalousie import ROOF_SHADE_TYPE, open_direction
+from .controls.jalousie import animation as jalousie_animation
 from .helpers import map_range
 from .miniserver import get_miniserver_from_hass
 
@@ -449,6 +451,18 @@ class LoxoneWindow(ControlEntity, CoverEntity):
 class LoxoneJalousie(ControlEntity, CoverEntity):
     """Loxone Jalousie"""
 
+    # Lock (output QI) and safety shutdown; infoText says what caused them.
+    _locked: bool | None = None
+    _safety_active: bool | None = None
+
+    @property
+    def _locked_uuid(self) -> str | None:
+        return self.states.get("locked")
+
+    @property
+    def _safety_uuid(self) -> str | None:
+        return self.states.get("safetyActive")
+
     # pylint: disable=no-self-use
     def __init__(self, control: dict, hass: HomeAssistant):
         super().__init__(control)
@@ -533,7 +547,14 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
             or self._auto_text_uuid in e.data
             or self._auto_state_uuid in e.data
             or (self._is_automatic and target_uuid and target_uuid in e.data)
+            or (self._locked_uuid and self._locked_uuid in e.data)
+            or (self._safety_uuid and self._safety_uuid in e.data)
         ):
+            if self._locked_uuid and self._locked_uuid in e.data:
+                self._locked = bool(e.data[self._locked_uuid])
+            if self._safety_uuid and self._safety_uuid in e.data:
+                self._safety_active = bool(e.data[self._safety_uuid])
+
             if position_uuid and position_uuid in e.data:
                 self._position_loxone = float(e.data[position_uuid]) * 100.0
                 self._position = map_range(self._position_loxone, 0, 100, 100, 0)
@@ -611,6 +632,9 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
     @property
     def device_class(self) -> CoverDeviceClass | None:
         """Return the class of this device, from component DEVICE_CLASSES."""
+        if self.details.get("type") == ROOF_SHADE_TYPE:
+            # Roof window shading (structure file: type 502).
+            return CoverDeviceClass.SHADE
         if self.animation == 0:
             return CoverDeviceClass.BLIND
         if self.animation == 1:
@@ -627,7 +651,8 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
 
     @property
     def animation(self):
-        return self.details["animation"]
+        # Missing in some structure files: then no animation (None).
+        return jalousie_animation(self.control)
 
     @property
     def is_automatic(self):
@@ -669,7 +694,15 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
             "current_position": self.current_cover_position,
             "current_shade_mode": self.shade_postion_as_text,
             "current_position_loxone_style": round(self._position_loxone, 0),
+            # up (blinds, shutters), left / right (a curtain on one side), both_sides.
+            "open_direction": open_direction(self.control),
         }
+        if self._locked_uuid:
+            device_att["locked"] = self._locked
+        if self._safety_uuid:
+            device_att["safety_active"] = self._safety_active
+        if self._auto_text_uuid and (self._locked or self._safety_active):
+            device_att["locked_reason"] = self._auto_text or None
 
         if self._is_automatic:
             device_att.update(
