@@ -50,9 +50,9 @@ async def test_alarms_are_events_with_the_alarm_clock_name():
         ("Bedroom alarm: Medicine", _local(2026, 12, 19, 20), _local(2026, 12, 19, 20, 10)),
     ]
     assert events[0].description == (
-        "Operating mode: Friday\nRings on: Monday, Tuesday, Wednesday, Thursday, Friday\nEntry 1"
+        "Operating mode: Friday\nRings on: Monday, Tuesday, Wednesday, Thursday, Friday"
     )
-    assert events[1].description == "Every day\nEntry 3"
+    assert events[1].description == "Every day"
 
 
 async def test_a_holiday_uses_the_alarms_of_the_holiday():

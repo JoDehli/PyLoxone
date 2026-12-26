@@ -36,7 +36,10 @@ async def test_states():
     assert binary[""].is_on is False
     assert binary["enabled"].is_on is True
     assert sensors["next-entry"].native_value == datetime.datetime(2009, 1, 2, tzinfo=datetime.UTC)
-    assert sensors["entries"].native_value == 1
+    assert sensors["entries"].native_value == "Work 06:30"
+    assert sensors["entries"].extra_state_attributes["entry_count"] == 1
+    assert sensors["entries"].extra_state_attributes["entries"][0]["summary"] == (
+        "Work 06:30 (Monday, Tuesday, Wednesday, Thursday, Friday)")
     entry = sensors["entries"].extra_state_attributes["entries"][0]
     assert entry["time"] == "06:30"
     assert entry["modes"] == ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
@@ -125,3 +128,14 @@ async def test_entry_errors():
         sensor.set_alarm_clock_entry(entry="3", modes=["Someday"])
     with pytest.raises(ServiceValidationError):
         sensor.delete_alarm_clock_entry("Missing")
+
+
+async def test_entries_state_lists_the_alarms():
+    _, sensor = await _entries_sensor()
+    # By time; a switched off nightlight entry rings once.
+    assert sensor.native_value == "Work 06:30, Night 07:00 off"
+    summaries = [e["summary"] for e in sensor.extra_state_attributes["entries"]]
+    assert "Night 07:00 (once) off" in summaries
+    await push([sensor], entryList="{}")
+    assert sensor.native_value == "No alarms"
+    assert sensor.extra_state_attributes["entry_count"] == 0

@@ -42,7 +42,7 @@ response_variable: note
 
 ## Alarm clock entries
 
-The alarms of a Loxone alarm clock are listed in the attribute `entries` of its sensor **Entries**: each with `id`, `name`, `time`, `active`, `modes` (the operating modes by name), `mode_ids` and, with a nightlight, `daily`. Two actions change them; target the **Entries** sensor.
+The sensor **Entries** of a Loxone alarm clock shows its alarms by time, for example "Work 06:30, Weekend 09:00" ("off" after one that is switched off). The attribute `entries` lists them in detail: each with `id`, `name`, `time`, `active`, `modes` (the operating modes by name), `mode_ids`, `summary` ("Work 06:30 (Monday, Tuesday)") and, with a nightlight, `daily`; `entry_count` is their number. Two actions change them; target the **Entries** sensor.
 
 - `loxone.set_alarm_clock_entry` adds an alarm when `entry` is left out (then `name`, `time` and `modes` or `daily` are needed), else changes the entry `entry` (its id or name); fields left out keep their value. `modes` are the operating modes it rings on, by id or name (Monday to Sunday are 3 to 9); `daily` adds all weekdays, or for an entry with a nightlight rings every day. A name can not contain "/".
 - `loxone.delete_alarm_clock_entry` removes the entry `entry` (its id or name).

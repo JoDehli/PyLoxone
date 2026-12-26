@@ -15,7 +15,10 @@ The entries (``entryList``) are listed in the ``entries`` attribute of the
 sensor "Entries", with their operating modes by name. The sensors "Next
 alarm" (``nextEntryTime``) and "Current alarm" (``currentEntry``) carry the
 entry: its name, time, modes and, for the next alarm, the operating mode it
-rings for (``nextEntryMode``); "Next alarm name" is the name alone. Select
+rings for (``nextEntryMode``); "Next alarm name" is the name alone. The
+state of "Entries" is the alarms by time (``Work 06:30, Weekend 09:00``,
+``off`` for one switched off, "No alarms"), their number is the attribute
+``entry_count`` and every entry has a ``summary``. Select
 "Wake alarm sound" (``setWakeAlarmSound/{id}``, the names from
 ``details.wakeAlarmSounds``) unless ``wakeAlarmSoundConnected``.
 
@@ -201,7 +204,6 @@ class AlarmClockCalendar(ScheduleCalendar):
         lines = ["Every day" if mode is None else f"Operating mode: {self._mode_name(mode)}"]
         if entry.get("modes") and not entry.get("daily"):
             lines.append("Rings on: " + ", ".join(self._mode_name(m) for m in sorted(_modes(entry))))
-        lines.append(f"Entry {entry['id']}")
         return "\n".join(lines)
 
     def _events(self, first: dt.date, after_last: dt.date) -> list[CalendarEvent]:
@@ -308,8 +310,42 @@ class AlarmNameSensor(AlarmClockSensor):
         return self._entry_attributes(self._state)
 
 
+MAX_STATE = 255
+NO_ALARMS = "No alarms"
+
+
+def _days(info: dict) -> str:
+    if info.get("night_light") is not None and not info.get("modes"):
+        return "every day" if info.get("daily") else "once"
+    return ", ".join(info["modes"])
+
+
+def entry_summary(info: dict) -> str:
+    """``Work 06:30 (Monday, Tuesday)``; ``off`` for an entry that is switched off."""
+    text = f"{info.get('name') or info['id']} {info.get('time') or '--:--'}"
+    days = _days(info)
+    if days:
+        text += f" ({days})"
+    if info.get("active") is False:
+        text += " off"
+    return text
+
+
+def entries_state(infos: list[dict]) -> str:
+    """The alarms by time, each ``name time``, at most 255 characters."""
+    if not infos:
+        return NO_ALARMS
+    parts = []
+    for info in sorted(infos, key=lambda i: (i.get("time") or "99:99", str(i.get("name")))):
+        part = f"{info.get('name') or info['id']} {info.get('time') or '--:--'}"
+        parts.append(part + (" off" if info.get("active") is False else ""))
+    text = ", ".join(parts)
+    return text if len(text) <= MAX_STATE else text[:MAX_STATE - 1] + "…"
+
+
 class AlarmEntriesSensor(AlarmClockSensor):
-    """The number of entries; they are in the attribute ``entries``.
+    """The alarms (``Work 06:30, Weekend 09:00``); in detail in the
+    attribute ``entries``, their number in ``entry_count``.
 
     The actions ``loxone.set_alarm_clock_entry`` and
     ``loxone.delete_alarm_clock_entry`` change them.
@@ -318,10 +354,14 @@ class AlarmEntriesSensor(AlarmClockSensor):
     _uses = ("entryList",)
 
     def _refresh(self) -> None:
-        self._attr_native_value = len(_raw_entries(self._values.get("entryList")))
+        if "entryList" not in self._values:
+            self._attr_native_value = None
+            return
+        self._attr_native_value = entries_state(_entries(self._values.get("entryList"), self._names))
 
     def _extra_attributes(self) -> dict[str, Any]:
-        return {"entries": _entries(self._values.get("entryList"), self._names)}
+        infos = _entries(self._values.get("entryList"), self._names)
+        return {"entries": [{**info, "summary": entry_summary(info)} for info in infos], "entry_count": len(infos)}
 
     # --- Actions ----------------------------------------------------------------
 
