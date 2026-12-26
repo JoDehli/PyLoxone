@@ -1270,6 +1270,94 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "LightControllerV2",
+      "friendly_name": "Living Light Controller Next mood",
+      "icon": "mdi:skip-next",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-0183-9766-ffff-e67204c69676000131"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightControllerV2",
+      "model_id": null,
+      "name": "Living Light Controller",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_living_light_controller_next_mood",
+    "original_name": "Living Light Controller Next mood",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:skip-next",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0183-9766-ffff-e67204c69676000131-next-mood"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "LightControllerV2",
+      "friendly_name": "Living Light Controller Previous mood",
+      "icon": "mdi:skip-previous",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-0183-9766-ffff-e67204c69676000131"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightControllerV2",
+      "model_id": null,
+      "name": "Living Light Controller",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_living_light_controller_previous_mood",
+    "original_name": "Living Light Controller Previous mood",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:skip-previous",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0183-9766-ffff-e67204c69676000131-previous-mood"
+  },
+  {
+    "attributes": {
       "category": "Doors",
       "device_type": "Jalousie",
       "friendly_name": "Terrace Jalousie Full down",
@@ -3625,6 +3713,56 @@
   },
   {
     "attributes": {
+      "active_moods": [],
+      "additional_moods": [],
+      "category": "Comfort",
+      "device_type": "LightControllerV2",
+      "favorite_moods": [],
+      "friendly_name": "Living Light Controller Mood",
+      "icon": "mdi:lightbulb-group",
+      "options": [],
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-0183-9766-ffff-e67204c69676000131"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightControllerV2",
+      "model_id": null,
+      "name": "Living Light Controller",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "select",
+    "entity_id": "select.parlour_living_light_controller_mood",
+    "original_name": "Living Light Controller Mood",
+    "registry": {
+      "capabilities": {
+        "options": []
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:lightbulb-group",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0183-9766-ffff-e67204c69676000131-mood"
+  },
+  {
+    "attributes": {
       "category": "Security",
       "device_class": "enum",
       "device_type": "NfcCodeTouch",
@@ -4813,6 +4951,51 @@
     },
     "state": "Idle",
     "unique_id": "63746c3a-0121-9696-ffff-1746520436f6000033"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "LightControllerV2",
+      "friendly_name": "Living Light Controller Active moods",
+      "icon": "mdi:lightbulb-multiple",
+      "mood_ids": [],
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-0183-9766-ffff-e67204c69676000131"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightControllerV2",
+      "model_id": null,
+      "name": "Living Light Controller",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_living_light_controller_active_moods",
+    "original_name": "Living Light Controller Active moods",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:lightbulb-multiple",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0183-9766-ffff-e67204c69676000131-active-moods"
   },
   {
     "attributes": {
