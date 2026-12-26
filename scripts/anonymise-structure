@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Make tests/fixtures/LoxAPP3_real_shapes.json from a real LoxAPP3.json.
+
+Usage: scripts/anonymise-structure /path/to/LoxAPP3.json [output.json] [--all Type,Type]
+
+``--all``: keep every control of these types (for example the zones of an
+audio group, so their links stay).
+
+Keeps one control of each type (a LightControllerV2 with a master value if
+there is one) with its states and details; replaces uuids, serial numbers,
+IP addresses, host names and every name; takes msInfo and the operating
+modes from the harness fixture. Prints the strings left, for review: check
+them before committing the result. Never commit the real structure file.
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+args = sys.argv[1:]
+keep_all = set()
+if "--all" in args:
+    index = args.index("--all")
+    keep_all = set(args[index + 1].split(","))
+    del args[index:index + 2]
+src = args[0]
+dst = args[1] if len(args) > 1 else ROOT / "tests" / "fixtures" / "LoxAPP3_real_shapes.json"
+harness = ROOT / "tests" / "fixtures" / "LoxAPP3_harness.json"
+real = json.load(open(src))
+base = json.load(open(harness))
+UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{16}")
+SERIAL = re.compile(r"\b[0-9A-F]{12}\b")
+IP = re.compile(r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b")
+uuids, serials, ips, names = {}, {}, {}, {}
+
+def new_uuid(m):
+    u = m.group(0)
+    if u.strip("0-") == "":
+        return u
+    if u not in uuids:
+        n = len(uuids) + 1
+        uuids[u] = f"1f{n:06x}-0000-4000-ffff{n:012x}"
+    return uuids[u]
+
+def scrub_text(s):
+    s = UUID.sub(new_uuid, s)
+    s = SERIAL.sub(lambda m: serials.setdefault(m.group(0), f"504F94{len(serials) + 1:06X}"), s)
+    s = IP.sub(lambda m: ips.setdefault(m.group(0), f"10.0.0.{len(ips) + 10}"), s)
+    return s
+
+NAME_KEYS = {"name", "deviceName", "groupName", "powerName", "title"}
+KEEP = {"type", "format", "actualFormat", "totalFormat", "storageFormat", "format", "icon", "defaultIcon",
+        "image", "color", "unit", "output", "pickerType", "jLocked"}
+
+def scrub(value, key=None, kind=""):
+    if key == "outputs":
+        # Output labels (Radio, PowerUnit) are written by the user.
+        if isinstance(value, dict):
+            return {k: f"Output {k}" if isinstance(v, str) else scrub(v, None, kind) for k, v in value.items()}
+        if isinstance(value, list):
+            return [f"Output {i + 1}" if isinstance(v, str) else scrub(v, None, kind) for i, v in enumerate(value)]
+    if isinstance(value, dict):
+        return {scrub_text(k): scrub(v, k, kind) for k, v in value.items()}
+    if isinstance(value, list):
+        return [scrub(v, key, kind) for v in value]
+    if isinstance(value, str):
+        if key in NAME_KEYS and value:
+            return names.setdefault((kind, value), f"{kind or 'Name'} {sum(1 for k in names if k[0] == kind) + 1}")
+        if key == "host":
+            return "audioserver.local:7091" if not IP.search(value) else scrub_text(value)
+        return scrub_text(value)
+    return value
+
+def pick():
+    chosen = {}
+    for uuid, c in real["controls"].items():
+        t = c["type"]
+        if t in keep_all:
+            chosen[uuid] = (uuid, c)
+            continue
+        better = t == "LightControllerV2" and (c.get("details") or {}).get("masterValue") \
+            and not (chosen.get(t, ("", {}))[1].get("details") or {}).get("masterValue")
+        if t not in chosen or better:
+            chosen[t] = (uuid, c)
+    return chosen
+
+controls = {}
+for _, (uuid, c) in sorted(pick().items(), key=lambda item: (item[1][1]["type"], item[0])):
+    t = c["type"]
+    kind = t
+    c = scrub(c, None, kind)
+    # sub-controls: generic names by their type
+    for su, s in (c.get("subControls") or {}).items():
+        if s.get("name") and not s["name"].startswith(s["type"]):
+            s["name"] = f"{s['type']} {su.rsplit('/', 1)[-1]}"
+    controls[scrub_text(uuid)] = c
+
+used_rooms = {c.get("room") for c in controls.values()}
+used_cats = {c.get("cat") for c in controls.values()}
+rooms = {}
+for i, (u, r) in enumerate(real.get("rooms", {}).items()):
+    nu = scrub_text(u)
+    if nu in used_rooms:
+        rooms[nu] = {"uuid": nu, "name": f"Room {len(rooms) + 1}", "image": r.get("image"), "defaultRating": 0,
+                     "isFavorite": False, "type": r.get("type", 0)}
+cats = {}
+for u, c in real.get("cats", {}).items():
+    nu = scrub_text(u)
+    if nu in used_cats:
+        cats[nu] = {"uuid": nu, "name": f"Category {len(cats) + 1}", "image": c.get("image"), "defaultRating": 0,
+                    "isFavorite": False, "type": c.get("type", "undefined"), "color": c.get("color", "#000000")}
+
+media = {}
+for u, m in (real.get("mediaServer") or {}).items():
+    m = scrub(m, None, "Media server")
+    m["mac"] = "504F94000000"
+    media[scrub_text(u)] = m
+
+out = {
+    "lastModified": base.get("lastModified"), "msInfo": base["msInfo"], "globalStates": scrub(real.get("globalStates") or {}),
+    "operatingModes": base.get("operatingModes", {}), "rooms": rooms, "cats": cats, "controls": controls,
+    "mediaServer": media,
+}
+text = json.dumps(out, indent=1, sort_keys=True, ensure_ascii=False)
+open(dst, "w").write(text + "\n")
+# Strings left, for review
+left = sorted({s for s in re.findall(r'"([^"\\]{3,})"', text) if not UUID.fullmatch(s)})
+print(len(controls), "controls;", len(text), "bytes")
+print("\n".join(left))

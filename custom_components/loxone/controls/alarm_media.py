@@ -107,11 +107,13 @@ def _zone_details(control: dict, ctx: SetupContext) -> list:
                                          {"features": disabled, "raw": details["disableFeature"]},
                                          "mdi:cancel"))
     uuids = group_object_uuids(details)
-    if details.get("groupName") or details.get("playerGroup") or uuids:
+    from ..media_player import player_group
+
+    if details.get("groupName") or player_group(details) or uuids:
         controls = (ctx.loxconfig or {}).get("controls") or {}
         names = [(controls.get(uuid) or {}).get("name") or uuid for uuid in uuids]
         entities.append(ZoneDetailSensor(control, "group", "Group", details.get("groupName") or None,
-                                         {"player_group": details.get("playerGroup") or None,
+                                         {"player_group": player_group(details),
                                           "zones": names, "zone_uuids": uuids}, "mdi:speaker-multiple"))
     return entities
 

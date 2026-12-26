@@ -153,7 +153,8 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
                 key: value
                 for key, value in (
                     ("group_name", details.get("groupName") or None),
-                    ("player_group", details.get("playerGroup") or None),
+                    # Not in a group: Miniservers send the all-zero uuid.
+                    ("player_group", player_group(details)),
                     # The linked zones (details.groupObjects); ``group_members``
                     # gives their media players.
                     ("group_member_uuids", self._group_uuids or None),
@@ -294,6 +295,12 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
     async def async_play_media(self, media_type: str, media_id: str, **kwargs) -> None:
         """A zone favourite (``favorite``) or a spoken text (``tts``)."""
         self._send(audio_zone_play_media_command(media_type, media_id, kwargs.get("announce")))
+
+
+def player_group(details: dict) -> str | None:
+    """``details.playerGroup``, or None when it is empty or the all-zero uuid."""
+    value = details.get("playerGroup") if isinstance(details, dict) else None
+    return value if isinstance(value, str) and value.strip("0-") else None
 
 
 def group_object_uuids(details: dict) -> list[str]:

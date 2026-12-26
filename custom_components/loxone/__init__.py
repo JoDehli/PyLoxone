@@ -754,8 +754,11 @@ async def async_setup_entry(hass, config_entry):
     # The zones of an audio group (AudioZoneV2 groupObjects) below its first zone.
     from .central_members import link_audio_groups, link_central_members
 
-    link_central_members(hass, config_entry, coordinator.miniserver.lox_config.json)
+    # Groups first: a device has one parent, so the central (for example a
+    # CentralAudioZone of every zone) gets the first zone of each group and
+    # the zones of the group stay below that zone.
     link_audio_groups(hass, config_entry, coordinator.miniserver.lox_config.json)
+    link_central_members(hass, config_entry, coordinator.miniserver.lox_config.json)
 
     async def _reload_after_delay(delay: float) -> None:
         await coordinator.api.close()

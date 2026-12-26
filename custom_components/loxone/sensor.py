@@ -748,7 +748,8 @@ class LoxoneRoomControllerOverrideSensor(SensorEntity):
         self._uuid = uuid
         self._attr_unique_id = uuid
         self._attr_device_info = device_info
-        self._attr_native_value = "None"
+        # Unknown until the Miniserver sends the reason ("None" is reason 0).
+        self._attr_native_value = None
         self._attr_options = list(OVERRIDE_REASONS.values())
         self._parent_uuid = parent_uuid
 

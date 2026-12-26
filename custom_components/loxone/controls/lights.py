@@ -8,7 +8,8 @@ The master sub-components (``details.masterValue``: a Dimmer,
 ``details.masterColor``: a ColorPickerV2, structure file 17.3) are lights
 "Master brightness" and "Master color" on the controller's device, enabled
 by default. Also on that device: select "Mood" (``changeTo/{id}``, the names
-of ``moodList``; no option while several moods or none are active), sensor
+of ``moodList``, unavailable until it is sent; no option while several moods
+or none are active), sensor
 "Active moods" (their names), buttons "Next mood" (``plus``) and "Previous
 mood" (``minus``), and the diagnostic sensor "Daylight" (``daylightConfig``:
 sunrise to sunset, or the custom time).
@@ -254,6 +255,11 @@ class LightMoodSelect(_MoodEntity, SelectEntity):
         super().__init__(control, key="mood", name="Mood", icon="mdi:lightbulb-group")
         self._attr_options = []
         self._attr_current_option = None
+
+    @property
+    def available(self) -> bool:
+        # No options before the Miniserver sends moodList.
+        return bool(self._attr_options) and super().available
 
     def _refresh(self) -> None:
         self._attr_options = list(dict.fromkeys(self._moods.values()))
