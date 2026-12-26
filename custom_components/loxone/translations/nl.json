@@ -87,6 +87,7 @@
           "verify_ssl": "Het TLS-certificaat van de Miniserver controleren",
           "generate_scenes": "Scènes aanmaken",
           "generate_lightcontroller_subcontrols": "Subcontrols van de LightControllerV2 standaard inschakelen",
+          "generate_schedule_calendars": "Schakelklokken en wekkers als agenda's tonen",
           "generate_scenes_delay": "Vertraging voor het aanmaken van scènes (indien ingeschakeld)",
           "irc_setpoint_mode": "Ruimteregelaar: temperatuur instellen als",
           "irc_override_hours": "Ruimteregelaar: duur van de handmatige override in uren"
@@ -145,6 +146,7 @@
           "verify_ssl": "Het TLS-certificaat van de Miniserver controleren",
           "generate_scenes": "Scènes aanmaken",
           "generate_lightcontroller_subcontrols": "Subcontrols van de LightControllerV2 standaard inschakelen",
+          "generate_schedule_calendars": "Schakelklokken en wekkers als agenda's tonen",
           "generate_scenes_delay": "Vertraging voor het aanmaken van scènes (indien ingeschakeld)",
           "irc_setpoint_mode": "Ruimteregelaar: temperatuur instellen als",
           "irc_override_hours": "Ruimteregelaar: duur van de handmatige override in uren"

@@ -14,16 +14,31 @@ Commands used: ``snooze``, ``dismiss``, ``setPrepDuration/{s}``,
 Not exposed: editing entries (``entryList/put``, ``entryList/delete``) and
 the nightlight settings (``deviceSettings``). The entries are listed in the
 ``entries`` attribute of the entries sensor.
+
+With the option "Show schedules and alarm clocks as calendars", the
+calendar "Schedule" shows the alarms as events, titled "<alarm clock>:
+<entry name>", from the alarm time for the ring duration (at least a
+minute). An active entry rings every day when ``daily`` is set, else on the
+days of its operating modes (``modes``): the operating mode that the
+operating mode schedule switches on that day, if an entry uses it, else
+the weekday (modes 3-9). A switched off alarm clock (``isEnabled``) has no
+events.
 """
 
 from __future__ import annotations
 
+import datetime as dt
 from typing import Any
 
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.components.number import NumberDeviceClass, NumberMode
 from homeassistant.components.sensor import SensorDeviceClass
-from homeassistant.const import EntityCategory, UnitOfTime
+from homeassistant.components.calendar import CalendarEvent
+from homeassistant.const import EntityCategory, Platform, UnitOfTime
+from homeassistant.util import dt as dt_util
+
+from .base import SetupContext
+from .daytimer import OPERATING_MODE_SCHEDULE, ScheduleCalendar, _number, _operating_mode_names, day_mode
 
 from .spec import (
     BinarySpec,
@@ -84,8 +99,101 @@ def _not_connected(detail: str):
     return lambda control: not (control.get("details") or {}).get(detail)
 
 
+# An alarm event lasts the ring duration, at least this long.
+MIN_ALARM_EVENT = dt.timedelta(minutes=1)
+
+
+def _modes(entry: dict) -> set[int]:
+    modes = set()
+    for mode in entry.get("modes") or []:
+        value = integer(mode)
+        if value is not None:
+            modes.add(value)
+    return modes
+
+
+class AlarmClockCalendar(ScheduleCalendar):
+    """The alarms of an alarm clock as events."""
+
+    _attr_icon = "mdi:alarm"
+
+    def __init__(self, control: dict, mode_names: dict[int, str], schedule: Any = None) -> None:
+        super().__init__(control, mode_names, schedule)
+        states = control.get("states") or {}
+        self._entries_uuid = states.get("entryList")
+        self._enabled_uuid = states.get("isEnabled")
+        self._ring_uuid = states.get("ringDuration")
+        self._entries: list[dict] = []
+        self._enabled = True
+        self._ring = MIN_ALARM_EVENT
+
+    async def event_handler(self, e) -> None:
+        changed = False
+        if self._entries_uuid and self._entries_uuid in e.data:
+            decoded = json_value(e.data[self._entries_uuid])
+            self._entries = [
+                {**entry, "id": entry_id}
+                for entry_id, entry in (decoded.items() if isinstance(decoded, dict) else ())
+                if isinstance(entry, dict)
+            ]
+            changed = True
+        if self._enabled_uuid and self._enabled_uuid in e.data:
+            self._enabled = bool(_number(e.data[self._enabled_uuid]))
+            changed = True
+        if self._ring_uuid and self._ring_uuid in e.data:
+            seconds = _number(e.data[self._ring_uuid]) or 0
+            self._ring = max(dt.timedelta(seconds=seconds), MIN_ALARM_EVENT)
+            changed = True
+        if changed:
+            self.async_write_ha_state()
+
+    def _alarms(self) -> list[tuple[dict, int]]:
+        alarms = []
+        for entry in self._entries:
+            seconds = integer(entry.get("alarmTime"))
+            if entry.get("isActive") is False or seconds is None or not 0 <= seconds < 24 * 3600:
+                continue
+            alarms.append((entry, seconds))
+        return sorted(alarms, key=lambda alarm: alarm[1])
+
+    def _events(self, first: dt.date, after_last: dt.date) -> list[CalendarEvent]:
+        alarms = self._alarms() if self._enabled else []
+        if not alarms:
+            return []
+        used = set().union(*(_modes(entry) for entry, _ in alarms))
+        active = self._active_modes(first, after_last)
+        events = []
+        day = first
+        while day < after_last:
+            mode = day_mode(day, active.get(day, []), used, [])
+            midnight = dt_util.start_of_local_day(day)
+            for entry, seconds in alarms:
+                daily = bool(entry.get("daily"))
+                if not daily and mode not in _modes(entry):
+                    continue
+                start = midnight + dt.timedelta(seconds=seconds)
+                events.append(
+                    CalendarEvent(
+                        start=start,
+                        end=start + self._ring,
+                        summary=self._summary(entry.get("name") or "Alarm"),
+                        description="Every day" if daily else f"Operating mode: {self._mode_name(mode)}",
+                        uid=f"{self.unique_id}-{day.isoformat()}-{entry['id']}",
+                    )
+                )
+            day += dt.timedelta(days=1)
+        return events
+
+
+def _calendar(control: dict, ctx: SetupContext) -> list:
+    if not (control.get("states") or {}).get("entryList"):
+        return []
+    return [AlarmClockCalendar(control, _operating_mode_names(ctx), ctx.cache.get(OPERATING_MODE_SCHEDULE))]
+
+
 CONTROLS = spec_controls(
     ("AlarmClock",),
+    extra={Platform.CALENDAR: _calendar},
     sensors=(
         SensorSpec(key="next-entry", state="nextEntryTime", name="Next alarm",
                    device_class=SensorDeviceClass.TIMESTAMP, value=loxone_time, icon="mdi:alarm"),

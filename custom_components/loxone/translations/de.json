@@ -87,6 +87,7 @@
           "verify_ssl": "TLS-Zertifikat des Miniservers prüfen",
           "generate_scenes": "Scenen generieren",
           "generate_lightcontroller_subcontrols": "LightControllerV2-Subcontrols standardmäßig aktivieren",
+          "generate_schedule_calendars": "Schaltuhren und Wecker als Kalender anzeigen",
           "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
           "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
           "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden"
@@ -145,6 +146,7 @@
           "verify_ssl": "TLS-Zertifikat des Miniservers prüfen",
           "generate_scenes": "Scenen generieren",
           "generate_lightcontroller_subcontrols": "LightControllerV2-Subcontrols standardmäßig aktivieren",
+          "generate_schedule_calendars": "Schaltuhren und Wecker als Kalender anzeigen",
           "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
           "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
           "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden"

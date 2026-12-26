@@ -28,11 +28,16 @@ The sensor "Operating mode" shows the current operating mode (state
 attribute ``mode_id``.
 
 The entries (state ``entriesAndDefaultValue``, a daytimer event table) are
-shown by the sensor "Schedule": the number of entries, with the entries per
-operating mode as attributes. Mode names come from ``modeList`` or the
+shown by the sensor "Schedule": its state is what the schedule gives now
+(the value of the entry of the current operating mode that covers this
+minute, else the default value, e.g. "Comfort temperature"), with the
+entries per operating mode and their number as attributes. Mode names come from ``modeList`` or the
 structure's ``operatingModes``.
 
-The calendar "Schedule" shows the entries as timed events. A day uses the
+The calendar "Schedule" (only with the option "Show schedules and alarm
+clocks as calendars") shows the entries as timed events, titled with the
+name of the schedule, e.g. "Office Heating and Cooling: Comfort
+temperature". A day uses the
 entries of one operating mode: an operating mode that the operating mode
 schedule switches on that day and that the schedule has entries for (the
 first in the order of ``modeList``), otherwise the weekday (modes 3-9,
@@ -52,6 +57,8 @@ from typing import Any
 from homeassistant.components.calendar import CalendarEntity, CalendarEvent
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 from homeassistant.const import EntityCategory, Platform, UnitOfTime
+from homeassistant.core import callback
+from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.util import dt as dt_util
 
 from .. import operating_mode_schedule as oms
@@ -190,12 +197,23 @@ def entry_value_text(control: dict, value: object) -> str | None:
     return f"{number:g} {unit}" if unit else f"{number:g}"
 
 
+def default_value_text(control: dict, value: object) -> str | None:
+    """What a schedule gives outside its entries: the default value, or "off"."""
+    details = control.get("details") or {}
+    if control.get("type") in ("IRCDaytimer", "IRCV2Daytimer") or details.get("analog"):
+        return entry_value_text(control, value)
+    return ((details.get("text") or {}).get("off")) or "off"
+
+
 class DaytimerSchedule(ControlEntity, SensorEntity):
     """The entries of a schedule, by operating mode.
 
-    The state is the number of entries; the attributes ``schedule`` (per
-    operating mode, e.g. ``"06:00-22:00 Comfort temperature"``), ``entries``
-    and ``default_value`` show them. The Miniserver sends the entries as a
+    The state is what the schedule gives now, by name: the value of the
+    entry of the current operating mode (state ``mode``, else the weekday)
+    that covers this minute, e.g. "Comfort temperature", else the default
+    value. The attributes ``schedule`` (per operating mode, e.g.
+    ``"06:00-22:00 Comfort temperature"``), ``entries``, ``entry_count`` and
+    ``default_value`` show the entries. The Miniserver sends them as a
     daytimer event table (state ``entriesAndDefaultValue``).
     """
 
@@ -206,9 +224,23 @@ class DaytimerSchedule(ControlEntity, SensorEntity):
         states = control.get("states") or {}
         self._entries_uuid = states.get("entriesAndDefaultValue")
         self._modes_uuid = states.get("modeList")
+        self._mode_uuid = states.get("mode")
         self._mode_names = dict(mode_names)
+        self._current_mode: int | None = None
         self._table: dict | None = None
         self._attr_native_value = None
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        # The entry that covers "now" changes with the clock.
+        self.async_on_remove(async_track_time_interval(self.hass, self._async_tick, dt.timedelta(minutes=1)))
+
+    @callback
+    def _async_tick(self, _now: dt.datetime) -> None:
+        value = self._current_value()
+        if value != self._attr_native_value:
+            self._attr_native_value = value
+            self.async_write_ha_state()
 
     async def event_handler(self, e) -> None:
         changed = False
@@ -217,12 +249,33 @@ class DaytimerSchedule(ControlEntity, SensorEntity):
             if names:
                 self._mode_names.update(names)
                 changed = True
+        if self._mode_uuid and self._mode_uuid in e.data:
+            mode = _number(e.data[self._mode_uuid])
+            self._current_mode = None if mode is None else int(mode)
+            changed = True
         if self._entries_uuid and isinstance(e.data.get(self._entries_uuid), dict):
             self._table = e.data[self._entries_uuid]
-            self._attr_native_value = len(self._table.get("entries") or [])
             changed = True
         if changed:
+            self._attr_native_value = self._current_value()
             self.async_write_ha_state()
+
+    def _now_mode(self) -> int:
+        return self._current_mode if self._current_mode is not None else weekday_mode(dt_util.now().date())
+
+    def _current_value(self) -> str | None:
+        if self._table is None:
+            return None
+        now = dt_util.now()
+        minute = now.hour * 60 + now.minute
+        mode = self._now_mode()
+        for entry in self._table.get("entries") or []:
+            try:
+                if int(entry.get("mode")) == mode and int(entry.get("from")) <= minute < int(entry.get("to")):
+                    return entry_value_text(self.control, entry.get("value"))
+            except (TypeError, ValueError):
+                continue
+        return default_value_text(self.control, self._table.get("default_value"))
 
     def _mode_name(self, mode: object) -> str:
         return mode_name(self._mode_names, mode)
@@ -239,7 +292,8 @@ class DaytimerSchedule(ControlEntity, SensorEntity):
             entries.append({"mode": mode, "from": start, "to": end, "value": value,
                             "needs_activation": bool(entry.get("need_activate"))})
             schedule.setdefault(mode, []).append(f"{start}-{end} {value}" if value else f"{start}-{end}")
-        attributes = {"schedule": schedule, "entries": entries}
+        attributes = {"schedule": schedule, "entries": entries, "entry_count": len(entries),
+                      "operating_mode": self._mode_name(self._now_mode())}
         if (self.control.get("details") or {}).get("analog") or self.control.get("type") in ("IRCDaytimer", "IRCV2Daytimer"):
             attributes["default_value"] = entry_value_text(self.control, self._table.get("default_value"))
         return attributes
@@ -313,23 +367,65 @@ def day_mode(day: dt.date, active: list[int], with_entries: set[int], order: lis
     return weekday_mode(day)
 
 
-class DaytimerCalendar(ControlEntity, CalendarEntity):
-    """The entries of a schedule as events: on each day those of its operating mode."""
+class ScheduleCalendar(ControlEntity, CalendarEntity):
+    """A calendar "Schedule" of a control: its entries as events.
+
+    Shared by the schedules (``DaytimerCalendar``) and the alarm clocks
+    (``alarm_clock.py``). An event title starts with the name of the
+    control, e.g. "Office Heating and Cooling: Comfort temperature", so the
+    events of all calendars can be told apart. Subclasses give
+    ``_events(first, after_last)``.
+    """
 
     _attr_icon = "mdi:calendar-clock"
 
     def __init__(self, control: dict, mode_names: dict[int, str], schedule: Any = None) -> None:
         super().__init__(control, key="calendar", suffix="Schedule")
-        states = control.get("states") or {}
-        self._entries_uuid = states.get("entriesAndDefaultValue")
-        self._modes_uuid = states.get("modeList")
-        self._mode_uuid = states.get("mode")
+        # The name of the control (its device), without " Schedule".
+        self._component = (self.name or "").removesuffix(" Schedule") or "Schedule"
         self._mode_names = dict(mode_names)
-        self._order: list[int] = []
-        self._current_mode: int | None = None
-        self._table: dict | None = None
         # The coordinator of the operating mode schedule, or None.
         self._schedule = schedule
+
+    def _summary(self, text: str | None) -> str:
+        return f"{self._component}: {text}" if text else self._component
+
+    def _mode_name(self, mode: int) -> str:
+        return mode_name(self._mode_names, mode)
+
+    def _events(self, first: dt.date, after_last: dt.date) -> list[CalendarEvent]:
+        raise NotImplementedError
+
+    def _active_modes(self, first: dt.date, after_last: dt.date) -> dict[dt.date, list[int]]:
+        """Per day, the operating modes the operating mode schedule switches on."""
+        active: dict[dt.date, list[int]] = {}
+        for entry in getattr(self._schedule, "data", None) or []:
+            try:
+                mode = int(entry.get("operatingMode"))
+            except (TypeError, ValueError):
+                continue
+            for start, end in oms.occurrences(entry, first, after_last):
+                day = max(start, first)
+                while day < min(end, after_last):
+                    active.setdefault(day, []).append(mode)
+                    day += dt.timedelta(days=1)
+        return active
+
+    @property
+    def event(self) -> CalendarEvent | None:
+        """The current event, or else the next one."""
+        now = dt_util.now()
+        today = now.date()
+        for event in self._events(today, today + dt.timedelta(days=LOOKAHEAD_DAYS)):
+            if event.end > now:
+                return event
+        return None
+
+    async def async_get_events(self, hass, start_date: dt.datetime, end_date: dt.datetime) -> list[CalendarEvent]:
+        end_date = min(end_date, start_date + MAX_RANGE)
+        first = dt_util.as_local(start_date).date()
+        after_last = dt_util.as_local(end_date).date() + dt.timedelta(days=1)
+        return [event for event in self._events(first, after_last) if event.start < end_date and event.end > start_date]
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()
@@ -341,6 +437,20 @@ class DaytimerCalendar(ControlEntity, CalendarEntity):
         # LoxoneEntity does not call on: the calendar cancels its timers of the
         # next event start and end here.
         await CalendarEntity.async_will_remove_from_hass(self)
+
+
+class DaytimerCalendar(ScheduleCalendar):
+    """The entries of a schedule as events: on each day those of its operating mode."""
+
+    def __init__(self, control: dict, mode_names: dict[int, str], schedule: Any = None) -> None:
+        super().__init__(control, mode_names, schedule)
+        states = control.get("states") or {}
+        self._entries_uuid = states.get("entriesAndDefaultValue")
+        self._modes_uuid = states.get("modeList")
+        self._mode_uuid = states.get("mode")
+        self._order: list[int] = []
+        self._current_mode: int | None = None
+        self._table: dict | None = None
 
     async def event_handler(self, e) -> None:
         changed = False
@@ -360,9 +470,6 @@ class DaytimerCalendar(ControlEntity, CalendarEntity):
         if changed:
             self.async_write_ha_state()
 
-    def _mode_name(self, mode: int) -> str:
-        return mode_name(self._mode_names, mode)
-
     def _entries(self) -> list[dict]:
         entries = []
         for entry in (self._table or {}).get("entries") or []:
@@ -373,21 +480,6 @@ class DaytimerCalendar(ControlEntity, CalendarEntity):
             if 0 <= start < end <= 24 * 60:
                 entries.append({**entry, "mode": mode, "from": start, "to": end})
         return sorted(entries, key=lambda entry: entry["from"])
-
-    def _active_modes(self, first: dt.date, after_last: dt.date) -> dict[dt.date, list[int]]:
-        """Per day, the operating modes the operating mode schedule switches on."""
-        active: dict[dt.date, list[int]] = {}
-        for entry in getattr(self._schedule, "data", None) or []:
-            try:
-                mode = int(entry.get("operatingMode"))
-            except (TypeError, ValueError):
-                continue
-            for start, end in oms.occurrences(entry, first, after_last):
-                day = max(start, first)
-                while day < min(end, after_last):
-                    active.setdefault(day, []).append(mode)
-                    day += dt.timedelta(days=1)
-        return active
 
     def _events(self, first: dt.date, after_last: dt.date) -> list[CalendarEvent]:
         entries = self._entries()
@@ -414,7 +506,7 @@ class DaytimerCalendar(ControlEntity, CalendarEntity):
                     CalendarEvent(
                         start=midnight + dt.timedelta(minutes=entry["from"]),
                         end=midnight + dt.timedelta(minutes=entry["to"]),
-                        summary=entry_value_text(self.control, entry.get("value")) or self.name or "Schedule",
+                        summary=self._summary(entry_value_text(self.control, entry.get("value"))),
                         description="; ".join(details),
                         uid=f"{self.unique_id}-{day.isoformat()}-{entry['from']}",
                     )
@@ -422,21 +514,6 @@ class DaytimerCalendar(ControlEntity, CalendarEntity):
             day += dt.timedelta(days=1)
         return events
 
-    @property
-    def event(self) -> CalendarEvent | None:
-        """The current event, or else the next one."""
-        now = dt_util.now()
-        today = now.date()
-        for event in self._events(today, today + dt.timedelta(days=LOOKAHEAD_DAYS)):
-            if event.end > now:
-                return event
-        return None
-
-    async def async_get_events(self, hass, start_date: dt.datetime, end_date: dt.datetime) -> list[CalendarEvent]:
-        end_date = min(end_date, start_date + MAX_RANGE)
-        first = dt_util.as_local(start_date).date()
-        after_last = dt_util.as_local(end_date).date() + dt.timedelta(days=1)
-        return [event for event in self._events(first, after_last) if event.start < end_date and event.end > start_date]
 
 
 def _operating_mode_names(ctx: SetupContext) -> dict[int, str]:

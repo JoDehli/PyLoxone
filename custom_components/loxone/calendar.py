@@ -1,7 +1,9 @@
 """The operating mode schedule of the Miniserver as a calendar.
 
-The calendars of the schedules (daytimers) are made in
-``controls/daytimer.py``; they use the entries read here.
+The calendars of the schedules (daytimers) and alarm clocks are made in
+``controls/daytimer.py`` and ``controls/alarm_clock.py``; they use the
+entries read here. They are only made with the option
+``generate_schedule_calendars`` (off by default).
 
 Each entry of the schedule (Loxone document "Operating Mode Schedule")
 becomes all-day events on the days its operating mode is active. Read
@@ -19,6 +21,7 @@ from typing import TYPE_CHECKING
 from homeassistant.components.calendar import CalendarEntity, CalendarEvent
 from homeassistant.const import Platform
 from homeassistant.core import callback
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.update_coordinator import (
     CoordinatorEntity, DataUpdateCoordinator, UpdateFailed)
@@ -28,7 +31,7 @@ from pyloxone_api.exceptions import (LoxoneCommandError, LoxoneConnectionError,
 
 from . import connection_state_signal
 from . import operating_mode_schedule as oms
-from .const import DOMAIN
+from .const import CONF_SCHEDULE_CALENDARS, DEFAULT_SCHEDULE_CALENDARS, DOMAIN
 from .controls import SetupContext, build_control_entities
 from .controls.daytimer import OPERATING_MODE_SCHEDULE
 from .miniserver import get_miniserver_from_hass
@@ -64,12 +67,23 @@ async def async_setup_entry(
         coordinator = OperatingModeScheduleCoordinator(hass, config_entry)
         entities.append(LoxoneOperatingModeCalendar(coordinator, miniserver))
     loxconfig = miniserver.lox_config.json
-    if loxconfig is not None:
+    if not config_entry.options.get(CONF_SCHEDULE_CALENDARS, DEFAULT_SCHEDULE_CALENDARS):
+        # Switched off: also forget the calendars of an earlier setup.
+        _async_remove_schedule_calendars(hass, config_entry)
+    elif loxconfig is not None:
         ctx = SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities)
         # The schedules read the operating mode schedule through the same coordinator.
         ctx.cache[OPERATING_MODE_SCHEDULE] = coordinator
         entities.extend(build_control_entities(Platform.CALENDAR, ctx))
     async_add_entities(entities)
+
+
+def _async_remove_schedule_calendars(hass: HomeAssistant, config_entry: ConfigEntry) -> None:
+    """Remove the schedule and alarm clock calendars from the entity registry."""
+    registry = er.async_get(hass)
+    for entity in er.async_entries_for_config_entry(registry, config_entry.entry_id):
+        if entity.domain == Platform.CALENDAR and str(entity.unique_id).endswith("-calendar"):
+            registry.async_remove(entity.entity_id)
 
 
 class OperatingModeScheduleCoordinator(DataUpdateCoordinator[list[dict]]):

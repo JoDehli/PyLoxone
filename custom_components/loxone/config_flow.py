@@ -34,7 +34,8 @@ from pyloxone_api.exceptions import (LoxoneConnectionClosedOk,
                                      LoxoneTwoStepError,
                                      LoxoneUnauthorisedError)
 
-from .const import (CONF_IRC_OVERRIDE_HOURS, CONF_IRC_SETPOINT_MODE,
+from .const import (CONF_IRC_OVERRIDE_HOURS, CONF_SCHEDULE_CALENDARS,
+                    DEFAULT_SCHEDULE_CALENDARS, CONF_IRC_SETPOINT_MODE,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
                     CONF_OTP, CONF_SCENE_GEN_DELAY, CONF_VERIFY_SSL,
                     DEFAULT_DELAY_SCENE, DEFAULT_IP,
@@ -101,6 +102,9 @@ DATA_SCHEMA_SETUP = vol.Schema(
             CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, default=False
         ): BooleanSelector(),
         vol.Optional(
+            CONF_SCHEDULE_CALENDARS, default=DEFAULT_SCHEDULE_CALENDARS
+        ): BooleanSelector(),
+        vol.Optional(
             CONF_IRC_SETPOINT_MODE, default=DEFAULT_IRC_SETPOINT_MODE
         ): SelectSelector(
             SelectSelectorConfig(
@@ -137,6 +141,9 @@ DATA_SCHEMA_OPTIONS = vol.Schema(
         ),
         vol.Required(
             CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, default=False
+        ): BooleanSelector(),
+        vol.Optional(
+            CONF_SCHEDULE_CALENDARS, default=DEFAULT_SCHEDULE_CALENDARS
         ): BooleanSelector(),
         vol.Optional(
             CONF_IRC_SETPOINT_MODE, default=DEFAULT_IRC_SETPOINT_MODE

@@ -68,6 +68,10 @@ CONF_ACTIONID = "uuidAction"
 CONF_SCENE_GEN = "generate_scenes"
 CONF_SCENE_GEN_DELAY = "generate_scenes_delay"
 CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN = "generate_lightcontroller_subcontrols"
+# Show the schedules (daytimers) and alarm clocks as calendars. Off by
+# default: every schedule adds its own calendar.
+CONF_SCHEDULE_CALENDARS = "generate_schedule_calendars"
+DEFAULT_SCHEDULE_CALENDARS = False
 CONF_VERIFY_SSL = "verify_ssl"
 # One-time code (TOTP) typed in the reauth flow. Used once for a login and
 # never stored: the token replaces it.

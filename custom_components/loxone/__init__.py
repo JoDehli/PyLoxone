@@ -32,11 +32,12 @@ from homeassistant.setup import async_setup_component
 
 from .const import (ATTR_AREA_CREATE, ATTR_CODE, ATTR_DEVICE,
                     ATTR_UUID, ATTR_VALUE, CONF_IRC_OVERRIDE_HOURS,
-                    CONF_IRC_SETPOINT_MODE,
+                    CONF_IRC_SETPOINT_MODE, CONF_SCHEDULE_CALENDARS,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
                     CONF_SCENE_GEN_DELAY, CONF_VERIFY_SSL, DEFAULT,
                     DEFAULT_DELAY_SCENE, DEFAULT_IRC_OVERRIDE_HOURS,
-                    DEFAULT_IRC_SETPOINT_MODE, DEFAULT_PORT, DEFAULT_VERIFY_SSL,
+                    DEFAULT_IRC_SETPOINT_MODE, DEFAULT_PORT,
+                    DEFAULT_SCHEDULE_CALENDARS, DEFAULT_VERIFY_SSL,
                     DOMAIN, EVENT, LOXONE_PLATFORMS,
                     SECUREDSENDDOMAIN, SENDDOMAIN, SERVICE_REFRESH_TOKEN, cfmt,
                     normalize_lox_format)
@@ -535,6 +536,9 @@ async def async_set_options(hass, config_entry):
         ),
         CONF_IRC_OVERRIDE_HOURS: options_in.pop(
             CONF_IRC_OVERRIDE_HOURS, DEFAULT_IRC_OVERRIDE_HOURS
+        ),
+        CONF_SCHEDULE_CALENDARS: options_in.pop(
+            CONF_SCHEDULE_CALENDARS, DEFAULT_SCHEDULE_CALENDARS
         ),
     }
     hass.config_entries.async_update_entry(

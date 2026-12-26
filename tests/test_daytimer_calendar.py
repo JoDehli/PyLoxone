@@ -61,8 +61,8 @@ async def test_weekday_entries_are_events(freezer):
     await push([calendar], entries=TABLE, modes=MODES)
     events = await _events(calendar, (2026, 12, 18), (2026, 12, 20))
     assert [(e.summary, e.start, e.end) for e in events] == [
-        ("Comfort temperature", _local(2026, 12, 18, 6), _local(2026, 12, 18, 22)),
-        ("22.5 °C (heating)", _local(2026, 12, 19, 8), _local(2026, 12, 20)),
+        ("Office Heating and Cooling: Comfort temperature", _local(2026, 12, 18, 6), _local(2026, 12, 18, 22)),
+        ("Office Heating and Cooling: 22.5 °C (heating)", _local(2026, 12, 19, 8), _local(2026, 12, 20)),
     ]
     assert events[0].description == "Operating mode: Friday"
 
@@ -80,8 +80,8 @@ async def test_operating_mode_schedule_switches_the_day(freezer):
     await push([calendar], entries=TABLE, modes=MODES)
     events = await _events(calendar, (2026, 12, 25), (2026, 12, 27))
     assert [(e.summary, e.start, e.end) for e in events] == [
-        ("Building protection", _local(2026, 12, 25), _local(2026, 12, 26)),
-        ("22.5 °C (heating)", _local(2026, 12, 26, 8), _local(2026, 12, 27)),
+        ("Office Heating and Cooling: Building protection", _local(2026, 12, 25), _local(2026, 12, 26)),
+        ("Office Heating and Cooling: 22.5 °C (heating)", _local(2026, 12, 26, 8), _local(2026, 12, 27)),
     ]
     assert events[0].description == "Operating mode: Holiday; Needs activation"
 
@@ -94,7 +94,7 @@ async def test_today_follows_the_mode_of_the_miniserver(freezer):
     today = dt_util.now().date()
     events = await calendar.async_get_events(
         None, dt_util.start_of_local_day(today), dt_util.start_of_local_day(today + dt.timedelta(days=1)))
-    assert [e.summary for e in events] == ["22.5 °C (heating)"]
+    assert [e.summary for e in events] == ["Office Heating and Cooling: 22.5 °C (heating)"]
 
 
 async def test_current_or_next_event(freezer):
@@ -106,7 +106,7 @@ async def test_current_or_next_event(freezer):
     await push([calendar], entriesAndDefaultValue={"default_value": 0.0, "entries": [
         {"mode": MONDAY, "from": 450, "to": 480, "need_activate": False, "value": 0.0}]})
     event = calendar.event
-    assert event.summary == "Open"
+    assert event.summary == "Gate: Open"
     assert dt_util.as_local(event.start).date() == dt.date(2026, 12, 21)
     assert dt_util.as_local(event.start).time() == dt.time(7, 30)
 
@@ -120,11 +120,39 @@ def test_day_mode_priority():
     assert mode_order_from_list('1:mode=5;name=\\"B\\",0:mode=9;name=\\"A\\"') == [9, 5]
 
 
+async def test_schedule_calendars_are_off_by_default(hass, mock_connection, mock_entry, setup_loxone_entry):
+    """Without the option only the operating mode schedule is a calendar; an
+    earlier schedule calendar is removed from the entity registry."""
+    from homeassistant.helpers import entity_registry as er
+
+    mock_entry.add_to_hass(hass)
+    registry = er.async_get(hass)
+    stale = registry.async_get_or_create("calendar", DOMAIN, f"{IRC}/daytimer-calendar", config_entry=mock_entry)
+    assert await hass.config_entries.async_setup(mock_entry.entry_id)
+    await hass.async_block_till_done()
+    calendars = hass.data["entity_components"]["calendar"].entities
+    assert [e.unique_id for e in calendars] == ["TEST-SERIAL-0001-operating-mode-schedule"]
+    assert registry.async_get(stale.entity_id) is None
+
+
 async def test_schedule_calendars_are_set_up(hass, mock_connection, mock_entry, setup_loxone_entry):
-    await setup_loxone_entry(mock_entry)
+    mock_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(
+        mock_entry, options={**mock_entry.options, "generate_schedule_calendars": True})
+    assert await hass.config_entries.async_setup(mock_entry.entry_id)
+    await hass.async_block_till_done()
     calendars = hass.data["entity_components"]["calendar"].entities
     schedule = next(e for e in calendars if e.unique_id.endswith("-calendar"))
     assert hass.states.get(schedule.entity_id) is not None
     coordinator = next(e for e in calendars if e.unique_id.endswith("-operating-mode-schedule")).coordinator
     assert schedule._schedule is coordinator  # noqa: SLF001
     assert hass.data[DOMAIN][mock_entry.entry_id].api.forward_daytimer_weather is True
+
+
+
+def test_calendar_option_in_the_setup_and_options_forms():
+    from custom_components.loxone.config_flow import DATA_SCHEMA_OPTIONS, DATA_SCHEMA_SETUP
+
+    for schema in (DATA_SCHEMA_SETUP, DATA_SCHEMA_OPTIONS):
+        (key,) = [key for key in schema.schema if key == "generate_schedule_calendars"]
+        assert key.default() is False

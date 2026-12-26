@@ -1,6 +1,9 @@
 """The "Schedule" sensor of a daytimer: its entries per operating mode."""
 
+import datetime as dt
+
 from homeassistant.const import Platform
+from homeassistant.util import dt as dt_util
 
 from custom_components.loxone.const import DOMAIN
 from custom_components.loxone.controls import SetupContext, build_control_entities
@@ -9,6 +12,10 @@ from tests.spec_helpers import build, loxconfig, make_control, push
 
 IRC = "ds000000-0000-0000-ffff000000000001"
 UUID = "ds000000-0000-0000-ffff000000000002"
+
+
+def _local(year, month, day, hour=0, minute=0):
+    return dt.datetime(year, month, day, hour, minute, tzinfo=dt_util.get_default_time_zone())
 
 
 def _schedule(control, operating_modes=None):
@@ -21,10 +28,12 @@ def _schedule(control, operating_modes=None):
     return next(e for e in entities if e.unique_id.endswith("-schedule"))
 
 
-async def test_room_controller_schedule():
+async def test_room_controller_schedule(freezer):
+    freezer.move_to(_local(2026, 12, 21, 12))  # a Monday, noon
     sub = {"name": "Heating and Cooling", "type": "IRCV2Daytimer", "uuidAction": f"{IRC}/daytimer",
            "details": {"analog": True, "format": "%.1f °"},
-           "states": {"value": "s-value", "entriesAndDefaultValue": "s-entries", "modeList": "s-modes"}}
+           "states": {"value": "s-value", "entriesAndDefaultValue": "s-entries", "modeList": "s-modes",
+                      "mode": "s-mode"}}
     parent = make_control("IRoomControllerV2", IRC, ["tempActual"], name="Office", subControls={sub["uuidAction"]: sub})
     schedule = _schedule(parent, {"3": "Monday"})
     assert schedule.name == "Office Heating and Cooling Schedule"
@@ -34,13 +43,23 @@ async def test_room_controller_schedule():
         {"mode": 1, "from": 0, "to": 1440, "need_activate": False, "value": 57648.0},
     ]}
     await push([schedule], entries=table, modes='0:mode=0;name=\\"Holiday\\",1:mode=1;name=\\"Vacation\\"')
-    assert schedule.native_value == 2
+    # The state is what the schedule gives now: Monday noon, by name.
+    assert schedule.native_value == "Comfort temperature"
     attributes = schedule.extra_state_attributes
+    assert attributes["entry_count"] == 2
+    assert attributes["operating_mode"] == "Monday"
     assert attributes["schedule"] == {"Vacation": ["00:00-24:00 22.5 °C (heating)"],
                                       "Monday": ["06:00-22:00 Comfort temperature"]}
     assert attributes["default_value"] == "Economy"
     assert attributes["entries"][0] == {"mode": "Vacation", "from": "00:00", "to": "24:00",
                                         "value": "22.5 °C (heating)", "needs_activation": False}
+    # The Miniserver switches to Vacation: its entry applies.
+    await push([schedule], mode=1)
+    assert schedule.native_value == "22.5 °C (heating)"
+    # Outside the entries: the default value.
+    freezer.move_to(_local(2026, 12, 21, 23))
+    await push([schedule], mode=3)
+    assert schedule.native_value == "Economy"
 
 
 async def test_digital_schedule_and_unknown_mode():
@@ -50,6 +69,7 @@ async def test_digital_schedule_and_unknown_mode():
     await push([schedule], entriesAndDefaultValue={"default_value": 0.0, "entries": [
         {"mode": 12, "from": 450, "to": 480, "need_activate": True, "value": 0.0}]})
     assert schedule.extra_state_attributes["schedule"] == {"Mode 12": ["07:30-08:00 Open"]}
+    assert schedule.native_value == "Closed"  # no entry now: the off text
     assert "default_value" not in schedule.extra_state_attributes
     assert schedule.extra_state_attributes["entries"][0]["needs_activation"] is True
 
@@ -74,7 +94,7 @@ async def test_entries_reach_the_schedule_through_the_bus(hass, mock_connection,
         {"mode": 3, "from": 360, "to": 1320, "need_activate": False, "value": 1.0}]})
     await hass.async_block_till_done()
     state = hass.states.get(entity.entity_id)
-    assert state.state == "1"
+    assert state.attributes["entry_count"] == 1
     assert list(state.attributes["schedule"].values()) == [["06:00-22:00 Comfort temperature"]]
 
 
