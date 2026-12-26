@@ -55,8 +55,9 @@ async def test_features_and_commands():
     await zone.async_volume_up()
     await zone.async_play_media("favorite", "3")
     await zone.async_play_media("tts", "Dinner is ready")
+    await zone.async_play_media("tts", "Door", extra={"volume": 60})
     assert sent == ["play", "pause", "next", "prev", "volume/30", "volUp", "playZoneFav/3",
-                    "tts/Dinner%20is%20ready"]
+                    "tts/Dinner%20is%20ready", "tts/Door/60"]
 
 
 def test_external_volume_pulses_only_step():
@@ -79,6 +80,8 @@ def test_play_media_commands():
     assert audio_zone_play_media_command("music", "Hello", announce=True) == "tts/Hello"
     with pytest.raises(ServiceValidationError):
         audio_zone_play_media_command("favorite", "Jazz")
+    with pytest.raises(ServiceValidationError):
+        audio_zone_play_media_command("tts", "Hi", volume=120)
     with pytest.raises(ServiceValidationError):
         audio_zone_play_media_command("music", "media-source://radio")
 

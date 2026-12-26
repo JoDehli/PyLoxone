@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from typing import Any
 
 from urllib.parse import quote
 
@@ -293,7 +294,9 @@ class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
 
     async def async_play_media(self, media_type: str, media_id: str, **kwargs) -> None:
         """A zone favourite (``favorite``) or a spoken text (``tts``)."""
-        self._send(audio_zone_play_media_command(media_type, media_id, kwargs.get("announce")))
+        extra = kwargs.get("extra") or {}
+        self._send(audio_zone_play_media_command(media_type, media_id, kwargs.get("announce"),
+                                                 volume=extra.get("volume")))
 
 
 def group_object_uuids(details: dict) -> list[str]:
@@ -318,11 +321,13 @@ def disabled_features(mask) -> list[str] | None:
     return [name for bit, name in DISABLED_FEATURES.items() if int(mask) & (1 << bit)]
 
 
-def audio_zone_play_media_command(media_type: str, media_id: str, announce: bool | None = None) -> str:
+def audio_zone_play_media_command(media_type: str, media_id: str, announce: bool | None = None,
+                                  volume: Any = None) -> str:
     """The AudioZoneV2 command for ``media_player.play_media``.
 
     ``favorite``: ``playZoneFav/{id}`` (the number of the zone favourite);
-    ``tts`` (or an announcement with a plain text): ``tts/{text}``.
+    ``tts`` (or an announcement with a plain text): ``tts/{text}``, or with
+    ``extra: {volume: n}`` ``tts/{text}/{volume}`` (0-100).
     """
     media_id = str(media_id).strip()
     if media_type == MEDIA_TYPE_FAVORITE:
@@ -332,7 +337,16 @@ def audio_zone_play_media_command(media_type: str, media_id: str, announce: bool
     if media_type == MEDIA_TYPE_TTS or (announce and "://" not in media_id):
         if not media_id:
             raise ServiceValidationError("No text to speak")
-        return f"tts/{quote(media_id, safe='')}"
+        text = quote(media_id, safe="")
+        if volume is None:
+            return f"tts/{text}"
+        try:
+            level = int(volume)
+        except (TypeError, ValueError):
+            raise ServiceValidationError(f"The announcement volume is a number 0-100, not {volume!r}") from None
+        if not 0 <= level <= 100:
+            raise ServiceValidationError(f"The announcement volume is a number 0-100, not {volume!r}")
+        return f"tts/{text}/{level}"
     raise ServiceValidationError(
         f"The Loxone zone plays favourites (media type {MEDIA_TYPE_FAVORITE!r}) and texts "
         f"(media type {MEDIA_TYPE_TTS!r}), not {media_type!r}"
