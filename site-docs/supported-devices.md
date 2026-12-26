@@ -20,7 +20,6 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Dimmer`, `EIBDimmer` | `light`, `number`, `sensor` | ✅ Supported | A dimmable light with the attributes `position`, `min`, `max` and `step`. Every dimmer, also a circuit of a light controller, gets the number **Position** (0–100 %) and the diagnostic sensors **Position**, **Minimum position**, **Maximum position** and **Step** on its device; the Miniserver keeps the position between the minimum and maximum. For a light controller circuit they are disabled by default like the circuit's light (option *generate light controller sub-controls*). The master brightness of a light controller gets them too, enabled, on the controller's device (**Master brightness Position** …). |
 | `ColorPickerV2` | `light` | 🟡 Partial | HSV and color temperature work as a sub-control. Sequences and favorites are missing. The old `ColorPicker` is listed with the V1 lighting controller. Actions `loxone.set_favorite_sequence` and `loxone.set_daylight_type` (direct or indirect). |
 | `LightController` (V1), `ColorPicker` (V1) | `light` | 🟡 Partial | The old lighting controller: on, off and its scenes as effects. Its colour pickers are lights of their own. Scenes can not be learned or deleted. |
-| `LightController` (V1) | – | ❌ Not supported | |
 | `LightsceneRGB` | `light` | 🟡 Partial | RGB lighting controller: on, off and scenes as effects. The current colour is shown as an attribute; it can not be set (Loxone offers no command for it). |
 
 ## Blinds, windows and gates
@@ -41,6 +40,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Pushbutton` | `button`, `binary_sensor`, `sensor` | ✅ Supported | The button itself is stateless, see [Known limitations](known-limitations.md); the binary sensor **Active** shows the current state from Loxone. Diagnostic sensor **Button type** (push button, scene or virtual input) with the other details (lockable, history) as attributes. |
 | `Slider` | `number` | ✅ Supported | |
 | `ValueSelector` | `number` | ✅ Supported | |
+| `UpDownAnalog`, `LeftRightAnalog` | `number` | ✅ Supported | Value is unknown while the Miniserver reports an error. |
 | `TextInput` | `text`, `sensor` | ✅ Supported | |
 | `Radio` | `select`, `sensor`, `button` | ✅ Supported | A locked radio block rejects selections. Also the sensor **Active output** (the name of the active output) and the buttons **All off** (when the block has an all-off entry), **Next output** and **Previous output**. |
 | `UpDownDigital`, `LeftRightDigital`, `UpDownAnalog`, `LeftRightAnalog` | `button` / `number` | ✅ Supported | Virtual up/down and left/right inputs: two pulse buttons (digital) or a number (analog). |
@@ -58,6 +58,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Hourcounter` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Maintenance counter: running time, time to maintenance, due flag and reset. Also the diagnostic sensor **Display unit**. |
 | `StatusMonitor` | `sensor` | ✅ Supported | Number of inputs per status, and the status of every input as an attribute. |
 | `Tracker` | `sensor` | ✅ Supported | The newest log entry; all entries are in the `entries` attribute. Trackers inside other blocks (for example the alarm) get their own device below that block. The charging history of a Wallbox Gen. 2 shows the newest session (energy and time); all sessions are in the `sessions` attribute. The diagnostic sensor **Maximum entries** shows how many entries the Miniserver keeps. |
+| `Webpage` | `sensor` | ✅ Supported | Read-only. The state is the URL. |
 | `PresenceDetector` | `binary_sensor`, `sensor`, `number`, `button` | ✅ Supported | Shown as motion (Detected / Clear), with the most tracker entries as attribute `max_entries`. Also: **Active since** (when presence started), **Active until** (when it ends), **Locked**, **Locked until** and **Lock reason** (why it is locked), and the **Overrun time** in seconds, which can be changed unless the logic sets it. Also the buttons **Presence on** / **Presence off** for the number **Presence duration** (kept in Home Assistant). |
 
 ## Climate and ventilation
