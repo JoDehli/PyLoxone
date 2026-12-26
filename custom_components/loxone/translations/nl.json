@@ -149,14 +149,19 @@
           "generate_schedule_calendars": "Schakelklokken en wekkers als agenda's tonen",
           "generate_scenes_delay": "Vertraging voor het aanmaken van scènes (indien ingeschakeld)",
           "irc_setpoint_mode": "Ruimteregelaar: temperatuur instellen als",
-          "irc_override_hours": "Ruimteregelaar: duur van de handmatige override in uren"
+          "irc_override_hours": "Ruimteregelaar: duur van de handmatige override in uren",
+          "sensor_device_class_keywords": "Sensoren: extra trefwoorden voor de apparaatklasse"
         },
         "description": "PyLoxone-instellingen bewerken:",
         "title": "PyLoxone-instellingen",
         "data_description": {
-          "host": "Lokaal IP-adres of hostnaam van de Miniserver, `https://…` voor TLS, of `connect.loxonecloud.com/` gevolgd door het serienummer voor Loxone Remote Connect."
+          "host": "Lokaal IP-adres of hostnaam van de Miniserver, `https://…` voor TLS, of `connect.loxonecloud.com/` gevolgd door het serienummer voor Loxone Remote Connect.",
+          "sensor_device_class_keywords": "Eén regel per lijn of gescheiden door komma's: trefwoord=apparaatklasse, bijv. `vocht=humidity` of `druk=pressure`. Een sensor waarvan de naam of categorie het trefwoord bevat, krijgt die apparaatklasse als de eenheid past."
         }
       }
+    },
+    "error": {
+      "invalid_sensor_keywords": "Ongeldige sensorregel. Gebruik trefwoord=apparaatklasse met een Home Assistant-sensorapparaatklasse, bijv. vocht=humidity."
     }
   },
   "selector": {

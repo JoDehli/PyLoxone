@@ -16,7 +16,6 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Dimmer`, `EIBDimmer` | `controls/dimmers.py` → `light.py` (classes in `lights/dimmer.py`) | implemented | Light: `on`, `off`, `{pos}` (brightness as 0-100; the Miniserver clamps to `min`/`max`), attributes `position`, `min`, `max`, `step`. Specs in `controls/dimmers.py` (`subcontrols=True`): number `position` (`{value}`, 0-100), diagnostic sensors `position-state` (`position`), `min`, `max`, `step`. Also for the circuits of a LightControllerV2, on the light's device (`light_circuit_device`, name `{controller}-{circuit}`), enabled by default only with `generate_lightcontroller_subcontrols`. The master (`details.masterValue`, else the key text in the uuid): the same entities on the controller's device, named "{controller} Master brightness …", enabled like the master light. `masterColor` and dimmers below other parents get none |
 | `ColorPickerV2` (also `ColorPicker`) | `light.py` (sub-control) | implemented | HSV and color temperature work; sequences and favourites through the light actions; the V1 `ColorPicker` is in its own row. `setFavSequence/{slot}/{s}/{colours}` (max 6) and `daylighttype(4|5)` via the light controller actions (spec only). |
 | `LightController` (V1), `ColorPicker` (V1) | `controls/light_controller_v1.py` → `light` | partial | LightController: on (`on`), off (`off`), scenes from `sceneList` as effects (`{sceneNumber}`), state from `activeScene`. Learning/deleting scenes and `plus`/`minus` missing. ColorPicker (V1, sub-control only): own light and device (model `ColorPicker`) below the controller, `hsv(...)` and `lumitech(...)`; favorites missing |
-| `LightController` | – | missing | |
 | `LightsceneRGB` | `controls/lightscene_rgb.py` → `light` | partial | On/off (`on`, `off`), scenes as effects (`{sceneNumber}`), state from `activeScene`. The colour (`color`) is read-only: the spec has no command to set it. The numbering of `sceneList` is not documented (list numbered from 1, object as `{number: name}`). `{n}/learn` missing |
 
 ## Blinds, windows, gates
@@ -55,6 +54,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Hourcounter` | `controls/hourcounter.py` (specs) | implemented | Total, remaining, overdue since, interval (seconds), last activation (read as seconds since 2009, unverified), active, maintenance due. Buttons `reset`, `resetAll`. `stateUnit` → enum `state-unit` (seconds, minutes, hours, days). |
 | `StatusMonitor` | `controls/status_monitor.py` (specs) | implemented | One sensor per configured status (`numState{n}`, `numDef`) named after the status; an inputs sensor with the status of each input (`inputStates`) in the `inputs` attribute. The spec lists no commands |
 | `Tracker` | `controls/tracker.py` (specs, also as sub-control) | implemented | Newest entry as state, all entries in the `entries` attribute. As a sub-control (Alarm, AlarmChain, Irrigation, MailBox, PowerUnit, Wallbox2) it gets its own device (model `Tracker`) below the parent device. Wallbox2 history entries are JSON sessions: state `<energy> kWh, <connect time>`, attributes `sessions` (connect/disconnect/start as ISO text, price -1337 = None) and `total_energy`. `details.maxEntries`: diagnostic sensor `max-entries` ("Maximum entries"), also still the attribute `max_entries` |
+| `Webpage` | `controls/info.py` → `sensor.py` | implemented | Read-only. State is the low-resolution URL, `urlHd` is the attribute `url_hd`. `image` and `iconColor` not used |
 
 ## Climate and ventilation
 
@@ -122,9 +122,7 @@ Central objects and other blocks registered in the `controls/` package.
 
 ## Not implemented
 
-`LightController`.
-`AlarmChain`, `LightController`.
-`AlarmChain`.
+None at the moment: `AlarmChain`, `AlarmClock` and `LightController` (V1) are listed above.
 
 ## Sources
 
