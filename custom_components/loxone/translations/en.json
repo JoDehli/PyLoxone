@@ -95,17 +95,44 @@
           "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect."
         }
       },
+      "user_otp": {
+        "title": "Two-step verification",
+        "description": "Enter the current 6-digit code from the authenticator app. The code is used once to log in and is not stored.",
+        "data": {
+          "otp": "Two-step code"
+        }
+      },
       "reauth_confirm": {
         "title": "Re-authenticate Loxone",
-        "description": "The Miniserver rejected the username or password. Enter the current credentials.",
+        "description": "The Miniserver rejected the login or asks for it again. Enter the current credentials. A user with two-step verification is asked for the code next.",
         "data": {
           "username": "User",
           "password": "Password"
         }
+      },
+      "reauth_otp": {
+        "title": "Two-step verification",
+        "description": "Enter the current 6-digit code from the authenticator app. The code is used once to log in and is not stored.",
+        "data": {
+          "otp": "Two-step code"
+        }
       }
     },
     "error": {
-      "invalid_credentials_encoding": "Username and password must be latin-1 compatible."
+      "invalid_credentials_encoding": "Username and password must be latin-1 compatible.",
+      "invalid_auth": "The Miniserver rejected the username or password.",
+      "user_blocked": "Too many failed logins: the Miniserver has blocked this user for a while. Wait before you try again; further attempts can extend the block.",
+      "cannot_connect": "Could not log in to the Miniserver. Check the address and the connection.",
+      "remote_connect_invalid_serial": "Loxone Remote Connect does not know this serial number. Check the serial number in the address.",
+      "remote_connect_not_permitted": "Loxone Remote Connect does not permit this access, for example because remote access is only allowed for the Loxone App and Loxone Config. Use the local IP address of the Miniserver, or a VPN into its network.",
+      "remote_connect_not_reporting": "The Miniserver does not report to the Loxone Cloud. Check its internet connection and its Remote Connect settings, or use its local IP address.",
+      "remote_connect_unsecure_password": "Loxone blocks remote access because a password on the Miniserver is not secure. Change the password, or use the local IP address of the Miniserver.",
+      "remote_connect_port_closed": "The port of the Miniserver is not open for remote access. Check the port forwarding, or use the local IP address of the Miniserver.",
+      "remote_connect_denied": "Loxone Remote Connect refused the connection. The Home Assistant log shows the reason. Use the local IP address of the Miniserver, or a VPN into its network.",
+      "otp_required": "This user needs a two-step code. Enter the current code from the authenticator app.",
+      "otp_invalid": "The code is wrong or expired. Enter the current code from the authenticator app.",
+      "otp_blocked": "Too many wrong codes: the user is blocked for a while. Wait and try again.",
+      "otp_failed": "The Miniserver refused the two-step login. Only authenticator-app codes (TOTP) are supported; check the user's two-step settings and that the Miniserver clock is right."
     }
   },
   "options": {
@@ -164,6 +191,34 @@
     }
   },
   "services": {
+    "step_cover": {
+      "name": "Move one step",
+      "description": "Moves a Loxone blind or window a short step, like tapping the button in Loxone. While it is moving, this stops it.",
+      "fields": {
+        "direction": {
+          "name": "Direction",
+          "description": "open or close."
+        },
+        "action": {
+          "name": "Action",
+          "description": "pulse is a tap; start moves until stop is sent."
+        }
+      }
+    },
+    "get_control_notes": {
+      "name": "Get note",
+      "description": "Returns the note (help text) entered for a control in Loxone. It is empty if there is none. Specify an entity or a UUID.",
+      "fields": {
+        "uuid": {
+          "name": "UUID",
+          "description": "Uuid of the control."
+        },
+        "device": {
+          "name": "Entity",
+          "description": "Entity of the control. Takes precedence over the UUID."
+        }
+      }
+    },
     "get_control_history": {
       "name": "Get activity log",
       "description": "Returns the activity log the Miniserver keeps for a control: what happened, when and by whom. Entries can contain user names. Specify an entity or a UUID.",
@@ -437,6 +492,16 @@
         "enabled": {
           "name": "Enabled",
           "description": "Whether the mood is used."
+        }
+      }
+    },
+    "set_presence_detection": {
+      "name": "Set presence detection",
+      "description": "Sets whether the light controller reacts to its presence and motion detectors.",
+      "fields": {
+        "enabled": {
+          "name": "Enabled",
+          "description": "Whether presence detection is on."
         }
       }
     },
