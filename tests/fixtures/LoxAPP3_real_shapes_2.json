@@ -1,0 +1,3187 @@
+{
+ "cats": {
+  "1f000003-0000-4000-ffff000000000003": {
+   "color": "#FF0054",
+   "defaultRating": 0,
+   "image": "IconsFilled/alarm-1.svg",
+   "isFavorite": false,
+   "name": "Category 6",
+   "type": "undefined",
+   "uuid": "1f000003-0000-4000-ffff000000000003"
+  },
+  "1f000012-0000-4000-ffff000000000012": {
+   "color": "#A470FF",
+   "defaultRating": 0,
+   "image": "IconsFilled/music-note.svg",
+   "isFavorite": false,
+   "name": "Category 4",
+   "type": "multimedia",
+   "uuid": "1f000012-0000-4000-ffff000000000012"
+  },
+  "1f00009a-0000-4000-ffff00000000009a": {
+   "color": "#73E0FF",
+   "defaultRating": 0,
+   "image": "IconsFilled/blinds-half-closed.svg",
+   "isFavorite": false,
+   "name": "Category 2",
+   "type": "shading",
+   "uuid": "1f00009a-0000-4000-ffff00000000009a"
+  },
+  "1f0000a5-0000-4000-ffff0000000000a5": {
+   "color": "#FFE647",
+   "defaultRating": 0,
+   "image": "IconsFilled/lightbulb-3.svg",
+   "isFavorite": false,
+   "name": "Category 1",
+   "type": "lights",
+   "uuid": "1f0000a5-0000-4000-ffff0000000000a5"
+  },
+  "1f0000b5-0000-4000-ffff0000000000b5": {
+   "color": "#FF5CDD",
+   "defaultRating": 0,
+   "image": "IconsFilled/megaphone.svg",
+   "isFavorite": false,
+   "name": "Category 5",
+   "type": "undefined",
+   "uuid": "1f0000b5-0000-4000-ffff0000000000b5"
+  },
+  "1f0000c2-0000-4000-ffff0000000000c2": {
+   "color": "#FF7D30",
+   "defaultRating": 0,
+   "image": "IconsFilled/thermometer.svg",
+   "isFavorite": false,
+   "name": "Category 3",
+   "type": "undefined",
+   "uuid": "1f0000c2-0000-4000-ffff0000000000c2"
+  },
+  "1f0000db-0000-4000-ffff0000000000db": {
+   "color": "#0FA4FF",
+   "defaultRating": 0,
+   "image": "IconsFilled/flash-1.svg",
+   "isFavorite": false,
+   "name": "Category 10",
+   "type": "undefined",
+   "uuid": "1f0000db-0000-4000-ffff0000000000db"
+  },
+  "1f000170-0000-4000-ffff000000000170": {
+   "color": "#8DFF70",
+   "defaultRating": 0,
+   "image": "IconsFilled/heat-pump.svg",
+   "isFavorite": false,
+   "name": "Category 9",
+   "type": "undefined",
+   "uuid": "1f000170-0000-4000-ffff000000000170"
+  },
+  "1f000175-0000-4000-ffff000000000175": {
+   "color": "#8054DD",
+   "defaultRating": 0,
+   "image": "IconsFilled/door-open.svg",
+   "isFavorite": false,
+   "name": "Category 8",
+   "type": "undefined",
+   "uuid": "1f000175-0000-4000-ffff000000000175"
+  },
+  "1f00020f-0000-4000-ffff00000000020f": {
+   "color": "#8DFF70",
+   "defaultRating": 0,
+   "image": "IconsFilled/garage-closed-2.svg",
+   "isFavorite": false,
+   "name": "Category 7",
+   "type": "undefined",
+   "uuid": "1f00020f-0000-4000-ffff00000000020f"
+  },
+  "1f000213-0000-4000-ffff000000000213": {
+   "color": "#8DFF70",
+   "defaultRating": 0,
+   "image": "IconsFilled/finger-tapping.svg",
+   "isFavorite": false,
+   "name": "Category 11",
+   "type": "undefined",
+   "uuid": "1f000213-0000-4000-ffff000000000213"
+  },
+  "1f00027a-0000-4000-ffff00000000027a": {
+   "color": "#408080",
+   "defaultRating": 0,
+   "image": "IconsFilled/door-open.svg",
+   "isFavorite": false,
+   "name": "Category 12",
+   "type": "undefined",
+   "uuid": "1f00027a-0000-4000-ffff00000000027a"
+  }
+ },
+ "controls": {
+  "1f000001-0000-4000-ffff000000000001": {
+   "cat": "1f000003-0000-4000-ffff000000000003",
+   "defaultRating": 1,
+   "details": {
+    "alert": true,
+    "jLockable": true,
+    "presenceConnected": true
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "Alarm 1",
+   "restrictions": 0,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "armed": "1f000005-0000-4000-ffff000000000005",
+    "armedAt": "1f00000b-0000-4000-ffff00000000000b",
+    "armedDelay": "1f00000d-0000-4000-ffff00000000000d",
+    "armedDelayTotal": "1f00000e-0000-4000-ffff00000000000e",
+    "disabledMove": "1f00000f-0000-4000-ffff00000000000f",
+    "events": "1f000010-0000-4000-ffff000000000010",
+    "jLocked": "1f000004-0000-4000-ffff000000000004",
+    "level": "1f000009-0000-4000-ffff000000000009",
+    "nextLevel": "1f000006-0000-4000-ffff000000000006",
+    "nextLevelAt": "1f00000c-0000-4000-ffff00000000000c",
+    "nextLevelDelay": "1f000007-0000-4000-ffff000000000007",
+    "nextLevelDelayTotal": "1f000008-0000-4000-ffff000000000008",
+    "sensors": "1f000001-0000-4000-ffff000000000001",
+    "startTime": "1f00000a-0000-4000-ffff00000000000a"
+   },
+   "subControls": {
+    "1f000001-0000-4000-ffff000000000001/sensors": {
+     "defaultRating": 0,
+     "details": {
+      "maxEntries": 40
+     },
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Tracker sensors",
+     "restrictions": 0,
+     "states": {
+      "entries": "1f000001-0000-4000-ffff000000000001"
+     },
+     "type": "Tracker",
+     "uuidAction": "1f000001-0000-4000-ffff000000000001/sensors"
+    }
+   },
+   "type": "Alarm",
+   "uuidAction": "1f000001-0000-4000-ffff000000000001"
+  },
+  "1f000011-0000-4000-ffff000000000011": {
+   "cat": "1f000012-0000-4000-ffff000000000012",
+   "defaultRating": 0,
+   "details": {
+    "controlHistory": true,
+    "controls": [
+     {
+      "id": 0,
+      "uuid": "1f000013-0000-4000-ffff000000000013"
+     },
+     {
+      "id": 1,
+      "uuid": "1f000014-0000-4000-ffff000000000014"
+     }
+    ],
+    "hasHistory": 0,
+    "jLockable": true,
+    "parameterConnections": 0
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "AudioPlayerGroup 1",
+   "restrictions": 17,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "input": "1f000011-0000-4000-ffff000000000011",
+    "jLocked": "1f000015-0000-4000-ffff000000000015"
+   },
+   "type": "AudioPlayerGroup",
+   "uuidAction": "1f000011-0000-4000-ffff000000000011"
+  },
+  "1f000013-0000-4000-ffff000000000013": {
+   "cat": "1f000012-0000-4000-ffff000000000012",
+   "defaultRating": 8,
+   "details": {
+    "bluetoothAllowed": true,
+    "clientType": 0,
+    "controlHistory": true,
+    "disableFeature": 3,
+    "groupName": "AudioZoneV2 8",
+    "groupObjects": [
+     {
+      "uuid": "1f000014-0000-4000-ffff000000000014"
+     }
+    ],
+    "hasHistory": 20,
+    "jLockable": true,
+    "lineInSources": [
+     {
+      "id": 1,
+      "name": "AudioZoneV2 3",
+      "serial": "504F94000001"
+     }
+    ],
+    "parameterConnections": 0,
+    "playerGroup": "1f000011-0000-4000-ffff000000000011",
+    "playerid": 6,
+    "server": "1f000020-0000-4000-ffff000000000020",
+    "speakerConfig": 6658,
+    "validOutputs": true,
+    "volumeModes": 0
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "AudioZoneV2 10",
+   "restrictions": 0,
+   "room": "1f000075-0000-4000-ffff000000000075",
+   "states": {
+    "alarmVolume": "1f000079-0000-4000-ffff000000000079",
+    "bellVolume": "1f00007a-0000-4000-ffff00000000007a",
+    "bluetooth": "1f000081-0000-4000-ffff000000000081",
+    "buzzerVolume": "1f00007b-0000-4000-ffff00000000007b",
+    "clientState": "1f000083-0000-4000-ffff000000000083",
+    "defaultVolume": "1f000078-0000-4000-ffff000000000078",
+    "isLocked": "1f00007f-0000-4000-ffff00000000007f",
+    "jLocked": "1f000076-0000-4000-ffff000000000076",
+    "maxVolume": "1f00007d-0000-4000-ffff00000000007d",
+    "playState": "1f000084-0000-4000-ffff000000000084",
+    "power": "1f000077-0000-4000-ffff000000000077",
+    "presence": "1f000085-0000-4000-ffff000000000085",
+    "serverState": "1f000082-0000-4000-ffff000000000082",
+    "ttsVolume": "1f00007c-0000-4000-ffff00000000007c",
+    "volume": "1f000080-0000-4000-ffff000000000080",
+    "volumeStep": "1f00007e-0000-4000-ffff00000000007e"
+   },
+   "type": "AudioZoneV2",
+   "uuidAction": "1f000013-0000-4000-ffff000000000013"
+  },
+  "1f000014-0000-4000-ffff000000000014": {
+   "cat": "1f000012-0000-4000-ffff000000000012",
+   "configState": {
+    "isConfigured": false
+   },
+   "defaultRating": 8,
+   "details": {
+    "bluetoothAllowed": true,
+    "clientType": 0,
+    "controlHistory": true,
+    "disableFeature": 3,
+    "groupName": "AudioZoneV2 8",
+    "groupObjects": [
+     {
+      "uuid": "1f000013-0000-4000-ffff000000000013"
+     }
+    ],
+    "hasHistory": 20,
+    "jLockable": true,
+    "lineInSources": [
+     {
+      "id": 1,
+      "name": "AudioZoneV2 3",
+      "serial": "504F94000001"
+     }
+    ],
+    "parameterConnections": 0,
+    "playerGroup": "1f000011-0000-4000-ffff000000000011",
+    "playerid": 4,
+    "server": "00000000-0000-0000-0000000000000000",
+    "speakerConfig": 6658,
+    "validOutputs": true,
+    "volumeModes": 0
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "AudioZoneV2 7",
+   "restrictions": 0,
+   "room": "1f000053-0000-4000-ffff000000000053",
+   "states": {
+    "alarmVolume": "1f000057-0000-4000-ffff000000000057",
+    "bellVolume": "1f000058-0000-4000-ffff000000000058",
+    "bluetooth": "1f00005f-0000-4000-ffff00000000005f",
+    "buzzerVolume": "1f000059-0000-4000-ffff000000000059",
+    "clientState": "1f000061-0000-4000-ffff000000000061",
+    "defaultVolume": "1f000056-0000-4000-ffff000000000056",
+    "isLocked": "1f00005d-0000-4000-ffff00000000005d",
+    "jLocked": "1f000054-0000-4000-ffff000000000054",
+    "maxVolume": "1f00005b-0000-4000-ffff00000000005b",
+    "playState": "1f000062-0000-4000-ffff000000000062",
+    "power": "1f000055-0000-4000-ffff000000000055",
+    "presence": "1f000063-0000-4000-ffff000000000063",
+    "serverState": "1f000060-0000-4000-ffff000000000060",
+    "ttsVolume": "1f00005a-0000-4000-ffff00000000005a",
+    "volume": "1f00005e-0000-4000-ffff00000000005e",
+    "volumeStep": "1f00005c-0000-4000-ffff00000000005c"
+   },
+   "type": "AudioZoneV2",
+   "uuidAction": "1f000014-0000-4000-ffff000000000014"
+  },
+  "1f000016-0000-4000-ffff000000000016": {
+   "cat": "1f000012-0000-4000-ffff000000000012",
+   "defaultRating": 0,
+   "details": {
+    "controlHistory": true,
+    "controls": [
+     {
+      "id": 0,
+      "uuid": "1f000017-0000-4000-ffff000000000017"
+     },
+     {
+      "id": 1,
+      "uuid": "1f000018-0000-4000-ffff000000000018"
+     },
+     {
+      "id": 2,
+      "uuid": "1f000019-0000-4000-ffff000000000019"
+     }
+    ],
+    "hasHistory": 0,
+    "jLockable": true,
+    "parameterConnections": 0
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "AudioPlayerGroup 2",
+   "restrictions": 17,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "input": "1f000016-0000-4000-ffff000000000016",
+    "jLocked": "1f00001a-0000-4000-ffff00000000001a"
+   },
+   "type": "AudioPlayerGroup",
+   "uuidAction": "1f000016-0000-4000-ffff000000000016"
+  },
+  "1f000017-0000-4000-ffff000000000017": {
+   "cat": "1f000012-0000-4000-ffff000000000012",
+   "configState": {
+    "isConfigured": false
+   },
+   "defaultRating": 8,
+   "details": {
+    "bluetoothAllowed": true,
+    "clientType": 0,
+    "controlHistory": true,
+    "disableFeature": 3,
+    "groupName": "AudioZoneV2 5",
+    "groupObjects": [
+     {
+      "uuid": "1f000018-0000-4000-ffff000000000018"
+     },
+     {
+      "uuid": "1f000019-0000-4000-ffff000000000019"
+     }
+    ],
+    "hasHistory": 20,
+    "jLockable": true,
+    "lineInSources": [
+     {
+      "id": 1,
+      "name": "AudioZoneV2 3",
+      "serial": "504F94000001"
+     }
+    ],
+    "parameterConnections": 0,
+    "playerGroup": "1f000016-0000-4000-ffff000000000016",
+    "playerid": 5,
+    "server": "00000000-0000-0000-0000000000000000",
+    "speakerConfig": 6658,
+    "validOutputs": true,
+    "volumeModes": 0
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "AudioZoneV2 9",
+   "restrictions": 0,
+   "room": "1f000064-0000-4000-ffff000000000064",
+   "states": {
+    "alarmVolume": "1f000068-0000-4000-ffff000000000068",
+    "bellVolume": "1f000069-0000-4000-ffff000000000069",
+    "bluetooth": "1f000070-0000-4000-ffff000000000070",
+    "buzzerVolume": "1f00006a-0000-4000-ffff00000000006a",
+    "clientState": "1f000072-0000-4000-ffff000000000072",
+    "defaultVolume": "1f000067-0000-4000-ffff000000000067",
+    "isLocked": "1f00006e-0000-4000-ffff00000000006e",
+    "jLocked": "1f000065-0000-4000-ffff000000000065",
+    "maxVolume": "1f00006c-0000-4000-ffff00000000006c",
+    "playState": "1f000073-0000-4000-ffff000000000073",
+    "power": "1f000066-0000-4000-ffff000000000066",
+    "presence": "1f000074-0000-4000-ffff000000000074",
+    "serverState": "1f000071-0000-4000-ffff000000000071",
+    "ttsVolume": "1f00006b-0000-4000-ffff00000000006b",
+    "volume": "1f00006f-0000-4000-ffff00000000006f",
+    "volumeStep": "1f00006d-0000-4000-ffff00000000006d"
+   },
+   "type": "AudioZoneV2",
+   "uuidAction": "1f000017-0000-4000-ffff000000000017"
+  },
+  "1f000018-0000-4000-ffff000000000018": {
+   "cat": "1f000012-0000-4000-ffff000000000012",
+   "defaultRating": 8,
+   "details": {
+    "bluetoothAllowed": true,
+    "clientType": 0,
+    "controlHistory": true,
+    "disableFeature": 3,
+    "groupName": "AudioZoneV2 5",
+    "groupObjects": [
+     {
+      "uuid": "1f000017-0000-4000-ffff000000000017"
+     },
+     {
+      "uuid": "1f000019-0000-4000-ffff000000000019"
+     }
+    ],
+    "hasHistory": 20,
+    "jLockable": true,
+    "lineInSources": [
+     {
+      "id": 1,
+      "name": "AudioZoneV2 3",
+      "serial": "504F94000001"
+     }
+    ],
+    "parameterConnections": 0,
+    "playerGroup": "1f000016-0000-4000-ffff000000000016",
+    "playerid": 2,
+    "server": "1f000020-0000-4000-ffff000000000020",
+    "speakerConfig": 6658,
+    "validOutputs": true,
+    "volumeModes": 0
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "AudioZoneV2 4",
+   "restrictions": 0,
+   "room": "1f000031-0000-4000-ffff000000000031",
+   "states": {
+    "alarmVolume": "1f000035-0000-4000-ffff000000000035",
+    "bellVolume": "1f000036-0000-4000-ffff000000000036",
+    "bluetooth": "1f00003d-0000-4000-ffff00000000003d",
+    "buzzerVolume": "1f000037-0000-4000-ffff000000000037",
+    "clientState": "1f00003f-0000-4000-ffff00000000003f",
+    "defaultVolume": "1f000034-0000-4000-ffff000000000034",
+    "isLocked": "1f00003b-0000-4000-ffff00000000003b",
+    "jLocked": "1f000032-0000-4000-ffff000000000032",
+    "maxVolume": "1f000039-0000-4000-ffff000000000039",
+    "playState": "1f000040-0000-4000-ffff000000000040",
+    "power": "1f000033-0000-4000-ffff000000000033",
+    "presence": "1f000041-0000-4000-ffff000000000041",
+    "serverState": "1f00003e-0000-4000-ffff00000000003e",
+    "ttsVolume": "1f000038-0000-4000-ffff000000000038",
+    "volume": "1f00003c-0000-4000-ffff00000000003c",
+    "volumeStep": "1f00003a-0000-4000-ffff00000000003a"
+   },
+   "type": "AudioZoneV2",
+   "uuidAction": "1f000018-0000-4000-ffff000000000018"
+  },
+  "1f000019-0000-4000-ffff000000000019": {
+   "cat": "1f000012-0000-4000-ffff000000000012",
+   "defaultRating": 8,
+   "details": {
+    "bluetoothAllowed": true,
+    "clientType": 0,
+    "controlHistory": true,
+    "disableFeature": 3,
+    "groupName": "AudioZoneV2 5",
+    "groupObjects": [
+     {
+      "uuid": "1f000017-0000-4000-ffff000000000017"
+     },
+     {
+      "uuid": "1f000018-0000-4000-ffff000000000018"
+     }
+    ],
+    "hasHistory": 20,
+    "jLockable": true,
+    "lineInSources": [
+     {
+      "id": 1,
+      "name": "AudioZoneV2 3",
+      "serial": "504F94000001"
+     }
+    ],
+    "parameterConnections": 0,
+    "playerGroup": "1f000016-0000-4000-ffff000000000016",
+    "playerid": 3,
+    "server": "1f000020-0000-4000-ffff000000000020",
+    "speakerConfig": 6658,
+    "validOutputs": true,
+    "volumeModes": 0
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "AudioZoneV2 6",
+   "restrictions": 0,
+   "room": "1f000042-0000-4000-ffff000000000042",
+   "states": {
+    "alarmVolume": "1f000046-0000-4000-ffff000000000046",
+    "bellVolume": "1f000047-0000-4000-ffff000000000047",
+    "bluetooth": "1f00004e-0000-4000-ffff00000000004e",
+    "buzzerVolume": "1f000048-0000-4000-ffff000000000048",
+    "clientState": "1f000050-0000-4000-ffff000000000050",
+    "defaultVolume": "1f000045-0000-4000-ffff000000000045",
+    "isLocked": "1f00004c-0000-4000-ffff00000000004c",
+    "jLocked": "1f000043-0000-4000-ffff000000000043",
+    "maxVolume": "1f00004a-0000-4000-ffff00000000004a",
+    "playState": "1f000051-0000-4000-ffff000000000051",
+    "power": "1f000044-0000-4000-ffff000000000044",
+    "presence": "1f000052-0000-4000-ffff000000000052",
+    "serverState": "1f00004f-0000-4000-ffff00000000004f",
+    "ttsVolume": "1f000049-0000-4000-ffff000000000049",
+    "volume": "1f00004d-0000-4000-ffff00000000004d",
+    "volumeStep": "1f00004b-0000-4000-ffff00000000004b"
+   },
+   "type": "AudioZoneV2",
+   "uuidAction": "1f000019-0000-4000-ffff000000000019"
+  },
+  "1f00001b-0000-4000-ffff00000000001b": {
+   "cat": "1f000012-0000-4000-ffff000000000012",
+   "defaultRating": 0,
+   "details": {
+    "controlHistory": true,
+    "controls": [
+     {
+      "id": 0,
+      "uuid": "1f00001d-0000-4000-ffff00000000001d"
+     },
+     {
+      "id": 1,
+      "uuid": "1f00001e-0000-4000-ffff00000000001e"
+     }
+    ],
+    "hasHistory": 0,
+    "jLockable": true,
+    "parameterConnections": 0
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "AudioPlayerGroup 3",
+   "restrictions": 17,
+   "room": "1f00001c-0000-4000-ffff00000000001c",
+   "states": {
+    "input": "1f00001b-0000-4000-ffff00000000001b",
+    "jLocked": "1f00001f-0000-4000-ffff00000000001f"
+   },
+   "type": "AudioPlayerGroup",
+   "uuidAction": "1f00001b-0000-4000-ffff00000000001b"
+  },
+  "1f00001d-0000-4000-ffff00000000001d": {
+   "cat": "1f000012-0000-4000-ffff000000000012",
+   "defaultRating": 8,
+   "details": {
+    "bluetoothAllowed": false,
+    "clientType": 0,
+    "controlHistory": true,
+    "disableFeature": 3,
+    "groupName": "AudioZoneV2 2",
+    "groupObjects": [
+     {
+      "uuid": "1f00001e-0000-4000-ffff00000000001e"
+     }
+    ],
+    "hasHistory": 20,
+    "jLockable": true,
+    "lineInSources": [
+     {
+      "id": 1,
+      "name": "AudioZoneV2 3",
+      "serial": "504F94000001"
+     }
+    ],
+    "parameterConnections": 0,
+    "playerGroup": "1f00001b-0000-4000-ffff00000000001b",
+    "playerid": 1,
+    "server": "1f000020-0000-4000-ffff000000000020",
+    "speakerConfig": 6659,
+    "validOutputs": true,
+    "volumeModes": 0
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "AudioZoneV2 1",
+   "restrictions": 0,
+   "room": "1f00001c-0000-4000-ffff00000000001c",
+   "states": {
+    "alarmVolume": "1f000024-0000-4000-ffff000000000024",
+    "bellVolume": "1f000025-0000-4000-ffff000000000025",
+    "bluetooth": "1f00002c-0000-4000-ffff00000000002c",
+    "buzzerVolume": "1f000026-0000-4000-ffff000000000026",
+    "clientState": "1f00002e-0000-4000-ffff00000000002e",
+    "defaultVolume": "1f000023-0000-4000-ffff000000000023",
+    "isLocked": "1f00002a-0000-4000-ffff00000000002a",
+    "jLocked": "1f000021-0000-4000-ffff000000000021",
+    "maxVolume": "1f000028-0000-4000-ffff000000000028",
+    "playState": "1f00002f-0000-4000-ffff00000000002f",
+    "power": "1f000022-0000-4000-ffff000000000022",
+    "presence": "1f000030-0000-4000-ffff000000000030",
+    "serverState": "1f00002d-0000-4000-ffff00000000002d",
+    "ttsVolume": "1f000027-0000-4000-ffff000000000027",
+    "volume": "1f00002b-0000-4000-ffff00000000002b",
+    "volumeStep": "1f000029-0000-4000-ffff000000000029"
+   },
+   "type": "AudioZoneV2",
+   "uuidAction": "1f00001d-0000-4000-ffff00000000001d"
+  },
+  "1f00001e-0000-4000-ffff00000000001e": {
+   "cat": "1f000012-0000-4000-ffff000000000012",
+   "defaultRating": 8,
+   "details": {
+    "bluetoothAllowed": false,
+    "clientType": 0,
+    "controlHistory": true,
+    "disableFeature": 3,
+    "groupName": "AudioZoneV2 2",
+    "groupObjects": [
+     {
+      "uuid": "1f00001d-0000-4000-ffff00000000001d"
+     }
+    ],
+    "hasHistory": 20,
+    "jLockable": true,
+    "lineInSources": [
+     {
+      "id": 1,
+      "name": "AudioZoneV2 3",
+      "serial": "504F94000001"
+     }
+    ],
+    "parameterConnections": 0,
+    "playerGroup": "1f00001b-0000-4000-ffff00000000001b",
+    "playerid": 7,
+    "server": "1f000020-0000-4000-ffff000000000020",
+    "speakerConfig": 6402,
+    "validOutputs": true,
+    "volumeModes": 0
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "AudioZoneV2 11",
+   "restrictions": 0,
+   "room": "1f00001c-0000-4000-ffff00000000001c",
+   "states": {
+    "alarmVolume": "1f000089-0000-4000-ffff000000000089",
+    "bellVolume": "1f00008a-0000-4000-ffff00000000008a",
+    "bluetooth": "1f000091-0000-4000-ffff000000000091",
+    "buzzerVolume": "1f00008b-0000-4000-ffff00000000008b",
+    "clientState": "1f000093-0000-4000-ffff000000000093",
+    "defaultVolume": "1f000088-0000-4000-ffff000000000088",
+    "isLocked": "1f00008f-0000-4000-ffff00000000008f",
+    "jLocked": "1f000086-0000-4000-ffff000000000086",
+    "maxVolume": "1f00008d-0000-4000-ffff00000000008d",
+    "playState": "1f000094-0000-4000-ffff000000000094",
+    "power": "1f000087-0000-4000-ffff000000000087",
+    "presence": "1f000095-0000-4000-ffff000000000095",
+    "serverState": "1f000092-0000-4000-ffff000000000092",
+    "ttsVolume": "1f00008c-0000-4000-ffff00000000008c",
+    "volume": "1f000090-0000-4000-ffff000000000090",
+    "volumeStep": "1f00008e-0000-4000-ffff00000000008e"
+   },
+   "type": "AudioZoneV2",
+   "uuidAction": "1f00001e-0000-4000-ffff00000000001e"
+  },
+  "1f000096-0000-4000-ffff000000000096": {
+   "cat": "1f000012-0000-4000-ffff000000000012",
+   "defaultRating": 1,
+   "details": {
+    "controlHistory": true,
+    "controls": [
+     {
+      "id": 0,
+      "uuid": "1f000013-0000-4000-ffff000000000013"
+     },
+     {
+      "id": 1,
+      "uuid": "1f000014-0000-4000-ffff000000000014"
+     },
+     {
+      "id": 2,
+      "uuid": "1f000017-0000-4000-ffff000000000017"
+     },
+     {
+      "id": 3,
+      "uuid": "1f00001d-0000-4000-ffff00000000001d"
+     },
+     {
+      "id": 4,
+      "uuid": "1f000018-0000-4000-ffff000000000018"
+     },
+     {
+      "id": 5,
+      "uuid": "1f000019-0000-4000-ffff000000000019"
+     },
+     {
+      "id": 6,
+      "uuid": "1f00001e-0000-4000-ffff00000000001e"
+     }
+    ],
+    "hasHistory": 0,
+    "jLockable": true,
+    "parameterConnections": 0
+   },
+   "isFavorite": true,
+   "isSecured": false,
+   "name": "CentralAudioZone 1",
+   "restrictions": 0,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "events": "1f000098-0000-4000-ffff000000000098",
+    "jLocked": "1f000097-0000-4000-ffff000000000097"
+   },
+   "type": "CentralAudioZone",
+   "uuidAction": "1f000096-0000-4000-ffff000000000096"
+  },
+  "1f000099-0000-4000-ffff000000000099": {
+   "cat": "1f00009a-0000-4000-ffff00000000009a",
+   "defaultRating": 1,
+   "details": {
+    "controlHistory": true,
+    "controls": [
+     {
+      "id": 0,
+      "uuid": "1f00009b-0000-4000-ffff00000000009b"
+     },
+     {
+      "id": 1,
+      "uuid": "1f00009c-0000-4000-ffff00000000009c"
+     },
+     {
+      "id": 2,
+      "uuid": "1f00009d-0000-4000-ffff00000000009d"
+     },
+     {
+      "id": 3,
+      "uuid": "1f00009e-0000-4000-ffff00000000009e"
+     },
+     {
+      "id": 4,
+      "uuid": "1f00009f-0000-4000-ffff00000000009f"
+     },
+     {
+      "id": 5,
+      "uuid": "1f0000a0-0000-4000-ffff0000000000a0"
+     }
+    ],
+    "hasHistory": 0,
+    "jLockable": true,
+    "parameterConnections": 0
+   },
+   "isFavorite": true,
+   "isSecured": false,
+   "name": "CentralJalousie 1",
+   "restrictions": 0,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "events": "1f0000a2-0000-4000-ffff0000000000a2",
+    "jLocked": "1f0000a1-0000-4000-ffff0000000000a1",
+    "safetyActive": "1f0000a3-0000-4000-ffff0000000000a3"
+   },
+   "type": "CentralJalousie",
+   "uuidAction": "1f000099-0000-4000-ffff000000000099"
+  },
+  "1f00009b-0000-4000-ffff00000000009b": {
+   "cat": "1f00009a-0000-4000-ffff00000000009a",
+   "defaultRating": 0,
+   "details": {
+    "SgShade": 0,
+    "animation": 1,
+    "availableModes": "19,21,22",
+    "controlHistory": true,
+    "hasHistory": 20,
+    "isAutomatic": true,
+    "jLockable": true,
+    "serviceModeAvailable": true
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "Jalousie 1",
+   "restrictions": 0,
+   "room": "1f000075-0000-4000-ffff000000000075",
+   "states": {
+    "autoActive": "1f000192-0000-4000-ffff000000000192",
+    "autoAllowed": "1f000191-0000-4000-ffff000000000191",
+    "autoInfoText": "1f000186-0000-4000-ffff000000000186",
+    "autoState": "1f000187-0000-4000-ffff000000000187",
+    "deviceState": "1f00018b-0000-4000-ffff00000000018b",
+    "down": "1f000184-0000-4000-ffff000000000184",
+    "hasEndposition": "1f00018a-0000-4000-ffff00000000018a",
+    "infoText": "1f000185-0000-4000-ffff000000000185",
+    "jLocked": "1f000182-0000-4000-ffff000000000182",
+    "learningStep": "1f000189-0000-4000-ffff000000000189",
+    "locked": "1f000193-0000-4000-ffff000000000193",
+    "mode": "1f000188-0000-4000-ffff000000000188",
+    "position": "1f00018e-0000-4000-ffff00000000018e",
+    "safetyActive": "1f000190-0000-4000-ffff000000000190",
+    "shadePosition": "1f00018f-0000-4000-ffff00000000018f",
+    "targetPosition": "1f00018c-0000-4000-ffff00000000018c",
+    "targetPositionLamelle": "1f00018d-0000-4000-ffff00000000018d",
+    "up": "1f000183-0000-4000-ffff000000000183"
+   },
+   "type": "Jalousie",
+   "uuidAction": "1f00009b-0000-4000-ffff00000000009b"
+  },
+  "1f0000a4-0000-4000-ffff0000000000a4": {
+   "cat": "1f0000a5-0000-4000-ffff0000000000a5",
+   "defaultRating": 1,
+   "details": {
+    "controlHistory": true,
+    "controls": [
+     {
+      "id": 0,
+      "uuid": "1f0000a6-0000-4000-ffff0000000000a6"
+     },
+     {
+      "id": 1,
+      "uuid": "1f0000a7-0000-4000-ffff0000000000a7"
+     },
+     {
+      "id": 2,
+      "uuid": "1f0000a8-0000-4000-ffff0000000000a8"
+     },
+     {
+      "id": 3,
+      "uuid": "1f0000a9-0000-4000-ffff0000000000a9"
+     },
+     {
+      "id": 4,
+      "uuid": "1f0000aa-0000-4000-ffff0000000000aa"
+     },
+     {
+      "id": 5,
+      "uuid": "1f0000ab-0000-4000-ffff0000000000ab"
+     },
+     {
+      "id": 6,
+      "uuid": "1f0000ac-0000-4000-ffff0000000000ac"
+     },
+     {
+      "id": 7,
+      "uuid": "1f0000ad-0000-4000-ffff0000000000ad"
+     },
+     {
+      "id": 8,
+      "uuid": "1f0000ae-0000-4000-ffff0000000000ae"
+     },
+     {
+      "id": 9,
+      "uuid": "1f0000af-0000-4000-ffff0000000000af"
+     },
+     {
+      "id": 10,
+      "uuid": "1f0000b0-0000-4000-ffff0000000000b0"
+     },
+     {
+      "id": 11,
+      "uuid": "1f0000b1-0000-4000-ffff0000000000b1"
+     }
+    ],
+    "hasHistory": 0,
+    "jLockable": true,
+    "parameterConnections": 0
+   },
+   "isFavorite": true,
+   "isSecured": false,
+   "name": "CentralLightController 1",
+   "restrictions": 0,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "events": "1f0000b3-0000-4000-ffff0000000000b3",
+    "jLocked": "1f0000b2-0000-4000-ffff0000000000b2"
+   },
+   "type": "CentralLightController",
+   "uuidAction": "1f0000a4-0000-4000-ffff0000000000a4"
+  },
+  "1f0000a7-0000-4000-ffff0000000000a7": {
+   "cat": "1f0000a5-0000-4000-ffff0000000000a5",
+   "defaultRating": 1,
+   "details": {
+    "controlHistory": true,
+    "hasHistory": 20,
+    "jLockable": true,
+    "masterValue": "1f0000a7-0000-4000-ffff0000000000a7/masterValue"
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "LightControllerV2 1",
+   "presence": true,
+   "restrictions": 0,
+   "room": "1f000075-0000-4000-ffff000000000075",
+   "states": {
+    "activeMoods": "1f000195-0000-4000-ffff000000000195",
+    "activeMoodsNum": "1f000197-0000-4000-ffff000000000197",
+    "additionalMoods": "1f000199-0000-4000-ffff000000000199",
+    "automaticConfig": "1f00019c-0000-4000-ffff00000000019c",
+    "circuitNames": "1f00019a-0000-4000-ffff00000000019a",
+    "daylightConfig": "1f00019b-0000-4000-ffff00000000019b",
+    "favoriteMoods": "1f000198-0000-4000-ffff000000000198",
+    "jLocked": "1f000194-0000-4000-ffff000000000194",
+    "moodList": "1f000196-0000-4000-ffff000000000196",
+    "moodOutputsVersion": "1f00019e-0000-4000-ffff00000000019e",
+    "presence": "1f00019f-0000-4000-ffff00000000019f",
+    "presenceFrom": "1f0001a0-0000-4000-ffff0000000001a0",
+    "presenceTo": "1f0001a1-0000-4000-ffff0000000001a1",
+    "prevMoods": "1f00019d-0000-4000-ffff00000000019d"
+   },
+   "subControls": {
+    "1f0000a7-0000-4000-ffff0000000000a7/AI1": {
+     "defaultRating": 0,
+     "details": {
+      "TWMax": 6500,
+      "TWMin": 2000,
+      "pickerType": "Rgb"
+     },
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "ColorPickerV2 AI1",
+     "presence": true,
+     "restrictions": 0,
+     "states": {
+      "color": "1f0001a6-0000-4000-ffff0000000001a6",
+      "sequence": "1f0001a7-0000-4000-ffff0000000001a7",
+      "sequenceColorIdx": "1f0001a8-0000-4000-ffff0000000001a8"
+     },
+     "type": "ColorPickerV2",
+     "uuidAction": "1f0000a7-0000-4000-ffff0000000000a7/AI1"
+    },
+    "1f0000a7-0000-4000-ffff0000000000a7/AI2": {
+     "defaultRating": 0,
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Switch AI2",
+     "presence": true,
+     "restrictions": 0,
+     "states": {
+      "active": "1f0001a9-0000-4000-ffff0000000001a9"
+     },
+     "type": "Switch",
+     "uuidAction": "1f0000a7-0000-4000-ffff0000000000a7/AI2"
+    },
+    "1f0000a7-0000-4000-ffff0000000000a7/masterValue": {
+     "defaultRating": 0,
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Dimmer masterValue",
+     "presence": true,
+     "restrictions": 0,
+     "states": {
+      "max": "1f0001a4-0000-4000-ffff0000000001a4",
+      "min": "1f0001a3-0000-4000-ffff0000000001a3",
+      "position": "1f0001a2-0000-4000-ffff0000000001a2",
+      "step": "1f0001a5-0000-4000-ffff0000000001a5"
+     },
+     "type": "Dimmer",
+     "uuidAction": "1f0000a7-0000-4000-ffff0000000000a7/masterValue"
+    }
+   },
+   "type": "LightControllerV2",
+   "uuidAction": "1f0000a7-0000-4000-ffff0000000000a7"
+  },
+  "1f0000b4-0000-4000-ffff0000000000b4": {
+   "cat": "1f0000b5-0000-4000-ffff0000000000b5",
+   "defaultRating": 1,
+   "details": {
+    "controlHistory": true,
+    "controls": [
+     {
+      "id": 0,
+      "uuid": "1f0000b6-0000-4000-ffff0000000000b6"
+     },
+     {
+      "id": 1,
+      "uuid": "1f0000b7-0000-4000-ffff0000000000b7"
+     },
+     {
+      "id": 2,
+      "uuid": "1f0000b8-0000-4000-ffff0000000000b8"
+     },
+     {
+      "id": 3,
+      "uuid": "1f0000b9-0000-4000-ffff0000000000b9"
+     },
+     {
+      "id": 4,
+      "uuid": "1f0000ba-0000-4000-ffff0000000000ba"
+     },
+     {
+      "id": 5,
+      "uuid": "1f0000bb-0000-4000-ffff0000000000bb"
+     },
+     {
+      "id": 6,
+      "uuid": "1f0000bc-0000-4000-ffff0000000000bc"
+     },
+     {
+      "id": 7,
+      "uuid": "1f0000bd-0000-4000-ffff0000000000bd"
+     },
+     {
+      "id": 8,
+      "uuid": "1f0000be-0000-4000-ffff0000000000be"
+     },
+     {
+      "id": 9,
+      "uuid": "1f0000bf-0000-4000-ffff0000000000bf"
+     }
+    ],
+    "hasHistory": 0,
+    "jLockable": true,
+    "parameterConnections": 0
+   },
+   "isFavorite": true,
+   "isSecured": true,
+   "name": "CentralPresence 1",
+   "restrictions": 0,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "jLocked": "1f0000c0-0000-4000-ffff0000000000c0"
+   },
+   "type": "CentralPresence",
+   "uuidAction": "1f0000b4-0000-4000-ffff0000000000b4"
+  },
+  "1f0000b6-0000-4000-ffff0000000000b6": {
+   "cat": "1f0000b5-0000-4000-ffff0000000000b5",
+   "defaultRating": 0,
+   "details": {
+    "jLockable": true,
+    "parameterConnections": 0
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "PresenceDetector 1",
+   "restrictions": 0,
+   "room": "1f000145-0000-4000-ffff000000000145",
+   "states": {
+    "active": "1f000205-0000-4000-ffff000000000205",
+    "activeSince": "1f000209-0000-4000-ffff000000000209",
+    "activeUntil": "1f00020c-0000-4000-ffff00000000020c",
+    "events": "1f000207-0000-4000-ffff000000000207",
+    "infoText": "1f00020a-0000-4000-ffff00000000020a",
+    "jLocked": "1f000204-0000-4000-ffff000000000204",
+    "locked": "1f000206-0000-4000-ffff000000000206",
+    "lockedUntil": "1f00020b-0000-4000-ffff00000000020b",
+    "time": "1f000208-0000-4000-ffff000000000208"
+   },
+   "subControls": {
+    "1f00020d-0000-4000-ffff00000000020d/sensors": {
+     "defaultRating": 0,
+     "details": {
+      "maxEntries": 50
+     },
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Tracker sensors",
+     "restrictions": 0,
+     "states": {
+      "entries": "1f00020d-0000-4000-ffff00000000020d"
+     },
+     "type": "Tracker",
+     "uuidAction": "1f00020d-0000-4000-ffff00000000020d/sensors"
+    }
+   },
+   "type": "PresenceDetector",
+   "uuidAction": "1f0000b6-0000-4000-ffff0000000000b6"
+  },
+  "1f0000c1-0000-4000-ffff0000000000c1": {
+   "cat": "1f0000c2-0000-4000-ffff0000000000c2",
+   "defaultRating": 1,
+   "details": {
+    "capabilities": 51,
+    "connectedInputs": 10,
+    "connectedOutputs": 5,
+    "connectedParameters": 0,
+    "ctype": 487,
+    "jLockable": true,
+    "type": 0
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "ClimateControllerUS 1",
+   "restrictions": 0,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "actualOutdoorTemp": "1f0000d0-0000-4000-ffff0000000000d0",
+    "controls": "1f0000c5-0000-4000-ffff0000000000c5",
+    "currentStatus": "1f0000c6-0000-4000-ffff0000000000c6",
+    "demandCool": "1f0000cb-0000-4000-ffff0000000000cb",
+    "demandHeat": "1f0000cc-0000-4000-ffff0000000000cc",
+    "emergencyOverride": "1f0000d2-0000-4000-ffff0000000000d2",
+    "emergencyTimerUntil": "1f0000ca-0000-4000-ffff0000000000ca",
+    "excessEnergy": "1f0000d5-0000-4000-ffff0000000000d5",
+    "fan": "1f0000d1-0000-4000-ffff0000000000d1",
+    "fanTimerUntil": "1f0000c8-0000-4000-ffff0000000000c8",
+    "humidity": "1f0000d3-0000-4000-ffff0000000000d3",
+    "jLocked": "1f0000c3-0000-4000-ffff0000000000c3",
+    "manualHeating": "1f0000d8-0000-4000-ffff0000000000d8",
+    "maximumTempHeating": "1f0000cf-0000-4000-ffff0000000000cf",
+    "minimumTempCooling": "1f0000ce-0000-4000-ffff0000000000ce",
+    "mode": "1f0000c4-0000-4000-ffff0000000000c4",
+    "modeTimerUntil": "1f0000c9-0000-4000-ffff0000000000c9",
+    "nextMaintenance": "1f0000d7-0000-4000-ffff0000000000d7",
+    "outdoorTempInfo": "1f0000d6-0000-4000-ffff0000000000d6",
+    "outdoorTempMode": "1f0000d9-0000-4000-ffff0000000000d9",
+    "serviceMode": "1f0000c7-0000-4000-ffff0000000000c7",
+    "stage": "1f0000cd-0000-4000-ffff0000000000cd",
+    "threshold": "1f0000d4-0000-4000-ffff0000000000d4"
+   },
+   "type": "ClimateControllerUS",
+   "uuidAction": "1f0000c1-0000-4000-ffff0000000000c1"
+  },
+  "1f0000da-0000-4000-ffff0000000000da": {
+   "cat": "1f0000db-0000-4000-ffff0000000000db",
+   "defaultIcon": null,
+   "defaultRating": 0,
+   "details": {
+    "actualFormat": "%.3fkW",
+    "jLockable": true,
+    "nodes": [
+     {
+      "actualEfmState": "1f0000dd-0000-4000-ffff0000000000dd",
+      "icon": "",
+      "nodeType": "Group",
+      "nodes": [
+       {
+        "actualEfmState": "1f0000e0-0000-4000-ffff0000000000e0",
+        "ctrlUuid": "1f0000df-0000-4000-ffff0000000000df",
+        "icon": "IconsFilled/thermometer.svg",
+        "nodeType": "Load",
+        "title": "EFM 3",
+        "uuid": "1f0000de-0000-4000-ffff0000000000de"
+       },
+       {
+        "ctrlUuid": "1f0000e2-0000-4000-ffff0000000000e2",
+        "icon": "",
+        "nodeType": "Load",
+        "title": "EFM 4",
+        "uuid": "1f0000e1-0000-4000-ffff0000000000e1"
+       },
+       {
+        "actualEfmState": "1f0000e4-0000-4000-ffff0000000000e4",
+        "icon": "",
+        "nodeType": "Load",
+        "nodes": [
+         {
+          "ctrlUuid": "1f0000e6-0000-4000-ffff0000000000e6",
+          "icon": "IconsFilled/shield-afci.svg",
+          "nodeType": "Load",
+          "title": "EFM 6",
+          "uuid": "1f0000e5-0000-4000-ffff0000000000e5"
+         },
+         {
+          "ctrlUuid": "1f0000e8-0000-4000-ffff0000000000e8",
+          "icon": "IconsFilled/shield-afci.svg",
+          "nodeType": "Load",
+          "title": "EFM 7",
+          "uuid": "1f0000e7-0000-4000-ffff0000000000e7"
+         },
+         {
+          "ctrlUuid": "1f0000ea-0000-4000-ffff0000000000ea",
+          "icon": "IconsFilled/speakers.svg",
+          "nodeType": "Load",
+          "title": "EFM 8",
+          "uuid": "1f0000e9-0000-4000-ffff0000000000e9"
+         },
+         {
+          "ctrlUuid": "1f0000ec-0000-4000-ffff0000000000ec",
+          "icon": "IconsFilled/eco-lightbulb.svg",
+          "nodeType": "Load",
+          "title": "EFM 9",
+          "uuid": "1f0000eb-0000-4000-ffff0000000000eb"
+         },
+         {
+          "ctrlUuid": "1f0000ee-0000-4000-ffff0000000000ee",
+          "icon": "IconsFilled/eco-lightbulb.svg",
+          "nodeType": "Load",
+          "title": "EFM 10",
+          "uuid": "1f0000ed-0000-4000-ffff0000000000ed"
+         },
+         {
+          "ctrlUuid": "1f0000f0-0000-4000-ffff0000000000f0",
+          "icon": "IconsFilled/electricity-outlet-6.svg",
+          "nodeType": "Load",
+          "title": "EFM 11",
+          "uuid": "1f0000ef-0000-4000-ffff0000000000ef"
+         },
+         {
+          "ctrlUuid": "1f0000f2-0000-4000-ffff0000000000f2",
+          "icon": "",
+          "nodeType": "Load",
+          "title": "EFM 12",
+          "uuid": "1f0000f1-0000-4000-ffff0000000000f1"
+         }
+        ],
+        "title": "EFM 5",
+        "uuid": "1f0000e3-0000-4000-ffff0000000000e3"
+       },
+       {
+        "actualEfmState": "1f0000f5-0000-4000-ffff0000000000f5",
+        "ctrlUuid": "1f0000f4-0000-4000-ffff0000000000f4",
+        "icon": "",
+        "nodeType": "Load",
+        "title": "EFM 2",
+        "uuid": "1f0000f3-0000-4000-ffff0000000000f3"
+       },
+       {
+        "icon": "IconsFilled/computer-notebook.svg",
+        "nodeType": "Group",
+        "nodes": [
+         {
+          "ctrlUuid": "1f0000f8-0000-4000-ffff0000000000f8",
+          "icon": "",
+          "nodeType": "Load",
+          "title": "EFM 14",
+          "uuid": "1f0000f7-0000-4000-ffff0000000000f7"
+         },
+         {
+          "ctrlUuid": "1f0000fa-0000-4000-ffff0000000000fa",
+          "icon": "IconsFilled/computer-notebook.svg",
+          "nodeType": "Load",
+          "title": "EFM 15",
+          "uuid": "1f0000f9-0000-4000-ffff0000000000f9"
+         },
+         {
+          "ctrlUuid": "1f0000fc-0000-4000-ffff0000000000fc",
+          "icon": "IconsFilled/computer-notebook.svg",
+          "nodeType": "Load",
+          "title": "EFM 16",
+          "uuid": "1f0000fb-0000-4000-ffff0000000000fb"
+         },
+         {
+          "ctrlUuid": "1f0000fe-0000-4000-ffff0000000000fe",
+          "icon": "",
+          "nodeType": "Load",
+          "title": "EFM 17",
+          "uuid": "1f0000fd-0000-4000-ffff0000000000fd"
+         }
+        ],
+        "title": "EFM 13",
+        "uuid": "1f0000f6-0000-4000-ffff0000000000f6"
+       },
+       {
+        "icon": "IconsFilled/binders.svg",
+        "nodeType": "Group",
+        "nodes": [
+         {
+          "ctrlUuid": "1f000101-0000-4000-ffff000000000101",
+          "icon": "IconsFilled/lockers.svg",
+          "nodeType": "Load",
+          "title": "EFM 18",
+          "uuid": "1f000100-0000-4000-ffff000000000100"
+         }
+        ],
+        "title": "EFM 18",
+        "uuid": "1f0000ff-0000-4000-ffff0000000000ff"
+       },
+       {
+        "icon": "IconsFilled/computer-screen-2.svg",
+        "nodeType": "Group",
+        "nodes": [
+         {
+          "ctrlUuid": "1f000104-0000-4000-ffff000000000104",
+          "icon": "IconsFilled/computer-screen-2.svg",
+          "nodeType": "Load",
+          "title": "EFM 20",
+          "uuid": "1f000103-0000-4000-ffff000000000103"
+         },
+         {
+          "ctrlUuid": "1f000106-0000-4000-ffff000000000106",
+          "icon": "IconsFilled/computer-screen-2.svg",
+          "nodeType": "Load",
+          "title": "EFM 21",
+          "uuid": "1f000105-0000-4000-ffff000000000105"
+         }
+        ],
+        "title": "EFM 19",
+        "uuid": "1f000102-0000-4000-ffff000000000102"
+       },
+       {
+        "icon": "IconsFilled/chair-office.svg",
+        "nodeType": "Group",
+        "nodes": [
+         {
+          "ctrlUuid": "1f000109-0000-4000-ffff000000000109",
+          "icon": "IconsFilled/chair-office.svg",
+          "nodeType": "Load",
+          "title": "EFM 23",
+          "uuid": "1f000108-0000-4000-ffff000000000108"
+         },
+         {
+          "ctrlUuid": "1f00010b-0000-4000-ffff00000000010b",
+          "icon": "IconsFilled/chair-office.svg",
+          "nodeType": "Load",
+          "title": "EFM 24",
+          "uuid": "1f00010a-0000-4000-ffff00000000010a"
+         }
+        ],
+        "title": "EFM 22",
+        "uuid": "1f000107-0000-4000-ffff000000000107"
+       },
+       {
+        "ctrlUuid": "1f00010d-0000-4000-ffff00000000010d",
+        "icon": "",
+        "nodeType": "Load",
+        "title": "EFM 25",
+        "uuid": "1f00010c-0000-4000-ffff00000000010c"
+       }
+      ],
+      "title": "EFM 2",
+      "uuid": "1f0000dc-0000-4000-ffff0000000000dc"
+     },
+     {
+      "actualEfmState": "1f00010f-0000-4000-ffff00000000010f",
+      "icon": "IconsFilled/power-grid.svg",
+      "nodeType": "Group",
+      "nodes": [
+       {
+        "ctrlUuid": "1f000111-0000-4000-ffff000000000111",
+        "icon": "IconsFilled/power-grid.svg",
+        "nodeType": "Grid",
+        "title": "EFM 27",
+        "uuid": "1f000110-0000-4000-ffff000000000110"
+       }
+      ],
+      "title": "EFM 26",
+      "uuid": "1f00010e-0000-4000-ffff00000000010e"
+     },
+     {
+      "actualEfmState": "1f000114-0000-4000-ffff000000000114",
+      "ctrlUuid": "1f000113-0000-4000-ffff000000000113",
+      "icon": "IconsFilled/power-grid.svg",
+      "nodeType": "Load",
+      "title": "EFM 28",
+      "uuid": "1f000112-0000-4000-ffff000000000112"
+     },
+     {
+      "actualEfmState": "1f000117-0000-4000-ffff000000000117",
+      "ctrlUuid": "1f000116-0000-4000-ffff000000000116",
+      "icon": "IconsFilled/power-grid.svg",
+      "nodeType": "Load",
+      "title": "EFM 29",
+      "uuid": "1f000115-0000-4000-ffff000000000115"
+     },
+     {
+      "actualEfmState": "1f00011a-0000-4000-ffff00000000011a",
+      "ctrlUuid": "1f000119-0000-4000-ffff000000000119",
+      "icon": "IconsFilled/power-grid.svg",
+      "nodeType": "Load",
+      "title": "EFM 30",
+      "uuid": "1f000118-0000-4000-ffff000000000118"
+     },
+     {
+      "actualEfmState": "1f00011d-0000-4000-ffff00000000011d",
+      "ctrlUuid": "1f00011c-0000-4000-ffff00000000011c",
+      "icon": "IconsFilled/power-grid.svg",
+      "nodeType": "Load",
+      "title": "EFM 31",
+      "uuid": "1f00011b-0000-4000-ffff00000000011b"
+     },
+     {
+      "actualEfmState": "1f000120-0000-4000-ffff000000000120",
+      "ctrlUuid": "1f00011f-0000-4000-ffff00000000011f",
+      "icon": "IconsFilled/power-grid.svg",
+      "nodeType": "Load",
+      "title": "EFM 32",
+      "uuid": "1f00011e-0000-4000-ffff00000000011e"
+     },
+     {
+      "actualEfmState": "1f000123-0000-4000-ffff000000000123",
+      "ctrlUuid": "1f000122-0000-4000-ffff000000000122",
+      "icon": "IconsFilled/power-grid.svg",
+      "nodeType": "Load",
+      "title": "EFM 33",
+      "uuid": "1f000121-0000-4000-ffff000000000121"
+     },
+     {
+      "actualEfmState": "1f000126-0000-4000-ffff000000000126",
+      "ctrlUuid": "1f000125-0000-4000-ffff000000000125",
+      "icon": "",
+      "nodeType": "Wallbox",
+      "title": "EFM 34",
+      "uuid": "1f000124-0000-4000-ffff000000000124"
+     },
+     {
+      "actualEfmState": "1f000129-0000-4000-ffff000000000129",
+      "ctrlUuid": "1f000128-0000-4000-ffff000000000128",
+      "icon": "",
+      "nodeType": "Wallbox",
+      "title": "EFM 35",
+      "uuid": "1f000127-0000-4000-ffff000000000127"
+     },
+     {
+      "actualEfmState": "1f00012c-0000-4000-ffff00000000012c",
+      "ctrlUuid": "1f00012b-0000-4000-ffff00000000012b",
+      "icon": "",
+      "isRest": true,
+      "nodeType": "Load",
+      "title": "EFM 36",
+      "uuid": "1f00012a-0000-4000-ffff00000000012a"
+     }
+    ],
+    "storageFormat": "%.0f%%",
+    "totalFormat": "%.1fkWh"
+   },
+   "isFavorite": true,
+   "isSecured": false,
+   "name": "EFM 1",
+   "restrictions": 0,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "CO2": "1f000135-0000-4000-ffff000000000135",
+    "Gpwr": "1f00012f-0000-4000-ffff00000000012f",
+    "Ppwr": "1f00012e-0000-4000-ffff00000000012e",
+    "Pre": "1f000133-0000-4000-ffff000000000133",
+    "Pri": "1f000134-0000-4000-ffff000000000134",
+    "Spwr": "1f000130-0000-4000-ffff000000000130",
+    "actual0": "1f0000dd-0000-4000-ffff0000000000dd",
+    "actual1": "1f00010f-0000-4000-ffff00000000010f",
+    "actual10": "1f00012c-0000-4000-ffff00000000012c",
+    "actual2": "1f000114-0000-4000-ffff000000000114",
+    "actual3": "1f000117-0000-4000-ffff000000000117",
+    "actual4": "1f00011a-0000-4000-ffff00000000011a",
+    "actual5": "1f00011d-0000-4000-ffff00000000011d",
+    "actual6": "1f000120-0000-4000-ffff000000000120",
+    "actual7": "1f000123-0000-4000-ffff000000000123",
+    "actual8": "1f000126-0000-4000-ffff000000000126",
+    "actual9": "1f000129-0000-4000-ffff000000000129",
+    "jLocked": "1f00012d-0000-4000-ffff00000000012d",
+    "selfConsumption": "1f000131-0000-4000-ffff000000000131",
+    "storageChargeFromProduction": "1f000132-0000-4000-ffff000000000132",
+    "totalSelfConsumption": "1f000136-0000-4000-ffff000000000136",
+    "totalStorageChargeFromProduction": "1f000137-0000-4000-ffff000000000137"
+   },
+   "statisticV2": {
+    "groups": [
+     {
+      "dataPoints": [
+       {
+        "format": "0.000kW",
+        "output": "selfConsumption",
+        "title": "EFM 37"
+       },
+       {
+        "format": "0.000kW",
+        "output": "storageChargeFromProduction",
+        "title": "EFM 37"
+       }
+      ],
+      "id": "3",
+      "mode": 10
+     },
+     {
+      "accumulated": true,
+      "dataPoints": [
+       {
+        "format": "0.0kWh",
+        "output": "totalSelfConsumption",
+        "title": "EFM 38"
+       }
+      ],
+      "id": "1",
+      "mode": 11
+     },
+     {
+      "accumulated": true,
+      "dataPoints": [
+       {
+        "format": "0.0kWh",
+        "output": "totalStorageChargeFromProduction",
+        "title": "EFM 38"
+       }
+      ],
+      "id": "4",
+      "mode": 11
+     },
+     {
+      "accumulated": true,
+      "dataPoints": [
+       {
+        "format": "0.00€",
+        "output": "OYt",
+        "title": "EFM 39"
+       }
+      ],
+      "id": "2",
+      "mode": 11
+     }
+    ]
+   },
+   "subControls": {
+    "1f00012b-0000-4000-ffff00000000012b": {
+     "cat": "1f0000db-0000-4000-ffff0000000000db",
+     "defaultIcon": null,
+     "defaultRating": 0,
+     "details": {
+      "actualFormat": "%.3fkW",
+      "displayType": 0,
+      "jLockable": false,
+      "powerName": "EFM 40",
+      "totalFormat": "%.1fkWh",
+      "type": "bidirectional"
+     },
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Meter 1f00012b-0000-4000-ffff00000000012b",
+     "restrictions": 0,
+     "room": "1f000002-0000-4000-ffff000000000002",
+     "states": {
+      "actual": "1f000139-0000-4000-ffff000000000139",
+      "jLocked": "1f000138-0000-4000-ffff000000000138",
+      "total": "1f00013a-0000-4000-ffff00000000013a",
+      "totalDay": "1f00013c-0000-4000-ffff00000000013c",
+      "totalMonth": "1f00013e-0000-4000-ffff00000000013e",
+      "totalNeg": "1f00013b-0000-4000-ffff00000000013b",
+      "totalNegDay": "1f000140-0000-4000-ffff000000000140",
+      "totalNegMonth": "1f000142-0000-4000-ffff000000000142",
+      "totalNegWeek": "1f000141-0000-4000-ffff000000000141",
+      "totalNegYear": "1f000143-0000-4000-ffff000000000143",
+      "totalWeek": "1f00013d-0000-4000-ffff00000000013d",
+      "totalYear": "1f00013f-0000-4000-ffff00000000013f"
+     },
+     "statisticV2": {
+      "groups": [
+       {
+        "dataPoints": [
+         {
+          "format": "0.000kW",
+          "output": "actual",
+          "title": "EFM 40"
+         }
+        ],
+        "id": "1",
+        "mode": 10
+       },
+       {
+        "accumulated": true,
+        "dataPoints": [
+         {
+          "format": "0.0kWh",
+          "output": "total",
+          "title": "EFM 38"
+         },
+         {
+          "format": "0.0kWh",
+          "output": "totalNeg",
+          "title": "EFM 38"
+         }
+        ],
+        "id": "2",
+        "mode": 11
+       }
+      ]
+     },
+     "type": "Meter",
+     "uuidAction": "1f00012b-0000-4000-ffff00000000012b"
+    }
+   },
+   "type": "EFM",
+   "uuidAction": "1f0000da-0000-4000-ffff0000000000da"
+  },
+  "1f0000f4-0000-4000-ffff0000000000f4": {
+   "cat": "1f0000db-0000-4000-ffff0000000000db",
+   "defaultIcon": null,
+   "defaultRating": 0,
+   "details": {
+    "actualFormat": "%.3fkW",
+    "displayType": 0,
+    "jLockable": false,
+    "powerName": "Meter 2",
+    "totalFormat": "%.1fkWh",
+    "type": "unidirectional"
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "Meter 1",
+   "restrictions": 0,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "actual": "1f0001ab-0000-4000-ffff0000000001ab",
+    "jLocked": "1f0001aa-0000-4000-ffff0000000001aa",
+    "total": "1f0001ac-0000-4000-ffff0000000001ac",
+    "totalDay": "1f0001ad-0000-4000-ffff0000000001ad",
+    "totalMonth": "1f0001af-0000-4000-ffff0000000001af",
+    "totalWeek": "1f0001ae-0000-4000-ffff0000000001ae",
+    "totalYear": "1f0001b0-0000-4000-ffff0000000001b0"
+   },
+   "statisticV2": {
+    "groups": [
+     {
+      "dataPoints": [
+       {
+        "format": "0.000kW",
+        "output": "actual",
+        "title": "Meter 2"
+       }
+      ],
+      "id": "1",
+      "mode": 10
+     },
+     {
+      "accumulated": true,
+      "dataPoints": [
+       {
+        "format": "0.0kWh",
+        "output": "total",
+        "title": "Meter 3"
+       }
+      ],
+      "id": "2",
+      "mode": 11
+     }
+    ]
+   },
+   "type": "Meter",
+   "uuidAction": "1f0000f4-0000-4000-ffff0000000000f4"
+  },
+  "1f000125-0000-4000-ffff000000000125": {
+   "cat": "1f0000db-0000-4000-ffff0000000000db",
+   "defaultIcon": null,
+   "defaultRating": 1,
+   "details": {
+    "actualFormat": "%.3fkW",
+    "connectedInputs": 18,
+    "displayType": 0,
+    "hasVehicleLearning": false,
+    "jLockable": true,
+    "max": 11.0,
+    "min": 4.16,
+    "modes": [
+     {
+      "id": 1,
+      "setByLogic": false
+     },
+     {
+      "id": 2,
+      "setByLogic": false
+     },
+     {
+      "id": 3,
+      "setByLogic": false
+     },
+     {
+      "id": 4,
+      "setByLogic": false
+     },
+     {
+      "id": 5,
+      "setByLogic": false
+     },
+     {
+      "id": 99,
+      "setByLogic": false
+     }
+    ],
+    "powerName": "Wallbox2 2",
+    "totalFormat": "%.1fkWh",
+    "type": "unidirectional"
+   },
+   "isFavorite": true,
+   "isSecured": false,
+   "name": "Wallbox2 1",
+   "restrictions": 0,
+   "room": "1f000053-0000-4000-ffff000000000053",
+   "states": {
+    "active": "1f000260-0000-4000-ffff000000000260",
+    "actual": "1f000257-0000-4000-ffff000000000257",
+    "connected": "1f00025d-0000-4000-ffff00000000025d",
+    "enabled": "1f00025e-0000-4000-ffff00000000025e",
+    "jLocked": "1f000256-0000-4000-ffff000000000256",
+    "limit": "1f000263-0000-4000-ffff000000000263",
+    "loadshed": "1f00025f-0000-4000-ffff00000000025f",
+    "mode": "1f000262-0000-4000-ffff000000000262",
+    "modeUnplug": "1f000264-0000-4000-ffff000000000264",
+    "modes": "1f000268-0000-4000-ffff000000000268",
+    "phaseSwitching": "1f000269-0000-4000-ffff000000000269",
+    "pricePerHour": "1f000266-0000-4000-ffff000000000266",
+    "pricePerkWh": "1f00026b-0000-4000-ffff00000000026b",
+    "priority": "1f000265-0000-4000-ffff000000000265",
+    "session": "1f000267-0000-4000-ffff000000000267",
+    "stateOfCharge": "1f000261-0000-4000-ffff000000000261",
+    "temporaryLimitation": "1f00026a-0000-4000-ffff00000000026a",
+    "total": "1f000258-0000-4000-ffff000000000258",
+    "totalDay": "1f000259-0000-4000-ffff000000000259",
+    "totalMonth": "1f00025b-0000-4000-ffff00000000025b",
+    "totalWeek": "1f00025a-0000-4000-ffff00000000025a",
+    "totalYear": "1f00025c-0000-4000-ffff00000000025c",
+    "vehicleLearnResult": "1f00026c-0000-4000-ffff00000000026c",
+    "vehicleLearned": "1f00026d-0000-4000-ffff00000000026d"
+   },
+   "statisticV2": {
+    "groups": [
+     {
+      "dataPoints": [
+       {
+        "format": "0.000kW",
+        "output": "actual",
+        "title": "Wallbox2 2"
+       }
+      ],
+      "id": "1",
+      "mode": 10
+     },
+     {
+      "accumulated": true,
+      "dataPoints": [
+       {
+        "format": "0.0kWh",
+        "output": "total",
+        "title": "Wallbox2 3"
+       }
+      ],
+      "id": "2",
+      "mode": 11
+     }
+    ]
+   },
+   "subControls": {
+    "1f00026e-0000-4000-ffff00000000026e/history": {
+     "defaultIcon": null,
+     "defaultRating": 0,
+     "details": {
+      "maxEntries": 100
+     },
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Tracker history",
+     "restrictions": 0,
+     "states": {
+      "entries": "1f00026e-0000-4000-ffff00000000026e"
+     },
+     "type": "Tracker",
+     "uuidAction": "1f00026e-0000-4000-ffff00000000026e/history"
+    }
+   },
+   "type": "Wallbox2",
+   "uuidAction": "1f000125-0000-4000-ffff000000000125"
+  },
+  "1f000144-0000-4000-ffff000000000144": {
+   "cat": "1f0000c2-0000-4000-ffff0000000000c2",
+   "defaultRating": 2,
+   "details": {
+    "connectedInputs": 8195,
+    "controlHistory": true,
+    "format": "%.1f°",
+    "hasHistory": 20,
+    "jLockable": true,
+    "linkedAcControls": [],
+    "possibleCapabilities": 1,
+    "singleComfortTemperature": false,
+    "sources": [
+     {
+      "name": "IRoomControllerV2 5",
+      "uuid": "1f0000c1-0000-4000-ffff0000000000c1"
+     }
+    ],
+    "timerModes": [
+     {
+      "description": "Comfort",
+      "id": 1,
+      "name": "IRoomControllerV2 2"
+     },
+     {
+      "description": "Saving Mode",
+      "id": 0,
+      "name": "IRoomControllerV2 3"
+     },
+     {
+      "description": "Building protection",
+      "id": 2,
+      "name": "IRoomControllerV2 4"
+     }
+    ]
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "IRoomControllerV2 1",
+   "restrictions": 0,
+   "room": "1f000145-0000-4000-ffff000000000145",
+   "states": {
+    "absentMaxOffset": "1f00014d-0000-4000-ffff00000000014d",
+    "absentMinOffset": "1f00014c-0000-4000-ffff00000000014c",
+    "active": "1f000157-0000-4000-ffff000000000157",
+    "activeMode": "1f000158-0000-4000-ffff000000000158",
+    "actualOutdoorTemp": "1f000154-0000-4000-ffff000000000154",
+    "airDeviceState": "1f000166-0000-4000-ffff000000000166",
+    "averageOutdoorTemp": "1f000160-0000-4000-ffff000000000160",
+    "capabilities": "1f000162-0000-4000-ffff000000000162",
+    "co2": "1f000152-0000-4000-ffff000000000152",
+    "co2Target": "1f000165-0000-4000-ffff000000000165",
+    "comfortTemperature": "1f000149-0000-4000-ffff000000000149",
+    "comfortTemperatureCool": "1f00014a-0000-4000-ffff00000000014a",
+    "comfortTemperatureOffset": "1f000159-0000-4000-ffff000000000159",
+    "comfortTolerance": "1f00014b-0000-4000-ffff00000000014b",
+    "currentMode": "1f000155-0000-4000-ffff000000000155",
+    "excessEnergyTempOffset": "1f00015f-0000-4000-ffff00000000015f",
+    "fan": "1f000163-0000-4000-ffff000000000163",
+    "frostProtectTemperature": "1f00014e-0000-4000-ffff00000000014e",
+    "heatProtectTemperature": "1f00014f-0000-4000-ffff00000000014f",
+    "humidityActual": "1f000153-0000-4000-ffff000000000153",
+    "jLocked": "1f000146-0000-4000-ffff000000000146",
+    "openWindow": "1f000167-0000-4000-ffff000000000167",
+    "operatingMode": "1f00015d-0000-4000-ffff00000000015d",
+    "overrideEntries": "1f00015a-0000-4000-ffff00000000015a",
+    "overrideReason": "1f00015e-0000-4000-ffff00000000015e",
+    "prepareState": "1f00015b-0000-4000-ffff00000000015b",
+    "shadingCoolTemp": "1f000150-0000-4000-ffff000000000150",
+    "shadingHeatTemp": "1f000151-0000-4000-ffff000000000151",
+    "shadingOut": "1f000156-0000-4000-ffff000000000156",
+    "tempActual": "1f000147-0000-4000-ffff000000000147",
+    "tempTarget": "1f000148-0000-4000-ffff000000000148",
+    "temperatureBoundaryInfo": "1f000161-0000-4000-ffff000000000161",
+    "useOutdoor": "1f00015c-0000-4000-ffff00000000015c",
+    "ventMode": "1f000164-0000-4000-ffff000000000164"
+   },
+   "subControls": {
+    "1f000168-0000-4000-ffff000000000168": {
+     "defaultRating": 0,
+     "details": {
+      "analog": true,
+      "format": "%.1f°"
+     },
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "IRCV2Daytimer 1f000168-0000-4000-ffff000000000168",
+     "restrictions": 0,
+     "states": {
+      "end": "1f00016c-0000-4000-ffff00000000016c",
+      "entriesAndDefaultValue": "1f000168-0000-4000-ffff000000000168",
+      "mode": "1f000169-0000-4000-ffff000000000169",
+      "modeList": "1f00016a-0000-4000-ffff00000000016a",
+      "needsActivation": "1f00016d-0000-4000-ffff00000000016d",
+      "value": "1f00016b-0000-4000-ffff00000000016b"
+     },
+     "type": "IRCV2Daytimer",
+     "uuidAction": "1f000168-0000-4000-ffff000000000168"
+    }
+   },
+   "type": "IRoomControllerV2",
+   "uuidAction": "1f000144-0000-4000-ffff000000000144"
+  },
+  "1f00016e-0000-4000-ffff00000000016e": {
+   "cat": "1f000170-0000-4000-ffff000000000170",
+   "defaultIcon": null,
+   "defaultRating": 0,
+   "details": {
+    "format": "%.1f",
+    "jLockable": false
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "InfoOnlyAnalog 1",
+   "restrictions": 0,
+   "room": "1f00016f-0000-4000-ffff00000000016f",
+   "states": {
+    "error": "1f000171-0000-4000-ffff000000000171",
+    "value": "1f00016e-0000-4000-ffff00000000016e"
+   },
+   "statistic": {
+    "frequency": 12,
+    "outputs": [
+     {
+      "format": "%.1f",
+      "id": 0,
+      "name": "InfoOnlyAnalog 1",
+      "uuid": "1f000172-0000-4000-ffff000000000172",
+      "visuType": 2
+     }
+    ]
+   },
+   "type": "InfoOnlyAnalog",
+   "uuidAction": "1f00016e-0000-4000-ffff00000000016e"
+  },
+  "1f000173-0000-4000-ffff000000000173": {
+   "cat": "1f000175-0000-4000-ffff000000000175",
+   "defaultRating": 5,
+   "details": {
+    "deviceName": "IntercomV2 2",
+    "deviceType": 1,
+    "deviceUuid": "1f000176-0000-4000-ffff000000000176",
+    "jLockable": true,
+    "optionsFramerate": [
+     {
+      "id": 5,
+      "name": "IntercomV2 3"
+     },
+     {
+      "id": 10,
+      "name": "IntercomV2 4"
+     },
+     {
+      "id": 15,
+      "name": "IntercomV2 5"
+     },
+     {
+      "id": 20,
+      "name": "IntercomV2 6"
+     }
+    ],
+    "optionsResolution": [
+     {
+      "id": 240,
+      "name": "IntercomV2 7"
+     },
+     {
+      "id": 360,
+      "name": "IntercomV2 8"
+     },
+     {
+      "id": 480,
+      "name": "IntercomV2 9"
+     },
+     {
+      "id": 720,
+      "name": "IntercomV2 10"
+     }
+    ],
+    "serialNr": "504F94000002"
+   },
+   "isFavorite": true,
+   "isSecured": false,
+   "name": "IntercomV2 1",
+   "restrictions": 0,
+   "room": "1f000174-0000-4000-ffff000000000174",
+   "states": {
+    "address": "1f00017b-0000-4000-ffff00000000017b",
+    "answers": "1f00017c-0000-4000-ffff00000000017c",
+    "bell": "1f000179-0000-4000-ffff000000000179",
+    "bellPreviewMode": "1f000180-0000-4000-ffff000000000180",
+    "deviceState": "1f00017d-0000-4000-ffff00000000017d",
+    "jLocked": "1f000177-0000-4000-ffff000000000177",
+    "muted": "1f000178-0000-4000-ffff000000000178",
+    "version": "1f00017a-0000-4000-ffff00000000017a",
+    "videoSettingsExtern": "1f00017f-0000-4000-ffff00000000017f",
+    "videoSettingsIntern": "1f00017e-0000-4000-ffff00000000017e"
+   },
+   "subControls": {
+    "1f000173-0000-4000-ffff000000000173/1": {
+     "defaultRating": 0,
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Pushbutton 1",
+     "restrictions": 0,
+     "states": {
+      "active": "1f000181-0000-4000-ffff000000000181"
+     },
+     "type": "Pushbutton",
+     "uuidAction": "1f000173-0000-4000-ffff000000000173/1"
+    }
+   },
+   "type": "IntercomV2",
+   "uuidAction": "1f000173-0000-4000-ffff000000000173"
+  },
+  "1f0001b1-0000-4000-ffff0000000001b1": {
+   "cat": "1f000175-0000-4000-ffff000000000175",
+   "defaultRating": 0,
+   "details": {
+    "accessOutputs": {
+     "q1": "Unlock door"
+    },
+    "jLockable": true,
+    "keyPadAuthType": 1
+   },
+   "isFavorite": false,
+   "isSecured": true,
+   "name": "NfcCodeTouch 1",
+   "restrictions": 0,
+   "room": "1f000053-0000-4000-ffff000000000053",
+   "states": {
+    "codeDate": "1f0001b4-0000-4000-ffff0000000001b4",
+    "deviceState": "1f0001b5-0000-4000-ffff0000000001b5",
+    "events": "1f0001b7-0000-4000-ffff0000000001b7",
+    "historyDate": "1f0001b3-0000-4000-ffff0000000001b3",
+    "jLocked": "1f0001b2-0000-4000-ffff0000000001b2",
+    "keyPadAuthType": "1f0001bc-0000-4000-ffff0000000001bc",
+    "lastcode": "1f0001bb-0000-4000-ffff0000000001bb",
+    "lastid": "1f0001b8-0000-4000-ffff0000000001b8",
+    "lasttag": "1f0001ba-0000-4000-ffff0000000001ba",
+    "lastuser": "1f0001b9-0000-4000-ffff0000000001b9",
+    "nfcLearnResult": "1f0001b6-0000-4000-ffff0000000001b6"
+   },
+   "type": "NfcCodeTouch",
+   "uuidAction": "1f0001b1-0000-4000-ffff0000000001b1"
+  },
+  "1f0001bd-0000-4000-ffff0000000001bd": {
+   "cat": "1f0000db-0000-4000-ffff0000000000db",
+   "defaultRating": 1,
+   "details": {
+    "jLockable": false,
+    "meterRefs": {
+     "0": "1f0001be-0000-4000-ffff0000000001be",
+     "1": "1f0000e6-0000-4000-ffff0000000000e6",
+     "2": "1f0000e8-0000-4000-ffff0000000000e8",
+     "3": "1f0000ea-0000-4000-ffff0000000000ea",
+     "4": "1f0000ec-0000-4000-ffff0000000000ec",
+     "5": "1f0000ee-0000-4000-ffff0000000000ee",
+     "6": "1f0000f0-0000-4000-ffff0000000000f0",
+     "7": "1f0000f2-0000-4000-ffff0000000000f2"
+    },
+    "outputs": [
+     "Output 1",
+     "Output 2",
+     "Output 3",
+     "Output 4",
+     "Output 5",
+     "Output 6",
+     "Output 7"
+    ],
+    "supplyMode": 0
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "PowerUnit 1",
+   "restrictions": 0,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "CP1": "1f0001c0-0000-4000-ffff0000000001c0",
+    "CP2": "1f0001c1-0000-4000-ffff0000000001c1",
+    "CP3": "1f0001c2-0000-4000-ffff0000000001c2",
+    "CP4": "1f0001c3-0000-4000-ffff0000000001c3",
+    "CP5": "1f0001c4-0000-4000-ffff0000000001c4",
+    "CP6": "1f0001c5-0000-4000-ffff0000000001c5",
+    "CP7": "1f0001c6-0000-4000-ffff0000000001c6",
+    "batteryStateOfCharge": "1f0001c8-0000-4000-ffff0000000001c8",
+    "deviceInfo": "1f0001c9-0000-4000-ffff0000000001c9",
+    "fuse": "1f0001c7-0000-4000-ffff0000000001c7",
+    "outputPower": "1f0001bf-0000-4000-ffff0000000001bf",
+    "supplyTimeRemaining": "1f0001ca-0000-4000-ffff0000000001ca"
+   },
+   "statisticV2": {
+    "groups": [
+     {
+      "dataPoints": [],
+      "id": "1",
+      "mode": 10
+     },
+     {
+      "accumulated": true,
+      "dataPoints": [],
+      "id": "2",
+      "mode": 11
+     }
+    ]
+   },
+   "subControls": {
+    "1f0000e6-0000-4000-ffff0000000000e6": {
+     "cat": "1f0000db-0000-4000-ffff0000000000db",
+     "defaultIcon": "IconsFilled/shield-afci.svg",
+     "defaultRating": 0,
+     "details": {
+      "actualFormat": "%.3fkW",
+      "displayType": 0,
+      "jLockable": false,
+      "powerName": "PowerUnit 4",
+      "totalFormat": "%.1fkWh",
+      "type": "unidirectional"
+     },
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Meter 1f0000e6-0000-4000-ffff0000000000e6",
+     "restrictions": 0,
+     "room": "1f000002-0000-4000-ffff000000000002",
+     "states": {
+      "actual": "1f0001cd-0000-4000-ffff0000000001cd",
+      "jLocked": "1f0001cc-0000-4000-ffff0000000001cc",
+      "total": "1f0001ce-0000-4000-ffff0000000001ce",
+      "totalDay": "1f0001cf-0000-4000-ffff0000000001cf",
+      "totalMonth": "1f0001d1-0000-4000-ffff0000000001d1",
+      "totalWeek": "1f0001d0-0000-4000-ffff0000000001d0",
+      "totalYear": "1f0001d2-0000-4000-ffff0000000001d2"
+     },
+     "statisticV2": {
+      "groups": [
+       {
+        "dataPoints": [
+         {
+          "format": "0.000kW",
+          "output": "actual",
+          "title": "PowerUnit 4"
+         }
+        ],
+        "id": "1",
+        "mode": 10
+       },
+       {
+        "accumulated": true,
+        "dataPoints": [
+         {
+          "format": "0.0kWh",
+          "output": "total",
+          "title": "PowerUnit 5"
+         }
+        ],
+        "id": "2",
+        "mode": 11
+       }
+      ]
+     },
+     "type": "Meter",
+     "uuidAction": "1f0000e6-0000-4000-ffff0000000000e6"
+    },
+    "1f0000e8-0000-4000-ffff0000000000e8": {
+     "cat": "1f0000db-0000-4000-ffff0000000000db",
+     "defaultIcon": "IconsFilled/shield-afci.svg",
+     "defaultRating": 0,
+     "details": {
+      "actualFormat": "%.3fkW",
+      "displayType": 0,
+      "jLockable": false,
+      "powerName": "PowerUnit 4",
+      "totalFormat": "%.1fkWh",
+      "type": "unidirectional"
+     },
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Meter 1f0000e8-0000-4000-ffff0000000000e8",
+     "restrictions": 0,
+     "room": "1f000002-0000-4000-ffff000000000002",
+     "states": {
+      "actual": "1f0001d4-0000-4000-ffff0000000001d4",
+      "jLocked": "1f0001d3-0000-4000-ffff0000000001d3",
+      "total": "1f0001d5-0000-4000-ffff0000000001d5",
+      "totalDay": "1f0001d6-0000-4000-ffff0000000001d6",
+      "totalMonth": "1f0001d8-0000-4000-ffff0000000001d8",
+      "totalWeek": "1f0001d7-0000-4000-ffff0000000001d7",
+      "totalYear": "1f0001d9-0000-4000-ffff0000000001d9"
+     },
+     "statisticV2": {
+      "groups": [
+       {
+        "dataPoints": [
+         {
+          "format": "0.000kW",
+          "output": "actual",
+          "title": "PowerUnit 4"
+         }
+        ],
+        "id": "1",
+        "mode": 10
+       },
+       {
+        "accumulated": true,
+        "dataPoints": [
+         {
+          "format": "0.0kWh",
+          "output": "total",
+          "title": "PowerUnit 5"
+         }
+        ],
+        "id": "2",
+        "mode": 11
+       }
+      ]
+     },
+     "type": "Meter",
+     "uuidAction": "1f0000e8-0000-4000-ffff0000000000e8"
+    },
+    "1f0000ea-0000-4000-ffff0000000000ea": {
+     "cat": "1f0000db-0000-4000-ffff0000000000db",
+     "defaultIcon": "IconsFilled/speakers.svg",
+     "defaultRating": 0,
+     "details": {
+      "actualFormat": "%.3fkW",
+      "displayType": 0,
+      "jLockable": false,
+      "powerName": "PowerUnit 4",
+      "totalFormat": "%.1fkWh",
+      "type": "unidirectional"
+     },
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Meter 1f0000ea-0000-4000-ffff0000000000ea",
+     "restrictions": 0,
+     "room": "1f000002-0000-4000-ffff000000000002",
+     "states": {
+      "actual": "1f0001db-0000-4000-ffff0000000001db",
+      "jLocked": "1f0001da-0000-4000-ffff0000000001da",
+      "total": "1f0001dc-0000-4000-ffff0000000001dc",
+      "totalDay": "1f0001dd-0000-4000-ffff0000000001dd",
+      "totalMonth": "1f0001df-0000-4000-ffff0000000001df",
+      "totalWeek": "1f0001de-0000-4000-ffff0000000001de",
+      "totalYear": "1f0001e0-0000-4000-ffff0000000001e0"
+     },
+     "statisticV2": {
+      "groups": [
+       {
+        "dataPoints": [
+         {
+          "format": "0.000kW",
+          "output": "actual",
+          "title": "PowerUnit 4"
+         }
+        ],
+        "id": "1",
+        "mode": 10
+       },
+       {
+        "accumulated": true,
+        "dataPoints": [
+         {
+          "format": "0.0kWh",
+          "output": "total",
+          "title": "PowerUnit 5"
+         }
+        ],
+        "id": "2",
+        "mode": 11
+       }
+      ]
+     },
+     "type": "Meter",
+     "uuidAction": "1f0000ea-0000-4000-ffff0000000000ea"
+    },
+    "1f0000ec-0000-4000-ffff0000000000ec": {
+     "cat": "1f0000db-0000-4000-ffff0000000000db",
+     "defaultIcon": "IconsFilled/eco-lightbulb.svg",
+     "defaultRating": 0,
+     "details": {
+      "actualFormat": "%.3fkW",
+      "displayType": 0,
+      "jLockable": false,
+      "powerName": "PowerUnit 4",
+      "totalFormat": "%.1fkWh",
+      "type": "unidirectional"
+     },
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Meter 1f0000ec-0000-4000-ffff0000000000ec",
+     "restrictions": 0,
+     "room": "1f000002-0000-4000-ffff000000000002",
+     "states": {
+      "actual": "1f0001e2-0000-4000-ffff0000000001e2",
+      "jLocked": "1f0001e1-0000-4000-ffff0000000001e1",
+      "total": "1f0001e3-0000-4000-ffff0000000001e3",
+      "totalDay": "1f0001e4-0000-4000-ffff0000000001e4",
+      "totalMonth": "1f0001e6-0000-4000-ffff0000000001e6",
+      "totalWeek": "1f0001e5-0000-4000-ffff0000000001e5",
+      "totalYear": "1f0001e7-0000-4000-ffff0000000001e7"
+     },
+     "statisticV2": {
+      "groups": [
+       {
+        "dataPoints": [
+         {
+          "format": "0.000kW",
+          "output": "actual",
+          "title": "PowerUnit 4"
+         }
+        ],
+        "id": "1",
+        "mode": 10
+       },
+       {
+        "accumulated": true,
+        "dataPoints": [
+         {
+          "format": "0.0kWh",
+          "output": "total",
+          "title": "PowerUnit 5"
+         }
+        ],
+        "id": "2",
+        "mode": 11
+       }
+      ]
+     },
+     "type": "Meter",
+     "uuidAction": "1f0000ec-0000-4000-ffff0000000000ec"
+    },
+    "1f0000ee-0000-4000-ffff0000000000ee": {
+     "cat": "1f0000db-0000-4000-ffff0000000000db",
+     "defaultIcon": "IconsFilled/eco-lightbulb.svg",
+     "defaultRating": 0,
+     "details": {
+      "actualFormat": "%.3fkW",
+      "displayType": 0,
+      "jLockable": false,
+      "powerName": "PowerUnit 4",
+      "totalFormat": "%.1fkWh",
+      "type": "unidirectional"
+     },
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Meter 1f0000ee-0000-4000-ffff0000000000ee",
+     "restrictions": 0,
+     "room": "1f000002-0000-4000-ffff000000000002",
+     "states": {
+      "actual": "1f0001e9-0000-4000-ffff0000000001e9",
+      "jLocked": "1f0001e8-0000-4000-ffff0000000001e8",
+      "total": "1f0001ea-0000-4000-ffff0000000001ea",
+      "totalDay": "1f0001eb-0000-4000-ffff0000000001eb",
+      "totalMonth": "1f0001ed-0000-4000-ffff0000000001ed",
+      "totalWeek": "1f0001ec-0000-4000-ffff0000000001ec",
+      "totalYear": "1f0001ee-0000-4000-ffff0000000001ee"
+     },
+     "statisticV2": {
+      "groups": [
+       {
+        "dataPoints": [
+         {
+          "format": "0.000kW",
+          "output": "actual",
+          "title": "PowerUnit 4"
+         }
+        ],
+        "id": "1",
+        "mode": 10
+       },
+       {
+        "accumulated": true,
+        "dataPoints": [
+         {
+          "format": "0.0kWh",
+          "output": "total",
+          "title": "PowerUnit 5"
+         }
+        ],
+        "id": "2",
+        "mode": 11
+       }
+      ]
+     },
+     "type": "Meter",
+     "uuidAction": "1f0000ee-0000-4000-ffff0000000000ee"
+    },
+    "1f0000f0-0000-4000-ffff0000000000f0": {
+     "cat": "1f0000db-0000-4000-ffff0000000000db",
+     "defaultIcon": "IconsFilled/electricity-outlet-6.svg",
+     "defaultRating": 0,
+     "details": {
+      "actualFormat": "%.3fkW",
+      "displayType": 0,
+      "jLockable": false,
+      "powerName": "PowerUnit 4",
+      "totalFormat": "%.1fkWh",
+      "type": "unidirectional"
+     },
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Meter 1f0000f0-0000-4000-ffff0000000000f0",
+     "restrictions": 0,
+     "room": "1f000002-0000-4000-ffff000000000002",
+     "states": {
+      "actual": "1f0001f0-0000-4000-ffff0000000001f0",
+      "jLocked": "1f0001ef-0000-4000-ffff0000000001ef",
+      "total": "1f0001f1-0000-4000-ffff0000000001f1",
+      "totalDay": "1f0001f2-0000-4000-ffff0000000001f2",
+      "totalMonth": "1f0001f4-0000-4000-ffff0000000001f4",
+      "totalWeek": "1f0001f3-0000-4000-ffff0000000001f3",
+      "totalYear": "1f0001f5-0000-4000-ffff0000000001f5"
+     },
+     "statisticV2": {
+      "groups": [
+       {
+        "dataPoints": [
+         {
+          "format": "0.000kW",
+          "output": "actual",
+          "title": "PowerUnit 4"
+         }
+        ],
+        "id": "1",
+        "mode": 10
+       },
+       {
+        "accumulated": true,
+        "dataPoints": [
+         {
+          "format": "0.0kWh",
+          "output": "total",
+          "title": "PowerUnit 5"
+         }
+        ],
+        "id": "2",
+        "mode": 11
+       }
+      ]
+     },
+     "type": "Meter",
+     "uuidAction": "1f0000f0-0000-4000-ffff0000000000f0"
+    },
+    "1f0000f2-0000-4000-ffff0000000000f2": {
+     "cat": "1f0000db-0000-4000-ffff0000000000db",
+     "defaultIcon": null,
+     "defaultRating": 0,
+     "details": {
+      "actualFormat": "%.3fkW",
+      "displayType": 0,
+      "jLockable": false,
+      "powerName": "PowerUnit 4",
+      "totalFormat": "%.1fkWh",
+      "type": "unidirectional"
+     },
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Meter 1f0000f2-0000-4000-ffff0000000000f2",
+     "restrictions": 0,
+     "room": "1f000002-0000-4000-ffff000000000002",
+     "states": {
+      "actual": "1f0001f7-0000-4000-ffff0000000001f7",
+      "jLocked": "1f0001f6-0000-4000-ffff0000000001f6",
+      "total": "1f0001f8-0000-4000-ffff0000000001f8",
+      "totalDay": "1f0001f9-0000-4000-ffff0000000001f9",
+      "totalMonth": "1f0001fb-0000-4000-ffff0000000001fb",
+      "totalWeek": "1f0001fa-0000-4000-ffff0000000001fa",
+      "totalYear": "1f0001fc-0000-4000-ffff0000000001fc"
+     },
+     "statisticV2": {
+      "groups": [
+       {
+        "dataPoints": [
+         {
+          "format": "0.000kW",
+          "output": "actual",
+          "title": "PowerUnit 4"
+         }
+        ],
+        "id": "1",
+        "mode": 10
+       },
+       {
+        "accumulated": true,
+        "dataPoints": [
+         {
+          "format": "0.0kWh",
+          "output": "total",
+          "title": "PowerUnit 5"
+         }
+        ],
+        "id": "2",
+        "mode": 11
+       }
+      ]
+     },
+     "type": "Meter",
+     "uuidAction": "1f0000f2-0000-4000-ffff0000000000f2"
+    },
+    "1f0001be-0000-4000-ffff0000000001be": {
+     "cat": "1f0000db-0000-4000-ffff0000000000db",
+     "defaultIcon": null,
+     "defaultRating": 0,
+     "details": {
+      "actualFormat": "%.3fkW",
+      "displayType": 0,
+      "jLockable": false,
+      "powerName": "PowerUnit 4",
+      "totalFormat": "%.1fkWh",
+      "type": "unidirectional"
+     },
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Meter 1f0001be-0000-4000-ffff0000000001be",
+     "restrictions": 0,
+     "room": "1f000002-0000-4000-ffff000000000002",
+     "states": {
+      "actual": "1f0001fe-0000-4000-ffff0000000001fe",
+      "jLocked": "1f0001fd-0000-4000-ffff0000000001fd",
+      "total": "1f0001ff-0000-4000-ffff0000000001ff",
+      "totalDay": "1f000200-0000-4000-ffff000000000200",
+      "totalMonth": "1f000202-0000-4000-ffff000000000202",
+      "totalWeek": "1f000201-0000-4000-ffff000000000201",
+      "totalYear": "1f000203-0000-4000-ffff000000000203"
+     },
+     "statisticV2": {
+      "groups": [
+       {
+        "dataPoints": [
+         {
+          "format": "0.000kW",
+          "output": "actual",
+          "title": "PowerUnit 4"
+         }
+        ],
+        "id": "1",
+        "mode": 10
+       },
+       {
+        "accumulated": true,
+        "dataPoints": [
+         {
+          "format": "0.0kWh",
+          "output": "total",
+          "title": "PowerUnit 5"
+         }
+        ],
+        "id": "2",
+        "mode": 11
+       }
+      ]
+     },
+     "type": "Meter",
+     "uuidAction": "1f0001be-0000-4000-ffff0000000001be"
+    },
+    "1f0001cb-0000-4000-ffff0000000001cb/events": {
+     "defaultRating": 0,
+     "details": {
+      "maxEntries": 100
+     },
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Tracker events",
+     "restrictions": 0,
+     "states": {
+      "entries": "1f0001cb-0000-4000-ffff0000000001cb"
+     },
+     "type": "Tracker",
+     "uuidAction": "1f0001cb-0000-4000-ffff0000000001cb/events"
+    }
+   },
+   "type": "PowerUnit",
+   "uuidAction": "1f0001bd-0000-4000-ffff0000000001bd"
+  },
+  "1f00020e-0000-4000-ffff00000000020e": {
+   "cat": "1f00020f-0000-4000-ffff00000000020f",
+   "defaultIcon": "IconsFilled/garage-close.svg",
+   "defaultRating": 0,
+   "details": {
+    "controlHistory": true,
+    "hasHistory": 0,
+    "jLockable": true
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "Pushbutton 1",
+   "restrictions": 0,
+   "room": "1f000053-0000-4000-ffff000000000053",
+   "states": {
+    "active": "1f000211-0000-4000-ffff000000000211",
+    "jLocked": "1f000210-0000-4000-ffff000000000210"
+   },
+   "type": "Pushbutton",
+   "uuidAction": "1f00020e-0000-4000-ffff00000000020e"
+  },
+  "1f000212-0000-4000-ffff000000000212": {
+   "cat": "1f000213-0000-4000-ffff000000000213",
+   "defaultIcon": null,
+   "defaultRating": 0,
+   "details": {
+    "allOff": "Off",
+    "controlHistory": true,
+    "hasHistory": 0,
+    "jLockable": true,
+    "outputs": {
+     "1": "Output 1",
+     "2": "Output 2",
+     "3": "Output 3",
+     "4": "Output 4",
+     "5": "Output 5"
+    }
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "Radio 1",
+   "restrictions": 0,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "activeOutput": "1f000215-0000-4000-ffff000000000215",
+    "jLocked": "1f000214-0000-4000-ffff000000000214"
+   },
+   "type": "Radio",
+   "uuidAction": "1f000212-0000-4000-ffff000000000212"
+  },
+  "1f000216-0000-4000-ffff000000000216": {
+   "cat": "1f000003-0000-4000-ffff000000000003",
+   "defaultRating": 1,
+   "details": {
+    "availableAlarms": 5,
+    "hasAcousticAlarm": true,
+    "jLockable": true
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "SmokeAlarm 1",
+   "restrictions": 0,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "acousticAlarm": "1f000219-0000-4000-ffff000000000219",
+    "alarmCause": "1f00021f-0000-4000-ffff00000000021f",
+    "areAlarmSignalsOff": "1f000221-0000-4000-ffff000000000221",
+    "jLocked": "1f000217-0000-4000-ffff000000000217",
+    "level": "1f00021a-0000-4000-ffff00000000021a",
+    "nextLevel": "1f00021b-0000-4000-ffff00000000021b",
+    "nextLevelDelay": "1f00021c-0000-4000-ffff00000000021c",
+    "nextLevelDelayTotal": "1f00021d-0000-4000-ffff00000000021d",
+    "sensors": "1f000216-0000-4000-ffff000000000216",
+    "spdPendingAcknowledge": "1f000222-0000-4000-ffff000000000222",
+    "startTime": "1f000220-0000-4000-ffff000000000220",
+    "testAlarm": "1f000218-0000-4000-ffff000000000218",
+    "timeServiceMode": "1f00021e-0000-4000-ffff00000000021e"
+   },
+   "subControls": {
+    "1f000216-0000-4000-ffff000000000216/sensors": {
+     "defaultRating": 0,
+     "details": {
+      "maxEntries": 40
+     },
+     "isFavorite": false,
+     "isSecured": false,
+     "name": "Tracker sensors",
+     "restrictions": 0,
+     "states": {
+      "entries": "1f000216-0000-4000-ffff000000000216"
+     },
+     "type": "Tracker",
+     "uuidAction": "1f000216-0000-4000-ffff000000000216/sensors"
+    }
+   },
+   "type": "SmokeAlarm",
+   "uuidAction": "1f000216-0000-4000-ffff000000000216"
+  },
+  "1f000223-0000-4000-ffff000000000223": {
+   "cat": "1f0000c2-0000-4000-ffff0000000000c2",
+   "defaultIcon": null,
+   "defaultRating": 0,
+   "details": {
+    "controlHistory": true,
+    "hasHistory": 0,
+    "jLockable": true
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "Switch 1",
+   "restrictions": 0,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "active": "1f000225-0000-4000-ffff000000000225",
+    "jLocked": "1f000224-0000-4000-ffff000000000224",
+    "lockedOn": "1f000226-0000-4000-ffff000000000226"
+   },
+   "type": "Switch",
+   "uuidAction": "1f000223-0000-4000-ffff000000000223"
+  },
+  "1f000227-0000-4000-ffff000000000227": {
+   "cat": "1f0000c2-0000-4000-ffff0000000000c2",
+   "defaultIcon": null,
+   "defaultRating": 0,
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "TextState 1",
+   "restrictions": 0,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "iconAndColor": "1f000228-0000-4000-ffff000000000228",
+    "textAndIcon": "1f000227-0000-4000-ffff000000000227"
+   },
+   "type": "TextState",
+   "uuidAction": "1f000227-0000-4000-ffff000000000227"
+  },
+  "1f000229-0000-4000-ffff000000000229": {
+   "cat": "1f000213-0000-4000-ffff000000000213",
+   "defaultRating": 0,
+   "details": {
+    "colors": [
+     {
+      "cat": 0,
+      "color": "#1C1C1C"
+     },
+     {
+      "cat": 0,
+      "color": "#E3E3E3"
+     },
+     {
+      "cat": 0,
+      "color": "#F7F4ED"
+     },
+     {
+      "cat": 0,
+      "color": "#DCB35C"
+     },
+     {
+      "cat": 1,
+      "color": "#AC394A"
+     },
+     {
+      "cat": 1,
+      "color": "#FBE3E4"
+     },
+     {
+      "cat": 1,
+      "color": "#CCDBDB"
+     },
+     {
+      "cat": 1,
+      "color": "#3F4668"
+     },
+     {
+      "cat": 1,
+      "color": "#495C4A"
+     },
+     {
+      "cat": 1,
+      "color": "#ABAA94"
+     },
+     {
+      "cat": 1,
+      "color": "#E49F84"
+     },
+     {
+      "cat": 1,
+      "color": "#7C431C"
+     }
+    ],
+    "connectedInputs": 9,
+    "connectedParameters": 0,
+    "jLockable": false
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "TouchDisplayController 1",
+   "restrictions": 0,
+   "room": "1f00001c-0000-4000-ffff00000000001c",
+   "states": {
+    "areInputsDisabled": "1f00022b-0000-4000-ffff00000000022b",
+    "backgroundColor": "1f000234-0000-4000-ffff000000000234",
+    "brightnessGain": "1f000231-0000-4000-ffff000000000231",
+    "defaultSpeakerVolume": "1f000233-0000-4000-ffff000000000233",
+    "isDisplayOn": "1f00022a-0000-4000-ffff00000000022a",
+    "isDoNotDisturbActive": "1f00022c-0000-4000-ffff00000000022c",
+    "isInEco": "1f00022e-0000-4000-ffff00000000022e",
+    "isInNightMode": "1f00022d-0000-4000-ffff00000000022d",
+    "manualBrightness": "1f000230-0000-4000-ffff000000000230",
+    "restModeActivateAfterSeconds": "1f000236-0000-4000-ffff000000000236",
+    "restModeBrightnessDelta": "1f000232-0000-4000-ffff000000000232",
+    "restModeDisplayMode": "1f000235-0000-4000-ffff000000000235",
+    "useAutoBrightness": "1f00022f-0000-4000-ffff00000000022f"
+   },
+   "type": "TouchDisplayController",
+   "uuidAction": "1f000229-0000-4000-ffff000000000229"
+  },
+  "1f000237-0000-4000-ffff000000000237": {
+   "cat": "1f0000c2-0000-4000-ffff0000000000c2",
+   "defaultIcon": null,
+   "defaultRating": 0,
+   "details": {
+    "controlHistory": true,
+    "format": "%.0f",
+    "hasHistory": 0,
+    "increaseOnly": false,
+    "jLockable": true
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "ValueSelector 1",
+   "restrictions": 0,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "jLocked": "1f000238-0000-4000-ffff000000000238",
+    "max": "1f00023a-0000-4000-ffff00000000023a",
+    "min": "1f000239-0000-4000-ffff000000000239",
+    "step": "1f00023b-0000-4000-ffff00000000023b",
+    "value": "1f00023c-0000-4000-ffff00000000023c"
+   },
+   "type": "ValueSelector",
+   "uuidAction": "1f000237-0000-4000-ffff000000000237"
+  },
+  "1f00023d-0000-4000-ffff00000000023d": {
+   "cat": "1f0000c2-0000-4000-ffff0000000000c2",
+   "defaultRating": 0,
+   "details": {
+    "hasAbsenceMax": false,
+    "hasAbsenceMin": false,
+    "hasAirQuality": false,
+    "hasHeatExchanger": false,
+    "hasHumidityMax": false,
+    "hasIndoorHumidity": true,
+    "hasPresence": true,
+    "hasPresenceMax": false,
+    "hasPresenceMin": false,
+    "jLockable": true,
+    "modes": [
+     {
+      "id": 2,
+      "name": "Ventilation 2"
+     },
+     {
+      "id": 3,
+      "name": "Ventilation 3"
+     },
+     {
+      "id": 0,
+      "name": "Ventilation 4"
+     },
+     {
+      "id": 1,
+      "name": "Ventilation 5"
+     }
+    ],
+    "timerProfiles": [
+     {
+      "defaultModeId": 2,
+      "interval": 7200,
+      "modes": [
+       2,
+       3,
+       0,
+       1
+      ],
+      "name": "Ventilation 6",
+      "speed": {
+       "enabled": true,
+       "value": 0
+      },
+      "useCase": "Fan turns off and closes the opening to minimize noise"
+     },
+     {
+      "defaultModeId": 2,
+      "interval": 900,
+      "modes": [
+       2,
+       3,
+       0,
+       1
+      ],
+      "name": "Ventilation 7",
+      "speed": {
+       "enabled": true,
+       "value": 100
+      },
+      "useCase": "Ventilate the living space for the specified period of time"
+     },
+     {
+      "defaultModeId": 0,
+      "interval": 900,
+      "modes": [
+       2,
+       3,
+       0,
+       1
+      ],
+      "name": "Ventilation 4",
+      "speed": {
+       "enabled": true,
+       "value": 100
+      },
+      "useCase": "Pulls the stale air out of the room"
+     },
+     {
+      "defaultModeId": 1,
+      "interval": 900,
+      "modes": [
+       2,
+       3,
+       0,
+       1
+      ],
+      "name": "Ventilation 5",
+      "speed": {
+       "enabled": true,
+       "value": 100
+      },
+      "useCase": "Inputs un-tempered outside air into the room"
+     }
+    ],
+    "type": "Generic"
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "Ventilation 1",
+   "restrictions": 0,
+   "room": "1f000145-0000-4000-ffff000000000145",
+   "states": {
+    "absenceMax": "1f000241-0000-4000-ffff000000000241",
+    "absenceMin": "1f000242-0000-4000-ffff000000000242",
+    "activeMode": "1f000254-0000-4000-ffff000000000254",
+    "activeTimerProfile": "1f00024b-0000-4000-ffff00000000024b",
+    "airQualityIndoor": "1f000248-0000-4000-ffff000000000248",
+    "airQualityMax": "1f000247-0000-4000-ffff000000000247",
+    "controlInfo": "1f00024a-0000-4000-ffff00000000024a",
+    "frostTemp": "1f000253-0000-4000-ffff000000000253",
+    "heatExchanger": "1f000255-0000-4000-ffff000000000255",
+    "humidityIndoor": "1f000245-0000-4000-ffff000000000245",
+    "humidityMax": "1f000246-0000-4000-ffff000000000246",
+    "jLocked": "1f00023e-0000-4000-ffff00000000023e",
+    "mode": "1f00024e-0000-4000-ffff00000000024e",
+    "overwriteUntil": "1f00024d-0000-4000-ffff00000000024d",
+    "presence": "1f00024c-0000-4000-ffff00000000024c",
+    "presenceMax": "1f000243-0000-4000-ffff000000000243",
+    "presenceMin": "1f000244-0000-4000-ffff000000000244",
+    "speed": "1f000240-0000-4000-ffff000000000240",
+    "stoppedBy": "1f000249-0000-4000-ffff000000000249",
+    "temperatureIndoor": "1f00024f-0000-4000-ffff00000000024f",
+    "temperatureOutdoor": "1f000250-0000-4000-ffff000000000250",
+    "temperatureSupport": "1f000252-0000-4000-ffff000000000252",
+    "temperatureTarget": "1f000251-0000-4000-ffff000000000251",
+    "ventReason": "1f00023f-0000-4000-ffff00000000023f"
+   },
+   "type": "Ventilation",
+   "uuidAction": "1f00023d-0000-4000-ffff00000000023d"
+  },
+  "1f00026f-0000-4000-ffff00000000026f": {
+   "cat": "1f0000db-0000-4000-ffff0000000000db",
+   "defaultIcon": null,
+   "defaultRating": 0,
+   "details": {
+    "actualFormat": "%.3fkW",
+    "controlHistory": true,
+    "hasHistory": 20,
+    "jLockable": true,
+    "nodes": []
+   },
+   "isFavorite": true,
+   "isSecured": false,
+   "name": "WallboxManager 1",
+   "restrictions": 0,
+   "room": "1f000174-0000-4000-ffff000000000174",
+   "states": {
+    "Ap": "1f000277-0000-4000-ffff000000000277",
+    "Cp": "1f000276-0000-4000-ffff000000000276",
+    "Peco": "1f000274-0000-4000-ffff000000000274",
+    "Pmax": "1f000275-0000-4000-ffff000000000275",
+    "jLocked": "1f000270-0000-4000-ffff000000000270",
+    "limitedBy": "1f000278-0000-4000-ffff000000000278",
+    "priceEco": "1f000271-0000-4000-ffff000000000271",
+    "priceHour": "1f000273-0000-4000-ffff000000000273",
+    "pricePrio": "1f000272-0000-4000-ffff000000000272"
+   },
+   "type": "WallboxManager",
+   "uuidAction": "1f00026f-0000-4000-ffff00000000026f"
+  },
+  "1f000279-0000-4000-ffff000000000279": {
+   "cat": "1f00027a-0000-4000-ffff00000000027a",
+   "defaultRating": 1,
+   "details": {
+    "jLockable": false,
+    "windows": [
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 2",
+      "room": "1f00001c-0000-4000-ffff00000000001c",
+      "uuid": "1f00027b-0000-4000-ffff00000000027b"
+     },
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 3",
+      "room": "1f000145-0000-4000-ffff000000000145",
+      "uuid": "1f00027c-0000-4000-ffff00000000027c"
+     },
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 4",
+      "room": "1f000031-0000-4000-ffff000000000031",
+      "uuid": "1f00027d-0000-4000-ffff00000000027d"
+     },
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 5",
+      "room": "1f000042-0000-4000-ffff000000000042",
+      "uuid": "1f00027e-0000-4000-ffff00000000027e"
+     },
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 6",
+      "room": "1f000280-0000-4000-ffff000000000280",
+      "uuid": "1f00027f-0000-4000-ffff00000000027f"
+     },
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 7",
+      "room": "1f000053-0000-4000-ffff000000000053",
+      "uuid": "1f000281-0000-4000-ffff000000000281"
+     },
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 8",
+      "room": "1f000053-0000-4000-ffff000000000053",
+      "uuid": "1f000282-0000-4000-ffff000000000282"
+     },
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 8",
+      "room": "1f000053-0000-4000-ffff000000000053",
+      "uuid": "1f000283-0000-4000-ffff000000000283"
+     },
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 9",
+      "room": "1f000064-0000-4000-ffff000000000064",
+      "uuid": "1f000284-0000-4000-ffff000000000284"
+     },
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 10",
+      "room": "1f000075-0000-4000-ffff000000000075",
+      "uuid": "1f000285-0000-4000-ffff000000000285"
+     },
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 11",
+      "room": "1f000075-0000-4000-ffff000000000075",
+      "uuid": "1f000286-0000-4000-ffff000000000286"
+     },
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 12",
+      "room": "1f00001c-0000-4000-ffff00000000001c",
+      "uuid": "1f000287-0000-4000-ffff000000000287"
+     },
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 12",
+      "room": "1f000031-0000-4000-ffff000000000031",
+      "uuid": "1f000288-0000-4000-ffff000000000288"
+     },
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 12",
+      "room": "1f000042-0000-4000-ffff000000000042",
+      "uuid": "1f000289-0000-4000-ffff000000000289"
+     },
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 12",
+      "room": "1f000064-0000-4000-ffff000000000064",
+      "uuid": "1f00028a-0000-4000-ffff00000000028a"
+     },
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 12",
+      "room": "1f000053-0000-4000-ffff000000000053",
+      "uuid": "1f00028b-0000-4000-ffff00000000028b"
+     },
+     {
+      "installPlace": "",
+      "name": "WindowMonitor 12",
+      "room": "1f000280-0000-4000-ffff000000000280",
+      "uuid": "1f00028c-0000-4000-ffff00000000028c"
+     }
+    ]
+   },
+   "isFavorite": false,
+   "isSecured": false,
+   "name": "WindowMonitor 1",
+   "restrictions": 0,
+   "room": "1f000002-0000-4000-ffff000000000002",
+   "states": {
+    "numClosed": "1f00028e-0000-4000-ffff00000000028e",
+    "numLocked": "1f000291-0000-4000-ffff000000000291",
+    "numOffline": "1f000290-0000-4000-ffff000000000290",
+    "numOpen": "1f00028d-0000-4000-ffff00000000028d",
+    "numTilted": "1f00028f-0000-4000-ffff00000000028f",
+    "numUnlocked": "1f000292-0000-4000-ffff000000000292",
+    "windowStates": "1f000293-0000-4000-ffff000000000293"
+   },
+   "type": "WindowMonitor",
+   "uuidAction": "1f000279-0000-4000-ffff000000000279"
+  }
+ },
+ "globalStates": {
+  "cloudservice": "1f0002cf-0000-4000-ffff0000000002cf",
+  "favColorSequences": "1f0002c9-0000-4000-ffff0000000002c9",
+  "favColors": "1f0002ca-0000-4000-ffff0000000002ca",
+  "hasInternet": "1f0002d2-0000-4000-ffff0000000002d2",
+  "liveSearch": "1f0002cc-0000-4000-ffff0000000002cc",
+  "miniserverTime": "1f0002cb-0000-4000-ffff0000000002cb",
+  "modifications": "1f0002c8-0000-4000-ffff0000000002c8",
+  "notifications": "1f0002c7-0000-4000-ffff0000000002c7",
+  "operatingMode": "1f0002c2-0000-4000-ffff0000000002c2",
+  "pastTasks": "1f0002c5-0000-4000-ffff0000000002c5",
+  "plannedTasks": "1f0002c6-0000-4000-ffff0000000002c6",
+  "propsVersion": "1f0002d1-0000-4000-ffff0000000002d1",
+  "sunrise": "1f0002c3-0000-4000-ffff0000000002c3",
+  "sunset": "1f0002c4-0000-4000-ffff0000000002c4",
+  "trustVersion": "1f0002d0-0000-4000-ffff0000000002d0",
+  "userSettings": "1f0002cd-0000-4000-ffff0000000002cd",
+  "userSettingsTs": "1f0002ce-0000-4000-ffff0000000002ce"
+ },
+ "lastModified": null,
+ "mediaServer": {
+  "1f000020-0000-4000-ffff000000000020": {
+   "deviceType": "Audioserver",
+   "host": "10.0.0.10:7091",
+   "internal": true,
+   "mac": "504F94000000",
+   "name": "Media server 1",
+   "states": {
+    "apiVersion": "1f0002bd-0000-4000-ffff0000000002bd",
+    "audioEvents": "1f0002bc-0000-4000-ffff0000000002bc",
+    "certificateValid": "1f0002c1-0000-4000-ffff0000000002c1",
+    "connState": "1f0002c0-0000-4000-ffff0000000002c0",
+    "grouping": "1f0002bf-0000-4000-ffff0000000002bf",
+    "host": "audioserver.local:7091",
+    "serverState": "1f0002be-0000-4000-ffff0000000002be"
+   },
+   "subType": 1,
+   "type": 2,
+   "useTriggerCard": true,
+   "uuidAction": "1f000020-0000-4000-ffff000000000020"
+  }
+ },
+ "msInfo": {
+  "firmware": "7.1.0",
+  "isOAuth": false,
+  "mac": "40:2B:0C:11:22:33",
+  "miniserverType": 2,
+  "msName": "PyLoxone Test Miniserver",
+  "serialNr": "TEST-SERIAL-0001"
+ },
+ "operatingModes": {},
+ "rooms": {
+  "1f000002-0000-4000-ffff000000000002": {
+   "defaultRating": 0,
+   "image": "",
+   "isFavorite": false,
+   "name": "Room 1",
+   "type": 4,
+   "uuid": "1f000002-0000-4000-ffff000000000002"
+  },
+  "1f00001c-0000-4000-ffff00000000001c": {
+   "defaultRating": 0,
+   "image": "IconsFilled/computer-notebook.svg",
+   "isFavorite": false,
+   "name": "Room 2",
+   "type": 2,
+   "uuid": "1f00001c-0000-4000-ffff00000000001c"
+  },
+  "1f000031-0000-4000-ffff000000000031": {
+   "defaultRating": 0,
+   "image": "IconsFilled/chair-office.svg",
+   "isFavorite": false,
+   "name": "Room 4",
+   "type": 2,
+   "uuid": "1f000031-0000-4000-ffff000000000031"
+  },
+  "1f000042-0000-4000-ffff000000000042": {
+   "defaultRating": 0,
+   "image": "IconsFilled/computer-screen-2.svg",
+   "isFavorite": false,
+   "name": "Room 5",
+   "type": 2,
+   "uuid": "1f000042-0000-4000-ffff000000000042"
+  },
+  "1f000053-0000-4000-ffff000000000053": {
+   "defaultRating": 0,
+   "image": "IconsFilled/garage.svg",
+   "isFavorite": false,
+   "name": "Room 6",
+   "type": 3,
+   "uuid": "1f000053-0000-4000-ffff000000000053"
+  },
+  "1f000064-0000-4000-ffff000000000064": {
+   "defaultRating": 0,
+   "image": "IconsFilled/dumbbell.svg",
+   "isFavorite": false,
+   "name": "Room 8",
+   "type": 2,
+   "uuid": "1f000064-0000-4000-ffff000000000064"
+  },
+  "1f000075-0000-4000-ffff000000000075": {
+   "defaultRating": 0,
+   "image": "IconsFilled/door-open.svg",
+   "isFavorite": false,
+   "name": "Room 9",
+   "type": 3,
+   "uuid": "1f000075-0000-4000-ffff000000000075"
+  },
+  "1f000145-0000-4000-ffff000000000145": {
+   "defaultRating": 0,
+   "image": "IconsFilled/shower-1.svg",
+   "isFavorite": false,
+   "name": "Room 3",
+   "type": 2,
+   "uuid": "1f000145-0000-4000-ffff000000000145"
+  },
+  "1f00016f-0000-4000-ffff00000000016f": {
+   "defaultRating": 0,
+   "image": "IconsFilled/flash-1.svg",
+   "isFavorite": false,
+   "name": "Room 10",
+   "type": 5,
+   "uuid": "1f00016f-0000-4000-ffff00000000016f"
+  },
+  "1f000174-0000-4000-ffff000000000174": {
+   "defaultRating": 0,
+   "image": "IconsFilled/park.svg",
+   "isFavorite": false,
+   "name": "Room 7",
+   "type": 5,
+   "uuid": "1f000174-0000-4000-ffff000000000174"
+  }
+ }
+}

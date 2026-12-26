@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Make tests/fixtures/LoxAPP3_real_shapes.json from a real LoxAPP3.json.
 
-Usage: scripts/anonymise-structure /path/to/LoxAPP3.json [tests/fixtures/LoxAPP3_real_shapes.json]
+Usage: scripts/anonymise-structure /path/to/LoxAPP3.json [output.json] [--all Type,Type]
+
+``--all``: keep every control of these types (for example the zones of an
+audio group, so their links stay).
 
 Keeps one control of each type (a LightControllerV2 with a master value if
 there is one) with its states and details; replaces uuids, serial numbers,
@@ -16,8 +19,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-src = sys.argv[1]
-dst = sys.argv[2] if len(sys.argv) > 2 else ROOT / "tests" / "fixtures" / "LoxAPP3_real_shapes.json"
+args = sys.argv[1:]
+keep_all = set()
+if "--all" in args:
+    index = args.index("--all")
+    keep_all = set(args[index + 1].split(","))
+    del args[index:index + 2]
+src = args[0]
+dst = args[1] if len(args) > 1 else ROOT / "tests" / "fixtures" / "LoxAPP3_real_shapes.json"
 harness = ROOT / "tests" / "fixtures" / "LoxAPP3_harness.json"
 real = json.load(open(src))
 base = json.load(open(harness))
@@ -46,6 +55,12 @@ KEEP = {"type", "format", "actualFormat", "totalFormat", "storageFormat", "forma
         "image", "color", "unit", "output", "pickerType", "jLocked"}
 
 def scrub(value, key=None, kind=""):
+    if key == "outputs":
+        # Output labels (Radio, PowerUnit) are written by the user.
+        if isinstance(value, dict):
+            return {k: f"Output {k}" if isinstance(v, str) else scrub(v, None, kind) for k, v in value.items()}
+        if isinstance(value, list):
+            return [f"Output {i + 1}" if isinstance(v, str) else scrub(v, None, kind) for i, v in enumerate(value)]
     if isinstance(value, dict):
         return {scrub_text(k): scrub(v, k, kind) for k, v in value.items()}
     if isinstance(value, list):
@@ -62,6 +77,9 @@ def pick():
     chosen = {}
     for uuid, c in real["controls"].items():
         t = c["type"]
+        if t in keep_all:
+            chosen[uuid] = (uuid, c)
+            continue
         better = t == "LightControllerV2" and (c.get("details") or {}).get("masterValue") \
             and not (chosen.get(t, ("", {}))[1].get("details") or {}).get("masterValue")
         if t not in chosen or better:
@@ -69,7 +87,8 @@ def pick():
     return chosen
 
 controls = {}
-for t, (uuid, c) in sorted(pick().items()):
+for _, (uuid, c) in sorted(pick().items(), key=lambda item: (item[1][1]["type"], item[0])):
+    t = c["type"]
     kind = t
     c = scrub(c, None, kind)
     # sub-controls: generic names by their type

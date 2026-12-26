@@ -5989,17 +5989,9 @@
   },
   {
     "attributes": {
-      "active_moods": [],
-      "additional_moods": [],
-      "category": "Category 1",
-      "device_type": "LightControllerV2",
-      "favorite_moods": [],
       "friendly_name": "LightControllerV2 1 Mood",
       "icon": "mdi:lightbulb-group",
-      "options": [],
-      "platform": "loxone",
-      "room": "Room 3",
-      "uuid": "1f000048-0000-4000-ffff000000000048"
+      "options": []
     },
     "device": {
       "entry_type": "None",
@@ -6039,7 +6031,7 @@
       "translation_key": null,
       "unit_of_measurement": null
     },
-    "state": "unknown",
+    "state": "unavailable",
     "unique_id": "1f000048-0000-4000-ffff000000000048-mood"
   },
   {
@@ -6287,11 +6279,11 @@
       "locked": null,
       "options": [
         "Auto",
-        "Low",
-        "Medium",
-        "High",
-        "Auto (2)",
-        "Away"
+        "Output 2",
+        "Output 3",
+        "Output 4",
+        "Output 5",
+        "Output 6"
       ],
       "platform": "loxone",
       "room": "Room 3",
@@ -6323,11 +6315,11 @@
       "capabilities": {
         "options": [
           "Auto",
-          "Low",
-          "Medium",
-          "High",
-          "Auto (2)",
-          "Away"
+          "Output 2",
+          "Output 3",
+          "Output 4",
+          "Output 5",
+          "Output 6"
         ]
       },
       "entity_category": "None",

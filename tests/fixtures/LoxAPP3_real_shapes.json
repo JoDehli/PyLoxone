@@ -1506,11 +1506,11 @@
     "hasHistory": 0,
     "jLockable": true,
     "outputs": {
-     "2": "Low",
-     "3": "Medium",
-     "4": "High",
-     "5": "Auto",
-     "6": "Away"
+     "2": "Output 2",
+     "3": "Output 3",
+     "4": "Output 4",
+     "5": "Output 5",
+     "6": "Output 6"
     }
    },
    "isFavorite": false,
