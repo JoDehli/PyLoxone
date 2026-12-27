@@ -195,6 +195,34 @@ def test_room_controller_v1_attributes():
 # --- AlarmClock ---------------------------------------------------------------
 
 
+async def test_alarm_clock_nightlight_settings():
+    control = make_control("AlarmClock", UUID, ["deviceSettings", "deviceState"], details={"hasNightLight": True})
+    numbers = build(Platform.NUMBER, control)
+    switches = build(Platform.SWITCH, control)
+    settings = json.dumps({"beepUsed": True, "brightInactive": 10, "brightActive": 90})
+    await push([*numbers, *switches], deviceSettings=settings)
+    n = numbers.by_key()
+    assert n["nightlight-brightness-inactive"].native_value == 10
+    assert n["nightlight-brightness-active"].native_value == 90
+    beep = switches.by_key()["nightlight-beep"]
+    assert beep.is_on is True
+    await beep.async_turn_off()
+    await n["nightlight-brightness-active"].async_set_native_value(50)
+    assert switches.sent == ["setBeepOn/0"]
+    assert numbers.sent == ["setBrightnessActive/50"]
+
+
+def test_alarm_clock_without_nightlight_or_wired_brightness():
+    plain = make_control("AlarmClock", UUID, ["deviceSettings"])
+    assert "nightlight-beep" not in build(Platform.SWITCH, plain).by_key()
+    wired = make_control("AlarmClock", UUID, ["deviceSettings"],
+                         details={"hasNightLight": True, "brightActiveConnected": True})
+    keys = build(Platform.NUMBER, wired).by_key()
+    assert "nightlight-brightness-inactive" in keys and "nightlight-brightness-active" not in keys
+
+
+# --- SteakThermo --------------------------------------------------------------
+
 STEAK_STATES = ["sensorInfo", "targetYellow", "targetGreen", "availableControls", "activeControl",
                 "currentTemperatures", "temperatureYellow", "temperatureGreen"]
 SENSOR_INFO = json.dumps([{"name": "Brisket", "connected": True, "target": 85},
