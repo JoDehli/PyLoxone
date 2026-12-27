@@ -11,6 +11,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from .const import CONF_VERIFY_SSL, DEFAULT_VERIFY_SSL
 from .intercom.device import intercom_state_uuids
 from .miniserver import MiniServer
+from .router import MessageRouter
 from pyloxone_api.connection import LoxoneConnection, LoxoneException
 
 _LOGGER = logging.getLogger(__name__)
@@ -185,6 +186,9 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         # Control and subcontrol UUIDs from the structure file; filled
         # by ``async_config_entry_first_refresh``. See ``owns_uuid``.
         self._control_uuids: frozenset[str] = frozenset()
+        # Delivers Miniserver messages to the entities subscribed to their
+        # UUIDs; built with the structure file the entities are created from.
+        self.router: MessageRouter | None = None
         # Supervisor task running ``LoxoneConnection.run()``. Stored
         # here (instead of a local in ``start_event``) so
         # ``async_unload_entry`` can cancel it — this aborts the
@@ -223,6 +227,10 @@ class LoxoneCoordinator(DataUpdateCoordinator):
             # connection) and saves every new token through the store.
             token_store=_ConfigEntryTokenStore(self.hass, self.config_entry),
             client_info=CLIENT_INFO,
+            # The entries of the schedules come as daytimer event tables,
+            # which reach the callback only when asked for (with the weather
+            # tables, which no entity uses).
+            forward_daytimer_weather=True,
         )
         try:
             session = async_get_clientsession(self.hass)
@@ -245,6 +253,7 @@ class LoxoneCoordinator(DataUpdateCoordinator):
             configuration_url=self._configuration_url,
         )
         self._control_uuids = _collect_control_uuids(self.api.structure_file)
+        self.router = MessageRouter(self.hass, self.api.structure_file)
         self._intercom_state_uuids = intercom_state_uuids(self.api.structure_file)
         self.intercom_state_values.clear()
 

@@ -32,16 +32,19 @@ from homeassistant.setup import async_setup_component
 
 from .const import (ATTR_AREA_CREATE, ATTR_CODE, ATTR_DEVICE,
                     ATTR_UUID, ATTR_VALUE, CONF_IRC_OVERRIDE_HOURS,
-                    CONF_IRC_SETPOINT_MODE,
+                    CONF_IRC_SETPOINT_MODE, CONF_SCHEDULE_CALENDARS,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
                     CONF_SCENE_GEN_DELAY, CONF_VERIFY_SSL, DEFAULT,
                     DEFAULT_DELAY_SCENE, DEFAULT_IRC_OVERRIDE_HOURS,
-                    DEFAULT_IRC_SETPOINT_MODE, DEFAULT_PORT, DEFAULT_VERIFY_SSL,
+                    DEFAULT_IRC_SETPOINT_MODE, DEFAULT_PORT,
+                    DEFAULT_SCHEDULE_CALENDARS, DEFAULT_VERIFY_SSL,
                     DOMAIN, EVENT, LOXONE_PLATFORMS,
-                    SECUREDSENDDOMAIN, SENDDOMAIN, SERVICE_REFRESH_TOKEN, cfmt)
+                    SECUREDSENDDOMAIN, SENDDOMAIN, SERVICE_REFRESH_TOKEN, cfmt,
+                    normalize_lox_format)
 from .coordinator import (LoxoneCoordinator, clear_stored_token,
                           is_user_blocked, is_user_disabled,
                           user_block_retry_delay)
+from .router import MessageRouter
 from .issues import (create_public_key_issue, create_remote_connect_issue,
                      delete_all_issues, delete_public_key_issue,
                      delete_remote_connect_issue, update_https_issues)
@@ -465,6 +468,9 @@ async def async_setup(hass, config):
             supports_response=SupportsResponse.ONLY,
         )
 
+    from .schedule_actions import async_register_schedule_actions
+
+    async_register_schedule_actions(hass)
     if DOMAIN in config:
         hass.async_create_task(
             hass.config_entries.flow.async_init(
@@ -530,6 +536,9 @@ async def async_set_options(hass, config_entry):
         ),
         CONF_IRC_OVERRIDE_HOURS: options_in.pop(
             CONF_IRC_OVERRIDE_HOURS, DEFAULT_IRC_OVERRIDE_HOURS
+        ),
+        CONF_SCHEDULE_CALENDARS: options_in.pop(
+            CONF_SCHEDULE_CALENDARS, DEFAULT_SCHEDULE_CALENDARS
         ),
     }
     hass.config_entries.async_update_entry(
@@ -740,6 +749,12 @@ async def async_setup_entry(hass, config_entry):
     # HA from YAML independently of this.
     await hass.config_entries.async_forward_entry_setups(config_entry, LOXONE_PLATFORMS)
 
+    # The members of the central objects (CentralJalousie, ...) as their
+    # connected devices: their devices exist now.
+    from .central_members import link_central_members
+
+    link_central_members(hass, config_entry, coordinator.miniserver.lox_config.json)
+
     async def _reload_after_delay(delay: float) -> None:
         await coordinator.api.close()
         await asyncio.sleep(delay)
@@ -905,6 +920,11 @@ async def async_setup_entry(hass, config_entry):
             async_dispatcher_send(
                 hass, intercom_state_signal(config_entry.entry_id), intercom_states
             )
+        # Entities with a control of their own are called through the router,
+        # once per message. The bus event stays for user automations and for
+        # the entities that have to listen to it themselves.
+        if coordinator.router is not None:
+            coordinator.router.dispatch(message)
         hass.bus.async_fire(EVENT, message)
 
     async def loxone_discovered(event):
@@ -935,9 +955,9 @@ async def async_setup_entry(hass, config_entry):
                         attr = s_dict["attributes"]
                         if "platform" in attr and attr["platform"] == DOMAIN:
                             device_type = attr.get("device_type", "")
-                            if device_type in ["analog_sensor", "Meter"]:
+                            if device_type in ANALOG_SENSOR_DEVICE_TYPES:
                                 sensors_analog.append(s_dict["entity_id"])
-                            elif device_type == "digital_sensor":
+                            elif device_type in DIGITAL_SENSOR_DEVICE_TYPES:
                                 sensors_digital.append(s_dict["entity_id"])
                             elif device_type in ["Jalousie", "Gate", "Window"]:
                                 covers.append(s_dict["entity_id"])
@@ -1201,6 +1221,15 @@ async def async_remove_config_entry_device(
     return True
 
 
+# ``device_type`` attributes of the sensors that go into the "Loxone Analog
+# Sensors" and "Loxone Digital Sensors" groups (Gen 1 Miniservers). The
+# analog sensors (InfoOnlyAnalog, Meter values) report "Sensor analog_sensor",
+# the binary sensors their kind; the old "analog_sensor" / "digital_sensor"
+# matched none of them, so both groups stayed empty.
+ANALOG_SENSOR_DEVICE_TYPES = frozenset({"Sensor analog_sensor", "analog_sensor", "Meter"})
+DIGITAL_SENSOR_DEVICE_TYPES = frozenset({"digital", "presence", "smoke", "digital_sensor"})
+
+
 class LoxoneEntity(Entity):
     """
     @DynamicAttrs
@@ -1249,8 +1278,18 @@ class LoxoneEntity(Entity):
         # ``async_on_remove`` unsubscribes when the entity is removed
         # (unload / reload); otherwise every reload would leave one
         # stale ``event_handler`` per entity on the bus.
-        self.listener = self.hass.bus.async_listen(EVENT, self.event_handler)
-        self.async_on_remove(self.listener)
+        router = self._message_router()
+        subscribed = (
+            router.uuids_for(getattr(self, "uuidAction", None))
+            if router is not None and self._message_routing
+            else None
+        )
+        if subscribed is not None:
+            # Routed: never also on the bus, or every message arrives twice.
+            self.async_on_remove(router.subscribe(self, subscribed))
+        else:
+            self.listener = self.hass.bus.async_listen(EVENT, self.event_handler)
+            self.async_on_remove(self.listener)
         # Rewrite the state when the connection goes up or down, so
         # ``available`` follows it without waiting for the next value.
         registry_entry = getattr(self, "registry_entry", None)
@@ -1269,6 +1308,24 @@ class LoxoneEntity(Entity):
 
     async def event_handler(self, e):
         pass
+
+    # False: the entity listens to ``loxone_event`` itself, because its handler
+    # reads keys the structure file does not list for its control.
+    _message_routing = True
+
+    def _message_router(self) -> MessageRouter | None:
+        """Return the router of this entity's config entry, or ``None``.
+
+        ``None`` when the entity has no registry entry yet or the entry has
+        no coordinator (tests); the entity then stays on the bus.
+        """
+        try:
+            coordinator = self.hass.data.get(DOMAIN, {}).get(
+                self.registry_entry.config_entry_id
+            )
+        except AttributeError:
+            return None
+        return getattr(coordinator, "router", None)
 
     def _connection_available(self) -> bool:
         """Return False while the Loxone connection is down.
@@ -1305,6 +1362,7 @@ class LoxoneEntity(Entity):
 
     @staticmethod
     def _clean_unit(lox_format):
+        lox_format = normalize_lox_format(lox_format)
         search = re.search(cfmt, lox_format, flags=re.X)
         if search:
             unit = lox_format.replace(search.group(0).strip(), "").strip()
@@ -1316,6 +1374,7 @@ class LoxoneEntity(Entity):
 
     @staticmethod
     def _get_format(lox_format):
+        lox_format = normalize_lox_format(lox_format)
         search = re.search(cfmt, lox_format, flags=re.X)
         if search:
             return search.group(0).strip()

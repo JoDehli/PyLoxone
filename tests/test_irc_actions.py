@@ -187,6 +187,9 @@ def test_step_temperature_rejects_zero_and_off():
         ("eco_cooling_offset", "setAbsentMaxTemperature"),
         ("frost_protection", "setecoplusmintemperature"),
         ("heat_protection", "setecoplusmaxtemperature"),
+        ("shading_cooling", "setshadingtemperaturecool"),
+        ("shading_heating", "setshadingtemperatureheat"),
+        ("comfort_tolerance", "setComfortTolerance"),
     ],
 )
 def test_temperature_settings(setting, command):
@@ -246,3 +249,17 @@ def test_operating_mode(mode, number):
 def test_operating_mode_rejects_unknown_values():
     with pytest.raises(vol.Invalid):
         vol.Schema(ACTIONS["set_operating_mode"][0])({"mode": "manual"})
+
+
+@pytest.mark.parametrize("value", [0.4, 3.1])
+def test_comfort_tolerance_is_limited(value):
+    sent: list = []
+    with pytest.raises(ServiceValidationError):
+        _rc(sent).set_temperature_setting("comfort_tolerance", value)
+    assert sent == []
+
+
+def test_activate_presence_schedule():
+    sent: list = []
+    _rc(sent).activate_presence_schedule()
+    assert sent == ["activatePresenceSchedule"]

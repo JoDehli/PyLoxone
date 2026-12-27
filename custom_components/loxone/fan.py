@@ -83,6 +83,35 @@ def ventilation_profile_id(mode: object) -> int | None:
     return value if value in VENTELATION_INT_TO_STR else None
 
 
+
+AUTOMATIC_PRESET = "Automatic"
+
+
+def ventilation_modes(details: object) -> dict[int, str]:
+    """The modes of a Ventilation (structure file 17.3, details ``modes``:
+    ``[{"name": "Heat exchanger", "id": 2}, ...]``) as id -> name.
+
+    Empty when the structure file has no such detail (older structures);
+    the fan then keeps the hardcoded profiles of ``VENTELATION_INT_TO_STR``.
+    """
+    modes = (details or {}).get("modes") if isinstance(details, dict) else None
+    result: dict[int, str] = {}
+    for mode in modes if isinstance(modes, list) else []:
+        if not isinstance(mode, dict) or not isinstance(mode.get("name"), str) or not mode["name"]:
+            continue
+        try:
+            result[int(mode["id"])] = mode["name"]
+        except (KeyError, TypeError, ValueError):
+            continue
+    return result
+
+
+def _as_int(value: object) -> int | None:
+    try:
+        return int(float(value))
+    except (TypeError, ValueError):
+        return None
+
 async def async_setup_platform(
     hass: HomeAssistant,
     config: ConfigType,
@@ -123,7 +152,6 @@ class LoxoneVentilation(LoxoneEntity, FanEntity):
         """Initialize the fan."""
         super().__init__(**kwargs)
 
-        self._device_class = None
         self._state = STATE_UNKNOWN
         self._format = self._get_format(kwargs.get("details", {}).get("format", ""))
         self._attr_available = True
@@ -132,8 +160,10 @@ class LoxoneVentilation(LoxoneEntity, FanEntity):
         self._stateAttribValues = {}
         self._details = kwargs["details"]
 
-        self.type = "Fan"
+        # The Loxone type, for the device model and the ``device_type`` attribute.
+        self.type = "Ventilation"
         self._attr_device_info = get_or_create_device(self.unique_id, self.name, self.type, self.room)
+        self._modes = ventilation_modes(self._details)
 
     @property
     def extra_state_attributes(self):
@@ -172,14 +202,6 @@ class LoxoneVentilation(LoxoneEntity, FanEntity):
         return "mdi:fan"
 
     @property
-    def device_class(self):
-        """Return the class of this device, from component DEVICE_CLASSES."""
-        if not hasattr(self, "_device_class"):
-            return None
-        else:
-            return self._device_class
-
-    @property
     def is_on(self) -> bool:
         """Return if device is on."""
         if self.percentage:
@@ -189,25 +211,30 @@ class LoxoneVentilation(LoxoneEntity, FanEntity):
 
     @property
     def preset_modes(self) -> list[str]:
-        """Return a list of available preset modes."""
+        """The modes of the block (details ``modes``) and "Automatic"."""
+        if self._modes:
+            return [AUTOMATIC_PRESET, *self._modes.values()]
         return list(STR_TO_VENTILATION_PROFILE_SETTABLE.keys())
 
     @property
     def preset_mode(self) -> str | None:
-        """Return a list of available preset modes."""
+        """The active mode; "Automatic" when no timer runs (activeTimerProfile -2)."""
+        if self._modes:
+            if _as_int(self.get_state_value("activeTimerProfile")) == -2:
+                return AUTOMATIC_PRESET
+            return self._modes.get(_as_int(self.get_state_value("mode")))
         return VENTELATION_INT_TO_STR.get(self.get_state_value("mode"))
+
+    def _current_mode_id(self) -> int | None:
+        mode = _as_int(self.get_state_value("mode"))
+        if self._modes:
+            return mode if mode in self._modes else None
+        return ventilation_profile_id(mode)
 
     @property
     def percentage(self) -> int | None:
         """Return the current speed percentage (int, 0..100)."""
         return fan_speed_percentage(self.get_state_value("speed"))
-
-    @device_class.setter
-    def device_class(self, device_class):
-        if not hasattr(self, "_device_class"):
-            self._device_class = device_class
-        else:
-            self._device_class = device_class
 
     def get_state_value(self, name: str):
         """Return the last value for *name*, or ``None`` if the control does
@@ -220,7 +247,23 @@ class LoxoneVentilation(LoxoneEntity, FanEntity):
         return None
 
     def set_preset_mode(self, preset_mode: str) -> None:
-        """Set the preset mode of the fan."""
+        """Set the preset mode of the fan.
+
+        With the modes of the structure file: ``setTimer/0`` for "Automatic"
+        (stops the timer), otherwise a manual timer
+        ``setTimer/{interval}/{speed}/{modeId}/-1`` at the current speed.
+        """
+        if self._modes:
+            if preset_mode == AUTOMATIC_PRESET:
+                self._send("setTimer/0")
+                return
+            mode = next((mode_id for mode_id, name in self._modes.items() if name == preset_mode), None)
+            if mode is None:
+                _LOGGER.warning("Setting unsupported ventilation mode %r", preset_mode)
+                return
+            speed = self.percentage if self.percentage is not None else DEFAULT_FAN_SPEED_HOME
+            self._send(ventilation_set_timer_command(VENTILATION_SET_TIMER_INTERVAL, speed, mode))
+            return
         if preset_mode not in STR_TO_VENTILATION_PROFILE_SETTABLE:
             _LOGGER.warning("Setting unsupported ventilation profile %r", preset_mode)
             return
@@ -231,7 +274,7 @@ class LoxoneVentilation(LoxoneEntity, FanEntity):
 
     def set_percentage(self, percentage: int) -> None:
         """Set the speed percentage of the fan."""
-        mode = ventilation_profile_id(self.get_state_value("mode"))
+        mode = self._current_mode_id()
         if mode is None:
             # No (known) profile yet: the raw command would need the raw
             # integer mode, and guessing one would turn a plain speed
@@ -264,6 +307,13 @@ class LoxoneVentilation(LoxoneEntity, FanEntity):
         """Turn the fan off."""
         if not self.is_on:
             return
-        else:
-            self.set_preset_mode("Auto")
+        if self._modes:
+            # A manual timer at speed 0 in the current mode (setMode is not a
+            # Ventilation command in the structure file).
             self.set_percentage(0)
+            return
+        self.set_preset_mode("Auto")
+        self.set_percentage(0)
+
+    def _send(self, value: str) -> None:
+        self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=value))

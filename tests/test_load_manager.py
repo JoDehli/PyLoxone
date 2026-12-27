@@ -20,6 +20,7 @@ import pytest
 from homeassistant.const import Platform
 
 from custom_components.loxone.controls import SetupContext, build_control_entities
+from tests.device_info import field
 from custom_components.loxone.load_manager import (
     LoxoneLoadManagerBinarySensor,
     LoxoneLoadManagerLockedCountSensor,
@@ -146,11 +147,11 @@ def test_entities_share_one_device_and_follow_the_room():
     cfg = _loxconfig(_control())
     entities = build_sensors(cfg) + build_binary_sensors(cfg)
     devices = {
-        frozenset(e.device_info["identifiers"]) for e in entities
+        frozenset(field(e.device_info, "identifiers")) for e in entities
     }
     assert len(devices) == 1
-    assert entities[0].device_info["suggested_area"] == "Technical room"
-    assert entities[0].device_info["model"] == "LoadManager"
+    assert field(entities[0].device_info, "suggested_area") == "Technical room"
+    assert field(entities[0].device_info, "model") == "LoadManager"
 
 
 def test_names():

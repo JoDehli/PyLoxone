@@ -6,6 +6,7 @@ https://github.com/JoDehli/PyLoxone
 """
 
 # Loxone constants
+import re
 from typing import Final
 
 from homeassistant.const import Platform
@@ -26,6 +27,10 @@ LOXONE_PLATFORMS: Final[list[Platform]] = [
     Platform.SELECT,
     Platform.TEXT,
     Platform.UPDATE,
+    Platform.REMOTE,
+    Platform.CALENDAR,
+    Platform.DATETIME,
+    Platform.TIME,
 ]
 
 LOXONE_DEFAULT_PORT = 8080
@@ -65,6 +70,10 @@ CONF_ACTIONID = "uuidAction"
 CONF_SCENE_GEN = "generate_scenes"
 CONF_SCENE_GEN_DELAY = "generate_scenes_delay"
 CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN = "generate_lightcontroller_subcontrols"
+# Show the schedules (daytimers) and alarm clocks as calendars. Off by
+# default: every schedule adds its own calendar.
+CONF_SCHEDULE_CALENDARS = "generate_schedule_calendars"
+DEFAULT_SCHEDULE_CALENDARS = False
 CONF_VERIFY_SSL = "verify_ssl"
 # One-time code (TOTP) typed in the reauth flow. Used once for a login and
 # never stored: the token replaces it.
@@ -98,6 +107,9 @@ DEFAULT_IRC_SETPOINT_MODE = IRC_SETPOINT_COMFORT_OFFSET
 # for the override to start, so the minimum is half an hour.
 CONF_IRC_OVERRIDE_HOURS = "irc_override_hours"
 DEFAULT_IRC_OVERRIDE_HOURS = 4
+# User keyword rules for sensor device classes, e.g. "feuchte=humidity".
+CONF_SENSOR_KEYWORDS = "sensor_device_class_keywords"
+DEFAULT_SENSOR_KEYWORDS = ""
 
 STATE_ON = "on"
 STATE_OFF = "off"
@@ -120,4 +132,17 @@ cfmt description
 %%) 
 """
 
+
 cfmt = r"(%(?:(?:[-+0 #]{0,5})(?:\d+|\*)?(?:\.(?:\d+|\*))?(?:h|l|ll|w|I|I32|I64)?[cCdiouxXeEfgGaAnpsSZ])|%%)"
+
+
+# The structure file's own example formats are "%.3 kW" / "%.3 kWh"
+# (Meter): a precision without a conversion letter. Read them as "%.3f".
+_PRECISION_WITHOUT_TYPE = re.compile(r"%(\d*\.\d+)(?=\s|$)")
+
+
+def normalize_lox_format(lox_format):
+    """``%.3 kW`` -> ``%.3f kW``; any other format is returned unchanged."""
+    if not lox_format:
+        return lox_format
+    return _PRECISION_WITHOUT_TYPE.sub(r"%\1f", lox_format)
