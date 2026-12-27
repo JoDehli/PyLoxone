@@ -77,6 +77,26 @@ data:
 
 The room controller must be in an automatic operating mode; in a manual mode or when it is off there is no schedule to return to, and the call fails. The duration must be between one minute and 24 hours.
 
+## Audioserver (PyLoxone-Audio)
+
+Every `AudioZoneV2` is a full media player built on [PyLoxone-Audio](https://github.com/davehocking/PyLoxone-Audio) (0.1.1, installed with the integration). The integration finds the Audioservers in the structure file (`mediaServer`, also the Miniserver Compact and Loxone's wireless speakers) and connects each zone to its own one (`details.server`; a zone without a known server uses the only Audioserver, if there is just one). Nothing has to be entered. A zone shows the track title, artist, album, cover art, position, shuffle and repeat from the Audioserver; play and pause go to the Audioserver; and the zone has announcements of a media file or URL (`media_player.play_media` with `announce: true`), radio and catalogue browsing and search, the last sources as **Source**, seek, shuffle and repeat. Next/previous are hidden while a radio stream plays. It logs in with the Miniserver user's token. A request whose outcome is not confirmed is not retried and does not fall back to the Miniserver.
+
+The integration options can change this:
+
+- **"Audioserver: use it for the Audio zones"** (on by default): off, no Audioserver is contacted and the zones work through the Miniserver only.
+- **"Audioserver: play, browse, announcements and source"** (on by default): off, the zones only show what plays; play and pause go to the Miniserver.
+- **"Audioserver address"** (optional; a bare host name or IP address, no port, URL or credentials; port 7091 is used): used instead of the address in the structure file, for every zone. For an Audioserver the Miniserver lists with an address Home Assistant cannot reach, or one that is not in the structure file.
+
+An Audioserver listed on another port than 7091 is skipped (logged as a warning): PyLoxone-Audio always uses 7091.
+
+Favourites and texts to speak (`favorite`, `tts`) always go through the Miniserver.
+
+With playback, each zone also has the switch **Loudness** in its configuration section (Audioserver 18.1 or newer; unavailable on an older one). The zone's volume settings (default, maximum, alarm, bell, buzzer and TTS volume) are numbers in the same section and go through the Miniserver, also without an Audioserver.
+
+The Audioserver connection is not encrypted (`ws://`, port 7091 on the local network; the Audioserver has no TLS port) and its API is not published by Loxone, see [Audioserver connection](advanced.md#audioserver-connection).
+
+The hidden diagnostic switch **Audio diagnostics** (off by default) records Audioserver commands and feedback on the Home Assistant host for 24 hours, without audio, titles or announcement texts. While it is on, the entry's diagnostics download contains this record next to the structure file.
+
 ## Mood scenes
 
 With the integration option **"Generate scenes"** turned on, the integration creates a scene for every mood of every `LightControllerV2`, named `<controller>-<mood>` (for example `Kitchen-Evening`). Activating the scene switches the controller to that mood. The scenes are created after a short delay, set by **"Delay for the scene generation if enabled"**, so that the light entities exist first.

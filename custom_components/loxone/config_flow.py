@@ -34,7 +34,11 @@ from pyloxone_api.exceptions import (LoxoneConnectionClosedOk,
                                      LoxoneTwoStepError,
                                      LoxoneUnauthorisedError)
 
-from .const import (CONF_IRC_OVERRIDE_HOURS, CONF_SCHEDULE_CALENDARS,
+from pyloxone_audio.native import audioserver_uri
+
+from .const import (CONF_AUDIOSERVER, CONF_AUDIOSERVER_HOST, CONF_AUDIOSERVER_PLAYBACK,
+                    DEFAULT_AUDIOSERVER, DEFAULT_AUDIOSERVER_PLAYBACK,
+                    CONF_IRC_OVERRIDE_HOURS, CONF_SCHEDULE_CALENDARS,
                     DEFAULT_SCHEDULE_CALENDARS, CONF_IRC_SETPOINT_MODE,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
                     CONF_OTP, CONF_SCENE_GEN_DELAY, CONF_SENSOR_KEYWORDS,
@@ -83,6 +87,13 @@ async def validate_loxone_setup(
         except ValueError as err:
             raise SchemaFlowError("invalid_sensor_keywords") from err
 
+    if host := user_input.get(CONF_AUDIOSERVER_HOST):
+        try:
+            audioserver_uri(host)
+        except ValueError as err:
+            message = "invalid_audioserver_host"
+            raise SchemaFlowError(message) from err
+
 
     return user_input
 
@@ -102,6 +113,11 @@ DATA_SCHEMA_SETUP = vol.Schema(
             NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=1, max=65535)
         ),
         vol.Required(CONF_VERIFY_SSL, default=DEFAULT_VERIFY_SSL): BooleanSelector(),
+        vol.Optional(CONF_AUDIOSERVER, default=DEFAULT_AUDIOSERVER): BooleanSelector(),
+        vol.Optional(CONF_AUDIOSERVER_PLAYBACK, default=DEFAULT_AUDIOSERVER_PLAYBACK): BooleanSelector(),
+        vol.Optional(CONF_AUDIOSERVER_HOST, default=""): TextSelector(
+            TextSelectorConfig(type=TextSelectorType.TEXT)
+        ),
         vol.Required(CONF_SCENE_GEN, default=True): BooleanSelector(),
         vol.Optional(CONF_SCENE_GEN_DELAY, default=DEFAULT_DELAY_SCENE): NumberSelector(
             NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=3)
@@ -143,6 +159,11 @@ DATA_SCHEMA_OPTIONS = vol.Schema(
             NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=1, max=65535)
         ),
         vol.Required(CONF_VERIFY_SSL, default=DEFAULT_VERIFY_SSL): BooleanSelector(),
+        vol.Optional(CONF_AUDIOSERVER, default=DEFAULT_AUDIOSERVER): BooleanSelector(),
+        vol.Optional(CONF_AUDIOSERVER_PLAYBACK, default=DEFAULT_AUDIOSERVER_PLAYBACK): BooleanSelector(),
+        vol.Optional(CONF_AUDIOSERVER_HOST, default=""): TextSelector(
+            TextSelectorConfig(type=TextSelectorType.TEXT)
+        ),
         vol.Required(CONF_SCENE_GEN, default=True): BooleanSelector(),
         vol.Optional(CONF_SCENE_GEN_DELAY, default=DEFAULT_DELAY_SCENE): NumberSelector(
             NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=3)

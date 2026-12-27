@@ -150,6 +150,23 @@ async def test_climate_controller_us_stage_outdoor_and_service_mode():
 # --- AudioZoneV2 --------------------------------------------------------------
 
 
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [(0, "00:00"), (8 * 3600 + 30 * 60, "08:30"), ("22:15", "22:15"), (-5, None), (None, None)],
+)
+def test_presence_simulation_time(raw, expected):
+    assert alarm_media.presence_time(raw) == expected
+
+
+def test_presence_simulation_time_as_loxone_time():
+    moment = dt.datetime(2026, 12, 24, 18, 0, tzinfo=UTC)
+    result = alarm_media.presence_time(_seconds_2009(moment))
+    assert dt.datetime.fromisoformat(result) == moment
+
+
+# --- Ventilation, SpotPriceOptimizer, Hourcounter, Remote ---------------------
+
+
 async def test_ventilation_override_until():
     control = make_control("Ventilation", UUID, ["overwriteUntil"])
     sensors = build(Platform.SENSOR, control).by_key()

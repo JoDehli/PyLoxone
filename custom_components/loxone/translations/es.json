@@ -1,5 +1,10 @@
 {
   "entity": {
+    "switch": {
+      "audio_diagnostics": {
+        "name": "Diagnóstico de audio"
+      }
+    },
     "climate": {
       "room_controller_v2": {
         "state_attributes": {
@@ -61,10 +66,14 @@
       }
     },
     "error": {
-      "invalid_credentials_encoding": "El usuario y la contraseña deben ser compatibles con latin-1."
+      "invalid_credentials_encoding": "El usuario y la contraseña deben ser compatibles con latin-1.",
+      "invalid_audioserver_host": "Introduce un nombre de host o dirección IP del Audioserver sin puerto, URL, ruta ni credenciales."
     }
   },
   "options": {
+    "error": {
+      "invalid_audioserver_host": "Introduce un nombre de host o dirección IP del Audioserver sin puerto, URL, ruta ni credenciales."
+    },
     "step": {
       "init": {
         "data": {
@@ -157,6 +166,26 @@
     "quick_shade": {
       "name": "Sombra rápida",
       "description": "Mueve Loxone Jalousie a la posición de sombra. La posición la define Loxone según varios valores."
+    }
+  },
+  "exceptions": {
+    "audioserver_announcement_unavailable": {
+      "message": "Los anuncios de Audio Server no están disponibles o una solicitud anterior sigue sin resolverse. No se envió otro anuncio."
+    },
+    "audioserver_announcement_failed": {
+      "message": "El anuncio de Audio Server no se completó de forma fiable. Es posible que se haya reproducido. No se envió ningún reintento automático."
+    },
+    "audioserver_seek_unavailable": {
+      "message": "El desplazamiento no está disponible para esta pista o posición."
+    },
+    "audioserver_seek_failed": {
+      "message": "No se confirmó la nueva posición de la pista actual. No se reintentó ni se inició la reproducción."
+    },
+    "audioserver_playback_failed": {
+      "message": "No se confirmó la reproducción del Audio Server. No se envió ninguna alternativa ni reintento automático."
+    },
+    "audioserver_playback_unavailable": {
+      "message": "La reproducción del Audio Server no está disponible. No se envió ningún comando para iniciar la fuente predeterminada de la sala."
     }
   }
 }

@@ -3,3 +3,7 @@
 # Keep in lock-step with `requirements` in custom_components/loxone/manifest.json.
 # Development and test dependencies live in requirements-dev.txt.
 pyloxone-api==0.7.5
+# Audioserver metadata and playback (optional, see the options audioserver_host / audioserver_playback).
+PyLoxone-Audio==0.1.1
+# Cover art checks of the Audioserver player (audio_artwork.py).
+Pillow

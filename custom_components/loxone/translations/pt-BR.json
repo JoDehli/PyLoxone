@@ -1,5 +1,10 @@
 {
   "entity": {
+    "switch": {
+      "audio_diagnostics": {
+        "name": "Diagnóstico de áudio"
+      }
+    },
     "climate": {
       "room_controller_v2": {
         "state_attributes": {
@@ -61,10 +66,14 @@
       }
     },
     "error": {
-      "invalid_credentials_encoding": "O utilizador e a palavra-passe devem ser compatíveis com latin-1."
+      "invalid_credentials_encoding": "O utilizador e a palavra-passe devem ser compatíveis com latin-1.",
+      "invalid_audioserver_host": "Introduza um nome de host ou endereço IP simples do Audioserver, sem porta, URL, caminho ou credenciais."
     }
   },
   "options": {
+    "error": {
+      "invalid_audioserver_host": "Introduza um nome de host ou endereço IP simples do Audioserver, sem porta, URL, caminho ou credenciais."
+    },
     "step": {
       "init": {
         "data": {
@@ -157,6 +166,26 @@
     "quick_shade": {
       "name": "Sombra rápida",
       "description": "Move a Jalousie Loxone para a posição de sombra. A posição é definida pela Loxone com base em vários valores."
+    }
+  },
+  "exceptions": {
+    "audioserver_announcement_unavailable": {
+      "message": "Os anúncios Audio Server estão indisponíveis ou uma solicitação anterior continua sem resolução. Nenhum novo anúncio foi enviado."
+    },
+    "audioserver_announcement_failed": {
+      "message": "O anúncio Audio Server não foi concluído de forma confiável. Ele pode ter sido reproduzido. Nenhuma repetição automática foi enviada."
+    },
+    "audioserver_seek_unavailable": {
+      "message": "O avanço não está disponível para esta faixa ou posição."
+    },
+    "audioserver_seek_failed": {
+      "message": "A nova posição da faixa atual não foi confirmada. Não foi enviada nenhuma nova tentativa nem iniciada a reprodução."
+    },
+    "audioserver_playback_failed": {
+      "message": "A reprodução no Audio Server não foi confirmada. Não foi enviado nenhum comando alternativo nem uma nova tentativa automática."
+    },
+    "audioserver_playback_unavailable": {
+      "message": "A reprodução no Audio Server está indisponível. Não foi enviado nenhum comando para iniciar a origem predefinida da sala."
     }
   }
 }

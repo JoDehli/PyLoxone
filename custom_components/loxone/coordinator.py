@@ -1,5 +1,6 @@
 import asyncio
 import logging
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (CONF_HOST, CONF_PASSWORD, CONF_PORT,
@@ -13,6 +14,9 @@ from .intercom.device import intercom_state_uuids
 from .miniserver import MiniServer
 from .router import MessageRouter
 from pyloxone_api.connection import LoxoneConnection, LoxoneException
+
+if TYPE_CHECKING:
+    from .audio import AudioMetadataCoordinator
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -181,6 +185,9 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         )
 
         self.api: LoxoneConnection | None = None
+        # PyLoxone-Audio per Audioserver: {mediaServer uuid: (metadata, commands or None)}.
+        self.audio_servers: dict[str, tuple[AudioMetadataCoordinator, Any]] = {}
+        self.audio_diagnostics = None
         self.miniserver: MiniServer | None = None
         self.listeners = []
         # Control and subcontrol UUIDs from the structure file; filled
@@ -339,6 +346,10 @@ class LoxoneCoordinator(DataUpdateCoordinator):
                         )
             self.listeners = []
 
+        await _async_close_audio_servers(self)
+        if diagnostics := getattr(self, "audio_diagnostics", None):
+            await diagnostics.async_close()
+            self.audio_diagnostics = None
         # Close API connection.
         if hasattr(self, "api") and self.api is not None:
             if kill_token:
@@ -359,3 +370,24 @@ class LoxoneCoordinator(DataUpdateCoordinator):
                 _LOGGER.warning(
                     "api.close during cleanup failed: %s", err, exc_info=True
                 )
+
+
+async def _async_close_audio_servers(coordinator: LoxoneCoordinator) -> None:
+    """Close PyLoxone-Audio without preventing native API cleanup.
+
+    Command connections close first: they use the Miniserver token.
+    """
+    unique = list({id(pair): pair for pair in (getattr(coordinator, "audio_servers", None) or {}).values()}.values())
+    coordinator.audio_servers = {}
+    for _metadata, audio_commands in unique:
+        if audio_commands is not None:
+            try:
+                await audio_commands.async_close()
+            except Exception as err:  # noqa: BLE001
+                _LOGGER.warning("Audioserver playback cleanup failed (%s)", type(err).__name__)
+    for audio_metadata, _commands in unique:
+        # Metadata must not outlive the entry or prevent API cleanup.
+        try:
+            await audio_metadata.async_stop()
+        except Exception as err:  # noqa: BLE001
+            _LOGGER.warning("Audioserver metadata cleanup failed (%s)", type(err).__name__)

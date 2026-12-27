@@ -1,5 +1,10 @@
 {
   "entity": {
+    "switch": {
+      "audio_diagnostics": {
+        "name": "Diagnostica audio"
+      }
+    },
     "climate": {
       "room_controller_v2": {
         "state_attributes": {
@@ -61,10 +66,14 @@
       }
     },
     "error": {
-      "invalid_credentials_encoding": "Nome utente e password devono essere compatibili con latin-1."
+      "invalid_credentials_encoding": "Nome utente e password devono essere compatibili con latin-1.",
+      "invalid_audioserver_host": "Inserisci un nome host o un indirizzo IP Audioserver senza porta, URL, percorso o credenziali."
     }
   },
   "options": {
+    "error": {
+      "invalid_audioserver_host": "Inserisci un nome host o un indirizzo IP Audioserver senza porta, URL, percorso o credenziali."
+    },
     "step": {
       "init": {
         "data": {
@@ -157,6 +166,26 @@
     "quick_shade": {
       "name": "Ombra rapida",
       "description": "Muove Loxone Jalousie alla posizione di ombra. La posizione è impostata da Loxone in base a più valori."
+    }
+  },
+  "exceptions": {
+    "audioserver_announcement_unavailable": {
+      "message": "Gli annunci Audio Server non sono disponibili o una richiesta precedente è ancora irrisolta. Non è stato inviato un nuovo annuncio."
+    },
+    "audioserver_announcement_failed": {
+      "message": "L’annuncio Audio Server non è terminato in modo affidabile. Potrebbe essere stato riprodotto. Non è stato inviato alcun tentativo automatico."
+    },
+    "audioserver_seek_unavailable": {
+      "message": "La ricerca non è disponibile per questa traccia o posizione."
+    },
+    "audioserver_seek_failed": {
+      "message": "La nuova posizione della traccia corrente non è stata confermata. Non è stato inviato alcun nuovo tentativo né avviata la riproduzione."
+    },
+    "audioserver_playback_failed": {
+      "message": "La riproduzione Audio Server non è stata confermata. Non è stato inviato alcun comando alternativo né un nuovo tentativo automatico."
+    },
+    "audioserver_playback_unavailable": {
+      "message": "La riproduzione Audio Server non è disponibile. Non è stato inviato alcun comando per avviare la sorgente predefinita della stanza."
     }
   }
 }

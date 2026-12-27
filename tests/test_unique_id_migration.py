@@ -7,7 +7,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.loxone.const import DOMAIN
 from custom_components.loxone.unique_id_migration import (
-    migrate_config_entry, move_ventilation_sensors, rename_yaml_sensor)
+    migrate_config_entry, move_audio_zone_volumes, move_ventilation_sensors, rename_yaml_sensor)
 
 UUID = "1a1cb29a-032c-c9c7-ffff403fb0c34b9e"
 DEVICE_KEY = "SERIAL_63746c3a-0001_7375623a-0002"
@@ -192,3 +192,28 @@ async def test_ventilation_move_skips_when_the_target_exists(hass, mock_connecti
 
     assert registry.async_get(old.entity_id) is not None
     assert registry.async_get(existing.entity_id) is not None
+
+
+ZONE = "a2000000-0000-0000-ffff000000000002"
+ZONE_STRUCTURE = {"controls": {ZONE: {"uuidAction": ZONE, "type": "AudioZoneV2", "name": "Kitchen"}}}
+
+
+def test_audio_zone_volume_sensors_become_numbers(hass):
+    entry = _entry(hass)
+    registry = er.async_get(hass)
+    old = registry.async_get_or_create("sensor", DOMAIN, f"{ZONE}-bell_volume", config_entry=entry,
+                                       suggested_object_id="kitchen_bell_volume")
+    registry.async_update_entity(old.entity_id, name="Doorbell", disabled_by=RegistryEntryDisabler.USER)
+    # The current volume stays a sensor; other controls are not touched.
+    current = registry.async_get_or_create("sensor", DOMAIN, f"{ZONE}-volume_level", config_entry=entry)
+    other = registry.async_get_or_create("sensor", DOMAIN, f"{UUID}-bell_volume", config_entry=entry)
+
+    move_audio_zone_volumes(hass, entry, ZONE_STRUCTURE)
+    move_audio_zone_volumes(hass, entry, ZONE_STRUCTURE)
+
+    assert registry.async_get(old.entity_id) is None
+    moved = registry.async_get("number.kitchen_bell_volume")
+    assert moved.unique_id == f"{ZONE}-bell_volume"
+    assert moved.name == "Doorbell" and moved.disabled_by == RegistryEntryDisabler.USER
+    assert registry.async_get(current.entity_id) is not None
+    assert registry.async_get(other.entity_id) is not None

@@ -754,10 +754,28 @@ async def async_setup_entry(hass, config_entry):
     # One-time rename of unique IDs that moved to the "-" separator. Runs
     # before the platforms add their entities so the registry keeps them.
     from .intercom.device import intercom_devices
-    from .unique_id_migration import migrate_config_entry, move_ventilation_sensors
+    from .unique_id_migration import migrate_config_entry, move_audio_zone_volumes, move_ventilation_sensors
 
     migrate_config_entry(hass, config_entry, [d.key for d in intercom_devices(coordinator, config_entry)])
     move_ventilation_sensors(hass, config_entry, coordinator.miniserver.lox_config.json)
+    move_audio_zone_volumes(hass, config_entry, coordinator.miniserver.lox_config.json)
+
+    # Audio diagnostics (opt-in, off by default; the switch "Audio diagnostics"):
+    # local evidence of Audioserver commands and feedback for this entry.
+    # The external pyloxone-api connection has no send hook, so commands
+    # are seen through the service calls, not on the socket.
+    from .audio_diagnostics import EntryAudioDiagnostics
+
+    coordinator.audio_diagnostics = EntryAudioDiagnostics(
+        hass, config_entry, coordinator.miniserver.lox_config.json)
+    await coordinator.audio_diagnostics.async_start()
+
+    # The Audioservers of the structure file (PyLoxone-Audio), before the
+    # platforms: the media players, the Loudness switches and the maximum
+    # volume numbers all use them. Nothing is contacted yet.
+    from .audio import setup_audioservers
+
+    setup_audioservers(coordinator, config_entry, coordinator.miniserver.lox_config.json)
 
     # Config-entry platforms only. The extra ``async_load_platform``
     # per platform (with the ConfigEntry passed as ``hass_config``) ran
@@ -769,8 +787,13 @@ async def async_setup_entry(hass, config_entry):
 
     # The members of the central objects (CentralJalousie, ...) as their
     # connected devices: their devices exist now.
-    from .central_members import link_central_members
+    # The zones of an audio group (AudioZoneV2 groupObjects) below its first zone.
+    from .central_members import link_audio_groups, link_central_members
 
+    # Groups first: a device has one parent, so the central (for example a
+    # CentralAudioZone of every zone) gets the first zone of each group and
+    # the zones of the group stay below that zone.
+    link_audio_groups(hass, config_entry, coordinator.miniserver.lox_config.json)
     link_central_members(hass, config_entry, coordinator.miniserver.lox_config.json)
 
     async def _reload_after_delay(delay: float) -> None:
@@ -918,6 +941,11 @@ async def async_setup_entry(hass, config_entry):
 
     async def message_callback(message):
         """Fire message on HomeAssistant Bus."""
+        try:
+            if coordinator.audio_diagnostics is not None and coordinator.audio_diagnostics.enabled:
+                coordinator.audio_diagnostics.miniserver_feedback(message)
+        except Exception:
+            pass  # Optional evidence cannot interrupt the existing feedback path.
         # Lazy %-args — this runs for every Miniserver event, so the dict
         # must not be stringified unless DEBUG is enabled. G004 already
         # bans the f-string variant; do not "simplify" it back.

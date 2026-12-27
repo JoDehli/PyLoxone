@@ -20,6 +20,27 @@ async def async_get_config_entry_diagnostics(
     miniserver = getattr(coordinator, "miniserver", None)
     if miniserver is None:
         return {"error": "Config entry is not loaded"}
-    return {
-        "LoxAPP3.json": miniserver.lox_config.json,
-    }
+    result: dict[str, Any] = {"LoxAPP3.json": miniserver.lox_config.json}
+    # Audio diagnostics (opt-in, see audio_diagnostics.py): only while the
+    # collector runs. Its own limits are listed with it.
+    diagnostics = getattr(coordinator, "audio_diagnostics", None)
+    if diagnostics is not None and not diagnostics.closed:
+        from importlib.metadata import PackageNotFoundError, version
+
+        from homeassistant.const import __version__ as ha_version
+
+        def _version(package: str) -> str | None:
+            try:
+                return version(package)
+            except PackageNotFoundError:
+                return None
+
+        result["audio"] = {
+            "evidence": await diagnostics.async_export(),
+            "environment": {"home_assistant": ha_version, "pyloxone_api": _version("pyloxone-api"),
+                            "pyloxone_audio": _version("PyLoxone-Audio")},
+            "evidence_limits": ["No commands from before opt-in", "Socket send is not device execution",
+                                "Numeric position replies are echoes, not physical movement",
+                                "No audio, titles or private announcement text"],
+        }
+    return result

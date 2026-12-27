@@ -2197,6 +2197,314 @@
   {
     "attributes": {
       "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Next",
+      "icon": "mdi:skip-next",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "Parlour Audio Zone",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_parlour_audio_zone_next",
+    "original_name": "Parlour Audio Zone Next",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:skip-next",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01b6-9726-ffff-f75722041756000182-next"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Next favourite",
+      "icon": "mdi:playlist-play",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "Parlour Audio Zone",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_parlour_audio_zone_next_favourite",
+    "original_name": "Parlour Audio Zone Next favourite",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:playlist-play",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01b6-9726-ffff-f75722041756000182-next_favorite"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Pause",
+      "icon": "mdi:pause",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "Parlour Audio Zone",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_parlour_audio_zone_pause",
+    "original_name": "Parlour Audio Zone Pause",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:pause",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01b6-9726-ffff-f75722041756000182-pause"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Play",
+      "icon": "mdi:play",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "Parlour Audio Zone",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_parlour_audio_zone_play",
+    "original_name": "Parlour Audio Zone Play",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:play",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01b6-9726-ffff-f75722041756000182-play"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Previous",
+      "icon": "mdi:skip-previous",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "Parlour Audio Zone",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_parlour_audio_zone_previous",
+    "original_name": "Parlour Audio Zone Previous",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:skip-previous",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01b6-9726-ffff-f75722041756000182-previous"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Volume down",
+      "icon": "mdi:volume-minus",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "Parlour Audio Zone",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_parlour_audio_zone_volume_down",
+    "original_name": "Parlour Audio Zone Volume down",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-minus",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01b6-9726-ffff-f75722041756000182-volume_down"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Volume up",
+      "icon": "mdi:volume-plus",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "Parlour Audio Zone",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_parlour_audio_zone_volume_up",
+    "original_name": "Parlour Audio Zone Volume up",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-plus",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01b6-9726-ffff-f75722041756000182-volume_up"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "device_type": "UpDownDigital",
       "friendly_name": "Stairwell Down",
       "icon": "mdi:arrow-down",
@@ -3487,10 +3795,12 @@
       "category": "Comfort",
       "device_class": "speaker",
       "friendly_name": "Parlour Audio Zone",
+      "media_content_type": "music",
       "platform": "loxone",
       "room": "Parlour",
-      "supported_features": 21557,
-      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+      "supported_features": 22197,
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182",
+      "volume_level": 0
     },
     "device": {
       "entry_type": "None",
@@ -3519,11 +3829,11 @@
       "has_entity_name": false,
       "original_device_class": "speaker",
       "original_icon": null,
-      "supported_features": 21557,
+      "supported_features": 22197,
       "translation_key": null,
       "unit_of_measurement": null
     },
-    "state": "off",
+    "state": "idle",
     "unique_id": "63746c3a-01b6-9726-ffff-f75722041756000182"
   },
   {
@@ -4022,6 +4332,61 @@
     },
     "state": "unknown",
     "unique_id": "63746c3a-01a3-9422-ffff-4696d6d65723000163-position"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Volume",
+      "icon": "mdi:volume-high",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "volume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "Parlour Audio Zone",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.parlour_parlour_audio_zone_volume",
+    "original_name": "Parlour Audio Zone Volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-high",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01b6-9726-ffff-f75722041756000182-volume"
   },
   {
     "attributes": {
@@ -6267,6 +6632,109 @@
   {
     "attributes": {
       "category": "Comfort",
+      "device_class": "enum",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Play state",
+      "icon": "mdi:play-pause",
+      "options": [
+        "stopped",
+        "paused",
+        "playing"
+      ],
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "playState",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "Parlour Audio Zone",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_parlour_audio_zone_play_state",
+    "original_name": "Parlour Audio Zone Play state",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "stopped",
+          "paused",
+          "playing"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:play-pause",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01b6-9726-ffff-f75722041756000182-play_state"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "Parlour Audio Zone Current volume",
+      "icon": "mdi:volume-high",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "volume",
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-01b6-9726-ffff-f75722041756000182"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "Parlour Audio Zone",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01b6-9726-ffff-f75722041756000182",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_parlour_audio_zone_current_volume",
+    "original_name": "Parlour Audio Zone Current volume",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-high",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01b6-9726-ffff-f75722041756000182-volume_level"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "device_type": "InfoOnlyText",
       "friendly_name": "Dev Status",
       "platform": "loxone",
@@ -7321,6 +7789,36 @@
     },
     "state": "unavailable",
     "unique_id": "7375623a-0167-9696-ffff-0496e7465726000103"
+  },
+  {
+    "attributes": {
+      "collection_status": "off",
+      "dropped_queue": 0,
+      "friendly_name": "Audio diagnostics",
+      "icon": "mdi:bug-outline",
+      "pending_preference": null,
+      "preference_restart_risk": false,
+      "retention_hours": 24,
+      "storage_failures": 0
+    },
+    "device": {},
+    "device_identifiers": [],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.audio_diagnostics",
+    "original_name": "Audio diagnostics",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:bug-outline",
+      "supported_features": 0,
+      "translation_key": "audio_diagnostics",
+      "unit_of_measurement": null
+    },
+    "state": "off",
+    "unique_id": "<entry_id>_audio_diagnostics"
   },
   {
     "attributes": {

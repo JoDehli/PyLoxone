@@ -39,6 +39,14 @@ LOXONE_DEFAULT_PORT = 8080
 ERROR_VALUE = -1
 DEFAULT_PORT = 8080
 DEFAULT_VERIFY_SSL = True
+# AudioZoneV2 on PyLoxone-Audio (media_player.py): the Audioservers of the
+# structure file, on by default; the address replaces theirs for every zone.
+CONF_AUDIOSERVER = "audioserver"
+DEFAULT_AUDIOSERVER = True
+CONF_AUDIOSERVER_HOST = "audioserver_host"
+CONF_AUDIOSERVER_PLAYBACK = "audioserver_playback"
+DEFAULT_AUDIOSERVER_PLAYBACK = True
+AUDIOSERVER_PORT = 7091
 DEFAULT_DELAY_SCENE = 3
 DEFAULT_IP = ""
 

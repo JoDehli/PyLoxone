@@ -1,5 +1,10 @@
 {
   "entity": {
+    "switch": {
+      "audio_diagnostics": {
+        "name": "Diagnostics audio"
+      }
+    },
     "climate": {
       "room_controller_v2": {
         "state_attributes": {
@@ -61,10 +66,14 @@
       }
     },
     "error": {
-      "invalid_credentials_encoding": "Le nom d'utilisateur et le mot de passe doivent être compatibles latin-1."
+      "invalid_credentials_encoding": "Le nom d'utilisateur et le mot de passe doivent être compatibles latin-1.",
+      "invalid_audioserver_host": "Saisissez un nom d'hôte ou une adresse IP Audioserver sans port, URL, chemin ou identifiants."
     }
   },
   "options": {
+    "error": {
+      "invalid_audioserver_host": "Saisissez un nom d'hôte ou une adresse IP Audioserver sans port, URL, chemin ou identifiants."
+    },
     "step": {
       "init": {
         "data": {
@@ -157,6 +166,26 @@
     "quick_shade": {
       "name": "Ombrage rapide",
       "description": "Déplacer la Jalousie Loxone vers la position d'ombrage. La position est définie par Loxone en fonction de plusieurs valeurs."
+    }
+  },
+  "exceptions": {
+    "audioserver_announcement_unavailable": {
+      "message": "Les annonces Audio Server sont indisponibles ou une demande précédente reste non résolue. Aucune nouvelle annonce n’a été envoyée."
+    },
+    "audioserver_announcement_failed": {
+      "message": "L’annonce Audio Server ne s’est pas terminée de façon fiable. Elle a pu être diffusée. Aucun nouvel essai automatique n’a été envoyé."
+    },
+    "audioserver_seek_unavailable": {
+      "message": "Le déplacement est indisponible pour cette piste ou cette position."
+    },
+    "audioserver_seek_failed": {
+      "message": "La nouvelle position de la piste actuelle n’a pas été confirmée. Aucun nouvel essai ni démarrage de lecture n’a été envoyé."
+    },
+    "audioserver_playback_failed": {
+      "message": "La lecture Audio Server n'a pas été confirmée. Aucune commande vers une autre source ni nouvelle tentative automatique n'a été envoyée."
+    },
+    "audioserver_playback_unavailable": {
+      "message": "La lecture Audio Server est indisponible. Aucune commande de démarrage de la source par défaut de la pièce n'a été envoyée."
     }
   }
 }
