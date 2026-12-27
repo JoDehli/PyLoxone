@@ -23,6 +23,13 @@ BASELINE = Path(__file__).resolve().parent / "snapshots" / "controls_baseline.js
 _VOLATILE_ATTRIBUTES = frozenset()
 
 
+def _attribute_value(key: str, value):
+    """``entity_picture`` of a media player carries a random token and cover hash."""
+    if key == "entity_picture" and isinstance(value, str) and value.startswith("/api/media_player_proxy/"):
+        return value.split("?", 1)[0] + "?<token>"
+    return value
+
+
 def _state_value(state) -> str | None:
     """The state, with timestamps replaced: they change on every run."""
     if state is None:
@@ -61,7 +68,7 @@ def _collect(hass) -> list[dict]:
         device = devices.async_get(entry.device_id) if entry.device_id else None
         state = hass.states.get(entry.entity_id)
         attributes = {
-            key: value
+            key: _attribute_value(key, value)
             for key, value in (state.attributes.items() if state else [])
             if key not in _VOLATILE_ATTRIBUTES
         }

@@ -79,10 +79,17 @@ The room controller must be in an automatic operating mode; in a manual mode or 
 
 ## Audioserver (PyLoxone-Audio)
 
-Every `AudioZoneV2` media player is built on [PyLoxone-Audio](https://github.com/davehocking/PyLoxone-Audio) (0.1.1, installed with the integration). Without the options below it works through the Miniserver only.
+Every `AudioZoneV2` is a full media player built on [PyLoxone-Audio](https://github.com/davehocking/PyLoxone-Audio) (0.1.1, installed with the integration). The integration finds the Audioservers in the structure file (`mediaServer`, also the Miniserver Compact and Loxone's wireless speakers) and connects each zone to its own one (`details.server`; a zone without a known server uses the only Audioserver, if there is just one). Nothing has to be entered. A zone shows the track title, artist, album, cover art, position, shuffle and repeat from the Audioserver; play and pause go to the Audioserver; and the zone has announcements of a media file or URL (`media_player.play_media` with `announce: true`), radio and catalogue browsing and search, the last sources as **Source**, seek, shuffle and repeat. Next/previous are hidden while a radio stream plays. It logs in with the Miniserver user's token. A request whose outcome is not confirmed is not retried and does not fall back to the Miniserver.
 
-- **"Audioserver host"** (optional; the bare host name or IP address, no port, URL or credentials; port 7091 is used): the zones also show the track title, artist, album, cover art, position, shuffle and repeat from the Audioserver, and next/previous are hidden while a radio stream plays.
-- **"Use Audio Server player play/pause"** (experimental, off by default, needs the host): play and pause go to the Audioserver instead of the Miniserver, and the zones also get announcements of a media file or URL (`media_player.play_media` with `announce: true`), radio and catalogue browsing and search, the last sources as **Source**, seek, shuffle and repeat. It logs in with the Miniserver user's token. A request whose outcome is not confirmed is not retried and does not fall back to the Miniserver.
+The integration options can change this:
+
+- **"Audioserver: use it for the Audio zones"** (on by default): off, no Audioserver is contacted and the zones work through the Miniserver only.
+- **"Audioserver: play, browse, announcements and source"** (on by default): off, the zones only show what plays; play and pause go to the Miniserver.
+- **"Audioserver address"** (optional; a bare host name or IP address, no port, URL or credentials; port 7091 is used): used instead of the address in the structure file, for every zone. For an Audioserver the Miniserver lists with an address Home Assistant cannot reach, or one that is not in the structure file.
+
+An Audioserver listed on another port than 7091 is skipped (logged as a warning): PyLoxone-Audio always uses 7091.
+
+The Audioserver connection is not encrypted (`ws://`, port 7091 on the local network; the Audioserver has no TLS port), and its API is not published by Loxone. With playback the Miniserver token is sent to the Audioserver, encrypted with a key the Audioserver itself hands out: someone on your network who can intercept the traffic could pose as the Audioserver. Do not make port 7091 reachable from the internet; switch the options off if this is not acceptable.
 
 Favourites and texts to speak (`favorite`, `tts`) always go through the Miniserver.
 

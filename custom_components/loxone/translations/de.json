@@ -96,8 +96,9 @@
           "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
           "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
           "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden",
-          "audioserver_host": "Audioserver-Host (optional; Port 7091)",
-          "audioserver_playback": "Play/Pause des Audio Server Players verwenden (experimentell; standardmäßig deaktiviert)"
+          "audioserver_host": "Audioserver-Adresse (optional; ersetzt die aus der Strukturdatei, Port 7091)",
+          "audioserver_playback": "Audioserver: Wiedergabe, Durchsuchen, Durchsagen und Quelle über den Audioserver",
+          "audioserver": "Audioserver: für die Audiozonen nutzen (PyLoxone-Audio; aus der Strukturdatei)"
         },
         "data_description": {
           "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect."
@@ -141,8 +142,7 @@
       "otp_invalid": "Der Code ist falsch oder abgelaufen. Bitte den aktuellen Code aus der Authenticator-App eingeben.",
       "otp_blocked": "Zu viele falsche Codes: Der Benutzer ist vorübergehend gesperrt. Bitte warten und erneut versuchen.",
       "otp_failed": "Der Miniserver hat die Zwei-Schritt-Anmeldung abgelehnt. Es werden nur Codes aus einer Authenticator-App (TOTP) unterstützt; Zwei-Schritt-Einstellungen des Benutzers und die Uhrzeit des Miniservers prüfen.",
-      "invalid_audioserver_host": "Geben Sie einen einfachen Audioserver-Hostnamen oder eine IP-Adresse ohne Port, URL, Pfad oder Zugangsdaten ein.",
-      "audioserver_playback_requires_host": "Legen Sie den Audioserver-Host fest, bevor Play/Pause des Players aktiviert wird."
+      "invalid_audioserver_host": "Geben Sie einen einfachen Audioserver-Hostnamen oder eine IP-Adresse ohne Port, URL, Pfad oder Zugangsdaten ein."
     }
   },
   "options": {
@@ -160,8 +160,9 @@
           "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
           "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden",
           "sensor_device_class_keywords": "Sensoren: zusätzliche Schlüsselwörter für die Geräteklasse",
-          "audioserver_host": "Audioserver-Host (optional; Port 7091)",
-          "audioserver_playback": "Play/Pause des Audio Server Players verwenden (experimentell; standardmäßig deaktiviert)"
+          "audioserver_host": "Audioserver-Adresse (optional; ersetzt die aus der Strukturdatei, Port 7091)",
+          "audioserver_playback": "Audioserver: Wiedergabe, Durchsuchen, Durchsagen und Quelle über den Audioserver",
+          "audioserver": "Audioserver: für die Audiozonen nutzen (PyLoxone-Audio; aus der Strukturdatei)"
         },
         "description": "PyLoxone Einstellungen editieren:",
         "title": "PyLoxone Einstellungen",
@@ -173,8 +174,7 @@
     },
     "error": {
       "invalid_sensor_keywords": "Ungültige Sensor-Regel. Format: Schlüsselwort=Geräteklasse mit einer Home-Assistant-Sensor-Geräteklasse, z. B. feuchte=humidity.",
-      "invalid_audioserver_host": "Geben Sie einen einfachen Audioserver-Hostnamen oder eine IP-Adresse ohne Port, URL, Pfad oder Zugangsdaten ein.",
-      "audioserver_playback_requires_host": "Legen Sie den Audioserver-Host fest, bevor Play/Pause des Players aktiviert wird."
+      "invalid_audioserver_host": "Geben Sie einen einfachen Audioserver-Hostnamen oder eine IP-Adresse ohne Port, URL, Pfad oder Zugangsdaten ein."
     }
   },
   "selector": {

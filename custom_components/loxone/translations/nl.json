@@ -96,8 +96,9 @@
           "generate_scenes_delay": "Vertraging voor het aanmaken van scènes (indien ingeschakeld)",
           "irc_setpoint_mode": "Ruimteregelaar: temperatuur instellen als",
           "irc_override_hours": "Ruimteregelaar: duur van de handmatige override in uren",
-          "audioserver_host": "Audioserver-host (optioneel; poort 7091)",
-          "audioserver_playback": "Afspelen/pauzeren via Audio Server-speler gebruiken (experimenteel; standaard uit)"
+          "audioserver_host": "Audioserver-adres (optioneel; vervangt dat uit het structuurbestand, poort 7091)",
+          "audioserver_playback": "Audioserver: afspelen, bladeren, omroepen en bron via de Audioserver",
+          "audioserver": "Audioserver: gebruiken voor de audiozones (PyLoxone-Audio; uit het structuurbestand)"
         },
         "data_description": {
           "host": "Lokaal IP-adres of hostnaam van de Miniserver, `https://…` voor TLS, of `connect.loxonecloud.com/` gevolgd door het serienummer voor Loxone Remote Connect."
@@ -141,8 +142,7 @@
       "otp_invalid": "De code is onjuist of verlopen. Voer de huidige code uit de authenticator-app in.",
       "otp_blocked": "Te veel onjuiste codes: de gebruiker is tijdelijk geblokkeerd. Wacht even en probeer het opnieuw.",
       "otp_failed": "De Miniserver heeft de login in twee stappen geweigerd. Alleen codes uit een authenticator-app (TOTP) worden ondersteund; controleer de tweestapsinstellingen van de gebruiker en of de klok van de Miniserver goed staat.",
-      "invalid_audioserver_host": "Voer alleen een Audioserver-hostnaam of IP-adres in, zonder poort, URL, pad of inloggegevens.",
-      "audioserver_playback_requires_host": "Stel de Audioserver-host in voordat afspelen/pauzeren wordt ingeschakeld."
+      "invalid_audioserver_host": "Voer alleen een Audioserver-hostnaam of IP-adres in, zonder poort, URL, pad of inloggegevens."
     }
   },
   "options": {
@@ -160,8 +160,9 @@
           "irc_setpoint_mode": "Ruimteregelaar: temperatuur instellen als",
           "irc_override_hours": "Ruimteregelaar: duur van de handmatige override in uren",
           "sensor_device_class_keywords": "Sensoren: extra trefwoorden voor de apparaatklasse",
-          "audioserver_host": "Audioserver-host (optioneel; poort 7091)",
-          "audioserver_playback": "Afspelen/pauzeren via Audio Server-speler gebruiken (experimenteel; standaard uit)"
+          "audioserver_host": "Audioserver-adres (optioneel; vervangt dat uit het structuurbestand, poort 7091)",
+          "audioserver_playback": "Audioserver: afspelen, bladeren, omroepen en bron via de Audioserver",
+          "audioserver": "Audioserver: gebruiken voor de audiozones (PyLoxone-Audio; uit het structuurbestand)"
         },
         "description": "PyLoxone-instellingen bewerken:",
         "title": "PyLoxone-instellingen",
@@ -173,8 +174,7 @@
     },
     "error": {
       "invalid_sensor_keywords": "Ongeldige sensorregel. Gebruik trefwoord=apparaatklasse met een Home Assistant-sensorapparaatklasse, bijv. vocht=humidity.",
-      "invalid_audioserver_host": "Voer alleen een Audioserver-hostnaam of IP-adres in, zonder poort, URL, pad of inloggegevens.",
-      "audioserver_playback_requires_host": "Stel de Audioserver-host in voordat afspelen/pauzeren wordt ingeschakeld."
+      "invalid_audioserver_host": "Voer alleen een Audioserver-hostnaam of IP-adres in, zonder poort, URL, pad of inloggegevens."
     }
   },
   "selector": {

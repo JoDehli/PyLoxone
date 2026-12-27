@@ -1,6 +1,6 @@
 import asyncio
 import logging
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (CONF_HOST, CONF_PASSWORD, CONF_PORT,
@@ -185,11 +185,11 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         )
 
         self.api: LoxoneConnection | None = None
-        self.audio_commands = None
+        # PyLoxone-Audio per Audioserver: {mediaServer uuid: (metadata, commands or None)}.
+        self.audio_servers: dict[str, tuple[AudioMetadataCoordinator, Any]] = {}
         self.audio_diagnostics = None
         self.miniserver: MiniServer | None = None
         self.listeners = []
-        self.audio_metadata: AudioMetadataCoordinator | None = None
         # Control and subcontrol UUIDs from the structure file; filled
         # by ``async_config_entry_first_refresh``. See ``owns_uuid``.
         self._control_uuids: frozenset[str] = frozenset()
@@ -346,16 +346,7 @@ class LoxoneCoordinator(DataUpdateCoordinator):
                         )
             self.listeners = []
 
-        await _async_close_audio_commands(self)
-
-        # Optional metadata must not outlive the entry or prevent API cleanup.
-        if audio_metadata := getattr(self, "audio_metadata", None):
-            try:
-                await audio_metadata.async_stop()
-            except Exception as err:  # noqa: BLE001
-                _LOGGER.warning("Audioserver metadata cleanup failed (%s)", type(err).__name__)
-            finally:
-                self.audio_metadata = None
+        await _async_close_audio_servers(self)
         if diagnostics := getattr(self, "audio_diagnostics", None):
             await diagnostics.async_close()
             self.audio_diagnostics = None
@@ -381,13 +372,22 @@ class LoxoneCoordinator(DataUpdateCoordinator):
                 )
 
 
-async def _async_close_audio_commands(coordinator: LoxoneCoordinator) -> None:
-    """Close optional playback without preventing native API cleanup."""
-    # Opt-in command connections must close before their token owner.
-    if audio_commands := getattr(coordinator, "audio_commands", None):
+async def _async_close_audio_servers(coordinator: LoxoneCoordinator) -> None:
+    """Close PyLoxone-Audio without preventing native API cleanup.
+
+    Command connections close first: they use the Miniserver token.
+    """
+    unique = list({id(pair): pair for pair in (getattr(coordinator, "audio_servers", None) or {}).values()}.values())
+    coordinator.audio_servers = {}
+    for _metadata, audio_commands in unique:
+        if audio_commands is not None:
+            try:
+                await audio_commands.async_close()
+            except Exception as err:  # noqa: BLE001
+                _LOGGER.warning("Audioserver playback cleanup failed (%s)", type(err).__name__)
+    for audio_metadata, _commands in unique:
+        # Metadata must not outlive the entry or prevent API cleanup.
         try:
-            await audio_commands.async_close()
+            await audio_metadata.async_stop()
         except Exception as err:  # noqa: BLE001
-            _LOGGER.warning("Audioserver playback cleanup failed (%s)", type(err).__name__)
-        finally:
-            coordinator.audio_commands = None
+            _LOGGER.warning("Audioserver metadata cleanup failed (%s)", type(err).__name__)

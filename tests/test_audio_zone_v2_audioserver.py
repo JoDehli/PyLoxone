@@ -14,8 +14,14 @@ from pyloxone_audio.native import AudioServerCommands
 
 from custom_components.loxone.audio import AudioMetadataCoordinator
 from custom_components.loxone.config_flow import validate_loxone_setup
-from custom_components.loxone.const import CONF_AUDIOSERVER_HOST, CONF_AUDIOSERVER_PLAYBACK, DOMAIN
-from custom_components.loxone.media_player import LoxoneAudioZoneV2, _setup_audioserver, audio_zone_entity
+from custom_components.loxone.const import CONF_AUDIOSERVER, CONF_AUDIOSERVER_HOST, CONF_AUDIOSERVER_PLAYBACK, DOMAIN
+from custom_components.loxone.media_player import (
+    LoxoneAudioZoneV2,
+    _setup_audioservers,
+    audio_zone_entity,
+    audioserver_addresses,
+    zone_server,
+)
 
 ENTRY_ID = "entry-1"
 CONTROL = {
@@ -24,14 +30,31 @@ CONTROL = {
     "type": "AudioZoneV2",
     "room": "Kitchen",
     "cat": "",
-    "details": {"playerid": 3},
+    "details": {"playerid": 3, "server": "ms-1"},
     "states": {"playState": "s-playState", "volume": "s-volume"},
 }
 
 
+SERVER_1 = "ms-1"
+SERVER_2 = "ms-2"
+ZERO = "00000000-0000-0000-0000000000000000"
+
+
+def _structure(*servers):
+    """mediaServer entries: (uuid, host[, extra])."""
+    media = {}
+    for uuid, host, *extra in servers:
+        media[uuid] = {"type": 2, "host": host, "name": uuid, **(extra[0] if extra else {})}
+    return {"mediaServer": media, "controls": {}}
+
+
+ONE = _structure((SERVER_1, "192.168.1.20:7091"))
+TWO = _structure((SERVER_1, "192.168.1.20:7091"), (SERVER_2, "speaker.local:7091"))
+
+
 def _coordinator():
     api = SimpleNamespace(username="ha", get_token_dict=lambda: {"token": "t"})
-    return SimpleNamespace(api=api, audio_diagnostics=None, audio_metadata=None, audio_commands=None)
+    return SimpleNamespace(api=api, audio_diagnostics=None, audio_servers={})
 
 
 def _entry(**options):
@@ -47,31 +70,52 @@ def _hass(coordinator):
     return hass, sent
 
 
-def test_no_host_sets_up_nothing():
-    coordinator = _coordinator()
-    assert _setup_audioserver(coordinator, _entry()) is None
-    assert coordinator.audio_metadata is None
-    assert coordinator.audio_commands is None
-
-
-def test_host_sets_up_metadata_and_playback_only_when_opted_in():
-    coordinator = _coordinator()
-    metadata = _setup_audioserver(coordinator, _entry(**{CONF_AUDIOSERVER_HOST: "192.168.1.20"}))
-    assert isinstance(metadata, AudioMetadataCoordinator)
-    assert coordinator.audio_metadata is metadata
-    assert coordinator.audio_commands is None
-
-    coordinator = _coordinator()
-    _setup_audioserver(
-        coordinator, _entry(**{CONF_AUDIOSERVER_HOST: "192.168.1.20", CONF_AUDIOSERVER_PLAYBACK: True})
+def test_addresses_come_from_the_structure_file():
+    structure = _structure(
+        (SERVER_1, "192.168.1.20:7091"),
+        (SERVER_2, "speaker.local:7091", {"localIP": "10.0.0.5"}),  # localIP wins
+        ("other-port", "192.168.1.30:8080"),  # PyLoxone-Audio only knows 7091
+        ("no-host", ""),
+        ("not-audio", "192.168.1.40:7091", {"type": 1}),
     )
-    assert isinstance(coordinator.audio_commands, AudioServerCommands)
+    assert audioserver_addresses(structure) == {SERVER_1: "192.168.1.20", SERVER_2: "10.0.0.5"}
+    assert audioserver_addresses({}) == {}
 
 
-def test_invalid_host_keeps_the_miniserver_controls():
+def test_a_zone_uses_its_server_else_the_only_one():
+    addresses = audioserver_addresses(TWO)
+    assert zone_server({"details": {"server": SERVER_2}}, addresses) == SERVER_2
+    assert zone_server({"details": {"server": ZERO}}, addresses) is None
+    assert zone_server({"details": {"server": ZERO}}, audioserver_addresses(ONE)) == SERVER_1
+
+
+def test_on_by_default_with_playback():
     coordinator = _coordinator()
-    assert _setup_audioserver(coordinator, _entry(**{CONF_AUDIOSERVER_HOST: "http://as:7091/x"})) is None
-    assert coordinator.audio_metadata is None
+    servers = _setup_audioservers(coordinator, _entry(), TWO)
+    assert set(servers) == {SERVER_1, SERVER_2}
+    for metadata, commands in servers.values():
+        assert isinstance(metadata, AudioMetadataCoordinator)
+        assert isinstance(commands, AudioServerCommands)
+    assert coordinator.audio_servers is servers
+
+
+def test_options_switch_it_off():
+    coordinator = _coordinator()
+    assert _setup_audioservers(coordinator, _entry(**{CONF_AUDIOSERVER: False}), TWO) == {}
+    assert coordinator.audio_servers == {}
+    servers = _setup_audioservers(_coordinator(), _entry(**{CONF_AUDIOSERVER_PLAYBACK: False}), ONE)
+    assert servers[SERVER_1][1] is None
+
+
+def test_the_address_option_replaces_the_structure_file():
+    servers = _setup_audioservers(_coordinator(), _entry(**{CONF_AUDIOSERVER_HOST: "as.local"}), TWO)
+    # One connection for every zone, also without servers in the structure file.
+    assert servers[SERVER_1] is servers[SERVER_2]
+    assert set(_setup_audioservers(_coordinator(), _entry(**{CONF_AUDIOSERVER_HOST: "as.local"}), {})) == {""}
+
+
+def test_no_audioserver_in_the_structure_sets_up_nothing():
+    assert _setup_audioservers(_coordinator(), _entry(), {"controls": {}}) == {}
 
 
 def test_every_zone_is_the_pyloxone_audio_player():
@@ -82,11 +126,14 @@ def test_every_zone_is_the_pyloxone_audio_player():
     assert plain._audio_metadata is None
     assert plain._audio_player_id == 3
 
-    _setup_audioserver(coordinator, _entry(**{CONF_AUDIOSERVER_HOST: "as.local", CONF_AUDIOSERVER_PLAYBACK: True}))
+    _setup_audioservers(coordinator, _entry(), TWO)
     zone = audio_zone_entity(hass, _entry(), {**CONTROL, "hass": hass})
-    assert zone._audio_metadata is coordinator.audio_metadata
-    assert zone._audio_commands is coordinator.audio_commands
+    assert zone._audio_metadata is coordinator.audio_servers[SERVER_1][0]
+    assert zone._audio_commands is coordinator.audio_servers[SERVER_1][1]
     assert zone._audio_commands_enabled is True
+    # A zone whose server is not known with two servers: Miniserver only.
+    other = audio_zone_entity(hass, _entry(), {**CONTROL, "details": {"playerid": 4, "server": ZERO}, "hass": hass})
+    assert other._audio_metadata is None
 
 
 def test_without_audioserver_the_features_are_the_miniserver_ones():
@@ -122,7 +169,7 @@ async def test_a_media_announcement_needs_the_audioserver():
     ("options", "error"),
     [
         ({CONF_AUDIOSERVER_HOST: "as:7091"}, "invalid_audioserver_host"),
-        ({CONF_AUDIOSERVER_PLAYBACK: True}, "audioserver_playback_requires_host"),
+        ({CONF_AUDIOSERVER_HOST: "http://as/"}, "invalid_audioserver_host"),
     ],
 )
 async def test_options_are_validated(options, error):
