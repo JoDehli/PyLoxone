@@ -36,7 +36,14 @@ TEMPERATURE_SETTINGS = {
     # Not in the structure file, but accepted by the Miniserver.
     "frost_protection": "setecoplusmintemperature",
     "heat_protection": "setecoplusmaxtemperature",
+    # Structure file only (12.1 / 15.1), not checked on a Miniserver: the
+    # temperature at which shading starts, and the allowed deviation from
+    # the comfort temperature before the mode changes (0.5 to 3.0).
+    "shading_cooling": "setshadingtemperaturecool",
+    "shading_heating": "setshadingtemperatureheat",
+    "comfort_tolerance": "setComfortTolerance",
 }
+COMFORT_TOLERANCE = (0.5, 3.0)
 # The Miniserver does not accept (and Loxone disables) a smaller eco offset.
 MIN_ECO_OFFSET = 0.5
 MAX_STEP = 5.0
@@ -86,6 +93,7 @@ ACTIONS: dict[str, tuple[dict, str]] = {
         "set_operating_mode",
     ),
     "return_to_schedule": ({}, "return_to_schedule"),
+    "activate_presence_schedule": ({}, "activate_presence_schedule"),
     "step_temperature": (
         {
             vol.Required("step"): vol.All(
@@ -193,6 +201,11 @@ class RoomControllerActionsMixin:
         self._send_command(f"setOperatingMode/{OPERATING_MODES[mode]}")
         self.schedule_update_ha_state()
 
+    def activate_presence_schedule(self) -> None:
+        """``activatePresenceSchedule`` (12.0; NOT checked on a Miniserver)."""
+        self._send_command("activatePresenceSchedule")
+        self.schedule_update_ha_state()
+
     def return_to_schedule(self) -> None:
         """Back to the schedule: ends the override, or leaves the manual mode."""
         if self._operating_number() >= MANUAL_FROM:
@@ -217,6 +230,9 @@ class RoomControllerActionsMixin:
             raise ServiceValidationError(
                 f"The eco offset must be at least {MIN_ECO_OFFSET}"
             )
+        low, high = COMFORT_TOLERANCE
+        if setting == "comfort_tolerance" and not low <= value <= high:
+            raise ServiceValidationError(f"The comfort tolerance must be from {low} to {high}")
         self._send_command(f"{TEMPERATURE_SETTINGS[setting]}/{value:.6f}")
         self.schedule_update_ha_state()
 

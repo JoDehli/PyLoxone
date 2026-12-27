@@ -6,7 +6,7 @@ from homeassistant.const import STATE_UNKNOWN
 
 from ..const import SENDDOMAIN
 from ..controls.base import ControlEntity
-from ..helpers import get_or_create_device
+from ..helpers import get_or_create_device, light_circuit_device
 
 
 class LoxoneLightSwitch(ControlEntity, LightEntity):
@@ -34,9 +34,7 @@ class LoxoneLightSwitch(ControlEntity, LightEntity):
         if self._light_controller_id:
             self.type = "LightControllerV2"
             self._attr_entity_registry_enabled_default = control.get("enabled_default", True)
-            self._attr_device_info = get_or_create_device(
-                self._light_controller_id, self.name, self.type, self.room
-            )
+            self._attr_device_info = light_circuit_device(control, self.name, self.room)
         else:
             self.type = "Light"
             self._attr_device_info = get_or_create_device(

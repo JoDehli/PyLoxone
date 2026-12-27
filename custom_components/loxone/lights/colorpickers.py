@@ -10,7 +10,7 @@ from homeassistant.const import STATE_UNKNOWN
 
 from ..const import SENDDOMAIN
 from ..controls.base import ControlEntity
-from ..helpers import (get_or_create_device, hass_to_lox, lox_to_hass,
+from ..helpers import (get_or_create_device, light_circuit_device, hass_to_lox, lox_to_hass,
                        parse_lox_color)
 
 _LOGGER = logging.getLogger(__name__)
@@ -72,13 +72,11 @@ class TunableWhiteLight(ControlEntity, LightEntity):
         if self._light_controller_id:
             self.type = "LightControllerV2"
             self._attr_entity_registry_enabled_default = control.get("enabled_default", True)
-            self._attr_device_info = get_or_create_device(
-                self._light_controller_id, self.name, self.type, self.room
-            )
+            self._attr_device_info = light_circuit_device(control, self.name, self.room)
         else:
             self.type = "ColorPickerV2"
             self._attr_device_info = get_or_create_device(
-                self._light_controller_id, self.name, self.type, self.room
+                self.unique_id, self.name, self.type, self.room
             )
 
     @property
@@ -198,13 +196,11 @@ class RGBColorPicker(ControlEntity, LightEntity):
         if self._light_controller_id:
             self.type = "LightControllerV2"
             self._attr_entity_registry_enabled_default = control.get("enabled_default", True)
-            self._attr_device_info = get_or_create_device(
-                self._light_controller_id, self.name, self.type, self.room
-            )
+            self._attr_device_info = light_circuit_device(control, self.name, self.room)
         else:
             self.type = "ColorPickerV2"
             self._attr_device_info = get_or_create_device(
-                self._light_controller_id, self.name, self.type, self.room
+                self.unique_id, self.name, self.type, self.room
             )
 
     @property
@@ -342,9 +338,7 @@ class LumiTech(RGBColorPicker):
         if self._light_controller_id:
             self.type = "LightControllerV2"
             self._attr_entity_registry_enabled_default = control.get("enabled_default", True)
-            self._attr_device_info = get_or_create_device(
-                self._light_controller_id, self.name, self.type, self.room
-            )
+            self._attr_device_info = light_circuit_device(control, self.name, self.room)
         else:
             self.type = "LumiTech"
             self._attr_device_info = get_or_create_device(

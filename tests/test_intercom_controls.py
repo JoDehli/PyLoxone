@@ -25,7 +25,8 @@ from custom_components.loxone import connection_state_signal
 from custom_components.loxone.const import DOMAIN
 from custom_components.loxone.intercom import entities as controls
 
-STATE_NAMES = ("bell", "muted", "deviceState", "version", "address", "answers", "jLocked")
+STATE_NAMES = ("bell", "muted", "deviceState", "version", "address", "answers", "jLocked", "videoSettingsIntern",
+               "videoSettingsExtern", "bellPreviewMode")
 
 
 def intercom_controls() -> dict:
@@ -36,7 +37,9 @@ def intercom_controls() -> dict:
         "uuidAction": "front-control",
         "room": "hall",
         "cat": "entrance",
-        "details": {"deviceType": 1, "deviceUuid": "front-hardware", "serialNo": "TEST-INTERCOM"},
+        "details": {"deviceType": 1, "deviceUuid": "front-hardware", "serialNo": "TEST-INTERCOM",
+                    "optionsFramerate": [{"id": 5, "name": "5 fps"}, {"id": 15, "name": "15 fps"}],
+                    "optionsResolution": [{"id": 480, "name": "480p"}, {"id": 720, "name": "720p"}]},
         "states": {name: "front-" + name for name in STATE_NAMES},
         "subControls": {
             "release": {"type": "Pushbutton", "name": "Door release", "uuidAction": "release-control"},
@@ -119,7 +122,7 @@ async def test_discovery_groups_entities_on_one_device(hass, intercom):
     registered = [registry.async_get(entity_id(hass, entry, suffix)) for suffix in suffixes]
     assert len({e.device_id for e in registered}) == 1
     device = dr.async_get(hass).async_get(registered[0].device_id)
-    assert device.model == "Intercom Gen 2"
+    assert device.model == "IntercomV2"
     assert device.serial_number == "TEST-INTERCOM"
     assert device.sw_version == "17.00.06.01"
     # Grouped below the Miniserver device.
@@ -134,6 +137,32 @@ async def test_discovery_groups_entities_on_one_device(hass, intercom):
     assert not any(e.domain == "camera" for e in registry.entities.values())
     # Discovery does not change the structure file.
     assert coordinator.miniserver.lox_config.json["controls"] == intercom_controls()
+
+
+async def test_replies_video_settings_preview_and_bell_images(hass, intercom, mock_connection):
+    entry, coordinator = intercom
+    await initial_states(hass, coordinator)
+    # Frame rate in bytes 0-1, resolution in bytes 2-3.
+    await push(hass, coordinator, videoSettingsIntern=float(15 | (720 << 16)), bellPreviewMode=0.0)
+    replies = entity_id(hass, entry, "replies")
+    assert hass.states.get(replies).state == "Please wait | Leave the parcel"
+    assert hass.states.get(entity_id(hass, entry, "internal-framerate")).state == "15 fps"
+    assert hass.states.get(entity_id(hass, entry, "internal-resolution")).state == "720p"
+    assert hass.states.get(entity_id(hass, entry, "bell-preview")).state == STATE_OFF
+    await hass.services.async_call("text", "set_value", {"entity_id": replies, "value": "Wait | | Back soon"},
+                                   blocking=True)
+    await hass.services.async_call("select", "select_option", {
+        "entity_id": entity_id(hass, entry, "external-resolution"), "option": "480p"}, blocking=True)
+    await hass.services.async_call("switch", "turn_on", {"entity_id": entity_id(hass, entry, "bell-preview")},
+                                   blocking=True)
+    await hass.services.async_call("number", "set_value", {"entity_id": entity_id(hass, entry, "bell-images"),
+                                                           "value": 3}, blocking=True)
+    assert sent(mock_connection) == [("front-control", "setAnswers/Wait/Back soon"),
+                                     ("front-control", "setresolution/0/480"),
+                                     ("front-control", "setbellpreview/1"),
+                                     ("front-control", "setnumberbellimages/3")]
+    with pytest.raises(HomeAssistantError):
+        await hass.services.async_call("text", "set_value", {"entity_id": replies, "value": "a/b"}, blocking=True)
 
 
 async def test_reconnect_follows_changed_state_uuids(hass, intercom):
@@ -347,7 +376,8 @@ async def test_secured_intercom_has_feedback_but_no_actors(hass, loxapp3, mock_c
     assert not any(
         entity.domain in {"switch", "button"}
         for entity in er.async_get(hass).entities.values()
-        if entity.config_entry_id == mock_entry.entry_id
+        # The entry's own switch "Audio diagnostics" is no Intercom actor.
+        if entity.config_entry_id == mock_entry.entry_id and not entity.unique_id.endswith("_audio_diagnostics")
     )
     assert mock_connection.sent == []
 
@@ -396,3 +426,43 @@ async def test_two_intercoms_get_their_voice_replies_once(hass, loxapp3, mock_co
     assert len(replies) == 3, replies
     assert len({unique_id for unique_id in replies}) == 3
     assert "does not generate unique IDs" not in caplog.text
+
+
+async def test_details_and_states_as_diagnostics(hass, intercom):
+    entry, coordinator = intercom
+    await initial_states(hass, coordinator)
+    registry = er.async_get(hass)
+    diagnostics = ("device_type", "serial_number", "device_uuid", "address", "locked", "internal-video",
+                   "external-video")
+    for suffix in diagnostics:
+        assert registry.async_get(entity_id(hass, entry, suffix)).entity_category == "diagnostic", suffix
+    assert hass.states.get(entity_id(hass, entry, "device_type")).state == "intercom"
+    assert hass.states.get(entity_id(hass, entry, "serial_number")).state == "TEST-INTERCOM"
+    assert hass.states.get(entity_id(hass, entry, "address")).state == "192.0.2.10"
+    # The fixture has no deviceName; the device UUID and the video texts are disabled by default.
+    assert not any(e.unique_id.endswith("-device_name") for e in registry.entities.values())
+    for suffix in ("device_uuid", "internal-video", "external-video"):
+        assert registry.async_get(entity_id(hass, entry, suffix)).disabled_by == er.RegistryEntryDisabler.INTEGRATION
+    locked = entity_id(hass, entry, "locked")
+    assert hass.states.get(locked).state == STATE_OFF
+    await push(hass, coordinator, jLocked=json.dumps({"locked": 2, "reason": "Holiday mode"}))
+    assert hass.states.get(locked).state == STATE_ON
+    assert hass.states.get(locked).attributes["locked_by"] == "logic"
+    assert hass.states.get(locked).attributes["reason"] == "Holiday mode"
+    await push(hass, coordinator, jLocked="")
+    assert hass.states.get(locked).state == STATE_OFF
+    assert hass.states.get(locked).attributes["locked_by"] is None
+
+
+def test_video_settings_text():
+    device = Mock(states={"videoSettingsIntern": "v-in"}, details=intercom_controls()["front"]["details"],
+                  key="k", action_uuid="a", room="", category="")
+    sensor = controls.IntercomVideoSettings(device, True)
+    assert sensor.native_value is None
+    sensor._values["v-in"] = float(15 | (720 << 16))
+    assert sensor.native_value == "15 fps, 720p"
+    assert sensor.extra_state_attributes["framerate"] == 15
+    assert sensor.extra_state_attributes["resolution"] == 720
+    # An id that is not in the options is shown as the number.
+    sensor._values["v-in"] = float(25 | (1080 << 16))
+    assert sensor.native_value == "25, 1080"

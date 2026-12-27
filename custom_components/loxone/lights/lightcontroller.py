@@ -224,10 +224,8 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
             self.unique_id, self.name, self.type, self.room
         )
 
-    @property
-    def device_class(self):
-        """Return the class of this device, from component DEVICE_CLASSES."""
-        return self.type
+    # No device class: lights have none in Home Assistant (the Loxone type
+    # was passed as one); it stays in the ``device_type`` attribute.
 
     @property
     def mood_list_uuid(self):

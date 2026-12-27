@@ -18,6 +18,7 @@ from homeassistant.const import Platform
 from ..helpers import add_room_and_cat_to_value_values, get_all
 # One module per line, sorted, so parallel changes touch different lines.
 from . import (
+    ac_control,
     alarm_media,
     basic,
     central,
@@ -25,12 +26,16 @@ from . import (
     dimmers,
     fans,
     hvac,
+    info,
     intercom_v2,
     intercoms,
+    jalousie,
     lights,
     load_manager,
     meters,
+    presence_detector,
     radio,
+    smoke_alarm,
     wallbox2,
     window_monitor,
 )
@@ -49,6 +54,7 @@ _LOGGER = logging.getLogger(__name__)
 
 # Control modules, listed explicitly. Add a module here when it is implemented.
 MODULES: tuple[ModuleType, ...] = (
+    ac_control,
     alarm_media,
     basic,
     central,
@@ -56,12 +62,16 @@ MODULES: tuple[ModuleType, ...] = (
     dimmers,
     fans,
     hvac,
+    info,
     intercom_v2,
     intercoms,
+    jalousie,
     lights,
     load_manager,
     meters,
+    presence_detector,
     radio,
+    smoke_alarm,
     wallbox2,
     window_monitor,
 )

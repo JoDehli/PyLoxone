@@ -147,14 +147,19 @@
           "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
           "generate_scenes_delay": "Delay for the scene generation if enabled",
           "irc_setpoint_mode": "Room controller: set temperature as",
-          "irc_override_hours": "Room controller: manual override length in hours"
+          "irc_override_hours": "Room controller: manual override length in hours",
+          "sensor_device_class_keywords": "Sensors: extra device class keywords"
         },
         "description": "PyLoxone edit settings:",
         "title": "PyLoxone settings",
         "data_description": {
-          "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect."
+          "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect.",
+          "sensor_device_class_keywords": "One rule per line or comma separated: keyword=device_class, e.g. `feuchte=humidity` or `druck=pressure`. A sensor whose name or category contains the keyword gets that device class if its unit fits."
         }
       }
+    },
+    "error": {
+      "invalid_sensor_keywords": "Invalid sensor keyword rule. Use keyword=device_class with a Home Assistant sensor device class, e.g. feuchte=humidity."
     }
   },
   "selector": {
@@ -178,7 +183,10 @@
         "eco_heating_offset": "Eco heating offset",
         "eco_cooling_offset": "Eco cooling offset",
         "frost_protection": "Frost protection",
-        "heat_protection": "Heat protection"
+        "heat_protection": "Heat protection",
+        "shading_cooling": "Shading temperature cooling",
+        "shading_heating": "Shading temperature heating",
+        "comfort_tolerance": "Comfort tolerance"
       }
     },
     "irc_operating_mode": {
@@ -478,6 +486,10 @@
         "position": {
           "name": "Position",
           "description": "New position, counted from 0."
+        },
+        "list": {
+          "name": "List",
+          "description": "moods: the mood list; favorite / additional: within the favourite or additional moods (not yet checked on a Miniserver)."
         }
       }
     },
@@ -672,6 +684,142 @@
         "mode": {
           "name": "Mode",
           "description": "Operating mode."
+        }
+      }
+    },
+    "set_position_and_tilt": {
+      "name": "Set position and slats",
+      "description": "Moves a Loxone blind to a position and turns its slats in one command (manualPosBlind).",
+      "fields": {
+        "position": {
+          "name": "Position",
+          "description": "Position, 0 closed to 100 open."
+        },
+        "tilt_position": {
+          "name": "Slat position",
+          "description": "Slats, 0 closed to 100 open (horizontal)."
+        }
+      }
+    },
+    "set_mood_id": {
+      "name": "Change mood id",
+      "description": "Gives a mood another id; if the new id is taken, the two moods swap ids. Ids below 8 are linked to the T5 inputs. Not yet checked on a Miniserver.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        },
+        "new_id": {
+          "name": "New id",
+          "description": "The new id of the mood."
+        }
+      }
+    },
+    "set_mood_short_name": {
+      "name": "Set mood short name",
+      "description": "Sets the short name of a mood. Not yet checked on a Miniserver.",
+      "fields": {
+        "mood_id": {
+          "name": "Mood",
+          "description": "Id of the mood (see the attribute \"moods\")."
+        },
+        "name": {
+          "name": "Short name",
+          "description": "New short name."
+        }
+      }
+    },
+    "activate_presence_schedule": {
+      "name": "Activate presence schedule",
+      "description": "Switches an Intelligent Room Controller V2 to its presence-based schedule (activatePresenceSchedule). Not yet checked on a Miniserver."
+    },
+    "ac_start_pause": {
+      "name": "Start AC pause",
+      "description": "Pauses a Loxone AC control for a time (startpause).",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "Seconds."
+        }
+      }
+    },
+    "ac_set_override": {
+      "name": "Override AC control",
+      "description": "Runs a Loxone AC control with other settings for a time (setoverride). 0 keeps a value.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "Seconds."
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "Id of the operating mode, 0 keeps it."
+        },
+        "fan_speed": {
+          "name": "Fan speed",
+          "description": "Id of the fan speed, 0 keeps it."
+        },
+        "airflow": {
+          "name": "Airflow",
+          "description": "Id of the airflow, 0 keeps it."
+        },
+        "temperature": {
+          "name": "Target temperature",
+          "description": "0 keeps it."
+        }
+      }
+    },
+    "ac_rename": {
+      "name": "Rename AC setting",
+      "description": "Renames an operating mode, fan speed or airflow of a Loxone AC control.",
+      "fields": {
+        "kind": {
+          "name": "Kind",
+          "description": "mode, fan_speed or airflow."
+        },
+        "id": {
+          "name": "Id",
+          "description": "Id of the mode, fan speed or airflow."
+        },
+        "name": {
+          "name": "Name",
+          "description": "New name."
+        }
+      }
+    },
+    "set_favorite_sequence": {
+      "name": "Set favourite colour sequence",
+      "description": "Stores a favourite colour sequence of a colour circuit or the master colour. Not yet checked on a Miniserver.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Key of a colour circuit, for example AI14, or masterColor for the master colour."
+        },
+        "slot": {
+          "name": "Slot",
+          "description": "Index of the favourite sequence."
+        },
+        "interval": {
+          "name": "Interval",
+          "description": "Seconds until the next colour (1-3600)."
+        },
+        "colors": {
+          "name": "Colours",
+          "description": "At most six colours like hsv(313,86,100) or temp(82,4586)."
+        }
+      }
+    },
+    "set_daylight_type": {
+      "name": "Set daylight type",
+      "description": "Direct or indirect daylight for a colour circuit. Not yet checked on a Miniserver.",
+      "fields": {
+        "circuit": {
+          "name": "Circuit",
+          "description": "Key of a colour circuit, for example AI14, or masterColor for the master colour."
+        },
+        "type": {
+          "name": "Type",
+          "description": "direct or indirect."
         }
       }
     }

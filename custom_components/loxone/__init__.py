@@ -38,7 +38,8 @@ from .const import (ATTR_AREA_CREATE, ATTR_CODE, ATTR_DEVICE,
                     DEFAULT_DELAY_SCENE, DEFAULT_IRC_OVERRIDE_HOURS,
                     DEFAULT_IRC_SETPOINT_MODE, DEFAULT_PORT, DEFAULT_VERIFY_SSL,
                     DOMAIN, EVENT, LOXONE_PLATFORMS,
-                    SECUREDSENDDOMAIN, SENDDOMAIN, SERVICE_REFRESH_TOKEN, cfmt)
+                    SECUREDSENDDOMAIN, SENDDOMAIN, SERVICE_REFRESH_TOKEN, cfmt,
+                    normalize_lox_format)
 from .coordinator import (LoxoneCoordinator, clear_stored_token,
                           is_user_blocked, is_user_disabled,
                           user_block_retry_delay)
@@ -941,9 +942,9 @@ async def async_setup_entry(hass, config_entry):
                         attr = s_dict["attributes"]
                         if "platform" in attr and attr["platform"] == DOMAIN:
                             device_type = attr.get("device_type", "")
-                            if device_type in ["analog_sensor", "Meter"]:
+                            if device_type in ANALOG_SENSOR_DEVICE_TYPES:
                                 sensors_analog.append(s_dict["entity_id"])
-                            elif device_type == "digital_sensor":
+                            elif device_type in DIGITAL_SENSOR_DEVICE_TYPES:
                                 sensors_digital.append(s_dict["entity_id"])
                             elif device_type in ["Jalousie", "Gate", "Window"]:
                                 covers.append(s_dict["entity_id"])
@@ -1207,6 +1208,15 @@ async def async_remove_config_entry_device(
     return True
 
 
+# ``device_type`` attributes of the sensors that go into the "Loxone Analog
+# Sensors" and "Loxone Digital Sensors" groups (Gen 1 Miniservers). The
+# analog sensors (InfoOnlyAnalog, Meter values) report "Sensor analog_sensor",
+# the binary sensors their kind; the old "analog_sensor" / "digital_sensor"
+# matched none of them, so both groups stayed empty.
+ANALOG_SENSOR_DEVICE_TYPES = frozenset({"Sensor analog_sensor", "analog_sensor", "Meter"})
+DIGITAL_SENSOR_DEVICE_TYPES = frozenset({"digital", "presence", "smoke", "digital_sensor"})
+
+
 class LoxoneEntity(Entity):
     """
     @DynamicAttrs
@@ -1339,6 +1349,7 @@ class LoxoneEntity(Entity):
 
     @staticmethod
     def _clean_unit(lox_format):
+        lox_format = normalize_lox_format(lox_format)
         search = re.search(cfmt, lox_format, flags=re.X)
         if search:
             unit = lox_format.replace(search.group(0).strip(), "").strip()
@@ -1350,6 +1361,7 @@ class LoxoneEntity(Entity):
 
     @staticmethod
     def _get_format(lox_format):
+        lox_format = normalize_lox_format(lox_format)
         search = re.search(cfmt, lox_format, flags=re.X)
         if search:
             return search.group(0).strip()

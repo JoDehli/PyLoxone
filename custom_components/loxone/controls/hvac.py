@@ -45,7 +45,7 @@ def _irc_v2_sensors(control: dict, ctx: SetupContext) -> list:
     irc = control
     states = irc.get("states", {})
     device_info = get_or_create_device(
-        irc["uuidAction"], irc["name"], "RoomControllerV2", irc.get("room", "")
+        irc["uuidAction"], irc["name"], irc.get("type") or "IRoomControllerV2", irc.get("room", "")
     )
     entities = []
 
@@ -110,7 +110,8 @@ CONTROLS = (
     ControlDef(types=("IRoomControllerV2",), platform=Platform.SENSOR, factory=_irc_v2_sensors),
     ControlDef(types=("IRoomControllerV2",), platform=Platform.SWITCH, factory=_irc_v2_override),
     ControlDef(types=("IRoomController",), platform=Platform.CLIMATE, factory=_irc_v1),
-    ControlDef(types=("AcControl",), platform=Platform.CLIMATE, factory=_ac_control),
+    # The documentation writes ACControl; Miniservers may send AcControl.
+    ControlDef(types=("AcControl", "ACControl"), platform=Platform.CLIMATE, factory=_ac_control),
     ControlDef(
         types=("ClimateController", "ClimateControllerUS"),
         platform=Platform.SENSOR,
