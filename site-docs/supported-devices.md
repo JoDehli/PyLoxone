@@ -81,7 +81,7 @@ If your control is missing or only partly supported, please open a [feature requ
 |---|---|---|---|
 | `Alarm` | `alarm_control_panel`, `sensor`, `switch` | ✅ Supported | Arm night works like arm home, arm vacation like arm away; the state then shows as armed home or armed away (see [Known limitations](known-limitations.md)). On its device also: the sensors **Next alarm level**, **Next level at**, **Next level delay total** and **Alarm started**, and the switch **Motion detection**. |
 | `AudioZoneV2` | `media_player` | 🟡 Partial | Play, pause, next, previous and volume. Text-to-speech, favorites and presence are missing. |
-| `Intercom` | `switch` | 🟡 Partial | Sub-controls appear as switches; the doorbell is not visible. |
+| `Intercom` | `switch`, `binary_sensor`, `sensor`, `button`, `camera` | ✅ Supported | Sub-controls appear as switches, each its own device below the Intercom. **Bell** (ringing), **Last bell**, **Missed bells** (their times in the attribute `events`), **Firmware** and a **Dismiss ringing** button. An Intercom whose video is set up in Loxone Config gets a **Camera** (still image and live MJPEG stream through Home Assistant; the camera's login stays inside the integration). |
 | `IntercomV2` (Gen 2) | `binary_sensor`, `switch`, `button`, `sensor`, `text`, `select`, `number` | 🟡 Partial | Experimental. Ringing, bell mute, dismiss, outputs, voice replies and diagnostics. No camera or two-way audio yet. Secured Intercoms and outputs get no entities. Output buttons are untested on hardware. See [Intercom Gen 2](intercom-gen2.md). Also: the text **Voice replies** (separated by `|`), the switch **Live video on bell**, selects for the internal and external frame rate and resolution, and the number **Bell images**. Diagnostics: **Device type**, **Serial number**, **Device name**, **Device UUID** (disabled by default), **IP address**, **Locked** (with who locked it and why), and the **Internal / External video settings** as text (disabled by default). |
 | `AalEmergency` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Emergency button: status, alarm, trigger, quit and re-enable. |
 | `AalSmartAlarm` | `sensor`, `binary_sensor`, `button` | ✅ Supported | Alarm level and cause, confirm, test alarm and re-enable. |
@@ -97,6 +97,9 @@ If your control is missing or only partly supported, please open a [feature requ
 | Miniserver firmware | `update` | ✅ Supported | Notification only, no install; disabled by default. See [Miniserver firmware update](setup.md#miniserver-firmware-update). |
 | Operating mode schedule (actions) | actions | ✅ Supported | Read, create, update and delete entries; needs a user with administrative rights. See [Operating mode schedule](advanced.md#operating-mode-schedule). |
 | Operating mode schedule (calendar) | `calendar` | 🟡 Partial | Read-only; needs a user with administrative rights. See [Operating mode calendar](advanced.md#operating-mode-calendar). |
+| Heating and cooling period | `binary_sensor` | ✅ Supported | Two sensors on the Miniserver device, on while today is in the period. See [Heating and cooling period](advanced.md#heating-and-cooling-period). |
+| Miniserver settings | `sensor` | ✅ Supported | Diagnostic sensors **Time server**, **Time zone offset** and **Update channel** on the Miniserver device. See [Miniserver settings](advanced.md#miniserver-settings). |
+| Statistics import (action) | actions | 🟡 Partial | Imports the Miniserver's recorded hourly counters (for example a meter's energy) into the long-term statistics. See [Importing the Miniserver's statistics](advanced.md#importing-the-miniservers-statistics). |
 
 ## Energy
 

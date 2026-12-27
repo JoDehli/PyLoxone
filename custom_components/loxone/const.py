@@ -30,6 +30,7 @@ LOXONE_PLATFORMS: Final[list[Platform]] = [
     Platform.REMOTE,
     Platform.CALENDAR,
     Platform.DATETIME,
+    Platform.CAMERA,
     Platform.TIME,
 ]
 

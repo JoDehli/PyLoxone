@@ -834,6 +834,32 @@ delete_alarm_clock_entry:
       selector:
         text:
 
+import_statistics:
+  fields:
+    entity_id:
+      name: Entity
+      description: An entity of the control, for example the meter's sensor
+      selector:
+        entity:
+          integration: loxone
+    uuid:
+      name: Control UUID
+      description: Instead of the entity, the control's uuid
+      selector:
+        text:
+    allow_unencrypted:
+      name: Allow unencrypted
+      description: Read the statistics over plain HTTP, which sends the password unencrypted
+      default: false
+      selector:
+        boolean:
+    config_entry_id:
+      name: Miniserver
+      description: Only needed with several Miniservers
+      selector:
+        config_entry:
+          integration: loxone
+
 ac_start_pause:
   target:
     entity:

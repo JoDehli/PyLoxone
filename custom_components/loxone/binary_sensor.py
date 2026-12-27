@@ -122,6 +122,10 @@ async def async_setup_entry(
             SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
         )
     )
+    # Heating and cooling period of the Miniserver (not a control).
+    from .heating_period import heating_period_entities
+
+    entities.extend(heating_period_entities(hass, config_entry, miniserver))
     async_add_entities(entities)
 
 

@@ -443,6 +443,14 @@
     "state": "on"
   },
   {
+    "entity_id": "binary_sensor.pyloxone_test_miniserver_cooling_period",
+    "skipped": "unavailable after feeding"
+  },
+  {
+    "entity_id": "binary_sensor.pyloxone_test_miniserver_heating_period",
+    "skipped": "unavailable after feeding"
+  },
+  {
     "attributes": {
       "category": "Security",
       "device_type": "SmokeAlarm",
@@ -4028,6 +4036,18 @@
     },
     "entity_id": "sensor.pyloxone_test_miniserver_message_center",
     "state": "unknown"
+  },
+  {
+    "entity_id": "sensor.pyloxone_test_miniserver_time_server",
+    "skipped": "unavailable after feeding"
+  },
+  {
+    "entity_id": "sensor.pyloxone_test_miniserver_time_zone_offset",
+    "skipped": "unavailable after feeding"
+  },
+  {
+    "entity_id": "sensor.pyloxone_test_miniserver_update_channel",
+    "skipped": "unavailable after feeding"
   },
   {
     "attributes": {
