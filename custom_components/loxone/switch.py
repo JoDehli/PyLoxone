@@ -115,8 +115,8 @@ class LoxoneTimedSwitch(ControlEntity, SwitchEntity):
     _attr_assumed_state: None = None
 
     def __init__(self, control: dict):
-        # The device model has always been "TimeSwitch", not the control type.
-        super().__init__(control, model="TimeSwitch")
+        # Device model: the structure file type (TimedSwitch).
+        super().__init__(control, model=control.get("type") or "TimedSwitch")
         self.states = control.get("states") or {}
         self._attr_state = STATE_UNKNOWN
         self._attr_is_on = STATE_UNKNOWN
@@ -341,7 +341,7 @@ class LoxoneRoomControllerOverride(LoxoneEntity, SwitchEntity):
 
         # Use uuidAction (not unique_id) so this groups with the climate entity
         self._attr_device_info = get_or_create_device(
-            self.uuidAction, self._base_name, "RoomControllerV2", self.room
+            self.uuidAction, self._base_name, "IRoomControllerV2", self.room
         )
 
     @cached_property
