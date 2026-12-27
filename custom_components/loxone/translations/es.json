@@ -51,8 +51,6 @@
           "host": "IP del Miniserver",
           "password": "Contraseña",
           "verify_ssl": "Verificar el certificado TLS del Miniserver",
-          "audioserver_host": "Host de Audioserver (opcional; puerto 7091)",
-          "audioserver_playback": "Usar reproducción/pausa del reproductor Audio Server (experimental; desactivado por defecto)",
           "generate_scenes": "generar escenas",
           "generate_lightcontroller_subcontrols": "Activar subcontroles de LightControllerV2 por defecto",
           "generate_scenes_delay": "Retardo para la generación de escenas si está activada"
@@ -69,14 +67,12 @@
     },
     "error": {
       "invalid_credentials_encoding": "El usuario y la contraseña deben ser compatibles con latin-1.",
-      "invalid_audioserver_host": "Introduce un nombre de host o dirección IP del Audioserver sin puerto, URL, ruta ni credenciales.",
-      "audioserver_playback_requires_host": "Define el host de Audioserver antes de activar la reproducción/pausa del reproductor."
+      "invalid_audioserver_host": "Introduce un nombre de host o dirección IP del Audioserver sin puerto, URL, ruta ni credenciales."
     }
   },
   "options": {
     "error": {
-      "invalid_audioserver_host": "Introduce un nombre de host o dirección IP del Audioserver sin puerto, URL, ruta ni credenciales.",
-      "audioserver_playback_requires_host": "Define el host de Audioserver antes de activar la reproducción/pausa del reproductor."
+      "invalid_audioserver_host": "Introduce un nombre de host o dirección IP del Audioserver sin puerto, URL, ruta ni credenciales."
     },
     "step": {
       "init": {
@@ -85,8 +81,6 @@
           "port": "Puerto",
           "host": "IP del Miniserver",
           "verify_ssl": "Verificar el certificado TLS del Miniserver",
-          "audioserver_host": "Host de Audioserver (opcional; puerto 7091)",
-          "audioserver_playback": "Usar reproducción/pausa del reproductor Audio Server (experimental; desactivado por defecto)",
           "generate_scenes": "Generar escenas",
           "generate_lightcontroller_subcontrols": "Activar subcontroles de LightControllerV2 por defecto",
           "generate_scenes_delay": "Retardo para la generación de escenas si está activada"

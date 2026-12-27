@@ -5734,7 +5734,7 @@
       "friendly_name": "AudioZoneV2 1",
       "platform": "loxone",
       "room": "Room 2",
-      "supported_features": 22197,
+      "supported_features": 5396149,
       "uuid": "1f00002b-0000-4000-ffff00000000002b",
       "valid_outputs": true,
       "volume_level": 0
@@ -5766,7 +5766,7 @@
       "has_entity_name": false,
       "original_device_class": "speaker",
       "original_icon": null,
-      "supported_features": 22197,
+      "supported_features": 5396149,
       "translation_key": null,
       "unit_of_measurement": null
     },

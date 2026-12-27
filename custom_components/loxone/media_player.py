@@ -8,7 +8,7 @@ from dataclasses import replace
 from hashlib import sha256
 import logging
 from typing import TYPE_CHECKING, Any
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from uuid import uuid4
 
 from aiohttp import ClientError
@@ -46,9 +46,13 @@ from .audio_catalogue import BROWSE_ARTWORK, AudioCatalogue, CatalogueTarget
 from .audio_models import to_ha_browse, to_ha_search
 from .audio_radio import RADIO_MEDIA_TYPE
 from .const import (
+    AUDIOSERVER_PORT,
+    CONF_AUDIOSERVER,
     CONF_AUDIOSERVER_HOST,
     CONF_AUDIOSERVER_PLAYBACK,
     DEFAULT_AUDIO_ZONE_V2_PLAY_STATE,
+    DEFAULT_AUDIOSERVER,
+    DEFAULT_AUDIOSERVER_PLAYBACK,
     DOMAIN,
     SENDDOMAIN,
 )
@@ -147,8 +151,8 @@ async def async_setup_entry(
     miniserver = get_miniserver_from_hass(hass, config_entry)
     loxconfig = miniserver.lox_config.json
     coordinator = hass.data[DOMAIN][config_entry.entry_id]
-    audio_metadata = _setup_audioserver(coordinator, config_entry)
-    if audio_metadata is not None:
+    servers = _setup_audioservers(coordinator, config_entry, loxconfig)
+    if servers:
         # Old uncertain dispatches stay fenced before any zone gets controls.
         await async_restore_dispatch_fences(hass)
     entities = []
@@ -160,47 +164,102 @@ async def async_setup_entry(
         )
     )
     async_add_entities(entities)
-    if audio_metadata is not None:
+    for audio_metadata, _commands in servers.values():
         audio_metadata.async_start(hass, config_entry)
 
 
-def _setup_audioserver(coordinator, config_entry: ConfigEntry) -> AudioMetadataCoordinator | None:
-    """The Audioserver metadata (and, opted in, commands) of the options, on the coordinator.
+def audioserver_addresses(structure: dict | None) -> dict[str, str]:
+    """``{mediaServer uuid: host}`` of the Audioservers (``type`` 2) of the structure file.
 
-    Without an ``audioserver_host`` nothing is set up and the zones are plain.
+    ``host`` is ``{address}:7091`` (17.3: "IP and port used for communicating
+    with the server"); ``localIP``, when sent, wins for the address. Type 2
+    also covers the Miniserver Compact and Loxone's wireless speakers, which
+    serve the same API. PyLoxone-Audio always uses port 7091: a server on
+    another port is skipped.
     """
-    host = config_entry.options.get(CONF_AUDIOSERVER_HOST)
-    if not host:
-        return None
-    try:
-        audio_metadata = AudioMetadataCoordinator(host)
-    except ValueError:
-        _LOGGER.warning("Invalid optional Audioserver host; keeping Miniserver-only media controls")
-        return None
-    diagnostics = getattr(coordinator, "audio_diagnostics", None)
-    audio_metadata.diagnostics = diagnostics
-    coordinator.audio_metadata = audio_metadata
-    coordinator.audio_commands = None
-    if config_entry.options.get(CONF_AUDIOSERVER_PLAYBACK, False) is True:
+    addresses: dict[str, str] = {}
+    servers = (structure or {}).get("mediaServer") or {}
+    for uuid, server in servers.items() if isinstance(servers, dict) else ():
+        if not isinstance(server, dict) or str(server.get("type")) != "2":
+            continue
+        given = server.get("host") if isinstance(server.get("host"), str) else ""
+        local = server.get("localIP") if isinstance(server.get("localIP"), str) else ""
         try:
-            audio_commands = AudioServerCommands(
-                host,
-                # The Audioserver accepts the Miniserver user's token.
-                lambda: (coordinator.api.username, coordinator.api.get_token_dict().get("token", "")),
-            )
+            parsed = urlsplit(f"//{given.strip()}") if given.strip() else None
+            port = parsed.port if parsed else None
+            host = urlsplit(f"//{local.strip()}").hostname if local.strip() else (parsed.hostname if parsed else None)
         except ValueError:
-            _LOGGER.warning("Optional Audio Server playback unavailable; play/pause will not fall back to room start")
-        else:
-            audio_commands.diagnostics = diagnostics
-            coordinator.audio_commands = audio_commands
-    return audio_metadata
+            continue
+        if not host:
+            continue
+        if port not in (None, AUDIOSERVER_PORT):
+            _LOGGER.warning("Audioserver %s uses port %s; PyLoxone-Audio only connects to %s",
+                            server.get("name", uuid), port, AUDIOSERVER_PORT)
+            continue
+        addresses[uuid] = host
+    return addresses
+
+
+def zone_server(control: dict, addresses: dict[str, str]) -> str | None:
+    """The mediaServer uuid of an AudioZoneV2 (``details.server``), else the only Audioserver.
+
+    Miniservers send the all-zero uuid for some zones of a single Audioserver.
+    """
+    server = (control.get("details") or {}).get("server")
+    if isinstance(server, str) and server in addresses:
+        return server
+    return next(iter(addresses)) if len(addresses) == 1 else None
+
+
+def _setup_audioservers(coordinator, config_entry: ConfigEntry, structure: dict) -> dict:
+    """PyLoxone-Audio for the Audioservers of the structure file, on the coordinator.
+
+    ``{mediaServer uuid: (metadata, commands or None)}``. On by default:
+    ``audioserver`` (off: no Audioserver connection at all),
+    ``audioserver_playback`` (off: metadata only) and ``audioserver_host``
+    (an address used instead of the structure file's, for every zone).
+    """
+    coordinator.audio_servers = {}
+    if config_entry.options.get(CONF_AUDIOSERVER, DEFAULT_AUDIOSERVER) is not True:
+        return {}
+    addresses = audioserver_addresses(structure)
+    if override := config_entry.options.get(CONF_AUDIOSERVER_HOST):
+        # One address for every zone: the structure file's servers become it.
+        addresses = {uuid: override for uuid in addresses} or {"": override}
+    playback = config_entry.options.get(CONF_AUDIOSERVER_PLAYBACK, DEFAULT_AUDIOSERVER_PLAYBACK) is True
+    diagnostics = getattr(coordinator, "audio_diagnostics", None)
+    by_host: dict[str, tuple] = {}
+    for uuid, host in addresses.items():
+        if host not in by_host:
+            try:
+                audio_metadata = AudioMetadataCoordinator(host)
+            except ValueError:
+                _LOGGER.warning("Invalid Audioserver address %r; its zones keep the Miniserver controls", host)
+                continue
+            audio_metadata.diagnostics = diagnostics
+            audio_commands = None
+            if playback:
+                try:
+                    audio_commands = AudioServerCommands(
+                        host,
+                        # The Audioserver accepts the Miniserver user's token.
+                        lambda: (coordinator.api.username, coordinator.api.get_token_dict().get("token", "")),
+                    )
+                except ValueError:
+                    _LOGGER.warning("Audioserver playback unavailable for %r; using the Miniserver", host)
+                else:
+                    audio_commands.diagnostics = diagnostics
+            by_host[host] = (audio_metadata, audio_commands)
+        coordinator.audio_servers[uuid] = by_host[host]
+    return coordinator.audio_servers
 
 
 def audio_zone_entity(hass: HomeAssistant, config_entry: ConfigEntry | None, control: dict) -> LoxoneAudioZoneV2:
-    """The media player of one AudioZoneV2, with this entry's Audioserver (if one is set up)."""
+    """The media player of one AudioZoneV2, with its Audioserver (if one is set up)."""
     coordinator = hass.data.get(DOMAIN, {}).get(config_entry.entry_id) if config_entry is not None and hass else None
-    audio_metadata = getattr(coordinator, "audio_metadata", None)
-    audio_commands = getattr(coordinator, "audio_commands", None) if audio_metadata is not None else None
+    servers = getattr(coordinator, "audio_servers", None) or {}
+    server = servers.get(zone_server(control, servers)) if servers else None
+    audio_metadata, audio_commands = server if server is not None else (None, None)
     return LoxoneAudioZoneV2(
         audio_metadata,
         audio_commands=audio_commands,
@@ -458,7 +517,18 @@ class LoxoneAudioZoneV2(_MiniserverAudioZone):
             )
             self._update_audio_metadata()
         if self._can_announce():
+            # In the background: an unreachable Audioserver must not hold up
+            # the platform setup (each request waits up to 15 s).
+            self.hass.async_create_background_task(
+                self._async_refresh_audio_sources_safely(), name=f"loxone audio sources {self.entity_id}"
+            )
+
+    async def _async_refresh_audio_sources_safely(self) -> None:
+        """Startup discovery; a failure leaves the other controls (browse retries it)."""
+        try:
             await self._async_refresh_audio_sources()
+        except (HomeAssistantError, ClientError, OSError) as err:
+            _LOGGER.debug("Audioserver sources of %s unavailable: %s", self.entity_id, type(err).__name__)
 
     @asynccontextmanager
     async def _async_discovery(self) -> AsyncIterator[None]:

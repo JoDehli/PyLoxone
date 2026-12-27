@@ -28,8 +28,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from homeassistant.helpers.entity_platform import async_get_platforms
 
-from custom_components.loxone.audio import AudioMetadataCoordinator
-from custom_components.loxone.const import CONF_AUDIOSERVER_HOST
+from custom_components.loxone.const import DOMAIN
 from tests.test_controls_baseline import _collect
 
 HERE = Path(__file__).parent
@@ -78,16 +77,13 @@ def _types_by_uuid(structure: dict) -> dict[str, str]:
 
 
 @pytest.fixture
-async def real_entry(hass, mock_connection, mock_entry, setup_loxone_entry, monkeypatch, caplog):
+async def real_entry(hass, mock_connection, mock_entry, setup_loxone_entry, offline_audioserver, caplog):
     caplog.set_level(logging.WARNING, logger="custom_components.loxone")
-    started = []
-    # PyLoxone-Audio with an Audioserver host (metadata only): its listener is not started.
-    monkeypatch.setattr(AudioMetadataCoordinator, "async_start", lambda self, hass, entry: started.append(self))
     entry = MockConfigEntry(domain="loxone", version=mock_entry.version, data=dict(mock_entry.data),
-                            options={**mock_entry.options, CONF_AUDIOSERVER_HOST: "audioserver.local",
-                                     "generate_schedule_calendars": True,
+                            options={**mock_entry.options, "generate_schedule_calendars": True,
                                      "generate_lightcontroller_subcontrols": True})
-    entry.audioservers_started = started
+    # PyLoxone-Audio with the Audioservers of the structure file; listeners not started.
+    entry.audioservers_started = offline_audioserver
     return await setup_loxone_entry(entry)
 
 
@@ -171,7 +167,10 @@ async def test_a_zone_outside_a_group(hass, real_entry, loxapp3):
     # PyLoxone-Audio binds the zone to its Audioserver player by details.playerid.
     player = _zone_player(hass, uuid)
     assert player._audio_player_id == control["details"]["playerid"] == 1
-    assert player._audio_metadata is real_entry.audioservers_started[0]
+    # Its own server of the structure file (a wireless speaker), of the two.
+    servers = hass.data[DOMAIN][real_entry.entry_id].audio_servers
+    assert len(real_entry.audioservers_started) == 2
+    assert player._audio_metadata is servers[control["details"]["server"]][0]
     assert loxapp3["mediaServer"][control["details"]["server"]]["deviceType"] == "Wireless Speaker"
     zone = hass.states.get(_entity(hass, "media_player", uuid))
     # playerGroup is the all-zero uuid: not in a group.
@@ -196,7 +195,7 @@ async def test_zones_in_player_groups(hass, real_entry, loxapp3):
         group = hass.states.get(_entity(hass, "sensor", f"{uuid}-group"))
         assert group.state == details["groupName"]
         assert group.attributes["zone_uuids"] == linked
-        # Every zone is on the one Audioserver of the options, also those whose server is the all-zero uuid.
+        # Every zone is on the one Audioserver, also those whose server is the all-zero uuid.
         assert _zone_player(hass, uuid)._audio_player_id == details["playerid"]
     assert sum(1 for _, c in zones if c["details"]["server"].strip("0-") == "") == 2
     assert len(real_entry.audioservers_started) == 1

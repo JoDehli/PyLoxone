@@ -82,7 +82,29 @@ def offline_firmware_check(enable_custom_integrations):
 
 
 @pytest.fixture
-def mock_connection(hass, loxapp3, enable_custom_integrations, offline_firmware_check):
+def offline_audioserver(enable_custom_integrations):
+    """Keep PyLoxone-Audio off the network.
+
+    It is on by default for the Audioservers of the structure file. Its
+    listener is not started (the started coordinators are collected), and
+    the zones' startup source discovery is skipped.
+    """
+    started = []
+    with (
+        patch(
+            "custom_components.loxone.audio.AudioMetadataCoordinator.async_start",
+            new=lambda self, hass, entry: started.append(self),
+        ),
+        patch(
+            "custom_components.loxone.media_player.LoxoneAudioZoneV2._async_refresh_audio_sources_safely",
+            new=AsyncMock(return_value=None),
+        ),
+    ):
+        yield started
+
+
+@pytest.fixture
+def mock_connection(hass, loxapp3, enable_custom_integrations, offline_firmware_check, offline_audioserver):
     """Replace the network side of ``LoxoneConnection``.
 
     ``open()`` seeds ``structure_file`` from the fixture and marks the socket

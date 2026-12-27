@@ -8919,7 +8919,7 @@
       "platform": "loxone",
       "player_group": "1f000011-0000-4000-ffff000000000011",
       "room": "Room 9",
-      "supported_features": 22197,
+      "supported_features": 5396149,
       "uuid": "1f000013-0000-4000-ffff000000000013",
       "valid_outputs": true,
       "volume_level": 0
@@ -8956,7 +8956,7 @@
       "has_entity_name": false,
       "original_device_class": "speaker",
       "original_icon": null,
-      "supported_features": 22197,
+      "supported_features": 5396149,
       "translation_key": null,
       "unit_of_measurement": null
     },
@@ -8988,7 +8988,7 @@
       "platform": "loxone",
       "player_group": "1f000011-0000-4000-ffff000000000011",
       "room": "Room 6",
-      "supported_features": 22197,
+      "supported_features": 5396149,
       "uuid": "1f000014-0000-4000-ffff000000000014",
       "valid_outputs": true,
       "volume_level": 0
@@ -9025,7 +9025,7 @@
       "has_entity_name": false,
       "original_device_class": "speaker",
       "original_icon": null,
-      "supported_features": 22197,
+      "supported_features": 5396149,
       "translation_key": null,
       "unit_of_measurement": null
     },
@@ -9059,7 +9059,7 @@
       "platform": "loxone",
       "player_group": "1f000016-0000-4000-ffff000000000016",
       "room": "Room 8",
-      "supported_features": 22197,
+      "supported_features": 5396149,
       "uuid": "1f000017-0000-4000-ffff000000000017",
       "valid_outputs": true,
       "volume_level": 0
@@ -9096,7 +9096,7 @@
       "has_entity_name": false,
       "original_device_class": "speaker",
       "original_icon": null,
-      "supported_features": 22197,
+      "supported_features": 5396149,
       "translation_key": null,
       "unit_of_measurement": null
     },
@@ -9130,7 +9130,7 @@
       "platform": "loxone",
       "player_group": "1f000016-0000-4000-ffff000000000016",
       "room": "Room 4",
-      "supported_features": 22197,
+      "supported_features": 5396149,
       "uuid": "1f000018-0000-4000-ffff000000000018",
       "valid_outputs": true,
       "volume_level": 0
@@ -9167,7 +9167,7 @@
       "has_entity_name": false,
       "original_device_class": "speaker",
       "original_icon": null,
-      "supported_features": 22197,
+      "supported_features": 5396149,
       "translation_key": null,
       "unit_of_measurement": null
     },
@@ -9201,7 +9201,7 @@
       "platform": "loxone",
       "player_group": "1f000016-0000-4000-ffff000000000016",
       "room": "Room 5",
-      "supported_features": 22197,
+      "supported_features": 5396149,
       "uuid": "1f000019-0000-4000-ffff000000000019",
       "valid_outputs": true,
       "volume_level": 0
@@ -9238,7 +9238,7 @@
       "has_entity_name": false,
       "original_device_class": "speaker",
       "original_icon": null,
-      "supported_features": 22197,
+      "supported_features": 5396149,
       "translation_key": null,
       "unit_of_measurement": null
     },
@@ -9270,7 +9270,7 @@
       "platform": "loxone",
       "player_group": "1f00001b-0000-4000-ffff00000000001b",
       "room": "Room 2",
-      "supported_features": 22197,
+      "supported_features": 5396149,
       "uuid": "1f00001d-0000-4000-ffff00000000001d",
       "valid_outputs": true,
       "volume_level": 0
@@ -9307,7 +9307,7 @@
       "has_entity_name": false,
       "original_device_class": "speaker",
       "original_icon": null,
-      "supported_features": 22197,
+      "supported_features": 5396149,
       "translation_key": null,
       "unit_of_measurement": null
     },
@@ -9339,7 +9339,7 @@
       "platform": "loxone",
       "player_group": "1f00001b-0000-4000-ffff00000000001b",
       "room": "Room 2",
-      "supported_features": 22197,
+      "supported_features": 5396149,
       "uuid": "1f00001e-0000-4000-ffff00000000001e",
       "valid_outputs": true,
       "volume_level": 0
@@ -9376,7 +9376,7 @@
       "has_entity_name": false,
       "original_device_class": "speaker",
       "original_icon": null,
-      "supported_features": 22197,
+      "supported_features": 5396149,
       "translation_key": null,
       "unit_of_measurement": null
     },

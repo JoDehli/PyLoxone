@@ -51,8 +51,6 @@
           "host": "IP du Miniserver",
           "password": "Mot de passe",
           "verify_ssl": "Vérifier le certificat TLS du Miniserver",
-          "audioserver_host": "Hôte Audioserver (facultatif ; port 7091)",
-          "audioserver_playback": "Utiliser lecture/pause du lecteur Audio Server (expérimental ; désactivé par défaut)",
           "generate_scenes": "générer les scènes",
           "generate_lightcontroller_subcontrols": "Activer par défaut les sous-commandes LightControllerV2",
           "generate_scenes_delay": "Délai pour la génération des scènes si activée"
@@ -69,14 +67,12 @@
     },
     "error": {
       "invalid_credentials_encoding": "Le nom d'utilisateur et le mot de passe doivent être compatibles latin-1.",
-      "invalid_audioserver_host": "Saisissez un nom d'hôte ou une adresse IP Audioserver sans port, URL, chemin ou identifiants.",
-      "audioserver_playback_requires_host": "Définissez l'hôte Audioserver avant d'activer la lecture/pause du lecteur."
+      "invalid_audioserver_host": "Saisissez un nom d'hôte ou une adresse IP Audioserver sans port, URL, chemin ou identifiants."
     }
   },
   "options": {
     "error": {
-      "invalid_audioserver_host": "Saisissez un nom d'hôte ou une adresse IP Audioserver sans port, URL, chemin ou identifiants.",
-      "audioserver_playback_requires_host": "Définissez l'hôte Audioserver avant d'activer la lecture/pause du lecteur."
+      "invalid_audioserver_host": "Saisissez un nom d'hôte ou une adresse IP Audioserver sans port, URL, chemin ou identifiants."
     },
     "step": {
       "init": {
@@ -85,8 +81,6 @@
           "port": "Port",
           "host": "IP du Miniserver",
           "verify_ssl": "Vérifier le certificat TLS du Miniserver",
-          "audioserver_host": "Hôte Audioserver (facultatif ; port 7091)",
-          "audioserver_playback": "Utiliser lecture/pause du lecteur Audio Server (expérimental ; désactivé par défaut)",
           "generate_scenes": "Générer les scènes",
           "generate_lightcontroller_subcontrols": "Activer par défaut les sous-commandes LightControllerV2",
           "generate_scenes_delay": "Délai pour la génération des scènes si activée"
