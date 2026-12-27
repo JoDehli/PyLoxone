@@ -57,6 +57,8 @@ PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend(
 )
 
 # IRoomControllerV2 overrideReason (structure file spec: overrideEntries.reason).
+# 21-28 are not in the spec yet; they follow the OverrideReason enum of the
+# Loxone web interface.
 OVERRIDE_REASONS = {
     0: "None",
     1: "Presence",
@@ -79,6 +81,14 @@ OVERRIDE_REASONS = {
     18: "Locked",
     19: "Device offline",
     20: "Different mode than central",
+    21: "Air device inactive",
+    22: "Mode differs from AC central",
+    23: "Mode differs from AC unit",
+    24: "Heating blocked by outdoor temperature limit",
+    25: "Cooling blocked by outdoor temperature limit",
+    26: "Heating mode disabled",
+    27: "Cooling mode disabled",
+    28: "AC silent mode",
 }
 
 class LoxoneEntityDescription(SensorEntityDescription, frozen_or_thawed=True):

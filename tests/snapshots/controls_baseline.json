@@ -2280,7 +2280,15 @@
         "Load shedding",
         "Locked",
         "Device offline",
-        "Different mode than central"
+        "Different mode than central",
+        "Air device inactive",
+        "Mode differs from AC central",
+        "Mode differs from AC unit",
+        "Heating blocked by outdoor temperature limit",
+        "Cooling blocked by outdoor temperature limit",
+        "Heating mode disabled",
+        "Cooling mode disabled",
+        "AC silent mode"
       ]
     },
     "device": {
@@ -2327,7 +2335,15 @@
           "Load shedding",
           "Locked",
           "Device offline",
-          "Different mode than central"
+          "Different mode than central",
+          "Air device inactive",
+          "Mode differs from AC central",
+          "Mode differs from AC unit",
+          "Heating blocked by outdoor temperature limit",
+          "Cooling blocked by outdoor temperature limit",
+          "Heating mode disabled",
+          "Cooling mode disabled",
+          "AC silent mode"
         ]
       },
       "entity_category": "diagnostic",
