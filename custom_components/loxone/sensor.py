@@ -322,6 +322,8 @@ class LoxoneCustomSensor(LoxoneEntity, SensorEntity):
 
 
 class LoxoneKeepAliveSensor(LoxoneEntity, SensorEntity):
+    # Its message key ``keep_alive`` is no UUID of the structure file.
+    _message_routing = False
     _attr_name = "Loxone Last Keep Alive Message"
     _attr_icon = "mdi:information-outline"
     _attr_unique_id = "loxone_keep_alive_sensor_uuid"
@@ -393,10 +395,9 @@ class LoxoneTextSensor(LoxoneEntity, SensorEntity):
             self._state = str(e.data[text_uuid])
             self.async_schedule_update_ha_state()
 
-    @property
-    def device_class(self):
-        """Return the class of this device, from component DEVICE_CLASSES."""
-        return self.type
+    # No device class: text has none in Home Assistant. The Loxone type
+    # (InfoOnlyText, TextState, TextInput) was passed as one, which is not
+    # a valid sensor device class; it stays in the ``device_type`` attribute.
 
     @property
     def native_value(self):
@@ -796,6 +797,9 @@ class LoxoneNotificationsSensor(LoxoneEntity, SensorEntity):
             self.async_schedule_update_ha_state()
 
 class LoxoneMessageCenterSensor(LoxoneEntity, SensorEntity):
+    # Its handler also reads the keys ``control`` and ``value``, which are
+    # no UUIDs of the structure file.
+    _message_routing = False
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     def __init__(self, miniserver: miniserver.MiniServer, **kwargs):

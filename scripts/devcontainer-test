@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+#
+# Build the dev container image and run the test suite in it, without VS Code
+# or the devcontainer CLI. Only Docker (or Podman, via CONTAINER_ENGINE=podman)
+# is needed on the host.
+#
+#   scripts/devcontainer-test                  # pytest -q
+#   scripts/devcontainer-test tests/test_setup.py -x
+#   scripts/devcontainer-test --lint           # ruff check + ruff format --check
+#   scripts/devcontainer-test --ha-latest      # against the newest Home Assistant (scripts/test-ha-latest)
+#   scripts/devcontainer-test --shell          # interactive shell in the image
+#
+# The repository is mounted at /workspaces/PyLoxone; the test virtualenv lives
+# in the image (/opt/venv-test), so nothing is installed on the host.
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+ENGINE="${CONTAINER_ENGINE:-docker}"
+IMAGE="${PYLOXONE_DEV_IMAGE:-pyloxone-dev}"
+WORKDIR=/workspaces/PyLoxone
+
+"$ENGINE" build --file .devcontainer/Dockerfile --tag "$IMAGE" .
+
+RUN=("$ENGINE" run --rm --volume "$PWD:$WORKDIR" --workdir "$WORKDIR" --user vscode)
+
+case "${1:-}" in
+    --shell)
+        exec "${RUN[@]}" --interactive --tty "$IMAGE" bash
+        ;;
+    --ha-latest)
+        shift
+        exec "${RUN[@]}" "$IMAGE" ./scripts/test-ha-latest "$@"
+        ;;
+    --lint)
+        exec "${RUN[@]}" "$IMAGE" bash -c \
+            "ruff check custom_components tests && ruff format --check custom_components tests"
+        ;;
+    *)
+        exec "${RUN[@]}" "$IMAGE" ./scripts/test "$@"
+        ;;
+esac

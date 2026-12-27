@@ -2037,7 +2037,6 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_class": "InfoOnlyText",
       "device_type": "InfoOnlyText",
       "friendly_name": "Dev Status",
       "platform": "loxone",
@@ -2247,7 +2246,6 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_class": "TextState",
       "device_type": "TextState",
       "friendly_name": "Status Text",
       "platform": "loxone",
@@ -2340,7 +2338,6 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_class": "TextInput",
       "device_type": "TextInput",
       "friendly_name": "Status Input",
       "platform": "loxone",

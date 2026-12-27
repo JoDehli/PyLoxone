@@ -11,6 +11,7 @@ import asyncio
 from types import SimpleNamespace
 
 import pytest
+from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.const import EntityCategory
 
 from custom_components.loxone import helpers
@@ -49,13 +50,13 @@ def test_identity_and_device(switch):
         "device_type": "Switch",
         "platform": "loxone",
     }
-    assert switch.device_info == {
-        "identifiers": {(DOMAIN, "light-uuid")},
-        "name": "Light",
-        "manufacturer": "Loxone",
-        "model": "LightControllerV2",
-        "suggested_area": "Hall",
-    }
+    assert switch.device_info == DeviceInfo(
+        identifiers={(DOMAIN, "light-uuid")},
+        name="Light",
+        manufacturer="Loxone",
+        model="LightControllerV2",
+        suggested_area="Hall",
+    )
 
 
 def test_commands(switch):

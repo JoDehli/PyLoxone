@@ -84,7 +84,12 @@ device_registry = {}
 def get_device(device_uuid, default = None):
     return device_registry.get(device_uuid, default)
 
-def get_or_create_device(device_uuid, device_name, device_type, device_room):
+def get_or_create_device(device_uuid, device_name, device_type, device_room, via_device=None):
+    """Device info of a control, created once per ``device_uuid``.
+
+    ``via_device`` is the uuid of the parent control's device, for a
+    sub-control that gets a device of its own (model = its own type).
+    """
     if device_uuid not in device_registry:
         device_registry[device_uuid] = {
             "identifiers": {(DOMAIN, device_uuid)},
@@ -93,6 +98,8 @@ def get_or_create_device(device_uuid, device_name, device_type, device_room):
             "model": device_type,
             "suggested_area": device_room,
         }
+        if via_device:
+            device_registry[device_uuid]["via_device"] = (DOMAIN, via_device)
     # DeviceInfo, not the stored dict: Home Assistant compares device info as a
     # dataclass, and passing a mapping is deprecated.
     return DeviceInfo(**device_registry[device_uuid])

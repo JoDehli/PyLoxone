@@ -90,7 +90,7 @@ def mock_connection(hass, loxapp3, enable_custom_integrations, offline_firmware_
     # previous test would otherwise decide this test's device model.
     helpers.device_registry.clear()
 
-    namespace = SimpleNamespace(sent=[], sessions=[])
+    namespace = SimpleNamespace(sent=[], sessions=[], callback=None)
 
     async def _fake_open(self, session=None, *, connect_websocket=True):
         # A copy per connection: platform setup mutates the structure it is
@@ -108,6 +108,7 @@ def mock_connection(hass, loxapp3, enable_custom_integrations, offline_firmware_
         # The integration's real message callback, for tests that push a
         # state the way the listener does (``await api._fake_callback(...)``).
         self._fake_callback = callback
+        namespace.callback = callback
         # The supervisor: report "connected", then stay up until close()
         # (entry unload) ends the session.
         if on_state is not None:
@@ -126,7 +127,14 @@ def mock_connection(hass, loxapp3, enable_custom_integrations, offline_firmware_
         namespace.sent.append({"uuid": entity_uuid, "value": value, "code": code})
 
     def feed(uuid: str, value) -> None:
-        hass.bus.async_fire(EVENT, {uuid: value})
+        # Through the integration's own message callback, the path a live
+        # message takes: it routes to the entities subscribed to the UUID
+        # and fires the ``loxone_event`` bus event. Before the connection
+        # runs there is no callback; then only the bus event exists.
+        if namespace.callback is None:
+            hass.bus.async_fire(EVENT, {uuid: value})
+        else:
+            hass.async_create_task(namespace.callback({uuid: value}))
 
     namespace.feed = feed
 
