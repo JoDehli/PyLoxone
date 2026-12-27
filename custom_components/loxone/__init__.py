@@ -754,10 +754,11 @@ async def async_setup_entry(hass, config_entry):
     # One-time rename of unique IDs that moved to the "-" separator. Runs
     # before the platforms add their entities so the registry keeps them.
     from .intercom.device import intercom_devices
-    from .unique_id_migration import migrate_config_entry, move_ventilation_sensors
+    from .unique_id_migration import migrate_config_entry, move_audio_zone_volumes, move_ventilation_sensors
 
     migrate_config_entry(hass, config_entry, [d.key for d in intercom_devices(coordinator, config_entry)])
     move_ventilation_sensors(hass, config_entry, coordinator.miniserver.lox_config.json)
+    move_audio_zone_volumes(hass, config_entry, coordinator.miniserver.lox_config.json)
 
     # Audio diagnostics (opt-in, off by default; the switch "Audio diagnostics"):
     # local evidence of Audioserver commands and feedback for this entry.
@@ -768,6 +769,13 @@ async def async_setup_entry(hass, config_entry):
     coordinator.audio_diagnostics = EntryAudioDiagnostics(
         hass, config_entry, coordinator.miniserver.lox_config.json)
     await coordinator.audio_diagnostics.async_start()
+
+    # The Audioservers of the structure file (PyLoxone-Audio), before the
+    # platforms: the media players, the Loudness switches and the maximum
+    # volume numbers all use them. Nothing is contacted yet.
+    from .audio import setup_audioservers
+
+    setup_audioservers(coordinator, config_entry, coordinator.miniserver.lox_config.json)
 
     # Config-entry platforms only. The extra ``async_load_platform``
     # per platform (with the ConfigEntry passed as ``hass_config``) ran

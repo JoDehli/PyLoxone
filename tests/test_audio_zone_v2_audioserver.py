@@ -10,18 +10,16 @@ import pytest
 from homeassistant.components.media_player import MediaPlayerEntityFeature as F
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.schema_config_entry_flow import SchemaFlowError
-from pyloxone_audio.native import AudioServerCommands
-
-from custom_components.loxone.audio import AudioMetadataCoordinator
-from custom_components.loxone.config_flow import validate_loxone_setup
-from custom_components.loxone.const import CONF_AUDIOSERVER, CONF_AUDIOSERVER_HOST, CONF_AUDIOSERVER_PLAYBACK, DOMAIN
-from custom_components.loxone.media_player import (
-    LoxoneAudioZoneV2,
-    _setup_audioservers,
-    audio_zone_entity,
+from custom_components.loxone.audio import (
+    AudioMetadataCoordinator,
+    AudioServerCommands,
     audioserver_addresses,
+    setup_audioservers,
     zone_server,
 )
+from custom_components.loxone.config_flow import validate_loxone_setup
+from custom_components.loxone.const import CONF_AUDIOSERVER, CONF_AUDIOSERVER_HOST, CONF_AUDIOSERVER_PLAYBACK, DOMAIN
+from custom_components.loxone.media_player import LoxoneAudioZoneV2, audio_zone_entity
 
 ENTRY_ID = "entry-1"
 CONTROL = {
@@ -91,7 +89,7 @@ def test_a_zone_uses_its_server_else_the_only_one():
 
 def test_on_by_default_with_playback():
     coordinator = _coordinator()
-    servers = _setup_audioservers(coordinator, _entry(), TWO)
+    servers = setup_audioservers(coordinator, _entry(), TWO)
     assert set(servers) == {SERVER_1, SERVER_2}
     for metadata, commands in servers.values():
         assert isinstance(metadata, AudioMetadataCoordinator)
@@ -101,21 +99,21 @@ def test_on_by_default_with_playback():
 
 def test_options_switch_it_off():
     coordinator = _coordinator()
-    assert _setup_audioservers(coordinator, _entry(**{CONF_AUDIOSERVER: False}), TWO) == {}
+    assert setup_audioservers(coordinator, _entry(**{CONF_AUDIOSERVER: False}), TWO) == {}
     assert coordinator.audio_servers == {}
-    servers = _setup_audioservers(_coordinator(), _entry(**{CONF_AUDIOSERVER_PLAYBACK: False}), ONE)
+    servers = setup_audioservers(_coordinator(), _entry(**{CONF_AUDIOSERVER_PLAYBACK: False}), ONE)
     assert servers[SERVER_1][1] is None
 
 
 def test_the_address_option_replaces_the_structure_file():
-    servers = _setup_audioservers(_coordinator(), _entry(**{CONF_AUDIOSERVER_HOST: "as.local"}), TWO)
+    servers = setup_audioservers(_coordinator(), _entry(**{CONF_AUDIOSERVER_HOST: "as.local"}), TWO)
     # One connection for every zone, also without servers in the structure file.
     assert servers[SERVER_1] is servers[SERVER_2]
-    assert set(_setup_audioservers(_coordinator(), _entry(**{CONF_AUDIOSERVER_HOST: "as.local"}), {})) == {""}
+    assert set(setup_audioservers(_coordinator(), _entry(**{CONF_AUDIOSERVER_HOST: "as.local"}), {})) == {""}
 
 
 def test_no_audioserver_in_the_structure_sets_up_nothing():
-    assert _setup_audioservers(_coordinator(), _entry(), {"controls": {}}) == {}
+    assert setup_audioservers(_coordinator(), _entry(), {"controls": {}}) == {}
 
 
 def test_every_zone_is_the_pyloxone_audio_player():
@@ -126,7 +124,7 @@ def test_every_zone_is_the_pyloxone_audio_player():
     assert plain._audio_metadata is None
     assert plain._audio_player_id == 3
 
-    _setup_audioservers(coordinator, _entry(), TWO)
+    setup_audioservers(coordinator, _entry(), TWO)
     zone = audio_zone_entity(hass, _entry(), {**CONTROL, "hass": hass})
     assert zone._audio_metadata is coordinator.audio_servers[SERVER_1][0]
     assert zone._audio_commands is coordinator.audio_servers[SERVER_1][1]

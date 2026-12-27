@@ -87,7 +87,7 @@ def offline_audioserver(enable_custom_integrations):
 
     It is on by default for the Audioservers of the structure file. Its
     listener is not started (the started coordinators are collected), and
-    the zones' startup source discovery is skipped.
+    the zones' startup source discovery and the loudness read are skipped.
     """
     started = []
     with (
@@ -97,6 +97,11 @@ def offline_audioserver(enable_custom_integrations):
         ),
         patch(
             "custom_components.loxone.media_player.LoxoneAudioZoneV2._async_refresh_audio_sources_safely",
+            new=AsyncMock(return_value=None),
+        ),
+        # Loudness is read from the Audioserver: not here (the switch stays unavailable).
+        patch(
+            "custom_components.loxone.audio.AudioServerCommands.async_loudness",
             new=AsyncMock(return_value=None),
         ),
     ):

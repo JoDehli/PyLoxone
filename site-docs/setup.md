@@ -89,9 +89,9 @@ The integration options can change this:
 
 An Audioserver listed on another port than 7091 is skipped (logged as a warning): PyLoxone-Audio always uses 7091.
 
-The Audioserver connection is not encrypted (`ws://`, port 7091 on the local network; the Audioserver has no TLS port), and its API is not published by Loxone. With playback the Miniserver token is sent to the Audioserver, encrypted with a key the Audioserver itself hands out: someone on your network who can intercept the traffic could pose as the Audioserver. Do not make port 7091 reachable from the internet; switch the options off if this is not acceptable.
-
 Favourites and texts to speak (`favorite`, `tts`) always go through the Miniserver.
+
+With playback, each zone also has the switch **Loudness** in its configuration section (Audioserver 18.1 or newer; unavailable on an older one). The zone's volume settings (default, maximum, alarm, bell, buzzer and TTS volume) are numbers in the same section and go through the Miniserver, also without an Audioserver.
 
 The Audioserver connection is not encrypted (`ws://`, port 7091 on the local network; the Audioserver has no TLS port) and its API is not published by Loxone, see [Audioserver connection](advanced.md#audioserver-connection).
 

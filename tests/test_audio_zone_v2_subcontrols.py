@@ -1,6 +1,6 @@
 """AudioZoneV2: the sub-entities next to the media player (structure file 17.3)."""
 
-from homeassistant.const import Platform
+from homeassistant.const import EntityCategory, Platform
 
 from tests.spec_helpers import build, make_control, push
 
@@ -18,9 +18,14 @@ def test_sub_entities():
     names = lambda platform, control: {e.name for e in build(platform, control)}
     assert names(Platform.SENSOR, _zone()) == {
         "Parlour Play state", "Parlour Current volume",
-        "Parlour Audioserver state", "Parlour Client state", "Parlour Default volume", "Parlour Alarm volume",
-        "Parlour Bell volume", "Parlour Buzzer volume", "Parlour TTS volume", "Parlour Maximum volume",
+        "Parlour Audioserver state", "Parlour Client state",
         "Parlour Presence simulation from", "Parlour Presence simulation to"}
+    # The volume settings are numbers in the configuration section.
+    settings = {"Parlour Default volume", "Parlour Maximum volume", "Parlour Alarm volume", "Parlour Bell volume",
+                "Parlour Buzzer volume", "Parlour TTS volume"}
+    assert names(Platform.NUMBER, _zone()) == {"Parlour Volume", *settings}
+    assert {e.name for e in build(Platform.NUMBER, _zone()) if e.entity_category == EntityCategory.CONFIG} == settings
+    # Without an Audioserver no Loudness switch.
     assert names(Platform.BINARY_SENSOR, _zone()) == {"Parlour Power", "Parlour Locked", "Parlour Audioserver online",
                                                       "Parlour Client online"}
     assert names(Platform.SWITCH, _zone()) == {"Parlour Bluetooth"}
@@ -38,9 +43,20 @@ def test_sub_entities():
 
 async def test_values_and_commands():
     sensors = build(Platform.SENSOR, _zone())
-    await push(sensors, serverState=-5, ttsVolume=30)
+    await push(sensors, serverState=-5)
     by_name = {e.name: e for e in sensors}
     assert by_name["Parlour Audioserver state"].native_value == "rebooting"
+
+    numbers = build(Platform.NUMBER, _zone())
+    await push(numbers, ttsVolume=30, maxVolume=80)
+    by_name = {e.name: e for e in numbers}
+    assert by_name["Parlour TTS volume"].native_value == 30
+    assert by_name["Parlour Maximum volume"].native_value == 80
+    for name in ("Default", "Maximum", "Alarm", "Bell", "Buzzer", "TTS"):
+        await by_name[f"Parlour {name} volume"].async_set_native_value(25)
+    # The AudioZone (V1) commands; the value stays the Miniserver's state.
+    assert numbers.sent == ["defaultvolume/25", "maxvolume/25", "alarmvolume/25", "bellvolume/25",
+                            "buzzervolume/25", "ttsvolume/25"]
     assert by_name["Parlour TTS volume"].native_value == 30
 
     binary = {e.name: e for e in build(Platform.BINARY_SENSOR, _zone())}

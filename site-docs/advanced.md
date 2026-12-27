@@ -101,14 +101,14 @@ An alarm clock's calendar shows its alarms, titled "<alarm clock>: <alarm name>"
 To keep the events in Home Assistant's own **Local Calendar**, an automation can copy them with `calendar.get_events` and `calendar.create_event`.
 ## Audioserver connection
 
-The Miniserver does not tell what an Audio zone (AudioZoneV2) plays: only the Audioserver knows, on its own connection. The zones use [PyLoxone-Audio](https://github.com/davehocking/PyLoxone-Audio) for it once an **Audioserver host** is set in the options; see [Audioserver (PyLoxone-Audio)](setup.md#audioserver-pyloxone-audio) for the options and what they add.
+The Miniserver does not tell what an Audio zone (AudioZoneV2) plays: only the Audioserver knows, on its own connection. The zones use [PyLoxone-Audio](https://github.com/davehocking/PyLoxone-Audio) for it, with the Audioservers of the structure file (on by default); see [Audioserver (PyLoxone-Audio)](setup.md#audioserver-pyloxone-audio) for the options and what they add.
 
-Things to know before turning it on:
+Things to know (it is on by default; the options can switch it off):
 
 - **The Audioserver's API is not published by Loxone.** PyLoxone-Audio uses what the community found out; a firmware update may change it.
-- **The connection is not encrypted** (`ws://`, port 7091 on the local network; the Audioserver has no TLS port). With the playback option the Miniserver token is sent to the Audioserver, encrypted with a key the Audioserver itself hands out, so someone on your network who can intercept the traffic could pose as the Audioserver. Do not make port 7091 reachable from the internet.
+- **The connection is not encrypted** (`ws://`, port 7091 on the local network; the Audioserver has no TLS port). With playback (on by default) the Miniserver token is sent to the Audioserver, encrypted with a key the Audioserver itself hands out, so someone on your network who can intercept the traffic could pose as the Audioserver. Do not make port 7091 reachable from the internet.
 
-Not offered: the queue, loudness, and linking and unlinking zones (grouping); PyLoxone-Audio has no commands for them.
+Not offered: the queue and linking and unlinking zones (grouping); PyLoxone-Audio has no commands for them. Loudness is added by the integration on top of PyLoxone-Audio (the switch **Loudness**, Audioserver 18.1 or newer).
 
 ## Heating and cooling period
 The binary sensors **Heating period** and **Cooling period** on the Miniserver device are on while today lies in the heating or cooling period set on the Miniserver (Loxone document "Operating Mode Schedule"). The attributes `start` and `end` give the first and the last day as `MM-DD`; a period can span New Year, such as `10-15` to `04-15`. Without a period both attributes are empty and the sensor is off. The periods are read every hour and after a reconnect; any Miniserver user may read them.

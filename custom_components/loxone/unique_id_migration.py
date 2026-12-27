@@ -69,6 +69,33 @@ def rename_yaml_sensor(hass: HomeAssistant, uuid_action: str, name: str) -> None
     _rename(er.async_get(hass), "sensor", f"{uuid_action}{name}", f"{uuid_action}-{name}")
 
 
+def _move(registry: er.EntityRegistry, config_entry, old: er.RegistryEntry, target: str) -> None:
+    """Create ``old`` again in the domain ``target`` (same object ID and settings), then remove it."""
+    if registry.async_get_entity_id(target, DOMAIN, old.unique_id) is not None:
+        _LOGGER.warning("Not moving %s to %s: it exists there already", old.entity_id, target)
+        return
+    new = registry.async_get_or_create(
+        target,
+        DOMAIN,
+        old.unique_id,
+        config_entry=config_entry,
+        device_id=old.device_id,
+        suggested_object_id=old.entity_id.split(".", 1)[1],
+        disabled_by=old.disabled_by,
+        hidden_by=old.hidden_by,
+    )
+    registry.async_update_entity(
+        new.entity_id,
+        name=old.name,
+        icon=old.icon,
+        area_id=old.area_id,
+        labels=old.labels,
+        aliases=old.aliases,
+    )
+    registry.async_remove(old.entity_id)
+    _LOGGER.info("Moved %s to %s", old.entity_id, new.entity_id)
+
+
 def move_ventilation_sensors(hass: HomeAssistant, config_entry, loxconfig: dict) -> None:
     """Move the sensors of a Ventilation from the fan platform to their own.
 
@@ -88,26 +115,21 @@ def move_ventilation_sensors(hass: HomeAssistant, config_entry, loxconfig: dict)
         # The fan itself has the control's uuidAction as unique ID, never a state UUID.
         if old.domain != "fan" or old.platform != DOMAIN or target is None:
             continue
-        if registry.async_get_entity_id(target, DOMAIN, old.unique_id) is not None:
-            _LOGGER.warning("Not moving %s to %s: it exists there already", old.entity_id, target)
-            continue
-        new = registry.async_get_or_create(
-            target,
-            DOMAIN,
-            old.unique_id,
-            config_entry=config_entry,
-            device_id=old.device_id,
-            suggested_object_id=old.entity_id.split(".", 1)[1],
-            disabled_by=old.disabled_by,
-            hidden_by=old.hidden_by,
-        )
-        registry.async_update_entity(
-            new.entity_id,
-            name=old.name,
-            icon=old.icon,
-            area_id=old.area_id,
-            labels=old.labels,
-            aliases=old.aliases,
-        )
-        registry.async_remove(old.entity_id)
-        _LOGGER.info("Moved %s to %s", old.entity_id, new.entity_id)
+        _move(registry, config_entry, old, target)
+
+
+AUDIO_ZONE_VOLUME_KEYS = ("default_volume", "max_volume", "alarm_volume", "bell_volume", "buzzer_volume", "tts_volume")
+
+
+def move_audio_zone_volumes(hass: HomeAssistant, config_entry, loxconfig: dict) -> None:
+    """Move the volume settings of an AudioZoneV2 from sensors to numbers.
+
+    They were read-only sensors (``{uuidAction}-{key}``); now they are numbers
+    with the same unique ID. Done like ``move_ventilation_sensors``.
+    """
+    registry = er.async_get(hass)
+    targets = {f"{control['uuidAction']}-{key}" for control in get_all(loxconfig or {}, ["AudioZoneV2"])
+               if control.get("uuidAction") for key in AUDIO_ZONE_VOLUME_KEYS}
+    for old in list(er.async_entries_for_config_entry(registry, config_entry.entry_id)):
+        if old.domain == "sensor" and old.platform == DOMAIN and old.unique_id in targets:
+            _move(registry, config_entry, old, "number")
