@@ -93,6 +93,8 @@ The Audioserver connection is not encrypted (`ws://`, port 7091 on the local net
 
 Favourites and texts to speak (`favorite`, `tts`) always go through the Miniserver.
 
+With playback, each zone also has the switch **Loudness** in its configuration section (Audioserver 18.1 or newer; unavailable on an older one). The zone's volume settings (default, maximum, alarm, bell, buzzer and TTS volume) are numbers in the same section and go through the Miniserver, also without an Audioserver.
+
 The hidden diagnostic switch **Audio diagnostics** (off by default) records Audioserver commands and feedback on the Home Assistant host for 24 hours, without audio, titles or announcement texts. While it is on, the entry's diagnostics download contains this record next to the structure file.
 
 ## Mood scenes

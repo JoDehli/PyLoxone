@@ -9044,6 +9044,366 @@
     "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 10 Alarm volume",
+      "icon": "mdi:alarm-light",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 9",
+      "state_key": "alarmVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000013-0000-4000-ffff000000000013"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 10",
+      "suggested_area": "Room 9",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000013-0000-4000-ffff000000000013",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_9_audiozonev2_10_alarm_volume",
+    "original_name": "AudioZoneV2 10 Alarm volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:alarm-light",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000013-0000-4000-ffff000000000013-alarm_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 10 Bell volume",
+      "icon": "mdi:bell-ring",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 9",
+      "state_key": "bellVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000013-0000-4000-ffff000000000013"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 10",
+      "suggested_area": "Room 9",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000013-0000-4000-ffff000000000013",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_9_audiozonev2_10_bell_volume",
+    "original_name": "AudioZoneV2 10 Bell volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:bell-ring",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000013-0000-4000-ffff000000000013-bell_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 10 Buzzer volume",
+      "icon": "mdi:alarm-bell",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 9",
+      "state_key": "buzzerVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000013-0000-4000-ffff000000000013"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 10",
+      "suggested_area": "Room 9",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000013-0000-4000-ffff000000000013",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_9_audiozonev2_10_buzzer_volume",
+    "original_name": "AudioZoneV2 10 Buzzer volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:alarm-bell",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000013-0000-4000-ffff000000000013-buzzer_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 10 Default volume",
+      "icon": "mdi:volume-medium",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 9",
+      "state_key": "defaultVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000013-0000-4000-ffff000000000013"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 10",
+      "suggested_area": "Room 9",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000013-0000-4000-ffff000000000013",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_9_audiozonev2_10_default_volume",
+    "original_name": "AudioZoneV2 10 Default volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-medium",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000013-0000-4000-ffff000000000013-default_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 10 Maximum volume",
+      "icon": "mdi:volume-high",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 9",
+      "state_key": "maxVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000013-0000-4000-ffff000000000013"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 10",
+      "suggested_area": "Room 9",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000013-0000-4000-ffff000000000013",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_9_audiozonev2_10_maximum_volume",
+    "original_name": "AudioZoneV2 10 Maximum volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-high",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000013-0000-4000-ffff000000000013-max_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 10 TTS volume",
+      "icon": "mdi:account-voice",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 9",
+      "state_key": "ttsVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000013-0000-4000-ffff000000000013"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 10",
+      "suggested_area": "Room 9",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000013-0000-4000-ffff000000000013",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_9_audiozonev2_10_tts_volume",
+    "original_name": "AudioZoneV2 10 TTS volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:account-voice",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000013-0000-4000-ffff000000000013-tts_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 10 Volume",
       "icon": "mdi:volume-high",
       "max": 100,
@@ -9099,6 +9459,366 @@
     },
     "state": "unknown",
     "unique_id": "1f000013-0000-4000-ffff000000000013-volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 7 Alarm volume",
+      "icon": "mdi:alarm-light",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "alarmVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000014-0000-4000-ffff000000000014"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 7",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000013-0000-4000-ffff000000000013",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000014-0000-4000-ffff000000000014",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_6_audiozonev2_7_alarm_volume",
+    "original_name": "AudioZoneV2 7 Alarm volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:alarm-light",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000014-0000-4000-ffff000000000014-alarm_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 7 Bell volume",
+      "icon": "mdi:bell-ring",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "bellVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000014-0000-4000-ffff000000000014"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 7",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000013-0000-4000-ffff000000000013",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000014-0000-4000-ffff000000000014",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_6_audiozonev2_7_bell_volume",
+    "original_name": "AudioZoneV2 7 Bell volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:bell-ring",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000014-0000-4000-ffff000000000014-bell_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 7 Buzzer volume",
+      "icon": "mdi:alarm-bell",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "buzzerVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000014-0000-4000-ffff000000000014"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 7",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000013-0000-4000-ffff000000000013",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000014-0000-4000-ffff000000000014",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_6_audiozonev2_7_buzzer_volume",
+    "original_name": "AudioZoneV2 7 Buzzer volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:alarm-bell",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000014-0000-4000-ffff000000000014-buzzer_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 7 Default volume",
+      "icon": "mdi:volume-medium",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "defaultVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000014-0000-4000-ffff000000000014"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 7",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000013-0000-4000-ffff000000000013",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000014-0000-4000-ffff000000000014",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_6_audiozonev2_7_default_volume",
+    "original_name": "AudioZoneV2 7 Default volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-medium",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000014-0000-4000-ffff000000000014-default_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 7 Maximum volume",
+      "icon": "mdi:volume-high",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "maxVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000014-0000-4000-ffff000000000014"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 7",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000013-0000-4000-ffff000000000013",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000014-0000-4000-ffff000000000014",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_6_audiozonev2_7_maximum_volume",
+    "original_name": "AudioZoneV2 7 Maximum volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-high",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000014-0000-4000-ffff000000000014-max_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 7 TTS volume",
+      "icon": "mdi:account-voice",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 6",
+      "state_key": "ttsVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000014-0000-4000-ffff000000000014"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 7",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000013-0000-4000-ffff000000000013",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000014-0000-4000-ffff000000000014",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_6_audiozonev2_7_tts_volume",
+    "original_name": "AudioZoneV2 7 TTS volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:account-voice",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000014-0000-4000-ffff000000000014-tts_volume"
   },
   {
     "attributes": {
@@ -9164,6 +9884,366 @@
     "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 9 Alarm volume",
+      "icon": "mdi:alarm-light",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 8",
+      "state_key": "alarmVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000017-0000-4000-ffff000000000017"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 9",
+      "suggested_area": "Room 8",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000017-0000-4000-ffff000000000017",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_8_audiozonev2_9_alarm_volume",
+    "original_name": "AudioZoneV2 9 Alarm volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:alarm-light",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000017-0000-4000-ffff000000000017-alarm_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 9 Bell volume",
+      "icon": "mdi:bell-ring",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 8",
+      "state_key": "bellVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000017-0000-4000-ffff000000000017"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 9",
+      "suggested_area": "Room 8",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000017-0000-4000-ffff000000000017",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_8_audiozonev2_9_bell_volume",
+    "original_name": "AudioZoneV2 9 Bell volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:bell-ring",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000017-0000-4000-ffff000000000017-bell_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 9 Buzzer volume",
+      "icon": "mdi:alarm-bell",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 8",
+      "state_key": "buzzerVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000017-0000-4000-ffff000000000017"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 9",
+      "suggested_area": "Room 8",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000017-0000-4000-ffff000000000017",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_8_audiozonev2_9_buzzer_volume",
+    "original_name": "AudioZoneV2 9 Buzzer volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:alarm-bell",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000017-0000-4000-ffff000000000017-buzzer_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 9 Default volume",
+      "icon": "mdi:volume-medium",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 8",
+      "state_key": "defaultVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000017-0000-4000-ffff000000000017"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 9",
+      "suggested_area": "Room 8",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000017-0000-4000-ffff000000000017",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_8_audiozonev2_9_default_volume",
+    "original_name": "AudioZoneV2 9 Default volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-medium",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000017-0000-4000-ffff000000000017-default_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 9 Maximum volume",
+      "icon": "mdi:volume-high",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 8",
+      "state_key": "maxVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000017-0000-4000-ffff000000000017"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 9",
+      "suggested_area": "Room 8",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000017-0000-4000-ffff000000000017",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_8_audiozonev2_9_maximum_volume",
+    "original_name": "AudioZoneV2 9 Maximum volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-high",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000017-0000-4000-ffff000000000017-max_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 9 TTS volume",
+      "icon": "mdi:account-voice",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 8",
+      "state_key": "ttsVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000017-0000-4000-ffff000000000017"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 9",
+      "suggested_area": "Room 8",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000017-0000-4000-ffff000000000017",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_8_audiozonev2_9_tts_volume",
+    "original_name": "AudioZoneV2 9 TTS volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:account-voice",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000017-0000-4000-ffff000000000017-tts_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 9 Volume",
       "icon": "mdi:volume-high",
       "max": 100,
@@ -9219,6 +10299,366 @@
     },
     "state": "unknown",
     "unique_id": "1f000017-0000-4000-ffff000000000017-volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 4 Alarm volume",
+      "icon": "mdi:alarm-light",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 4",
+      "state_key": "alarmVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000018-0000-4000-ffff000000000018"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 4",
+      "suggested_area": "Room 4",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000017-0000-4000-ffff000000000017",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000018-0000-4000-ffff000000000018",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_4_audiozonev2_4_alarm_volume",
+    "original_name": "AudioZoneV2 4 Alarm volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:alarm-light",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000018-0000-4000-ffff000000000018-alarm_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 4 Bell volume",
+      "icon": "mdi:bell-ring",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 4",
+      "state_key": "bellVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000018-0000-4000-ffff000000000018"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 4",
+      "suggested_area": "Room 4",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000017-0000-4000-ffff000000000017",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000018-0000-4000-ffff000000000018",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_4_audiozonev2_4_bell_volume",
+    "original_name": "AudioZoneV2 4 Bell volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:bell-ring",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000018-0000-4000-ffff000000000018-bell_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 4 Buzzer volume",
+      "icon": "mdi:alarm-bell",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 4",
+      "state_key": "buzzerVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000018-0000-4000-ffff000000000018"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 4",
+      "suggested_area": "Room 4",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000017-0000-4000-ffff000000000017",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000018-0000-4000-ffff000000000018",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_4_audiozonev2_4_buzzer_volume",
+    "original_name": "AudioZoneV2 4 Buzzer volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:alarm-bell",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000018-0000-4000-ffff000000000018-buzzer_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 4 Default volume",
+      "icon": "mdi:volume-medium",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 4",
+      "state_key": "defaultVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000018-0000-4000-ffff000000000018"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 4",
+      "suggested_area": "Room 4",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000017-0000-4000-ffff000000000017",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000018-0000-4000-ffff000000000018",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_4_audiozonev2_4_default_volume",
+    "original_name": "AudioZoneV2 4 Default volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-medium",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000018-0000-4000-ffff000000000018-default_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 4 Maximum volume",
+      "icon": "mdi:volume-high",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 4",
+      "state_key": "maxVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000018-0000-4000-ffff000000000018"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 4",
+      "suggested_area": "Room 4",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000017-0000-4000-ffff000000000017",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000018-0000-4000-ffff000000000018",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_4_audiozonev2_4_maximum_volume",
+    "original_name": "AudioZoneV2 4 Maximum volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-high",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000018-0000-4000-ffff000000000018-max_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 4 TTS volume",
+      "icon": "mdi:account-voice",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 4",
+      "state_key": "ttsVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000018-0000-4000-ffff000000000018"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 4",
+      "suggested_area": "Room 4",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000017-0000-4000-ffff000000000017",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000018-0000-4000-ffff000000000018",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_4_audiozonev2_4_tts_volume",
+    "original_name": "AudioZoneV2 4 TTS volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:account-voice",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000018-0000-4000-ffff000000000018-tts_volume"
   },
   {
     "attributes": {
@@ -9284,6 +10724,366 @@
     "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 6 Alarm volume",
+      "icon": "mdi:alarm-light",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 5",
+      "state_key": "alarmVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000019-0000-4000-ffff000000000019"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 6",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000017-0000-4000-ffff000000000017",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000019-0000-4000-ffff000000000019",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_5_audiozonev2_6_alarm_volume",
+    "original_name": "AudioZoneV2 6 Alarm volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:alarm-light",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000019-0000-4000-ffff000000000019-alarm_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 6 Bell volume",
+      "icon": "mdi:bell-ring",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 5",
+      "state_key": "bellVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000019-0000-4000-ffff000000000019"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 6",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000017-0000-4000-ffff000000000017",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000019-0000-4000-ffff000000000019",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_5_audiozonev2_6_bell_volume",
+    "original_name": "AudioZoneV2 6 Bell volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:bell-ring",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000019-0000-4000-ffff000000000019-bell_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 6 Buzzer volume",
+      "icon": "mdi:alarm-bell",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 5",
+      "state_key": "buzzerVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000019-0000-4000-ffff000000000019"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 6",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000017-0000-4000-ffff000000000017",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000019-0000-4000-ffff000000000019",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_5_audiozonev2_6_buzzer_volume",
+    "original_name": "AudioZoneV2 6 Buzzer volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:alarm-bell",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000019-0000-4000-ffff000000000019-buzzer_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 6 Default volume",
+      "icon": "mdi:volume-medium",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 5",
+      "state_key": "defaultVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000019-0000-4000-ffff000000000019"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 6",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000017-0000-4000-ffff000000000017",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000019-0000-4000-ffff000000000019",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_5_audiozonev2_6_default_volume",
+    "original_name": "AudioZoneV2 6 Default volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-medium",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000019-0000-4000-ffff000000000019-default_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 6 Maximum volume",
+      "icon": "mdi:volume-high",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 5",
+      "state_key": "maxVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000019-0000-4000-ffff000000000019"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 6",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000017-0000-4000-ffff000000000017",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000019-0000-4000-ffff000000000019",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_5_audiozonev2_6_maximum_volume",
+    "original_name": "AudioZoneV2 6 Maximum volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-high",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000019-0000-4000-ffff000000000019-max_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 6 TTS volume",
+      "icon": "mdi:account-voice",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 5",
+      "state_key": "ttsVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f000019-0000-4000-ffff000000000019"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 6",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000017-0000-4000-ffff000000000017",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000019-0000-4000-ffff000000000019",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_5_audiozonev2_6_tts_volume",
+    "original_name": "AudioZoneV2 6 TTS volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:account-voice",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f000019-0000-4000-ffff000000000019-tts_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 6 Volume",
       "icon": "mdi:volume-high",
       "max": 100,
@@ -9344,6 +11144,366 @@
     "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 1 Alarm volume",
+      "icon": "mdi:alarm-light",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 2",
+      "state_key": "alarmVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f00001d-0000-4000-ffff00000000001d"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 1",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00001d-0000-4000-ffff00000000001d",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_2_audiozonev2_1_alarm_volume",
+    "original_name": "AudioZoneV2 1 Alarm volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:alarm-light",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f00001d-0000-4000-ffff00000000001d-alarm_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 1 Bell volume",
+      "icon": "mdi:bell-ring",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 2",
+      "state_key": "bellVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f00001d-0000-4000-ffff00000000001d"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 1",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00001d-0000-4000-ffff00000000001d",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_2_audiozonev2_1_bell_volume",
+    "original_name": "AudioZoneV2 1 Bell volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:bell-ring",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f00001d-0000-4000-ffff00000000001d-bell_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 1 Buzzer volume",
+      "icon": "mdi:alarm-bell",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 2",
+      "state_key": "buzzerVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f00001d-0000-4000-ffff00000000001d"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 1",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00001d-0000-4000-ffff00000000001d",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_2_audiozonev2_1_buzzer_volume",
+    "original_name": "AudioZoneV2 1 Buzzer volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:alarm-bell",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f00001d-0000-4000-ffff00000000001d-buzzer_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 1 Default volume",
+      "icon": "mdi:volume-medium",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 2",
+      "state_key": "defaultVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f00001d-0000-4000-ffff00000000001d"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 1",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00001d-0000-4000-ffff00000000001d",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_2_audiozonev2_1_default_volume",
+    "original_name": "AudioZoneV2 1 Default volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-medium",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f00001d-0000-4000-ffff00000000001d-default_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 1 Maximum volume",
+      "icon": "mdi:volume-high",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 2",
+      "state_key": "maxVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f00001d-0000-4000-ffff00000000001d"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 1",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00001d-0000-4000-ffff00000000001d",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_2_audiozonev2_1_maximum_volume",
+    "original_name": "AudioZoneV2 1 Maximum volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-high",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f00001d-0000-4000-ffff00000000001d-max_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 1 TTS volume",
+      "icon": "mdi:account-voice",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 2",
+      "state_key": "ttsVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f00001d-0000-4000-ffff00000000001d"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 1",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00001d-0000-4000-ffff00000000001d",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_2_audiozonev2_1_tts_volume",
+    "original_name": "AudioZoneV2 1 TTS volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:account-voice",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f00001d-0000-4000-ffff00000000001d-tts_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 1 Volume",
       "icon": "mdi:volume-high",
       "max": 100,
@@ -9399,6 +11559,366 @@
     },
     "state": "unknown",
     "unique_id": "1f00001d-0000-4000-ffff00000000001d-volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 11 Alarm volume",
+      "icon": "mdi:alarm-light",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 2",
+      "state_key": "alarmVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f00001e-0000-4000-ffff00000000001e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 11",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f00001d-0000-4000-ffff00000000001d",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00001e-0000-4000-ffff00000000001e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_2_audiozonev2_11_alarm_volume",
+    "original_name": "AudioZoneV2 11 Alarm volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:alarm-light",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f00001e-0000-4000-ffff00000000001e-alarm_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 11 Bell volume",
+      "icon": "mdi:bell-ring",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 2",
+      "state_key": "bellVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f00001e-0000-4000-ffff00000000001e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 11",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f00001d-0000-4000-ffff00000000001d",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00001e-0000-4000-ffff00000000001e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_2_audiozonev2_11_bell_volume",
+    "original_name": "AudioZoneV2 11 Bell volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:bell-ring",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f00001e-0000-4000-ffff00000000001e-bell_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 11 Buzzer volume",
+      "icon": "mdi:alarm-bell",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 2",
+      "state_key": "buzzerVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f00001e-0000-4000-ffff00000000001e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 11",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f00001d-0000-4000-ffff00000000001d",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00001e-0000-4000-ffff00000000001e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_2_audiozonev2_11_buzzer_volume",
+    "original_name": "AudioZoneV2 11 Buzzer volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:alarm-bell",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f00001e-0000-4000-ffff00000000001e-buzzer_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 11 Default volume",
+      "icon": "mdi:volume-medium",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 2",
+      "state_key": "defaultVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f00001e-0000-4000-ffff00000000001e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 11",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f00001d-0000-4000-ffff00000000001d",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00001e-0000-4000-ffff00000000001e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_2_audiozonev2_11_default_volume",
+    "original_name": "AudioZoneV2 11 Default volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-medium",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f00001e-0000-4000-ffff00000000001e-default_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 11 Maximum volume",
+      "icon": "mdi:volume-high",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 2",
+      "state_key": "maxVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f00001e-0000-4000-ffff00000000001e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 11",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f00001d-0000-4000-ffff00000000001d",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00001e-0000-4000-ffff00000000001e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_2_audiozonev2_11_maximum_volume",
+    "original_name": "AudioZoneV2 11 Maximum volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-high",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f00001e-0000-4000-ffff00000000001e-max_volume"
+  },
+  {
+    "attributes": {
+      "category": "Category 4",
+      "device_type": "AudioZoneV2",
+      "friendly_name": "AudioZoneV2 11 TTS volume",
+      "icon": "mdi:account-voice",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Room 2",
+      "state_key": "ttsVolume",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "1f00001e-0000-4000-ffff00000000001e"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 11",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f00001d-0000-4000-ffff00000000001d",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00001e-0000-4000-ffff00000000001e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.room_2_audiozonev2_11_tts_volume",
+    "original_name": "AudioZoneV2 11 TTS volume",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:account-voice",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "1f00001e-0000-4000-ffff00000000001e-tts_volume"
   },
   {
     "attributes": {
@@ -11702,159 +14222,6 @@
   {
     "attributes": {
       "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 10 Alarm volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 9",
-      "state_key": "alarmVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000013-0000-4000-ffff000000000013"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 10",
-      "suggested_area": "Room 9",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000013-0000-4000-ffff000000000013",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_9_audiozonev2_10_alarm_volume",
-    "original_name": "AudioZoneV2 10 Alarm volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000013-0000-4000-ffff000000000013-alarm_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 10 Bell volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 9",
-      "state_key": "bellVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000013-0000-4000-ffff000000000013"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 10",
-      "suggested_area": "Room 9",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000013-0000-4000-ffff000000000013",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_9_audiozonev2_10_bell_volume",
-    "original_name": "AudioZoneV2 10 Bell volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000013-0000-4000-ffff000000000013-bell_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 10 Buzzer volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 9",
-      "state_key": "buzzerVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000013-0000-4000-ffff000000000013"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 10",
-      "suggested_area": "Room 9",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000013-0000-4000-ffff000000000013",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_9_audiozonev2_10_buzzer_volume",
-    "original_name": "AudioZoneV2 10 Buzzer volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000013-0000-4000-ffff000000000013-buzzer_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
       "device_class": "enum",
       "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 10 Client state",
@@ -11918,57 +14285,6 @@
     },
     "state": "unknown",
     "unique_id": "1f000013-0000-4000-ffff000000000013-client_state"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 10 Default volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 9",
-      "state_key": "defaultVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000013-0000-4000-ffff000000000013"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 10",
-      "suggested_area": "Room 9",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000013-0000-4000-ffff000000000013",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_9_audiozonev2_10_default_volume",
-    "original_name": "AudioZoneV2 10 Default volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000013-0000-4000-ffff000000000013-default_volume"
   },
   {
     "attributes": {
@@ -12079,57 +14395,6 @@
     },
     "state": "AudioZoneV2 8",
     "unique_id": "1f000013-0000-4000-ffff000000000013-group"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 10 Maximum volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 9",
-      "state_key": "maxVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000013-0000-4000-ffff000000000013"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 10",
-      "suggested_area": "Room 9",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000013-0000-4000-ffff000000000013",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_9_audiozonev2_10_maximum_volume",
-    "original_name": "AudioZoneV2 10 Maximum volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000013-0000-4000-ffff000000000013-max_volume"
   },
   {
     "attributes": {
@@ -12320,57 +14585,6 @@
     "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 10 TTS volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 9",
-      "state_key": "ttsVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000013-0000-4000-ffff000000000013"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 10",
-      "suggested_area": "Room 9",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000013-0000-4000-ffff000000000013",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_9_audiozonev2_10_tts_volume",
-    "original_name": "AudioZoneV2 10 TTS volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000013-0000-4000-ffff000000000013-tts_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 10 Current volume",
       "icon": "mdi:volume-high",
       "platform": "loxone",
@@ -12417,159 +14631,6 @@
     },
     "state": "unknown",
     "unique_id": "1f000013-0000-4000-ffff000000000013-volume_level"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 7 Alarm volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 6",
-      "state_key": "alarmVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000014-0000-4000-ffff000000000014"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 7",
-      "suggested_area": "Room 6",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000013-0000-4000-ffff000000000013",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000014-0000-4000-ffff000000000014",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_6_audiozonev2_7_alarm_volume",
-    "original_name": "AudioZoneV2 7 Alarm volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000014-0000-4000-ffff000000000014-alarm_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 7 Bell volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 6",
-      "state_key": "bellVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000014-0000-4000-ffff000000000014"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 7",
-      "suggested_area": "Room 6",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000013-0000-4000-ffff000000000013",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000014-0000-4000-ffff000000000014",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_6_audiozonev2_7_bell_volume",
-    "original_name": "AudioZoneV2 7 Bell volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000014-0000-4000-ffff000000000014-bell_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 7 Buzzer volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 6",
-      "state_key": "buzzerVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000014-0000-4000-ffff000000000014"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 7",
-      "suggested_area": "Room 6",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000013-0000-4000-ffff000000000013",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000014-0000-4000-ffff000000000014",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_6_audiozonev2_7_buzzer_volume",
-    "original_name": "AudioZoneV2 7 Buzzer volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000014-0000-4000-ffff000000000014-buzzer_volume"
   },
   {
     "attributes": {
@@ -12637,57 +14698,6 @@
     },
     "state": "unknown",
     "unique_id": "1f000014-0000-4000-ffff000000000014-client_state"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 7 Default volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 6",
-      "state_key": "defaultVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000014-0000-4000-ffff000000000014"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 7",
-      "suggested_area": "Room 6",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000013-0000-4000-ffff000000000013",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000014-0000-4000-ffff000000000014",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_6_audiozonev2_7_default_volume",
-    "original_name": "AudioZoneV2 7 Default volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000014-0000-4000-ffff000000000014-default_volume"
   },
   {
     "attributes": {
@@ -12798,57 +14808,6 @@
     },
     "state": "AudioZoneV2 8",
     "unique_id": "1f000014-0000-4000-ffff000000000014-group"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 7 Maximum volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 6",
-      "state_key": "maxVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000014-0000-4000-ffff000000000014"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 7",
-      "suggested_area": "Room 6",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000013-0000-4000-ffff000000000013",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000014-0000-4000-ffff000000000014",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_6_audiozonev2_7_maximum_volume",
-    "original_name": "AudioZoneV2 7 Maximum volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000014-0000-4000-ffff000000000014-max_volume"
   },
   {
     "attributes": {
@@ -13039,57 +14998,6 @@
     "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 7 TTS volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 6",
-      "state_key": "ttsVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000014-0000-4000-ffff000000000014"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 7",
-      "suggested_area": "Room 6",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000013-0000-4000-ffff000000000013",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000014-0000-4000-ffff000000000014",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_6_audiozonev2_7_tts_volume",
-    "original_name": "AudioZoneV2 7 TTS volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000014-0000-4000-ffff000000000014-tts_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 7 Current volume",
       "icon": "mdi:volume-high",
       "platform": "loxone",
@@ -13136,159 +15044,6 @@
     },
     "state": "unknown",
     "unique_id": "1f000014-0000-4000-ffff000000000014-volume_level"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 9 Alarm volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 8",
-      "state_key": "alarmVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000017-0000-4000-ffff000000000017"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 9",
-      "suggested_area": "Room 8",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000017-0000-4000-ffff000000000017",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_8_audiozonev2_9_alarm_volume",
-    "original_name": "AudioZoneV2 9 Alarm volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000017-0000-4000-ffff000000000017-alarm_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 9 Bell volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 8",
-      "state_key": "bellVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000017-0000-4000-ffff000000000017"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 9",
-      "suggested_area": "Room 8",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000017-0000-4000-ffff000000000017",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_8_audiozonev2_9_bell_volume",
-    "original_name": "AudioZoneV2 9 Bell volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000017-0000-4000-ffff000000000017-bell_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 9 Buzzer volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 8",
-      "state_key": "buzzerVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000017-0000-4000-ffff000000000017"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 9",
-      "suggested_area": "Room 8",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000017-0000-4000-ffff000000000017",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_8_audiozonev2_9_buzzer_volume",
-    "original_name": "AudioZoneV2 9 Buzzer volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000017-0000-4000-ffff000000000017-buzzer_volume"
   },
   {
     "attributes": {
@@ -13356,57 +15111,6 @@
     },
     "state": "unknown",
     "unique_id": "1f000017-0000-4000-ffff000000000017-client_state"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 9 Default volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 8",
-      "state_key": "defaultVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000017-0000-4000-ffff000000000017"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 9",
-      "suggested_area": "Room 8",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000017-0000-4000-ffff000000000017",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_8_audiozonev2_9_default_volume",
-    "original_name": "AudioZoneV2 9 Default volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000017-0000-4000-ffff000000000017-default_volume"
   },
   {
     "attributes": {
@@ -13519,57 +15223,6 @@
     },
     "state": "AudioZoneV2 5",
     "unique_id": "1f000017-0000-4000-ffff000000000017-group"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 9 Maximum volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 8",
-      "state_key": "maxVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000017-0000-4000-ffff000000000017"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 9",
-      "suggested_area": "Room 8",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000017-0000-4000-ffff000000000017",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_8_audiozonev2_9_maximum_volume",
-    "original_name": "AudioZoneV2 9 Maximum volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000017-0000-4000-ffff000000000017-max_volume"
   },
   {
     "attributes": {
@@ -13760,57 +15413,6 @@
     "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 9 TTS volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 8",
-      "state_key": "ttsVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000017-0000-4000-ffff000000000017"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 9",
-      "suggested_area": "Room 8",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000017-0000-4000-ffff000000000017",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_8_audiozonev2_9_tts_volume",
-    "original_name": "AudioZoneV2 9 TTS volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000017-0000-4000-ffff000000000017-tts_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 9 Current volume",
       "icon": "mdi:volume-high",
       "platform": "loxone",
@@ -13857,159 +15459,6 @@
     },
     "state": "unknown",
     "unique_id": "1f000017-0000-4000-ffff000000000017-volume_level"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 4 Alarm volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 4",
-      "state_key": "alarmVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000018-0000-4000-ffff000000000018"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 4",
-      "suggested_area": "Room 4",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000017-0000-4000-ffff000000000017",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000018-0000-4000-ffff000000000018",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_4_audiozonev2_4_alarm_volume",
-    "original_name": "AudioZoneV2 4 Alarm volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000018-0000-4000-ffff000000000018-alarm_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 4 Bell volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 4",
-      "state_key": "bellVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000018-0000-4000-ffff000000000018"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 4",
-      "suggested_area": "Room 4",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000017-0000-4000-ffff000000000017",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000018-0000-4000-ffff000000000018",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_4_audiozonev2_4_bell_volume",
-    "original_name": "AudioZoneV2 4 Bell volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000018-0000-4000-ffff000000000018-bell_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 4 Buzzer volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 4",
-      "state_key": "buzzerVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000018-0000-4000-ffff000000000018"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 4",
-      "suggested_area": "Room 4",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000017-0000-4000-ffff000000000017",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000018-0000-4000-ffff000000000018",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_4_audiozonev2_4_buzzer_volume",
-    "original_name": "AudioZoneV2 4 Buzzer volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000018-0000-4000-ffff000000000018-buzzer_volume"
   },
   {
     "attributes": {
@@ -14077,57 +15526,6 @@
     },
     "state": "unknown",
     "unique_id": "1f000018-0000-4000-ffff000000000018-client_state"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 4 Default volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 4",
-      "state_key": "defaultVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000018-0000-4000-ffff000000000018"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 4",
-      "suggested_area": "Room 4",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000017-0000-4000-ffff000000000017",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000018-0000-4000-ffff000000000018",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_4_audiozonev2_4_default_volume",
-    "original_name": "AudioZoneV2 4 Default volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000018-0000-4000-ffff000000000018-default_volume"
   },
   {
     "attributes": {
@@ -14240,57 +15638,6 @@
     },
     "state": "AudioZoneV2 5",
     "unique_id": "1f000018-0000-4000-ffff000000000018-group"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 4 Maximum volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 4",
-      "state_key": "maxVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000018-0000-4000-ffff000000000018"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 4",
-      "suggested_area": "Room 4",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000017-0000-4000-ffff000000000017",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000018-0000-4000-ffff000000000018",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_4_audiozonev2_4_maximum_volume",
-    "original_name": "AudioZoneV2 4 Maximum volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000018-0000-4000-ffff000000000018-max_volume"
   },
   {
     "attributes": {
@@ -14481,57 +15828,6 @@
     "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 4 TTS volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 4",
-      "state_key": "ttsVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000018-0000-4000-ffff000000000018"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 4",
-      "suggested_area": "Room 4",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000017-0000-4000-ffff000000000017",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000018-0000-4000-ffff000000000018",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_4_audiozonev2_4_tts_volume",
-    "original_name": "AudioZoneV2 4 TTS volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000018-0000-4000-ffff000000000018-tts_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 4 Current volume",
       "icon": "mdi:volume-high",
       "platform": "loxone",
@@ -14578,159 +15874,6 @@
     },
     "state": "unknown",
     "unique_id": "1f000018-0000-4000-ffff000000000018-volume_level"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 6 Alarm volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 5",
-      "state_key": "alarmVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000019-0000-4000-ffff000000000019"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 6",
-      "suggested_area": "Room 5",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000017-0000-4000-ffff000000000017",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000019-0000-4000-ffff000000000019",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_5_audiozonev2_6_alarm_volume",
-    "original_name": "AudioZoneV2 6 Alarm volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000019-0000-4000-ffff000000000019-alarm_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 6 Bell volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 5",
-      "state_key": "bellVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000019-0000-4000-ffff000000000019"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 6",
-      "suggested_area": "Room 5",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000017-0000-4000-ffff000000000017",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000019-0000-4000-ffff000000000019",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_5_audiozonev2_6_bell_volume",
-    "original_name": "AudioZoneV2 6 Bell volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000019-0000-4000-ffff000000000019-bell_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 6 Buzzer volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 5",
-      "state_key": "buzzerVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000019-0000-4000-ffff000000000019"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 6",
-      "suggested_area": "Room 5",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000017-0000-4000-ffff000000000017",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000019-0000-4000-ffff000000000019",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_5_audiozonev2_6_buzzer_volume",
-    "original_name": "AudioZoneV2 6 Buzzer volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000019-0000-4000-ffff000000000019-buzzer_volume"
   },
   {
     "attributes": {
@@ -14798,57 +15941,6 @@
     },
     "state": "unknown",
     "unique_id": "1f000019-0000-4000-ffff000000000019-client_state"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 6 Default volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 5",
-      "state_key": "defaultVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000019-0000-4000-ffff000000000019"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 6",
-      "suggested_area": "Room 5",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000017-0000-4000-ffff000000000017",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000019-0000-4000-ffff000000000019",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_5_audiozonev2_6_default_volume",
-    "original_name": "AudioZoneV2 6 Default volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000019-0000-4000-ffff000000000019-default_volume"
   },
   {
     "attributes": {
@@ -14961,57 +16053,6 @@
     },
     "state": "AudioZoneV2 5",
     "unique_id": "1f000019-0000-4000-ffff000000000019-group"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 6 Maximum volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 5",
-      "state_key": "maxVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000019-0000-4000-ffff000000000019"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 6",
-      "suggested_area": "Room 5",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000017-0000-4000-ffff000000000017",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000019-0000-4000-ffff000000000019",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_5_audiozonev2_6_maximum_volume",
-    "original_name": "AudioZoneV2 6 Maximum volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000019-0000-4000-ffff000000000019-max_volume"
   },
   {
     "attributes": {
@@ -15202,57 +16243,6 @@
     "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 6 TTS volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 5",
-      "state_key": "ttsVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f000019-0000-4000-ffff000000000019"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 6",
-      "suggested_area": "Room 5",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000017-0000-4000-ffff000000000017",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f000019-0000-4000-ffff000000000019",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_5_audiozonev2_6_tts_volume",
-    "original_name": "AudioZoneV2 6 TTS volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f000019-0000-4000-ffff000000000019-tts_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 6 Current volume",
       "icon": "mdi:volume-high",
       "platform": "loxone",
@@ -15299,159 +16289,6 @@
     },
     "state": "unknown",
     "unique_id": "1f000019-0000-4000-ffff000000000019-volume_level"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 1 Alarm volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 2",
-      "state_key": "alarmVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f00001d-0000-4000-ffff00000000001d"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 1",
-      "suggested_area": "Room 2",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f00001d-0000-4000-ffff00000000001d",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_2_audiozonev2_1_alarm_volume",
-    "original_name": "AudioZoneV2 1 Alarm volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f00001d-0000-4000-ffff00000000001d-alarm_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 1 Bell volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 2",
-      "state_key": "bellVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f00001d-0000-4000-ffff00000000001d"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 1",
-      "suggested_area": "Room 2",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f00001d-0000-4000-ffff00000000001d",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_2_audiozonev2_1_bell_volume",
-    "original_name": "AudioZoneV2 1 Bell volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f00001d-0000-4000-ffff00000000001d-bell_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 1 Buzzer volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 2",
-      "state_key": "buzzerVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f00001d-0000-4000-ffff00000000001d"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 1",
-      "suggested_area": "Room 2",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f00001d-0000-4000-ffff00000000001d",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_2_audiozonev2_1_buzzer_volume",
-    "original_name": "AudioZoneV2 1 Buzzer volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f00001d-0000-4000-ffff00000000001d-buzzer_volume"
   },
   {
     "attributes": {
@@ -15519,57 +16356,6 @@
     },
     "state": "unknown",
     "unique_id": "1f00001d-0000-4000-ffff00000000001d-client_state"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 1 Default volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 2",
-      "state_key": "defaultVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f00001d-0000-4000-ffff00000000001d"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 1",
-      "suggested_area": "Room 2",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f00001d-0000-4000-ffff00000000001d",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_2_audiozonev2_1_default_volume",
-    "original_name": "AudioZoneV2 1 Default volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f00001d-0000-4000-ffff00000000001d-default_volume"
   },
   {
     "attributes": {
@@ -15680,57 +16466,6 @@
     },
     "state": "AudioZoneV2 2",
     "unique_id": "1f00001d-0000-4000-ffff00000000001d-group"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 1 Maximum volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 2",
-      "state_key": "maxVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f00001d-0000-4000-ffff00000000001d"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 1",
-      "suggested_area": "Room 2",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f00001d-0000-4000-ffff00000000001d",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_2_audiozonev2_1_maximum_volume",
-    "original_name": "AudioZoneV2 1 Maximum volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f00001d-0000-4000-ffff00000000001d-max_volume"
   },
   {
     "attributes": {
@@ -15921,57 +16656,6 @@
     "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 1 TTS volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 2",
-      "state_key": "ttsVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f00001d-0000-4000-ffff00000000001d"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 1",
-      "suggested_area": "Room 2",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f000096-0000-4000-ffff000000000096",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f00001d-0000-4000-ffff00000000001d",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_2_audiozonev2_1_tts_volume",
-    "original_name": "AudioZoneV2 1 TTS volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f00001d-0000-4000-ffff00000000001d-tts_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 1 Current volume",
       "icon": "mdi:volume-high",
       "platform": "loxone",
@@ -16018,159 +16702,6 @@
     },
     "state": "unknown",
     "unique_id": "1f00001d-0000-4000-ffff00000000001d-volume_level"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 11 Alarm volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 2",
-      "state_key": "alarmVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f00001e-0000-4000-ffff00000000001e"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 11",
-      "suggested_area": "Room 2",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f00001d-0000-4000-ffff00000000001d",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f00001e-0000-4000-ffff00000000001e",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_2_audiozonev2_11_alarm_volume",
-    "original_name": "AudioZoneV2 11 Alarm volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f00001e-0000-4000-ffff00000000001e-alarm_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 11 Bell volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 2",
-      "state_key": "bellVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f00001e-0000-4000-ffff00000000001e"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 11",
-      "suggested_area": "Room 2",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f00001d-0000-4000-ffff00000000001d",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f00001e-0000-4000-ffff00000000001e",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_2_audiozonev2_11_bell_volume",
-    "original_name": "AudioZoneV2 11 Bell volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f00001e-0000-4000-ffff00000000001e-bell_volume"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 11 Buzzer volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 2",
-      "state_key": "buzzerVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f00001e-0000-4000-ffff00000000001e"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 11",
-      "suggested_area": "Room 2",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f00001d-0000-4000-ffff00000000001d",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f00001e-0000-4000-ffff00000000001e",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_2_audiozonev2_11_buzzer_volume",
-    "original_name": "AudioZoneV2 11 Buzzer volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f00001e-0000-4000-ffff00000000001e-buzzer_volume"
   },
   {
     "attributes": {
@@ -16238,57 +16769,6 @@
     },
     "state": "unknown",
     "unique_id": "1f00001e-0000-4000-ffff00000000001e-client_state"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 11 Default volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 2",
-      "state_key": "defaultVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f00001e-0000-4000-ffff00000000001e"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 11",
-      "suggested_area": "Room 2",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f00001d-0000-4000-ffff00000000001d",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f00001e-0000-4000-ffff00000000001e",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_2_audiozonev2_11_default_volume",
-    "original_name": "AudioZoneV2 11 Default volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f00001e-0000-4000-ffff00000000001e-default_volume"
   },
   {
     "attributes": {
@@ -16399,57 +16879,6 @@
     },
     "state": "AudioZoneV2 2",
     "unique_id": "1f00001e-0000-4000-ffff00000000001e-group"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 11 Maximum volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 2",
-      "state_key": "maxVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f00001e-0000-4000-ffff00000000001e"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 11",
-      "suggested_area": "Room 2",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f00001d-0000-4000-ffff00000000001d",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f00001e-0000-4000-ffff00000000001e",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_2_audiozonev2_11_maximum_volume",
-    "original_name": "AudioZoneV2 11 Maximum volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f00001e-0000-4000-ffff00000000001e-max_volume"
   },
   {
     "attributes": {
@@ -16634,57 +17063,6 @@
     },
     "state": "Stereo extension, Any speaker, Bluetooth supported",
     "unique_id": "1f00001e-0000-4000-ffff00000000001e-speaker_config"
-  },
-  {
-    "attributes": {
-      "category": "Category 4",
-      "device_type": "AudioZoneV2",
-      "friendly_name": "AudioZoneV2 11 TTS volume",
-      "icon": "mdi:volume-medium",
-      "platform": "loxone",
-      "room": "Room 2",
-      "state_key": "ttsVolume",
-      "unit_of_measurement": "%",
-      "uuid": "1f00001e-0000-4000-ffff00000000001e"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "AudioZoneV2",
-      "model_id": null,
-      "name": "AudioZoneV2 11",
-      "suggested_area": "Room 2",
-      "sw_version": null,
-      "via_device": [
-        [
-          "1f00001d-0000-4000-ffff00000000001d",
-          "loxone"
-        ]
-      ]
-    },
-    "device_identifiers": [
-      [
-        "1f00001e-0000-4000-ffff00000000001e",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.room_2_audiozonev2_11_tts_volume",
-    "original_name": "AudioZoneV2 11 TTS volume",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "diagnostic",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:volume-medium",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": "%"
-    },
-    "state": "unknown",
-    "unique_id": "1f00001e-0000-4000-ffff00000000001e-tts_volume"
   },
   {
     "attributes": {
@@ -24132,6 +24510,50 @@
   },
   {
     "attributes": {
+      "friendly_name": "AudioZoneV2 10 Loudness",
+      "icon": "mdi:equalizer"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 10",
+      "suggested_area": "Room 9",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000013-0000-4000-ffff000000000013",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.room_9_audiozonev2_10_loudness",
+    "original_name": "AudioZoneV2 10 Loudness",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:equalizer",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "1f000013-0000-4000-ffff000000000013-loudness"
+  },
+  {
+    "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 7 Bluetooth",
@@ -24179,6 +24601,50 @@
     },
     "state": "unknown",
     "unique_id": "1f000014-0000-4000-ffff000000000014-bluetooth"
+  },
+  {
+    "attributes": {
+      "friendly_name": "AudioZoneV2 7 Loudness",
+      "icon": "mdi:equalizer"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 7",
+      "suggested_area": "Room 6",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000013-0000-4000-ffff000000000013",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000014-0000-4000-ffff000000000014",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.room_6_audiozonev2_7_loudness",
+    "original_name": "AudioZoneV2 7 Loudness",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:equalizer",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "1f000014-0000-4000-ffff000000000014-loudness"
   },
   {
     "attributes": {
@@ -24232,6 +24698,50 @@
   },
   {
     "attributes": {
+      "friendly_name": "AudioZoneV2 9 Loudness",
+      "icon": "mdi:equalizer"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 9",
+      "suggested_area": "Room 8",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000017-0000-4000-ffff000000000017",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.room_8_audiozonev2_9_loudness",
+    "original_name": "AudioZoneV2 9 Loudness",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:equalizer",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "1f000017-0000-4000-ffff000000000017-loudness"
+  },
+  {
+    "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 4 Bluetooth",
@@ -24279,6 +24789,50 @@
     },
     "state": "unknown",
     "unique_id": "1f000018-0000-4000-ffff000000000018-bluetooth"
+  },
+  {
+    "attributes": {
+      "friendly_name": "AudioZoneV2 4 Loudness",
+      "icon": "mdi:equalizer"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 4",
+      "suggested_area": "Room 4",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000017-0000-4000-ffff000000000017",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000018-0000-4000-ffff000000000018",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.room_4_audiozonev2_4_loudness",
+    "original_name": "AudioZoneV2 4 Loudness",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:equalizer",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "1f000018-0000-4000-ffff000000000018-loudness"
   },
   {
     "attributes": {
@@ -24332,6 +24886,50 @@
   },
   {
     "attributes": {
+      "friendly_name": "AudioZoneV2 6 Loudness",
+      "icon": "mdi:equalizer"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 6",
+      "suggested_area": "Room 5",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000017-0000-4000-ffff000000000017",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f000019-0000-4000-ffff000000000019",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.room_5_audiozonev2_6_loudness",
+    "original_name": "AudioZoneV2 6 Loudness",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:equalizer",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "1f000019-0000-4000-ffff000000000019-loudness"
+  },
+  {
+    "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 1 Bluetooth",
@@ -24382,6 +24980,50 @@
   },
   {
     "attributes": {
+      "friendly_name": "AudioZoneV2 1 Loudness",
+      "icon": "mdi:equalizer"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 1",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f000096-0000-4000-ffff000000000096",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00001d-0000-4000-ffff00000000001d",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.room_2_audiozonev2_1_loudness",
+    "original_name": "AudioZoneV2 1 Loudness",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:equalizer",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "1f00001d-0000-4000-ffff00000000001d-loudness"
+  },
+  {
+    "attributes": {
       "category": "Category 4",
       "device_type": "AudioZoneV2",
       "friendly_name": "AudioZoneV2 11 Bluetooth",
@@ -24429,6 +25071,50 @@
     },
     "state": "unknown",
     "unique_id": "1f00001e-0000-4000-ffff00000000001e-bluetooth"
+  },
+  {
+    "attributes": {
+      "friendly_name": "AudioZoneV2 11 Loudness",
+      "icon": "mdi:equalizer"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AudioZoneV2",
+      "model_id": null,
+      "name": "AudioZoneV2 11",
+      "suggested_area": "Room 2",
+      "sw_version": null,
+      "via_device": [
+        [
+          "1f00001d-0000-4000-ffff00000000001d",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "1f00001e-0000-4000-ffff00000000001e",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.room_2_audiozonev2_11_loudness",
+    "original_name": "AudioZoneV2 11 Loudness",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:equalizer",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "1f00001e-0000-4000-ffff00000000001e-loudness"
   },
   {
     "attributes": {

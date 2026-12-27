@@ -11,7 +11,10 @@ next, previous and volume up/down and a number "Volume" (not with external
 volume pulses), the same as the media player's controls; sensors of the
 play state and current volume, and of the settings in ``details``
 (speaker configuration, disabled features, group: ``groupName``,
-``playerGroup``, ``groupObjects``); the Audioserver and client state and the event volumes (sensors; no 17.3 command sets them), the
+``playerGroup``, ``groupObjects``); the Audioserver and client state (sensors); the zone's volume settings
+(numbers in the configuration section: default, maximum, alarm, bell, buzzer and TTS volume, with the
+AudioZone V1 commands, experimental: 17.3 lists none for AudioZoneV2) and Loudness (a switch on the
+Audioserver, controls/audio_settings.py), the
 client power and the reset input (binary sensors), Bluetooth (switch,
 ``bluetooth/{1|0}``), and buttons for ``resetbluetoothpairings`` and
 ``presence/{on,off}`` (the latter when the block uses presence).
@@ -57,9 +60,12 @@ _DIAG = {"category": EntityCategory.DIAGNOSTIC}
 _CONFIG = {"category": EntityCategory.CONFIG}
 
 
-def _event_volume(key: str, state: str, name: str) -> SensorSpec:
-    # The 17.3 commands set none of these volumes; they are shown only.
-    return SensorSpec(key=key, state=state, name=name, unit=PERCENTAGE, icon="mdi:volume-medium", **_DIAG)
+def _zone_volume(key: str, state: str, name: str, command: str, icon: str = "mdi:volume-medium") -> NumberSpec:
+    # Experimental: 17.3 lists these commands for the AudioZone (V1) only
+    # (maxvolume not even there). The value is always the Miniserver's state,
+    # so a command the block does not take shows the old value again.
+    return NumberSpec(key=key, state=state, name=name, command=f"{command}/{{value}}", min=0, max=100, step=1,
+                      unit=PERCENTAGE, mode=NumberMode.SLIDER, icon=icon, **_CONFIG)
 
 
 def _presence_used(control: dict) -> bool:
@@ -155,12 +161,6 @@ AUDIO_ZONE_V2_SENSORS = (
                options=list(SERVER_STATES.values()), value=mapped(SERVER_STATES), **_DIAG),
     SensorSpec(key="client_state", state="clientState", name="Client state", device_class=SensorDeviceClass.ENUM,
                options=list(CLIENT_STATES.values()), value=mapped(CLIENT_STATES), **_DIAG),
-    _event_volume("default_volume", "defaultVolume", "Default volume"),
-    _event_volume("alarm_volume", "alarmVolume", "Alarm volume"),
-    _event_volume("bell_volume", "bellVolume", "Bell volume"),
-    _event_volume("buzzer_volume", "buzzerVolume", "Buzzer volume"),
-    _event_volume("tts_volume", "ttsVolume", "TTS volume"),
-    _event_volume("max_volume", "maxVolume", "Maximum volume"),
     SensorSpec(key="presence_from", state="presenceFrom", name="Presence simulation from", value=presence_time,
                attributes=lambda v, c: {"raw": v}, icon="mdi:clock-start", **_DIAG),
     SensorSpec(key="presence_to", state="presenceTo", name="Presence simulation to", value=presence_time,
@@ -180,6 +180,12 @@ AUDIO_ZONE_V2_SWITCHES = (
                icon="mdi:bluetooth", **_CONFIG),
 )
 
+def _loudness(control: dict, ctx: SetupContext) -> list:
+    from .audio_settings import loudness_switches
+
+    return loudness_switches(control, ctx)
+
+
 def _absolute_volume(control: dict) -> bool:
     """Not with external up/down volume pulses (details.volumeModes bit 2)."""
     return not (integer((control.get("details") or {}).get("volumeModes")) or 0) & 0x04
@@ -190,6 +196,13 @@ def _absolute_volume(control: dict) -> bool:
 AUDIO_ZONE_V2_NUMBERS = (
     NumberSpec(key="volume", state="volume", name="Volume", command="volume/{value}", min=0, max=100, step=1,
                unit=PERCENTAGE, mode=NumberMode.SLIDER, when=_absolute_volume, icon="mdi:volume-high"),
+    # The zone's volume settings, in the configuration section.
+    _zone_volume("default_volume", "defaultVolume", "Default volume", "defaultvolume"),
+    _zone_volume("max_volume", "maxVolume", "Maximum volume", "maxvolume", icon="mdi:volume-high"),
+    _zone_volume("alarm_volume", "alarmVolume", "Alarm volume", "alarmvolume", icon="mdi:alarm-light"),
+    _zone_volume("bell_volume", "bellVolume", "Bell volume", "bellvolume", icon="mdi:bell-ring"),
+    _zone_volume("buzzer_volume", "buzzerVolume", "Buzzer volume", "buzzervolume", icon="mdi:alarm-bell"),
+    _zone_volume("tts_volume", "ttsVolume", "TTS volume", "ttsvolume", icon="mdi:account-voice"),
 )
 
 AUDIO_ZONE_V2_BUTTONS = (
@@ -230,7 +243,7 @@ CONTROLS = spec_controls(("Alarm",), sensors=ALARM_SENSORS, switches=ALARM_SWITC
 ) + spec_controls(
     ("AudioZoneV2",),
     sensors=AUDIO_ZONE_V2_SENSORS,
-    extra={Platform.SENSOR: _zone_details},
+    extra={Platform.SENSOR: _zone_details, Platform.SWITCH: _loudness},
     binary_sensors=AUDIO_ZONE_V2_BINARY_SENSORS,
     switches=AUDIO_ZONE_V2_SWITCHES,
     buttons=AUDIO_ZONE_V2_BUTTONS,
