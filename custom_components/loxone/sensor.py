@@ -8,7 +8,7 @@ https://github.com/JoDehli/PyLoxone
 import json
 import logging
 import re
-from functools import cached_property
+from functools import cached_property, partial
 from typing import Any
 
 import homeassistant.helpers.config_validation as cv
@@ -28,6 +28,7 @@ from homeassistant.const import (CONF_DEVICE_CLASS, CONF_NAME,
                                  UnitOfVolumeFlowRate, EntityCategory)
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir, entity_registry as er
+from homeassistant.helpers import entity_platform
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -346,6 +347,18 @@ async def async_setup_entry(
                 entity.classify(custom)
 
     async_add_entities(entities, update_before_add=True)
+
+    try:
+        platform = entity_platform.async_get_current_platform()
+    except RuntimeError:  # called directly, not by a platform (tests)
+        return
+    # The loads of an energy manager (controls/energy_manager2.py).
+    from .controls.energy_manager2 import ACTIONS as LOAD_ACTIONS, async_handle_action as handle_load_action
+
+    for name, (schema, method) in LOAD_ACTIONS.items():
+        platform.async_register_entity_service(
+            name, schema, partial(handle_load_action, method=method, fields=[str(key) for key in schema])
+        )
 
 
 class LoxoneCustomSensor(LoxoneEntity, SensorEntity):

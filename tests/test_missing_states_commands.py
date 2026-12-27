@@ -129,6 +129,27 @@ def test_set_position_and_tilt_sends_one_command():
 # --- ClimateControllerUS ------------------------------------------------------
 
 
+async def test_climate_controller_us_stage_outdoor_and_service_mode():
+    control = make_control("ClimateControllerUS", UUID, ["stage", "outdoorTempInfo", "outdoorTempMode", "thresholdH",
+                                                         "thresholdC", "serviceMode", "mode"],
+                           details={"connectedInputs": 0})
+    sensors = {e.unique_id.removeprefix(f"{UUID}-"): e for e in build(Platform.SENSOR, control)
+               if hasattr(e, "control")}
+    await push(sensors.values(), stage=2, outdoorTempInfo=1, outdoorTempMode=3, thresholdH=20, thresholdC=30)
+    assert sensors["stage"].native_value == "second_stage"
+    assert sensors["outdoor-temp-info"].native_value == "ok"
+    assert sensors["outdoor-temp-mode"].native_value == "current"
+    assert sensors["threshold-heat"].native_value == 20
+    assert sensors["threshold-cool"].native_value == 30
+    selects = build(Platform.SELECT, control)
+    service = next(e for e in selects if e.unique_id.endswith("-service-mode"))
+    await service.async_select_option("Fan on")
+    assert selects.sent == ["setServiceMode/4"]
+
+
+# --- AudioZoneV2 --------------------------------------------------------------
+
+
 async def test_ventilation_override_until():
     control = make_control("Ventilation", UUID, ["overwriteUntil"])
     sensors = build(Platform.SENSOR, control).by_key()
@@ -136,6 +157,25 @@ async def test_ventilation_override_until():
     assert sensors["overwrite_until"].native_value == dt.datetime.fromtimestamp(1_800_000_000, UTC)
     await push([sensors["overwrite_until"]], overwriteUntil=0)
     assert sensors["overwrite_until"].native_value is None
+
+
+async def test_spot_price_forecast_time_and_hourcounter_unit():
+    spot = build(Platform.SENSOR, make_control("SpotPriceOptimizer", UUID, ["forecastsTimestamp"])).by_key()
+    moment = dt.datetime(2026, 12, 26, 13, 0, tzinfo=UTC)
+    await push(spot.values(), forecastsTimestamp=_seconds_2009(moment))
+    assert spot["forecasts-time"].native_value == moment
+    counter = build(Platform.SENSOR, make_control("Hourcounter", UUID, ["stateUnit"])).by_key()
+    await push(counter.values(), stateUnit=2)
+    assert counter["state-unit"].native_value == "hours"
+
+
+async def test_remote_timeout_attribute():
+    (remote,) = build(Platform.REMOTE, make_control("Remote", UUID, ["mode", "active", "timeout"]))
+    await push([remote], timeout=1500, mode=0)
+    assert remote._extra_attributes()["timeout_ms"] == 1500
+
+
+# --- IRoomController (v1) -----------------------------------------------------
 
 
 def test_room_controller_v1_attributes():
@@ -154,6 +194,74 @@ def test_room_controller_v1_attributes():
 
 # --- AlarmClock ---------------------------------------------------------------
 
+
+STEAK_STATES = ["sensorInfo", "targetYellow", "targetGreen", "availableControls", "activeControl",
+                "currentTemperatures", "temperatureYellow", "temperatureGreen"]
+SENSOR_INFO = json.dumps([{"name": "Brisket", "connected": True, "target": 85},
+                          {"name": "Meat", "connected": False, "target": 100}])
+
+
+async def test_steak_thermo_sensor_settings():
+    control = make_control("SteakThermo", UUID, STEAK_STATES)
+    numbers, texts = build(Platform.NUMBER, control), build(Platform.TEXT, control)
+    binaries = build(Platform.BINARY_SENSOR, control).by_key()
+    await push([*numbers, *texts, *binaries.values()], sensorInfo=SENSOR_INFO, targetYellow=85, targetGreen=100)
+    yellow = numbers.by_key()["yellow-target-set"]
+    assert yellow.native_value == 85
+    await yellow.async_set_native_value(90)
+    green_name = texts.by_key()["green-name"]
+    assert green_name.native_value == "Meat"
+    await green_name.async_set_value("Chicken")
+    assert numbers.sent == ["setSensor/0/90/Brisket"]
+    assert texts.sent == ["setSensor/1/100/Chicken"]
+    with pytest.raises(ServiceValidationError):
+        await green_name.async_set_value("a/b")
+    assert binaries["yellow-connected"].is_on is True
+    assert binaries["green-connected"].is_on is False
+
+
+async def test_steak_thermo_active_control_and_temperatures():
+    control = make_control("SteakThermo", UUID, STEAK_STATES)
+    selects = build(Platform.SELECT, control)
+    (select,) = selects
+    assert select.available is False  # no options yet
+    controls = json.dumps([{"name": "Kitchen", "uuid": "a"}, {"name": "Garden", "uuid": "b"}])
+    await push(selects, availableControls=controls, activeControl=1)
+    assert select.options == ["Kitchen", "Garden"]
+    assert select.current_option == "Garden"
+    await select.async_select_option("Kitchen")
+    assert selects.sent == ["setActive/0"]
+    temperatures = build(Platform.SENSOR, control).by_key()["temperatures"]
+    assert temperatures.entity_registry_enabled_default is False
+    await push([temperatures], currentTemperatures="[82, 148.5]")
+    assert temperatures.native_value == "82, 148.5"
+
+
+# --- PulseAt ------------------------------------------------------------------
+
+
+async def test_pulse_at_time_one_time_pulse_and_type():
+    control = make_control("PulseAt", UUID, ["startTime", "oneTimePulseDate", "type", "pulseDuration"])
+    (start,) = build(Platform.TIME, control)
+    sent: list[str] = []
+    start.send = sent.append
+    start.async_write_ha_state = lambda: None
+    await push([start], startTime=8 * 3600 + 15 * 60)
+    assert start.native_value == dt.time(8, 15)
+    await start.async_set_value(dt.time(6, 30))
+    (one_time,) = build(Platform.DATETIME, control)
+    one_time.send = sent.append
+    future = dt.datetime.now(UTC).replace(microsecond=0) + dt.timedelta(days=1)
+    await one_time.async_set_value(future)
+    with pytest.raises(ServiceValidationError):
+        await one_time.async_set_value(future - dt.timedelta(days=2))
+    numbers = build(Platform.NUMBER, control)
+    await numbers.by_key()["type"].async_set_native_value(2)
+    assert sent == ["setTime/23400", f"setOneTimePulse/{_seconds_2009(future)}"]
+    assert numbers.sent == ["setType/2"]
+
+
+# --- AC control ---------------------------------------------------------------
 
 AC_STATES = ["status", "mode", "fan", "ventMode", "fanspeeds", "airflows", "pauseUntil", "pauseReason", "pauseTime",
              "Override", "settings", "defaultFan", "silentMode", "temperature", "targetTemperature"]
@@ -220,6 +328,41 @@ def test_ac_control_actions():
 # --- Irrigation, TouchDisplayController, PoolController, PresenceDetector ----
 
 
+async def test_irrigation_zone_durations():
+    control = make_control("Irrigation", UUID, ["zones", "currentZone"])
+    numbers = build(Platform.NUMBER, control)
+    assert len(numbers) == 8
+    zones = json.dumps([{"id": 0, "name": "Lawn", "duration": 600},
+                        {"id": 1, "name": "Beds", "duration": 300, "setByLogic": True}])
+    await push(numbers, zones=zones)
+    by_key = numbers.by_key()
+    first, second, third = by_key["zone-1-duration"], by_key["zone-2-duration"], by_key["zone-3-duration"]
+    assert first.available and first.native_value == 600
+    assert first._extra_attributes()["zone_name"] == "Lawn"
+    assert not second.available  # set by logic
+    assert not third.available  # no such zone
+    await first.async_set_native_value(900)
+    assert numbers.sent == ["setDuration/0=900"]
+
+
+async def test_touch_display_background_colour():
+    control = make_control("TouchDisplayController", UUID, ["backgroundColor"])
+    texts = build(Platform.TEXT, control)
+    (colour,) = texts
+    await push(texts, backgroundColor="#3a4e56")
+    assert colour.native_value == "#3a4e56"
+    await colour.async_set_value("#3a4e56")
+    assert texts.sent == ["setBackgroundColor/#3A4E56"]
+
+
+async def test_pool_controller_reset_and_child_lock():
+    buttons = build(Platform.BUTTON, make_control("PoolController", UUID, ["error", "delayTime"]))
+    keys = buttons.by_key()
+    for key in ("reset", "child-lock-on", "child-lock-off"):
+        await keys[key].async_press()
+    assert buttons.sent[-3:] == ["reset", "disable/1", "disable/0"]
+
+
 async def test_presence_detector_presence_for_a_duration():
     control = make_control("PresenceDetector", "0f000000-0000-0000-ffff00000000abce", ["active", "time"])
     numbers = build(Platform.NUMBER, control)
@@ -234,3 +377,21 @@ async def test_presence_detector_presence_for_a_duration():
 
 # --- EnergyManager2 -----------------------------------------------------------
 
+LOADS = json.dumps([{"id": 1, "name": "Boiler", "uuid": "load-boiler", "prio": 1},
+                    {"id": 2, "name": "Car", "uuid": "load-car", "prio": 2}])
+
+
+async def test_energy_manager_load_actions():
+    from custom_components.loxone.controls.energy_manager2 import ACTIONS
+
+    sensors = build(Platform.SENSOR, make_control("EnergyManager2", UUID, ["loads"]))
+    loads = sensors.by_key()["loads"]
+    await push([loads], loads=LOADS)
+    loads.set_load("Car", "activate")
+    loads.set_load("load-boiler", "automatic")
+    loads.set_load_order(**vol.Schema(ACTIONS["set_energy_manager_load_order"][0])({"loads": ["Car", "1"]}))
+    assert sensors.sent == ["load-car/activate", "load-boiler/automatic", "order/load-car,load-boiler"]
+    with pytest.raises(ServiceValidationError):
+        loads.set_load_order(["Car"])  # every load once
+    with pytest.raises(ServiceValidationError):
+        loads.set_load("Pool", "activate")

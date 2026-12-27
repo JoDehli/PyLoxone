@@ -54,3 +54,8 @@ async def test_binary_sensors_switch_and_buttons():
     for button in buttons:
         await button.async_press()
     assert buttons.sent == ["mute", "confirm", "startDrill"]
+
+
+def test_pv_forecast_as_miniservers_name_it():
+    control = make_control("PvProductionForecast", "1d000000-0000-0000-ffff000000000002", ["today", "tomorrow"])
+    assert build(Platform.SENSOR, control)

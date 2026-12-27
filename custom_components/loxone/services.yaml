@@ -771,3 +771,32 @@ set_daylight_type:
             - direct
             - indirect
 
+set_energy_manager_load:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    load:
+      required: true
+      selector:
+        text:
+    action:
+      required: true
+      selector:
+        select:
+          options:
+            - activate
+            - deactivate
+            - automatic
+
+set_energy_manager_load_order:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    loads:
+      required: true
+      selector:
+        object:

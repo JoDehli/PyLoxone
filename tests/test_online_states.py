@@ -12,6 +12,11 @@ UUID = "on000000-0000-0000-ffff000000000001"
 # (type, state, details, key, {value: is_on})
 CASES = [
     ("Jalousie", "deviceState", {"animation": 0}, "online", {0: None, 1: False, 2: True}),
+    ("SteakThermo", "deviceState", {}, "online", {0: True, 1: False, 2: False, 3: True, 4: None}),
+    ("CarCharger", "status", {}, "online", {0: False, 1: False, 2: True}),
+    ("PoolController", "error", {}, "online", {0: True, 2: True, 3: False}),
+    ("Fronius", "online", {}, "online", {0: True, 1: False}),
+    ("NfcCodeTouch", "deviceState", {}, "online", {0: True, 1: False}),
 ]
 
 

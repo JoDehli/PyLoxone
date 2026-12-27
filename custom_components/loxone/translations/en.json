@@ -822,6 +822,30 @@
           "description": "direct or indirect."
         }
       }
+    },
+    "set_energy_manager_load": {
+      "name": "Set energy manager load",
+      "description": "Activates or deactivates a load of a Loxone energy manager until midnight, or sets it back to automatic.",
+      "fields": {
+        "load": {
+          "name": "Load",
+          "description": "Name, uuid or id of the load (see the attribute \"loads\")."
+        },
+        "action": {
+          "name": "Action",
+          "description": "activate, deactivate or automatic."
+        }
+      }
+    },
+    "set_energy_manager_load_order": {
+      "name": "Set energy manager load order",
+      "description": "Sets the priority of all loads of a Loxone energy manager, highest first.",
+      "fields": {
+        "loads": {
+          "name": "Loads",
+          "description": "Every load once (name, uuid or id), highest priority first."
+        }
+      }
     }
   },
   "issues": {

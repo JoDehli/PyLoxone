@@ -822,6 +822,30 @@
           "description": "direct of indirect."
         }
       }
+    },
+    "set_energy_manager_load": {
+      "name": "Verbruiker van energiemanager instellen",
+      "description": "Schakelt een verbruiker van een Loxone-energiemanager tot middernacht in of uit, of zet hem terug op automatisch.",
+      "fields": {
+        "load": {
+          "name": "Verbruiker",
+          "description": "Naam, uuid of id van de verbruiker (zie het attribuut \"loads\")."
+        },
+        "action": {
+          "name": "Actie",
+          "description": "activate, deactivate of automatic."
+        }
+      }
+    },
+    "set_energy_manager_load_order": {
+      "name": "Volgorde van verbruikers instellen",
+      "description": "Stelt de prioriteit van alle verbruikers van een Loxone-energiemanager in, hoogste eerst.",
+      "fields": {
+        "loads": {
+          "name": "Verbruikers",
+          "description": "Elke verbruiker één keer (naam, uuid of id), hoogste prioriteit eerst."
+        }
+      }
     }
   },
   "issues": {

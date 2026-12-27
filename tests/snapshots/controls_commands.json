@@ -164,6 +164,34 @@
   {
     "attributes": {
       "category": "Security",
+      "device_type": "NfcCodeTouch",
+      "friendly_name": "Entry NFC NFC available",
+      "icon": "mdi:nfc",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "deviceState",
+      "uuid": "13a9fb56-01bb-fda5-ffff47167370ed09"
+    },
+    "entity_id": "binary_sensor.hall_entry_nfc_nfc_available",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "connectivity",
+      "device_type": "NfcCodeTouch",
+      "friendly_name": "Entry NFC Online",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "deviceState",
+      "uuid": "13a9fb56-01bb-fda5-ffff47167370ed09"
+    },
+    "entity_id": "binary_sensor.hall_entry_nfc_online",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
+      "category": "Security",
       "device_class": "motion",
       "device_type": "presence",
       "friendly_name": "Hallway Presence",
@@ -598,6 +626,32 @@
   },
   {
     "attributes": {
+      "category": "Energy",
+      "device_type": "EnergyManager2",
+      "friendly_name": "Energy Manager 2 Manage now",
+      "icon": "mdi:refresh",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01e8-96d7-ffff-f656e65726779320001b0"
+    },
+    "entity_id": "button.hall_energy_manager_2_manage_now",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.hall_energy_manager_2_manage_now",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01e8-96d7-ffff-f656e65726779320001b0",
+        "manage",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
       "category": "Security",
       "device_type": "PresenceDetector",
       "friendly_name": "Hallway Presence Presence off",
@@ -671,6 +725,58 @@
       [
         "63746c3a-0161-9747-ffff-f64756365205000097",
         "pulse",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownDigital",
+      "friendly_name": "Stairwell Down",
+      "icon": "mdi:arrow-down",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01c2-96d7-ffff-f5726172626c000192"
+    },
+    "entity_id": "button.hall_stairwell_down",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.hall_stairwell_down",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "PulseDown",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownDigital",
+      "friendly_name": "Stairwell Up",
+      "icon": "mdi:arrow-up",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01c2-96d7-ffff-f5726172626c000192"
+    },
+    "entity_id": "button.hall_stairwell_up",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.hall_stairwell_up",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "PulseUp",
         null
       ]
     ],
@@ -1624,6 +1730,68 @@
   },
   {
     "attributes": {
+      "active_scene": null,
+      "category": "Comfort",
+      "color_mode": null,
+      "device_type": "LightsceneRGB",
+      "effect": null,
+      "effect_list": [],
+      "friendly_name": "Cinema Light 1",
+      "icon": "mdi:palette",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "supported_color_modes": [
+        "onoff"
+      ],
+      "supported_features": 4,
+      "uuid": "1cf643a3-0083-7c35-ffff47167370ed09"
+    },
+    "entity_id": "light.bedroom_cinema_light_1",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "light.bedroom_cinema_light_1",
+    "error": null,
+    "sent": [
+      [
+        "1cf643a3-0083-7c35-ffff47167370ed09",
+        "on",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.bedroom_cinema_light_1",
+    "error": null,
+    "sent": [
+      [
+        "1cf643a3-0083-7c35-ffff47167370ed09",
+        "off",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {
+      "brightness": 128
+    },
+    "entity_id": "light.bedroom_cinema_light_1",
+    "error": null,
+    "sent": [
+      [
+        "1cf643a3-0083-7c35-ffff47167370ed09",
+        "on",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "attributes": {
       "brightness": 127.5,
       "category": "Comfort",
       "color_mode": "brightness",
@@ -1743,6 +1911,68 @@
       [
         "63746c3a-019f-9616-ffff-4616c6f6e652000159",
         50,
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "attributes": {
+      "active_scene": null,
+      "category": "Comfort",
+      "color_mode": null,
+      "device_type": "LightsceneRGB",
+      "effect": null,
+      "effect_list": [],
+      "friendly_name": "Cinema Light 2",
+      "icon": "mdi:palette",
+      "platform": "loxone",
+      "room": "Parlour",
+      "supported_color_modes": [
+        "onoff"
+      ],
+      "supported_features": 4,
+      "uuid": "1d6c95a2-00b6-e46f-ffff0d3a09848c7c"
+    },
+    "entity_id": "light.parlour_cinema_light_2",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "light.parlour_cinema_light_2",
+    "error": null,
+    "sent": [
+      [
+        "1d6c95a2-00b6-e46f-ffff0d3a09848c7c",
+        "on",
+        null
+      ]
+    ],
+    "service": "turn_on"
+  },
+  {
+    "data": {},
+    "entity_id": "light.parlour_cinema_light_2",
+    "error": null,
+    "sent": [
+      [
+        "1d6c95a2-00b6-e46f-ffff0d3a09848c7c",
+        "off",
+        null
+      ]
+    ],
+    "service": "turn_off"
+  },
+  {
+    "data": {
+      "brightness": 128
+    },
+    "entity_id": "light.parlour_cinema_light_2",
+    "error": null,
+    "sent": [
+      [
+        "1d6c95a2-00b6-e46f-ffff0d3a09848c7c",
+        "on",
         null
       ]
     ],
@@ -2730,6 +2960,110 @@
   {
     "attributes": {
       "category": "Comfort",
+      "device_class": "power",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 2 limit",
+      "icon": "mdi:speedometer",
+      "max": 11.0,
+      "min": 1.4,
+      "mode": "box",
+      "mode_id": 2,
+      "mode_name": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": false,
+      "step": 0.1,
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "entity_id": "number.parlour_wallbox_mode_2_limit",
+    "state": "unknown"
+  },
+  {
+    "data": {
+      "value": 1.4
+    },
+    "entity_id": "number.parlour_wallbox_mode_2_limit",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "updateMode/2/1.4/",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 11.0
+    },
+    "entity_id": "number.parlour_wallbox_mode_2_limit",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "updateMode/2/11/",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "power",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 3 limit",
+      "icon": "mdi:speedometer",
+      "max": 11.0,
+      "min": 1.4,
+      "mode": "box",
+      "mode_id": 3,
+      "mode_name": "Eco",
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": false,
+      "step": 0.1,
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "entity_id": "number.parlour_wallbox_mode_3_limit",
+    "state": "unknown"
+  },
+  {
+    "data": {
+      "value": 1.4
+    },
+    "entity_id": "number.parlour_wallbox_mode_3_limit",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "updateMode/3/1.4/Eco",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 11.0
+    },
+    "entity_id": "number.parlour_wallbox_mode_3_limit",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "updateMode/3/11/Eco",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "device_type": "Radio",
       "friendly_name": "Ventilation Radio",
       "locked": null,
@@ -3106,6 +3440,66 @@
   {
     "attributes": {
       "category": "Security",
+      "device_type": "Tracker",
+      "friendly_name": "Device Tracker",
+      "icon": "mdi:format-list-bulleted",
+      "platform": "loxone",
+      "room": "Garden",
+      "state_key": "entries",
+      "uuid": "63746c3a-01c4-96d7-ffff-f726636b6572000194"
+    },
+    "entity_id": "sensor.garden_device_tracker",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "Tracker",
+      "friendly_name": "Device Tracker Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Garden",
+      "uuid": "63746c3a-01c4-96d7-ffff-f726636b6572000194"
+    },
+    "entity_id": "sensor.garden_device_tracker_maximum_entries",
+    "state": "5"
+  },
+  {
+    "attributes": {
+      "category": "Energy",
+      "device_class": "energy",
+      "device_type": "Wallbox",
+      "friendly_name": "Wallbox Garage Energy",
+      "platform": "loxone",
+      "room": "Garden",
+      "state_class": "total_increasing",
+      "state_key": "total",
+      "unit_of_measurement": "kWh",
+      "uuid": "63746c3a-01f8-96d7-ffff-f57616c6c626f786761720001d0"
+    },
+    "entity_id": "sensor.garden_wallbox_garage_energy",
+    "state": "1.0"
+  },
+  {
+    "attributes": {
+      "category": "Energy",
+      "device_class": "power",
+      "device_type": "Wallbox",
+      "friendly_name": "Wallbox Garage Power",
+      "icon": "mdi:ev-station",
+      "platform": "loxone",
+      "room": "Garden",
+      "state_class": "measurement",
+      "state_key": "actual",
+      "unit_of_measurement": "W",
+      "uuid": "63746c3a-01f8-96d7-ffff-f57616c6c626f786761720001d0"
+    },
+    "entity_id": "sensor.garden_wallbox_garage_power",
+    "state": "1.0"
+  },
+  {
+    "attributes": {
+      "category": "Security",
       "device_class": "timestamp",
       "device_type": "Alarm",
       "friendly_name": "Entrance Alarm Next level at",
@@ -3116,6 +3510,85 @@
     },
     "entity_id": "sensor.hall_entrance_alarm_next_level_at",
     "state": "unknown"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "enum",
+      "device_type": "NfcCodeTouch",
+      "friendly_name": "Entry NFC Authentication",
+      "options": [
+        "two_factor",
+        "code_or_nfc",
+        "nfc",
+        "code",
+        "ocpp"
+      ],
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "keyPadAuthType",
+      "uuid": "13a9fb56-01bb-fda5-ffff47167370ed09"
+    },
+    "entity_id": "sensor.hall_entry_nfc_authentication",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "timestamp",
+      "device_type": "NfcCodeTouch",
+      "friendly_name": "Entry NFC Codes changed",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "codeDate",
+      "uuid": "13a9fb56-01bb-fda5-ffff47167370ed09"
+    },
+    "entity_id": "sensor.hall_entry_nfc_codes_changed",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "timestamp",
+      "device_type": "NfcCodeTouch",
+      "friendly_name": "Entry NFC Last access",
+      "icon": "mdi:history",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "historyDate",
+      "uuid": "13a9fb56-01bb-fda5-ffff47167370ed09"
+    },
+    "entity_id": "sensor.hall_entry_nfc_last_access",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "Tracker",
+      "friendly_name": "Home Alarm Alarm Sensors",
+      "icon": "mdi:format-list-bulleted",
+      "parent_type": "Alarm",
+      "parent_uuid": "63746c3a-01a7-96d6-ffff-0416c61726d3000167",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "entries",
+      "uuid": "63746c3a-01a7-96d6-ffff-0416c61726d3000167/sensors"
+    },
+    "entity_id": "sensor.hall_home_alarm_alarm_sensors",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "Tracker",
+      "friendly_name": "Home Alarm Alarm Sensors Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01a7-96d6-ffff-0416c61726d3000167/sensors"
+    },
+    "entity_id": "sensor.hall_home_alarm_alarm_sensors_maximum_entries",
+    "state": "40"
   },
   {
     "attributes": {
@@ -3772,6 +4245,7 @@
   {
     "attributes": {
       "category": "Comfort",
+      "connected_inputs": null,
       "device_type": "Wallbox2",
       "friendly_name": "Wallbox Charging allowed",
       "platform": "loxone",
@@ -3851,6 +4325,93 @@
         null
       ]
     ],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 1 name",
+      "icon": "mdi:rename",
+      "max": 64,
+      "min": 0,
+      "mode": "text",
+      "mode_id": 1,
+      "mode_name": null,
+      "pattern": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": true,
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "entity_id": "text.parlour_wallbox_mode_1_name",
+    "state": ""
+  },
+  {
+    "data": {
+      "value": "snapshot"
+    },
+    "entity_id": "text.parlour_wallbox_mode_1_name",
+    "error": "HomeAssistantError",
+    "sent": [],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 2 name",
+      "icon": "mdi:rename",
+      "max": 64,
+      "min": 0,
+      "mode": "text",
+      "mode_id": 2,
+      "mode_name": null,
+      "pattern": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": false,
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "entity_id": "text.parlour_wallbox_mode_2_name",
+    "state": ""
+  },
+  {
+    "data": {
+      "value": "snapshot"
+    },
+    "entity_id": "text.parlour_wallbox_mode_2_name",
+    "error": "HomeAssistantError",
+    "sent": [],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 3 name",
+      "icon": "mdi:rename",
+      "max": 64,
+      "min": 0,
+      "mode": "text",
+      "mode_id": 3,
+      "mode_name": "Eco",
+      "pattern": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": false,
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "entity_id": "text.parlour_wallbox_mode_3_name",
+    "state": "Eco"
+  },
+  {
+    "data": {
+      "value": "snapshot"
+    },
+    "entity_id": "text.parlour_wallbox_mode_3_name",
+    "error": "HomeAssistantError",
+    "sent": [],
     "service": "set_value"
   }
 ]

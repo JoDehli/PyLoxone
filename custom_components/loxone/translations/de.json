@@ -812,6 +812,30 @@
           "description": "direct oder indirect."
         }
       }
+    },
+    "set_energy_manager_load": {
+      "name": "Verbraucher des Energiemanagers setzen",
+      "description": "Schaltet einen Verbraucher eines Loxone-Energiemanagers bis Mitternacht ein oder aus oder setzt ihn auf Automatik zurück.",
+      "fields": {
+        "load": {
+          "name": "Verbraucher",
+          "description": "Name, UUID oder ID des Verbrauchers (siehe Attribut \"loads\")."
+        },
+        "action": {
+          "name": "Aktion",
+          "description": "activate, deactivate oder automatic."
+        }
+      }
+    },
+    "set_energy_manager_load_order": {
+      "name": "Reihenfolge der Verbraucher setzen",
+      "description": "Setzt die Priorität aller Verbraucher eines Loxone-Energiemanagers, höchste zuerst.",
+      "fields": {
+        "loads": {
+          "name": "Verbraucher",
+          "description": "Jeden Verbraucher einmal (Name, UUID oder ID), höchste Priorität zuerst."
+        }
+      }
     }
   },
   "issues": {
