@@ -122,7 +122,7 @@ async def test_discovery_groups_entities_on_one_device(hass, intercom):
     registered = [registry.async_get(entity_id(hass, entry, suffix)) for suffix in suffixes]
     assert len({e.device_id for e in registered}) == 1
     device = dr.async_get(hass).async_get(registered[0].device_id)
-    assert device.model == "Intercom Gen 2"
+    assert device.model == "IntercomV2"
     assert device.serial_number == "TEST-INTERCOM"
     assert device.sw_version == "17.00.06.01"
     # Grouped below the Miniserver device.

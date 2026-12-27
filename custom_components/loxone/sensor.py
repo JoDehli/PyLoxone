@@ -738,11 +738,9 @@ class LoxoneMeterSensor(LoxoneSensor, SensorEntity):
 
     @staticmethod
     def create_device_info_from_sensor(sensor) -> DeviceInfo:
-        try:
-            # For legacy Meter
-            model = sensor["details"]["type"].capitalize() + " Meter"
-        except (KeyError, TypeError):
-            model = "Meter"
+        # The device model is the structure file's type (not "Bidirectional
+        # Meter"); the kind of meter stays in ``details.type``.
+        model = sensor.get("type") or "Meter"
         return DeviceInfo(
             identifiers={(DOMAIN, sensor["uuidAction"])},
             name=sensor["name"],

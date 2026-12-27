@@ -54,7 +54,7 @@ class IntercomDevice:
         info = DeviceInfo(
             identifiers={(DOMAIN, self.key)},
             manufacturer="Loxone",
-            model="Intercom Gen 2",
+            model="IntercomV2",  # the structure file type
             name=self.name,
             suggested_area=self.room or None,
         )

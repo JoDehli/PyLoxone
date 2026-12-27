@@ -329,7 +329,10 @@ class LoxoneRoomController(LoxoneEntity, ClimateEntity, ABC):
             else:
                 self._all_uuids.add(value)
 
-        self._attr_device_info = get_or_create_device(self.unique_id, self.name, self.type, self.room)
+        # Device model: the structure file type (IRoomController).
+        self._attr_device_info = get_or_create_device(
+            self.unique_id, self.name, kwargs.get("type") or "IRoomController", self.room
+        )
 
     async def event_handler(self, event):
         update = False
@@ -559,7 +562,7 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
         self._range_possible = bool(heat_possible and cool_possible)
 
         self._attr_device_info = get_or_create_device(
-            self.unique_id, self.name, self.type, self.room
+            self.unique_id, self.name, kwargs.get("type") or self.type, self.room
         )
 
     async def async_added_to_hass(self):
@@ -1163,7 +1166,7 @@ class LoxoneAcControl(LoxoneEntity, ClimateEntity, ABC):
         self._stateAttribValues = {}
         self.type = "AcControl"
         self._attr_device_info = get_or_create_device(
-            self.unique_id, self.name, self.type, self.room
+            self.unique_id, self.name, kwargs.get("type") or self.type, self.room
         )
 
     async def event_handler(self, event):

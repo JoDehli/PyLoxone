@@ -45,7 +45,7 @@ def _irc_v2_sensors(control: dict, ctx: SetupContext) -> list:
     irc = control
     states = irc.get("states", {})
     device_info = get_or_create_device(
-        irc["uuidAction"], irc["name"], "RoomControllerV2", irc.get("room", "")
+        irc["uuidAction"], irc["name"], irc.get("type") or "IRoomControllerV2", irc.get("room", "")
     )
     entities = []
 
