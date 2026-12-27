@@ -101,7 +101,6 @@ If your control is missing or only partly supported, please open a [feature requ
 | Heating and cooling period | `binary_sensor` | ✅ Supported | Two sensors on the Miniserver device, on while today is in the period. See [Heating and cooling period](advanced.md#heating-and-cooling-period). |
 | Miniserver settings | `sensor` | ✅ Supported | Diagnostic sensors **Time server**, **Time zone offset** and **Update channel** on the Miniserver device. See [Miniserver settings](advanced.md#miniserver-settings). |
 | Statistics import (action) | actions | 🟡 Partial | Imports the Miniserver's recorded hourly counters (for example a meter's energy) into the long-term statistics. See [Importing the Miniserver's statistics](advanced.md#importing-the-miniservers-statistics). |
-| `AlarmChain` | – | ❌ Not supported | |
 
 ## Energy
 
