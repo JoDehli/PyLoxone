@@ -72,7 +72,7 @@ def test_platform_modules_match_loxone_platforms():
 
 def test_every_manifest_requirement_is_imported():
     """A requirement nobody imports is dead weight on every install."""
-    import_names = {"pycryptodome": "Crypto", "pyloxone-api": "pyloxone_api", "PyLoxone-Audio": "pyloxone_audio", "Pillow": "PIL"}
+    import_names = {"pycryptodome": "Crypto", "pyloxone-api": "pyloxone_api", "PyLoxone-Audio": "pyloxone_audio"}
     source = "\n".join(path.read_text() for path in INTEGRATION.rglob("*.py"))
     for requirement in _manifest()["requirements"]:
         name = re.split(r"[<>=!~\[]", requirement, maxsplit=1)[0].strip()
@@ -80,6 +80,25 @@ def test_every_manifest_requirement_is_imported():
         assert re.search(rf"^\s*(import|from)\s+{re.escape(module)}\b", source, re.MULTILINE), (
             f"manifest requires {requirement!r} but nothing imports {module!r}"
         )
+
+
+def test_manifest_keys_are_sorted():
+    """hassfest: domain, name, then the other keys in alphabetical order."""
+    keys = list(_manifest())
+    assert keys[:2] == ["domain", "name"]
+    assert keys[2:] == sorted(keys[2:])
+
+
+def test_manifest_does_not_list_home_assistant_requirements():
+    """hassfest: a package Home Assistant itself requires must not be in the manifest."""
+    from importlib.metadata import requires
+
+    def name(requirement):
+        return re.split(r"[<>=!~\[; ]", requirement, maxsplit=1)[0].strip().lower().replace("_", "-")
+
+    core = {name(r) for r in requires("homeassistant") or [] if "extra ==" not in r}
+    listed = {name(r) for r in _manifest()["requirements"]}
+    assert not listed & core, f"listed by Home Assistant already: {sorted(listed & core)}"
 
 
 def test_manifest_version_is_semver():
