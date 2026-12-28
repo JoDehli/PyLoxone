@@ -47,6 +47,7 @@ from .issues import (create_public_key_issue, create_remote_connect_issue,
                      delete_remote_connect_issue, update_https_issues)
 from .helpers import is_placeholder_value_table
 from .miniserver import get_miniserver_from_hass
+from .structure_cache import async_remove_structure_cache
 from pyloxone_api.exceptions import (LoxoneAuthEscalatedError,
                                       LoxoneCommandError,
                                       LoxoneConnectionClosedOk,
@@ -341,12 +342,16 @@ async def async_remove_entry(hass, config_entry) -> None:
     connection is still open (e.g. a removal triggered from a
     config-flow retry while the entry is loaded).
 
-    Also removes the entry's repair issues.
+    Also removes the entry's repair issues and cached structure file.
     """
     try:
         delete_all_issues(hass, config_entry)
     except Exception as err:  # noqa: BLE001 - cleanup must not block the removal
         _LOGGER.warning("Removing the repair issues failed: %s", err)
+    try:
+        await async_remove_structure_cache(hass, config_entry.entry_id)
+    except Exception as err:  # noqa: BLE001 - cleanup must not block the removal
+        _LOGGER.warning("Removing the cached structure file failed: %s", err)
     coordinator = None
     for co in getattr(hass.data.get(DOMAIN, {}), "values", lambda: [])():
         if (
