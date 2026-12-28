@@ -28,7 +28,13 @@ because a central monitor repeats every room monitor's contacts):
   lock input, and a lockable door simply reports ``locked`` / ``unlocked``
   instead of ``closed``.
 
-Per monitor: the ``num*`` counters as measurement sensors.
+Per monitor: a ``binary_sensor`` device class ``window`` (the monitor's
+main entity, unique id = the monitor's uuid), on while one of its windows
+is open or tilted, with the state of each window (attribute ``windows``)
+and the open ones (``open_windows``); and the ``num*`` counters as
+measurement sensors. A window's device is a connected device of the
+monitor that feeds it (``via_device``), unless the window is a control of
+its own.
 
 Contacts whose uuid is a motorised ``Window`` / ``Gate`` (or a ``Jalousie``)
 control are skipped: those controls are already covers with their own
@@ -48,6 +54,7 @@ from typing import Any
 
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass, BinarySensorEntity
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.entity import EntityCategory
 
 from . import LoxoneEntity
@@ -186,8 +193,11 @@ class WindowStatesFeed:
     contact per update.
     """
 
-    def __init__(self, monitor_name: str, states_uuid: str, window_count: int) -> None:
+    def __init__(self, monitor_name: str, states_uuid: str, window_count: int, monitor_uuid: str = "",
+                 monitor_room: str = "") -> None:
         self.monitor_name = monitor_name
+        self.monitor_uuid = monitor_uuid
+        self.monitor_room = monitor_room
         self.states_uuid = states_uuid
         self.window_count = window_count
         self._mismatch_logged = False
@@ -316,7 +326,14 @@ def window_contacts(loxconfig: Any) -> list[WindowContact]:
         states_uuid = states.get("windowStates") if isinstance(states, dict) else None
         if not isinstance(windows, list) or not isinstance(states_uuid, str) or not states_uuid:
             continue
-        feed = WindowStatesFeed(str(control.get("name") or ""), states_uuid, len(windows))
+        monitor_uuid = control.get("uuidAction")
+        feed = WindowStatesFeed(
+            str(control.get("name") or ""),
+            states_uuid,
+            len(windows),
+            monitor_uuid if isinstance(monitor_uuid, str) else "",
+            get_room_name_from_room_uuid(loxconfig, control.get("room", "")),
+        )
         for index, window in enumerate(windows):
             if not isinstance(window, dict):
                 continue
@@ -371,7 +388,11 @@ class _WindowContactEntity(LoxoneEntity):
                 "suggested_area": contact.room,
             }
         else:
-            self._attr_device_info = get_or_create_device(contact.uuid, contact.name, "Window contact", contact.room)
+            # A connected device of the monitor that feeds it.
+            self._attr_device_info = get_or_create_device(
+                contact.uuid, contact.name, "Window contact", contact.room,
+                via_device=contact.feed.monitor_uuid or None,
+            )
         self._seen = False
         self._present = True
         self._value: int | None = None
@@ -391,6 +412,29 @@ class _WindowContactEntity(LoxoneEntity):
     @property
     def unique_id(self) -> str:
         return f"{self._contact.uuid}-{self._unique_id_suffix}"
+
+    def add_to_platform_start(self, hass, platform, parallel_updates) -> None:
+        """Make sure the monitor's device exists before the window's device.
+
+        Home Assistant resolves ``via_device`` when it creates the device;
+        the monitor's own entities may be on a platform set up later.
+        """
+        super().add_to_platform_start(hass, platform, parallel_updates)
+        feed = self._contact.feed
+        config_entry = getattr(platform, "config_entry", None)
+        if self._contact.shared_device or not feed.monitor_uuid or config_entry is None:
+            return
+        registry = dr.async_get(hass)
+        if registry.async_get_device_by_identifier((DOMAIN, feed.monitor_uuid), config_entry.entry_id) is not None:
+            return
+        registry.async_get_or_create(
+            config_entry_id=config_entry.entry_id,
+            identifiers={(DOMAIN, feed.monitor_uuid)},
+            name=feed.monitor_name or None,
+            manufacturer="Loxone",
+            model=WINDOW_MONITOR_TYPE,
+            suggested_area=feed.monitor_room or None,
+        )
 
     def _apply(self, values: list[int | None]) -> None:
         self._seen = True
@@ -518,6 +562,79 @@ class LoxoneWindowMonitorCountSensor(LoxoneEntity, SensorEntity):
             count = None
         self._attr_native_value = count if count is None or count >= 0 else None
         self.async_write_ha_state()
+
+
+class LoxoneWindowMonitorSensor(LoxoneEntity, BinarySensorEntity):
+    """The monitor's own state: on while one of its windows or doors is open
+    or tilted.
+
+    The attribute ``windows`` gives the state of every window and door it
+    monitors by name (``details.windows``, in the order of ``windowStates``);
+    ``open_windows`` lists the open and tilted ones.
+    """
+
+    _attr_has_entity_name = True
+    _attr_name = None
+    _attr_device_class = BinarySensorDeviceClass.WINDOW
+
+    def __init__(self, control: dict) -> None:
+        monitor = monitor_for(control)
+        super().__init__(uuidAction=monitor.uuid, room=monitor.room)
+        self._attr_unique_id = monitor.uuid
+        self._state_uuid = monitor.states.get("windowStates")
+        details = control.get("details")
+        windows = details.get("windows") if isinstance(details, dict) else None
+        self._names = [
+            _window_label(window, index) for index, window in enumerate(windows if isinstance(windows, list) else [])
+        ]
+        self._values: list[int | None] | None = None
+        self._attr_device_info = get_or_create_device(monitor.uuid, monitor.name, WINDOW_MONITOR_TYPE, monitor.room)
+        self._attr_extra_state_attributes.update(
+            {"uuid": monitor.uuid, "state_uuid": self._state_uuid, "device_type": WINDOW_MONITOR_TYPE}
+        )
+
+    @property
+    def unique_id(self) -> str:
+        return self._attr_unique_id
+
+    def _states(self) -> dict[str, str | None]:
+        values = self._values or []
+        return {
+            name: window_state(values[index]) if index < len(values) else None
+            for index, name in enumerate(self._names)
+        }
+
+    async def event_handler(self, e) -> None:
+        if self._state_uuid not in e.data:
+            return
+        values = parse_window_states(e.data[self._state_uuid])
+        if values is None:
+            return
+        self._values = values
+        states = self._states()
+        self._attr_extra_state_attributes["windows"] = states
+        self._attr_extra_state_attributes["open_windows"] = [
+            name for name, state in states.items() if state in (STATE_OPEN, STATE_TILTED)
+        ]
+        self.async_write_ha_state()
+
+    @property
+    def is_on(self) -> bool | None:
+        if self._values is None:
+            return None
+        states = [state for state in self._states().values() if state is not None]
+        if not states:
+            return None
+        return any(state in (STATE_OPEN, STATE_TILTED) for state in states)
+
+
+def _window_label(window: Any, index: int) -> str:
+    """A window's name, with its installation place when it has one."""
+    if not isinstance(window, dict):
+        return f"Window {index + 1}"
+    name = window.get("name") if isinstance(window.get("name"), str) and window.get("name") else f"Window {index + 1}"
+    place = window.get("installPlace")
+    return f"{name} ({place})" if isinstance(place, str) and place else name
 
 
 def window_monitor_count_sensors(monitors: list[WindowMonitorControl]) -> list:

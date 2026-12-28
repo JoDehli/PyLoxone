@@ -14,7 +14,14 @@ create_mood                           ``learn/<new id>/<name>``
 save_mood                             ``learn/<id>/<name>`` (re-learns outputs)
 rename_mood                           ``setmoodname/<id>/<name>`` (spec only)
 delete_mood                           ``delete/<id>``
-move_mood                             ``moveMood/<id>/<position, from 0>``
+move_mood                             ``moveMood/<id>/<position, from 0>``;
+                                      ``list`` favorite / additional:
+                                      ``moveFavoriteMood/<id>/<position>`` /
+                                      ``moveAdditionalMood/<id>/<position>``
+                                      (spec only)
+set_mood_id                           ``setmoodid/<id>/<new id>`` (spec only;
+                                      swaps the ids if the new one is taken)
+set_mood_short_name                   ``setmoodshortname/<id>/<name>`` (spec only)
 set_next_mood                         ``addToFavoriteMood/<id>`` /
                                       ``removeFromFavoriteMood/<id>``
 next_mood / previous_mood             ``plus`` / ``minus`` (spec only)
@@ -33,6 +40,10 @@ set_color_sequence                    ``masterColor/setSequence/30/hsv(..)/hsv(.
                                       (seconds first; checked on the master colour only)
 set_favorite_color                    ``masterColor/setFav/14/hsv(302,56,100)``
 remove_favorite_color                 ``masterColor/setFav/14``
+set_favorite_sequence                 ``masterColor/setFavSequence/<slot>/30/hsv(..)/..``
+                                      (spec only; at most 6 colours)
+set_daylight_type                     ``AI14/daylighttype(4)`` (4 direct, 5 indirect;
+                                      spec only, 15.1)
 ====================================  ==========================================
 
 "spec only" commands are in the Structure File but were not tried on a
@@ -67,6 +78,9 @@ MIN_SEQUENCE_INTERVAL = 1
 MAX_SEQUENCE_INTERVAL = 3600
 MAX_SEQUENCE_COLORS = 20
 MASTER_COLOR = "masterColor"
+# setFavSequence: "Maximal 6" colours.
+MAX_FAVORITE_SEQUENCE_COLORS = 6
+DAYLIGHT_TYPES = {"direct": 4, "indirect": 5}
 
 _BAD_NAME = re.compile(r"[/\x00-\x1f\x7f]")
 
@@ -93,6 +107,8 @@ def _color(value: Any) -> str:
 
 
 MOOD_ID = {vol.Required("mood_id"): vol.All(vol.Coerce(int), vol.Range(min=0))}
+# move_mood ``list`` -> command.
+MOVE_COMMANDS = {"moods": "moveMood", "favorite": "moveFavoriteMood", "additional": "moveAdditionalMood"}
 PERCENT = vol.All(vol.Coerce(float), vol.Range(min=0, max=100))
 
 # name -> (schema, method of LoxoneLightControllerV2)
@@ -105,9 +121,18 @@ ACTIONS: dict[str, tuple[dict, str]] = {
     "rename_mood": ({**MOOD_ID, vol.Required("name"): _name}, "rename_mood"),
     "delete_mood": (MOOD_ID, "delete_mood"),
     "move_mood": (
-        {**MOOD_ID, vol.Required("position"): vol.All(vol.Coerce(int), vol.Range(min=0))},
+        {
+            **MOOD_ID,
+            vol.Required("position"): vol.All(vol.Coerce(int), vol.Range(min=0)),
+            vol.Optional("list", default="moods"): vol.In(list(MOVE_COMMANDS)),
+        },
         "move_mood",
     ),
+    "set_mood_id": (
+        {**MOOD_ID, vol.Required("new_id"): vol.All(vol.Coerce(int), vol.Range(min=0))},
+        "set_mood_id",
+    ),
+    "set_mood_short_name": ({**MOOD_ID, vol.Required("name"): _name}, "set_mood_short_name"),
     "set_next_mood": (
         {**MOOD_ID, vol.Required("enabled"): cv.boolean},
         "set_next_mood",
@@ -182,6 +207,21 @@ ACTIONS: dict[str, tuple[dict, str]] = {
             vol.Required("slot"): vol.All(vol.Coerce(int), vol.Range(min=0, max=99)),
         },
         "remove_favorite_color",
+    ),
+    "set_favorite_sequence": (
+        {
+            vol.Required("circuit"): str,
+            vol.Required("slot"): vol.All(vol.Coerce(int), vol.Range(min=0, max=99)),
+            vol.Required("interval"): vol.All(
+                vol.Coerce(int), vol.Range(min=MIN_SEQUENCE_INTERVAL, max=MAX_SEQUENCE_INTERVAL)
+            ),
+            vol.Required("colors"): vol.All([_color], vol.Length(min=2, max=MAX_FAVORITE_SEQUENCE_COLORS)),
+        },
+        "set_favorite_sequence",
+    ),
+    "set_daylight_type": (
+        {vol.Required("circuit"): str, vol.Required("type"): vol.In(list(DAYLIGHT_TYPES))},
+        "set_daylight_type",
     ),
 }
 
@@ -270,14 +310,34 @@ class LightControllerActionsMixin:
         self._send_command(f"delete/{mood_id}")
         self.schedule_update_ha_state()
 
-    def move_mood(self, mood_id: int, position: int) -> None:
-        """Move a mood to ``position`` in the mood list (counted from 0)."""
+    def move_mood(self, mood_id: int, position: int, list: str = "moods") -> None:  # noqa: A002
+        """Move a mood to ``position`` (counted from 0) in the mood list, or
+        within the favourite or additional moods (those two NOT checked on a
+        Miniserver)."""
         self._mood(mood_id)
         if position >= len(self._moodlist):
             raise ServiceValidationError(
                 f"The position must be below {len(self._moodlist)}"
             )
-        self._send_command(f"moveMood/{mood_id}/{position}")
+        self._send_command(f"{MOVE_COMMANDS[list]}/{mood_id}/{position}")
+        self.schedule_update_ha_state()
+
+    def set_mood_id(self, mood_id: int, new_id: int) -> None:
+        """Give a mood another id; the Miniserver swaps the ids if ``new_id`` is taken.
+
+        NOT checked on a Miniserver (Structure File: ``setmoodid``). Ids below
+        8 are linked to the T5 inputs.
+        """
+        self._editable_mood(mood_id)
+        if new_id in (ALL_ON_MOOD_ID, OFF_MOOD_ID):
+            raise ServiceValidationError(f"The id {new_id} is reserved")
+        self._send_command(f"setmoodid/{mood_id}/{new_id}")
+        self.schedule_update_ha_state()
+
+    def set_mood_short_name(self, mood_id: int, name: str) -> None:
+        """NOT checked on a Miniserver (Structure File: ``setmoodshortname``, 12.4.2.24)."""
+        self._editable_mood(mood_id)
+        self._send_command(f"setmoodshortname/{mood_id}/{name}")
         self.schedule_update_ha_state()
 
     def set_next_mood(self, mood_id: int, enabled: bool) -> None:
@@ -448,6 +508,18 @@ class LightControllerActionsMixin:
     def remove_favorite_color(self, circuit: str, slot: int) -> None:
         picker = self._picker(circuit)
         self._send_to(picker["uuid"], f"setFav/{slot}")
+        self.schedule_update_ha_state()
+
+    def set_favorite_sequence(self, circuit: str, slot: int, interval: int, colors: list[str]) -> None:
+        """Store a favourite colour sequence in ``slot`` (NOT checked on a Miniserver)."""
+        picker = self._picker(circuit)
+        self._send_to(picker["uuid"], f"setFavSequence/{slot}/{interval}/" + "/".join(colors))
+        self.schedule_update_ha_state()
+
+    def set_daylight_type(self, circuit: str, type: str) -> None:  # noqa: A002
+        """Direct or indirect daylight for this circuit (NOT checked on a Miniserver)."""
+        picker = self._picker(circuit)
+        self._send_to(picker["uuid"], f"daylighttype({DAYLIGHT_TYPES[type]})")
         self.schedule_update_ha_state()
 
 

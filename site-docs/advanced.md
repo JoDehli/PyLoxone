@@ -57,6 +57,44 @@ data:
 
 Use `start` and `stop` for a button that moves the cover only while it is held down. If `stop` is never sent, the cover keeps moving.
 
+## Position and slats in one command
+
+`loxone.set_position_and_tilt` moves a blind with slats to a position and turns its slats with one command (`manualPosBlind`), so the slats do not move twice. Both values are percent, 100 = open (slats horizontal).
+
+```yaml
+action: loxone.set_position_and_tilt
+target:
+  entity_id: cover.living_room_blind
+data:
+  position: 30
+  tilt_position: 50
+```
+
+## AC control, energy manager and other actions
+
+These actions send commands of the structure file that have no entity of their own. The ones marked "not yet checked" were not tried on a Miniserver.
+
+| Action | Target | What it does |
+|---|---|---|
+| `loxone.ac_start_pause` | AC control (`climate`) | Pauses the AC for `duration` seconds. |
+| `loxone.ac_set_override` | AC control | Runs the AC for `duration` seconds with another `mode`, `fan_speed`, `airflow` (ids) and `temperature`; 0 keeps a value. |
+| `loxone.ac_rename` | AC control | Renames an operating mode, fan speed or airflow (`kind`, `id`, `name`). |
+| `loxone.set_energy_manager_load` | Energy manager sensor "Active loads" | `activate` or `deactivate` a load until midnight, or set it back to `automatic`. The load is its name, uuid or id (attribute `loads`). |
+| `loxone.set_energy_manager_load_order` | Energy manager sensor "Active loads" | The priority of all loads, highest first (`loads`: every load once). |
+| `loxone.activate_presence_schedule` | Intelligent Room Controller V2 | Switches to the presence-based schedule. Not yet checked. |
+| `loxone.set_mood_id`, `loxone.set_mood_short_name` | Light controller | Changes the id or the short name of a mood. Not yet checked. |
+| `loxone.move_mood` with `list: favorite` or `additional` | Light controller | Moves a mood within the favourite or additional moods. Not yet checked. |
+| `loxone.set_favorite_sequence`, `loxone.set_daylight_type` | Light controller | Stores a favourite colour sequence (at most 6 colours); sets direct or indirect daylight of a colour circuit. Not yet checked. |
+
+```yaml
+action: loxone.set_energy_manager_load
+target:
+  entity_id: sensor.energy_manager_active_loads
+data:
+  load: Car
+  action: activate
+```
+
 ## Automations for closed covers after a restart
 
 After a start of Home Assistant or a reload of the integration, blinds, gates and windows are `unknown` until the Miniserver sends the first position. A cover that is closed then changes from `unknown` to `closed`, which also fires a trigger with only `to: closed`. Exclude `unknown` and `unavailable` if the automation should only run when the cover really closes:

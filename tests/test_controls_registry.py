@@ -20,9 +20,26 @@ def _module(name, *definitions):
 
 
 def test_modules_are_listed_explicitly_and_indexed():
-    from custom_components.loxone.controls import alarm_media, basic, central, covers, dimmers, fans, hvac, intercom_v2, intercoms, lights, load_manager, meters, radio, wallbox2, window_monitor
+    """Every module of the package that defines CONTROLS is in MODULES, once, sorted.
 
-    assert MODULES == (alarm_media, basic, central, covers, dimmers, fans, hvac, intercom_v2, intercoms, lights, load_manager, meters, radio, wallbox2, window_monitor)
+    Derived from the package instead of a hard-coded tuple, so a branch that
+    adds a control module does not have to edit this test as well.
+    """
+    import importlib
+    import pkgutil
+
+    from custom_components.loxone import controls
+
+    defining = []
+    for info in pkgutil.iter_modules(controls.__path__):
+        module = importlib.import_module(f"{controls.__name__}.{info.name}")
+        if hasattr(module, "CONTROLS"):
+            defining.append(module)
+
+    names = [module.__name__.rsplit(".", 1)[1] for module in MODULES]
+    assert names == sorted(names)
+    assert len(set(MODULES)) == len(MODULES)
+    assert set(MODULES) == set(defining)
     assert (Platform.LIGHT, "CentralLightController") in INDEX
     assert (Platform.SENSOR, "InfoOnlyAnalog") in INDEX
 

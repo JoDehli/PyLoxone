@@ -158,6 +158,31 @@ step_cover:
             - start
             - stop
 
+set_position_and_tilt:
+  target:
+    entity:
+      integration: loxone
+      domain: cover
+      supported_features:
+        - cover.CoverEntityFeature.SET_TILT_POSITION
+  fields:
+    position:
+      required: true
+      example: 30
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+    tilt_position:
+      required: true
+      example: 50
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+
 window_slightly_open:
   description: Move a Loxone Window to its partially open (ventilation) position.
   target:
@@ -247,6 +272,12 @@ return_to_schedule:
       integration: loxone
       domain: climate
 
+activate_presence_schedule:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+
 step_temperature:
   target:
     entity:
@@ -283,6 +314,9 @@ set_temperature_setting:
             - eco_cooling_offset
             - frost_protection
             - heat_protection
+            - shading_cooling
+            - shading_heating
+            - comfort_tolerance
     value:
       required: true
       example: 22
@@ -388,6 +422,44 @@ move_mood:
       required: true
       selector:
         number: {min: 0, max: 100, mode: box}
+    list:
+      default: moods
+      selector:
+        select:
+          options:
+            - moods
+            - favorite
+            - additional
+
+set_mood_id:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+    new_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+
+set_mood_short_name:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+    name:
+      required: true
+      selector:
+        text:
 
 set_next_mood:
   target:
@@ -594,3 +666,137 @@ set_operating_mode:
             - heating
             - cooling
             - "off"
+
+ac_start_pause:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    duration:
+      required: true
+      example: 3600
+      selector:
+        number: {min: 1, max: 604800, unit_of_measurement: s, mode: box}
+
+ac_set_override:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    duration:
+      required: true
+      example: 3600
+      selector:
+        number: {min: 1, max: 604800, unit_of_measurement: s, mode: box}
+    mode:
+      example: 0
+      selector:
+        number: {min: 0, max: 10, mode: box}
+    fan_speed:
+      example: 0
+      selector:
+        number: {min: 0, max: 10, mode: box}
+    airflow:
+      example: 0
+      selector:
+        number: {min: 0, max: 10, mode: box}
+    temperature:
+      example: 0
+      selector:
+        number: {min: 0, max: 50, step: 0.5, mode: box}
+
+ac_rename:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    kind:
+      required: true
+      selector:
+        select:
+          options:
+            - mode
+            - fan_speed
+            - airflow
+    id:
+      required: true
+      selector:
+        number: {min: 0, max: 10, mode: box}
+    name:
+      required: true
+      selector:
+        text:
+
+set_favorite_sequence:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    slot:
+      required: true
+      selector:
+        number: {min: 0, max: 99, mode: box}
+    interval:
+      required: true
+      selector:
+        number: {min: 1, max: 3600, unit_of_measurement: s, mode: box}
+    colors:
+      required: true
+      selector:
+        object:
+
+set_daylight_type:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    type:
+      required: true
+      selector:
+        select:
+          options:
+            - direct
+            - indirect
+
+set_energy_manager_load:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    load:
+      required: true
+      selector:
+        text:
+    action:
+      required: true
+      selector:
+        select:
+          options:
+            - activate
+            - deactivate
+            - automatic
+
+set_energy_manager_load_order:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    loads:
+      required: true
+      selector:
+        object:

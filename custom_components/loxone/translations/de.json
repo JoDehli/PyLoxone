@@ -147,14 +147,19 @@
           "generate_lightcontroller_subcontrols": "LightControllerV2-Subcontrols standardmäßig aktivieren",
           "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
           "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
-          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden"
+          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden",
+          "sensor_device_class_keywords": "Sensoren: zusätzliche Schlüsselwörter für die Geräteklasse"
         },
         "description": "PyLoxone Einstellungen editieren:",
         "title": "PyLoxone Einstellungen",
         "data_description": {
-          "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect."
+          "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect.",
+          "sensor_device_class_keywords": "Eine Regel pro Zeile oder durch Komma getrennt: Schlüsselwort=Geräteklasse, z. B. `feuchte=humidity` oder `druck=pressure`. Ein Sensor, dessen Name oder Kategorie das Schlüsselwort enthält, bekommt diese Geräteklasse, wenn seine Einheit passt."
         }
       }
+    },
+    "error": {
+      "invalid_sensor_keywords": "Ungültige Sensor-Regel. Format: Schlüsselwort=Geräteklasse mit einer Home-Assistant-Sensor-Geräteklasse, z. B. feuchte=humidity."
     }
   },
   "selector": {
@@ -178,7 +183,10 @@
         "eco_heating_offset": "Eco Heizen (Abweichung)",
         "eco_cooling_offset": "Eco Kühlen (Abweichung)",
         "frost_protection": "Frostschutz",
-        "heat_protection": "Hitzeschutz"
+        "heat_protection": "Hitzeschutz",
+        "shading_cooling": "Beschattungstemperatur Kühlen",
+        "shading_heating": "Beschattungstemperatur Heizen",
+        "comfort_tolerance": "Komforttoleranz"
       }
     },
     "irc_operating_mode": {
@@ -468,6 +476,10 @@
         "position": {
           "name": "Position",
           "description": "Neue Position, gezählt ab 0."
+        },
+        "list": {
+          "name": "Liste",
+          "description": "moods: die Stimmungsliste; favorite / additional: innerhalb der Favoriten- oder weiteren Stimmungen (noch nicht auf einem Miniserver getestet)."
         }
       }
     },
@@ -662,6 +674,166 @@
         "mode": {
           "name": "Betriebsart",
           "description": "Betriebsart."
+        }
+      }
+    },
+    "set_position_and_tilt": {
+      "name": "Position und Lamellen setzen",
+      "description": "Fährt eine Loxone-Jalousie in einem Befehl auf eine Position und dreht die Lamellen (manualPosBlind).",
+      "fields": {
+        "position": {
+          "name": "Position",
+          "description": "Position, 0 geschlossen bis 100 offen."
+        },
+        "tilt_position": {
+          "name": "Lamellenposition",
+          "description": "Lamellen, 0 geschlossen bis 100 offen (waagrecht)."
+        }
+      }
+    },
+    "set_mood_id": {
+      "name": "Stimmungs-ID ändern",
+      "description": "Gibt einer Stimmung eine andere ID; ist die neue ID vergeben, tauschen die beiden Stimmungen ihre IDs. IDs unter 8 gehören zu den T5-Eingängen. Noch nicht auf einem Miniserver getestet.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        },
+        "new_id": {
+          "name": "Neue ID",
+          "description": "Die neue ID der Stimmung."
+        }
+      }
+    },
+    "set_mood_short_name": {
+      "name": "Kurznamen der Stimmung setzen",
+      "description": "Setzt den Kurznamen einer Stimmung. Noch nicht auf einem Miniserver getestet.",
+      "fields": {
+        "mood_id": {
+          "name": "Stimmung",
+          "description": "Id der Stimmung (siehe Attribut \"moods\")."
+        },
+        "name": {
+          "name": "Kurzname",
+          "description": "Neuer Kurzname."
+        }
+      }
+    },
+    "activate_presence_schedule": {
+      "name": "Anwesenheitsplan aktivieren",
+      "description": "Schaltet einen Intelligenten Raumregler V2 auf seinen anwesenheitsbasierten Zeitplan (activatePresenceSchedule). Noch nicht auf einem Miniserver getestet."
+    },
+    "ac_start_pause": {
+      "name": "Klima pausieren",
+      "description": "Pausiert eine Loxone-Klimasteuerung für eine Zeit (startpause).",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Sekunden."
+        }
+      }
+    },
+    "ac_set_override": {
+      "name": "Klima übersteuern",
+      "description": "Lässt eine Loxone-Klimasteuerung eine Zeit mit anderen Einstellungen laufen (setoverride). 0 behält einen Wert.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Sekunden."
+        },
+        "mode": {
+          "name": "Modus",
+          "description": "ID des Modus, 0 behält ihn."
+        },
+        "fan_speed": {
+          "name": "Lüfterstufe",
+          "description": "ID der Stufe, 0 behält sie."
+        },
+        "airflow": {
+          "name": "Luftrichtung",
+          "description": "ID der Luftrichtung, 0 behält sie."
+        },
+        "temperature": {
+          "name": "Zieltemperatur",
+          "description": "0 behält sie."
+        }
+      }
+    },
+    "ac_rename": {
+      "name": "Klima-Einstellung umbenennen",
+      "description": "Benennt einen Modus, eine Lüfterstufe oder eine Luftrichtung einer Loxone-Klimasteuerung um.",
+      "fields": {
+        "kind": {
+          "name": "Art",
+          "description": "mode, fan_speed oder airflow."
+        },
+        "id": {
+          "name": "ID",
+          "description": "ID des Modus, der Stufe oder der Luftrichtung."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Neuer Name."
+        }
+      }
+    },
+    "set_favorite_sequence": {
+      "name": "Lieblings-Farbsequenz setzen",
+      "description": "Speichert eine Lieblings-Farbsequenz eines Farbkreises oder der Masterfarbe. Noch nicht auf einem Miniserver getestet.",
+      "fields": {
+        "circuit": {
+          "name": "Lichtkreis",
+          "description": "Schlüssel eines Farbkreises, zum Beispiel AI14, oder masterColor für die Master-Farbe."
+        },
+        "slot": {
+          "name": "Platz",
+          "description": "Index der Lieblingssequenz."
+        },
+        "interval": {
+          "name": "Intervall",
+          "description": "Sekunden bis zur nächsten Farbe (1-3600)."
+        },
+        "colors": {
+          "name": "Farben",
+          "description": "Höchstens sechs Farben wie hsv(313,86,100) oder temp(82,4586)."
+        }
+      }
+    },
+    "set_daylight_type": {
+      "name": "Tageslichttyp setzen",
+      "description": "Direktes oder indirektes Tageslicht für einen Farbkreis. Noch nicht auf einem Miniserver getestet.",
+      "fields": {
+        "circuit": {
+          "name": "Lichtkreis",
+          "description": "Schlüssel eines Farbkreises, zum Beispiel AI14, oder masterColor für die Master-Farbe."
+        },
+        "type": {
+          "name": "Typ",
+          "description": "direct oder indirect."
+        }
+      }
+    },
+    "set_energy_manager_load": {
+      "name": "Verbraucher des Energiemanagers setzen",
+      "description": "Schaltet einen Verbraucher eines Loxone-Energiemanagers bis Mitternacht ein oder aus oder setzt ihn auf Automatik zurück.",
+      "fields": {
+        "load": {
+          "name": "Verbraucher",
+          "description": "Name, UUID oder ID des Verbrauchers (siehe Attribut \"loads\")."
+        },
+        "action": {
+          "name": "Aktion",
+          "description": "activate, deactivate oder automatic."
+        }
+      }
+    },
+    "set_energy_manager_load_order": {
+      "name": "Reihenfolge der Verbraucher setzen",
+      "description": "Setzt die Priorität aller Verbraucher eines Loxone-Energiemanagers, höchste zuerst.",
+      "fields": {
+        "loads": {
+          "name": "Verbraucher",
+          "description": "Jeden Verbraucher einmal (Name, UUID oder ID), höchste Priorität zuerst."
         }
       }
     }

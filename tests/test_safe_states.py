@@ -118,14 +118,15 @@ def test_digital_sensor_is_on_is_none_before_first_event():
 
 
 def test_digital_sensor_is_on_after_events():
+    # The value comes in the state "active" (structure file, InfoOnlyDigital).
     sensor = _digital_sensor(states={"active": "uuid-active"})
     sensor.async_schedule_update_ha_state = lambda: None
 
-    asyncio.run(sensor.event_handler(SimpleNamespace(data={"uuid-action": 1.0})))
+    asyncio.run(sensor.event_handler(SimpleNamespace(data={"uuid-active": 1.0})))
     assert sensor.is_on is True
     assert sensor.state == STATE_ON
 
-    asyncio.run(sensor.event_handler(SimpleNamespace(data={"uuid-action": 0.0})))
+    asyncio.run(sensor.event_handler(SimpleNamespace(data={"uuid-active": 0.0})))
     assert sensor.is_on is False
     assert sensor.state == STATE_OFF
 

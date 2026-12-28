@@ -9,7 +9,7 @@ from __future__ import annotations
 from homeassistant.const import Platform
 
 from ..helpers import add_room_and_cat_to_value_values
-from .base import ControlDef, SetupContext
+from .base import ControlDef, SetupContext, sub_control
 
 
 def _intercom(control: dict, ctx: SetupContext) -> list:
@@ -21,6 +21,8 @@ def _intercom(control: dict, ctx: SetupContext) -> list:
             subcontrol = control["subControls"][sub_name]
             sub = add_room_and_cat_to_value_values(ctx.loxconfig, subcontrol)
             sub.update({"name": "{} - {}".format(control["name"], subcontrol["name"])})
+            # Below the Intercom's device; the name already starts with it.
+            sub = sub_control(sub, add_room_and_cat_to_value_values(ctx.loxconfig, control))
             entities.append(LoxoneIntercomSubControl(sub))
     return entities
 

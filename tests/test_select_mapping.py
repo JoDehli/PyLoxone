@@ -8,7 +8,6 @@ from homeassistant.exceptions import HomeAssistantError
 
 from custom_components.loxone.helpers import parse_control_lock
 from custom_components.loxone.select import (
-    ALL_OFF_DEFAULT_LABEL,
     ALL_OFF_VALUE,
     LoxoneSelect,
     build_option_maps,
@@ -38,23 +37,23 @@ class TestBuildOptionMaps:
 
     def test_options_are_sorted_by_output_number(self):
         options, _, _, _ = build_option_maps(VENTILATIE_DETAILS)
-        # The "all off" entry is first, followed by outputs in numeric order.
+        # An empty allOff: no "all off" entry, only the outputs in numeric order.
         assert options == [
-            ALL_OFF_DEFAULT_LABEL,
             "Stand 1",
             "Stand 2",
             "Stand 3",
             "Stand 4",
         ]
 
-    def test_empty_all_off_uses_default_label(self):
+    def test_empty_all_off_is_not_an_option(self):
+        """Spec (Radio): an empty ``allOff`` means that all off is not an option."""
         options, num_to_opt, opt_to_num, all_off_num = build_option_maps(
             VENTILATIE_DETAILS
         )
-        assert ALL_OFF_DEFAULT_LABEL in options
-        assert num_to_opt[ALL_OFF_VALUE] == ALL_OFF_DEFAULT_LABEL
-        assert opt_to_num[ALL_OFF_DEFAULT_LABEL] == ALL_OFF_VALUE
-        assert all_off_num == ALL_OFF_VALUE
+        assert len(options) == 4
+        assert ALL_OFF_VALUE not in num_to_opt
+        assert ALL_OFF_VALUE not in opt_to_num.values()
+        assert all_off_num is None
 
     def test_custom_all_off_label(self):
         details = {"allOff": "Uit", "outputs": {"1": "Stand 1"}}
@@ -85,7 +84,7 @@ class TestBuildOptionMaps:
 
     def test_round_trip_number_option_number(self):
         _, num_to_opt, opt_to_num, _ = build_option_maps(VENTILATIE_DETAILS)
-        for number in (0, 1, 2, 3, 4):
+        for number in (1, 2, 3, 4):
             assert opt_to_num[num_to_opt[number]] == number
 
     def test_duplicate_output_names_are_deduplicated(self):
