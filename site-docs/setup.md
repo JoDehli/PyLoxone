@@ -46,6 +46,10 @@ To access individual light outputs:
 
 The integration option **"Generate sub-controls for LightControllerV2"** controls the default enabled state for newly created sub-control entities. When enabled, new sub-controls start as enabled; when disabled (the default), they start as disabled but remain visible in the entity registry for manual activation.
 
+## Schedules and alarm clocks as calendars
+
+The integration option **"Show schedules and alarm clocks as calendars"** (off by default) adds a calendar to every schedule and alarm clock, see [Schedule calendars](advanced.md#schedule-calendars). Every schedule gets its own calendar, so with many schedules the calendar view gets full; the option keeps them out unless you want them.
+
 ## Room controller: set temperature
 
 These two integration options control what happens when a temperature is set on an `IRoomControllerV2` while it runs in an automatic mode, for example from the thermostat card or by voice ("Alexa, set the kitchen to 22 degrees").

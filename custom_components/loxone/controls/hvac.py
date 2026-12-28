@@ -1,6 +1,6 @@
 """Room and air-conditioning controllers: IRoomController (V1), IRoomControllerV2
-(with its sensor and override switch), AcControl and the climate controllers
-(demand sensors).
+(with its sensor and override switch), AcControl. The climate controllers are in
+climate_controller.py.
 
 The entity classes stay in their platform modules; the factories import them
 lazily.
@@ -45,7 +45,7 @@ def _irc_v2_sensors(control: dict, ctx: SetupContext) -> list:
     irc = control
     states = irc.get("states", {})
     device_info = get_or_create_device(
-        irc["uuidAction"], irc["name"], "RoomControllerV2", irc.get("room", "")
+        irc["uuidAction"], irc["name"], irc.get("type") or "IRoomControllerV2", irc.get("room", "")
     )
     entities = []
 
@@ -99,21 +99,11 @@ def _ac_control(control: dict, ctx: SetupContext) -> list:
     return [LoxoneAcControl(**{**control, "hass": ctx.hass, "ms_temp_unit": ctx.miniserver.temp_unit})]
 
 
-def _climate_controller(control: dict, ctx: SetupContext) -> list:
-    from ..sensor import LoxoneClimateController
-
-    return [LoxoneClimateController(**{**control, "type": "climate_controller", "hass": ctx.hass})]
-
-
 CONTROLS = (
     ControlDef(types=("IRoomControllerV2",), platform=Platform.CLIMATE, factory=_irc_v2),
     ControlDef(types=("IRoomControllerV2",), platform=Platform.SENSOR, factory=_irc_v2_sensors),
     ControlDef(types=("IRoomControllerV2",), platform=Platform.SWITCH, factory=_irc_v2_override),
     ControlDef(types=("IRoomController",), platform=Platform.CLIMATE, factory=_irc_v1),
-    ControlDef(types=("AcControl",), platform=Platform.CLIMATE, factory=_ac_control),
-    ControlDef(
-        types=("ClimateController", "ClimateControllerUS"),
-        platform=Platform.SENSOR,
-        factory=_climate_controller,
-    ),
+    # The documentation writes ACControl; Miniservers may send AcControl.
+    ControlDef(types=("AcControl", "ACControl"), platform=Platform.CLIMATE, factory=_ac_control),
 )

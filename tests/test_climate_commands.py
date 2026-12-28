@@ -599,6 +599,19 @@ def test_irc_v2_temperature_settings_are_attributes():
     assert attrs["heat_protect_temperature"] == 92.0
 
 
+def test_irc_v2_shading_tolerance_and_excess_energy_are_attributes():
+    # Both real structure files carry these states.
+    attrs = _attributes_of(shadingCoolTemp=26.0, shadingHeatTemp=24.5, comfortTolerance=1.0,
+                           excessEnergyTempOffset=-0.5, shadingOut=1)
+    assert attrs["shading_cool_temperature"] == 26.0
+    assert attrs["shading_heat_temperature"] == 24.5
+    assert attrs["comfort_tolerance"] == 1.0
+    assert attrs["excess_energy_temp_offset"] == -0.5
+    assert attrs["shading_out"] is True
+    assert _attributes_of(shadingOut=0)["shading_out"] is False
+    assert "shading_out" not in _attributes_of()
+
+
 def test_irc_v2_missing_temperature_settings_are_left_out():
     attrs = _attributes_of(comfortTemperature=22.0)
     assert attrs["comfort_temperature"] == 22.0

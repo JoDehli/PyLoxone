@@ -66,8 +66,8 @@ class LoxoneTimedSwitch(ControlEntity, SwitchEntity):
     _attr_assumed_state: None = None
 
     def __init__(self, control: dict):
-        # The device model has always been "TimeSwitch", not the control type.
-        super().__init__(control, model="TimeSwitch")
+        # Device model: the structure file type (TimedSwitch).
+        super().__init__(control, model=control.get("type") or "TimedSwitch")
         self.states = control.get("states") or {}
         self._attr_state = STATE_UNKNOWN
         self._attr_is_on = STATE_UNKNOWN
@@ -168,6 +168,7 @@ class LoxoneSwitch(ControlEntity, SwitchEntity):
     _attr_is_on: bool | None = None
     _attr_state: None = None
     _attr_assumed_state: None = None
+    _locked_on: bool | None = None
 
     def __init__(self, control: dict, *, model: str = "Switch"):
         super().__init__(control, model=model)
@@ -207,6 +208,12 @@ class LoxoneSwitch(ControlEntity, SwitchEntity):
 
     async def event_handler(self, event):
         active_uuid = self.states.get("active")
+        # Spec (Switch): "lockedOn" is active when the switch can't be
+        # deactivated because of a constant on by logic.
+        locked_uuid = self.states.get("lockedOn")
+        if locked_uuid and locked_uuid in event.data:
+            self._locked_on = bool(event.data[locked_uuid])
+            self.async_schedule_update_ha_state()
         if self.uuidAction in event.data or (active_uuid and active_uuid in event.data):
             if not self._attr_available:
                 self.async_schedule_update_ha_state()
@@ -223,7 +230,7 @@ class LoxoneSwitch(ControlEntity, SwitchEntity):
 
         Implemented by platform classes.
         """
-        return {
+        attrs = {
             "uuid": self.uuidAction,
             "state_uuid": self.states.get("active", None),
             "room": self.room,
@@ -231,11 +238,18 @@ class LoxoneSwitch(ControlEntity, SwitchEntity):
             "device_type": self.type,
             "platform": "loxone",
         }
+        if self._locked_on is not None:
+            attrs["locked_on"] = self._locked_on
+        return attrs
 
 
 class LoxoneIntercomSubControl(LoxoneSwitch):
+    """An output of an Intercom (V1). Its device has the output's own type
+    and sits below the Intercom's device (structure file "Intercom",
+    Sub-Controls: outputs of type Pushbutton)."""
+
     def __init__(self, control: dict):
-        super().__init__(control)
+        super().__init__(control, model=control.get("type") or "IntercomSubControl")
 
         self.type = "IntercomSubControl"
 
@@ -278,7 +292,7 @@ class LoxoneRoomControllerOverride(LoxoneEntity, SwitchEntity):
 
         # Use uuidAction (not unique_id) so this groups with the climate entity
         self._attr_device_info = get_or_create_device(
-            self.uuidAction, self._base_name, "RoomControllerV2", self.room
+            self.uuidAction, self._base_name, "IRoomControllerV2", self.room
         )
 
     @cached_property

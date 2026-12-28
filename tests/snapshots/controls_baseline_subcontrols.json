@@ -105,6 +105,96 @@
   },
   {
     "attributes": {
+      "category": "Security",
+      "device_type": "NfcCodeTouch",
+      "friendly_name": "Entry NFC NFC available",
+      "icon": "mdi:nfc",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "deviceState",
+      "uuid": "13a9fb56-01bb-fda5-ffff47167370ed09"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "NfcCodeTouch",
+      "model_id": null,
+      "name": "Entry NFC",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "13a9fb56-01bb-fda5-ffff47167370ed09",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.hall_entry_nfc_nfc_available",
+    "original_name": "Entry NFC NFC available",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:nfc",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "13a9fb56-01bb-fda5-ffff47167370ed09-nfc-available"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "connectivity",
+      "device_type": "NfcCodeTouch",
+      "friendly_name": "Entry NFC Online",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "deviceState",
+      "uuid": "13a9fb56-01bb-fda5-ffff47167370ed09"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "NfcCodeTouch",
+      "model_id": null,
+      "name": "Entry NFC",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "13a9fb56-01bb-fda5-ffff47167370ed09",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.hall_entry_nfc_online",
+    "original_name": "Entry NFC Online",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "connectivity",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "13a9fb56-01bb-fda5-ffff47167370ed09-online"
+  },
+  {
+    "attributes": {
       "category": "Comfort",
       "device_class": "presence",
       "device_type": "presence",
@@ -117,7 +207,7 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "Fan",
+      "model": "Ventilation",
       "model_id": null,
       "name": "Kitchen Ventilation",
       "suggested_area": "Kitchen",
@@ -609,6 +699,50 @@
     "attributes": {
       "device_class": "window",
       "device_type": "WindowMonitor",
+      "friendly_name": "Window Monitor",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec704-0003-4a7b-9c3d-1a2b3c4d5e93",
+      "uuid": "5e1ec704-0001-4a7b-9c3d-1a2b3c4d5e91"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "WindowMonitor",
+      "model_id": null,
+      "name": "Window Monitor",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0001-4a7b-9c3d-1a2b3c4d5e91",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.parlour_window_monitor",
+    "original_name": null,
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": true,
+      "original_device_class": "window",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0001-4a7b-9c3d-1a2b3c4d5e91"
+  },
+  {
+    "attributes": {
+      "device_class": "window",
+      "device_type": "WindowMonitor",
       "friendly_name": "Test Window",
       "install_place": "Window",
       "monitor": "Window Monitor",
@@ -626,7 +760,12 @@
       "name": "Test Window",
       "suggested_area": "Parlour",
       "sw_version": null,
-      "via_device": null
+      "via_device": [
+        [
+          "5e1ec704-0001-4a7b-9c3d-1a2b3c4d5e91",
+          "loxone"
+        ]
+      ]
     },
     "device_identifiers": [
       [
@@ -653,19 +792,63 @@
   },
   {
     "attributes": {
+      "device_class": "window",
+      "device_type": "WindowMonitor",
+      "friendly_name": "Second Window Monitor",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec704-0006-4a7b-9c3d-1a2b3c4d5ea6",
+      "uuid": "5e1ec704-0005-4a7b-9c3d-1a2b3c4d5ea5"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "WindowMonitor",
+      "model_id": null,
+      "name": "Second Window Monitor",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0005-4a7b-9c3d-1a2b3c4d5ea5",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.parlour_second_window_monitor",
+    "original_name": null,
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": true,
+      "original_device_class": "window",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0005-4a7b-9c3d-1a2b3c4d5ea5"
+  },
+  {
+    "attributes": {
       "category": "Energy",
       "device_type": "digital",
       "friendly_name": "Breaker 1",
       "platform": "loxone",
       "room": "Bedroom",
-      "state_uuid": "63746c3a-0112-9656-ffff-b657220313a4000018",
+      "state_uuid": "36333734-0113-9336-ffff-d303131322d3000019",
       "uuid": "63746c3a-0112-9656-ffff-b657220313a4000018"
     },
     "device": {
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "digital",
+      "model": "InfoOnlyDigital",
       "model_id": null,
       "name": "Breaker 1",
       "suggested_area": "Bedroom",
@@ -698,7 +881,7 @@
   {
     "attributes": {
       "category": "Security",
-      "device_class": "presence",
+      "device_class": "motion",
       "device_type": "presence",
       "friendly_name": "Hallway Presence",
       "platform": "loxone",
@@ -710,7 +893,7 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "presence",
+      "model": "PresenceDetector",
       "model_id": null,
       "name": "Hallway Presence",
       "suggested_area": "Hall",
@@ -731,7 +914,7 @@
       "capabilities": null,
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": "presence",
+      "original_device_class": "motion",
       "original_icon": null,
       "supported_features": 0,
       "translation_key": null,
@@ -755,7 +938,7 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "smoke",
+      "model": "SmokeAlarm",
       "model_id": null,
       "name": "Bathroom Smoke",
       "suggested_area": "Bathroom",
@@ -787,19 +970,109 @@
   },
   {
     "attributes": {
+      "category": "Security",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "Bathroom Smoke Alarm signals off",
+      "icon": "mdi:bell-off",
+      "platform": "loxone",
+      "room": "Bathroom",
+      "state_key": "areAlarmSignalsOff",
+      "uuid": "63746c3a-0152-9746-ffff-26f6f6d20536000082"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "Bathroom Smoke",
+      "suggested_area": "Bathroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0152-9746-ffff-26f6f6d20536000082",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.bathroom_bathroom_smoke_alarm_signals_off",
+    "original_name": "Bathroom Smoke Alarm signals off",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:bell-off",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0152-9746-ffff-26f6f6d20536000082-signals-off"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "Pushbutton",
+      "friendly_name": "Introduce Pushbutton Active",
+      "icon": "mdi:gesture-tap-button",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "active",
+      "uuid": "63746c3a-0161-9747-ffff-f64756365205000097"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Pushbutton",
+      "model_id": null,
+      "name": "Introduce Pushbutton",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0161-9747-ffff-f64756365205000097",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.hall_introduce_pushbutton_active",
+    "original_name": "Introduce Pushbutton Active",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:gesture-tap-button",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0161-9747-ffff-f64756365205000097-active"
+  },
+  {
+    "attributes": {
       "category": "Doors",
       "device_type": "digital",
       "friendly_name": "Main Door",
       "platform": "loxone",
       "room": "Hall",
-      "state_uuid": "63746c3a-0301-96d7-ffff-572617475726000098",
+      "state_uuid": "36333734-0302-9336-ffff-d303131322d3000099",
       "uuid": "63746c3a-0301-96d7-ffff-572617475726000098"
     },
     "device": {
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "digital",
+      "model": "InfoOnlyDigital",
       "model_id": null,
       "name": "Main Door",
       "suggested_area": "Hall",
@@ -828,6 +1101,348 @@
     },
     "state": "unknown",
     "unique_id": "63746c3a-0301-96d7-ffff-572617475726000098"
+  },
+  {
+    "attributes": {
+      "friendly_name": "PyLoxone Test Miniserver Cooling period",
+      "icon": "mdi:snowflake"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Miniserver (Gen 2)",
+      "model_id": null,
+      "name": "PyLoxone Test Miniserver",
+      "suggested_area": null,
+      "sw_version": "7.1.0.28",
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.pyloxone_test_miniserver_cooling_period",
+    "original_name": "Cooling period",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:snowflake",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "TEST-SERIAL-0001-cooling-period"
+  },
+  {
+    "attributes": {
+      "friendly_name": "PyLoxone Test Miniserver Heating period",
+      "icon": "mdi:radiator"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Miniserver (Gen 2)",
+      "model_id": null,
+      "name": "PyLoxone Test Miniserver",
+      "suggested_area": null,
+      "sw_version": "7.1.0.28",
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "binary_sensor",
+    "entity_id": "binary_sensor.pyloxone_test_miniserver_heating_period",
+    "original_name": "Heating period",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:radiator",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "TEST-SERIAL-0001-heating-period"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "AcControl",
+      "friendly_name": "AC Hallway Toggle",
+      "icon": "mdi:power",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-0145-9204-ffff-16c6c7761793000069"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AcControl",
+      "model_id": null,
+      "name": "AC Hallway",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0145-9204-ffff-16c6c7761793000069",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.hall_ac_hallway_toggle",
+    "original_name": "AC Hallway Toggle",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:power",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0145-9204-ffff-16c6c7761793000069-toggle"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "PresenceDetector",
+      "friendly_name": "Hallway Presence Presence off",
+      "icon": "mdi:account-off",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-014c-96c6-ffff-761792050726000076"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PresenceDetector",
+      "model_id": null,
+      "name": "Hallway Presence",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-014c-96c6-ffff-761792050726000076",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.hall_hallway_presence_presence_off",
+    "original_name": "Hallway Presence Presence off",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:account-off",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-014c-96c6-ffff-761792050726000076-presence-off"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "PresenceDetector",
+      "friendly_name": "Hallway Presence Presence on",
+      "icon": "mdi:account-check",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-014c-96c6-ffff-761792050726000076"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PresenceDetector",
+      "model_id": null,
+      "name": "Hallway Presence",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-014c-96c6-ffff-761792050726000076",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.hall_hallway_presence_presence_on",
+    "original_name": "Hallway Presence Presence on",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:account-check",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-014c-96c6-ffff-761792050726000076-presence-on"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "Bathroom Smoke Acknowledge",
+      "icon": "mdi:check-circle",
+      "platform": "loxone",
+      "room": "Bathroom",
+      "uuid": "63746c3a-0152-9746-ffff-26f6f6d20536000082"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "Bathroom Smoke",
+      "suggested_area": "Bathroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0152-9746-ffff-26f6f6d20536000082",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.bathroom_bathroom_smoke_acknowledge",
+    "original_name": "Bathroom Smoke Acknowledge",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:check-circle",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0152-9746-ffff-26f6f6d20536000082-confirm"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "Bathroom Smoke Mute",
+      "icon": "mdi:volume-off",
+      "platform": "loxone",
+      "room": "Bathroom",
+      "uuid": "63746c3a-0152-9746-ffff-26f6f6d20536000082"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "Bathroom Smoke",
+      "suggested_area": "Bathroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0152-9746-ffff-26f6f6d20536000082",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.bathroom_bathroom_smoke_mute",
+    "original_name": "Bathroom Smoke Mute",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:volume-off",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0152-9746-ffff-26f6f6d20536000082-mute"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "Bathroom Smoke Start test alarm",
+      "icon": "mdi:fire-alert",
+      "platform": "loxone",
+      "room": "Bathroom",
+      "uuid": "63746c3a-0152-9746-ffff-26f6f6d20536000082"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "Bathroom Smoke",
+      "suggested_area": "Bathroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0152-9746-ffff-26f6f6d20536000082",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.bathroom_bathroom_smoke_start_test_alarm",
+    "original_name": "Bathroom Smoke Start test alarm",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:fire-alert",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0152-9746-ffff-26f6f6d20536000082-start-drill"
   },
   {
     "attributes": {
@@ -877,6 +1492,842 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "Radio",
+      "friendly_name": "Ventilation Radio All off",
+      "icon": "mdi:power-off",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "uuid": "63746c3a-016e-96e7-ffff-96c6174696f6000110"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Radio",
+      "model_id": null,
+      "name": "Ventilation Radio",
+      "suggested_area": "Kitchen",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-016e-96e7-ffff-96c6174696f6000110",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.kitchen_ventilation_radio_all_off",
+    "original_name": "Ventilation Radio All off",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:power-off",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-016e-96e7-ffff-96c6174696f6000110-all-off"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Radio",
+      "friendly_name": "Ventilation Radio Next output",
+      "icon": "mdi:skip-next",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "uuid": "63746c3a-016e-96e7-ffff-96c6174696f6000110"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Radio",
+      "model_id": null,
+      "name": "Ventilation Radio",
+      "suggested_area": "Kitchen",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-016e-96e7-ffff-96c6174696f6000110",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.kitchen_ventilation_radio_next_output",
+    "original_name": "Ventilation Radio Next output",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:skip-next",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-016e-96e7-ffff-96c6174696f6000110-next"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Radio",
+      "friendly_name": "Ventilation Radio Previous output",
+      "icon": "mdi:skip-previous",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "uuid": "63746c3a-016e-96e7-ffff-96c6174696f6000110"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Radio",
+      "model_id": null,
+      "name": "Ventilation Radio",
+      "suggested_area": "Kitchen",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-016e-96e7-ffff-96c6174696f6000110",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.kitchen_ventilation_radio_previous_output",
+    "original_name": "Ventilation Radio Previous output",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:skip-previous",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-016e-96e7-ffff-96c6174696f6000110-prev"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Jalousie",
+      "friendly_name": "Living Jalousie Full down",
+      "icon": "mdi:arrow-collapse-down",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-0172-9766-ffff-e67204a616c6000114"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Jalousie",
+      "model_id": null,
+      "name": "Living Jalousie",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0172-9766-ffff-e67204a616c6000114",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_living_jalousie_full_down",
+    "original_name": "Living Jalousie Full down",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:arrow-collapse-down",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0172-9766-ffff-e67204a616c6000114-full-down"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Jalousie",
+      "friendly_name": "Living Jalousie Full up",
+      "icon": "mdi:arrow-collapse-up",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-0172-9766-ffff-e67204a616c6000114"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Jalousie",
+      "model_id": null,
+      "name": "Living Jalousie",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0172-9766-ffff-e67204a616c6000114",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_living_jalousie_full_up",
+    "original_name": "Living Jalousie Full up",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:arrow-collapse-up",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0172-9766-ffff-e67204a616c6000114-full-up"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Jalousie",
+      "friendly_name": "Living Jalousie Stop",
+      "icon": "mdi:stop",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-0172-9766-ffff-e67204a616c6000114"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Jalousie",
+      "model_id": null,
+      "name": "Living Jalousie",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0172-9766-ffff-e67204a616c6000114",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_living_jalousie_stop",
+    "original_name": "Living Jalousie Stop",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:stop",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0172-9766-ffff-e67204a616c6000114-stop"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Gate",
+      "friendly_name": "Garden Gate Force close",
+      "icon": "mdi:gate",
+      "platform": "loxone",
+      "room": "Garden",
+      "uuid": "63746c3a-017f-9726-ffff-56e204761746000127"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Gate",
+      "model_id": null,
+      "name": "Garden Gate",
+      "suggested_area": "Garden",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-017f-9726-ffff-56e204761746000127",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.garden_garden_gate_force_close",
+    "original_name": "Garden Gate Force close",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:gate",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-017f-9726-ffff-56e204761746000127-force-close"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Gate",
+      "friendly_name": "Garden Gate Force open",
+      "icon": "mdi:gate-open",
+      "platform": "loxone",
+      "room": "Garden",
+      "uuid": "63746c3a-017f-9726-ffff-56e204761746000127"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Gate",
+      "model_id": null,
+      "name": "Garden Gate",
+      "suggested_area": "Garden",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-017f-9726-ffff-56e204761746000127",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.garden_garden_gate_force_open",
+    "original_name": "Garden Gate Force open",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:gate-open",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-017f-9726-ffff-56e204761746000127-force-open"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Gate",
+      "friendly_name": "Garden Gate Partially open",
+      "icon": "mdi:gate-arrow-right",
+      "platform": "loxone",
+      "room": "Garden",
+      "uuid": "63746c3a-017f-9726-ffff-56e204761746000127"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Gate",
+      "model_id": null,
+      "name": "Garden Gate",
+      "suggested_area": "Garden",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-017f-9726-ffff-56e204761746000127",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.garden_garden_gate_partially_open",
+    "original_name": "Garden Gate Partially open",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:gate-arrow-right",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-017f-9726-ffff-56e204761746000127-partially-open"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "LightControllerV2",
+      "friendly_name": "Living Light Controller Next mood",
+      "icon": "mdi:skip-next",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-0183-9766-ffff-e67204c69676000131"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightControllerV2",
+      "model_id": null,
+      "name": "Living Light Controller",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_living_light_controller_next_mood",
+    "original_name": "Living Light Controller Next mood",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:skip-next",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0183-9766-ffff-e67204c69676000131-next-mood"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "LightControllerV2",
+      "friendly_name": "Living Light Controller Previous mood",
+      "icon": "mdi:skip-previous",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-0183-9766-ffff-e67204c69676000131"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightControllerV2",
+      "model_id": null,
+      "name": "Living Light Controller",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_living_light_controller_previous_mood",
+    "original_name": "Living Light Controller Previous mood",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:skip-previous",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0183-9766-ffff-e67204c69676000131-previous-mood"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Jalousie",
+      "friendly_name": "Terrace Jalousie Full down",
+      "icon": "mdi:arrow-collapse-down",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Jalousie",
+      "model_id": null,
+      "name": "Terrace Jalousie",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-019b-9766-ffff-6a616c6f756e3000c0",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_terrace_jalousie_full_down",
+    "original_name": "Terrace Jalousie Full down",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:arrow-collapse-down",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0-full-down"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Jalousie",
+      "friendly_name": "Terrace Jalousie Full up",
+      "icon": "mdi:arrow-collapse-up",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Jalousie",
+      "model_id": null,
+      "name": "Terrace Jalousie",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-019b-9766-ffff-6a616c6f756e3000c0",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_terrace_jalousie_full_up",
+    "original_name": "Terrace Jalousie Full up",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:arrow-collapse-up",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0-full-up"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Jalousie",
+      "friendly_name": "Terrace Jalousie Shade",
+      "icon": "mdi:blinds",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Jalousie",
+      "model_id": null,
+      "name": "Terrace Jalousie",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-019b-9766-ffff-6a616c6f756e3000c0",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_terrace_jalousie_shade",
+    "original_name": "Terrace Jalousie Shade",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:blinds",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0-shade"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Jalousie",
+      "friendly_name": "Terrace Jalousie Stop",
+      "icon": "mdi:stop",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Jalousie",
+      "model_id": null,
+      "name": "Terrace Jalousie",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-019b-9766-ffff-6a616c6f756e3000c0",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_terrace_jalousie_stop",
+    "original_name": "Terrace Jalousie Stop",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:stop",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0-stop"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Ventilation",
+      "friendly_name": "Kitchen Ventilation Acknowledge filter change",
+      "icon": "mdi:air-filter",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "uuid": "63746c3a-01ac-9746-ffff-8656e2056656000172"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Ventilation",
+      "model_id": null,
+      "name": "Kitchen Ventilation",
+      "suggested_area": "Kitchen",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01ac-9746-ffff-8656e2056656000172",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.kitchen_kitchen_ventilation_acknowledge_filter_change",
+    "original_name": "Kitchen Ventilation Acknowledge filter change",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:air-filter",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01ac-9746-ffff-8656e2056656000172-ack_filter_change"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownDigital",
+      "friendly_name": "Stairwell Down",
+      "icon": "mdi:arrow-down",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01c2-96d7-ffff-f5726172626c000192"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "UpDownDigital",
+      "model_id": null,
+      "name": "Stairwell",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.hall_stairwell_down",
+    "original_name": "Stairwell Down",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:arrow-down",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01c2-96d7-ffff-f5726172626c000192-down"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownDigital",
+      "friendly_name": "Stairwell Up",
+      "icon": "mdi:arrow-up",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01c2-96d7-ffff-f5726172626c000192"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "UpDownDigital",
+      "model_id": null,
+      "name": "Stairwell",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.hall_stairwell_up",
+    "original_name": "Stairwell Up",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:arrow-up",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01c2-96d7-ffff-f5726172626c000192-up"
+  },
+  {
+    "attributes": {
+      "category": "Energy",
+      "device_type": "EnergyManager2",
+      "friendly_name": "Energy Manager 2 Manage now",
+      "icon": "mdi:refresh",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01e8-96d7-ffff-f656e65726779320001b0"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "EnergyManager2",
+      "model_id": null,
+      "name": "Energy Manager 2",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01e8-96d7-ffff-f656e65726779320001b0",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.hall_energy_manager_2_manage_now",
+    "original_name": "Energy Manager 2 Manage now",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:refresh",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01e8-96d7-ffff-f656e65726779320001b0-manage"
+  },
+  {
+    "attributes": {
       "category": "Security",
       "device_type": "IntercomV2",
       "friendly_name": "Entrance Intercom Door Lock",
@@ -889,7 +2340,7 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "Intercom Gen 2",
+      "model": "IntercomV2",
       "model_id": null,
       "name": "Entrance Intercom",
       "suggested_area": "Hall",
@@ -926,6 +2377,94 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "IRCV2Daytimer",
+      "friendly_name": "Bedroom Controller Heating and Cooling Schedule",
+      "icon": "mdi:calendar-clock",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "uuid": "7375623a-0138-9647-ffff-f6f6d20436f6000056"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "IRCV2Daytimer",
+      "model_id": null,
+      "name": "Bedroom Controller Heating and Cooling",
+      "suggested_area": "Bedroom",
+      "sw_version": null,
+      "via_device": [
+        [
+          "63746c3a-0126-9647-ffff-f6f6d20436f6000038",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "7375623a-0138-9647-ffff-f6f6d20436f6000056",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "calendar",
+    "entity_id": "calendar.bedroom_bedroom_controller_heating_and_cooling_schedule",
+    "original_name": "Bedroom Controller Heating and Cooling Schedule",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:calendar-clock",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "off",
+    "unique_id": "7375623a-0138-9647-ffff-f6f6d20436f6000056-calendar"
+  },
+  {
+    "attributes": {
+      "friendly_name": "PyLoxone Test Miniserver Operating mode schedule",
+      "icon": "mdi:calendar-clock"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Miniserver (Gen 2)",
+      "model_id": null,
+      "name": "PyLoxone Test Miniserver",
+      "suggested_area": null,
+      "sw_version": "7.1.0.28",
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "calendar",
+    "entity_id": "calendar.pyloxone_test_miniserver_operating_mode_schedule",
+    "original_name": "Operating mode schedule",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:calendar-clock",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "TEST-SERIAL-0001-operating-mode-schedule"
+  },
+  {
+    "attributes": {
       "active_mode": null,
       "active_state": "ActiveState(mode=<ActiveMode.OFF: 4>, value=0)",
       "category": "Comfort",
@@ -957,7 +2496,7 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "RoomControllerV2",
+      "model": "IRoomControllerV2",
       "model_id": null,
       "name": "Bedroom Controller",
       "suggested_area": "Bedroom",
@@ -1004,6 +2543,7 @@
       "curr_cool_temp_ix": null,
       "curr_heat_temp_ix": null,
       "current_temperature": null,
+      "error": null,
       "friendly_name": "Office Climate",
       "hvac_action": "idle",
       "hvac_modes": [
@@ -1012,23 +2552,27 @@
         "heat",
         "cool"
       ],
+      "manual_mode": null,
       "max_temp": 35.0,
       "min_temp": 7.0,
       "mode": null,
       "open_window": null,
+      "outputs_stopped": null,
       "override": null,
+      "override_total": null,
       "platform": "loxone",
       "room": "Office",
       "supported_features": 385,
       "target_temp_step": 0.5,
       "temperature": null,
+      "temperatures": null,
       "uuid": "63746c3a-013e-9666-ffff-36520436f6e7000062"
     },
     "device": {
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "RoomController",
+      "model": "IRoomController",
       "model_id": null,
       "name": "Office Climate",
       "suggested_area": "Office",
@@ -1153,6 +2697,7 @@
       "device_type": "Jalousie",
       "friendly_name": "Living Jalousie",
       "is_closed": null,
+      "open_direction": "up",
       "platform": "loxone",
       "room": "Parlour",
       "supported_features": 15,
@@ -1301,6 +2846,7 @@
       "friendly_name": "Terrace Jalousie",
       "is_closed": null,
       "is_sun_automation_enabled": "off",
+      "open_direction": "up",
       "platform": "loxone",
       "room": "Parlour",
       "supported_features": 1039,
@@ -1344,7 +2890,7 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_type": "Fan",
+      "device_type": "Ventilation",
       "friendly_name": "Kitchen Ventilation",
       "icon": "mdi:fan",
       "percentage": null,
@@ -1366,7 +2912,7 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "Fan",
+      "model": "Ventilation",
       "model_id": null,
       "name": "Kitchen Ventilation",
       "suggested_area": "Kitchen",
@@ -1406,7 +2952,120 @@
   },
   {
     "attributes": {
-      "device_class": "LightControllerV2",
+      "active_scene": null,
+      "category": "Comfort",
+      "color_mode": null,
+      "device_type": "LightsceneRGB",
+      "effect": null,
+      "effect_list": [],
+      "friendly_name": "Cinema Light 1",
+      "icon": "mdi:palette",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "supported_color_modes": [
+        "onoff"
+      ],
+      "supported_features": 4,
+      "uuid": "1cf643a3-0083-7c35-ffff47167370ed09"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightsceneRGB",
+      "model_id": null,
+      "name": "Cinema Light 1",
+      "suggested_area": "Bedroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1cf643a3-0083-7c35-ffff47167370ed09",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "light",
+    "entity_id": "light.bedroom_cinema_light_1",
+    "original_name": "Cinema Light 1",
+    "registry": {
+      "capabilities": {
+        "effect_list": [],
+        "supported_color_modes": [
+          "onoff"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:palette",
+      "supported_features": 4,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1cf643a3-0083-7c35-ffff47167370ed09"
+  },
+  {
+    "attributes": {
+      "active_scene": null,
+      "category": "Comfort",
+      "color_mode": null,
+      "device_type": "LightsceneRGB",
+      "effect": null,
+      "effect_list": [],
+      "friendly_name": "Cinema Light 2",
+      "icon": "mdi:palette",
+      "platform": "loxone",
+      "room": "Parlour",
+      "supported_color_modes": [
+        "onoff"
+      ],
+      "supported_features": 4,
+      "uuid": "1d6c95a2-00b6-e46f-ffff0d3a09848c7c"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightsceneRGB",
+      "model_id": null,
+      "name": "Cinema Light 2",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "1d6c95a2-00b6-e46f-ffff0d3a09848c7c",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "light",
+    "entity_id": "light.parlour_cinema_light_2",
+    "original_name": "Cinema Light 2",
+    "registry": {
+      "capabilities": {
+        "effect_list": [],
+        "supported_color_modes": [
+          "onoff"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:palette",
+      "supported_features": 4,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "1d6c95a2-00b6-e46f-ffff0d3a09848c7c"
+  },
+  {
+    "attributes": {
       "effect_list": [],
       "friendly_name": "Living Light Controller",
       "icon": "mdi:hubspot",
@@ -1445,7 +3104,7 @@
       },
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": "LightControllerV2",
+      "original_device_class": null,
       "original_icon": "mdi:hubspot",
       "supported_features": 4,
       "translation_key": null,
@@ -1550,7 +3209,7 @@
   },
   {
     "attributes": {
-      "friendly_name": "Living Light Controller LCV2 Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer",
       "icon": "mdi:brightness-6",
       "supported_color_modes": [
         "brightness"
@@ -1561,16 +3220,21 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "LightControllerV2",
+      "model": "Dimmer",
       "model_id": null,
-      "name": "Living Light Controller",
+      "name": "Living Light Controller-LCV2 Dimmer",
       "suggested_area": "Parlour",
       "sw_version": null,
-      "via_device": null
+      "via_device": [
+        [
+          "63746c3a-0183-9766-ffff-e67204c69676000131",
+          "loxone"
+        ]
+      ]
     },
     "device_identifiers": [
       [
-        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "7375623a-018c-9766-ffff-e67204c69676000140",
         "loxone"
       ]
     ],
@@ -1597,7 +3261,7 @@
   },
   {
     "attributes": {
-      "friendly_name": "Living Light Controller LCV2 Switch",
+      "friendly_name": "Living Light Controller-LCV2 Switch",
       "supported_color_modes": [
         "onoff"
       ],
@@ -1607,16 +3271,21 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "LightControllerV2",
+      "model": "Switch",
       "model_id": null,
-      "name": "Living Light Controller",
+      "name": "Living Light Controller-LCV2 Switch",
       "suggested_area": "Parlour",
       "sw_version": null,
-      "via_device": null
+      "via_device": [
+        [
+          "63746c3a-0183-9766-ffff-e67204c69676000131",
+          "loxone"
+        ]
+      ]
     },
     "device_identifiers": [
       [
-        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "7375623a-018f-9766-ffff-e67204c69676000143",
         "loxone"
       ]
     ],
@@ -1643,7 +3312,7 @@
   },
   {
     "attributes": {
-      "friendly_name": "Living Light Controller Colour RGB",
+      "friendly_name": "Living Light Controller-Colour RGB",
       "icon": "mdi:eyedropper-variant",
       "max_color_temp_kelvin": 6500,
       "min_color_temp_kelvin": 2700,
@@ -1657,16 +3326,21 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "LightControllerV2",
+      "model": "ColorPickerV2",
       "model_id": null,
-      "name": "Living Light Controller",
+      "name": "Living Light Controller-Colour RGB",
       "suggested_area": "Parlour",
       "sw_version": null,
-      "via_device": null
+      "via_device": [
+        [
+          "63746c3a-0183-9766-ffff-e67204c69676000131",
+          "loxone"
+        ]
+      ]
     },
     "device_identifiers": [
       [
-        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "7375623a-0191-9766-ffff-e67204c69676000145",
         "loxone"
       ]
     ],
@@ -1696,7 +3370,7 @@
   },
   {
     "attributes": {
-      "friendly_name": "Living Light Controller Colour CT",
+      "friendly_name": "Living Light Controller-Colour CT",
       "icon": "mdi:eyedropper-variant",
       "max_color_temp_kelvin": 6500,
       "min_color_temp_kelvin": 2700,
@@ -1710,16 +3384,21 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "LightControllerV2",
+      "model": "ColorPickerV2",
       "model_id": null,
-      "name": "Living Light Controller",
+      "name": "Living Light Controller-Colour CT",
       "suggested_area": "Parlour",
       "sw_version": null,
-      "via_device": null
+      "via_device": [
+        [
+          "63746c3a-0183-9766-ffff-e67204c69676000131",
+          "loxone"
+        ]
+      ]
     },
     "device_identifiers": [
       [
-        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "7375623a-0196-9766-ffff-e67204c69676000150",
         "loxone"
       ]
     ],
@@ -1749,7 +3428,7 @@
   },
   {
     "attributes": {
-      "friendly_name": "Living Light Controller Colour CT Full",
+      "friendly_name": "Living Light Controller-Colour CT Full",
       "icon": "mdi:lightbulb",
       "max_color_temp_kelvin": 6500,
       "min_color_temp_kelvin": 2700,
@@ -1762,16 +3441,21 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "LightControllerV2",
+      "model": "ColorPickerV2",
       "model_id": null,
-      "name": "Living Light Controller",
+      "name": "Living Light Controller-Colour CT Full",
       "suggested_area": "Parlour",
       "sw_version": null,
-      "via_device": null
+      "via_device": [
+        [
+          "63746c3a-0183-9766-ffff-e67204c69676000131",
+          "loxone"
+        ]
+      ]
     },
     "device_identifiers": [
       [
-        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "7375623a-019a-9766-ffff-e67204c69676000154",
         "loxone"
       ]
     ],
@@ -1953,6 +3637,232 @@
   {
     "attributes": {
       "category": "Comfort",
+      "device_class": "power",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 2 limit",
+      "icon": "mdi:speedometer",
+      "max": 11.0,
+      "min": 1.4,
+      "mode": "box",
+      "mode_id": 2,
+      "mode_name": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": false,
+      "step": 0.1,
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Wallbox2",
+      "model_id": null,
+      "name": "Wallbox",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.parlour_wallbox_mode_2_limit",
+    "original_name": "Wallbox Mode 2 limit",
+    "registry": {
+      "capabilities": {
+        "max": 11.0,
+        "min": 1.4,
+        "mode": "box",
+        "step": 0.1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": "mdi:speedometer",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kW"
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-mode-2-limit"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "power",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 3 limit",
+      "icon": "mdi:speedometer",
+      "max": 11.0,
+      "min": 1.4,
+      "mode": "box",
+      "mode_id": 3,
+      "mode_name": "Eco",
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": false,
+      "step": 0.1,
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Wallbox2",
+      "model_id": null,
+      "name": "Wallbox",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.parlour_wallbox_mode_3_limit",
+    "original_name": "Wallbox Mode 3 limit",
+    "registry": {
+      "capabilities": {
+        "max": 11.0,
+        "min": 1.4,
+        "mode": "box",
+        "step": 0.1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": "mdi:speedometer",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kW"
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-mode-3-limit"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "duration",
+      "device_type": "PresenceDetector",
+      "friendly_name": "Hallway Presence Presence duration",
+      "icon": "mdi:timer-cog-outline",
+      "max": 86400,
+      "min": 1,
+      "mode": "box",
+      "platform": "loxone",
+      "room": "Hall",
+      "step": 1,
+      "unit_of_measurement": "s",
+      "uuid": "63746c3a-014c-96c6-ffff-761792050726000076"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PresenceDetector",
+      "model_id": null,
+      "name": "Hallway Presence",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-014c-96c6-ffff-761792050726000076",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.hall_hallway_presence_presence_duration",
+    "original_name": "Hallway Presence Presence duration",
+    "registry": {
+      "capabilities": {
+        "max": 86400,
+        "min": 1,
+        "mode": "box",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": "duration",
+      "original_icon": "mdi:timer-cog-outline",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "s"
+    },
+    "state": "300.0",
+    "unique_id": "63746c3a-014c-96c6-ffff-761792050726000076-presence-duration"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "duration",
+      "device_type": "PresenceDetector",
+      "friendly_name": "Hallway Presence Overrun time",
+      "max": 86400,
+      "min": 0,
+      "mode": "box",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "time",
+      "step": 1,
+      "unit_of_measurement": "s",
+      "uuid": "63746c3a-014c-96c6-ffff-761792050726000076"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "PresenceDetector",
+      "model_id": null,
+      "name": "Hallway Presence",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-014c-96c6-ffff-761792050726000076",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.hall_hallway_presence_overrun_time",
+    "original_name": "Hallway Presence Overrun time",
+    "registry": {
+      "capabilities": {
+        "max": 86400,
+        "min": 0,
+        "mode": "box",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": "duration",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "s"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-014c-96c6-ffff-761792050726000076-time"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "device_type": "Slider",
       "friendly_name": "Brightness Slider",
       "max": 100.0,
@@ -2002,6 +3912,236 @@
     },
     "state": "unknown",
     "unique_id": "63746c3a-016a-9696-ffff-8746e6573732000106"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Standalone Dimmer Position",
+      "icon": "mdi:brightness-percent",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "position",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-019f-9616-ffff-4616c6f6e652000159"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "Standalone Dimmer",
+      "suggested_area": "Bedroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-019f-9616-ffff-4616c6f6e652000159",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.bedroom_standalone_dimmer_position",
+    "original_name": "Standalone Dimmer Position",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:brightness-percent",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-019f-9616-ffff-4616c6f6e652000159-position"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "EIBDimmer",
+      "friendly_name": "EIB Dimmer Position",
+      "icon": "mdi:brightness-percent",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "position",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-01a3-9422-ffff-4696d6d65723000163"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "EIB Dimmer",
+      "suggested_area": "Bedroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01a3-9422-ffff-4696d6d65723000163",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.bedroom_eib_dimmer_position",
+    "original_name": "EIB Dimmer Position",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:brightness-percent",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01a3-9422-ffff-4696d6d65723000163-position"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer Position",
+      "icon": "mdi:brightness-percent",
+      "max": 100,
+      "min": 0,
+      "mode": "slider",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "63746c3a-0183-9766-ffff-e67204c69676000131",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "position",
+      "step": 1,
+      "unit_of_measurement": "%",
+      "uuid": "7375623a-018c-9766-ffff-e67204c69676000140"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "Living Light Controller-LCV2 Dimmer",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": [
+        [
+          "63746c3a-0183-9766-ffff-e67204c69676000131",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "7375623a-018c-9766-ffff-e67204c69676000140",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.parlour_living_light_controller_lcv2_dimmer_position",
+    "original_name": "Living Light Controller-LCV2 Dimmer Position",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "slider",
+        "step": 1
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:brightness-percent",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "7375623a-018c-9766-ffff-e67204c69676000140-position"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "IntercomV2",
+      "friendly_name": "Entrance Intercom Bell images",
+      "icon": "mdi:image-multiple",
+      "max": 100,
+      "min": 0,
+      "mode": "box",
+      "platform": "loxone",
+      "room": "Hall",
+      "step": 1,
+      "uuid": "63746c3a-9c7d-96f2-ffff-e301696e743276000024"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "IntercomV2",
+      "model_id": null,
+      "name": "Entrance Intercom",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": [
+        [
+          "TEST-SERIAL-0001",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001_63746c3a-9c7d-96f2-ffff-e301696e743276000024",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.hall_entrance_intercom_bell_images",
+    "original_name": "Bell images",
+    "registry": {
+      "capabilities": {
+        "max": 100,
+        "min": 0,
+        "mode": "box",
+        "step": 1
+      },
+      "entity_category": "config",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:image-multiple",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "TEST-SERIAL-0001_63746c3a-9c7d-96f2-ffff-e301696e743276000024-bell-images"
   },
   {
     "attributes": {
@@ -2127,6 +4267,199 @@
   },
   {
     "attributes": {
+      "friendly_name": "Living Light Controller Mood",
+      "icon": "mdi:lightbulb-group",
+      "options": []
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightControllerV2",
+      "model_id": null,
+      "name": "Living Light Controller",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "select",
+    "entity_id": "select.parlour_living_light_controller_mood",
+    "original_name": "Living Light Controller Mood",
+    "registry": {
+      "capabilities": {
+        "options": []
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:lightbulb-group",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "63746c3a-0183-9766-ffff-e67204c69676000131-mood"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "enum",
+      "device_type": "NfcCodeTouch",
+      "friendly_name": "Entry NFC Authentication",
+      "options": [
+        "two_factor",
+        "code_or_nfc",
+        "nfc",
+        "code",
+        "ocpp"
+      ],
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "keyPadAuthType",
+      "uuid": "13a9fb56-01bb-fda5-ffff47167370ed09"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "NfcCodeTouch",
+      "model_id": null,
+      "name": "Entry NFC",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "13a9fb56-01bb-fda5-ffff47167370ed09",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.hall_entry_nfc_authentication",
+    "original_name": "Entry NFC Authentication",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "two_factor",
+          "code_or_nfc",
+          "nfc",
+          "code",
+          "ocpp"
+        ]
+      },
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "13a9fb56-01bb-fda5-ffff47167370ed09-auth-type"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "timestamp",
+      "device_type": "NfcCodeTouch",
+      "friendly_name": "Entry NFC Codes changed",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "codeDate",
+      "uuid": "13a9fb56-01bb-fda5-ffff47167370ed09"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "NfcCodeTouch",
+      "model_id": null,
+      "name": "Entry NFC",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "13a9fb56-01bb-fda5-ffff47167370ed09",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.hall_entry_nfc_codes_changed",
+    "original_name": "Entry NFC Codes changed",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "13a9fb56-01bb-fda5-ffff47167370ed09-codes-changed"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "timestamp",
+      "device_type": "NfcCodeTouch",
+      "friendly_name": "Entry NFC Last access",
+      "icon": "mdi:history",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "historyDate",
+      "uuid": "13a9fb56-01bb-fda5-ffff47167370ed09"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "NfcCodeTouch",
+      "model_id": null,
+      "name": "Entry NFC",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "13a9fb56-01bb-fda5-ffff47167370ed09",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.hall_entry_nfc_last_access",
+    "original_name": "Entry NFC Last access",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": "mdi:history",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "13a9fb56-01bb-fda5-ffff47167370ed09-last-access"
+  },
+  {
+    "attributes": {
       "device_class": "energy",
       "friendly_name": "Energy Meter Total",
       "state_class": "total_increasing",
@@ -2213,9 +4546,9 @@
   },
   {
     "attributes": {
-      "device_class": "energy",
+      "device_class": "energy_storage",
       "friendly_name": "Energy Meter Level",
-      "state_class": "total_increasing",
+      "state_class": "measurement",
       "unit_of_measurement": "kWh"
     },
     "device": {
@@ -2241,11 +4574,11 @@
     "original_name": "Energy Meter Level",
     "registry": {
       "capabilities": {
-        "state_class": "total_increasing"
+        "state_class": "measurement"
       },
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": "energy",
+      "original_device_class": "energy_storage",
       "original_icon": null,
       "supported_features": 0,
       "translation_key": null,
@@ -2265,7 +4598,7 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "RoomControllerV2",
+      "model": "IRoomControllerV2",
       "model_id": null,
       "name": "Bedroom Controller",
       "suggested_area": "Bedroom",
@@ -2329,7 +4662,7 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "RoomControllerV2",
+      "model": "IRoomControllerV2",
       "model_id": null,
       "name": "Bedroom Controller",
       "suggested_area": "Bedroom",
@@ -2380,7 +4713,7 @@
       "translation_key": null,
       "unit_of_measurement": null
     },
-    "state": "None",
+    "state": "unknown",
     "unique_id": "36333734-0135-9336-ffff-d303132362d3000053"
   },
   {
@@ -2394,7 +4727,7 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "Fan",
+      "model": "Ventilation",
       "model_id": null,
       "name": "Kitchen Ventilation",
       "suggested_area": "Kitchen",
@@ -2833,7 +5166,12 @@
       "name": "Test Window",
       "suggested_area": "Parlour",
       "sw_version": null,
-      "via_device": null
+      "via_device": [
+        [
+          "5e1ec704-0001-4a7b-9c3d-1a2b3c4d5e91",
+          "loxone"
+        ]
+      ]
     },
     "device_identifiers": [
       [
@@ -2915,7 +5253,6 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_class": "TextState",
       "device_type": "TextState",
       "friendly_name": "Status Text",
       "platform": "loxone",
@@ -2948,7 +5285,7 @@
       "capabilities": null,
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": "TextState",
+      "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
       "translation_key": null,
@@ -3013,7 +5350,7 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "Sensor analog",
+      "model": "InfoOnlyAnalog",
       "model_id": null,
       "name": "Temperature Parlour",
       "suggested_area": "Parlour",
@@ -3056,7 +5393,7 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "Sensor analog",
+      "model": "InfoOnlyAnalog",
       "model_id": null,
       "name": "Energy Kitchenv2",
       "suggested_area": "Kitchen",
@@ -3091,7 +5428,6 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_class": "TextInput",
       "device_type": "TextInput",
       "friendly_name": "Status Input",
       "platform": "loxone",
@@ -3108,7 +5444,7 @@
       "capabilities": null,
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": "TextInput",
+      "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
       "translation_key": null,
@@ -3164,8 +5500,773 @@
   },
   {
     "attributes": {
+      "category": "Security",
+      "device_class": "enum",
+      "device_type": "SmokeAlarm",
+      "friendly_name": "Bathroom Smoke Alarm level",
+      "icon": "mdi:fire-alert",
+      "options": [
+        "none",
+        "pre_alarm",
+        "main_alarm"
+      ],
+      "platform": "loxone",
+      "room": "Bathroom",
+      "state_key": "level",
+      "uuid": "63746c3a-0152-9746-ffff-26f6f6d20536000082"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SmokeAlarm",
+      "model_id": null,
+      "name": "Bathroom Smoke",
+      "suggested_area": "Bathroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0152-9746-ffff-26f6f6d20536000082",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.bathroom_bathroom_smoke_alarm_level",
+    "original_name": "Bathroom Smoke Alarm level",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "none",
+          "pre_alarm",
+          "main_alarm"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:fire-alert",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0152-9746-ffff-26f6f6d20536000082-level"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "enum",
+      "device_type": "Pushbutton",
+      "friendly_name": "Introduce Pushbutton Button type",
+      "icon": "mdi:gesture-tap-button",
+      "options": [
+        "push_button",
+        "scene",
+        "virtual_input"
+      ],
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-0161-9747-ffff-f64756365205000097"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Pushbutton",
+      "model_id": null,
+      "name": "Introduce Pushbutton",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0161-9747-ffff-f64756365205000097",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.hall_introduce_pushbutton_button_type",
+    "original_name": "Introduce Pushbutton Button type",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "push_button",
+          "scene",
+          "virtual_input"
+        ]
+      },
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:gesture-tap-button",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "push_button",
+    "unique_id": "63746c3a-0161-9747-ffff-f64756365205000097-button-type"
+  },
+  {
+    "attributes": {
       "category": "Comfort",
-      "device_class": "InfoOnlyText",
+      "device_class": "enum",
+      "device_type": "Radio",
+      "friendly_name": "Ventilation Radio Active output",
+      "icon": "mdi:radiobox-marked",
+      "options": [
+        "Uit",
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "platform": "loxone",
+      "room": "Kitchen",
+      "state_key": "activeOutput",
+      "uuid": "63746c3a-016e-96e7-ffff-96c6174696f6000110"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Radio",
+      "model_id": null,
+      "name": "Ventilation Radio",
+      "suggested_area": "Kitchen",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-016e-96e7-ffff-96c6174696f6000110",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.kitchen_ventilation_radio_active_output",
+    "original_name": "Ventilation Radio Active output",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "Uit",
+          "Low",
+          "Medium",
+          "High"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:radiobox-marked",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-016e-96e7-ffff-96c6174696f6000110-active-output"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Jalousie",
+      "model_id": null,
+      "name": "Living Jalousie",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0172-9766-ffff-e67204a616c6000114",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_living_jalousie_configuration_mode",
+    "original_name": "Living Jalousie Configuration mode",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:cog",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "63746c3a-0172-9766-ffff-e67204a616c6000114-config-mode"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "LightControllerV2",
+      "friendly_name": "Living Light Controller Active moods",
+      "icon": "mdi:lightbulb-multiple",
+      "mood_ids": [],
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "63746c3a-0183-9766-ffff-e67204c69676000131"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LightControllerV2",
+      "model_id": null,
+      "name": "Living Light Controller",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-0183-9766-ffff-e67204c69676000131",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_living_light_controller_active_moods",
+    "original_name": "Living Light Controller Active moods",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:lightbulb-multiple",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-0183-9766-ffff-e67204c69676000131-active-moods"
+  },
+  {
+    "attributes": {
+      "category": "Doors",
+      "device_type": "Jalousie",
+      "friendly_name": "Terrace Jalousie Target position",
+      "icon": "mdi:target",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "targetPosition",
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Jalousie",
+      "model_id": null,
+      "name": "Terrace Jalousie",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-019b-9766-ffff-6a616c6f756e3000c0",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_terrace_jalousie_target_position",
+    "original_name": "Terrace Jalousie Target position",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:target",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0-target-position"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "timestamp",
+      "device_type": "Alarm",
+      "friendly_name": "Entrance Alarm Next level at",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "nextLevelAt",
+      "uuid": "63746c3a-019c-96d6-ffff-0416c61726d30001c1"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Alarm",
+      "model_id": null,
+      "name": "Entrance Alarm",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-019c-96d6-ffff-0416c61726d30001c1",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.hall_entrance_alarm_next_level_at",
+    "original_name": "Entrance Alarm Next level at",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-019c-96d6-ffff-0416c61726d30001c1-next-level-at"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Standalone Dimmer Maximum position",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "max",
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-019f-9616-ffff-4616c6f6e652000159"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "Standalone Dimmer",
+      "suggested_area": "Bedroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-019f-9616-ffff-4616c6f6e652000159",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.bedroom_standalone_dimmer_maximum_position",
+    "original_name": "Standalone Dimmer Maximum position",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-019f-9616-ffff-4616c6f6e652000159-max"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Standalone Dimmer Minimum position",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "min",
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-019f-9616-ffff-4616c6f6e652000159"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "Standalone Dimmer",
+      "suggested_area": "Bedroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-019f-9616-ffff-4616c6f6e652000159",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.bedroom_standalone_dimmer_minimum_position",
+    "original_name": "Standalone Dimmer Minimum position",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-019f-9616-ffff-4616c6f6e652000159-min"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Standalone Dimmer Position",
+      "icon": "mdi:brightness-percent",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "position",
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-019f-9616-ffff-4616c6f6e652000159"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "Standalone Dimmer",
+      "suggested_area": "Bedroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-019f-9616-ffff-4616c6f6e652000159",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.bedroom_standalone_dimmer_position",
+    "original_name": "Standalone Dimmer Position",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:brightness-percent",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-019f-9616-ffff-4616c6f6e652000159-position-state"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "EIBDimmer",
+      "friendly_name": "EIB Dimmer Position",
+      "icon": "mdi:brightness-percent",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "position",
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-01a3-9422-ffff-4696d6d65723000163"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "EIB Dimmer",
+      "suggested_area": "Bedroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01a3-9422-ffff-4696d6d65723000163",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.bedroom_eib_dimmer_position",
+    "original_name": "EIB Dimmer Position",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:brightness-percent",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01a3-9422-ffff-4696d6d65723000163-position-state"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "EIBDimmer",
+      "friendly_name": "EIB Dimmer Step",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "step",
+      "unit_of_measurement": "%",
+      "uuid": "63746c3a-01a3-9422-ffff-4696d6d65723000163"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "EIB Dimmer",
+      "suggested_area": "Bedroom",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01a3-9422-ffff-4696d6d65723000163",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.bedroom_eib_dimmer_step",
+    "original_name": "EIB Dimmer Step",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01a3-9422-ffff-4696d6d65723000163-step"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_class": "timestamp",
+      "device_type": "Alarm",
+      "friendly_name": "Home Alarm Next level at",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "nextLevelAt",
+      "uuid": "63746c3a-01a7-96d6-ffff-0416c61726d3000167"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Alarm",
+      "model_id": null,
+      "name": "Home Alarm",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01a7-96d6-ffff-0416c61726d3000167",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.hall_home_alarm_next_level_at",
+    "original_name": "Home Alarm Next level at",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01a7-96d6-ffff-0416c61726d3000167-next-level-at"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "Tracker",
+      "friendly_name": "Home Alarm Alarm Sensors",
+      "icon": "mdi:format-list-bulleted",
+      "parent_type": "Alarm",
+      "parent_uuid": "63746c3a-01a7-96d6-ffff-0416c61726d3000167",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "entries",
+      "uuid": "63746c3a-01a7-96d6-ffff-0416c61726d3000167/sensors"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "Home Alarm Alarm Sensors",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": [
+        [
+          "63746c3a-01a7-96d6-ffff-0416c61726d3000167",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01a7-96d6-ffff-0416c61726d3000167/sensors",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.hall_home_alarm_alarm_sensors",
+    "original_name": "Home Alarm Alarm Sensors",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-bulleted",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01a7-96d6-ffff-0416c61726d3000167/sensors"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "Tracker",
+      "friendly_name": "Home Alarm Alarm Sensors Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01a7-96d6-ffff-0416c61726d3000167/sensors"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "Home Alarm Alarm Sensors",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": [
+        [
+          "63746c3a-01a7-96d6-ffff-0416c61726d3000167",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01a7-96d6-ffff-0416c61726d3000167/sensors",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.hall_home_alarm_alarm_sensors_maximum_entries",
+    "original_name": "Home Alarm Alarm Sensors Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "40",
+    "unique_id": "63746c3a-01a7-96d6-ffff-0416c61726d3000167/sensors-max-entries"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_class": "temperature",
+      "device_type": "Ventilation",
+      "friendly_name": "Kitchen Ventilation Indoor temperature",
+      "platform": "loxone",
+      "room": "Kitchen",
+      "state_class": "measurement",
+      "state_key": "temperatureIndoor",
+      "unit_of_measurement": "\u00b0C",
+      "uuid": "63746c3a-01ac-9746-ffff-8656e2056656000172"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Ventilation",
+      "model_id": null,
+      "name": "Kitchen Ventilation",
+      "suggested_area": "Kitchen",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01ac-9746-ffff-8656e2056656000172",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.kitchen_kitchen_ventilation_indoor_temperature",
+    "original_name": "Kitchen Ventilation Indoor temperature",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "temperature",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "\u00b0C"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01ac-9746-ffff-8656e2056656000172-temperature_indoor"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "device_type": "InfoOnlyText",
       "friendly_name": "Dev Status",
       "platform": "loxone",
@@ -3181,7 +6282,7 @@
       "capabilities": null,
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": "InfoOnlyText",
+      "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
       "translation_key": null,
@@ -3189,6 +6290,545 @@
     },
     "state": "unknown",
     "unique_id": "63746c3a-01c0-96d7-ffff-f696e726f756000190"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "Tracker",
+      "friendly_name": "Device Tracker",
+      "icon": "mdi:format-list-bulleted",
+      "platform": "loxone",
+      "room": "Garden",
+      "state_key": "entries",
+      "uuid": "63746c3a-01c4-96d7-ffff-f726636b6572000194"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "Device Tracker",
+      "suggested_area": "Garden",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01c4-96d7-ffff-f726636b6572000194",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.garden_device_tracker",
+    "original_name": "Device Tracker",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-bulleted",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01c4-96d7-ffff-f726636b6572000194"
+  },
+  {
+    "attributes": {
+      "category": "Security",
+      "device_type": "Tracker",
+      "friendly_name": "Device Tracker Maximum entries",
+      "icon": "mdi:format-list-numbered",
+      "platform": "loxone",
+      "room": "Garden",
+      "uuid": "63746c3a-01c4-96d7-ffff-f726636b6572000194"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Tracker",
+      "model_id": null,
+      "name": "Device Tracker",
+      "suggested_area": "Garden",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01c4-96d7-ffff-f726636b6572000194",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.garden_device_tracker_maximum_entries",
+    "original_name": "Device Tracker Maximum entries",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:format-list-numbered",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "5",
+    "unique_id": "63746c3a-01c4-96d7-ffff-f726636b6572000194-max-entries"
+  },
+  {
+    "attributes": {
+      "category": "Energy",
+      "device_class": "energy",
+      "device_type": "Wallbox",
+      "friendly_name": "Wallbox Garage Energy",
+      "platform": "loxone",
+      "room": "Garden",
+      "state_class": "total_increasing",
+      "state_key": "total",
+      "unit_of_measurement": "kWh",
+      "uuid": "63746c3a-01f8-96d7-ffff-f57616c6c626f786761720001d0"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Wallbox",
+      "model_id": null,
+      "name": "Wallbox Garage",
+      "suggested_area": "Garden",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01f8-96d7-ffff-f57616c6c626f786761720001d0",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.garden_wallbox_garage_energy",
+    "original_name": "Wallbox Garage Energy",
+    "registry": {
+      "capabilities": {
+        "state_class": "total_increasing"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "energy",
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "kWh"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01f8-96d7-ffff-f57616c6c626f786761720001d0-energy"
+  },
+  {
+    "attributes": {
+      "category": "Energy",
+      "device_class": "power",
+      "device_type": "Wallbox",
+      "friendly_name": "Wallbox Garage Power",
+      "icon": "mdi:ev-station",
+      "platform": "loxone",
+      "room": "Garden",
+      "state_class": "measurement",
+      "state_key": "actual",
+      "unit_of_measurement": "W",
+      "uuid": "63746c3a-01f8-96d7-ffff-f57616c6c626f786761720001d0"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Wallbox",
+      "model_id": null,
+      "name": "Wallbox Garage",
+      "suggested_area": "Garden",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01f8-96d7-ffff-f57616c6c626f786761720001d0",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.garden_wallbox_garage_power",
+    "original_name": "Wallbox Garage Power",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": "mdi:ev-station",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "W"
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01f8-96d7-ffff-f57616c6c626f786761720001d0-power"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "IRCV2Daytimer",
+      "friendly_name": "Bedroom Controller Heating and Cooling",
+      "icon": "mdi:calendar-clock",
+      "parent_type": "IRoomControllerV2",
+      "parent_uuid": "63746c3a-0126-9647-ffff-f6f6d20436f6000038",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "state_key": "value",
+      "uuid": "7375623a-0138-9647-ffff-f6f6d20436f6000056"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "IRCV2Daytimer",
+      "model_id": null,
+      "name": "Bedroom Controller Heating and Cooling",
+      "suggested_area": "Bedroom",
+      "sw_version": null,
+      "via_device": [
+        [
+          "63746c3a-0126-9647-ffff-f6f6d20436f6000038",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "7375623a-0138-9647-ffff-f6f6d20436f6000056",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.bedroom_bedroom_controller_heating_and_cooling",
+    "original_name": "Bedroom Controller Heating and Cooling",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:calendar-clock",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "7375623a-0138-9647-ffff-f6f6d20436f6000056"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "IRCV2Daytimer",
+      "model_id": null,
+      "name": "Bedroom Controller Heating and Cooling",
+      "suggested_area": "Bedroom",
+      "sw_version": null,
+      "via_device": [
+        [
+          "63746c3a-0126-9647-ffff-f6f6d20436f6000038",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "7375623a-0138-9647-ffff-f6f6d20436f6000056",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.bedroom_bedroom_controller_heating_and_cooling_operating_mode",
+    "original_name": "Bedroom Controller Heating and Cooling Operating mode",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:calendar-today",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "7375623a-0138-9647-ffff-f6f6d20436f6000056-mode"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "IRCV2Daytimer",
+      "friendly_name": "Bedroom Controller Heating and Cooling Schedule",
+      "icon": "mdi:calendar-week",
+      "platform": "loxone",
+      "room": "Bedroom",
+      "uuid": "7375623a-0138-9647-ffff-f6f6d20436f6000056"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "IRCV2Daytimer",
+      "model_id": null,
+      "name": "Bedroom Controller Heating and Cooling",
+      "suggested_area": "Bedroom",
+      "sw_version": null,
+      "via_device": [
+        [
+          "63746c3a-0126-9647-ffff-f6f6d20436f6000038",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "7375623a-0138-9647-ffff-f6f6d20436f6000056",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.bedroom_bedroom_controller_heating_and_cooling_schedule",
+    "original_name": "Bedroom Controller Heating and Cooling Schedule",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:calendar-week",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "7375623a-0138-9647-ffff-f6f6d20436f6000056-schedule"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer Maximum position",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "63746c3a-0183-9766-ffff-e67204c69676000131",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "max",
+      "unit_of_measurement": "%",
+      "uuid": "7375623a-018c-9766-ffff-e67204c69676000140"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "Living Light Controller-LCV2 Dimmer",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": [
+        [
+          "63746c3a-0183-9766-ffff-e67204c69676000131",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "7375623a-018c-9766-ffff-e67204c69676000140",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_living_light_controller_lcv2_dimmer_maximum_position",
+    "original_name": "Living Light Controller-LCV2 Dimmer Maximum position",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "7375623a-018c-9766-ffff-e67204c69676000140-max"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer Minimum position",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "63746c3a-0183-9766-ffff-e67204c69676000131",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "min",
+      "unit_of_measurement": "%",
+      "uuid": "7375623a-018c-9766-ffff-e67204c69676000140"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "Living Light Controller-LCV2 Dimmer",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": [
+        [
+          "63746c3a-0183-9766-ffff-e67204c69676000131",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "7375623a-018c-9766-ffff-e67204c69676000140",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_living_light_controller_lcv2_dimmer_minimum_position",
+    "original_name": "Living Light Controller-LCV2 Dimmer Minimum position",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "7375623a-018c-9766-ffff-e67204c69676000140-min"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer Position",
+      "icon": "mdi:brightness-percent",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "63746c3a-0183-9766-ffff-e67204c69676000131",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "position",
+      "unit_of_measurement": "%",
+      "uuid": "7375623a-018c-9766-ffff-e67204c69676000140"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "Living Light Controller-LCV2 Dimmer",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": [
+        [
+          "63746c3a-0183-9766-ffff-e67204c69676000131",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "7375623a-018c-9766-ffff-e67204c69676000140",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_living_light_controller_lcv2_dimmer_position",
+    "original_name": "Living Light Controller-LCV2 Dimmer Position",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:brightness-percent",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "7375623a-018c-9766-ffff-e67204c69676000140-position-state"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Dimmer",
+      "friendly_name": "Living Light Controller-LCV2 Dimmer Step",
+      "parent_type": "LightControllerV2",
+      "parent_uuid": "63746c3a-0183-9766-ffff-e67204c69676000131",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_key": "step",
+      "unit_of_measurement": "%",
+      "uuid": "7375623a-018c-9766-ffff-e67204c69676000140"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Dimmer",
+      "model_id": null,
+      "name": "Living Light Controller-LCV2 Dimmer",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": [
+        [
+          "63746c3a-0183-9766-ffff-e67204c69676000131",
+          "loxone"
+        ]
+      ]
+    },
+    "device_identifiers": [
+      [
+        "7375623a-018c-9766-ffff-e67204c69676000140",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_living_light_controller_lcv2_dimmer_step",
+    "original_name": "Living Light Controller-LCV2 Dimmer Step",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": "%"
+    },
+    "state": "unknown",
+    "unique_id": "7375623a-018c-9766-ffff-e67204c69676000140-step"
   },
   {
     "attributes": {
@@ -3316,7 +6956,125 @@
   },
   {
     "attributes": {
+      "friendly_name": "PyLoxone Test Miniserver Time server",
+      "icon": "mdi:clock-check-outline"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Miniserver (Gen 2)",
+      "model_id": null,
+      "name": "PyLoxone Test Miniserver",
+      "suggested_area": null,
+      "sw_version": "7.1.0.28",
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.pyloxone_test_miniserver_time_server",
+    "original_name": "Time server",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:clock-check-outline",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "TEST-SERIAL-0001-ntp"
+  },
+  {
+    "attributes": {
+      "friendly_name": "PyLoxone Test Miniserver Time zone offset",
+      "icon": "mdi:map-clock-outline"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Miniserver (Gen 2)",
+      "model_id": null,
+      "name": "PyLoxone Test Miniserver",
+      "suggested_area": null,
+      "sw_version": "7.1.0.28",
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.pyloxone_test_miniserver_time_zone_offset",
+    "original_name": "Time zone offset",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:map-clock-outline",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "TEST-SERIAL-0001-timezone-offset"
+  },
+  {
+    "attributes": {
+      "friendly_name": "PyLoxone Test Miniserver Update channel",
+      "icon": "mdi:update"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Miniserver (Gen 2)",
+      "model_id": null,
+      "name": "PyLoxone Test Miniserver",
+      "suggested_area": null,
+      "sw_version": "7.1.0.28",
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "TEST-SERIAL-0001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.pyloxone_test_miniserver_update_channel",
+    "original_name": "Update channel",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "diagnostic",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:update",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unavailable",
+    "unique_id": "TEST-SERIAL-0001-update-level"
+  },
+  {
+    "attributes": {
       "category": "Comfort",
+      "connected_inputs": null,
       "device_type": "Wallbox2",
       "friendly_name": "Wallbox Charging allowed",
       "platform": "loxone",
@@ -3370,7 +7128,7 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "RoomControllerV2",
+      "model": "IRoomControllerV2",
       "model_id": null,
       "name": "Bedroom Controller",
       "suggested_area": "Bedroom",
@@ -3446,7 +7204,7 @@
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "TimeSwitch",
+      "model": "TimedSwitch",
       "model_id": null,
       "name": "Door Timed Switch",
       "suggested_area": "Hall",
@@ -3478,18 +7236,68 @@
   },
   {
     "attributes": {
+      "category": "Security",
+      "device_type": "Alarm",
+      "friendly_name": "Entrance Alarm Motion detection",
+      "icon": "mdi:motion-sensor",
+      "platform": "loxone",
+      "room": "Hall",
+      "state_key": "disabledMove",
+      "uuid": "63746c3a-019c-96d6-ffff-0416c61726d30001c1"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Alarm",
+      "model_id": null,
+      "name": "Entrance Alarm",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-019c-96d6-ffff-0416c61726d30001c1",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "switch",
+    "entity_id": "switch.hall_entrance_alarm_motion_detection",
+    "original_name": "Entrance Alarm Motion detection",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:motion-sensor",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-019c-96d6-ffff-0416c61726d30001c1-motion"
+  },
+  {
+    "attributes": {
       "friendly_name": "Main Intercom - Micro"
     },
     "device": {
       "entry_type": "None",
       "hw_version": null,
       "manufacturer": "Loxone",
-      "model": "Switch",
+      "model": "IntercomSubControl",
       "model_id": null,
       "name": "Main Intercom - Micro",
       "suggested_area": "",
       "sw_version": null,
-      "via_device": null
+      "via_device": [
+        [
+          "63746c3a-0165-9696-ffff-0496e7465726000101",
+          "loxone"
+        ]
+      ]
     },
     "device_identifiers": [
       [
@@ -3513,6 +7321,174 @@
     },
     "state": "unavailable",
     "unique_id": "7375623a-0167-9696-ffff-0496e7465726000103"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 1 name",
+      "icon": "mdi:rename",
+      "max": 64,
+      "min": 0,
+      "mode": "text",
+      "mode_id": 1,
+      "mode_name": null,
+      "pattern": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": true,
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Wallbox2",
+      "model_id": null,
+      "name": "Wallbox",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "text",
+    "entity_id": "text.parlour_wallbox_mode_1_name",
+    "original_name": "Wallbox Mode 1 name",
+    "registry": {
+      "capabilities": {
+        "max": 64,
+        "min": 0,
+        "mode": "text",
+        "pattern": null
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:rename",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-mode-1-name"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 2 name",
+      "icon": "mdi:rename",
+      "max": 64,
+      "min": 0,
+      "mode": "text",
+      "mode_id": 2,
+      "mode_name": null,
+      "pattern": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": false,
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Wallbox2",
+      "model_id": null,
+      "name": "Wallbox",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "text",
+    "entity_id": "text.parlour_wallbox_mode_2_name",
+    "original_name": "Wallbox Mode 2 name",
+    "registry": {
+      "capabilities": {
+        "max": 64,
+        "min": 0,
+        "mode": "text",
+        "pattern": null
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:rename",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-mode-2-name"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "Wallbox2",
+      "friendly_name": "Wallbox Mode 3 name",
+      "icon": "mdi:rename",
+      "max": 64,
+      "min": 0,
+      "mode": "text",
+      "mode_id": 3,
+      "mode_name": "Eco",
+      "pattern": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "set_by_logic": false,
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Wallbox2",
+      "model_id": null,
+      "name": "Wallbox",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "text",
+    "entity_id": "text.parlour_wallbox_mode_3_name",
+    "original_name": "Wallbox Mode 3 name",
+    "registry": {
+      "capabilities": {
+        "max": 64,
+        "min": 0,
+        "mode": "text",
+        "pattern": null
+      },
+      "entity_category": "config",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:rename",
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "Eco",
+    "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-mode-3-name"
   },
   {
     "attributes": {

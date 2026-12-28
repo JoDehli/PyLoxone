@@ -159,7 +159,8 @@ async def test_entities_send_the_expected_commands(hass, mock_connection, mock_e
     )
     mock_entry.add_to_hass(hass)
     hass.config_entries.async_update_entry(
-        mock_entry, options={**mock_entry.options, "generate_lightcontroller_subcontrols": True}
+        mock_entry, options={**mock_entry.options, "generate_lightcontroller_subcontrols": True,
+                             "generate_schedule_calendars": True}
     )
     assert await hass.config_entries.async_setup(mock_entry.entry_id)
     await hass.async_block_till_done()

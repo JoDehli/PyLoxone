@@ -120,6 +120,20 @@ def build_mode_options_from_list(
     return options, id_to_label, label_to_id
 
 
+# connectedInputs bits (structure file 17.3)
+CONNECTED_INPUTS = ((1, "allow_charging"), (2, "vehicle_connected"), (4, "power"), (8, "meter_reading"),
+                    (16, "charge_active"))
+
+
+def connected_inputs(value) -> list[str] | None:
+    """The names of the inputs in the ``connectedInputs`` bitmask."""
+    try:
+        bits = int(float(value))
+    except (TypeError, ValueError):
+        return None
+    return [name for mask, name in CONNECTED_INPUTS if bits & mask]
+
+
 class LoxoneWallbox2Entity(ControlEntity):
     """Common base: one entity per aspect of a Wallbox2 control."""
 
@@ -177,6 +191,24 @@ class LoxoneWallbox2Switch(LoxoneWallbox2Entity, SwitchEntity):
 
     def _handle_value(self, value) -> None:
         self._attr_is_on = _truthy(value)
+
+    @property
+    def extra_state_attributes(self):
+        """The wallbox's details that describe it, not one state.
+
+        ``connected_inputs``: the inputs used by logic or a referenced device
+        (structure file 17.3 ``connectedInputs``); ``ocpp``: the name of the
+        OCPP plugin when the wallbox is used with it; ``icon_id``: the icon
+        of the icon library (17.3).
+        """
+        details = self.details
+        attributes = {**super().extra_state_attributes,
+                      "connected_inputs": connected_inputs(details.get("connectedInputs"))}
+        if isinstance(details.get("ocpp"), dict):
+            attributes["ocpp"] = details["ocpp"].get("name")
+        if details.get("icon") not in (None, ""):
+            attributes["icon_id"] = details["icon"]
+        return attributes
 
     async def async_turn_on(self, **kwargs):
         self._send(CMD_ALLOW_ON)

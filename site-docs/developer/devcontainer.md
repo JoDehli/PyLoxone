@@ -7,8 +7,16 @@ this repository.
 
 ## What happens when the container is created
 
-- The image is `mcr.microsoft.com/devcontainers/python:3.14`. It matches
-  `.python-version` and `requires-python >=3.14.2`.
+- The image is built from `.devcontainer/Dockerfile`, on top of
+  `mcr.microsoft.com/devcontainers/python:3.14` (the Python version of CI). It
+  already contains everything to build and test:
+    - the system packages `ffmpeg`, `libturbojpeg0`, `libpcap-dev` and
+      `poppler-utils` (`pdftotext`, for the Loxone reference PDFs in `docs/`),
+    - the test virtualenv `/opt/venv-test` with `requirements.txt` and
+      `requirements-dev.txt` (the Home Assistant test harness, `ruff`,
+      `pre-commit`). `LOXONE_TEST_VENV` points `./scripts/test` at it, and its
+      `bin` is on the `PATH`, so `pytest`, `ruff` and `pre-commit` work in the
+      terminal.
 - `postCreateCommand` runs `scripts/setup`, which:
   1. installs the system packages `ffmpeg`, `libturbojpeg0` and `libpcap-dev`
      with `sudo apt-get` (Home Assistant needs them for its ffmpeg and camera
@@ -16,9 +24,9 @@ this repository.
      failed to build under Podman,
   2. installs `requirements.txt` and `requirements-ha.txt` (the newest Home
      Assistant, for `hass`) and the `ruff` version pinned in
-     `requirements-dev.txt`. The test requirements are not installed: their
-     test package pins an older Home Assistant, and `./scripts/test` runs the
-     tests in its own virtualenv (`.venv-test`),
+     `requirements-dev.txt`. The test requirements are not installed here:
+     their test package pins an older Home Assistant, so they live in the
+     image's own test virtualenv (`/opt/venv-test`),
   3. installs `requirements-ha-integrations.txt`, the pinned packages of the
      Home Assistant integrations that `default_config` loads,
   4. links `config/custom_components` to `custom_components/` (skipped if it
@@ -145,8 +153,42 @@ container. Until then, the integration logs `No module named ...`.
 From the container terminal:
 
 ```bash
-pytest -q
+./scripts/test -q      # or just: pytest -q
 ```
+
+Without VS Code or the devcontainer CLI, only Docker (or Podman) on the host:
+
+```bash
+scripts/devcontainer-test                       # builds the image, runs pytest -q
+scripts/devcontainer-test tests/test_setup.py -x
+scripts/devcontainer-test --lint                # ruff check + ruff format --check
+scripts/devcontainer-test --shell               # a shell in the image
+CONTAINER_ENGINE=podman scripts/devcontainer-test
+```
+
+The image is rebuilt only when the Dockerfile or the requirement files change.
+
+### Against the newest Home Assistant
+
+`pytest-homeassistant-custom-component` pins an older Home Assistant
+(2026.10.4 at the moment), so `./scripts/test` does not show what the newest
+release changes. The image therefore has a second virtualenv,
+`/opt/venv-ha-latest`, with the newest Home Assistant (build argument
+`HA_LATEST_VERSION`, now 2026.12.3) and without the test harness:
+
+```bash
+./scripts/test-ha-latest                     # inside the container
+scripts/devcontainer-test --ha-latest        # from the host, Docker only
+HA_VERSION=2027.1.0 ./scripts/test-ha-latest # another version (venv in ~/.cache)
+```
+
+It runs every test that does not need the harness (those are skipped) and,
+through `tests/ha_latest_plugin.py`, checks every entity the tests create
+against that Home Assistant: a known device class, a unit that fits it, a
+possible state class, options for an enum sensor. Anything Home Assistant
+reports as deprecated ("Detected code that ...") fails the run too. The
+summary is printed at the end and written to `.ha-latest-report.json`.
+Bump `HA_LATEST_VERSION` in `.devcontainer/Dockerfile` with each release.
 
 ## Notes on the repository state
 

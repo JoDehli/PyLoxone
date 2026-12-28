@@ -72,7 +72,7 @@ def test_platform_modules_match_loxone_platforms():
 
 def test_every_manifest_requirement_is_imported():
     """A requirement nobody imports is dead weight on every install."""
-    import_names = {"pycryptodome": "Crypto", "pyloxone-api": "pyloxone_api"}
+    import_names = {"pycryptodome": "Crypto", "pyloxone-api": "pyloxone_api", "PyLoxone-Audio": "pyloxone_audio"}
     source = "\n".join(path.read_text() for path in INTEGRATION.rglob("*.py"))
     for requirement in _manifest()["requirements"]:
         name = re.split(r"[<>=!~\[]", requirement, maxsplit=1)[0].strip()
@@ -82,6 +82,25 @@ def test_every_manifest_requirement_is_imported():
         )
 
 
+def test_manifest_keys_are_sorted():
+    """hassfest: domain, name, then the other keys in alphabetical order."""
+    keys = list(_manifest())
+    assert keys[:2] == ["domain", "name"]
+    assert keys[2:] == sorted(keys[2:])
+
+
+def test_manifest_does_not_list_home_assistant_requirements():
+    """hassfest: a package Home Assistant itself requires must not be in the manifest."""
+    from importlib.metadata import requires
+
+    def name(requirement):
+        return re.split(r"[<>=!~\[; ]", requirement, maxsplit=1)[0].strip().lower().replace("_", "-")
+
+    core = {name(r) for r in requires("homeassistant") or [] if "extra ==" not in r}
+    listed = {name(r) for r in _manifest()["requirements"]}
+    assert not listed & core, f"listed by Home Assistant already: {sorted(listed & core)}"
+
+
 def test_manifest_version_is_semver():
     assert re.fullmatch(r"\d+\.\d+\.\d+", _manifest()["version"])
 
@@ -89,6 +108,31 @@ def test_manifest_version_is_semver():
 @pytest.mark.xfail(strict=True, reason="de.json lacks services.sync_areas")
 def test_de_translations_cover_en():
     assert _missing_keys(_translation("en"), _translation("de")) == []
+
+
+def test_nl_translations_match_en():
+    """The Dutch translation has every English key, and no key English lacks."""
+    en, nl = _translation("en"), _translation("nl")
+    assert _missing_keys(en, nl) == []
+    assert _missing_keys(nl, en) == []
+
+
+def _strings(node: dict, path: str = ""):
+    for key, value in node.items():
+        here = f"{path}.{key}" if path else key
+        if isinstance(value, dict):
+            yield from _strings(value, here)
+        elif isinstance(value, str):
+            yield here, value
+
+
+def test_nl_translations_keep_the_placeholders():
+    """``{title}`` and the like must survive the translation."""
+    nl = dict(_strings(_translation("nl")))
+    placeholder = re.compile(r"\{[a-z_]+\}")
+    wrong = [path for path, text in _strings(_translation("en"))
+             if sorted(placeholder.findall(text)) != sorted(placeholder.findall(nl.get(path, "")))]
+    assert wrong == []
 
 
 def test_services_yaml_keys_have_en_translations():

@@ -10,7 +10,8 @@ from ..helpers import get_cat_name_from_cat_uuid, get_room_name_from_room_uuid
 
 # States the Intercom entities read. ``version`` and ``jLocked`` are not in
 # the structure file documentation; they were observed on a real device.
-STATE_KEYS = frozenset({"address", "deviceState", "version", "bell", "muted", "answers", "jLocked"})
+STATE_KEYS = frozenset({"address", "deviceState", "version", "bell", "muted", "answers", "jLocked",
+                        "videoSettingsIntern", "videoSettingsExtern", "bellPreviewMode"})
 
 
 def miniserver_identifier(coordinator, entry):
@@ -53,7 +54,7 @@ class IntercomDevice:
         info = DeviceInfo(
             identifiers={(DOMAIN, self.key)},
             manufacturer="Loxone",
-            model="Intercom Gen 2",
+            model="IntercomV2",  # the structure file type
             name=self.name,
             suggested_area=self.room or None,
         )

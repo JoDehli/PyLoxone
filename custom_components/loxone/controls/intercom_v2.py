@@ -49,6 +49,27 @@ def _switches(control: dict, ctx: SetupContext) -> list:
     return device_switches(device) if device else []
 
 
+def _texts(control: dict, ctx: SetupContext) -> list:
+    from ..intercom.entities import device_texts
+
+    device = _device(control, ctx)
+    return device_texts(device) if device else []
+
+
+def _selects(control: dict, ctx: SetupContext) -> list:
+    from ..intercom.entities import device_selects
+
+    device = _device(control, ctx)
+    return device_selects(device) if device else []
+
+
+def _numbers(control: dict, ctx: SetupContext) -> list:
+    from ..intercom.entities import device_numbers
+
+    device = _device(control, ctx)
+    return device_numbers(device) if device else []
+
+
 def _buttons(control: dict, ctx: SetupContext) -> list:
     from ..intercom.entities import device_buttons
 
@@ -61,4 +82,7 @@ CONTROLS = (
     ControlDef(types=("IntercomV2",), platform=Platform.SENSOR, factory=_sensors, identity=_identity),
     ControlDef(types=("IntercomV2",), platform=Platform.SWITCH, factory=_switches, identity=_identity),
     ControlDef(types=("IntercomV2",), platform=Platform.BUTTON, factory=_buttons, identity=_identity),
+    ControlDef(types=("IntercomV2",), platform=Platform.TEXT, factory=_texts, identity=_identity),
+    ControlDef(types=("IntercomV2",), platform=Platform.SELECT, factory=_selects, identity=_identity),
+    ControlDef(types=("IntercomV2",), platform=Platform.NUMBER, factory=_numbers, identity=_identity),
 )

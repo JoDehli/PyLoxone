@@ -1,7 +1,10 @@
 {
   "domain": "loxone",
   "name": "PyLoxone",
-  "codeowners": ["@JoDehli"],
+  "after_dependencies": ["recorder"],
+  "codeowners": [
+    "@JoDehli"
+  ],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/JoDehli/PyLoxone",
