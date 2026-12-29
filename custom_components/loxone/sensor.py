@@ -8,7 +8,7 @@ https://github.com/JoDehli/PyLoxone
 import json
 import logging
 import re
-from functools import cached_property
+from functools import cached_property, partial
 from typing import Any
 
 import homeassistant.helpers.config_validation as cv
@@ -25,7 +25,7 @@ from homeassistant.const import (CONF_DEVICE_CLASS, CONF_NAME,
                                  UnitOfSpeed, UnitOfTemperature, UnitOfVolume,
                                  UnitOfVolumeFlowRate, EntityCategory)
 from homeassistant.core import Event, HomeAssistant, callback
-from homeassistant.helpers import issue_registry as ir, entity_registry as er
+from homeassistant.helpers import entity_platform, issue_registry as ir, entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -34,6 +34,8 @@ from homeassistant.util import dt as dt_util
 
 from homeassistant.const import Platform
 from .const import CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, THROTTLE_KEEP_ALIVE_TIME
+from .climate_controller import (ACTIONS as CLIMATE_CONTROLLER_ACTIONS,
+                                 ClimateControllerMixin, async_handle_action)
 from .controls import SetupContext, build_control_entities
 from .controls.base import ControlEntity
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
@@ -292,6 +294,12 @@ async def async_setup_entry(
         )
     )
     async_add_entities(entities, update_before_add=True)
+
+    platform = entity_platform.async_get_current_platform()
+    for name, (schema, method) in CLIMATE_CONTROLLER_ACTIONS.items():
+        platform.async_register_entity_service(
+            name, schema, partial(async_handle_action, method=method)
+        )
 
 
 class LoxoneCustomSensor(LoxoneEntity, SensorEntity):
@@ -725,7 +733,7 @@ def _hvac_status_flags(status: int) -> list[str]:
     ]
 
 
-class LoxoneClimateController(LoxoneEntity, SensorEntity):
+class LoxoneClimateController(ClimateControllerMixin, LoxoneEntity, SensorEntity):
     """Climate controller sensor that fires demand events for IRoomControllerV2.
 
     Reads the control list from the ClimateController's state and fires
@@ -809,6 +817,7 @@ class LoxoneClimateController(LoxoneEntity, SensorEntity):
         """Return linked-room counts and native HVAC diagnostics."""
         attrs = {
             **self._attr_extra_state_attributes,
+            **self._controller_attributes(),
             "heat_demand": self._heat_demand,
             "cool_demand": self._cool_demand,
             "device_type": self.type,

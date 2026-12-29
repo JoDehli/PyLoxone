@@ -688,6 +688,30 @@
           "description": "Betriebsart."
         }
       }
+    },
+    "set_climate_controller_mode": {
+      "name": "Betriebsart der Heiz- und Kühlsteuerung setzen",
+      "description": "Setzt die Betriebsart einer Heiz- und Kühlsteuerung oder eines HVAC Controllers: automatisch, nur Heizen, nur Kühlen oder Aus.",
+      "fields": {
+        "mode": {
+          "name": "Betriebsart",
+          "description": "Betriebsart."
+        }
+      }
+    },
+    "set_outdoor_temperature_limits": {
+      "name": "Außentemperatur-Grenzen setzen",
+      "description": "Setzt die Außentemperaturen, ab denen eine Heiz- und Kühlsteuerung oder ein HVAC Controller nicht mehr kühlt oder heizt. Mindestens eine Angabe ist nötig.",
+      "fields": {
+        "minimum_cooling": {
+          "name": "Minimum für Kühlen",
+          "description": "Unter dieser Außentemperatur wird nicht gekühlt."
+        },
+        "maximum_heating": {
+          "name": "Maximum für Heizen",
+          "description": "Über dieser Außentemperatur wird nicht geheizt."
+        }
+      }
     }
   },
   "issues": {

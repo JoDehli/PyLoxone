@@ -698,6 +698,30 @@
           "description": "Operating mode."
         }
       }
+    },
+    "set_climate_controller_mode": {
+      "name": "Set heating and cooling controller mode",
+      "description": "Sets the operating mode of a Heating and Cooling Controller or HVAC Controller: automatic, heating only, cooling only or off.",
+      "fields": {
+        "mode": {
+          "name": "Mode",
+          "description": "Operating mode."
+        }
+      }
+    },
+    "set_outdoor_temperature_limits": {
+      "name": "Set outdoor temperature limits",
+      "description": "Sets the outdoor temperatures at which a Heating and Cooling Controller or HVAC Controller stops cooling or heating. At least one of them is needed.",
+      "fields": {
+        "minimum_cooling": {
+          "name": "Minimum for cooling",
+          "description": "No cooling below this outdoor temperature."
+        },
+        "maximum_heating": {
+          "name": "Maximum for heating",
+          "description": "No heating above this outdoor temperature."
+        }
+      }
     }
   },
   "issues": {
