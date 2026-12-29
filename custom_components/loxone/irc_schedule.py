@@ -17,6 +17,8 @@ import voluptuous as vol
 
 DAYTIMER_TYPE = "IRCV2Daytimer"
 MINUTES_PER_DAY = 24 * 60
+# The operating modes from Monday to Sunday. They stand after the others.
+WEEKDAYS = range(3, 10)
 
 # Temperature mode of an entry, named as in ``loxone.set_temperature_mode``.
 _TEMPERATURE_MODES = {0: "eco", 1: "comfort", 2: "building_protection"}
@@ -167,6 +169,17 @@ DAYS_SCHEMA = vol.All(
     vol.Length(min=1),
     _different_days,
 )
+
+
+def _special_modes(modes: list[int]) -> list[int]:
+    if len(set(modes)) != len(modes):
+        raise vol.Invalid("Each operating mode can be given once")
+    if any(mode in WEEKDAYS for mode in modes):
+        raise vol.Invalid("The weekdays always come last, leave them out")
+    return modes
+
+
+MODES_SCHEMA = vol.All([vol.Coerce(int)], _special_modes)
 
 
 def replace_days(table: dict[str, Any], days: list[dict[str, Any]]) -> list[dict[str, Any]]:

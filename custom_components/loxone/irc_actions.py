@@ -23,7 +23,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.util import dt as dt_util
 
 from .const import EVENT, SENDDOMAIN
-from .irc_schedule import DAYS_SCHEMA, modes_command, replace_days, same_entries, set_command
+from .irc_schedule import DAYS_SCHEMA, MODES_SCHEMA, WEEKDAYS, modes_command, replace_days, same_entries, set_command
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -112,6 +112,7 @@ ACTIONS: dict[str, tuple[dict, str]] = {
         "set_temperature_setting",
     ),
     "set_schedule": ({vol.Required("days"): DAYS_SCHEMA}, "async_set_schedule"),
+    "set_schedule_modes": ({vol.Required("modes"): MODES_SCHEMA}, "async_set_schedule_modes"),
 }
 
 
@@ -282,6 +283,37 @@ class RoomControllerActionsMixin:
                 )
                 raise HomeAssistantError(
                     "The Miniserver stored another schedule than it was sent, see the log"
+                )
+
+    async def async_set_schedule_modes(self, modes: list[int]) -> None:
+        """Set the operating modes beside the weekdays, highest priority first.
+
+        A mode that is left out goes, with its entries.
+        """
+        if self._schedule_lock is None:
+            self._schedule_lock = asyncio.Lock()
+        async with self._schedule_lock:
+            if self._schedule is None or not self._schedule["modes"]:
+                raise ServiceValidationError(f"{self.entity_id} has no schedule")
+            table = self._schedule_table()
+            before = [mode["id"] for mode in self._schedule["modes"]]
+            known = {*before, *(mode["id"] for mode in self._schedule["other_modes"])}
+            known |= {entry["mode"] for entry in table["entries"]}
+            for mode in modes:
+                if mode not in known:
+                    raise ServiceValidationError(f"{self.entity_id} has no operating mode {mode}")
+            after = [*modes, *(mode for mode in before if mode in WEEKDAYS)]
+            if after != before:
+                await self._store_schedule(
+                    modes_command(after),
+                    lambda: [mode["id"] for mode in self._schedule["modes"]] == after,
+                )
+                table = self._schedule_table()
+            entries = [e for e in table["entries"] if e["mode"] in modes or e["mode"] in WEEKDAYS]
+            if len(entries) != len(table["entries"]):
+                await self._store_schedule(
+                    set_command(entries),
+                    lambda: same_entries(self._schedule_table()["entries"], entries),
                 )
 
     def _schedule_table(self) -> dict[str, Any]:

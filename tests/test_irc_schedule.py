@@ -320,3 +320,50 @@ async def test_a_refused_mode_leaves_the_schedule_alone(hass, mock_connection, r
     with pytest.raises(HomeAssistantError, match="code 404"):
         await task
     assert len(await _sent(mock_connection)) == 1
+
+
+def _set_modes(hass, *modes):
+    return hass.async_create_task(
+        hass.services.async_call(
+            DOMAIN,
+            "set_schedule_modes",
+            {"entity_id": "climate.bedroom_bedroom_controller", "modes": list(modes)},
+            blocking=True,
+        )
+    )
+
+
+TWO = r'0:mode=0;name=\"Holiday\",1:mode=-8;name=\"Vacation\",2:mode=3;name=\"Monday\",3:mode=4;name=\"Tuesday\"'
+
+
+async def test_priority_of_the_modes(hass, mock_connection, room):
+    await _push(hass, room, MODE_LIST, TWO)
+    await _set_modes(hass, 0, -8)
+    assert await _sent(mock_connection) == []
+    task = _set_modes(hass, -8, 0)
+    assert await _sent(mock_connection) == [(ROOM, "modeslist/-8,0,3,4")]
+    swapped = TWO.replace("0:mode=0", "1:mode=0", 1).replace("1:mode=-8", "0:mode=-8", 1)
+    await hass.data[DOMAIN][room.entry_id].api._fake_callback({MODE_LIST: swapped})
+    await task
+    assert len(await _sent(mock_connection)) == 1
+
+
+async def test_a_removed_mode_goes_with_its_entries(hass, mock_connection, room):
+    await _push(hass, room, MODE_LIST, TWO)
+    await _push(hass, room, ENTRIES, {**TABLE, "entries": [entry(-8, 0, 60, 1.0), entry(4, 0, 1440, 57648.0)]})
+    task = _set_modes(hass, 0)
+    await _sent(mock_connection)
+    callback = hass.data[DOMAIN][room.entry_id].api._fake_callback
+    await callback({MODE_LIST: NAMES})
+    assert await _sent(mock_connection) == [
+        (ROOM, "modeslist/0,3,4"), (ROOM, "set/1/4;0;1440;57648;0")
+    ]
+    await callback({ENTRIES: {**TABLE, "entries": [entry(4, 0, 1440, 57648.0)]}})
+    await task
+
+
+@pytest.mark.parametrize("modes", [[3], [0, 0], [0, 12]])
+async def test_refused_mode_lists(hass, mock_connection, room, modes):
+    with pytest.raises((vol.Invalid, ServiceValidationError)):
+        await _set_modes(hass, *modes)
+    assert await _sent(mock_connection) == []

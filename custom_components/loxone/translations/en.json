@@ -379,6 +379,16 @@
         }
       }
     },
+    "set_schedule_modes": {
+      "name": "Set schedule operating modes",
+      "description": "Sets which operating modes beside the weekdays an Intelligent Room Controller V2 has a schedule for, and which goes first. A mode that is left out is removed with its entries.",
+      "fields": {
+        "modes": {
+          "name": "Operating modes",
+          "description": "A list of mode numbers, highest priority first, without the weekdays."
+        }
+      }
+    },
     "step_temperature": {
       "name": "Change temperature by a step",
       "description": "Raises or lowers the target temperature of an Intelligent Room Controller V2 by a step, like the − and + buttons of the Loxone app.",

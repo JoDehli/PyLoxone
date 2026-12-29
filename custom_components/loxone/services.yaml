@@ -305,6 +305,18 @@ set_schedule:
       selector:
         object:
 
+set_schedule_modes:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    modes:
+      required: true
+      example: "[-8, 0]"
+      selector:
+        object:
+
 select_mood:
   target:
     entity:

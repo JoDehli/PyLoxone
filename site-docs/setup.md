@@ -108,6 +108,16 @@ data:
 
 Entries of one operating mode must not overlap. An entry with the temperature mode that applies outside the entries anyway, usually eco, is left out, as the Miniserver does not store it. The action ends when the Miniserver reports the new schedule, and fails if the Miniserver refuses it or does not answer within 10 seconds. The Loxone user may need the right to change operating times.
 
+`loxone.set_schedule_modes` sets which operating modes beside the weekdays the room has a schedule for, and their priority: the first one that is active in Loxone applies. A mode you leave out is removed with its entries. The weekdays always come last and are not given.
+
+```yaml
+action: loxone.set_schedule_modes
+target:
+  entity_id: climate.kitchen
+data:
+  modes: [-8, 0]
+```
+
 ## Mood scenes
 
 With the integration option **"Generate scenes"** turned on, the integration creates a scene for every mood of every `LightControllerV2`, named `<controller>-<mood>` (for example `Kitchen-Evening`). Activating the scene switches the controller to that mood. The scenes are created after a short delay, set by **"Delay for the scene generation if enabled"**, so that the light entities exist first.
