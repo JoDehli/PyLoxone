@@ -38,7 +38,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Slider` | `number` | ✅ Supported | |
 | `ValueSelector` | `number` | ✅ Supported | |
 | `TextInput` | `text`, `sensor` | ✅ Supported | |
-| `Radio` | `select` | ✅ Supported | A locked radio block rejects selections. |
+| `Radio` | `select` | ✅ Supported | A locked radio block rejects selections. "All off" is only offered if it has a name in Loxone Config. |
 
 ## Sensors
 

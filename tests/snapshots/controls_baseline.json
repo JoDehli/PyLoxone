@@ -1406,7 +1406,6 @@
   },
   {
     "attributes": {
-      "device_class": "LightControllerV2",
       "effect_list": [],
       "friendly_name": "Living Light Controller",
       "icon": "mdi:hubspot",
@@ -1445,7 +1444,7 @@
       },
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": "LightControllerV2",
+      "original_device_class": null,
       "original_icon": "mdi:hubspot",
       "supported_features": 4,
       "translation_key": null,

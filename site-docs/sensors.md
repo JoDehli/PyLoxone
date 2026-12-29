@@ -15,7 +15,7 @@ Sensors (InfoOnlyAnalog, Meter) are automatically classified based on their unit
 | `power` | Unit: W, kW |
 | `volume_flow_rate` | Unit: L/h, L/min |
 | `water` | Unit: L |
-| `illuminance` | Unit: lx, Lx, lux |
+| `illuminance` | Unit: lx, Lx, lux (always shown as lx) |
 | `carbon_dioxide` | Unit: ppm |
 | `wind_speed` | Unit: km/h |
 

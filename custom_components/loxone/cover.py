@@ -157,11 +157,12 @@ class LoxoneGate(ControlEntity, CoverEntity):
             return CoverDeviceClass.GATE
         elif self.animation in [4, 5]:
             return CoverDeviceClass.DOOR
-        return self.type
+        return CoverDeviceClass.GATE
 
     @property
     def animation(self):
-        return self.details["animation"]
+        # Missing in some structure files.
+        return self.details.get("animation")
 
     @property
     def current_cover_position(self):
@@ -627,7 +628,8 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
 
     @property
     def animation(self):
-        return self.details["animation"]
+        # Missing in some structure files.
+        return self.details.get("animation")
 
     @property
     def is_automatic(self):
