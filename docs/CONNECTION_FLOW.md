@@ -33,6 +33,7 @@ The Integration calls `open(session, connect_websocket=False)` (`coordinator.py`
 
 - A short WebSocket session runs the normal login (Phase 3) in bootstrap mode.
 - After login, `data/LoxAPP3.json` is requested over the WebSocket (`STRUCTURE_FILE_TIMEOUT`, 60 s) and parsed into `structure_file`. The file is not fetched over HTTP, and login data is not sent in plain text.
+- **Structure file cache (#591)**: before the download, pyloxone-api asks for `jdev/sps/LoxAPPversion3` and reuses the last structure file if it equals `lastModified`. Reconnects use the copy in memory; for restarts and reloads the integration keeps the file in `.storage/loxone.structure.<entry_id>` (`structure_cache.py`). The file is downloaded and saved again if there is no usable copy or version reply (10 s), after a firmware update, or if the copy belongs to another Miniserver (serial number). It is deleted when the config entry is removed.
 - The session is closed without reporting "connected". The file is marked fresh (`_structure_fresh`), so the next listening session skips the download.
 - A rejected stored token ends the first session with `LoxoneTokenError` after the token is dropped; one more session then logs in with the password.
 

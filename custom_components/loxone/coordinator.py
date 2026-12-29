@@ -11,6 +11,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from .const import CONF_VERIFY_SSL, DEFAULT_VERIFY_SSL
 from .intercom.device import intercom_state_uuids
 from .miniserver import MiniServer
+from .structure_cache import FileStructureCache, structure_cache_path
 from pyloxone_api.connection import LoxoneConnection, LoxoneException
 
 _LOGGER = logging.getLogger(__name__)
@@ -228,6 +229,11 @@ class LoxoneCoordinator(DataUpdateCoordinator):
             client_info=CLIENT_INFO,
             # Schedules arrive as daytimer tables, see ``update_daytimers``.
             forward_daytimer_weather=True,
+            # Keeps the structure file across restarts; the library asks the
+            # Miniserver whether it is still current.
+            structure_cache=FileStructureCache(
+                structure_cache_path(self.hass, self.config_entry.entry_id)
+            ),
         )
         try:
             session = async_get_clientsession(self.hass)
