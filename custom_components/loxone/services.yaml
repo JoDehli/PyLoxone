@@ -166,6 +166,17 @@ window_slightly_open:
       domain: cover
       device_class: window
 
+gate_partially_open:
+  description: Move a Loxone Gate to its partially open position.
+  target:
+    entity:
+      integration: loxone
+      domain: cover
+      device_class:
+        - garage
+        - gate
+        - door
+
 set_temporary_temperature:
   target:
     entity:

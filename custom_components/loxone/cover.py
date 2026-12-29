@@ -24,8 +24,9 @@ from homeassistant.const import Platform
 import voluptuous as vol
 from homeassistant.exceptions import ServiceValidationError
 from .const import (SENDDOMAIN, SERVICE_DISABLE_SUN_AUTOMATION,
-                    SERVICE_ENABLE_SUN_AUTOMATION, SERVICE_QUICK_SHADE,
-                    SERVICE_WINDOW_SLIGHTLY_OPEN, SUPPORT_QUICK_SHADE,
+                    SERVICE_ENABLE_SUN_AUTOMATION, SERVICE_GATE_PARTIALLY_OPEN,
+                    SERVICE_QUICK_SHADE, SERVICE_WINDOW_SLIGHTLY_OPEN,
+                    SUPPORT_GATE_PARTIALLY_OPEN, SUPPORT_QUICK_SHADE,
                     SUPPORT_SLIGHTLY_OPEN, SUPPORT_SUN_AUTOMATION)
 from .controls import SetupContext, build_control_entities
 from .controls.base import ControlEntity
@@ -119,12 +120,21 @@ async def async_setup_entry(
         [SUPPORT_SLIGHTLY_OPEN],
     )
 
+    # Only Gates on a Miniserver that knows the command advertise this one.
+    platform.async_register_entity_service(
+        SERVICE_GATE_PARTIALLY_OPEN,
+        {},
+        "partially_open",
+        [SUPPORT_GATE_PARTIALLY_OPEN],
+    )
+
 
 class LoxoneGate(ControlEntity, CoverEntity):
     """Loxone Gate"""
 
-    def __init__(self, control: dict, hass: HomeAssistant):
+    def __init__(self, control: dict, hass: HomeAssistant, partially_open: bool = False):
         super().__init__(control)
+        self._can_open_partially = partially_open
         self.hass = hass
         self.states = control.get("states") or {}
         self._position_uuid = self.states.get("position")
@@ -132,6 +142,13 @@ class LoxoneGate(ControlEntity, CoverEntity):
         self._position = None
         self._is_opening = False
         self._is_closing = False
+        # Attribute -> state: the Miniserver blocks opening or closing.
+        self._prevent_uuids = {
+            attribute: self.states[state]
+            for attribute, state in (("prevent_open", "preventOpen"), ("prevent_close", "preventClose"))
+            if self.states.get(state)
+        }
+        self._prevent = dict.fromkeys(self._prevent_uuids)
 
         # Unknown until the first position event arrives.
         self._closed = None
@@ -139,9 +156,12 @@ class LoxoneGate(ControlEntity, CoverEntity):
     @property
     def supported_features(self):
         """Flag supported features."""
-        return (
+        features = (
             CoverEntityFeature.OPEN | CoverEntityFeature.CLOSE | CoverEntityFeature.STOP
         )
+        if self._can_open_partially:
+            features |= SUPPORT_GATE_PARTIALLY_OPEN
+        return features
 
     @property
     def should_poll(self):
@@ -209,12 +229,25 @@ class LoxoneGate(ControlEntity, CoverEntity):
         self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="stop"))
         self.schedule_update_ha_state()
 
+    def partially_open(self, **kwargs: Any) -> None:
+        """Move the gate to its partially open position.
+
+        The structure file writes ``PartiallyOpen``; this is the spelling the
+        Loxone web interface sends.
+        """
+        self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="partiallyOpen"))
+
     async def event_handler(self, event):
         position_uuid = self.states.get("position")
         if (
             (position_uuid and position_uuid in event.data)
             or self._state_uuid in event.data
+            or any(uuid in event.data for uuid in self._prevent_uuids.values())
         ):
+            for attribute, uuid in self._prevent_uuids.items():
+                if uuid in event.data:
+                    self._prevent[attribute] = bool(event.data[uuid])
+
             if position_uuid and position_uuid in event.data:
                 self._position = float(event.data[position_uuid]) * 100.0
                 if self._position == 0:
@@ -241,6 +274,7 @@ class LoxoneGate(ControlEntity, CoverEntity):
         return {
             **self._attr_extra_state_attributes,
             "device_type": self.type,
+            **self._prevent,
         }
 
 
