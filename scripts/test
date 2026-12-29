@@ -5,7 +5,7 @@
 # The tests live in their own virtualenv (``.venv-test``) and NOT in
 # ``.venv``: ``.venv`` doubles as the local Home Assistant runtime
 # (for connecting a live Miniserver), and the test requirements pin
-# Home Assistant via ``pytest-homeassistant-custom-component``. Sharing
+# Home Assistant via ``pytest-homeassistant``. Sharing
 # one environment means the next HA upgrade silently reintroduces the
 # pinned version — or, when HA was upgraded in between, breaks the test
 # run with a missing pytest.

@@ -951,6 +951,7 @@
       "room": "Bedroom",
       "supported_features": 256,
       "target_temp_step": 0.5,
+      "temperature_unit": "\u00b0C",
       "uuid": "63746c3a-0126-9647-ffff-f6f6d20436f6000038"
     },
     "device": {
@@ -985,7 +986,8 @@
         ],
         "max_temp": 40.0,
         "min_temp": 5.0,
-        "target_temp_step": 0.5
+        "target_temp_step": 0.5,
+        "temperature_unit": "\u00b0C"
       },
       "entity_category": "None",
       "has_entity_name": false,
@@ -1022,6 +1024,7 @@
       "supported_features": 385,
       "target_temp_step": 0.5,
       "temperature": null,
+      "temperature_unit": "\u00b0C",
       "uuid": "63746c3a-013e-9666-ffff-36520436f6e7000062"
     },
     "device": {
@@ -1055,7 +1058,8 @@
         ],
         "max_temp": 35.0,
         "min_temp": 7.0,
-        "target_temp_step": 0.5
+        "target_temp_step": 0.5,
+        "temperature_unit": "\u00b0C"
       },
       "entity_category": "None",
       "has_entity_name": false,
@@ -1093,6 +1097,7 @@
       "swing_modes": null,
       "target_temp_step": 0.5,
       "temperature": null,
+      "temperature_unit": "\u00b0C",
       "uuid": "63746c3a-0145-9204-ffff-16c6c7761793000069"
     },
     "device": {
@@ -1130,7 +1135,8 @@
         "max_temp": 35,
         "min_temp": 7,
         "swing_modes": null,
-        "target_temp_step": 0.5
+        "target_temp_step": 0.5,
+        "temperature_unit": "\u00b0C"
       },
       "entity_category": "None",
       "has_entity_name": false,
@@ -3461,7 +3467,7 @@
       "model": "Switch",
       "model_id": null,
       "name": "Main Intercom - Micro",
-      "suggested_area": "",
+      "suggested_area": null,
       "sw_version": null,
       "via_device": null
     },

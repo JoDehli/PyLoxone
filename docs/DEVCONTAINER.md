@@ -17,7 +17,7 @@ this repository.
   2. installs `requirements.txt` and `requirements-ha.txt` (the newest Home
      Assistant, for `hass`) and the `ruff` version pinned in
      `requirements-dev.txt`. The test requirements are not installed: their
-     test package pins an older Home Assistant, and `./scripts/test` runs the
+     test package pins its own Home Assistant, and `./scripts/test` runs the
      tests in its own virtualenv (`.venv-test`),
   3. installs `requirements-ha-integrations.txt`, the pinned packages of the
      Home Assistant integrations that `default_config` loads,

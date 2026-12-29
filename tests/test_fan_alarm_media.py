@@ -1,7 +1,7 @@
 """Regression tests for fan (Ventilation), alarm panel, media player (AudioZoneV2).
 
 A larger suite of behaviour tests for these platforms exists that runs under
-``pytest-homeassistant-custom-component`` (``hass`` / ``mock_connection`` /
+``pytest-homeassistant`` (``hass`` / ``mock_connection`` /
 ``mock_entry`` fixtures). The tests below are the subset that does not need
 those fixtures: the pure-function tables and entity features.
 """
