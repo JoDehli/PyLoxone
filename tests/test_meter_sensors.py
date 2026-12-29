@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from custom_components.loxone import sensor as sensor_module
 from custom_components.loxone.sensor import LoxoneMeterSensor
@@ -62,10 +63,11 @@ def _setup_meter_entities(loxconfig: dict) -> list:
     original = sensor_module.get_miniserver_from_hass
     sensor_module.get_miniserver_from_hass = fake_miniserver
     try:
-        asyncio.run(sensor_module.async_setup_entry(
-            hass=hass, config_entry=SimpleNamespace(),
-            async_add_entities=lambda es, update_before_add=False: created.extend(es),
-        ))
+        with patch.object(sensor_module.entity_platform, "async_get_current_platform"):
+            asyncio.run(sensor_module.async_setup_entry(
+                hass=hass, config_entry=SimpleNamespace(),
+                async_add_entities=lambda es, update_before_add=False: created.extend(es),
+            ))
     finally:
         sensor_module.get_miniserver_from_hass = original
     return created

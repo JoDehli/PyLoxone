@@ -2981,6 +2981,7 @@
   {
     "attributes": {
       "category": "Energy",
+      "connected_inputs": 1,
       "cool_demand": 0,
       "device_type": "ClimateController",
       "friendly_name": "Climate Controller US",
@@ -3141,6 +3142,7 @@
   {
     "attributes": {
       "category": "Energy",
+      "connected_inputs": 1,
       "cool_demand": 0,
       "device_type": "ClimateController",
       "friendly_name": "Climate Controller",

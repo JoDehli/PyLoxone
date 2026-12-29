@@ -629,3 +629,36 @@ set_operating_mode:
             - heating
             - cooling
             - "off"
+
+set_climate_controller_mode:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    mode:
+      required: true
+      example: auto
+      selector:
+        select:
+          translation_key: irc_operating_mode
+          options:
+            - auto
+            - heating
+            - cooling
+            - "off"
+
+set_outdoor_temperature_limits:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    minimum_cooling:
+      example: 15
+      selector:
+        number: {min: -60, max: 150, step: 0.5, unit_of_measurement: "°", mode: box}
+    maximum_heating:
+      example: 18
+      selector:
+        number: {min: -60, max: 150, step: 0.5, unit_of_measurement: "°", mode: box}

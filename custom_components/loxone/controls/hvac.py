@@ -103,8 +103,23 @@ def _ac_control(control: dict, ctx: SetupContext) -> list:
 def _climate_controller(control: dict, ctx: SetupContext) -> list:
     from ..sensor import LoxoneClimateController, LoxoneHVACPercentageSensor
 
+    names = ctx.cached(
+        "room_controller_names",
+        lambda: {
+            uuid: other.get("name")
+            for uuid, other in ctx.loxconfig.get("controls", {}).items()
+            if other.get("type") == "IRoomControllerV2"
+        },
+    )
     entities: list[SensorEntity] = [
-        LoxoneClimateController(**{**control, "type": "climate_controller", "hass": ctx.hass})
+        LoxoneClimateController(
+            **{
+                **control,
+                "type": "climate_controller",
+                "hass": ctx.hass,
+                "room_controller_names": names,
+            }
+        )
     ]
     states = control.get("states") or {}
     for state, key, label, state_class in (

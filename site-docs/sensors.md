@@ -51,6 +51,41 @@ status yields an empty list. Unknown bits remain available in the raw
 `current_status`. The `heat_demand` and `cool_demand` attributes count linked
 rooms requesting heat or cooling.
 
+The summary sensor also has these attributes, each only when the Miniserver
+reports it:
+
+| Attribute | Meaning |
+|---|---|
+| `operating_mode`, `mode` | `off`, `auto`, `heating` or `cooling`, and Loxone's number for it (0 to 3). A Heating and Cooling Controller reports -1 until a mode is set for the first time; `operating_mode` is then empty. |
+| `heat_demand_percent`, `cool_demand_percent`, `threshold` | Demand of all linked rooms and switch-on threshold in percent, the same values as the diagnostic sensors below |
+| `outdoor_temperature`, `outdoor_temperature_mode` | Outdoor temperature, and which one the controller uses: `not_used`, `average_past_48h`, `expected_average_48h` or `current` |
+| `minimum_outdoor_temperature_cooling`, `maximum_outdoor_temperature_heating` | Limits of the **outdoor** temperature: no cooling below the first, no heating above the second |
+| `protection_temperature` | Lowest value allowed for the cooling limit (HVAC Controller only) |
+| `room_controllers` | Linked room controllers with `uuid`, `name` and `demand` (1 heating, -1 cooling, 0 none) |
+| `service_mode`, `fan`, `emergency_heating` | Read-only |
+| `mode_timer_until`, `fan_timer_until`, `emergency_heating_timer_until` | End of a running timer, or `unlimited` |
+| `capabilities`, `connected_inputs`, `connected_parameters` | Loxone's bitmasks, unchanged |
+| `controlled_by_logic` | Values set by logic in Loxone Config, which an action cannot change. |
+
+Two actions change the controller:
+
+```yaml
+action: loxone.set_climate_controller_mode
+target:
+  entity_id: sensor.hvac_controller
+data:
+  mode: heating   # off, auto, heating or cooling
+```
+
+```yaml
+action: loxone.set_outdoor_temperature_limits
+target:
+  entity_id: sensor.hvac_controller
+data:   # one or both
+  minimum_cooling: 15
+  maximum_heating: 18
+```
+
 The **Heating demand**, **Cooling demand**, and **Switch-on threshold**
 diagnostic sensors are read-only percentages and disabled
 by default. Enable them from the HVAC device's entity list in Home Assistant.
