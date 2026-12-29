@@ -112,6 +112,13 @@ async def test_schedule_attribute(hass, mock_connection, mock_entry, setup_loxon
     assert _climate(hass).attributes["schedule"]["active_mode"] == 4
 
 
+def test_entry_that_waits_for_presence():
+    table = {"default_value": 0.0, "entries": [{**entry(3, 0, 60, 1.0), "need_activate": True}]}
+    assert build_schedule(table, NAMES, 3.0)["entries"] == [
+        {"mode": 3, "from": 0, "to": 60, "temperature_mode": "comfort", "need_activate": True}
+    ]
+
+
 async def test_weather_tables_are_ignored(hass, mock_connection, mock_entry, setup_loxone_entry):
     await setup_loxone_entry(mock_entry)
     on_bus = []

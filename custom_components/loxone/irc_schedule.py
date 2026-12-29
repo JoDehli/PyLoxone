@@ -74,6 +74,8 @@ def build_schedule(table: Any, mode_list: Any, active_mode: Any) -> dict[str, An
             "from": max(entry["from"], 0),
             "to": min(entry["to"], MINUTES_PER_DAY),
             **decode_value(entry["value"]),
+            # Only applies once presence is detected.
+            **({"need_activate": True} if entry.get("need_activate") else {}),
         }
         for entry in table["entries"]
     ]

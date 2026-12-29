@@ -89,7 +89,7 @@ schedule:
     - {mode: 0, from: 480, to: 1380, temperature_mode: fixed, temperature: 22.5, heating: true, cooling: false}
 ```
 
-`temperature_mode` is `eco`, `comfort`, `building_protection` or `fixed`.
+`temperature_mode` is `eco`, `comfort`, `building_protection` or `fixed`. An entry with `need_activate: true` only applies once presence is detected.
 
 ## Mood scenes
 
