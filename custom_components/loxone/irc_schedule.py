@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Iterable
 from typing import Any
 
 import voluptuous as vol
@@ -48,6 +49,19 @@ def parse_mode_list(raw: Any) -> list[dict[str, Any]]:
     return [{"id": mode, "name": name} for _, mode, name in found]
 
 
+def all_modes(structure: dict[str, Any]) -> list[dict[str, Any]]:
+    """The operating modes of the Miniserver, a room uses only some of them.
+
+    In the order of Loxone's own app: the fixed ones, then those with a
+    negative id from -1 on.
+    """
+    modes = structure.get("operatingModes")
+    if not isinstance(modes, dict):
+        return []
+    found = [{"id": int(mode), "name": str(name)} for mode, name in modes.items()]
+    return sorted(found, key=lambda mode: (mode["id"] < 0, abs(mode["id"])))
+
+
 def decode_value(value: float) -> dict[str, Any]:
     """The temperature mode of an entry, or the temperature it sets itself."""
     number = int(value) & 0xFFFFFFFF
@@ -64,11 +78,14 @@ def decode_value(value: float) -> dict[str, Any]:
     return {"temperature_mode": _TEMPERATURE_MODES.get(number & 0xFF)}
 
 
-def build_schedule(table: Any, mode_list: Any, active_mode: Any) -> dict[str, Any] | None:
+def build_schedule(
+    table: Any, mode_list: Any, active_mode: Any, every_mode: Iterable[dict[str, Any]] = ()
+) -> dict[str, Any] | None:
     """The ``schedule`` attribute, or None before the Miniserver has sent one.
 
     ``from`` and ``to`` are minutes since midnight. Outside the entries of an
-    operating mode, ``default`` applies.
+    operating mode, ``default`` applies. ``other_modes`` are the operating
+    modes of the Miniserver that this room does not use yet.
     """
     if not isinstance(table, dict) or not isinstance(table.get("entries"), list):
         return None
@@ -83,9 +100,12 @@ def build_schedule(table: Any, mode_list: Any, active_mode: Any) -> dict[str, An
         }
         for entry in table["entries"]
     ]
+    modes = parse_mode_list(mode_list)
+    used = {mode["id"] for mode in modes} | {entry["mode"] for entry in entries}
     return {
         "active_mode": int(active_mode) if isinstance(active_mode, (int, float)) else None,
-        "modes": parse_mode_list(mode_list),
+        "modes": modes,
+        "other_modes": [mode for mode in every_mode if mode["id"] not in used],
         "default": decode_value(table.get("default_value", 0)),
         "entries": sorted(entries, key=lambda e: (e["mode"], e["from"])),
     }
@@ -195,3 +215,8 @@ def set_command(entries: list[dict[str, Any]]) -> str:
             ),
         ]
     )
+
+
+def modes_command(modes: Iterable[int]) -> str:
+    """``modeslist/{mode},{mode},...``: the operating modes a room uses, by priority."""
+    return f"modeslist/{','.join(str(mode) for mode in modes)}"

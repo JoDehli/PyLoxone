@@ -83,6 +83,8 @@ schedule:
   modes:                # operating modes, highest priority first
     - {id: 0, name: Holiday}
     - {id: 3, name: Monday}
+  other_modes:          # those of the Miniserver this room does not use yet
+    - {id: -5, name: Party}
   default: {temperature_mode: eco}   # outside the entries
   entries:              # from and to are minutes since midnight
     - {mode: 3, from: 360, to: 1320, temperature_mode: comfort}
@@ -91,7 +93,7 @@ schedule:
 
 `temperature_mode` is `eco`, `comfort`, `building_protection` or `fixed`. An entry with `need_activate: true` only applies once presence is detected.
 
-The action `loxone.set_schedule` changes it. It replaces all entries of the operating modes you give and leaves the others as they are. An empty list of entries clears an operating mode.
+The action `loxone.set_schedule` changes it. It replaces all entries of the operating modes you give and leaves the others as they are. An empty list of entries clears an operating mode. An operating mode the room does not use yet (`other_modes` in the attribute) is added to the room, before those it has.
 
 ```yaml
 action: loxone.set_schedule

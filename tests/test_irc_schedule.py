@@ -10,7 +10,7 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 
 from custom_components.loxone.const import DOMAIN, EVENT
 from custom_components.loxone import irc_actions
-from custom_components.loxone.irc_schedule import (DAYS_SCHEMA, build_schedule, decode_value,
+from custom_components.loxone.irc_schedule import (DAYS_SCHEMA, all_modes, build_schedule, decode_value,
                                                    encode_value, parse_mode_list)
 
 ENTRIES = "37333735-0139-9336-ffff-d303133382d3000057"
@@ -101,6 +101,7 @@ async def test_schedule_attribute(hass, mock_connection, mock_entry, setup_loxon
             {"id": 3, "name": "Monday"},
             {"id": 4, "name": "Tuesday"},
         ],
+        "other_modes": [],
         "default": {"temperature_mode": "eco"},
         "entries": [
             {"mode": 3, "from": 360, "to": 480, "temperature_mode": "comfort"},
@@ -281,3 +282,41 @@ async def test_another_schedule_than_sent_is_an_error(hass, mock_connection, roo
     )
     with pytest.raises(HomeAssistantError, match="stored another"):
         await task
+
+
+async def test_a_mode_the_room_does_not_use_yet_is_added_first(
+    hass, mock_connection, mock_entry, setup_loxone_entry
+):
+    await setup_loxone_entry(mock_entry)
+    entity = hass.data["entity_components"]["climate"].get_entity("climate.bedroom_bedroom_controller")
+    entity._every_mode = all_modes(
+        {"operatingModes": {"-15": "Evening", "0": "Holiday", "3": "Monday", "-1": "Alarm", "10": "Heating"}}
+    )
+    await _push(hass, mock_entry, ENTRIES, TABLE)
+    await _push(hass, mock_entry, MODE_LIST, NAMES)
+    assert _climate(hass).attributes["schedule"]["other_modes"] == [
+        {"id": 10, "name": "Heating"}, {"id": -1, "name": "Alarm"}, {"id": -15, "name": "Evening"},
+    ]
+    task = _set(hass, {"mode": -15, "entries": [MORNING]})
+    assert await _sent(mock_connection) == [(ROOM, "modeslist/-15,0,3,4")]
+    callback = hass.data[DOMAIN][mock_entry.entry_id].api._fake_callback
+    await callback({MODE_LIST: r'0:mode=-15;name=\"Evening\",1:mode=0;name=\"Holiday\",2:mode=3;name=\"Monday\",3:mode=4;name=\"Tuesday\"'})
+    sent = await _sent(mock_connection)
+    assert sent[1:] == [(ROOM, "set/4/3;960;1320;1;0/3;360;480;1;0/4;0;1440;57648;0/-15;300;420;1;0")]
+    await callback({ENTRIES: {**TABLE, "entries": [*TABLE["entries"], entry(-15, 300, 420, 1.0)]}})
+    await task
+
+
+async def test_a_refused_mode_leaves_the_schedule_alone(hass, mock_connection, room):
+    hass.data["entity_components"]["climate"].get_entity(
+        "climate.bedroom_bedroom_controller"
+    )._every_mode = [{"id": -1, "name": "Alarm"}]
+    await _push(hass, room, MODE, 4.0)
+    task = _set(hass, {"mode": -1, "entries": [MORNING]})
+    await _sent(mock_connection)
+    await hass.data[DOMAIN][room.entry_id].api._fake_callback(
+        {"control": f"dev/sps/io/{ROOM}/modeslist/-1,0,3,4", "value": "", "Code": 404}
+    )
+    with pytest.raises(HomeAssistantError, match="code 404"):
+        await task
+    assert len(await _sent(mock_connection)) == 1

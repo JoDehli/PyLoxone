@@ -12,6 +12,7 @@ import asyncio
 import inspect
 import logging
 import math
+from collections.abc import Callable
 from datetime import datetime
 from typing import Any
 
@@ -22,7 +23,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.util import dt as dt_util
 
 from .const import EVENT, SENDDOMAIN
-from .irc_schedule import DAYS_SCHEMA, replace_days, same_entries, set_command
+from .irc_schedule import DAYS_SCHEMA, modes_command, replace_days, same_entries, set_command
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -233,6 +234,8 @@ class RoomControllerActionsMixin:
     async def async_set_schedule(self, days: list[dict[str, Any]]) -> None:
         """Replace the schedule of the operating modes in ``days``.
 
+        A mode the room does not use yet is added to it first.
+
         Returns once the Miniserver reports the new schedule, so the next
         change starts from it. One at a time: each command carries the
         whole schedule.
@@ -240,60 +243,37 @@ class RoomControllerActionsMixin:
         if self._schedule_lock is None:
             self._schedule_lock = asyncio.Lock()
         async with self._schedule_lock:
-            table = self._schedule_values.get(
-                self._schedule_states.get("entriesAndDefaultValue")
-            )
             if self._schedule is None:
                 raise ServiceValidationError(f"{self.entity_id} has no schedule")
-            known = {mode["id"] for mode in self._schedule["modes"]}
-            known |= {entry["mode"] for entry in table["entries"]}
+            table = self._schedule_table()
+            modes = [mode["id"] for mode in self._schedule["modes"]]
+            other = {mode["id"] for mode in self._schedule["other_modes"]} if modes else set()
+            known = {*modes, *(entry["mode"] for entry in table["entries"])}
             for day in days:
-                if day["mode"] not in known:
+                if day["mode"] not in known | other:
                     raise ServiceValidationError(
                         f"{self.entity_id} has no operating mode {day['mode']}"
                     )
                 for entry in day["entries"]:
                     if "temperature" in entry:
                         self._check_temperature(entry["temperature"])
+            added = [day["mode"] for day in days if day["mode"] not in known]
+            if added:
+                # First, so with the highest priority, as Loxone's own app does.
+                await self._store_schedule(
+                    modes_command([*added, *modes]),
+                    lambda: {mode["id"] for mode in self._schedule["modes"]}.issuperset(added),
+                )
+                table = self._schedule_table()
             entries = replace_days(table, days)
             if same_entries(entries, table["entries"]):
                 return
-            loop = asyncio.get_running_loop()
-            self._schedule_reported = loop.create_future()
-
-            @callback
-            def _refused(event: Event) -> None:
-                """The reply to the command, which has a code."""
-                control = str(event.data.get("control", ""))
-                code = event.data.get("Code", 200)
-                waiting = self._schedule_reported
-                if code != 200 and f"/{self.uuidAction}/set/" in control and waiting and not waiting.done():
-                    waiting.set_exception(
-                        HomeAssistantError(
-                            f"The Miniserver refused the new schedule (code {code}). The Loxone "
-                            "user may lack the right to change operating times"
-                        )
-                    )
-
-            stop_listening = self.hass.bus.async_listen(EVENT, _refused)
-            try:
-                self.hass.bus.async_fire(
-                    SENDDOMAIN, dict(uuid=self.uuidAction, value=set_command(entries))
-                )
-                async with asyncio.timeout(SCHEDULE_TIMEOUT):
-                    stored = await self._schedule_reported
-                    # The old one once more, e.g. after a reconnect.
-                    while same_entries(stored["entries"], table["entries"]):
-                        self._schedule_reported = loop.create_future()
-                        stored = await self._schedule_reported
-            except TimeoutError as err:
-                raise HomeAssistantError(
-                    "The Miniserver did not confirm the new schedule. The Loxone "
-                    "user may lack the right to change operating times"
-                ) from err
-            finally:
-                stop_listening()
-                self._schedule_reported = None
+            # Not by the old one once more, e.g. after a reconnect.
+            await self._store_schedule(
+                set_command(entries),
+                lambda: not same_entries(self._schedule_table()["entries"], table["entries"]),
+            )
+            stored = self._schedule_table()
             if not same_entries(entries, stored["entries"]):
                 _LOGGER.error(
                     "%s: the Miniserver stored another schedule than it was sent. "
@@ -303,6 +283,47 @@ class RoomControllerActionsMixin:
                 raise HomeAssistantError(
                     "The Miniserver stored another schedule than it was sent, see the log"
                 )
+
+    def _schedule_table(self) -> dict[str, Any]:
+        """The entries as the Miniserver sent them."""
+        return self._schedule_values[self._schedule_states["entriesAndDefaultValue"]]
+
+    async def _store_schedule(self, command: str, stored: Callable[[], bool]) -> None:
+        """Send a command and wait until the reported schedule is ``stored``."""
+        done = asyncio.get_running_loop().create_future()
+
+        def _check() -> None:
+            if not done.done() and stored():
+                done.set_result(None)
+
+        @callback
+        def _refused(event: Event) -> None:
+            """The reply to the command, which has a code."""
+            control = str(event.data.get("control", ""))
+            code = event.data.get("Code", 200)
+            name = command.split("/")[0]
+            if code != 200 and f"/{self.uuidAction}/{name}/" in control and not done.done():
+                done.set_exception(
+                    HomeAssistantError(
+                        f"The Miniserver refused the new schedule (code {code}). The Loxone "
+                        "user may lack the right to change operating times"
+                    )
+                )
+
+        self._schedule_check = _check
+        stop_listening = self.hass.bus.async_listen(EVENT, _refused)
+        try:
+            self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=command))
+            async with asyncio.timeout(SCHEDULE_TIMEOUT):
+                await done
+        except TimeoutError as err:
+            raise HomeAssistantError(
+                "The Miniserver did not confirm the new schedule. The Loxone "
+                "user may lack the right to change operating times"
+            ) from err
+        finally:
+            stop_listening()
+            self._schedule_check = None
 
 
 async def async_handle_action(entity: Any, call, method: str, fields: list[str]) -> None:
