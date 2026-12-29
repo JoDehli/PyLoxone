@@ -1,7 +1,7 @@
 """Shared fixtures for the PyLoxone test suite.
 
 Three fixtures let a test set up the real integration inside the Home
-Assistant test harness (``pytest-homeassistant-custom-component``) without a
+Assistant test harness (``pytest-homeassistant``) without a
 Miniserver:
 
 * ``loxapp3``          -- the synthetic structure file ``tests/fixtures/LoxAPP3_harness.json``
@@ -29,7 +29,7 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 FIXTURES_DIR = Path(__file__).resolve().parent / "fixtures"
 REPO_ROOT = Path(__file__).resolve().parent.parent
