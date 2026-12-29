@@ -22,7 +22,8 @@ _CUSTOM = 0x10
 _HEATING = 0x20
 _COOLING = 0x40
 
-_MODE_LIST_ENTRY = re.compile(r'(\d+):mode=(\d+);name="([^"]*)"')
+# The Miniserver writes the quotes as \", and its special modes have negative ids.
+_MODE_LIST_ENTRY = re.compile(r'(\d+):mode=(-?\d+);name=\\?"([^"\\]*)\\?"')
 
 
 def daytimer_states(control: dict[str, Any]) -> dict[str, str]:

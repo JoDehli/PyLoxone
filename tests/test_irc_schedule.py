@@ -52,6 +52,15 @@ def test_mode_list_keeps_the_priority():
     assert parse_mode_list(0.0) == []
 
 
+def test_mode_list_as_the_miniserver_sends_it():
+    raw = r'0:mode=-8;name=\"Ferie bolig\",1:mode=-14;name=\"Kortferie\",2:mode=3;name=\"Mandag\"'
+    assert parse_mode_list(raw) == [
+        {"id": -8, "name": "Ferie bolig"},
+        {"id": -14, "name": "Kortferie"},
+        {"id": 3, "name": "Mandag"},
+    ]
+
+
 def test_no_schedule_before_the_table_arrives():
     assert build_schedule(None, NAMES, 3.0) is None
     assert build_schedule(0.0, NAMES, 3.0) is None
