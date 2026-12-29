@@ -48,7 +48,7 @@
       "translation_key": null,
       "unit_of_measurement": null
     },
-    "state": "disarmed",
+    "state": "unknown",
     "unique_id": "63746c3a-019c-96d6-ffff-0416c61726d30001c1"
   },
   {
@@ -100,7 +100,7 @@
       "translation_key": null,
       "unit_of_measurement": null
     },
-    "state": "disarmed",
+    "state": "unknown",
     "unique_id": "63746c3a-01a7-96d6-ffff-0416c61726d3000167"
   },
   {
