@@ -304,6 +304,30 @@ set_temperature_setting:
           step: 0.5
           mode: box
 
+set_schedule:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    days:
+      required: true
+      example: '[{"mode": 3, "entries": [{"from": 360, "to": 1320, "temperature_mode": "comfort"}]}]'
+      selector:
+        object:
+
+set_schedule_modes:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    modes:
+      required: true
+      example: "[-8, 0]"
+      selector:
+        object:
+
 select_mood:
   target:
     entity:

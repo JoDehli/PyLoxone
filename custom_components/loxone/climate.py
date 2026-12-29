@@ -17,10 +17,11 @@ from homeassistant.components.climate import PLATFORM_SCHEMA, ClimateEntity
 from homeassistant.components.climate.const import ClimateEntityFeature, HVACAction, HVACMode
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform, UnitOfTemperature
-from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_platform
+from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 from homeassistant.util import dt as dt_util
@@ -28,10 +29,10 @@ from homeassistant.util.unit_conversion import TemperatureConverter
 import voluptuous as vol
 from voluptuous import All, Optional, Range
 
-from . import LoxoneEntity
+from . import LoxoneEntity, daytimer_signal
 from .const import (CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_HVAC_AUTO_MODE, CONF_IRC_OVERRIDE_HOURS,
                     CONF_IRC_SETPOINT_MODE, DEFAULT_IRC_OVERRIDE_HOURS,
-                    DEFAULT_IRC_SETPOINT_MODE, IRC_SETPOINT_MANUAL_OVERRIDE,
+                    DEFAULT_IRC_SETPOINT_MODE, DOMAIN, IRC_SETPOINT_MANUAL_OVERRIDE,
                     PRESET_PAUSED_WINDOW, PRESET_SCHEDULE, SENDDOMAIN,
                     SERVICE_SET_TEMPORARY_TEMPERATURE)
 from .controls import SetupContext, build_control_entities
@@ -39,6 +40,7 @@ from .helpers import get_or_create_device, temperature_unit_from_format
 from .irc_actions import (ACTIONS as IRC_ACTIONS, IRC_OVERRIDE_MANUAL_MODE_ID,
                           LOXONE_EPOCH, RoomControllerActionsMixin,
                           async_handle_action)
+from .irc_schedule import all_modes, build_schedule, daytimer_states
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -472,6 +474,17 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
     ms_temp_unit: int | None = None
 
     _attr_translation_key = "room_controller_v2"
+    # Rarely changes and can be long: no need to keep it with every state.
+    _unrecorded_attributes = frozenset({"schedule"})
+    # The heating and cooling schedule (irc_schedule.py) and its state uuids.
+    _schedule: dict | None = None
+    _schedule_states: dict[str, str] = {}
+    _schedule_values: dict = {}
+    # Every operating mode of the Miniserver.
+    _every_mode: tuple | list = ()
+    # Set while a new schedule is being stored (irc_actions.py).
+    _schedule_lock = None
+    _schedule_check = None
     _setpoint_mode = DEFAULT_IRC_SETPOINT_MODE
     _override_hours = DEFAULT_IRC_OVERRIDE_HOURS
 
@@ -492,6 +505,8 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
         self._states = kwargs["states"]
         self._states_reversed = { value: key for key, value in self._states.items() }
         self._state_attr_values = {}
+        self._schedule_states = daytimer_states(kwargs)
+        self._schedule_values = {}
         self.operating_mode = OperatingMode.OFF
         self.active_state = ActiveState.from_raw(ActiveMode.OFF.value)
         self.type = "RoomControllerV2"
@@ -524,6 +539,16 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
         known = self.hass.data.get(CLIMATE_DEMAND_KEY, {}).get(self.uuidAction)
         if known is not None:
             self._demand = known
+        entry = getattr(self, "registry_entry", None)
+        if self._schedule_states and entry is not None and entry.config_entry_id:
+            self.async_on_remove(
+                async_dispatcher_connect(
+                    self.hass, daytimer_signal(entry.config_entry_id), self._handle_daytimers
+                )
+            )
+            coordinator = self.hass.data.get(DOMAIN, {}).get(entry.config_entry_id)
+            self._every_mode = all_modes(coordinator.miniserver.lox_config.json)
+            self._update_schedule(getattr(coordinator, "daytimers", {}))
 
     @property
     def supported_features(self) -> ClimateEntityFeature:
@@ -555,13 +580,39 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
                 self._demand = demand
                 self.schedule_update_ha_state()
 
+    def _update_schedule(self, values: dict) -> bool:
+        """Take over the schedule states in ``values``; True if it changed."""
+        known = {uuid: values[uuid] for uuid in self._schedule_states.values() if uuid in values}
+        if not known:
+            return False
+        self._schedule_values.update(known)
+        schedule = build_schedule(
+            *(
+                self._schedule_values.get(self._schedule_states.get(name))
+                for name in ("entriesAndDefaultValue", "modeList", "mode")
+            ),
+            self._every_mode,
+        )
+        if schedule == self._schedule:
+            return False
+        self._schedule = schedule
+        if self._schedule_check is not None:
+            self._schedule_check()
+        return True
+
+    @callback
+    def _handle_daytimers(self, daytimers: dict) -> None:
+        """A new schedule from the Miniserver."""
+        if self._update_schedule(daytimers):
+            self.async_write_ha_state()
+
     def get_mode_from_id(self, mode_id):
         for mode in self._modeList:
             if mode["id"] == mode_id:
                 return mode["name"]
 
     async def event_handler(self, event):
-        update = False
+        update = self._update_schedule(event.data)
 
         for key in set(self._states.values()) & event.data.keys():
             val = event.data[key]
@@ -631,6 +682,9 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
                 attrs[attribute] = float(self.get_state_value(state))
             except (TypeError, ValueError):
                 pass
+        # The heating and cooling schedule, read only.
+        if self._schedule is not None:
+            attrs["schedule"] = self._schedule
         return attrs
 
     def _positive_value(self, name, maximum):
