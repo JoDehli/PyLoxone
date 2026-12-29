@@ -550,6 +550,9 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
         )
         if desc:
             self.entity_description = desc
+            if desc.device_class == SensorDeviceClass.ILLUMINANCE:
+                # Loxone also writes "Lx" or "lux"; Home Assistant only takes "lx".
+                self._attr_native_unit_of_measurement = LIGHT_LUX
         else:
             self._attr_state_class = SensorStateClass.MEASUREMENT
 

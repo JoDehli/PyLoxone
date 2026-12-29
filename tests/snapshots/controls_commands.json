@@ -1159,7 +1159,6 @@
       ],
       "color_mode": "onoff",
       "daylight_config": null,
-      "device_class": "LightControllerV2",
       "device_type": "LightControllerV2",
       "effect": null,
       "effect_list": [],

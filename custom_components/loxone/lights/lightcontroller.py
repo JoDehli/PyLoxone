@@ -225,11 +225,6 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
         )
 
     @property
-    def device_class(self):
-        """Return the class of this device, from component DEVICE_CLASSES."""
-        return self.type
-
-    @property
     def mood_list_uuid(self):
         return self.states.get("moodList")
 
