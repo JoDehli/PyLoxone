@@ -136,7 +136,7 @@ async def test_weather_tables_are_ignored(hass, mock_connection, mock_entry, set
 
 # --- changing it -------------------------------------------------------------
 
-DAYTIMER = "7375623a-0138-9647-ffff-f6f6d20436f6000056"
+ROOM = "63746c3a-0126-9647-ffff-f6f6d20436f6000038"
 MORNING = {"from": 300, "to": 420, "temperature_mode": "comfort"}
 
 
@@ -194,7 +194,7 @@ async def _sent(mock_connection):
 
 async def test_set_schedule_sends_the_others_as_they_were(hass, mock_connection, room):
     task = _set(hass, {"mode": 3, "entries": [MORNING]})
-    assert await _sent(mock_connection) == [(DAYTIMER, "set/2/4;0;1440;0;57648/3;300;420;0;1")]
+    assert await _sent(mock_connection) == [(ROOM, "set/2/4;0;1440;57648;0/3;300;420;1;0")]
     # Not done before the Miniserver has it, nor by the old one sent again.
     await hass.data[DOMAIN][room.entry_id].api._fake_callback({ENTRIES: TABLE})
     await _sent(mock_connection)
@@ -208,7 +208,7 @@ async def test_set_schedule_sends_the_others_as_they_were(hass, mock_connection,
 async def test_set_schedule_of_several_days(hass, mock_connection, room):
     fixed = {"from": 0, "to": 1440, "temperature_mode": "fixed", "temperature": 22.5, "heating": True, "need_activate": True}
     task = _set(hass, {"mode": 0, "entries": [fixed]}, {"mode": 3, "entries": []}, {"mode": 4, "entries": []})
-    assert await _sent(mock_connection) == [(DAYTIMER, "set/1/0;0;1440;1;57648")]
+    assert await _sent(mock_connection) == [(ROOM, "set/1/0;0;1440;57648;1")]
     await hass.data[DOMAIN][room.entry_id].api._fake_callback(
         {ENTRIES: {"default_value": 0.0, "entries": [{**entry(0, 0, 1440, 57648.0), "need_activate": True}]}}
     )
@@ -257,6 +257,27 @@ async def test_a_refused_schedule_fails_at_once(hass, mock_connection, room):
     await callback({"control": "dev/sps/io/other/set/1", "value": "", "Code": 404})
     await _sent(mock_connection)
     assert not task.done()
-    await callback({"control": f"dev/sps/io/{DAYTIMER}/set/2/x", "value": "", "Code": 404})
+    await callback({"control": f"dev/sps/io/{ROOM}/set/2/x", "value": "", "Code": 404})
     with pytest.raises(HomeAssistantError, match="code 404"):
+        await task
+
+
+async def test_what_applies_anyway_is_not_sent(hass, mock_connection, room):
+    # The table's default is eco, which the Miniserver does not store.
+    eco = {"from": 0, "to": 360, "temperature_mode": "eco"}
+    task = _set(hass, {"mode": 3, "entries": [eco]})
+    assert await _sent(mock_connection) == [(ROOM, "set/1/4;0;1440;57648;0")]
+    await hass.data[DOMAIN][room.entry_id].api._fake_callback(
+        {ENTRIES: {"default_value": 0.0, "entries": [entry(4, 0, 1440, 57648.0)]}}
+    )
+    await task
+
+
+async def test_another_schedule_than_sent_is_an_error(hass, mock_connection, room):
+    task = _set(hass, {"mode": 3, "entries": [MORNING]})
+    await _sent(mock_connection)
+    await hass.data[DOMAIN][room.entry_id].api._fake_callback(
+        {ENTRIES: {"default_value": 0.0, "entries": []}}
+    )
+    with pytest.raises(HomeAssistantError, match="stored another"):
         await task

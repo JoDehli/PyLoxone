@@ -3,8 +3,7 @@
 Loxone keeps it in a subcontrol of the type ``IRCV2Daytimer``. Its entries
 arrive as a daytimer table, its operating modes ("Monday", "Holiday", ...) and
 the one that applies now as ordinary states. ``set/{count}/{entry}/{entry}/...``
-stores the entries. It is taken to replace all of them, so the ones that stay
-are sent again, exactly as they came.
+replaces all entries, so the ones that stay are sent again, exactly as they came.
 """
 
 from __future__ import annotations
@@ -37,14 +36,6 @@ def daytimer_states(control: dict[str, Any]) -> dict[str, str]:
         if sub.get("type") == DAYTIMER_TYPE:
             return dict(sub.get("states") or {})
     return {}
-
-
-def daytimer_uuid(control: dict[str, Any]) -> str | None:
-    """The uuid the schedule's commands go to."""
-    for key, sub in (control.get("subControls") or {}).items():
-        if sub.get("type") == DAYTIMER_TYPE:
-            return sub.get("uuidAction") or key
-    return None
 
 
 def parse_mode_list(raw: Any) -> list[dict[str, Any]]:
@@ -173,7 +164,8 @@ def replace_days(table: dict[str, Any], days: list[dict[str, Any]]) -> list[dict
             }
             for entry in sorted(day["entries"], key=lambda e: e["from"])
         )
-    return entries
+    # The Miniserver does not keep what applies outside the entries anyway.
+    return [entry for entry in entries if entry["value"] != table["default_value"]]
 
 
 def same_entries(one: list[dict[str, Any]], other: list[dict[str, Any]]) -> bool:
@@ -188,12 +180,17 @@ def same_entries(one: list[dict[str, Any]], other: list[dict[str, Any]]) -> bool
 
 
 def set_command(entries: list[dict[str, Any]]) -> str:
-    """``set/{count}/{mode};{from};{to};{needActivate};{value}/...``"""
+    """``set/{count}/{mode};{from};{to};{value};{needActivate}/...``
+
+    Sent to the room controller itself, as Loxone's own app does. Its
+    documentation has the last two the other way round: the Miniserver then
+    reads comfort (``0;1``) as eco and clears the schedule.
+    """
     return "/".join(
         [
             f"set/{len(entries)}",
             *(
-                f"{e['mode']};{e['from']};{e['to']};{int(bool(e['need_activate']))};{e['value']:.15g}"
+                f"{e['mode']};{e['from']};{e['to']};{e['value']:.15g};{int(bool(e['need_activate']))}"
                 for e in entries
             ),
         ]

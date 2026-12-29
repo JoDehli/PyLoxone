@@ -243,7 +243,7 @@ class RoomControllerActionsMixin:
             table = self._schedule_values.get(
                 self._schedule_states.get("entriesAndDefaultValue")
             )
-            if self._schedule is None or not self._schedule_uuid:
+            if self._schedule is None:
                 raise ServiceValidationError(f"{self.entity_id} has no schedule")
             known = {mode["id"] for mode in self._schedule["modes"]}
             known |= {entry["mode"] for entry in table["entries"]}
@@ -267,7 +267,7 @@ class RoomControllerActionsMixin:
                 control = str(event.data.get("control", ""))
                 code = event.data.get("Code", 200)
                 waiting = self._schedule_reported
-                if code != 200 and f"/{self._schedule_uuid}/set/" in control and waiting and not waiting.done():
+                if code != 200 and f"/{self.uuidAction}/set/" in control and waiting and not waiting.done():
                     waiting.set_exception(
                         HomeAssistantError(
                             f"The Miniserver refused the new schedule (code {code}). The Loxone "
@@ -278,7 +278,7 @@ class RoomControllerActionsMixin:
             stop_listening = self.hass.bus.async_listen(EVENT, _refused)
             try:
                 self.hass.bus.async_fire(
-                    SENDDOMAIN, dict(uuid=self._schedule_uuid, value=set_command(entries))
+                    SENDDOMAIN, dict(uuid=self.uuidAction, value=set_command(entries))
                 )
                 async with asyncio.timeout(SCHEDULE_TIMEOUT):
                     stored = await self._schedule_reported
@@ -295,9 +295,13 @@ class RoomControllerActionsMixin:
                 stop_listening()
                 self._schedule_reported = None
             if not same_entries(entries, stored["entries"]):
-                _LOGGER.warning(
+                _LOGGER.error(
                     "%s: the Miniserver stored another schedule than it was sent. "
-                    "Sent: %s. Stored: %s", self.entity_id, entries, stored["entries"],
+                    "Before: %s. Sent: %s. Stored: %s",
+                    self.entity_id, table["entries"], entries, stored["entries"],
+                )
+                raise HomeAssistantError(
+                    "The Miniserver stored another schedule than it was sent, see the log"
                 )
 
 
