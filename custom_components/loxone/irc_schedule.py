@@ -2,13 +2,18 @@
 
 Loxone keeps it in a subcontrol of the type ``IRCV2Daytimer``. Its entries
 arrive as a daytimer table, its operating modes ("Monday", "Holiday", ...) and
-the one that applies now as ordinary states. This module only reads them.
+the one that applies now as ordinary states. ``set/{count}/{entry}/{entry}/...``
+stores the entries. It is taken to replace all of them, so the ones that stay
+are sent again, exactly as they came.
 """
 
 from __future__ import annotations
 
+import math
 import re
 from typing import Any
+
+import voluptuous as vol
 
 DAYTIMER_TYPE = "IRCV2Daytimer"
 MINUTES_PER_DAY = 24 * 60
@@ -32,6 +37,14 @@ def daytimer_states(control: dict[str, Any]) -> dict[str, str]:
         if sub.get("type") == DAYTIMER_TYPE:
             return dict(sub.get("states") or {})
     return {}
+
+
+def daytimer_uuid(control: dict[str, Any]) -> str | None:
+    """The uuid the schedule's commands go to."""
+    for key, sub in (control.get("subControls") or {}).items():
+        if sub.get("type") == DAYTIMER_TYPE:
+            return sub.get("uuidAction") or key
+    return None
 
 
 def parse_mode_list(raw: Any) -> list[dict[str, Any]]:
@@ -85,3 +98,103 @@ def build_schedule(table: Any, mode_list: Any, active_mode: Any) -> dict[str, An
         "default": decode_value(table.get("default_value", 0)),
         "entries": sorted(entries, key=lambda e: (e["mode"], e["from"])),
     }
+
+
+def encode_value(entry: dict[str, Any]) -> int:
+    """The opposite of ``decode_value``."""
+    if entry["temperature_mode"] != "fixed":
+        return next(n for n, name in _TEMPERATURE_MODES.items() if name == entry["temperature_mode"])
+    tenths = math.floor(entry["temperature"] * 10 + 0.5) & 0xFFFF
+    return (
+        tenths << 8
+        | _CUSTOM
+        | (_HEATING if entry.get("heating") else 0)
+        | (_COOLING if entry.get("cooling") else 0)
+    )
+
+
+def _minutes(value: Any) -> int:
+    """A whole number of minutes since midnight, 1440 for the end of the day."""
+    return vol.All(vol.Coerce(int), vol.Range(min=0, max=MINUTES_PER_DAY))(value)
+
+
+def _day(day: dict[str, Any]) -> dict[str, Any]:
+    """Entries of one operating mode: each with a length, none over another."""
+    end = 0
+    for entry in sorted(day["entries"], key=lambda e: e["from"]):
+        if entry["from"] >= entry["to"]:
+            raise vol.Invalid("An entry must end after it starts")
+        if entry["from"] < end:
+            raise vol.Invalid("The entries of an operating mode must not overlap")
+        if (entry["temperature_mode"] == "fixed") != ("temperature" in entry):
+            raise vol.Invalid("A temperature belongs to the temperature mode 'fixed', and only there")
+        end = entry["to"]
+    return day
+
+
+ENTRY_SCHEMA = vol.Schema(
+    {
+        vol.Required("from"): _minutes,
+        vol.Required("to"): _minutes,
+        vol.Required("temperature_mode"): vol.In([*_TEMPERATURE_MODES.values(), "fixed"]),
+        vol.Optional("temperature"): vol.Coerce(float),
+        vol.Optional("heating"): bool,
+        vol.Optional("cooling"): bool,
+        vol.Optional("need_activate", default=False): bool,
+    }
+)
+
+
+def _different_days(days: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    if len({day["mode"] for day in days}) != len(days):
+        raise vol.Invalid("Each operating mode can be given once")
+    return days
+
+
+DAYS_SCHEMA = vol.All(
+    [vol.All(vol.Schema({vol.Required("mode"): vol.Coerce(int), vol.Required("entries"): [ENTRY_SCHEMA]}), _day)],
+    vol.Length(min=1),
+    _different_days,
+)
+
+
+def replace_days(table: dict[str, Any], days: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """All raw entries, with those of the operating modes in ``days`` replaced."""
+    replaced = {day["mode"] for day in days}
+    entries = [entry for entry in table["entries"] if entry["mode"] not in replaced]
+    for day in days:
+        entries.extend(
+            {
+                "mode": day["mode"],
+                "from": entry["from"],
+                "to": entry["to"],
+                "need_activate": entry["need_activate"],
+                "value": float(encode_value(entry)),
+            }
+            for entry in sorted(day["entries"], key=lambda e: e["from"])
+        )
+    return entries
+
+
+def same_entries(one: list[dict[str, Any]], other: list[dict[str, Any]]) -> bool:
+    """Whether two lists of raw entries say the same, in whatever order."""
+
+    def key(entries):
+        return sorted(
+            (e["mode"], e["from"], e["to"], bool(e["need_activate"]), e["value"]) for e in entries
+        )
+
+    return key(one) == key(other)
+
+
+def set_command(entries: list[dict[str, Any]]) -> str:
+    """``set/{count}/{mode};{from};{to};{needActivate};{value}/...``"""
+    return "/".join(
+        [
+            f"set/{len(entries)}",
+            *(
+                f"{e['mode']};{e['from']};{e['to']};{int(bool(e['need_activate']))};{e['value']:.15g}"
+                for e in entries
+            ),
+        ]
+    )

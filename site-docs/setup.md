@@ -75,7 +75,7 @@ The room controller must be in an automatic operating mode; in a manual mode or 
 
 ### Heating and cooling schedule
 
-The climate entity of an `IRoomControllerV2` has the schedule as the attribute `schedule`. It is read only and is not stored in the history. The attribute is missing if the Miniserver sends no schedule.
+The climate entity of an `IRoomControllerV2` has the schedule as the attribute `schedule`. It is not stored in the history. The attribute is missing if the Miniserver sends no schedule.
 
 ```yaml
 schedule:
@@ -90,6 +90,21 @@ schedule:
 ```
 
 `temperature_mode` is `eco`, `comfort`, `building_protection` or `fixed`. An entry with `need_activate: true` only applies once presence is detected.
+
+The action `loxone.set_schedule` changes it. It replaces all entries of the operating modes you give and leaves the others as they are. An empty list of entries clears an operating mode.
+
+```yaml
+action: loxone.set_schedule
+target:
+  entity_id: climate.kitchen
+data:
+  days:
+    - mode: 3
+      entries:
+        - {from: 360, to: 1320, temperature_mode: comfort}
+```
+
+Entries of one operating mode must not overlap. The action ends when the Miniserver reports the new schedule, and fails if it does not within 10 seconds. The Loxone user may need the right to change operating times.
 
 ## Mood scenes
 

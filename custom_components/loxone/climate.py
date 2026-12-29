@@ -40,7 +40,7 @@ from .helpers import get_or_create_device, temperature_unit_from_format
 from .irc_actions import (ACTIONS as IRC_ACTIONS, IRC_OVERRIDE_MANUAL_MODE_ID,
                           LOXONE_EPOCH, RoomControllerActionsMixin,
                           async_handle_action)
-from .irc_schedule import build_schedule, daytimer_states
+from .irc_schedule import build_schedule, daytimer_states, daytimer_uuid
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -480,6 +480,10 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
     _schedule: dict | None = None
     _schedule_states: dict[str, str] = {}
     _schedule_values: dict = {}
+    _schedule_uuid: str | None = None
+    # Set while a new schedule is being stored (irc_actions.py).
+    _schedule_lock = None
+    _schedule_reported = None
     _setpoint_mode = DEFAULT_IRC_SETPOINT_MODE
     _override_hours = DEFAULT_IRC_OVERRIDE_HOURS
 
@@ -501,6 +505,7 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
         self._states_reversed = { value: key for key, value in self._states.items() }
         self._state_attr_values = {}
         self._schedule_states = daytimer_states(kwargs)
+        self._schedule_uuid = daytimer_uuid(kwargs)
         self._schedule_values = {}
         self.operating_mode = OperatingMode.OFF
         self.active_state = ActiveState.from_raw(ActiveMode.OFF.value)
@@ -596,6 +601,10 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
         """A new schedule from the Miniserver."""
         if self._update_schedule(daytimers):
             self.async_write_ha_state()
+        table = daytimers.get(self._schedule_states.get("entriesAndDefaultValue"))
+        waiting = self._schedule_reported
+        if table is not None and waiting is not None and not waiting.done():
+            waiting.set_result(table)
 
     def get_mode_from_id(self, mode_id):
         for mode in self._modeList:

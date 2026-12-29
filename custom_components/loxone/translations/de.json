@@ -359,6 +359,16 @@
       "name": "Zurück zum Zeitplan",
       "description": "Beendet die laufende Übersteuerung einer Intelligenten Raumregelung V2 oder verlässt die manuelle Betriebsart."
     },
+    "set_schedule": {
+      "name": "Zeitplan setzen",
+      "description": "Ersetzt den Heiz- und Kühlzeitplan einer oder mehrerer Betriebsarten einer Intelligenten Raumregelung V2. Die übrigen Betriebsarten bleiben unverändert.",
+      "fields": {
+        "days": {
+          "name": "Betriebsarten",
+          "description": "Eine Liste von Betriebsarten, jeweils mit Nummer (3 ist Montag, 9 ist Sonntag) und allen Einträgen. from und to sind Minuten seit Mitternacht."
+        }
+      }
+    },
     "step_temperature": {
       "name": "Temperatur um einen Schritt ändern",
       "description": "Erhöht oder senkt die Solltemperatur einer Intelligenten Raumregelung V2 um einen Schritt, wie die Tasten − und + der Loxone-App.",

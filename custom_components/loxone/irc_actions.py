@@ -8,16 +8,22 @@ were checked against a Miniserver; see ``docs/``.
 
 from __future__ import annotations
 
+import asyncio
+import inspect
+import logging
 import math
 from datetime import datetime
 from typing import Any
 
 import voluptuous as vol
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.util import dt as dt_util
 
 from .const import SENDDOMAIN
+from .irc_schedule import DAYS_SCHEMA, replace_days, same_entries, set_command
+
+_LOGGER = logging.getLogger(__name__)
 
 LOXONE_EPOCH = datetime(2009, 1, 1)  # naive, UTC based
 # ``override/3/...``: the manual override timer ("fixed setpoint" of an automatic mode).
@@ -40,6 +46,8 @@ TEMPERATURE_SETTINGS = {
 # The Miniserver does not accept (and Loxone disables) a smaller eco offset.
 MIN_ECO_OFFSET = 0.5
 MAX_STEP = 5.0
+# How long the Miniserver may take to report a schedule it was sent.
+SCHEDULE_TIMEOUT = 10
 
 # Operating modes: 0-2 automatic (heat and cool / heat / cool), 3-5 the manual
 # counterparts, -1 off.
@@ -101,6 +109,7 @@ ACTIONS: dict[str, tuple[dict, str]] = {
         },
         "set_temperature_setting",
     ),
+    "set_schedule": ({vol.Required("days"): DAYS_SCHEMA}, "async_set_schedule"),
 }
 
 
@@ -220,6 +229,59 @@ class RoomControllerActionsMixin:
         self._send_command(f"{TEMPERATURE_SETTINGS[setting]}/{value:.6f}")
         self.schedule_update_ha_state()
 
+    async def async_set_schedule(self, days: list[dict[str, Any]]) -> None:
+        """Replace the schedule of the operating modes in ``days``.
+
+        Returns once the Miniserver reports the new schedule, so the next
+        change starts from it. One at a time: each command carries the
+        whole schedule.
+        """
+        if self._schedule_lock is None:
+            self._schedule_lock = asyncio.Lock()
+        async with self._schedule_lock:
+            table = self._schedule_values.get(
+                self._schedule_states.get("entriesAndDefaultValue")
+            )
+            if self._schedule is None or not self._schedule_uuid:
+                raise ServiceValidationError(f"{self.entity_id} has no schedule")
+            known = {mode["id"] for mode in self._schedule["modes"]}
+            known |= {entry["mode"] for entry in table["entries"]}
+            for day in days:
+                if day["mode"] not in known:
+                    raise ServiceValidationError(
+                        f"{self.entity_id} has no operating mode {day['mode']}"
+                    )
+                for entry in day["entries"]:
+                    if "temperature" in entry:
+                        self._check_temperature(entry["temperature"])
+            entries = replace_days(table, days)
+            if same_entries(entries, table["entries"]):
+                return
+            loop = asyncio.get_running_loop()
+            self._schedule_reported = loop.create_future()
+            try:
+                self.hass.bus.async_fire(
+                    SENDDOMAIN, dict(uuid=self._schedule_uuid, value=set_command(entries))
+                )
+                async with asyncio.timeout(SCHEDULE_TIMEOUT):
+                    stored = await self._schedule_reported
+                    # The old one once more, e.g. after a reconnect.
+                    while same_entries(stored["entries"], table["entries"]):
+                        self._schedule_reported = loop.create_future()
+                        stored = await self._schedule_reported
+            except TimeoutError as err:
+                raise HomeAssistantError(
+                    "The Miniserver did not confirm the new schedule. The Loxone "
+                    "user may lack the right to change operating times"
+                ) from err
+            finally:
+                self._schedule_reported = None
+            if not same_entries(entries, stored["entries"]):
+                _LOGGER.warning(
+                    "%s: the Miniserver stored another schedule than it was sent. "
+                    "Sent: %s. Stored: %s", self.entity_id, entries, stored["entries"],
+                )
+
 
 async def async_handle_action(entity: Any, call, method: str, fields: list[str]) -> None:
     """Entity service handler. Registered for the whole climate platform, so
@@ -228,4 +290,8 @@ async def async_handle_action(entity: Any, call, method: str, fields: list[str])
         raise ServiceValidationError(
             f"{entity.entity_id} is not a Loxone Intelligent Room Controller V2"
         )
-    getattr(entity, method)(**{name: call.data[name] for name in fields if name in call.data})
+    result = getattr(entity, method)(
+        **{name: call.data[name] for name in fields if name in call.data}
+    )
+    if inspect.isawaitable(result):
+        await result

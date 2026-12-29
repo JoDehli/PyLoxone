@@ -1,11 +1,17 @@
-"""The heating and cooling schedule of the room controller V2 (read only)."""
+"""The heating and cooling schedule of the room controller V2."""
 
 from __future__ import annotations
 
+import asyncio
+
 import pytest
+import voluptuous as vol
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 
 from custom_components.loxone.const import DOMAIN, EVENT
-from custom_components.loxone.irc_schedule import build_schedule, decode_value, parse_mode_list
+from custom_components.loxone import irc_actions
+from custom_components.loxone.irc_schedule import (DAYS_SCHEMA, build_schedule, decode_value,
+                                                   encode_value, parse_mode_list)
 
 ENTRIES = "37333735-0139-9336-ffff-d303133382d3000057"
 MODE = "37333735-013a-9336-ffff-d303133382d3000058"
@@ -126,3 +132,118 @@ async def test_weather_tables_are_ignored(hass, mock_connection, mock_entry, set
     await _push(hass, mock_entry, "weather-uuid", {"last_update": 1, "entries": []})
     assert on_bus == []
     assert hass.data[DOMAIN][mock_entry.entry_id].daytimers == {}
+
+
+# --- changing it -------------------------------------------------------------
+
+DAYTIMER = "7375623a-0138-9647-ffff-f6f6d20436f6000056"
+MORNING = {"from": 300, "to": 420, "temperature_mode": "comfort"}
+
+
+@pytest.mark.parametrize("value", [0, 1, 2, 57648, (0xFFCE << 8) | 0x70])
+def test_encoding_is_the_opposite_of_decoding(value):
+    assert encode_value(decode_value(float(value))) == value
+
+
+@pytest.mark.parametrize(
+    "entries",
+    [
+        [{**MORNING, "to": 300}],
+        [{**MORNING, "to": 1441}],
+        [{**MORNING, "from": -1}],
+        [MORNING, {**MORNING, "from": 400, "to": 500}],
+        [{**MORNING, "temperature": 21}],
+        [{**MORNING, "temperature_mode": "fixed"}],
+        [{**MORNING, "temperature_mode": "party"}],
+    ],
+)
+def test_refused_entries(entries):
+    with pytest.raises(vol.Invalid):
+        DAYS_SCHEMA([{"mode": 3, "entries": entries}])
+
+
+def test_an_operating_mode_can_be_given_once():
+    with pytest.raises(vol.Invalid):
+        DAYS_SCHEMA([{"mode": 3, "entries": []}, {"mode": 3, "entries": []}])
+
+
+@pytest.fixture
+async def room(hass, mock_connection, mock_entry, setup_loxone_entry):
+    await setup_loxone_entry(mock_entry)
+    await _push(hass, mock_entry, ENTRIES, TABLE)
+    await _push(hass, mock_entry, MODE_LIST, NAMES)
+    return mock_entry
+
+
+def _set(hass, *days):
+    return hass.async_create_task(
+        hass.services.async_call(
+            DOMAIN,
+            "set_schedule",
+            {"entity_id": "climate.bedroom_bedroom_controller", "days": list(days)},
+            blocking=True,
+        )
+    )
+
+
+async def _sent(mock_connection):
+    for _ in range(20):
+        await asyncio.sleep(0)
+    return [(c["uuid"], c["value"]) for c in mock_connection.sent]
+
+
+async def test_set_schedule_sends_the_others_as_they_were(hass, mock_connection, room):
+    task = _set(hass, {"mode": 3, "entries": [MORNING]})
+    assert await _sent(mock_connection) == [(DAYTIMER, "set/2/4;0;1440;0;57648/3;300;420;0;1")]
+    # Not done before the Miniserver has it, nor by the old one sent again.
+    await hass.data[DOMAIN][room.entry_id].api._fake_callback({ENTRIES: TABLE})
+    await _sent(mock_connection)
+    assert not task.done()
+    new = {"default_value": 0.0, "entries": [entry(3, 300, 420, 1.0), entry(4, 0, 1440, 57648.0)]}
+    await hass.data[DOMAIN][room.entry_id].api._fake_callback({ENTRIES: new})
+    await task
+    assert _climate(hass).attributes["schedule"]["entries"][0]["from"] == 300
+
+
+async def test_set_schedule_of_several_days(hass, mock_connection, room):
+    fixed = {"from": 0, "to": 1440, "temperature_mode": "fixed", "temperature": 22.5, "heating": True, "need_activate": True}
+    task = _set(hass, {"mode": 0, "entries": [fixed]}, {"mode": 3, "entries": []}, {"mode": 4, "entries": []})
+    assert await _sent(mock_connection) == [(DAYTIMER, "set/1/0;0;1440;1;57648")]
+    await hass.data[DOMAIN][room.entry_id].api._fake_callback(
+        {ENTRIES: {"default_value": 0.0, "entries": [{**entry(0, 0, 1440, 57648.0), "need_activate": True}]}}
+    )
+    await task
+
+
+async def test_nothing_is_sent_for_the_same_schedule(hass, mock_connection, room):
+    await _set(
+        hass,
+        {"mode": 3, "entries": [
+            {"from": 960, "to": 1320, "temperature_mode": "comfort"},
+            {"from": 360, "to": 480, "temperature_mode": "comfort"},
+        ]},
+    )
+    assert await _sent(mock_connection) == []
+
+
+async def test_a_schedule_that_is_not_taken_fails(hass, mock_connection, room, monkeypatch):
+    monkeypatch.setattr(irc_actions, "SCHEDULE_TIMEOUT", 0.01)
+    with pytest.raises(HomeAssistantError, match="did not confirm"):
+        await _set(hass, {"mode": 3, "entries": [MORNING]})
+    assert len(_climate(hass).attributes["schedule"]["entries"]) == 3
+
+
+async def test_unknown_mode_and_temperature_are_refused(hass, mock_connection, room):
+    with pytest.raises(ServiceValidationError, match="no operating mode 12"):
+        await _set(hass, {"mode": 12, "entries": [MORNING]})
+    with pytest.raises(ServiceValidationError, match="outside"):
+        await _set(hass, {"mode": 3, "entries": [
+            {"from": 0, "to": 60, "temperature_mode": "fixed", "temperature": 90, "heating": True},
+        ]})
+    assert await _sent(mock_connection) == []
+
+
+async def test_no_schedule_to_change(hass, mock_connection, mock_entry, setup_loxone_entry):
+    await setup_loxone_entry(mock_entry)
+    with pytest.raises(ServiceValidationError, match="has no schedule"):
+        await _set(hass, {"mode": 3, "entries": [MORNING]})

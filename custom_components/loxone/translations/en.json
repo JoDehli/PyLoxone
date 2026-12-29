@@ -369,6 +369,16 @@
       "name": "Return to schedule",
       "description": "Ends the running override of an Intelligent Room Controller V2, or leaves the manual operating mode."
     },
+    "set_schedule": {
+      "name": "Set schedule",
+      "description": "Replaces the heating and cooling schedule of one or more operating modes of an Intelligent Room Controller V2. The other operating modes stay as they are.",
+      "fields": {
+        "days": {
+          "name": "Operating modes",
+          "description": "A list of operating modes, each with its number (3 is Monday, 9 is Sunday) and all its entries. From and to are minutes since midnight."
+        }
+      }
+    },
     "step_temperature": {
       "name": "Change temperature by a step",
       "description": "Raises or lowers the target temperature of an Intelligent Room Controller V2 by a step, like the − and + buttons of the Loxone app.",
