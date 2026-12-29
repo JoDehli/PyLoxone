@@ -16,11 +16,12 @@ from datetime import datetime
 from typing import Any
 
 import voluptuous as vol
+from homeassistant.core import Event, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.util import dt as dt_util
 
-from .const import SENDDOMAIN
+from .const import EVENT, SENDDOMAIN
 from .irc_schedule import DAYS_SCHEMA, replace_days, same_entries, set_command
 
 _LOGGER = logging.getLogger(__name__)
@@ -259,6 +260,22 @@ class RoomControllerActionsMixin:
                 return
             loop = asyncio.get_running_loop()
             self._schedule_reported = loop.create_future()
+
+            @callback
+            def _refused(event: Event) -> None:
+                """The reply to the command, which has a code."""
+                control = str(event.data.get("control", ""))
+                code = event.data.get("Code", 200)
+                waiting = self._schedule_reported
+                if code != 200 and f"/{self._schedule_uuid}/set/" in control and waiting and not waiting.done():
+                    waiting.set_exception(
+                        HomeAssistantError(
+                            f"The Miniserver refused the new schedule (code {code}). The Loxone "
+                            "user may lack the right to change operating times"
+                        )
+                    )
+
+            stop_listening = self.hass.bus.async_listen(EVENT, _refused)
             try:
                 self.hass.bus.async_fire(
                     SENDDOMAIN, dict(uuid=self._schedule_uuid, value=set_command(entries))
@@ -275,6 +292,7 @@ class RoomControllerActionsMixin:
                     "user may lack the right to change operating times"
                 ) from err
             finally:
+                stop_listening()
                 self._schedule_reported = None
             if not same_entries(entries, stored["entries"]):
                 _LOGGER.warning(

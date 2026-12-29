@@ -247,3 +247,16 @@ async def test_no_schedule_to_change(hass, mock_connection, mock_entry, setup_lo
     await setup_loxone_entry(mock_entry)
     with pytest.raises(ServiceValidationError, match="has no schedule"):
         await _set(hass, {"mode": 3, "entries": [MORNING]})
+
+
+async def test_a_refused_schedule_fails_at_once(hass, mock_connection, room):
+    task = _set(hass, {"mode": 3, "entries": [MORNING]})
+    await _sent(mock_connection)
+    callback = hass.data[DOMAIN][room.entry_id].api._fake_callback
+    # The reply to another command is not about the schedule.
+    await callback({"control": "dev/sps/io/other/set/1", "value": "", "Code": 404})
+    await _sent(mock_connection)
+    assert not task.done()
+    await callback({"control": f"dev/sps/io/{DAYTIMER}/set/2/x", "value": "", "Code": 404})
+    with pytest.raises(HomeAssistantError, match="code 404"):
+        await task

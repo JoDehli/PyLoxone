@@ -104,7 +104,7 @@ data:
         - {from: 360, to: 1320, temperature_mode: comfort}
 ```
 
-Entries of one operating mode must not overlap. The action ends when the Miniserver reports the new schedule, and fails if it does not within 10 seconds. The Loxone user may need the right to change operating times.
+Entries of one operating mode must not overlap. The action ends when the Miniserver reports the new schedule, and fails if the Miniserver refuses it or does not answer within 10 seconds. The Loxone user may need the right to change operating times.
 
 ## Mood scenes
 
