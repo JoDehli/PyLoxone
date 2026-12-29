@@ -73,6 +73,24 @@ data:
 
 The room controller must be in an automatic operating mode; in a manual mode or when it is off there is no schedule to return to, and the call fails. The duration must be between one minute and 24 hours.
 
+### Heating and cooling schedule
+
+The climate entity of an `IRoomControllerV2` has the schedule as the attribute `schedule`. It is read only and is not stored in the history. The attribute is missing if the Miniserver sends no schedule.
+
+```yaml
+schedule:
+  active_mode: 3        # operating mode that applies now
+  modes:                # operating modes, highest priority first
+    - {id: 0, name: Holiday}
+    - {id: 3, name: Monday}
+  default: {temperature_mode: eco}   # outside the entries
+  entries:              # from and to are minutes since midnight
+    - {mode: 3, from: 360, to: 1320, temperature_mode: comfort}
+    - {mode: 0, from: 480, to: 1380, temperature_mode: fixed, temperature: 22.5, heating: true, cooling: false}
+```
+
+`temperature_mode` is `eco`, `comfort`, `building_protection` or `fixed`.
+
 ## Mood scenes
 
 With the integration option **"Generate scenes"** turned on, the integration creates a scene for every mood of every `LightControllerV2`, named `<controller>-<mood>` (for example `Kitchen-Evening`). Activating the scene switches the controller to that mood. The scenes are created after a short delay, set by **"Delay for the scene generation if enabled"**, so that the light entities exist first.
