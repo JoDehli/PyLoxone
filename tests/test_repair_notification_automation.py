@@ -10,7 +10,7 @@ from __future__ import annotations
 from homeassistant.components import automation
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.setup import async_setup_component
-from pytest_homeassistant_custom_component.common import async_mock_service
+from pytest_homeassistant.common import async_mock_service
 
 AUTOMATION_ENTITY_ID = "automation.notify_on_new_loxone_repair_issue"
 
@@ -124,7 +124,7 @@ async def test_manual_run_without_event_does_not_error(hass):
 
     await hass.services.async_call(
         automation.DOMAIN,
-        automation.SERVICE_TRIGGER,
+        "trigger",
         {"entity_id": AUTOMATION_ENTITY_ID, "skip_condition": True},
         blocking=True,
     )

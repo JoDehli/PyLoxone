@@ -16,6 +16,7 @@ import os
 from datetime import datetime
 from pathlib import Path
 
+from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
@@ -34,10 +35,12 @@ def _state_value(state) -> str | None:
     return "<timestamp>"
 
 
-def _device_fields(device, via) -> dict:
+def _device_fields(device, via, areas) -> dict:
     """Device fields the integration sets. ``via_device`` is shown by its identifiers."""
     if device is None:
         return {}
+    # Home Assistant turns ``suggested_area`` into an area and no longer keeps it.
+    area = areas.async_get_area(device.area_id) if device.area_id else None
     return {
         "name": device.name,
         "manufacturer": device.manufacturer,
@@ -46,7 +49,7 @@ def _device_fields(device, via) -> dict:
         "hw_version": device.hw_version,
         "sw_version": device.sw_version,
         "entry_type": str(device.entry_type),
-        "suggested_area": getattr(device, "_suggested_area", None),
+        "suggested_area": area.name if area else None,
         "via_device": sorted(sorted(map(str, i)) for i in via.identifiers) if via else None,
     }
 
@@ -54,6 +57,7 @@ def _device_fields(device, via) -> dict:
 def _collect(hass) -> list[dict]:
     registry = er.async_get(hass)
     devices = dr.async_get(hass)
+    areas = ar.async_get(hass)
     records = []
     for entry in registry.entities.values():
         if entry.platform != "loxone":
@@ -85,7 +89,7 @@ def _collect(hass) -> list[dict]:
                     "unit_of_measurement": entry.unit_of_measurement,
                 },
                 "device_identifiers": sorted(sorted(map(str, i)) for i in device.identifiers) if device else [],
-                "device": _device_fields(device, via),
+                "device": _device_fields(device, via, areas),
                 "attributes": attributes,
             }
         )
