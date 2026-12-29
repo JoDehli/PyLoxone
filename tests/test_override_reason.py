@@ -25,6 +25,9 @@ def _reason(code: int) -> str:
         (14, "Low request"),  # was "Fixed"
         (15, "Pause timer"),  # was clamped to 14
         (20, "Different mode than central"),  # was clamped to 14
+        (24, "Heating blocked by outdoor temperature limit"),
+        (25, "Cooling blocked by outdoor temperature limit"),  # was "Unknown (25)"
+        (28, "AC silent mode"),
     ],
 )
 def test_override_reason_labels(code, expected):
@@ -32,4 +35,4 @@ def test_override_reason_labels(code, expected):
 
 
 def test_unknown_override_reason_is_kept_as_is():
-    assert _reason(21) == "Unknown (21)"
+    assert _reason(99) == "Unknown (99)"
