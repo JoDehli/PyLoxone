@@ -2,16 +2,12 @@
 
 from __future__ import annotations
 
-import json
 import logging
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, patch
-
-import pytest
+from unittest.mock import patch
 
 from custom_components.loxone import async_remove_entry
-from custom_components.loxone.coordinator import _CachedLoxoneConnection
 from custom_components.loxone.structure_cache import (
     FileStructureCache,
     async_remove_structure_cache,
@@ -19,17 +15,10 @@ from custom_components.loxone.structure_cache import (
 )
 from pyloxone_api.connection import LoxoneConnection
 
-
 SAMPLE_STRUCTURE = {
     "lastModified": "2026-12-01 12:00:00",
     "msInfo": {"msName": "TestMS"},
     "controls": {},
-}
-
-NEWER_STRUCTURE = {
-    "lastModified": "2026-12-02 08:30:00",
-    "msInfo": {"msName": "TestMS"},
-    "controls": {"c1": {"name": "New"}},
 }
 
 
@@ -42,18 +31,6 @@ def _fake_hass(tmp_path: Path):
         async_add_executor_job=_run_job,
         data={},
     )
-
-
-def _make_connection(cache: FileStructureCache) -> _CachedLoxoneConnection:
-    conn = _CachedLoxoneConnection(
-        host="miniserver.test",
-        port=8080,
-        username="admin",
-        password="secret",
-        structure_cache=cache,
-    )
-    conn.miniserver_version = [17, 3, 11, 23]
-    return conn
 
 
 # --- FileStructureCache --------------------------------------------------------
@@ -108,140 +85,25 @@ def test_cache_remove_is_idempotent(tmp_path):
     cache.remove()  # no error when already missing
 
 
-# --- _CachedLoxoneConnection ---------------------------------------------------
+# --- connection ----------------------------------------------------------------
 
 
-async def test_cache_hit_skips_download(tmp_path):
-    cache = FileStructureCache(tmp_path / ".storage" / "loxone.structure.e1")
-    cache.save(SAMPLE_STRUCTURE)
-    conn = _make_connection(cache)
+async def test_connection_gets_the_cache_of_its_entry(
+    hass, mock_connection, mock_entry, setup_loxone_entry, monkeypatch
+):
+    captured = {}
+    original = LoxoneConnection.__init__
 
-    with (
-        patch.object(
-            conn, "_fetch_structure_version", new=AsyncMock(return_value="2026-12-01 12:00:00")
-        ),
-        patch.object(
-            LoxoneConnection, "_download_structure_file", new=AsyncMock()
-        ) as super_download,
-    ):
-        await conn._download_structure_file()  # noqa: SLF001
+    def _init(self, *args, **kwargs):
+        captured.update(kwargs)
+        original(self, *args, **kwargs)
 
-    super_download.assert_not_awaited()
-    assert conn.structure_file["lastModified"] == "2026-12-01 12:00:00"
-    assert conn.structure_file["softwareVersion"] == [17, 3, 11, 23]
+    monkeypatch.setattr(LoxoneConnection, "__init__", _init)
+    await setup_loxone_entry(mock_entry)
 
-
-async def test_cache_miss_downloads_and_saves(tmp_path):
-    cache = FileStructureCache(tmp_path / ".storage" / "loxone.structure.e1")
-    conn = _make_connection(cache)
-
-    async def _fake_download(self):
-        self.structure_file = dict(SAMPLE_STRUCTURE)
-
-    with (
-        patch.object(conn, "_fetch_structure_version", new=AsyncMock()) as fetch_ver,
-        patch.object(
-            LoxoneConnection, "_download_structure_file", new=_fake_download
-        ),
-    ):
-        await conn._download_structure_file()  # noqa: SLF001
-
-    fetch_ver.assert_not_awaited()
-    assert conn.structure_file == SAMPLE_STRUCTURE
-    assert cache.load() == SAMPLE_STRUCTURE
-
-
-async def test_cache_stale_downloads_and_overwrites(tmp_path):
-    cache = FileStructureCache(tmp_path / ".storage" / "loxone.structure.e1")
-    cache.save(SAMPLE_STRUCTURE)
-    conn = _make_connection(cache)
-
-    async def _fake_download(self):
-        self.structure_file = dict(NEWER_STRUCTURE)
-
-    with (
-        patch.object(
-            conn, "_fetch_structure_version", new=AsyncMock(return_value="2026-12-02 08:30:00")
-        ),
-        patch.object(
-            LoxoneConnection, "_download_structure_file", new=_fake_download
-        ),
-    ):
-        await conn._download_structure_file()  # noqa: SLF001
-
-    assert conn.structure_file == NEWER_STRUCTURE
-    assert cache.load() == NEWER_STRUCTURE
-
-
-async def test_cache_corrupt_falls_back_to_download(tmp_path):
-    path = tmp_path / ".storage" / "loxone.structure.e1"
-    path.parent.mkdir(parents=True)
-    path.write_text("{{broken", encoding="utf-8")
-    cache = FileStructureCache(path)
-    conn = _make_connection(cache)
-
-    async def _fake_download(self):
-        self.structure_file = dict(SAMPLE_STRUCTURE)
-
-    with (
-        patch.object(conn, "_fetch_structure_version", new=AsyncMock()) as fetch_ver,
-        patch.object(
-            LoxoneConnection, "_download_structure_file", new=_fake_download
-        ),
-    ):
-        await conn._download_structure_file()  # noqa: SLF001
-
-    fetch_ver.assert_not_awaited()
-    assert cache.load() == SAMPLE_STRUCTURE
-
-
-async def test_version_check_failure_falls_back_to_download(tmp_path):
-    cache = FileStructureCache(tmp_path / ".storage" / "loxone.structure.e1")
-    cache.save(SAMPLE_STRUCTURE)
-    conn = _make_connection(cache)
-
-    async def _fake_download(self):
-        self.structure_file = dict(NEWER_STRUCTURE)
-
-    with (
-        patch.object(
-            conn, "_fetch_structure_version", new=AsyncMock(return_value=None)
-        ),
-        patch.object(
-            LoxoneConnection, "_download_structure_file", new=_fake_download
-        ),
-    ):
-        await conn._download_structure_file()  # noqa: SLF001
-
-    assert conn.structure_file == NEWER_STRUCTURE
-    assert cache.load() == NEWER_STRUCTURE
-
-
-async def test_fetch_structure_version_parses_ll_reply(tmp_path):
-    cache = FileStructureCache(tmp_path / ".storage" / "loxone.structure.e1")
-    conn = _make_connection(cache)
-
-    async def _send_reply(cmd, encrypted=False):
-        assert cmd == "jdev/sps/LoxAPPversion3"
-        assert encrypted is False
-        waiter, _name, pattern = conn._bare_waiter  # noqa: SLF001
-        reply = json.dumps(
-            {
-                "LL": {
-                    "control": "jdev/sps/LoxAPPversion3",
-                    "value": "2026-12-01 12:00:00",
-                    "Code": "200",
-                }
-            }
-        )
-        assert pattern.match(reply)
-        waiter.set_result(reply)
-
-    with patch.object(conn, "_send_text_command", new=_send_reply):
-        version = await conn._fetch_structure_version()  # noqa: SLF001
-
-    assert version == "2026-12-01 12:00:00"
-    assert conn._bare_waiter is None  # noqa: SLF001
+    cache = captured["structure_cache"]
+    assert isinstance(cache, FileStructureCache)
+    assert cache.path == structure_cache_path(hass, mock_entry.entry_id)
 
 
 # --- entry removal -------------------------------------------------------------

@@ -1,7 +1,5 @@
 import asyncio
-import json
 import logging
-import re
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (CONF_HOST, CONF_PASSWORD, CONF_PORT,
@@ -17,13 +15,6 @@ from .structure_cache import FileStructureCache, structure_cache_path
 from pyloxone_api.connection import LoxoneConnection, LoxoneException
 
 _LOGGER = logging.getLogger(__name__)
-
-CMD_GET_STRUCTURE_VERSION = "jdev/sps/LoxAPPversion3"
-STRUCTURE_VERSION_TIMEOUT = 10
-_STRUCTURE_VERSION_RE = re.compile(
-    r'\s*\{\s*"LL"\s*:\s*\{[^}]*"control"\s*:\s*"j?dev/sps/LoxAPPversion3"',
-    re.DOTALL,
-)
 
 # Sent as client info with the token request; shown in the Miniserver's
 # list of tokens.
@@ -168,95 +159,6 @@ def _collect_control_uuids(structure_file: dict) -> frozenset[str]:
     return frozenset(uuids)
 
 
-class _CachedLoxoneConnection(LoxoneConnection):
-    """``LoxoneConnection`` with an HA-side ``LoxAPP3.json`` cache.
-
-    Before downloading the full structure file over the websocket, compares
-    the cached ``lastModified`` timestamp with ``jdev/sps/LoxAPPversion3``.
-    Falls back to a normal download when the cache is missing, unreadable,
-    stale, or when the version check fails.
-    """
-
-    def __init__(
-        self,
-        *args,
-        structure_cache: FileStructureCache | None = None,
-        **kwargs,
-    ) -> None:
-        self._structure_cache = structure_cache
-        super().__init__(*args, **kwargs)
-
-    async def _run_in_executor(self, func, *args):
-        if self.executor is not None:
-            return await self.executor(func, *args)
-        return func(*args)
-
-    async def _fetch_structure_version(self) -> str | None:
-        """Query ``jdev/sps/LoxAPPversion3`` over the open websocket."""
-        async with self._bare_lock:
-            waiter = asyncio.get_running_loop().create_future()
-            self._bare_waiter = (waiter, "LoxAPPversion3", _STRUCTURE_VERSION_RE)
-            try:
-                await self._send_text_command(
-                    CMD_GET_STRUCTURE_VERSION, encrypted=False
-                )
-                raw = await asyncio.wait_for(
-                    waiter, timeout=STRUCTURE_VERSION_TIMEOUT
-                )
-            except Exception as err:  # noqa: BLE001 - fall back to download
-                _LOGGER.debug(
-                    "Could not check LoxAPPversion3, falling back to full download: %s",
-                    err,
-                )
-                return None
-            finally:
-                self._bare_waiter = None
-
-        try:
-            payload = json.loads(raw)
-        except (TypeError, json.JSONDecodeError) as err:
-            _LOGGER.debug("Invalid LoxAPPversion3 response: %s", err)
-            return None
-
-        ll = payload.get("LL") if isinstance(payload, dict) else None
-        if not isinstance(ll, dict):
-            return None
-        code = str(ll.get("Code", ll.get("code", "")))
-        if code and code != "200":
-            return None
-        value = ll.get("value")
-        return value if isinstance(value, str) and value else None
-
-    async def _download_structure_file(self) -> None:
-        """Use the cached structure file if still current, else download it."""
-        if self._structure_cache is not None:
-            cached = await self._run_in_executor(self._structure_cache.load)
-            cached_version = (
-                cached.get("lastModified") if isinstance(cached, dict) else None
-            )
-            if isinstance(cached_version, str) and cached_version:
-                remote_version = await self._fetch_structure_version()
-                if remote_version == cached_version:
-                    cached["softwareVersion"] = self.miniserver_version
-                    self.structure_file = cached
-                    _LOGGER.debug(
-                        "Using cached LoxAPP3.json (lastModified=%s)",
-                        cached_version,
-                    )
-                    return
-
-        await super()._download_structure_file()
-
-        if (
-            self._structure_cache is not None
-            and isinstance(self.structure_file, dict)
-            and self.structure_file.get("lastModified")
-        ):
-            await self._run_in_executor(
-                self._structure_cache.save, self.structure_file
-            )
-
-
 class LoxoneCoordinator(DataUpdateCoordinator):
     """Class to manage fetching data from the Loxone Miniserver."""
 
@@ -311,10 +213,7 @@ class LoxoneCoordinator(DataUpdateCoordinator):
             await self.api.close()
             self.api.connection = None
 
-        structure_cache = FileStructureCache(
-            structure_cache_path(self.hass, self.config_entry.entry_id)
-        )
-        self.api = _CachedLoxoneConnection(
+        self.api = LoxoneConnection(
             host=self._host,
             port=self._port,
             username=self._username,
@@ -328,9 +227,13 @@ class LoxoneCoordinator(DataUpdateCoordinator):
             # connection) and saves every new token through the store.
             token_store=_ConfigEntryTokenStore(self.hass, self.config_entry),
             client_info=CLIENT_INFO,
-            structure_cache=structure_cache,
             # Schedules arrive as daytimer tables, see ``update_daytimers``.
             forward_daytimer_weather=True,
+            # Keeps the structure file across restarts; the library asks the
+            # Miniserver whether it is still current.
+            structure_cache=FileStructureCache(
+                structure_cache_path(self.hass, self.config_entry.entry_id)
+            ),
         )
         try:
             session = async_get_clientsession(self.hass)

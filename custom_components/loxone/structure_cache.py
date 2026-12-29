@@ -1,8 +1,9 @@
 """Persistent cache for the Miniserver's ``LoxAPP3.json`` structure file.
 
-Stores the last downloaded structure file per config entry in Home Assistant's
-``.storage`` directory so reconnects and restarts can skip downloading the
-multi-megabyte file when ``jdev/sps/LoxAPPversion3`` matches ``lastModified``.
+Passed to pyloxone-api as ``structure_cache``. It stores the last structure
+file per config entry in Home Assistant's ``.storage`` directory, so a restart
+or reload does not download an unchanged file again. The library calls
+``load`` and ``save`` in the executor and decides whether the file is current.
 """
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ def structure_cache_path(hass: HomeAssistant, entry_id: str) -> Path:
 
 
 class FileStructureCache:
-    """File-backed cache for a single Miniserver structure file."""
+    """``pyloxone_api.StructureCache`` for a single Miniserver, backed by a file."""
 
     def __init__(self, path: Path) -> None:
         self._path = Path(path)
