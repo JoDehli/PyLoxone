@@ -24,18 +24,20 @@ STATES = (
 
 
 @pytest.fixture
-def controller(hass, loxapp3, mock_connection, mock_entry, setup_loxone_entry):
+def controller(hass, loxapp3, monkeypatch, mock_connection, mock_entry, setup_loxone_entry):
     """Set the entry up with one real-shaped controller; returns a small driver."""
 
     async def _setup(ctype=HVAC, type_="ClimateControllerUS", states=STATES, **details):
         control = next(c for c in loxapp3["controls"].values() if c["type"] == type_)
-        control["states"] = {state: f"hvac-{state}" for state in states}
-        control["details"] = {
+        # The structure is shared by all tests, so every change is undone.
+        monkeypatch.setitem(control, "states", {state: f"hvac-{state}" for state in states})
+        details = {
             "type": 0, "ctype": ctype, "capabilities": 51,
             "connectedInputs": 0, "connectedParameters": 0, "connectedOutputs": 0, **details,
         }
         if ctype is None:
-            del control["details"]["ctype"]
+            del details["ctype"]
+        monkeypatch.setitem(control, "details", details)
         await setup_loxone_entry(mock_entry)
         entity_id = er.async_get(hass).async_get_entity_id("sensor", "loxone", control["uuidAction"])
 
