@@ -187,7 +187,7 @@ def test_translations_cover_the_issues():
 
 
 async def test_remote_connect_host_is_passed_through(hass, mock_connection, setup_loxone_entry, created):
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         domain=DOMAIN,

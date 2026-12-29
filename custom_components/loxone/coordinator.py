@@ -301,6 +301,9 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         # Cleared when the connection goes down.
         self.intercom_state_values: dict[str, object] = {}
         self._intercom_state_uuids: frozenset[str] = frozenset()
+        # Last daytimer table (schedule) per state uuid. Entities added
+        # after it arrived read it from here.
+        self.daytimers: dict[str, dict] = {}
 
     async def async_config_entry_first_refresh(self) -> None:
         _LOGGER.debug("async_config_entry_first_refresh")
@@ -326,6 +329,8 @@ class LoxoneCoordinator(DataUpdateCoordinator):
             token_store=_ConfigEntryTokenStore(self.hass, self.config_entry),
             client_info=CLIENT_INFO,
             structure_cache=structure_cache,
+            # Schedules arrive as daytimer tables, see ``update_daytimers``.
+            forward_daytimer_weather=True,
         )
         try:
             session = async_get_clientsession(self.hass)
@@ -390,6 +395,16 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         }
         self.intercom_state_values.update(states)
         return states
+
+    def update_daytimers(self, message: dict) -> dict[str, dict]:
+        """Cache and return the daytimer tables contained in ``message``."""
+        daytimers = {
+            uuid: table
+            for uuid, table in message.items()
+            if isinstance(table, dict) and "default_value" in table
+        }
+        self.daytimers.update(daytimers)
+        return daytimers
 
     def owns_uuid(self, uuid: str) -> bool:
         """Return True if ``uuid`` is a control or subcontrol of this Miniserver.

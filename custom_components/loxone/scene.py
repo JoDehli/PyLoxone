@@ -15,6 +15,7 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from .const import (CONF_SCENE_GEN, CONF_SCENE_GEN_DELAY, DEFAULT_DELAY_SCENE,
                     DOMAIN, SENDDOMAIN)
+from .lights.lightcontroller import LoxoneLightControllerV2
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -63,7 +64,7 @@ async def async_setup_entry(
                 continue
 
             entity = hass.data["light"].get_entity(entity_id)
-            if not entity or entity.device_class != "LightControllerV2":
+            if not isinstance(entity, LoxoneLightControllerV2):
                 continue
 
             # With several Miniservers every entry runs this generation:

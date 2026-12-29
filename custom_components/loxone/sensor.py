@@ -44,6 +44,9 @@ NEW_SENSOR = "sensors"
 
 _LOGGER = logging.getLogger(__name__)
 
+# Translation key of the repair issues created from message center entries.
+MESSAGE_CENTER_ISSUE_KEY = "loxone_device_status"
+
 DEFAULT_NAME = "Loxone Sensor"
 
 PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend(
@@ -57,6 +60,8 @@ PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend(
 )
 
 # IRoomControllerV2 overrideReason (structure file spec: overrideEntries.reason).
+# 21-28 are not in the spec yet; they follow the OverrideReason enum of the
+# Loxone web interface.
 OVERRIDE_REASONS = {
     0: "None",
     1: "Presence",
@@ -79,6 +84,14 @@ OVERRIDE_REASONS = {
     18: "Locked",
     19: "Device offline",
     20: "Different mode than central",
+    21: "Air device inactive",
+    22: "Mode differs from AC central",
+    23: "Mode differs from AC unit",
+    24: "Heating blocked by outdoor temperature limit",
+    25: "Cooling blocked by outdoor temperature limit",
+    26: "Heating mode disabled",
+    27: "Cooling mode disabled",
+    28: "AC silent mode",
 }
 
 class LoxoneEntityDescription(SensorEntityDescription, frozen_or_thawed=True):
@@ -540,6 +553,9 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
         )
         if desc:
             self.entity_description = desc
+            if desc.device_class == SensorDeviceClass.ILLUMINANCE:
+                # Loxone also writes "Lx" or "lux"; Home Assistant only takes "lx".
+                self._attr_native_unit_of_measurement = LIGHT_LUX
         else:
             self._attr_state_class = SensorStateClass.MEASUREMENT
 
@@ -873,7 +889,15 @@ class LoxoneMessageCenterSensor(LoxoneEntity, SensorEntity):
         self._attr_native_value = max_severity
         self.schedule_update_ha_state()
 
-        cleared = set(id for domain, id in ir.async_get(self.hass).issues if domain == "loxone" and id not in issue_ids)
+        # Only issues of the message center: the integration's own repair issues
+        # (see issues.py) are not in the entry list and must stay.
+        cleared = {
+            id
+            for (domain, id), issue in ir.async_get(self.hass).issues.items()
+            if domain == DOMAIN
+            and issue.translation_key == MESSAGE_CENTER_ISSUE_KEY
+            and id not in issue_ids
+        }
         for id in cleared:
             _LOGGER.warning(f"issue registry has id {id} which is no longer an issue and was never deleted removing")
             ir.async_delete_issue(
@@ -941,7 +965,7 @@ class LoxoneMessageCenterSensor(LoxoneEntity, SensorEntity):
             is_fixable=False,
             is_persistent=True,
             severity=issue_severity,
-            translation_key="loxone_device_status",
+            translation_key=MESSAGE_CENTER_ISSUE_KEY,
             translation_placeholders=translation_placeholders,
             learn_more_url=help_link,
             data=data,

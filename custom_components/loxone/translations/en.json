@@ -313,6 +313,10 @@
       "name": "Window slightly open",
       "description": "Move a Loxone Window to its partially open (ventilation) position."
     },
+    "gate_partially_open": {
+      "name": "Gate partially open",
+      "description": "Move a Loxone Gate to its partially open position. Needs Miniserver 14.2.6.12 or newer."
+    },
     "set_temporary_temperature": {
       "name": "Set temporary temperature",
       "description": "Holds an Intelligent Room Controller V2 at a fixed temperature for a period using the Loxone manual override timer. When the time is up, the Miniserver returns the room controller to its schedule. Only works in an automatic operating mode.",
@@ -368,6 +372,26 @@
     "return_to_schedule": {
       "name": "Return to schedule",
       "description": "Ends the running override of an Intelligent Room Controller V2, or leaves the manual operating mode."
+    },
+    "set_schedule": {
+      "name": "Set schedule",
+      "description": "Replaces the heating and cooling schedule of one or more operating modes of an Intelligent Room Controller V2. The other operating modes stay as they are.",
+      "fields": {
+        "days": {
+          "name": "Operating modes",
+          "description": "A list of operating modes, each with its number (3 is Monday, 9 is Sunday) and all its entries. From and to are minutes since midnight."
+        }
+      }
+    },
+    "set_schedule_modes": {
+      "name": "Set schedule operating modes",
+      "description": "Sets which operating modes beside the weekdays an Intelligent Room Controller V2 has a schedule for, and which goes first. A mode that is left out is removed with its entries.",
+      "fields": {
+        "modes": {
+          "name": "Operating modes",
+          "description": "A list of mode numbers, highest priority first, without the weekdays."
+        }
+      }
     },
     "step_temperature": {
       "name": "Change temperature by a step",

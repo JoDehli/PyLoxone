@@ -25,7 +25,7 @@ If your control is missing or only partly supported, please open a [feature requ
 |---|---|---|---|
 | `Jalousie` | `cover` | ✅ Supported | Can also be moved step by step with the `loxone.step_cover` action. |
 | `Window` | `cover` | ✅ Supported | Includes the partially open (ventilation) position as the `loxone.window_slightly_open` service. Can also be moved step by step with the `loxone.step_cover` action. |
-| `Gate` | `cover` | ✅ Supported | |
+| `Gate` | `cover` | ✅ Supported | The attributes `prevent_open` and `prevent_close` show whether opening or closing is blocked in Loxone. The action `loxone.gate_partially_open` moves the gate to its partially open position (Miniserver 14.2.6.12 or newer). |
 | `WindowMonitor` | `binary_sensor`, `sensor` | ✅ Supported | |
 
 ## Switches and inputs
@@ -38,7 +38,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Slider` | `number` | ✅ Supported | |
 | `ValueSelector` | `number` | ✅ Supported | |
 | `TextInput` | `text`, `sensor` | ✅ Supported | |
-| `Radio` | `select` | ✅ Supported | A locked radio block rejects selections. |
+| `Radio` | `select` | ✅ Supported | A locked radio block rejects selections. "All off" is only offered if it has a name in Loxone Config. |
 
 ## Sensors
 

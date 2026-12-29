@@ -138,6 +138,11 @@ def intercom_state_signal(entry_id: str) -> str:
     return f"{DOMAIN}_intercom_state_{entry_id}"
 
 
+def daytimer_signal(entry_id: str) -> str:
+    """Dispatcher signal carrying the daytimer tables (schedules) of one entry."""
+    return f"{DOMAIN}_daytimer_{entry_id}"
+
+
 def _async_listen_once_until_unload(
     hass: HomeAssistant, config_entry: ConfigEntry, event_type, listener
 ) -> None:
@@ -894,6 +899,17 @@ async def async_setup_entry(hass, config_entry):
         # must not be stringified unless DEBUG is enabled. G004 already
         # bans the f-string variant; do not "simplify" it back.
         _LOGGER.debug("%s", message)
+        # Daytimer and weather tables hold a dict per uuid, not a value. The
+        # entities on the bus expect values, so these tables stay off it.
+        if isinstance(message, dict) and any(
+            isinstance(value, dict) for value in message.values()
+        ):
+            daytimers = coordinator.update_daytimers(message)
+            if daytimers:
+                async_dispatcher_send(
+                    hass, daytimer_signal(config_entry.entry_id), daytimers
+                )
+            return
         # #613: after a program start the Miniserver sends value tables
         # that are all 0.0, text states included. Drop them, the entities
         # keep their last real value.
