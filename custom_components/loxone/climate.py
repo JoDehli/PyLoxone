@@ -547,8 +547,9 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
                 )
             )
             coordinator = self.hass.data.get(DOMAIN, {}).get(entry.config_entry_id)
-            self._every_mode = all_modes(coordinator.miniserver.lox_config.json)
-            self._update_schedule(getattr(coordinator, "daytimers", {}))
+            if coordinator is not None:
+                self._every_mode = all_modes(coordinator.miniserver.lox_config.json)
+                self._update_schedule(coordinator.daytimers)
 
     @property
     def supported_features(self) -> ClimateEntityFeature:
