@@ -1157,7 +1157,7 @@ class LoxoneAcControl(LoxoneEntity, ClimateEntity, ABC):
         super().__init__(**kwargs)
         self.hass = kwargs["hass"]
 
-        self._stateAttribUuids = kwargs["states"]
+        self._stateAttribUuids = kwargs.get("states") or {}
         self._stateAttribValues = {}
         self.type = "AcControl"
         self._attr_device_info = get_or_create_device(
@@ -1178,7 +1178,7 @@ class LoxoneAcControl(LoxoneEntity, ClimateEntity, ABC):
         # _LOGGER.debug(f"State attribs after event handling: {self._stateAttribValues}")
 
     def get_state_value(self, name):
-        uuid = self._stateAttribUuids[name]
+        uuid = self._stateAttribUuids.get(name)
         return (
             self._stateAttribValues[uuid] if uuid in self._stateAttribValues else None
         )
@@ -1312,67 +1312,59 @@ class LoxoneAcControl(LoxoneEntity, ClimateEntity, ABC):
         """Return the supported step of target temperature."""
         return 0.5
 
-    @property
-    def fan_mode(self) -> str | None:
-        """Return current fan mode."""
+    def _mode_options(self, state: str) -> list[tuple[int, str]]:
+        """Read the available modes, ignoring incomplete entries."""
+        raw = self.get_state_value(state)
+        if not isinstance(raw, str) or not raw:
+            return []
+        try:
+            modes = json.loads(raw)
+        except ValueError:
+            return []
+        if not isinstance(modes, list):
+            return []
+        return [
+            (mode["id"], mode["name"])
+            for mode in modes
+            if isinstance(mode, dict)
+            and isinstance(mode.get("id"), int)
+            and not isinstance(mode["id"], bool)
+            and isinstance(mode.get("name"), str)
+        ]
 
-        if self.get_state_value("fanspeeds") is not None:
-            modes = json.loads(self.get_state_value("fanspeeds"))
-
-            for mode in modes:
-                if self.get_state_value("fan") == mode["id"]:
-                    return mode["name"]
-
-        return "Auto"
-
-    def set_fan_mode(self, fan_mode):
-        """Set new target fan mode."""
-        self.hass.bus.fire(
-            SENDDOMAIN,
-            dict(
-                uuid=self.uuidAction,
-                value=f'setFan/{next((o["id"] for o in json.loads(self.get_state_value("fanspeeds")) if o["name"] == fan_mode), None)}',
-            ),
-        )
-
-    @property
-    def fan_modes(self) -> list[str]:
-        """Return the list of available hvac operation modes."""
-
-        if self.get_state_value("fanspeeds") is not None:
-            return [o["name"] for o in json.loads(self.get_state_value("fanspeeds"))]
-        else:
-            return None
+    def _set_mode_option(self, state: str, name: str, command: str) -> None:
+        for mode_id, label in self._mode_options(state):
+            if label == name:
+                self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=f"{command}/{mode_id}"))
+                return
+        raise ServiceValidationError(f"Unknown AC mode {name!r} for {state}")
 
     @property
-    def swing_mode(self) -> str | None:
-        """Return current swing mode."""
+    def fan_mode(self) -> str:
+        """Return the current fan mode."""
+        current = self.get_state_value("fan")
+        return next((name for key, name in self._mode_options("fanspeeds") if key == current), "Auto")
 
-        if self.get_state_value("airflows") is not None:
-            modes = json.loads(self.get_state_value("airflows"))
-
-            for mode in modes:
-                if self.get_state_value("ventMode") == mode["id"]:
-                    return mode["name"]
-
-        return "Auto"
-
-    def set_swing_mode(self, swing_mode):
-        """Set new target swing mode."""
-
-        self.hass.bus.fire(
-            SENDDOMAIN,
-            dict(
-                uuid=self.uuidAction,
-                value=f'setAirDir/{next((o["id"] for o in json.loads(self.get_state_value("airflows")) if o["name"] == swing_mode), None)}',
-            ),
-        )
+    def set_fan_mode(self, fan_mode: str) -> None:
+        """Set the target fan mode."""
+        self._set_mode_option("fanspeeds", fan_mode, "setFan")
 
     @property
-    def swing_modes(self) -> list[str]:
-        """Return the list of available swing modes."""
+    def fan_modes(self) -> list[str] | None:
+        """Return the available fan modes."""
+        return [name for _, name in self._mode_options("fanspeeds")] or None
 
-        if self.get_state_value("airflows") is not None:
-            return [o["name"] for o in json.loads(self.get_state_value("airflows"))]
-        else:
-            return None
+    @property
+    def swing_mode(self) -> str:
+        """Return the current swing mode."""
+        current = self.get_state_value("ventMode")
+        return next((name for key, name in self._mode_options("airflows") if key == current), "Auto")
+
+    def set_swing_mode(self, swing_mode: str) -> None:
+        """Set the target swing mode."""
+        self._set_mode_option("airflows", swing_mode, "setAirDir")
+
+    @property
+    def swing_modes(self) -> list[str] | None:
+        """Return the available swing modes."""
+        return [name for _, name in self._mode_options("airflows")] or None
