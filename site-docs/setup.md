@@ -93,7 +93,7 @@ schedule:
 
 `temperature_mode` is `eco`, `comfort`, `building_protection` or `fixed`. An entry with `need_activate: true` only applies once presence is detected.
 
-The action `loxone.set_schedule` changes it. It replaces all entries of the operating modes you give and leaves the others as they are. An empty list of entries clears an operating mode. An operating mode the room does not use yet (`other_modes` in the attribute) is added to the room, before those it has.
+The action `loxone.set_schedule` changes it. It replaces all entries of the operating modes you give and leaves the others as they are. An empty list of entries clears an operating mode. An operating mode the room does not use yet (`other_modes` in the attribute) is added to the room, before those it has. If storing the entries then fails, the mode stays in the room without entries; run the action again, or remove the mode with `loxone.set_schedule_modes`.
 
 ```yaml
 action: loxone.set_schedule

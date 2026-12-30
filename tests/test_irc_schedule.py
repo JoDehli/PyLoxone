@@ -367,3 +367,15 @@ async def test_refused_mode_lists(hass, mock_connection, room, modes):
     with pytest.raises((vol.Invalid, ServiceValidationError)):
         await _set_modes(hass, *modes)
     assert await _sent(mock_connection) == []
+
+
+async def test_added_after_the_coordinator_is_gone(hass, mock_connection, room):
+    """An entity that is added while its entry goes away has no schedule, and no error."""
+    entity = hass.data["entity_components"]["climate"].get_entity(
+        "climate.bedroom_bedroom_controller"
+    )
+    coordinator = hass.data[DOMAIN].pop(room.entry_id)
+    try:
+        await entity.async_added_to_hass()
+    finally:
+        hass.data[DOMAIN][room.entry_id] = coordinator
