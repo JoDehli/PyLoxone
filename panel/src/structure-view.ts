@@ -2,6 +2,7 @@ import { LitElement, html, css, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import type { HomeAssistant, GetStructureResult, StructureControl } from "./types";
 import { fetchStructure } from "./api";
+import { errorText, t, tRich } from "./i18n";
 
 type GroupBy = "room" | "category" | "type";
 
@@ -123,7 +124,7 @@ export class StructureView extends LitElement {
     try {
       this._data = await fetchStructure(this.hass, this.miniserverId);
     } catch (err: unknown) {
-      this._error = err instanceof Error ? err.message : String(err);
+      this._error = errorText(err);
     } finally {
       this._loading = false;
     }
@@ -138,8 +139,8 @@ export class StructureView extends LitElement {
   private _groupControls(controls: StructureControl[]): Map<string, StructureControl[]> {
     const groups = new Map<string, StructureControl[]>();
     for (const c of controls) {
-      const key = this._groupBy === "room" ? (c.room || "No room")
-        : this._groupBy === "category" ? (c.category || "No category")
+      const key = this._groupBy === "room" ? (c.room || t(this.hass, "No room"))
+        : this._groupBy === "category" ? (c.category || t(this.hass, "No category"))
         : c.type;
       const list = groups.get(key) || [];
       list.push(c);
@@ -149,9 +150,9 @@ export class StructureView extends LitElement {
   }
 
   protected render() {
-    if (this._loading) return html`<p class="status">Loading structure…</p>`;
-    if (this._error) return html`<p class="status error">Error: ${this._error}</p>`;
-    if (!this._data) return html`<p class="status">No data.</p>`;
+    if (this._loading) return html`<p class="status">${t(this.hass, "Loading structure…")}</p>`;
+    if (this._error) return html`<p class="status error">${t(this.hass, "Error: {error}", { error: t(this.hass, this._error) })}</p>`;
+    if (!this._data) return html`<p class="status">${t(this.hass, "No data.")}</p>`;
 
     let controls = this._data.controls;
     if (this._filter) {
@@ -168,26 +169,22 @@ export class StructureView extends LitElement {
     const totalSub = controls.reduce((n, c) => n + c.sub_controls.length, 0);
 
     return html`
-      <p class="page-intro">
-        The full control hierarchy from <code>LoxAPP3.json</code> — rooms, categories, controls,
-        and their sub-controls with state key names. Use this to find a control's UUID
-        or to verify what the Miniserver exposes after a structure change.
-      </p>
+      <p class="page-intro">${tRich(this.hass, "The controls from the structure file `LoxAPP3.json` with their sub-controls and states. Use this to check what the Miniserver exposes after a change in Loxone Config.")}</p>
       <div class="toolbar">
-        <input type="search" placeholder="Search controls…" .value=${this._filter}
+        <input type="search" placeholder=${t(this.hass, "Search controls…")} .value=${this._filter}
           @input=${(e: Event) => { this._filter = (e.target as HTMLInputElement).value; }} />
         <select .value=${this._groupBy}
           @change=${(e: Event) => { this._groupBy = (e.target as HTMLSelectElement).value as GroupBy; }}>
-          <option value="room">Group by room</option>
-          <option value="category">Group by category</option>
-          <option value="type">Group by type</option>
+          <option value="room">${t(this.hass, "Group by room")}</option>
+          <option value="category">${t(this.hass, "Group by category")}</option>
+          <option value="type">${t(this.hass, "Group by type")}</option>
         </select>
       </div>
       <p class="summary">
-        <span class="count">${controls.length}</span> controls,
-        <span class="count">${totalSub}</span> sub-controls,
-        <span class="count">${this._data.rooms.length}</span> rooms,
-        <span class="count">${this._data.categories.length}</span> categories
+        <span class="count">${controls.length}</span> ${t(this.hass, "controls")},
+        <span class="count">${totalSub}</span> ${t(this.hass, "sub-controls")},
+        <span class="count">${this._data.rooms.length}</span> ${t(this.hass, "rooms")},
+        <span class="count">${this._data.categories.length}</span> ${t(this.hass, "categories")}
       </p>
       ${[...grouped.entries()].map(([group, ctrls]) => {
         const key = `g_${group}`;

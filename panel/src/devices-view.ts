@@ -2,9 +2,21 @@ import { LitElement, html, css, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import type { HomeAssistant, LoxoneDevice, GetControlDetailResult } from "./types";
 import { fetchDevices, fetchControlDetail } from "./api";
+import { errorText, t, tRich } from "./i18n";
 
 type SortKey = "name" | "type" | "room" | "entities";
 type SortDir = "asc" | "desc";
+
+/** The master brightness and colour have no entity: the light controller's own one sets them. */
+export function viaLightController(d: LoxoneDevice, byUuid: Map<string, LoxoneDevice>): boolean {
+  const parent = d.parent ? byUuid.get(d.parent) : undefined;
+  return (
+    d.ha_entities.length === 0 &&
+    /master(Value|Color)/.test(d.uuid) &&
+    parent?.type === "LightControllerV2" &&
+    parent.ha_entities.some((e) => e.entity_id.startsWith("light."))
+  );
+}
 
 @customElement("devices-view")
 export class DevicesView extends LitElement {
@@ -205,7 +217,7 @@ export class DevicesView extends LitElement {
       const result = await fetchDevices(this.hass, this.miniserverId);
       this._devices = result.devices;
     } catch (err: unknown) {
-      this._error = err instanceof Error ? err.message : String(err);
+      this._error = errorText(err);
     } finally {
       this._loading = false;
     }
@@ -327,23 +339,30 @@ export class DevicesView extends LitElement {
     try {
       this._detail = await fetchControlDetail(this.hass, uuid, this.miniserverId);
     } catch (err: unknown) {
-      this._error = err instanceof Error ? err.message : String(err);
+      this._error = errorText(err);
     } finally {
       this._detailLoading = false;
     }
+  }
+
+  private _isViaLightController(uuid: string): boolean {
+    const byUuid = new Map(this._devices.map((d) => [d.uuid, d]));
+    const device = byUuid.get(uuid);
+    return device !== undefined && viaLightController(device, byUuid);
   }
 
   private _closeDetail(): void { this._detail = null; }
 
   protected render() {
     if (this._loading) {
-      return html`<p class="status">Loading devices…</p>`;
+      return html`<p class="status">${t(this.hass, "Loading devices…")}</p>`;
     }
     if (this._error) {
-      return html`<p class="status error">Error: ${this._error}</p>`;
+      return html`<p class="status error">${t(this.hass, "Error: {error}", { error: t(this.hass, this._error) })}</p>`;
     }
 
     const devices = this._filteredDevices;
+    const byUuid = new Map(this._devices.map((d) => [d.uuid, d]));
     const visibleUuids = new Set(devices.map((d) => d.uuid));
 
     const domainCounts = new Map<string, number>();
@@ -363,38 +382,35 @@ export class DevicesView extends LitElement {
       .join(", ");
 
     return html`
-      <p class="page-intro">
-        All Loxone controls discovered from the structure file, alongside their Home Assistant entities.
-        Click any row to inspect its UUIDs, details, and entity states. Disabled entities are grey.
-      </p>
+      <p class="page-intro">${tRich(this.hass, "All Loxone controls with their Home Assistant entities. Click a row for UUIDs, details and entity states. Disabled entities are grey.")}</p>
       <div class="toolbar">
         <input
           type="search"
-          placeholder="Filter by name, type, room, or entity…"
+          placeholder=${t(this.hass, "Filter by name, type, room, or entity…")}
           .value=${this._filter}
           @input=${(e: Event) => { this._filter = (e.target as HTMLInputElement).value; }}
         />
         <select class="filter-select" .value=${this._filterDomain}
           @change=${(e: Event) => { this._filterDomain = (e.target as HTMLSelectElement).value; }}>
-          <option value="">All domains</option>
+          <option value="">${t(this.hass, "All domains")}</option>
           ${this._allDomains.map((d) => html`<option value=${d}>${d}</option>`)}
         </select>
         <select class="filter-select" .value=${this._filterRoom}
           @change=${(e: Event) => { this._filterRoom = (e.target as HTMLSelectElement).value; }}>
-          <option value="">All rooms</option>
+          <option value="">${t(this.hass, "All rooms")}</option>
           ${this._allRooms.map((r) => html`<option value=${r}>${r}</option>`)}
         </select>
         <select class="filter-select" .value=${this._filterStatus}
           @change=${(e: Event) => { this._filterStatus = (e.target as HTMLSelectElement).value; }}>
-          <option value="">All statuses</option>
-          <option value="enabled">Enabled</option>
-          <option value="disabled">Disabled</option>
-          <option value="no-entity">No entity</option>
+          <option value="">${t(this.hass, "All statuses")}</option>
+          <option value="enabled">${t(this.hass, "Enabled")}</option>
+          <option value="disabled">${t(this.hass, "Disabled")}</option>
+          <option value="no-entity">${t(this.hass, "No entity")}</option>
         </select>
       </div>
       <p class="summary">
-        <span class="count">${this._devices.length}</span> controls,
-        <span class="count">${totalEntities}</span> HA entities
+        <span class="count">${this._devices.length}</span> ${t(this.hass, "controls")},
+        <span class="count">${totalEntities}</span> ${t(this.hass, "HA entities")}
         ${domainSummary
           ? html`<span class="domain-breakdown">(${domainSummary})</span>`
           : ""}
@@ -406,25 +422,25 @@ export class DevicesView extends LitElement {
               class=${this._sortKey === "name" ? "active" : ""}
               @click=${() => this._toggleSort("name")}
             >
-              Name${this._sortIndicator("name")}
+              ${t(this.hass, "Name")}${this._sortIndicator("name")}
             </th>
             <th
               class=${this._sortKey === "type" ? "active" : ""}
               @click=${() => this._toggleSort("type")}
             >
-              Type${this._sortIndicator("type")}
+              ${t(this.hass, "Type")}${this._sortIndicator("type")}
             </th>
             <th
               class=${this._sortKey === "room" ? "active" : ""}
               @click=${() => this._toggleSort("room")}
             >
-              Room${this._sortIndicator("room")}
+              ${t(this.hass, "Room")}${this._sortIndicator("room")}
             </th>
             <th
               class=${this._sortKey === "entities" ? "active" : ""}
               @click=${() => this._toggleSort("entities")}
             >
-              HA Entities${this._sortIndicator("entities")}
+              ${t(this.hass, "HA Entities")}${this._sortIndicator("entities")}
             </th>
           </tr>
         </thead>
@@ -439,7 +455,7 @@ export class DevicesView extends LitElement {
                 <td>
                   ${d.ha_entities.length === 0
                     ? html`<span style="color: var(--secondary-text-color)"
-                        >—</span
+                        >${viaLightController(d, byUuid) ? t(this.hass, "via the light controller") : "—"}</span
                       >`
                     : d.ha_entities.map(
                         (ent) => html`
@@ -458,7 +474,7 @@ export class DevicesView extends LitElement {
           )}
         </tbody>
       </table>
-      ${this._detailLoading ? html`<div class="drawer-overlay"><div class="drawer"><p class="status">Loading…</p></div></div>` : ""}
+      ${this._detailLoading ? html`<div class="drawer-overlay"><div class="drawer"><p class="status">${t(this.hass, "Loading…")}</p></div></div>` : ""}
       ${this._detail ? this._renderDrawer(this._detail) : ""}
     `;
   }
@@ -471,7 +487,7 @@ export class DevicesView extends LitElement {
         <button
           type="button"
           class="close-btn"
-          aria-label="Close control details"
+          aria-label=${t(this.hass, "Close control details")}
           @click=${this._closeDetail}
         >
           ✕
@@ -481,14 +497,14 @@ export class DevicesView extends LitElement {
           <span class="badge">${d.type}</span>
           ${d.room ? html` — ${d.room}` : ""}
           ${d.category ? html` — ${d.category}` : ""}
-          ${d.parent_name ? html` (sub-control of ${d.parent_name})` : ""}
+          ${d.parent_name ? html` (${t(this.hass, "sub-control of {name}", { name: d.parent_name })})` : ""}
         </div>
         <div class="detail-row">
           <span class="detail-label">UUID</span>
           <span class="detail-value">${d.uuid}</span>
         </div>
         ${stateEntries.length > 0 ? html`
-          <div class="section-title">State UUIDs (${stateEntries.length})</div>
+          <div class="section-title">${t(this.hass, "State UUIDs")} (${stateEntries.length})</div>
           ${stateEntries.map(([name, uuid]) => html`
             <div class="detail-row">
               <span class="detail-label">${name}</span>
@@ -497,19 +513,19 @@ export class DevicesView extends LitElement {
           `)}
         ` : ""}
         ${d.ha_entities.length > 0 ? html`
-          <div class="section-title">HA Entities (${d.ha_entities.length})</div>
+          <div class="section-title">${t(this.hass, "HA Entities")} (${d.ha_entities.length})</div>
           ${d.ha_entities.map((ent) => html`
             <div class="entity-row">
               <div style="display:flex;justify-content:space-between;align-items:center">
                 <span>${ent.entity_id}</span>
-                <span class="badge" style="${ent.disabled_by ? "background:var(--disabled-text-color,#bdbdbd)" : "background:var(--success-color,#4caf50);color:#fff"}">${ent.disabled_by ? "disabled" : ent.state ?? "—"}</span>
+                <span class="badge" style="${ent.disabled_by ? "background:var(--disabled-text-color,#bdbdbd)" : "background:var(--success-color,#4caf50);color:#fff"}">${ent.disabled_by ? t(this.hass, "disabled") : ent.state ?? "—"}</span>
               </div>
-              ${ent.last_changed ? html`<div style="font-size:11px;color:var(--secondary-text-color);margin-top:2px">Last changed: ${new Date(ent.last_changed).toLocaleString()}</div>` : ""}
+              ${ent.last_changed ? html`<div style="font-size:11px;color:var(--secondary-text-color);margin-top:2px">${t(this.hass, "Last changed: {time}", { time: new Date(ent.last_changed).toLocaleString(this.hass.language || "en") })}</div>` : ""}
             </div>
           `)}
-        ` : html`<div class="section-title">No HA entities</div>`}
+        ` : html`<div class="section-title">${this._isViaLightController(d.uuid) ? t(this.hass, "No entity of its own: controlled via the light controller") : t(this.hass, "No HA entities")}</div>`}
         ${Object.keys(d.details).length > 0 ? html`
-          <div class="section-title">Details</div>
+          <div class="section-title">${t(this.hass, "Details")}</div>
           ${Object.entries(d.details).map(([k, v]) => html`
             <div class="detail-row">
               <span class="detail-label">${k}</span>

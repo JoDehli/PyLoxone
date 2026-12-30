@@ -1,6 +1,7 @@
 import { LitElement, html, css } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import type { HomeAssistant, LogEntry } from "./types";
+import { errorText, t, tRich } from "./i18n";
 
 const MAX_LOGS = 500;
 
@@ -103,16 +104,6 @@ export class LogsView extends LitElement {
       color: var(--secondary-text-color); font-size: 14px;
       line-height: 1.6;
     }
-    .hint {
-      font-size: 12px; color: var(--secondary-text-color);
-      margin-bottom: 12px;
-    }
-    .hint code {
-      background: var(--secondary-background-color, #e8e8e8);
-      padding: 1px 5px; border-radius: 4px;
-      font-family: var(--ha-font-family-code, monospace);
-      font-size: 11px;
-    }
     .error { color: var(--error-color, #db4437); font-size: 13px; }
   `;
 
@@ -159,7 +150,7 @@ export class LogsView extends LitElement {
       this._connected = true;
     } catch (err: unknown) {
       if (run !== this._run) return;
-      this._error = err instanceof Error ? err.message : String(err);
+      this._error = errorText(err);
       this._connected = false;
     }
   }
@@ -211,41 +202,35 @@ export class LogsView extends LitElement {
     }
 
     return html`
-      <p class="page-intro">
-        Live log output from the integration and <code>pyloxone_api</code>, streamed over WebSocket.
-        To see <code>DEBUG</code> messages, add <code>custom_components.loxone: debug</code>
-        under <code>logger:</code> in your <code>configuration.yaml</code>, then restart.
-        Use the level filter to reduce noise, or the text filter to focus on a specific area.
-      </p>
+      <p class="page-intro">${tRich(this.hass, "New log entries of the integration and `pyloxone_api` while this tab is open. Without a `logger:` setting, Home Assistant shows warnings and errors only. For more, add `custom_components.loxone: debug` under `logger:` in `configuration.yaml` and restart.")}</p>
       <div class="toolbar">
         <span class="status-dot ${this._connected ? "on" : "off"}"></span>
         <button
           type="button"
           class="${this._paused ? "active" : ""}"
           aria-pressed=${this._paused ? "true" : "false"}
-          aria-label=${this._paused ? "Resume log streaming" : "Pause log streaming"}
+          aria-label=${this._paused ? t(this.hass, "Resume log streaming") : t(this.hass, "Pause log streaming")}
           @click=${this._togglePause}
         >
-          ${this._paused ? "▶ Resume" : "⏸ Pause"}
+          ${this._paused ? `▶ ${t(this.hass, "Resume")}` : `⏸ ${t(this.hass, "Pause")}`}
         </button>
-        <button type="button" @click=${this._clear}>Clear</button>
-        <input type="text" placeholder="Filter…" .value=${this._filter}
+        <button type="button" @click=${this._clear}>${t(this.hass, "Clear")}</button>
+        <input type="text" placeholder=${t(this.hass, "Filter…")} .value=${this._filter}
           @input=${(e: Event) => { this._filter = (e.target as HTMLInputElement).value; }} />
         <select .value=${this._levelFilter}
           @change=${(e: Event) => { this._levelFilter = (e.target as HTMLSelectElement).value; }}>
-          <option value="">All levels</option>
+          <option value="">${t(this.hass, "All levels")}</option>
           <option value="DEBUG">DEBUG+</option>
           <option value="INFO">INFO+</option>
           <option value="WARNING">WARNING+</option>
           <option value="ERROR">ERROR+</option>
         </select>
-        <span class="count">${logs.length} log${logs.length !== 1 ? "s" : ""}</span>
-        ${this._error ? html`<span class="error">${this._error}</span>` : ""}
+        <span class="count">${logs.length === 1 ? t(this.hass, "1 log entry") : t(this.hass, "{count} log entries", { count: logs.length })}</span>
+        ${this._error ? html`<span class="error">${t(this.hass, this._error)}</span>` : ""}
       </div>
-      <p class="hint">Showing warnings and errors by default. For debug/info logs, add <code>custom_components.loxone: debug</code> to your <code>logger:</code> in <code>configuration.yaml</code>.</p>
       <div class="log-container">
         ${logs.length === 0
-          ? html`<div class="empty">${this._connected ? "Waiting for log messages…" : "Not connected"}</div>`
+          ? html`<div class="empty">${this._connected ? t(this.hass, "Waiting for log messages…") : t(this.hass, "Not connected")}</div>`
           : html`
             <div class="scroll-box">
               ${logs.map((l) => html`

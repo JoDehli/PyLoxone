@@ -2,6 +2,7 @@ import { LitElement, html, css, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import type { HomeAssistant, LoxoneEntry } from "./types";
 import { fetchEntries } from "./api";
+import { t } from "./i18n";
 import "./devices-view";
 import "./areas-view";
 import "./status-view";
@@ -11,6 +12,14 @@ import "./structure-view";
 
 type TabId = "devices" | "areas" | "monitor" | "logs" | "structure" | "status";
 const TABS: TabId[] = ["devices", "areas", "monitor", "logs", "structure", "status"];
+const TAB_LABELS: Record<TabId, string> = {
+  devices: "Devices",
+  areas: "Areas",
+  monitor: "Monitor",
+  logs: "Logs",
+  structure: "Structure",
+  status: "Status",
+};
 
 const TAB_PANEL_ID = "loxone-main-tabpanel";
 
@@ -207,7 +216,7 @@ export class LoxonePanel extends LitElement {
             ? html`<button
                 type="button"
                 class="refresh-btn"
-                aria-label="Open sidebar"
+                aria-label=${t(this.hass, "Open sidebar")}
                 @click=${this._toggleMenu}
               >
                 ☰
@@ -236,17 +245,17 @@ export class LoxonePanel extends LitElement {
         <button
           type="button"
           class="refresh-btn"
-          aria-label="Refresh current view"
+          aria-label=${t(this.hass, "Refresh current view")}
           @click=${this._refresh}
         >
-          ↻ Refresh
+          ↻ ${t(this.hass, "Refresh")}
         </button>
       </div>
-      <div class="tabs" role="tablist" aria-label="Loxone sections">
+      <div class="tabs" role="tablist" aria-label=${t(this.hass, "Loxone sections")}>
         ${TABS.map(
           (tab) => {
             const selected = this._activeTab === tab;
-            const label = tab.charAt(0).toUpperCase() + tab.slice(1);
+            const label = t(this.hass, TAB_LABELS[tab]);
             return html`
               <button
                 type="button"

@@ -3,6 +3,7 @@ import { customElement, property, state } from "lit/decorators.js";
 import type { HomeAssistant, GetStatusResult } from "./types";
 import { showToast } from "./types";
 import { fetchStatus } from "./api";
+import { errorText, t, tRich } from "./i18n";
 
 @customElement("status-view")
 export class StatusView extends LitElement {
@@ -168,7 +169,7 @@ export class StatusView extends LitElement {
     try {
       this._status = await fetchStatus(this.hass, this.miniserverId);
     } catch (err: unknown) {
-      this._error = err instanceof Error ? err.message : String(err);
+      this._error = errorText(err);
     } finally {
       this._loading = false;
     }
@@ -176,13 +177,13 @@ export class StatusView extends LitElement {
 
   protected render() {
     if (this._loading) {
-      return html`<p class="status">Loading status…</p>`;
+      return html`<p class="status">${t(this.hass, "Loading status…")}</p>`;
     }
     if (this._error) {
-      return html`<p class="status error">Error: ${this._error}</p>`;
+      return html`<p class="status error">${t(this.hass, "Error: {error}", { error: t(this.hass, this._error) })}</p>`;
     }
     if (!this._status) {
-      return html`<p class="status">No status available.</p>`;
+      return html`<p class="status">${t(this.hass, "No status available.")}</p>`;
     }
 
     const s = this._status;
@@ -196,72 +197,68 @@ export class StatusView extends LitElement {
     const orphanCount = s.entities_without_state.length;
 
     return html`
-      <p class="page-intro">
-        Miniserver connection state, firmware details, and entity counts at a glance.
-        <em>Entities without state</em> are enabled entities that
-        Home Assistant has no state for.
-      </p>
+      <p class="page-intro">${tRich(this.hass, "Connection, firmware and entity counts of the Miniserver. *Entities without state* are enabled entities that Home Assistant has no state for.")}</p>
       <div class="grid">
         <div class="card">
-          <h3 class="card-title">Connection</h3>
+          <h3 class="card-title">${t(this.hass, "Connection")}</h3>
           <div class="info-row">
-            <span class="info-label">Status</span>
-            <span class="conn-badge ${connClass}">${s.connection_state}</span>
+            <span class="info-label">${t(this.hass, "Status")}</span>
+            <span class="conn-badge ${connClass}">${t(this.hass, s.connection_state)}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Host</span>
+            <span class="info-label">${t(this.hass, "Host")}</span>
             <span class="info-value">${s.host}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Miniserver</span>
+            <span class="info-label">${t(this.hass, "Miniserver")}</span>
             <span class="info-value"
               >${s.miniserver_name || "—"}</span
             >
           </div>
           <div class="info-row">
-            <span class="info-label">Serial</span>
+            <span class="info-label">${t(this.hass, "Serial")}</span>
             <span class="info-value">${s.serial_number || "—"}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Type</span>
+            <span class="info-label">${t(this.hass, "Type")}</span>
             <span class="info-value">${s.miniserver_type || "—"}</span>
           </div>
         </div>
 
         <div class="card">
-          <h3 class="card-title">Configuration</h3>
+          <h3 class="card-title">${t(this.hass, "Configuration")}</h3>
           <div class="info-row">
-            <span class="info-label">Firmware</span>
+            <span class="info-label">${t(this.hass, "Firmware")}</span>
             <span class="info-value">${s.software_version || "—"}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Project</span>
+            <span class="info-label">${t(this.hass, "Project")}</span>
             <span class="info-value">${s.project_name || "—"}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Location</span>
+            <span class="info-label">${t(this.hass, "Location")}</span>
             <span class="info-value">${s.location || "—"}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Controls</span>
+            <span class="info-label">${t(this.hass, "Controls")}</span>
             <span class="info-value">${s.controls_count}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Rooms</span>
+            <span class="info-label">${t(this.hass, "Rooms")}</span>
             <span class="info-value">${s.rooms_count}</span>
           </div>
         </div>
       </div>
 
-      <h3 class="diagnostics-title">Diagnostics</h3>
+      <h3 class="diagnostics-title">${t(this.hass, "Diagnostics")}</h3>
       <div class="diag-card">
         <div class="diag-item">
           <span class="diag-icon ${s.connection_state === "connected" ? "diag-ok" : "diag-warn"}"
             >${s.connection_state === "connected" ? "✓" : "⚠"}</span
           >
           <div>
-            <div class="diag-label">Miniserver connection</div>
-            <div class="diag-detail">${s.connection_state}</div>
+            <div class="diag-label">${t(this.hass, "Miniserver connection")}</div>
+            <div class="diag-detail">${t(this.hass, s.connection_state)}</div>
           </div>
         </div>
 
@@ -270,17 +267,16 @@ export class StatusView extends LitElement {
             >${orphanCount === 0 ? "✓" : "⚠"}</span
           >
           <div>
-            <div class="diag-label">Entities without state</div>
+            <div class="diag-label">${t(this.hass, "Entities without state")}</div>
             <div class="diag-detail">
               ${orphanCount === 0
-                ? `All ${s.entities_enabled} enabled entities have state`
-                : html`${orphanCount} of ${s.entities_enabled} enabled
-                    entities missing state:
+                ? t(this.hass, "All {count} enabled entities have state", { count: s.entities_enabled })
+                : html`${t(this.hass, "{count} of {total} enabled entities without state:", { count: orphanCount, total: s.entities_enabled })}
                     <br />
                     ${s.entities_without_state
                       .slice(0, 10)
                       .join(", ")}${orphanCount > 10
-                      ? ` … and ${orphanCount - 10} more`
+                      ? t(this.hass, " … and {count} more", { count: orphanCount - 10 })
                       : ""}`}
             </div>
           </div>
@@ -291,9 +287,9 @@ export class StatusView extends LitElement {
               <div class="diag-item">
                 <span class="diag-icon diag-ok">ℹ</span>
                 <div>
-                  <div class="diag-label">Disabled entities</div>
+                  <div class="diag-label">${t(this.hass, "Disabled entities")}</div>
                   <div class="diag-detail">
-                    ${s.entities_disabled} entities disabled
+                    ${t(this.hass, "{count} entities disabled", { count: s.entities_disabled })}
                   </div>
                 </div>
               </div>
@@ -303,17 +299,21 @@ export class StatusView extends LitElement {
         <div class="diag-item">
           <span class="diag-icon diag-ok">ℹ</span>
           <div>
-            <div class="diag-label">Integration summary</div>
+            <div class="diag-label">${t(this.hass, "Integration summary")}</div>
             <div class="diag-detail">
-              ${s.controls_count} controls across ${s.rooms_count} rooms,
-              ${s.entities_total} HA entities (${s.entities_enabled}
-              enabled, ${s.entities_disabled} disabled)
+              ${t(this.hass, "{controls} controls in {rooms} rooms, {total} HA entities ({enabled} enabled, {disabled} disabled)", {
+                controls: s.controls_count,
+                rooms: s.rooms_count,
+                total: s.entities_total,
+                enabled: s.entities_enabled,
+                disabled: s.entities_disabled,
+              })}
             </div>
           </div>
         </div>
       </div>
 
-      <button class="download-btn" @click=${this._downloadDiagnostics}>⬇ Download Diagnostics</button>
+      <button class="download-btn" @click=${this._downloadDiagnostics}>⬇ ${t(this.hass, "Download diagnostics")}</button>
     `;
   }
 
@@ -326,8 +326,8 @@ export class StatusView extends LitElement {
       a.href = url; a.download = `loxone-diagnostics-${new Date().toISOString().slice(0,10)}.json`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast(this, "Diagnostics downloaded");
-    } catch { showToast(this, "Failed to download diagnostics"); }
+      showToast(this, t(this.hass, "Diagnostics downloaded"));
+    } catch { showToast(this, t(this.hass, "Failed to download diagnostics")); }
   }
 
 }

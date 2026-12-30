@@ -44,6 +44,10 @@ function addDevice(key, c, parent) {
 for (const [key, c] of Object.entries(controls)) {
   addDevice(key, c);
   for (const [sk, sc] of Object.entries(c.subControls ?? {})) addDevice(sk, sc, c);
+  // The anonymised dump lost the master of the light controllers; it has no entity.
+  if (c.details?.masterValue) {
+    addDevice(c.details.masterValue, { name: "Master", type: "Master", states: {} }, c);
+  }
 }
 
 const handlers = {

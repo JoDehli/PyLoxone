@@ -3,6 +3,7 @@ import { customElement, property, state } from "lit/decorators.js";
 import type { HomeAssistant, LoxoneRoom, HaArea } from "./types";
 import { showToast } from "./types";
 import { fetchAreas, syncAreas } from "./api";
+import { errorText, t, tRich } from "./i18n";
 
 @customElement("areas-view")
 export class AreasView extends LitElement {
@@ -132,7 +133,7 @@ export class AreasView extends LitElement {
       this._rooms = result.rooms;
       this._haAreas = result.ha_areas;
     } catch (err: unknown) {
-      this._error = err instanceof Error ? err.message : String(err);
+      this._error = errorText(err);
     } finally {
       this._loading = false;
     }
@@ -145,12 +146,12 @@ export class AreasView extends LitElement {
     try {
       await syncAreas(this.hass, createAreas);
       this._message = createAreas
-        ? "Synced areas and created missing ones."
-        : "Synced devices to existing areas.";
+        ? t(this.hass, "Synced areas and created missing ones.")
+        : t(this.hass, "Synced devices to existing areas.");
       showToast(this, this._message);
       await this._load();
     } catch (err: unknown) {
-      this._error = err instanceof Error ? err.message : String(err);
+      this._error = errorText(err);
     } finally {
       this._syncing = false;
     }
@@ -158,48 +159,42 @@ export class AreasView extends LitElement {
 
   protected render() {
     if (this._loading) {
-      return html`<p class="status">Loading areas…</p>`;
+      return html`<p class="status">${t(this.hass, "Loading areas…")}</p>`;
     }
     if (this._error) {
-      return html`<p class="status error">Error: ${this._error}</p>`;
+      return html`<p class="status error">${t(this.hass, "Error: {error}", { error: t(this.hass, this._error) })}</p>`;
     }
 
     const mapped = this._rooms.filter((r) => r.ha_area_id).length;
     const total = this._rooms.length;
 
     return html`
-      <p class="page-intro">
-        Maps Loxone rooms to Home Assistant areas.
-        <em>Sync to existing areas</em> gives entities without an area the HA area named
-        like their Loxone room; <em>Sync and create</em> also creates missing areas.
-        Both apply to all Miniservers and never change an area that is already set.
-      </p>
+      <p class="page-intro">${tRich(this.hass, "Maps Loxone rooms to Home Assistant areas. *Sync to existing areas* gives entities without an area the HA area named like their Loxone room; *Sync + create missing areas* also creates missing areas. Both apply to all Miniservers and never change an area that is already set.")}</p>
       <div class="toolbar">
         <button
           ?disabled=${this._syncing}
           @click=${() => this._syncAreas(false)}
         >
-          Sync to existing areas
+          ${t(this.hass, "Sync to existing areas")}
         </button>
         <button
           class="secondary"
           ?disabled=${this._syncing}
           @click=${() => this._syncAreas(true)}
         >
-          Sync + create missing areas
+          ${t(this.hass, "Sync + create missing areas")}
         </button>
       </div>
       ${this._message ? html`<p class="message">${this._message}</p>` : ""}
       <p class="summary">
-        <span class="count">${mapped}</span> / ${total} Loxone rooms mapped to
-        HA areas
+        <span class="count">${mapped}</span> / ${t(this.hass, "{total} Loxone rooms mapped to HA areas", { total })}
       </p>
       <table>
         <thead>
           <tr>
-            <th>Loxone Room</th>
-            <th>HA Area</th>
-            <th>Devices</th>
+            <th>${t(this.hass, "Loxone Room")}</th>
+            <th>${t(this.hass, "HA Area")}</th>
+            <th>${t(this.hass, "Devices")}</th>
           </tr>
         </thead>
         <tbody>
@@ -210,7 +205,7 @@ export class AreasView extends LitElement {
                 <td>
                   ${room.ha_area_name
                     ? html`<span class="mapped">${room.ha_area_name}</span>`
-                    : html`<span class="unmapped">Not mapped</span>`}
+                    : html`<span class="unmapped">${t(this.hass, "Not mapped")}</span>`}
                 </td>
                 <td>${room.device_count}</td>
               </tr>

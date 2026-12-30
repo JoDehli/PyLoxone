@@ -1,41 +1,38 @@
-var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t,r)=>{for(var s=r>1?void 0:r?Kt(e,t):e,o=i.length-1,a;o>=0;o--)(a=i[o])&&(s=(r?a(e,t,s):a(s))||s);return r&&s&&Gt(e,t,s),s};var X=globalThis,Z=X.ShadowRoot&&(X.ShadyCSS===void 0||X.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,rt=Symbol(),ft=new WeakMap,N=class{constructor(e,t,r){if(this._$cssResult$=!0,r!==rt)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=e,this.t=t}get styleSheet(){let e=this.o,t=this.t;if(Z&&e===void 0){let r=t!==void 0&&t.length===1;r&&(e=ft.get(t)),e===void 0&&((this.o=e=new CSSStyleSheet).replaceSync(this.cssText),r&&ft.set(t,e))}return e}toString(){return this.cssText}},mt=i=>new N(typeof i=="string"?i:i+"",void 0,rt),_=(i,...e)=>{let t=i.length===1?i[0]:e.reduce((r,s,o)=>r+(a=>{if(a._$cssResult$===!0)return a.cssText;if(typeof a=="number")return a;throw Error("Value passed to 'css' function must be a 'css' function result: "+a+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(s)+i[o+1],i[0]);return new N(t,i,rt)},vt=(i,e)=>{if(Z)i.adoptedStyleSheets=e.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(let t of e){let r=document.createElement("style"),s=X.litNonce;s!==void 0&&r.setAttribute("nonce",s),r.textContent=t.cssText,i.appendChild(r)}},st=Z?i=>i:i=>i instanceof CSSStyleSheet?(e=>{let t="";for(let r of e.cssRules)t+=r.cssText;return mt(t)})(i):i;var{is:Bt,defineProperty:Ft,getOwnPropertyDescriptor:Wt,getOwnPropertyNames:qt,getOwnPropertySymbols:Jt,getPrototypeOf:Xt}=Object,Q=globalThis,bt=Q.trustedTypes,Zt=bt?bt.emptyScript:"",Qt=Q.reactiveElementPolyfillSupport,I=(i,e)=>i,O={toAttribute(i,e){switch(e){case Boolean:i=i?Zt:null;break;case Object:case Array:i=i==null?i:JSON.stringify(i)}return i},fromAttribute(i,e){let t=i;switch(e){case Boolean:t=i!==null;break;case Number:t=i===null?null:Number(i);break;case Object:case Array:try{t=JSON.parse(i)}catch{t=null}}return t}},Y=(i,e)=>!Bt(i,e),_t={attribute:!0,type:String,converter:O,reflect:!1,useDefault:!1,hasChanged:Y};Symbol.metadata??=Symbol("metadata"),Q.litPropertyMetadata??=new WeakMap;var C=class extends HTMLElement{static addInitializer(e){this._$Ei(),(this.l??=[]).push(e)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(e,t=_t){if(t.state&&(t.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(e)&&((t=Object.create(t)).wrapped=!0),this.elementProperties.set(e,t),!t.noAccessor){let r=Symbol(),s=this.getPropertyDescriptor(e,r,t);s!==void 0&&Ft(this.prototype,e,s)}}static getPropertyDescriptor(e,t,r){let{get:s,set:o}=Wt(this.prototype,e)??{get(){return this[t]},set(a){this[t]=a}};return{get:s,set(a){let c=s?.call(this);o?.call(this,a),this.requestUpdate(e,c,r)},configurable:!0,enumerable:!0}}static getPropertyOptions(e){return this.elementProperties.get(e)??_t}static _$Ei(){if(this.hasOwnProperty(I("elementProperties")))return;let e=Xt(this);e.finalize(),e.l!==void 0&&(this.l=[...e.l]),this.elementProperties=new Map(e.elementProperties)}static finalize(){if(this.hasOwnProperty(I("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(I("properties"))){let t=this.properties,r=[...qt(t),...Jt(t)];for(let s of r)this.createProperty(s,t[s])}let e=this[Symbol.metadata];if(e!==null){let t=litPropertyMetadata.get(e);if(t!==void 0)for(let[r,s]of t)this.elementProperties.set(r,s)}this._$Eh=new Map;for(let[t,r]of this.elementProperties){let s=this._$Eu(t,r);s!==void 0&&this._$Eh.set(s,t)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(e){let t=[];if(Array.isArray(e)){let r=new Set(e.flat(1/0).reverse());for(let s of r)t.unshift(st(s))}else e!==void 0&&t.push(st(e));return t}static _$Eu(e,t){let r=t.attribute;return r===!1?void 0:typeof r=="string"?r:typeof e=="string"?e.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(e=>this.enableUpdating=e),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(e=>e(this))}addController(e){(this._$EO??=new Set).add(e),this.renderRoot!==void 0&&this.isConnected&&e.hostConnected?.()}removeController(e){this._$EO?.delete(e)}_$E_(){let e=new Map,t=this.constructor.elementProperties;for(let r of t.keys())this.hasOwnProperty(r)&&(e.set(r,this[r]),delete this[r]);e.size>0&&(this._$Ep=e)}createRenderRoot(){let e=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return vt(e,this.constructor.elementStyles),e}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(e=>e.hostConnected?.())}enableUpdating(e){}disconnectedCallback(){this._$EO?.forEach(e=>e.hostDisconnected?.())}attributeChangedCallback(e,t,r){this._$AK(e,r)}_$ET(e,t){let r=this.constructor.elementProperties.get(e),s=this.constructor._$Eu(e,r);if(s!==void 0&&r.reflect===!0){let o=(r.converter?.toAttribute!==void 0?r.converter:O).toAttribute(t,r.type);this._$Em=e,o==null?this.removeAttribute(s):this.setAttribute(s,o),this._$Em=null}}_$AK(e,t){let r=this.constructor,s=r._$Eh.get(e);if(s!==void 0&&this._$Em!==s){let o=r.getPropertyOptions(s),a=typeof o.converter=="function"?{fromAttribute:o.converter}:o.converter?.fromAttribute!==void 0?o.converter:O;this._$Em=s;let c=a.fromAttribute(t,o.type);this[s]=c??this._$Ej?.get(s)??c,this._$Em=null}}requestUpdate(e,t,r,s=!1,o){if(e!==void 0){let a=this.constructor;if(s===!1&&(o=this[e]),r??=a.getPropertyOptions(e),!((r.hasChanged??Y)(o,t)||r.useDefault&&r.reflect&&o===this._$Ej?.get(e)&&!this.hasAttribute(a._$Eu(e,r))))return;this.C(e,t,r)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(e,t,{useDefault:r,reflect:s,wrapped:o},a){r&&!(this._$Ej??=new Map).has(e)&&(this._$Ej.set(e,a??t??this[e]),o!==!0||a!==void 0)||(this._$AL.has(e)||(this.hasUpdated||r||(t=void 0),this._$AL.set(e,t)),s===!0&&this._$Em!==e&&(this._$Eq??=new Set).add(e))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(t){Promise.reject(t)}let e=this.scheduleUpdate();return e!=null&&await e,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(let[s,o]of this._$Ep)this[s]=o;this._$Ep=void 0}let r=this.constructor.elementProperties;if(r.size>0)for(let[s,o]of r){let{wrapped:a}=o,c=this[s];a!==!0||this._$AL.has(s)||c===void 0||this.C(s,void 0,o,c)}}let e=!1,t=this._$AL;try{e=this.shouldUpdate(t),e?(this.willUpdate(t),this._$EO?.forEach(r=>r.hostUpdate?.()),this.update(t)):this._$EM()}catch(r){throw e=!1,this._$EM(),r}e&&this._$AE(t)}willUpdate(e){}_$AE(e){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(e)),this.updated(e)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(e){return!0}update(e){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM()}updated(e){}firstUpdated(e){}};C.elementStyles=[],C.shadowRootOptions={mode:"open"},C[I("elementProperties")]=new Map,C[I("finalized")]=new Map,Qt?.({ReactiveElement:C}),(Q.reactiveElementVersions??=[]).push("2.1.2");var dt=globalThis,xt=i=>i,V=dt.trustedTypes,yt=V?V.createPolicy("lit-html",{createHTML:i=>i}):void 0,St="$lit$",L=`lit$${Math.random().toFixed(9).slice(2)}$`,Ct="?"+L,Yt=`<${Ct}>`,z=document,G=()=>z.createComment(""),K=i=>i===null||typeof i!="object"&&typeof i!="function",pt=Array.isArray,Vt=i=>pt(i)||typeof i?.[Symbol.iterator]=="function",ot=`[ 	
-\f\r]`,j=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,$t=/-->/g,wt=/>/g,H=RegExp(`>|${ot}(?:([^\\s"'>=/]+)(${ot}*=${ot}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`,"g"),Et=/'/g,kt=/"/g,Rt=/^(?:script|style|textarea|title)$/i,ht=i=>(e,...t)=>({_$litType$:i,strings:e,values:t}),n=ht(1),pe=ht(2),he=ht(3),D=Symbol.for("lit-noChange"),f=Symbol.for("lit-nothing"),At=new WeakMap,M=z.createTreeWalker(z,129);function Lt(i,e){if(!pt(i)||!i.hasOwnProperty("raw"))throw Error("invalid template strings array");return yt!==void 0?yt.createHTML(e):e}var te=(i,e)=>{let t=i.length-1,r=[],s,o=e===2?"<svg>":e===3?"<math>":"",a=j;for(let c=0;c<t;c++){let d=i[c],p,u,g=-1,S=0;for(;S<d.length&&(a.lastIndex=S,u=a.exec(d),u!==null);)S=a.lastIndex,a===j?u[1]==="!--"?a=$t:u[1]!==void 0?a=wt:u[2]!==void 0?(Rt.test(u[2])&&(s=RegExp("</"+u[2],"g")),a=H):u[3]!==void 0&&(a=H):a===H?u[0]===">"?(a=s??j,g=-1):u[1]===void 0?g=-2:(g=a.lastIndex-u[2].length,p=u[1],a=u[3]===void 0?H:u[3]==='"'?kt:Et):a===kt||a===Et?a=H:a===$t||a===wt?a=j:(a=H,s=void 0);let R=a===H&&i[c+1].startsWith("/>")?" ":"";o+=a===j?d+Yt:g>=0?(r.push(p),d.slice(0,g)+St+d.slice(g)+L+R):d+L+(g===-2?c:R)}return[Lt(i,o+(i[t]||"<?>")+(e===2?"</svg>":e===3?"</math>":"")),r]},B=class i{constructor({strings:e,_$litType$:t},r){let s;this.parts=[];let o=0,a=0,c=e.length-1,d=this.parts,[p,u]=te(e,t);if(this.el=i.createElement(p,r),M.currentNode=this.el.content,t===2||t===3){let g=this.el.content.firstChild;g.replaceWith(...g.childNodes)}for(;(s=M.nextNode())!==null&&d.length<c;){if(s.nodeType===1){if(s.hasAttributes())for(let g of s.getAttributeNames())if(g.endsWith(St)){let S=u[a++],R=s.getAttribute(g).split(L),J=/([.?@])?(.*)/.exec(S);d.push({type:1,index:o,name:J[2],strings:R,ctor:J[1]==="."?at:J[1]==="?"?nt:J[1]==="@"?lt:U}),s.removeAttribute(g)}else g.startsWith(L)&&(d.push({type:6,index:o}),s.removeAttribute(g));if(Rt.test(s.tagName)){let g=s.textContent.split(L),S=g.length-1;if(S>0){s.textContent=V?V.emptyScript:"";for(let R=0;R<S;R++)s.append(g[R],G()),M.nextNode(),d.push({type:2,index:++o});s.append(g[S],G())}}}else if(s.nodeType===8)if(s.data===Ct)d.push({type:2,index:o});else{let g=-1;for(;(g=s.data.indexOf(L,g+1))!==-1;)d.push({type:7,index:o}),g+=L.length-1}o++}}static createElement(e,t){let r=z.createElement("template");return r.innerHTML=e,r}};function P(i,e,t=i,r){if(e===D)return e;let s=r!==void 0?t._$Co?.[r]:t._$Cl,o=K(e)?void 0:e._$litDirective$;return s?.constructor!==o&&(s?._$AO?.(!1),o===void 0?s=void 0:(s=new o(i),s._$AT(i,t,r)),r!==void 0?(t._$Co??=[])[r]=s:t._$Cl=s),s!==void 0&&(e=P(i,s._$AS(i,e.values),s,r)),e}var it=class{constructor(e,t){this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=t}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(e){let{el:{content:t},parts:r}=this._$AD,s=(e?.creationScope??z).importNode(t,!0);M.currentNode=s;let o=M.nextNode(),a=0,c=0,d=r[0];for(;d!==void 0;){if(a===d.index){let p;d.type===2?p=new F(o,o.nextSibling,this,e):d.type===1?p=new d.ctor(o,d.name,d.strings,this,e):d.type===6&&(p=new ct(o,this,e)),this._$AV.push(p),d=r[++c]}a!==d?.index&&(o=M.nextNode(),a++)}return M.currentNode=z,s}p(e){let t=0;for(let r of this._$AV)r!==void 0&&(r.strings!==void 0?(r._$AI(e,r,t),t+=r.strings.length-2):r._$AI(e[t])),t++}},F=class i{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(e,t,r,s){this.type=2,this._$AH=f,this._$AN=void 0,this._$AA=e,this._$AB=t,this._$AM=r,this.options=s,this._$Cv=s?.isConnected??!0}get parentNode(){let e=this._$AA.parentNode,t=this._$AM;return t!==void 0&&e?.nodeType===11&&(e=t.parentNode),e}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(e,t=this){e=P(this,e,t),K(e)?e===f||e==null||e===""?(this._$AH!==f&&this._$AR(),this._$AH=f):e!==this._$AH&&e!==D&&this._(e):e._$litType$!==void 0?this.$(e):e.nodeType!==void 0?this.T(e):Vt(e)?this.k(e):this._(e)}O(e){return this._$AA.parentNode.insertBefore(e,this._$AB)}T(e){this._$AH!==e&&(this._$AR(),this._$AH=this.O(e))}_(e){this._$AH!==f&&K(this._$AH)?this._$AA.nextSibling.data=e:this.T(z.createTextNode(e)),this._$AH=e}$(e){let{values:t,_$litType$:r}=e,s=typeof r=="number"?this._$AC(e):(r.el===void 0&&(r.el=B.createElement(Lt(r.h,r.h[0]),this.options)),r);if(this._$AH?._$AD===s)this._$AH.p(t);else{let o=new it(s,this),a=o.u(this.options);o.p(t),this.T(a),this._$AH=o}}_$AC(e){let t=At.get(e.strings);return t===void 0&&At.set(e.strings,t=new B(e)),t}k(e){pt(this._$AH)||(this._$AH=[],this._$AR());let t=this._$AH,r,s=0;for(let o of e)s===t.length?t.push(r=new i(this.O(G()),this.O(G()),this,this.options)):r=t[s],r._$AI(o),s++;s<t.length&&(this._$AR(r&&r._$AB.nextSibling,s),t.length=s)}_$AR(e=this._$AA.nextSibling,t){for(this._$AP?.(!1,!0,t);e!==this._$AB;){let r=xt(e).nextSibling;xt(e).remove(),e=r}}setConnected(e){this._$AM===void 0&&(this._$Cv=e,this._$AP?.(e))}},U=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(e,t,r,s,o){this.type=1,this._$AH=f,this._$AN=void 0,this.element=e,this.name=t,this._$AM=s,this.options=o,r.length>2||r[0]!==""||r[1]!==""?(this._$AH=Array(r.length-1).fill(new String),this.strings=r):this._$AH=f}_$AI(e,t=this,r,s){let o=this.strings,a=!1;if(o===void 0)e=P(this,e,t,0),a=!K(e)||e!==this._$AH&&e!==D,a&&(this._$AH=e);else{let c=e,d,p;for(e=o[0],d=0;d<o.length-1;d++)p=P(this,c[r+d],t,d),p===D&&(p=this._$AH[d]),a||=!K(p)||p!==this._$AH[d],p===f?e=f:e!==f&&(e+=(p??"")+o[d+1]),this._$AH[d]=p}a&&!s&&this.j(e)}j(e){e===f?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,e??"")}},at=class extends U{constructor(){super(...arguments),this.type=3}j(e){this.element[this.name]=e===f?void 0:e}},nt=class extends U{constructor(){super(...arguments),this.type=4}j(e){this.element.toggleAttribute(this.name,!!e&&e!==f)}},lt=class extends U{constructor(e,t,r,s,o){super(e,t,r,s,o),this.type=5}_$AI(e,t=this){if((e=P(this,e,t,0)??f)===D)return;let r=this._$AH,s=e===f&&r!==f||e.capture!==r.capture||e.once!==r.once||e.passive!==r.passive,o=e!==f&&(r===f||s);s&&this.element.removeEventListener(this.name,this,r),o&&this.element.addEventListener(this.name,this,e),this._$AH=e}handleEvent(e){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,e):this._$AH.handleEvent(e)}},ct=class{constructor(e,t,r){this.element=e,this.type=6,this._$AN=void 0,this._$AM=t,this.options=r}get _$AU(){return this._$AM._$AU}_$AI(e){P(this,e)}};var ee=dt.litHtmlPolyfillSupport;ee?.(B,F),(dt.litHtmlVersions??=[]).push("3.3.2");var Tt=(i,e,t)=>{let r=t?.renderBefore??e,s=r._$litPart$;if(s===void 0){let o=t?.renderBefore??null;r._$litPart$=s=new F(e.insertBefore(G(),o),o,void 0,t??{})}return s._$AI(i),s};var ut=globalThis,v=class extends C{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){let e=super.createRenderRoot();return this.renderOptions.renderBefore??=e.firstChild,e}update(e){let t=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(e),this._$Do=Tt(t,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return D}};v._$litElement$=!0,v.finalized=!0,ut.litElementHydrateSupport?.({LitElement:v});var re=ut.litElementPolyfillSupport;re?.({LitElement:v});(ut.litElementVersions??=[]).push("4.2.2");var x=i=>(e,t)=>{t!==void 0?t.addInitializer(()=>{customElements.define(i,e)}):customElements.define(i,e)};var se={attribute:!0,type:String,converter:O,reflect:!1,hasChanged:Y},oe=(i=se,e,t)=>{let{kind:r,metadata:s}=t,o=globalThis.litPropertyMetadata.get(s);if(o===void 0&&globalThis.litPropertyMetadata.set(s,o=new Map),r==="setter"&&((i=Object.create(i)).wrapped=!0),o.set(t.name,i),r==="accessor"){let{name:a}=t;return{set(c){let d=e.get.call(this);e.set.call(this,c),this.requestUpdate(a,d,i,!0,c)},init(c){return c!==void 0&&this.C(a,void 0,i,c),c}}}if(r==="setter"){let{name:a}=t;return function(c){let d=this[a];e.call(this,c),this.requestUpdate(a,d,i,!0,c)}}throw Error("Unsupported decorator location: "+r)};function m(i){return(e,t)=>typeof t=="object"?oe(i,e,t):((r,s,o)=>{let a=s.hasOwnProperty(o);return s.constructor.createProperty(o,r),a?Object.getOwnPropertyDescriptor(s,o):void 0})(i,e,t)}function h(i){return m({...i,state:!0,attribute:!1})}async function Ht(i){return i.callWS({type:"loxone/list_entries"})}async function Mt(i,e){return i.callWS({type:"loxone/get_devices",...e?{miniserver:e}:{}})}async function zt(i,e){return i.callWS({type:"loxone/get_areas",...e?{miniserver:e}:{}})}async function Dt(i,e){await i.callService("loxone","sync_areas",{create_areas:e})}async function Pt(i,e){return i.callWS({type:"loxone/get_status",...e?{miniserver:e}:{}})}async function Ut(i,e,t){return i.callWS({type:"loxone/get_control_detail",uuid:e,...t?{miniserver:t}:{}})}async function Nt(i,e){return i.callWS({type:"loxone/get_structure",...e?{miniserver:e}:{}})}var b=class extends v{constructor(){super(...arguments);this.refreshKey=0;this._devices=[];this._filter="";this._filterDomain="";this._filterRoom="";this._filterStatus="";this._loading=!0;this._error="";this._sortKey="room";this._sortDir="asc";this._detail=null;this._detailLoading=!1}connectedCallback(){super.connectedCallback(),this._loadDevices()}updated(t){t.has("refreshKey")&&t.get("refreshKey")!==void 0&&this._loadDevices()}async _loadDevices(){this._loading=!0,this._error="";try{let t=await Mt(this.hass,this.miniserverId);this._devices=t.devices}catch(t){this._error=t instanceof Error?t.message:String(t)}finally{this._loading=!1}}get _allDomains(){let t=new Set;for(let r of this._devices)for(let s of r.ha_entities)t.add(s.entity_id.split(".")[0]);return[...t].sort()}get _allRooms(){let t=new Set;for(let r of this._devices)r.room&&t.add(r.room);return[...t].sort()}get _filteredDevices(){let t=this._devices;if(this._filter){let r=this._filter.toLowerCase();t=t.filter(s=>s.name.toLowerCase().includes(r)||s.type.toLowerCase().includes(r)||s.room.toLowerCase().includes(r)||s.ha_entities.some(o=>o.entity_id.toLowerCase().includes(r)))}if(this._filterDomain){let r=this._filterDomain;t=t.filter(s=>s.ha_entities.some(o=>o.entity_id.startsWith(r+".")))}if(this._filterRoom&&(t=t.filter(r=>r.room===this._filterRoom)),this._filterStatus)switch(this._filterStatus){case"enabled":t=t.filter(r=>r.ha_entities.length>0&&r.ha_entities.some(s=>!s.disabled_by));break;case"disabled":t=t.filter(r=>r.ha_entities.some(s=>!!s.disabled_by));break;case"no-entity":t=t.filter(r=>r.ha_entities.length===0);break}return this._sortDevices(t)}_sortDevices(t){let r=this._sortDir==="asc"?1:-1,s=(p,u)=>{let g=0;switch(this._sortKey){case"name":g=p.name.localeCompare(u.name);break;case"type":g=p.type.localeCompare(u.type)||p.name.localeCompare(u.name);break;case"room":g=(p.room||"").localeCompare(u.room||"")||p.name.localeCompare(u.name);break;case"entities":g=p.ha_entities.length-u.ha_entities.length;break}return g*r},o=new Set(t.filter(p=>!p.parent).map(p=>p.uuid)),a=new Map,c=[];for(let p of t)if(p.parent&&o.has(p.parent)){let u=a.get(p.parent)||[];u.push(p),a.set(p.parent,u)}else c.push(p);c.sort(s);for(let p of a.values())p.sort(s);let d=[];for(let p of c){d.push(p);let u=a.get(p.uuid);u&&d.push(...u)}return d}_toggleSort(t){this._sortKey===t?this._sortDir=this._sortDir==="asc"?"desc":"asc":(this._sortKey=t,this._sortDir="asc")}_sortIndicator(t){return this._sortKey!==t?f:n`<span class="sort-arrow"
+var qt=Object.defineProperty;var Zt=Object.getOwnPropertyDescriptor;var d=(i,e,t,s)=>{for(var r=s>1?void 0:s?Zt(e,t):e,o=i.length-1,a;o>=0;o--)(a=i[o])&&(r=(s?a(e,t,r):a(r))||r);return s&&r&&qt(e,t,r),r};var Q=globalThis,Y=Q.ShadowRoot&&(Q.ShadyCSS===void 0||Q.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,it=Symbol(),bt=new WeakMap,B=class{constructor(e,t,s){if(this._$cssResult$=!0,s!==it)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=e,this.t=t}get styleSheet(){let e=this.o,t=this.t;if(Y&&e===void 0){let s=t!==void 0&&t.length===1;s&&(e=bt.get(t)),e===void 0&&((this.o=e=new CSSStyleSheet).replaceSync(this.cssText),s&&bt.set(t,e))}return e}toString(){return this.cssText}},xt=i=>new B(typeof i=="string"?i:i+"",void 0,it),_=(i,...e)=>{let t=i.length===1?i[0]:e.reduce((s,r,o)=>s+(a=>{if(a._$cssResult$===!0)return a.cssText;if(typeof a=="number")return a;throw Error("Value passed to 'css' function must be a 'css' function result: "+a+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(r)+i[o+1],i[0]);return new B(t,i,it)},_t=(i,e)=>{if(Y)i.adoptedStyleSheets=e.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(let t of e){let s=document.createElement("style"),r=Q.litNonce;r!==void 0&&s.setAttribute("nonce",r),s.textContent=t.cssText,i.appendChild(s)}},nt=Y?i=>i:i=>i instanceof CSSStyleSheet?(e=>{let t="";for(let s of e.cssRules)t+=s.cssText;return xt(t)})(i):i;var{is:Jt,defineProperty:Xt,getOwnPropertyDescriptor:Qt,getOwnPropertyNames:Yt,getOwnPropertySymbols:Vt,getPrototypeOf:te}=Object,V=globalThis,yt=V.trustedTypes,ee=yt?yt.emptyScript:"",se=V.reactiveElementPolyfillSupport,K=(i,e)=>i,G={toAttribute(i,e){switch(e){case Boolean:i=i?ee:null;break;case Object:case Array:i=i==null?i:JSON.stringify(i)}return i},fromAttribute(i,e){let t=i;switch(e){case Boolean:t=i!==null;break;case Number:t=i===null?null:Number(i);break;case Object:case Array:try{t=JSON.parse(i)}catch{t=null}}return t}},tt=(i,e)=>!Jt(i,e),$t={attribute:!0,type:String,converter:G,reflect:!1,useDefault:!1,hasChanged:tt};Symbol.metadata??=Symbol("metadata"),V.litPropertyMetadata??=new WeakMap;var H=class extends HTMLElement{static addInitializer(e){this._$Ei(),(this.l??=[]).push(e)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(e,t=$t){if(t.state&&(t.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(e)&&((t=Object.create(t)).wrapped=!0),this.elementProperties.set(e,t),!t.noAccessor){let s=Symbol(),r=this.getPropertyDescriptor(e,s,t);r!==void 0&&Xt(this.prototype,e,r)}}static getPropertyDescriptor(e,t,s){let{get:r,set:o}=Qt(this.prototype,e)??{get(){return this[t]},set(a){this[t]=a}};return{get:r,set(a){let u=r?.call(this);o?.call(this,a),this.requestUpdate(e,u,s)},configurable:!0,enumerable:!0}}static getPropertyOptions(e){return this.elementProperties.get(e)??$t}static _$Ei(){if(this.hasOwnProperty(K("elementProperties")))return;let e=te(this);e.finalize(),e.l!==void 0&&(this.l=[...e.l]),this.elementProperties=new Map(e.elementProperties)}static finalize(){if(this.hasOwnProperty(K("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(K("properties"))){let t=this.properties,s=[...Yt(t),...Vt(t)];for(let r of s)this.createProperty(r,t[r])}let e=this[Symbol.metadata];if(e!==null){let t=litPropertyMetadata.get(e);if(t!==void 0)for(let[s,r]of t)this.elementProperties.set(s,r)}this._$Eh=new Map;for(let[t,s]of this.elementProperties){let r=this._$Eu(t,s);r!==void 0&&this._$Eh.set(r,t)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(e){let t=[];if(Array.isArray(e)){let s=new Set(e.flat(1/0).reverse());for(let r of s)t.unshift(nt(r))}else e!==void 0&&t.push(nt(e));return t}static _$Eu(e,t){let s=t.attribute;return s===!1?void 0:typeof s=="string"?s:typeof e=="string"?e.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(e=>this.enableUpdating=e),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(e=>e(this))}addController(e){(this._$EO??=new Set).add(e),this.renderRoot!==void 0&&this.isConnected&&e.hostConnected?.()}removeController(e){this._$EO?.delete(e)}_$E_(){let e=new Map,t=this.constructor.elementProperties;for(let s of t.keys())this.hasOwnProperty(s)&&(e.set(s,this[s]),delete this[s]);e.size>0&&(this._$Ep=e)}createRenderRoot(){let e=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return _t(e,this.constructor.elementStyles),e}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(e=>e.hostConnected?.())}enableUpdating(e){}disconnectedCallback(){this._$EO?.forEach(e=>e.hostDisconnected?.())}attributeChangedCallback(e,t,s){this._$AK(e,s)}_$ET(e,t){let s=this.constructor.elementProperties.get(e),r=this.constructor._$Eu(e,s);if(r!==void 0&&s.reflect===!0){let o=(s.converter?.toAttribute!==void 0?s.converter:G).toAttribute(t,s.type);this._$Em=e,o==null?this.removeAttribute(r):this.setAttribute(r,o),this._$Em=null}}_$AK(e,t){let s=this.constructor,r=s._$Eh.get(e);if(r!==void 0&&this._$Em!==r){let o=s.getPropertyOptions(r),a=typeof o.converter=="function"?{fromAttribute:o.converter}:o.converter?.fromAttribute!==void 0?o.converter:G;this._$Em=r;let u=a.fromAttribute(t,o.type);this[r]=u??this._$Ej?.get(r)??u,this._$Em=null}}requestUpdate(e,t,s,r=!1,o){if(e!==void 0){let a=this.constructor;if(r===!1&&(o=this[e]),s??=a.getPropertyOptions(e),!((s.hasChanged??tt)(o,t)||s.useDefault&&s.reflect&&o===this._$Ej?.get(e)&&!this.hasAttribute(a._$Eu(e,s))))return;this.C(e,t,s)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(e,t,{useDefault:s,reflect:r,wrapped:o},a){s&&!(this._$Ej??=new Map).has(e)&&(this._$Ej.set(e,a??t??this[e]),o!==!0||a!==void 0)||(this._$AL.has(e)||(this.hasUpdated||s||(t=void 0),this._$AL.set(e,t)),r===!0&&this._$Em!==e&&(this._$Eq??=new Set).add(e))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(t){Promise.reject(t)}let e=this.scheduleUpdate();return e!=null&&await e,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(let[r,o]of this._$Ep)this[r]=o;this._$Ep=void 0}let s=this.constructor.elementProperties;if(s.size>0)for(let[r,o]of s){let{wrapped:a}=o,u=this[r];a!==!0||this._$AL.has(r)||u===void 0||this.C(r,void 0,o,u)}}let e=!1,t=this._$AL;try{e=this.shouldUpdate(t),e?(this.willUpdate(t),this._$EO?.forEach(s=>s.hostUpdate?.()),this.update(t)):this._$EM()}catch(s){throw e=!1,this._$EM(),s}e&&this._$AE(t)}willUpdate(e){}_$AE(e){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(e)),this.updated(e)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(e){return!0}update(e){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM()}updated(e){}firstUpdated(e){}};H.elementStyles=[],H.shadowRootOptions={mode:"open"},H[K("elementProperties")]=new Map,H[K("finalized")]=new Map,se?.({ReactiveElement:H}),(V.reactiveElementVersions??=[]).push("2.1.2");var ut=globalThis,wt=i=>i,et=ut.trustedTypes,At=et?et.createPolicy("lit-html",{createHTML:i=>i}):void 0,Lt="$lit$",T=`lit$${Math.random().toFixed(9).slice(2)}$`,Ht="?"+T,re=`<${Ht}>`,P=document,F=()=>P.createComment(""),W=i=>i===null||typeof i!="object"&&typeof i!="function",gt=Array.isArray,oe=i=>gt(i)||typeof i?.[Symbol.iterator]=="function",at=`[ 	
+\f\r]`,j=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,Et=/-->/g,kt=/>/g,z=RegExp(`>|${at}(?:([^\\s"'>=/]+)(${at}*=${at}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`,"g"),St=/'/g,Ct=/"/g,Dt=/^(?:script|style|textarea|title)$/i,mt=i=>(e,...t)=>({_$litType$:i,strings:e,values:t}),c=mt(1),be=mt(2),xe=mt(3),U=Symbol.for("lit-noChange"),f=Symbol.for("lit-nothing"),Rt=new WeakMap,N=P.createTreeWalker(P,129);function Tt(i,e){if(!gt(i)||!i.hasOwnProperty("raw"))throw Error("invalid template strings array");return At!==void 0?At.createHTML(e):e}var ie=(i,e)=>{let t=i.length-1,s=[],r,o=e===2?"<svg>":e===3?"<math>":"",a=j;for(let u=0;u<t;u++){let l=i[u],p,g,m=-1,L=0;for(;L<l.length&&(a.lastIndex=L,g=a.exec(l),g!==null);)L=a.lastIndex,a===j?g[1]==="!--"?a=Et:g[1]!==void 0?a=kt:g[2]!==void 0?(Dt.test(g[2])&&(r=RegExp("</"+g[2],"g")),a=z):g[3]!==void 0&&(a=z):a===z?g[0]===">"?(a=r??j,m=-1):g[1]===void 0?m=-2:(m=a.lastIndex-g[2].length,p=g[1],a=g[3]===void 0?z:g[3]==='"'?Ct:St):a===Ct||a===St?a=z:a===Et||a===kt?a=j:(a=z,r=void 0);let D=a===z&&i[u+1].startsWith("/>")?" ":"";o+=a===j?l+re:m>=0?(s.push(p),l.slice(0,m)+Lt+l.slice(m)+T+D):l+T+(m===-2?u:D)}return[Tt(i,o+(i[t]||"<?>")+(e===2?"</svg>":e===3?"</math>":"")),s]},q=class i{constructor({strings:e,_$litType$:t},s){let r;this.parts=[];let o=0,a=0,u=e.length-1,l=this.parts,[p,g]=ie(e,t);if(this.el=i.createElement(p,s),N.currentNode=this.el.content,t===2||t===3){let m=this.el.content.firstChild;m.replaceWith(...m.childNodes)}for(;(r=N.nextNode())!==null&&l.length<u;){if(r.nodeType===1){if(r.hasAttributes())for(let m of r.getAttributeNames())if(m.endsWith(Lt)){let L=g[a++],D=r.getAttribute(m).split(T),X=/([.?@])?(.*)/.exec(L);l.push({type:1,index:o,name:X[2],strings:D,ctor:X[1]==="."?ct:X[1]==="?"?dt:X[1]==="@"?pt:O}),r.removeAttribute(m)}else m.startsWith(T)&&(l.push({type:6,index:o}),r.removeAttribute(m));if(Dt.test(r.tagName)){let m=r.textContent.split(T),L=m.length-1;if(L>0){r.textContent=et?et.emptyScript:"";for(let D=0;D<L;D++)r.append(m[D],F()),N.nextNode(),l.push({type:2,index:++o});r.append(m[L],F())}}}else if(r.nodeType===8)if(r.data===Ht)l.push({type:2,index:o});else{let m=-1;for(;(m=r.data.indexOf(T,m+1))!==-1;)l.push({type:7,index:o}),m+=T.length-1}o++}}static createElement(e,t){let s=P.createElement("template");return s.innerHTML=e,s}};function I(i,e,t=i,s){if(e===U)return e;let r=s!==void 0?t._$Co?.[s]:t._$Cl,o=W(e)?void 0:e._$litDirective$;return r?.constructor!==o&&(r?._$AO?.(!1),o===void 0?r=void 0:(r=new o(i),r._$AT(i,t,s)),s!==void 0?(t._$Co??=[])[s]=r:t._$Cl=r),r!==void 0&&(e=I(i,r._$AS(i,e.values),r,s)),e}var lt=class{constructor(e,t){this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=t}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(e){let{el:{content:t},parts:s}=this._$AD,r=(e?.creationScope??P).importNode(t,!0);N.currentNode=r;let o=N.nextNode(),a=0,u=0,l=s[0];for(;l!==void 0;){if(a===l.index){let p;l.type===2?p=new Z(o,o.nextSibling,this,e):l.type===1?p=new l.ctor(o,l.name,l.strings,this,e):l.type===6&&(p=new ht(o,this,e)),this._$AV.push(p),l=s[++u]}a!==l?.index&&(o=N.nextNode(),a++)}return N.currentNode=P,r}p(e){let t=0;for(let s of this._$AV)s!==void 0&&(s.strings!==void 0?(s._$AI(e,s,t),t+=s.strings.length-2):s._$AI(e[t])),t++}},Z=class i{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(e,t,s,r){this.type=2,this._$AH=f,this._$AN=void 0,this._$AA=e,this._$AB=t,this._$AM=s,this.options=r,this._$Cv=r?.isConnected??!0}get parentNode(){let e=this._$AA.parentNode,t=this._$AM;return t!==void 0&&e?.nodeType===11&&(e=t.parentNode),e}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(e,t=this){e=I(this,e,t),W(e)?e===f||e==null||e===""?(this._$AH!==f&&this._$AR(),this._$AH=f):e!==this._$AH&&e!==U&&this._(e):e._$litType$!==void 0?this.$(e):e.nodeType!==void 0?this.T(e):oe(e)?this.k(e):this._(e)}O(e){return this._$AA.parentNode.insertBefore(e,this._$AB)}T(e){this._$AH!==e&&(this._$AR(),this._$AH=this.O(e))}_(e){this._$AH!==f&&W(this._$AH)?this._$AA.nextSibling.data=e:this.T(P.createTextNode(e)),this._$AH=e}$(e){let{values:t,_$litType$:s}=e,r=typeof s=="number"?this._$AC(e):(s.el===void 0&&(s.el=q.createElement(Tt(s.h,s.h[0]),this.options)),s);if(this._$AH?._$AD===r)this._$AH.p(t);else{let o=new lt(r,this),a=o.u(this.options);o.p(t),this.T(a),this._$AH=o}}_$AC(e){let t=Rt.get(e.strings);return t===void 0&&Rt.set(e.strings,t=new q(e)),t}k(e){gt(this._$AH)||(this._$AH=[],this._$AR());let t=this._$AH,s,r=0;for(let o of e)r===t.length?t.push(s=new i(this.O(F()),this.O(F()),this,this.options)):s=t[r],s._$AI(o),r++;r<t.length&&(this._$AR(s&&s._$AB.nextSibling,r),t.length=r)}_$AR(e=this._$AA.nextSibling,t){for(this._$AP?.(!1,!0,t);e!==this._$AB;){let s=wt(e).nextSibling;wt(e).remove(),e=s}}setConnected(e){this._$AM===void 0&&(this._$Cv=e,this._$AP?.(e))}},O=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(e,t,s,r,o){this.type=1,this._$AH=f,this._$AN=void 0,this.element=e,this.name=t,this._$AM=r,this.options=o,s.length>2||s[0]!==""||s[1]!==""?(this._$AH=Array(s.length-1).fill(new String),this.strings=s):this._$AH=f}_$AI(e,t=this,s,r){let o=this.strings,a=!1;if(o===void 0)e=I(this,e,t,0),a=!W(e)||e!==this._$AH&&e!==U,a&&(this._$AH=e);else{let u=e,l,p;for(e=o[0],l=0;l<o.length-1;l++)p=I(this,u[s+l],t,l),p===U&&(p=this._$AH[l]),a||=!W(p)||p!==this._$AH[l],p===f?e=f:e!==f&&(e+=(p??"")+o[l+1]),this._$AH[l]=p}a&&!r&&this.j(e)}j(e){e===f?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,e??"")}},ct=class extends O{constructor(){super(...arguments),this.type=3}j(e){this.element[this.name]=e===f?void 0:e}},dt=class extends O{constructor(){super(...arguments),this.type=4}j(e){this.element.toggleAttribute(this.name,!!e&&e!==f)}},pt=class extends O{constructor(e,t,s,r,o){super(e,t,s,r,o),this.type=5}_$AI(e,t=this){if((e=I(this,e,t,0)??f)===U)return;let s=this._$AH,r=e===f&&s!==f||e.capture!==s.capture||e.once!==s.once||e.passive!==s.passive,o=e!==f&&(s===f||r);r&&this.element.removeEventListener(this.name,this,s),o&&this.element.addEventListener(this.name,this,e),this._$AH=e}handleEvent(e){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,e):this._$AH.handleEvent(e)}},ht=class{constructor(e,t,s){this.element=e,this.type=6,this._$AN=void 0,this._$AM=t,this.options=s}get _$AU(){return this._$AM._$AU}_$AI(e){I(this,e)}};var ne=ut.litHtmlPolyfillSupport;ne?.(q,Z),(ut.litHtmlVersions??=[]).push("3.3.2");var Mt=(i,e,t)=>{let s=t?.renderBefore??e,r=s._$litPart$;if(r===void 0){let o=t?.renderBefore??null;s._$litPart$=r=new Z(e.insertBefore(F(),o),o,void 0,t??{})}return r._$AI(i),r};var ft=globalThis,b=class extends H{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){let e=super.createRenderRoot();return this.renderOptions.renderBefore??=e.firstChild,e}update(e){let t=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(e),this._$Do=Mt(t,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return U}};b._$litElement$=!0,b.finalized=!0,ft.litElementHydrateSupport?.({LitElement:b});var ae=ft.litElementPolyfillSupport;ae?.({LitElement:b});(ft.litElementVersions??=[]).push("4.2.2");var y=i=>(e,t)=>{t!==void 0?t.addInitializer(()=>{customElements.define(i,e)}):customElements.define(i,e)};var le={attribute:!0,type:String,converter:G,reflect:!1,hasChanged:tt},ce=(i=le,e,t)=>{let{kind:s,metadata:r}=t,o=globalThis.litPropertyMetadata.get(r);if(o===void 0&&globalThis.litPropertyMetadata.set(r,o=new Map),s==="setter"&&((i=Object.create(i)).wrapped=!0),o.set(t.name,i),s==="accessor"){let{name:a}=t;return{set(u){let l=e.get.call(this);e.set.call(this,u),this.requestUpdate(a,l,i,!0,u)},init(u){return u!==void 0&&this.C(a,void 0,i,u),u}}}if(s==="setter"){let{name:a}=t;return function(u){let l=this[a];e.call(this,u),this.requestUpdate(a,l,i,!0,u)}}throw Error("Unsupported decorator location: "+s)};function v(i){return(e,t)=>typeof t=="object"?ce(i,e,t):((s,r,o)=>{let a=r.hasOwnProperty(o);return r.constructor.createProperty(o,s),a?Object.getOwnPropertyDescriptor(r,o):void 0})(i,e,t)}function h(i){return v({...i,state:!0,attribute:!1})}async function zt(i){return i.callWS({type:"loxone/list_entries"})}async function Nt(i,e){return i.callWS({type:"loxone/get_devices",...e?{miniserver:e}:{}})}async function Pt(i,e){return i.callWS({type:"loxone/get_areas",...e?{miniserver:e}:{}})}async function Ut(i,e){await i.callService("loxone","sync_areas",{create_areas:e})}async function It(i,e){return i.callWS({type:"loxone/get_status",...e?{miniserver:e}:{}})}async function Ot(i,e,t){return i.callWS({type:"loxone/get_control_detail",uuid:e,...t?{miniserver:t}:{}})}async function Bt(i,e){return i.callWS({type:"loxone/get_structure",...e?{miniserver:e}:{}})}var Kt={"Open sidebar":"Seitenleiste \xF6ffnen","Refresh current view":"Aktuelle Ansicht aktualisieren",Refresh:"Aktualisieren","Loxone sections":"Loxone-Bereiche",Devices:"Ger\xE4te",Areas:"Bereiche",Monitor:"Monitor",Logs:"Protokoll",Structure:"Struktur",Status:"Status","Error: {error}":"Fehler: {error}","Loxone Miniserver not loaded":"Der Miniserver ist nicht geladen",Name:"Name",Type:"Typ",Room:"Raum",controls:"Bausteine",Resume:"Fortsetzen",Pause:"Pause",Clear:"Leeren","Not connected":"Nicht verbunden","All Loxone controls with their Home Assistant entities. Click a row for UUIDs, details and entity states. Disabled entities are grey.":"Alle Loxone-Bausteine mit ihren Home-Assistant-Entit\xE4ten. Ein Klick auf eine Zeile zeigt UUIDs, Details und Zust\xE4nde. Deaktivierte Entit\xE4ten sind grau.","Loading devices\u2026":"Ger\xE4te werden geladen\u2026","Loading\u2026":"Wird geladen\u2026","Filter by name, type, room, or entity\u2026":"Nach Name, Typ, Raum oder Entit\xE4t filtern\u2026","All domains":"Alle Dom\xE4nen","All rooms":"Alle R\xE4ume","All statuses":"Alle Status",Enabled:"Aktiviert",Disabled:"Deaktiviert","No entity":"Ohne Entit\xE4t","HA entities":"HA-Entit\xE4ten","HA Entities":"HA-Entit\xE4ten","via the light controller":"\xFCber den Lichtcontroller","Close control details":"Details schlie\xDFen","sub-control of {name}":"Unterbaustein von {name}","State UUIDs":"Zustands-UUIDs",disabled:"deaktiviert","Last changed: {time}":"Zuletzt ge\xE4ndert: {time}","No HA entities":"Keine HA-Entit\xE4ten","No entity of its own: controlled via the light controller":"Keine eigene Entit\xE4t: wird \xFCber den Lichtcontroller gesteuert",Details:"Details","Maps Loxone rooms to Home Assistant areas. *Sync to existing areas* gives entities without an area the HA area named like their Loxone room; *Sync + create missing areas* also creates missing areas. Both apply to all Miniservers and never change an area that is already set.":"Ordnet Loxone-R\xE4ume den Bereichen in Home Assistant zu. *Vorhandenen Bereichen zuordnen* gibt Entit\xE4ten ohne Bereich den HA-Bereich, der wie ihr Loxone-Raum hei\xDFt. *Zuordnen und fehlende anlegen* legt zus\xE4tzlich fehlende Bereiche an. Beides gilt f\xFCr alle Miniserver und \xE4ndert nie einen bereits gesetzten Bereich.","Loading areas\u2026":"Bereiche werden geladen\u2026","Synced areas and created missing ones.":"Bereiche zugeordnet und fehlende angelegt.","Synced devices to existing areas.":"Vorhandenen Bereichen zugeordnet.","Sync to existing areas":"Vorhandenen Bereichen zuordnen","Sync + create missing areas":"Zuordnen und fehlende anlegen","{total} Loxone rooms mapped to HA areas":"{total} Loxone-R\xE4umen einem HA-Bereich zugeordnet","Loxone Room":"Loxone-Raum","HA Area":"HA-Bereich","Not mapped":"Nicht zugeordnet","Value updates from the Miniserver as they arrive. Use this to check whether an automation fires, or to find the UUID of a control by operating it. Keeps the last 500 events.":"Zeigt Wert\xE4nderungen des Miniservers, sobald sie eintreffen. Damit l\xE4sst sich pr\xFCfen, ob eine Automation ausl\xF6st, oder die UUID eines Bausteins finden, indem man ihn bedient. Die letzten 500 Ereignisse bleiben stehen.","Resume event stream":"Ereignisse fortsetzen","Pause event stream":"Ereignisse anhalten","Filter by name, room, UUID\u2026":"Nach Name, Raum oder UUID filtern\u2026","1 event":"1 Ereignis","{count} events":"{count} Ereignisse","Waiting for events\u2026":"Warte auf Ereignisse\u2026",Time:"Zeit",Value:"Wert","New log entries of the integration and `pyloxone_api` while this tab is open. Without a `logger:` setting, Home Assistant shows warnings and errors only. For more, add `custom_components.loxone: debug` under `logger:` in `configuration.yaml` and restart.":"Neue Protokolleintr\xE4ge der Integration und von `pyloxone_api`, solange dieser Tab offen ist. Ohne `logger:`-Einstellung zeigt Home Assistant nur Warnungen und Fehler. F\xFCr mehr `custom_components.loxone: debug` unter `logger:` in der `configuration.yaml` eintragen und neu starten.","Resume log streaming":"Protokoll fortsetzen","Pause log streaming":"Protokoll anhalten","Filter\u2026":"Filtern\u2026","All levels":"Alle Stufen","1 log entry":"1 Eintrag","{count} log entries":"{count} Eintr\xE4ge","Waiting for log messages\u2026":"Warte auf Protokolleintr\xE4ge\u2026","The controls from the structure file `LoxAPP3.json` with their sub-controls and states. Use this to check what the Miniserver exposes after a change in Loxone Config.":"Die Bausteine aus der Strukturdatei `LoxAPP3.json` mit ihren Unterbausteinen und Zust\xE4nden. Damit l\xE4sst sich pr\xFCfen, was der Miniserver nach einer \xC4nderung in Loxone Config bereitstellt.","Loading structure\u2026":"Struktur wird geladen\u2026","No data.":"Keine Daten.","No room":"Ohne Raum","No category":"Ohne Kategorie","Search controls\u2026":"Bausteine suchen\u2026","Group by room":"Nach Raum gruppieren","Group by category":"Nach Kategorie gruppieren","Group by type":"Nach Typ gruppieren","sub-controls":"Unterbausteine",rooms:"R\xE4ume",categories:"Kategorien","Connection, firmware and entity counts of the Miniserver. *Entities without state* are enabled entities that Home Assistant has no state for.":"Verbindung, Firmware und Anzahl der Entit\xE4ten des Miniservers. *Entit\xE4ten ohne Zustand* sind aktivierte Entit\xE4ten, zu denen Home Assistant keinen Zustand hat.","Loading status\u2026":"Status wird geladen\u2026","No status available.":"Kein Status verf\xFCgbar.",connected:"verbunden",disconnected:"getrennt",Connection:"Verbindung",Configuration:"Konfiguration",Diagnostics:"Diagnose",Host:"Host",Miniserver:"Miniserver",Serial:"Seriennummer",Firmware:"Firmware",Project:"Projekt",Location:"Standort",Controls:"Bausteine",Rooms:"R\xE4ume","Miniserver connection":"Verbindung zum Miniserver","Entities without state":"Entit\xE4ten ohne Zustand","All {count} enabled entities have state":"Alle {count} aktivierten Entit\xE4ten haben einen Zustand","{count} of {total} enabled entities without state:":"{count} von {total} aktivierten Entit\xE4ten ohne Zustand:"," \u2026 and {count} more":" \u2026 und {count} weitere","Disabled entities":"Deaktivierte Entit\xE4ten","{count} entities disabled":"{count} Entit\xE4ten deaktiviert","Integration summary":"Zusammenfassung","{controls} controls in {rooms} rooms, {total} HA entities ({enabled} enabled, {disabled} disabled)":"{controls} Bausteine in {rooms} R\xE4umen, {total} HA-Entit\xE4ten ({enabled} aktiviert, {disabled} deaktiviert)","Download diagnostics":"Diagnose herunterladen","Diagnostics downloaded":"Diagnose heruntergeladen","Failed to download diagnostics":"Diagnose konnte nicht heruntergeladen werden"};var de={de:Kt};function n(i,e,t={}){let s=(i?.language||"en").split("-")[0];return(de[s]?.[e]??e).replace(/\{(\w+)\}/g,(o,a)=>String(t[a]??o))}function E(i,e){return n(i,e).split(/(`[^`]+`|\*[^*]+\*)/).map(t=>t.length>2&&t.startsWith("`")?c`<code>${t.slice(1,-1)}</code>`:t.length>2&&t.startsWith("*")?c`<em>${t.slice(1,-1)}</em>`:t)}function $(i){let e=i?.message;return typeof e=="string"&&e?e:String(i)}function Gt(i,e){let t=i.parent?e.get(i.parent):void 0;return i.ha_entities.length===0&&/master(Value|Color)/.test(i.uuid)&&t?.type==="LightControllerV2"&&t.ha_entities.some(s=>s.entity_id.startsWith("light."))}var x=class extends b{constructor(){super(...arguments);this.refreshKey=0;this._devices=[];this._filter="";this._filterDomain="";this._filterRoom="";this._filterStatus="";this._loading=!0;this._error="";this._sortKey="room";this._sortDir="asc";this._detail=null;this._detailLoading=!1}connectedCallback(){super.connectedCallback(),this._loadDevices()}updated(t){t.has("refreshKey")&&t.get("refreshKey")!==void 0&&this._loadDevices()}async _loadDevices(){this._loading=!0,this._error="";try{let t=await Nt(this.hass,this.miniserverId);this._devices=t.devices}catch(t){this._error=$(t)}finally{this._loading=!1}}get _allDomains(){let t=new Set;for(let s of this._devices)for(let r of s.ha_entities)t.add(r.entity_id.split(".")[0]);return[...t].sort()}get _allRooms(){let t=new Set;for(let s of this._devices)s.room&&t.add(s.room);return[...t].sort()}get _filteredDevices(){let t=this._devices;if(this._filter){let s=this._filter.toLowerCase();t=t.filter(r=>r.name.toLowerCase().includes(s)||r.type.toLowerCase().includes(s)||r.room.toLowerCase().includes(s)||r.ha_entities.some(o=>o.entity_id.toLowerCase().includes(s)))}if(this._filterDomain){let s=this._filterDomain;t=t.filter(r=>r.ha_entities.some(o=>o.entity_id.startsWith(s+".")))}if(this._filterRoom&&(t=t.filter(s=>s.room===this._filterRoom)),this._filterStatus)switch(this._filterStatus){case"enabled":t=t.filter(s=>s.ha_entities.length>0&&s.ha_entities.some(r=>!r.disabled_by));break;case"disabled":t=t.filter(s=>s.ha_entities.some(r=>!!r.disabled_by));break;case"no-entity":t=t.filter(s=>s.ha_entities.length===0);break}return this._sortDevices(t)}_sortDevices(t){let s=this._sortDir==="asc"?1:-1,r=(p,g)=>{let m=0;switch(this._sortKey){case"name":m=p.name.localeCompare(g.name);break;case"type":m=p.type.localeCompare(g.type)||p.name.localeCompare(g.name);break;case"room":m=(p.room||"").localeCompare(g.room||"")||p.name.localeCompare(g.name);break;case"entities":m=p.ha_entities.length-g.ha_entities.length;break}return m*s},o=new Set(t.filter(p=>!p.parent).map(p=>p.uuid)),a=new Map,u=[];for(let p of t)if(p.parent&&o.has(p.parent)){let g=a.get(p.parent)||[];g.push(p),a.set(p.parent,g)}else u.push(p);u.sort(r);for(let p of a.values())p.sort(r);let l=[];for(let p of u){l.push(p);let g=a.get(p.uuid);g&&l.push(...g)}return l}_toggleSort(t){this._sortKey===t?this._sortDir=this._sortDir==="asc"?"desc":"asc":(this._sortKey=t,this._sortDir="asc")}_sortIndicator(t){return this._sortKey!==t?f:c`<span class="sort-arrow"
       >${this._sortDir==="asc"?"\u25B2":"\u25BC"}</span
-    >`}async _openDetail(t){this._detailLoading=!0,this._detail=null;try{this._detail=await Ut(this.hass,t,this.miniserverId)}catch(r){this._error=r instanceof Error?r.message:String(r)}finally{this._detailLoading=!1}}_closeDetail(){this._detail=null}render(){if(this._loading)return n`<p class="status">Loading devices…</p>`;if(this._error)return n`<p class="status error">Error: ${this._error}</p>`;let t=this._filteredDevices,r=new Set(t.map(c=>c.uuid)),s=new Map;for(let c of this._devices)for(let d of c.ha_entities){let p=d.entity_id.split(".")[0];s.set(p,(s.get(p)||0)+1)}let o=[...s.values()].reduce((c,d)=>c+d,0),a=[...s.entries()].sort((c,d)=>d[1]-c[1]).map(([c,d])=>`${d} ${c}`).join(", ");return n`
-      <p class="page-intro">
-        All Loxone controls discovered from the structure file, alongside their Home Assistant entities.
-        Click any row to inspect its UUIDs, details, and entity states. Disabled entities are grey.
-      </p>
+    >`}async _openDetail(t){this._detailLoading=!0,this._detail=null;try{this._detail=await Ot(this.hass,t,this.miniserverId)}catch(s){this._error=$(s)}finally{this._detailLoading=!1}}_isViaLightController(t){let s=new Map(this._devices.map(o=>[o.uuid,o])),r=s.get(t);return r!==void 0&&Gt(r,s)}_closeDetail(){this._detail=null}render(){if(this._loading)return c`<p class="status">${n(this.hass,"Loading devices\u2026")}</p>`;if(this._error)return c`<p class="status error">${n(this.hass,"Error: {error}",{error:n(this.hass,this._error)})}</p>`;let t=this._filteredDevices,s=new Map(this._devices.map(l=>[l.uuid,l])),r=new Set(t.map(l=>l.uuid)),o=new Map;for(let l of this._devices)for(let p of l.ha_entities){let g=p.entity_id.split(".")[0];o.set(g,(o.get(g)||0)+1)}let a=[...o.values()].reduce((l,p)=>l+p,0),u=[...o.entries()].sort((l,p)=>p[1]-l[1]).map(([l,p])=>`${p} ${l}`).join(", ");return c`
+      <p class="page-intro">${E(this.hass,"All Loxone controls with their Home Assistant entities. Click a row for UUIDs, details and entity states. Disabled entities are grey.")}</p>
       <div class="toolbar">
         <input
           type="search"
-          placeholder="Filter by name, type, room, or entity…"
+          placeholder=${n(this.hass,"Filter by name, type, room, or entity\u2026")}
           .value=${this._filter}
-          @input=${c=>{this._filter=c.target.value}}
+          @input=${l=>{this._filter=l.target.value}}
         />
         <select class="filter-select" .value=${this._filterDomain}
-          @change=${c=>{this._filterDomain=c.target.value}}>
-          <option value="">All domains</option>
-          ${this._allDomains.map(c=>n`<option value=${c}>${c}</option>`)}
+          @change=${l=>{this._filterDomain=l.target.value}}>
+          <option value="">${n(this.hass,"All domains")}</option>
+          ${this._allDomains.map(l=>c`<option value=${l}>${l}</option>`)}
         </select>
         <select class="filter-select" .value=${this._filterRoom}
-          @change=${c=>{this._filterRoom=c.target.value}}>
-          <option value="">All rooms</option>
-          ${this._allRooms.map(c=>n`<option value=${c}>${c}</option>`)}
+          @change=${l=>{this._filterRoom=l.target.value}}>
+          <option value="">${n(this.hass,"All rooms")}</option>
+          ${this._allRooms.map(l=>c`<option value=${l}>${l}</option>`)}
         </select>
         <select class="filter-select" .value=${this._filterStatus}
-          @change=${c=>{this._filterStatus=c.target.value}}>
-          <option value="">All statuses</option>
-          <option value="enabled">Enabled</option>
-          <option value="disabled">Disabled</option>
-          <option value="no-entity">No entity</option>
+          @change=${l=>{this._filterStatus=l.target.value}}>
+          <option value="">${n(this.hass,"All statuses")}</option>
+          <option value="enabled">${n(this.hass,"Enabled")}</option>
+          <option value="disabled">${n(this.hass,"Disabled")}</option>
+          <option value="no-entity">${n(this.hass,"No entity")}</option>
         </select>
       </div>
       <p class="summary">
-        <span class="count">${this._devices.length}</span> controls,
-        <span class="count">${o}</span> HA entities
-        ${a?n`<span class="domain-breakdown">(${a})</span>`:""}
+        <span class="count">${this._devices.length}</span> ${n(this.hass,"controls")},
+        <span class="count">${a}</span> ${n(this.hass,"HA entities")}
+        ${u?c`<span class="domain-breakdown">(${u})</span>`:""}
       </p>
       <table>
         <thead>
@@ -44,43 +41,43 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
               class=${this._sortKey==="name"?"active":""}
               @click=${()=>this._toggleSort("name")}
             >
-              Name${this._sortIndicator("name")}
+              ${n(this.hass,"Name")}${this._sortIndicator("name")}
             </th>
             <th
               class=${this._sortKey==="type"?"active":""}
               @click=${()=>this._toggleSort("type")}
             >
-              Type${this._sortIndicator("type")}
+              ${n(this.hass,"Type")}${this._sortIndicator("type")}
             </th>
             <th
               class=${this._sortKey==="room"?"active":""}
               @click=${()=>this._toggleSort("room")}
             >
-              Room${this._sortIndicator("room")}
+              ${n(this.hass,"Room")}${this._sortIndicator("room")}
             </th>
             <th
               class=${this._sortKey==="entities"?"active":""}
               @click=${()=>this._toggleSort("entities")}
             >
-              HA Entities${this._sortIndicator("entities")}
+              ${n(this.hass,"HA Entities")}${this._sortIndicator("entities")}
             </th>
           </tr>
         </thead>
         <tbody>
-          ${t.map(c=>n`
-              <tr class="${c.parent&&r.has(c.parent)?"sub-control":""} clickable"
-                  @click=${()=>this._openDetail(c.uuid)}>
-                <td>${c.name}</td>
-                <td><span class="badge">${c.type}</span></td>
-                <td>${c.room||"\u2014"}</td>
+          ${t.map(l=>c`
+              <tr class="${l.parent&&r.has(l.parent)?"sub-control":""} clickable"
+                  @click=${()=>this._openDetail(l.uuid)}>
+                <td>${l.name}</td>
+                <td><span class="badge">${l.type}</span></td>
+                <td>${l.room||"\u2014"}</td>
                 <td>
-                  ${c.ha_entities.length===0?n`<span style="color: var(--secondary-text-color)"
-                        >—</span
-                      >`:c.ha_entities.map(d=>n`
+                  ${l.ha_entities.length===0?c`<span style="color: var(--secondary-text-color)"
+                        >${Gt(l,s)?n(this.hass,"via the light controller"):"\u2014"}</span
+                      >`:l.ha_entities.map(p=>c`
                           <span
-                            class="entity-chip ${d.disabled_by?"disabled":""}"
+                            class="entity-chip ${p.disabled_by?"disabled":""}"
                           >
-                            ${d.entity_id}
+                            ${p.entity_id}
                           </span>
                         `)}
                 </td>
@@ -88,15 +85,15 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
             `)}
         </tbody>
       </table>
-      ${this._detailLoading?n`<div class="drawer-overlay"><div class="drawer"><p class="status">Loading…</p></div></div>`:""}
+      ${this._detailLoading?c`<div class="drawer-overlay"><div class="drawer"><p class="status">${n(this.hass,"Loading\u2026")}</p></div></div>`:""}
       ${this._detail?this._renderDrawer(this._detail):""}
-    `}_renderDrawer(t){let r=Object.entries(t.states);return n`
+    `}_renderDrawer(t){let s=Object.entries(t.states);return c`
       <div class="drawer-overlay" @click=${this._closeDetail}></div>
-      <div class="drawer" @click=${s=>s.stopPropagation()}>
+      <div class="drawer" @click=${r=>r.stopPropagation()}>
         <button
           type="button"
           class="close-btn"
-          aria-label="Close control details"
+          aria-label=${n(this.hass,"Close control details")}
           @click=${this._closeDetail}
         >
           ✕
@@ -104,46 +101,46 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
         <h2>${t.name}</h2>
         <div class="sub-title">
           <span class="badge">${t.type}</span>
-          ${t.room?n` — ${t.room}`:""}
-          ${t.category?n` — ${t.category}`:""}
-          ${t.parent_name?n` (sub-control of ${t.parent_name})`:""}
+          ${t.room?c` — ${t.room}`:""}
+          ${t.category?c` — ${t.category}`:""}
+          ${t.parent_name?c` (${n(this.hass,"sub-control of {name}",{name:t.parent_name})})`:""}
         </div>
         <div class="detail-row">
           <span class="detail-label">UUID</span>
           <span class="detail-value">${t.uuid}</span>
         </div>
-        ${r.length>0?n`
-          <div class="section-title">State UUIDs (${r.length})</div>
-          ${r.map(([s,o])=>n`
+        ${s.length>0?c`
+          <div class="section-title">${n(this.hass,"State UUIDs")} (${s.length})</div>
+          ${s.map(([r,o])=>c`
             <div class="detail-row">
-              <span class="detail-label">${s}</span>
+              <span class="detail-label">${r}</span>
               <span class="detail-value">${Array.isArray(o)?o.join(", "):o}</span>
             </div>
           `)}
         `:""}
-        ${t.ha_entities.length>0?n`
-          <div class="section-title">HA Entities (${t.ha_entities.length})</div>
-          ${t.ha_entities.map(s=>n`
+        ${t.ha_entities.length>0?c`
+          <div class="section-title">${n(this.hass,"HA Entities")} (${t.ha_entities.length})</div>
+          ${t.ha_entities.map(r=>c`
             <div class="entity-row">
               <div style="display:flex;justify-content:space-between;align-items:center">
-                <span>${s.entity_id}</span>
-                <span class="badge" style="${s.disabled_by?"background:var(--disabled-text-color,#bdbdbd)":"background:var(--success-color,#4caf50);color:#fff"}">${s.disabled_by?"disabled":s.state??"\u2014"}</span>
+                <span>${r.entity_id}</span>
+                <span class="badge" style="${r.disabled_by?"background:var(--disabled-text-color,#bdbdbd)":"background:var(--success-color,#4caf50);color:#fff"}">${r.disabled_by?n(this.hass,"disabled"):r.state??"\u2014"}</span>
               </div>
-              ${s.last_changed?n`<div style="font-size:11px;color:var(--secondary-text-color);margin-top:2px">Last changed: ${new Date(s.last_changed).toLocaleString()}</div>`:""}
+              ${r.last_changed?c`<div style="font-size:11px;color:var(--secondary-text-color);margin-top:2px">${n(this.hass,"Last changed: {time}",{time:new Date(r.last_changed).toLocaleString(this.hass.language||"en")})}</div>`:""}
             </div>
           `)}
-        `:n`<div class="section-title">No HA entities</div>`}
-        ${Object.keys(t.details).length>0?n`
-          <div class="section-title">Details</div>
-          ${Object.entries(t.details).map(([s,o])=>n`
+        `:c`<div class="section-title">${this._isViaLightController(t.uuid)?n(this.hass,"No entity of its own: controlled via the light controller"):n(this.hass,"No HA entities")}</div>`}
+        ${Object.keys(t.details).length>0?c`
+          <div class="section-title">${n(this.hass,"Details")}</div>
+          ${Object.entries(t.details).map(([r,o])=>c`
             <div class="detail-row">
-              <span class="detail-label">${s}</span>
+              <span class="detail-label">${r}</span>
               <span class="detail-value">${typeof o=="object"?JSON.stringify(o):String(o)}</span>
             </div>
           `)}
         `:""}
       </div>
-    `}};b.styles=_`
+    `}};x.styles=_`
     :host {
       display: block;
     }
@@ -305,54 +302,48 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
       padding: 6px 0; border-bottom: 1px solid var(--divider-color, #e0e0e0); font-size: 13px;
     }
     .drawer .entity-row:last-child { border-bottom: none; }
-  `,l([m({attribute:!1})],b.prototype,"hass",2),l([m({type:Number})],b.prototype,"refreshKey",2),l([m({type:String})],b.prototype,"miniserverId",2),l([h()],b.prototype,"_devices",2),l([h()],b.prototype,"_filter",2),l([h()],b.prototype,"_filterDomain",2),l([h()],b.prototype,"_filterRoom",2),l([h()],b.prototype,"_filterStatus",2),l([h()],b.prototype,"_loading",2),l([h()],b.prototype,"_error",2),l([h()],b.prototype,"_sortKey",2),l([h()],b.prototype,"_sortDir",2),l([h()],b.prototype,"_detail",2),l([h()],b.prototype,"_detailLoading",2),b=l([x("devices-view")],b);function W(i,e){i.dispatchEvent(new CustomEvent("hass-notification",{bubbles:!0,composed:!0,detail:{message:e,duration:4e3}}))}var y=class extends v{constructor(){super(...arguments);this.refreshKey=0;this._rooms=[];this._haAreas=[];this._loading=!0;this._syncing=!1;this._error="";this._message=""}connectedCallback(){super.connectedCallback(),this._load()}updated(t){t.has("refreshKey")&&t.get("refreshKey")!==void 0&&this._load()}async _load(){this._loading=!0,this._error="";try{let t=await zt(this.hass,this.miniserverId);this._rooms=t.rooms,this._haAreas=t.ha_areas}catch(t){this._error=t instanceof Error?t.message:String(t)}finally{this._loading=!1}}async _syncAreas(t){this._syncing=!0,this._message="",this._error="";try{await Dt(this.hass,t),this._message=t?"Synced areas and created missing ones.":"Synced devices to existing areas.",W(this,this._message),await this._load()}catch(r){this._error=r instanceof Error?r.message:String(r)}finally{this._syncing=!1}}render(){if(this._loading)return n`<p class="status">Loading areas…</p>`;if(this._error)return n`<p class="status error">Error: ${this._error}</p>`;let t=this._rooms.filter(s=>s.ha_area_id).length,r=this._rooms.length;return n`
-      <p class="page-intro">
-        Maps Loxone rooms to Home Assistant areas.
-        <em>Sync to existing areas</em> gives entities without an area the HA area named
-        like their Loxone room; <em>Sync and create</em> also creates missing areas.
-        Both apply to all Miniservers and never change an area that is already set.
-      </p>
+  `,d([v({attribute:!1})],x.prototype,"hass",2),d([v({type:Number})],x.prototype,"refreshKey",2),d([v({type:String})],x.prototype,"miniserverId",2),d([h()],x.prototype,"_devices",2),d([h()],x.prototype,"_filter",2),d([h()],x.prototype,"_filterDomain",2),d([h()],x.prototype,"_filterRoom",2),d([h()],x.prototype,"_filterStatus",2),d([h()],x.prototype,"_loading",2),d([h()],x.prototype,"_error",2),d([h()],x.prototype,"_sortKey",2),d([h()],x.prototype,"_sortDir",2),d([h()],x.prototype,"_detail",2),d([h()],x.prototype,"_detailLoading",2),x=d([y("devices-view")],x);function J(i,e){i.dispatchEvent(new CustomEvent("hass-notification",{bubbles:!0,composed:!0,detail:{message:e,duration:4e3}}))}var w=class extends b{constructor(){super(...arguments);this.refreshKey=0;this._rooms=[];this._haAreas=[];this._loading=!0;this._syncing=!1;this._error="";this._message=""}connectedCallback(){super.connectedCallback(),this._load()}updated(t){t.has("refreshKey")&&t.get("refreshKey")!==void 0&&this._load()}async _load(){this._loading=!0,this._error="";try{let t=await Pt(this.hass,this.miniserverId);this._rooms=t.rooms,this._haAreas=t.ha_areas}catch(t){this._error=$(t)}finally{this._loading=!1}}async _syncAreas(t){this._syncing=!0,this._message="",this._error="";try{await Ut(this.hass,t),this._message=t?n(this.hass,"Synced areas and created missing ones."):n(this.hass,"Synced devices to existing areas."),J(this,this._message),await this._load()}catch(s){this._error=$(s)}finally{this._syncing=!1}}render(){if(this._loading)return c`<p class="status">${n(this.hass,"Loading areas\u2026")}</p>`;if(this._error)return c`<p class="status error">${n(this.hass,"Error: {error}",{error:n(this.hass,this._error)})}</p>`;let t=this._rooms.filter(r=>r.ha_area_id).length,s=this._rooms.length;return c`
+      <p class="page-intro">${E(this.hass,"Maps Loxone rooms to Home Assistant areas. *Sync to existing areas* gives entities without an area the HA area named like their Loxone room; *Sync + create missing areas* also creates missing areas. Both apply to all Miniservers and never change an area that is already set.")}</p>
       <div class="toolbar">
         <button
           ?disabled=${this._syncing}
           @click=${()=>this._syncAreas(!1)}
         >
-          Sync to existing areas
+          ${n(this.hass,"Sync to existing areas")}
         </button>
         <button
           class="secondary"
           ?disabled=${this._syncing}
           @click=${()=>this._syncAreas(!0)}
         >
-          Sync + create missing areas
+          ${n(this.hass,"Sync + create missing areas")}
         </button>
       </div>
-      ${this._message?n`<p class="message">${this._message}</p>`:""}
+      ${this._message?c`<p class="message">${this._message}</p>`:""}
       <p class="summary">
-        <span class="count">${t}</span> / ${r} Loxone rooms mapped to
-        HA areas
+        <span class="count">${t}</span> / ${n(this.hass,"{total} Loxone rooms mapped to HA areas",{total:s})}
       </p>
       <table>
         <thead>
           <tr>
-            <th>Loxone Room</th>
-            <th>HA Area</th>
-            <th>Devices</th>
+            <th>${n(this.hass,"Loxone Room")}</th>
+            <th>${n(this.hass,"HA Area")}</th>
+            <th>${n(this.hass,"Devices")}</th>
           </tr>
         </thead>
         <tbody>
-          ${this._rooms.map(s=>n`
+          ${this._rooms.map(r=>c`
               <tr>
-                <td>${s.name}</td>
+                <td>${r.name}</td>
                 <td>
-                  ${s.ha_area_name?n`<span class="mapped">${s.ha_area_name}</span>`:n`<span class="unmapped">Not mapped</span>`}
+                  ${r.ha_area_name?c`<span class="mapped">${r.ha_area_name}</span>`:c`<span class="unmapped">${n(this.hass,"Not mapped")}</span>`}
                 </td>
-                <td>${s.device_count}</td>
+                <td>${r.device_count}</td>
               </tr>
             `)}
         </tbody>
       </table>
-    `}};y.styles=_`
+    `}};w.styles=_`
     :host {
       display: block;
     }
@@ -447,98 +438,93 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
       font-weight: 500;
       color: var(--primary-color, #03a9f4);
     }
-  `,l([m({attribute:!1})],y.prototype,"hass",2),l([m({type:Number})],y.prototype,"refreshKey",2),l([m({type:String})],y.prototype,"miniserverId",2),l([h()],y.prototype,"_rooms",2),l([h()],y.prototype,"_haAreas",2),l([h()],y.prototype,"_loading",2),l([h()],y.prototype,"_syncing",2),l([h()],y.prototype,"_error",2),l([h()],y.prototype,"_message",2),y=l([x("areas-view")],y);var k=class extends v{constructor(){super(...arguments);this.refreshKey=0;this._status=null;this._loading=!0;this._error=""}connectedCallback(){super.connectedCallback(),this._load()}updated(t){t.has("refreshKey")&&t.get("refreshKey")!==void 0&&this._load()}async _load(){this._loading=!0,this._error="";try{this._status=await Pt(this.hass,this.miniserverId)}catch(t){this._error=t instanceof Error?t.message:String(t)}finally{this._loading=!1}}render(){if(this._loading)return n`<p class="status">Loading status…</p>`;if(this._error)return n`<p class="status error">Error: ${this._error}</p>`;if(!this._status)return n`<p class="status">No status available.</p>`;let t=this._status,r=t.connection_state==="connected"?"conn-connected":t.connection_state==="reconnecting"?"conn-reconnecting":"conn-disconnected",s=t.entities_without_state.length;return n`
-      <p class="page-intro">
-        Miniserver connection state, firmware details, and entity counts at a glance.
-        <em>Entities without state</em> are enabled entities that
-        Home Assistant has no state for.
-      </p>
+  `,d([v({attribute:!1})],w.prototype,"hass",2),d([v({type:Number})],w.prototype,"refreshKey",2),d([v({type:String})],w.prototype,"miniserverId",2),d([h()],w.prototype,"_rooms",2),d([h()],w.prototype,"_haAreas",2),d([h()],w.prototype,"_loading",2),d([h()],w.prototype,"_syncing",2),d([h()],w.prototype,"_error",2),d([h()],w.prototype,"_message",2),w=d([y("areas-view")],w);var C=class extends b{constructor(){super(...arguments);this.refreshKey=0;this._status=null;this._loading=!0;this._error=""}connectedCallback(){super.connectedCallback(),this._load()}updated(t){t.has("refreshKey")&&t.get("refreshKey")!==void 0&&this._load()}async _load(){this._loading=!0,this._error="";try{this._status=await It(this.hass,this.miniserverId)}catch(t){this._error=$(t)}finally{this._loading=!1}}render(){if(this._loading)return c`<p class="status">${n(this.hass,"Loading status\u2026")}</p>`;if(this._error)return c`<p class="status error">${n(this.hass,"Error: {error}",{error:n(this.hass,this._error)})}</p>`;if(!this._status)return c`<p class="status">${n(this.hass,"No status available.")}</p>`;let t=this._status,s=t.connection_state==="connected"?"conn-connected":t.connection_state==="reconnecting"?"conn-reconnecting":"conn-disconnected",r=t.entities_without_state.length;return c`
+      <p class="page-intro">${E(this.hass,"Connection, firmware and entity counts of the Miniserver. *Entities without state* are enabled entities that Home Assistant has no state for.")}</p>
       <div class="grid">
         <div class="card">
-          <h3 class="card-title">Connection</h3>
+          <h3 class="card-title">${n(this.hass,"Connection")}</h3>
           <div class="info-row">
-            <span class="info-label">Status</span>
-            <span class="conn-badge ${r}">${t.connection_state}</span>
+            <span class="info-label">${n(this.hass,"Status")}</span>
+            <span class="conn-badge ${s}">${n(this.hass,t.connection_state)}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Host</span>
+            <span class="info-label">${n(this.hass,"Host")}</span>
             <span class="info-value">${t.host}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Miniserver</span>
+            <span class="info-label">${n(this.hass,"Miniserver")}</span>
             <span class="info-value"
               >${t.miniserver_name||"\u2014"}</span
             >
           </div>
           <div class="info-row">
-            <span class="info-label">Serial</span>
+            <span class="info-label">${n(this.hass,"Serial")}</span>
             <span class="info-value">${t.serial_number||"\u2014"}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Type</span>
+            <span class="info-label">${n(this.hass,"Type")}</span>
             <span class="info-value">${t.miniserver_type||"\u2014"}</span>
           </div>
         </div>
 
         <div class="card">
-          <h3 class="card-title">Configuration</h3>
+          <h3 class="card-title">${n(this.hass,"Configuration")}</h3>
           <div class="info-row">
-            <span class="info-label">Firmware</span>
+            <span class="info-label">${n(this.hass,"Firmware")}</span>
             <span class="info-value">${t.software_version||"\u2014"}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Project</span>
+            <span class="info-label">${n(this.hass,"Project")}</span>
             <span class="info-value">${t.project_name||"\u2014"}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Location</span>
+            <span class="info-label">${n(this.hass,"Location")}</span>
             <span class="info-value">${t.location||"\u2014"}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Controls</span>
+            <span class="info-label">${n(this.hass,"Controls")}</span>
             <span class="info-value">${t.controls_count}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Rooms</span>
+            <span class="info-label">${n(this.hass,"Rooms")}</span>
             <span class="info-value">${t.rooms_count}</span>
           </div>
         </div>
       </div>
 
-      <h3 class="diagnostics-title">Diagnostics</h3>
+      <h3 class="diagnostics-title">${n(this.hass,"Diagnostics")}</h3>
       <div class="diag-card">
         <div class="diag-item">
           <span class="diag-icon ${t.connection_state==="connected"?"diag-ok":"diag-warn"}"
             >${t.connection_state==="connected"?"\u2713":"\u26A0"}</span
           >
           <div>
-            <div class="diag-label">Miniserver connection</div>
-            <div class="diag-detail">${t.connection_state}</div>
+            <div class="diag-label">${n(this.hass,"Miniserver connection")}</div>
+            <div class="diag-detail">${n(this.hass,t.connection_state)}</div>
           </div>
         </div>
 
         <div class="diag-item">
-          <span class="diag-icon ${s===0?"diag-ok":"diag-warn"}"
-            >${s===0?"\u2713":"\u26A0"}</span
+          <span class="diag-icon ${r===0?"diag-ok":"diag-warn"}"
+            >${r===0?"\u2713":"\u26A0"}</span
           >
           <div>
-            <div class="diag-label">Entities without state</div>
+            <div class="diag-label">${n(this.hass,"Entities without state")}</div>
             <div class="diag-detail">
-              ${s===0?`All ${t.entities_enabled} enabled entities have state`:n`${s} of ${t.entities_enabled} enabled
-                    entities missing state:
+              ${r===0?n(this.hass,"All {count} enabled entities have state",{count:t.entities_enabled}):c`${n(this.hass,"{count} of {total} enabled entities without state:",{count:r,total:t.entities_enabled})}
                     <br />
-                    ${t.entities_without_state.slice(0,10).join(", ")}${s>10?` \u2026 and ${s-10} more`:""}`}
+                    ${t.entities_without_state.slice(0,10).join(", ")}${r>10?n(this.hass," \u2026 and {count} more",{count:r-10}):""}`}
             </div>
           </div>
         </div>
 
-        ${t.entities_disabled>0?n`
+        ${t.entities_disabled>0?c`
               <div class="diag-item">
                 <span class="diag-icon diag-ok">ℹ</span>
                 <div>
-                  <div class="diag-label">Disabled entities</div>
+                  <div class="diag-label">${n(this.hass,"Disabled entities")}</div>
                   <div class="diag-detail">
-                    ${t.entities_disabled} entities disabled
+                    ${n(this.hass,"{count} entities disabled",{count:t.entities_disabled})}
                   </div>
                 </div>
               </div>
@@ -547,18 +533,16 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
         <div class="diag-item">
           <span class="diag-icon diag-ok">ℹ</span>
           <div>
-            <div class="diag-label">Integration summary</div>
+            <div class="diag-label">${n(this.hass,"Integration summary")}</div>
             <div class="diag-detail">
-              ${t.controls_count} controls across ${t.rooms_count} rooms,
-              ${t.entities_total} HA entities (${t.entities_enabled}
-              enabled, ${t.entities_disabled} disabled)
+              ${n(this.hass,"{controls} controls in {rooms} rooms, {total} HA entities ({enabled} enabled, {disabled} disabled)",{controls:t.controls_count,rooms:t.rooms_count,total:t.entities_total,enabled:t.entities_enabled,disabled:t.entities_disabled})}
             </div>
           </div>
         </div>
       </div>
 
-      <button class="download-btn" @click=${this._downloadDiagnostics}>⬇ Download Diagnostics</button>
-    `}_downloadDiagnostics(){try{let t={status:this._status,exported:new Date().toISOString()},r=new Blob([JSON.stringify(t,null,2)],{type:"application/json"}),s=URL.createObjectURL(r),o=document.createElement("a");o.href=s,o.download=`loxone-diagnostics-${new Date().toISOString().slice(0,10)}.json`,document.body.appendChild(o),o.click(),document.body.removeChild(o),URL.revokeObjectURL(s),W(this,"Diagnostics downloaded")}catch{W(this,"Failed to download diagnostics")}}};k.styles=_`
+      <button class="download-btn" @click=${this._downloadDiagnostics}>⬇ ${n(this.hass,"Download diagnostics")}</button>
+    `}_downloadDiagnostics(){try{let t={status:this._status,exported:new Date().toISOString()},s=new Blob([JSON.stringify(t,null,2)],{type:"application/json"}),r=URL.createObjectURL(s),o=document.createElement("a");o.href=r,o.download=`loxone-diagnostics-${new Date().toISOString().slice(0,10)}.json`,document.body.appendChild(o),o.click(),document.body.removeChild(o),URL.revokeObjectURL(r),J(this,n(this.hass,"Diagnostics downloaded"))}catch{J(this,n(this.hass,"Failed to download diagnostics"))}}};C.styles=_`
     :host {
       display: block;
     }
@@ -694,57 +678,52 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
       transition: opacity 0.2s; margin-top: 16px;
     }
     .download-btn:hover { opacity: 0.75; }
-  `,l([m({attribute:!1})],k.prototype,"hass",2),l([m({type:Number})],k.prototype,"refreshKey",2),l([m({type:String})],k.prototype,"miniserverId",2),l([h()],k.prototype,"_status",2),l([h()],k.prototype,"_loading",2),l([h()],k.prototype,"_error",2),k=l([x("status-view")],k);var q=500,w=class extends v{constructor(){super(...arguments);this._events=[];this._paused=!1;this._filter="";this._connected=!1;this._error="";this._run=0;this._pendingEvents=[]}connectedCallback(){super.connectedCallback(),this._subscribe()}disconnectedCallback(){super.disconnectedCallback(),this._unsubscribe()}updated(t){t.has("miniserverId")&&this.isConnected&&(this._unsubscribe(),this._events=[],this._subscribe())}async _subscribe(){let t=++this._run;this._error="";try{let r=await this.hass.connection.subscribeMessage(s=>{let o=s;if(o.events){if(this._paused){this._pendingEvents.push(...o.events),this._pendingEvents.length>q&&(this._pendingEvents=this._pendingEvents.slice(-q));return}this._events=[...o.events,...this._events].slice(0,q)}},{type:"loxone/subscribe_events",...this.miniserverId?{miniserver:this.miniserverId}:{}});if(t!==this._run){r();return}this._unsub=r,this._connected=!0}catch(r){if(t!==this._run)return;this._error=r instanceof Error?r.message:String(r),this._connected=!1}}_unsubscribe(){this._run++,this._unsub&&(this._unsub(),this._unsub=void 0),this._connected=!1}_togglePause(){this._paused=!this._paused,!this._paused&&this._pendingEvents.length>0&&(this._events=[...this._pendingEvents,...this._events].slice(0,q),this._pendingEvents=[])}_clear(){this._events=[],this._pendingEvents=[]}_onFilterInput(t){this._filter=t.target.value.toLowerCase()}_formatTime(t){try{return new Date(t).toLocaleTimeString(this.hass.language||"en",{hour:"2-digit",minute:"2-digit",second:"2-digit",fractionalSecondDigits:1})}catch{return t}}_formatValue(t){return t==null?"\u2014":typeof t=="number"?Number.isInteger(t)?String(t):t.toFixed(2):typeof t=="object"?JSON.stringify(t):String(t)}render(){let t=this._filter,r=t?this._events.filter(s=>s.name.toLowerCase().includes(t)||s.room.toLowerCase().includes(t)||s.uuid.toLowerCase().includes(t)):this._events;return n`
-      <p class="page-intro">
-        Live event stream from the Miniserver WebSocket — every state change pushed by
-        Loxone appears here in real time. Useful for verifying automations fire, debugging
-        timing issues, or finding the UUID of a control by operating it physically.
-        Filter by name, room, or UUID. The stream buffers the last ${q} events.
-      </p>
+  `,d([v({attribute:!1})],C.prototype,"hass",2),d([v({type:Number})],C.prototype,"refreshKey",2),d([v({type:String})],C.prototype,"miniserverId",2),d([h()],C.prototype,"_status",2),d([h()],C.prototype,"_loading",2),d([h()],C.prototype,"_error",2),C=d([y("status-view")],C);var rt=500,k=class extends b{constructor(){super(...arguments);this._events=[];this._paused=!1;this._filter="";this._connected=!1;this._error="";this._run=0;this._pendingEvents=[]}connectedCallback(){super.connectedCallback(),this._subscribe()}disconnectedCallback(){super.disconnectedCallback(),this._unsubscribe()}updated(t){t.has("miniserverId")&&this.isConnected&&(this._unsubscribe(),this._events=[],this._subscribe())}async _subscribe(){let t=++this._run;this._error="";try{let s=await this.hass.connection.subscribeMessage(r=>{let o=r;if(o.events){if(this._paused){this._pendingEvents.push(...o.events),this._pendingEvents.length>rt&&(this._pendingEvents=this._pendingEvents.slice(-rt));return}this._events=[...o.events,...this._events].slice(0,rt)}},{type:"loxone/subscribe_events",...this.miniserverId?{miniserver:this.miniserverId}:{}});if(t!==this._run){s();return}this._unsub=s,this._connected=!0}catch(s){if(t!==this._run)return;this._error=$(s),this._connected=!1}}_unsubscribe(){this._run++,this._unsub&&(this._unsub(),this._unsub=void 0),this._connected=!1}_togglePause(){this._paused=!this._paused,!this._paused&&this._pendingEvents.length>0&&(this._events=[...this._pendingEvents,...this._events].slice(0,rt),this._pendingEvents=[])}_clear(){this._events=[],this._pendingEvents=[]}_onFilterInput(t){this._filter=t.target.value.toLowerCase()}_formatTime(t){try{return new Date(t).toLocaleTimeString(this.hass.language||"en",{hour:"2-digit",minute:"2-digit",second:"2-digit",fractionalSecondDigits:1})}catch{return t}}_formatValue(t){return t==null?"\u2014":typeof t=="number"?Number.isInteger(t)?String(t):t.toFixed(2):typeof t=="object"?JSON.stringify(t):String(t)}render(){let t=this._filter,s=t?this._events.filter(r=>r.name.toLowerCase().includes(t)||r.room.toLowerCase().includes(t)||r.uuid.toLowerCase().includes(t)):this._events;return c`
+      <p class="page-intro">${E(this.hass,"Value updates from the Miniserver as they arrive. Use this to check whether an automation fires, or to find the UUID of a control by operating it. Keeps the last 500 events.")}</p>
       <div class="toolbar">
         <span class="status-dot ${this._connected?"on":"off"}"></span>
         <button
           type="button"
           class="${this._paused?"active":""}"
           aria-pressed=${this._paused?"true":"false"}
-          aria-label=${this._paused?"Resume event stream":"Pause event stream"}
+          aria-label=${this._paused?n(this.hass,"Resume event stream"):n(this.hass,"Pause event stream")}
           @click=${this._togglePause}
         >
-          ${this._paused?"\u25B6 Resume":"\u23F8 Pause"}
+          ${this._paused?`\u25B6 ${n(this.hass,"Resume")}`:`\u23F8 ${n(this.hass,"Pause")}`}
         </button>
-        <button type="button" @click=${this._clear}>Clear</button>
+        <button type="button" @click=${this._clear}>${n(this.hass,"Clear")}</button>
         <input
           type="text"
-          placeholder="Filter by name, room, UUID…"
+          placeholder=${n(this.hass,"Filter by name, room, UUID\u2026")}
           .value=${this._filter}
           @input=${this._onFilterInput}
         />
-        <span class="count">${r.length} event${r.length!==1?"s":""}</span>
-        ${this._error?n`<span class="error">${this._error}</span>`:""}
+        <span class="count">${s.length===1?n(this.hass,"1 event"):n(this.hass,"{count} events",{count:s.length})}</span>
+        ${this._error?c`<span class="error">${n(this.hass,this._error)}</span>`:""}
       </div>
       <div class="log-container">
-        ${r.length===0?n`<div class="empty">
-              ${this._connected?"Waiting for events\u2026":"Not connected"}
-            </div>`:n`
+        ${s.length===0?c`<div class="empty">
+              ${this._connected?n(this.hass,"Waiting for events\u2026"):n(this.hass,"Not connected")}
+            </div>`:c`
               <div class="scroll-box">
                 <table>
                   <thead>
                     <tr>
-                      <th>Time</th>
-                      <th>Name</th>
-                      <th>Room</th>
-                      <th>Value</th>
+                      <th>${n(this.hass,"Time")}</th>
+                      <th>${n(this.hass,"Name")}</th>
+                      <th>${n(this.hass,"Room")}</th>
+                      <th>${n(this.hass,"Value")}</th>
                       <th>UUID</th>
                     </tr>
                   </thead>
                   <tbody>
-                    ${r.map(s=>n`
+                    ${s.map(r=>c`
                         <tr>
-                          <td class="ts">${this._formatTime(s.timestamp)}</td>
-                          <td class="name">${s.name||"\u2014"}</td>
-                          <td class="room">${s.room||"\u2014"}</td>
-                          <td class="value">${this._formatValue(s.value)}</td>
-                          <td class="uuid" title=${s.uuid}>${s.uuid}</td>
+                          <td class="ts">${this._formatTime(r.timestamp)}</td>
+                          <td class="name">${r.name||"\u2014"}</td>
+                          <td class="room">${r.room||"\u2014"}</td>
+                          <td class="value">${this._formatValue(r.value)}</td>
+                          <td class="uuid" title=${r.uuid}>${r.uuid}</td>
                         </tr>
                       `)}
                   </tbody>
@@ -752,7 +731,7 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
               </div>
             `}
       </div>
-    `}};w.styles=_`
+    `}};k.styles=_`
     :host {
       display: block;
     }
@@ -886,46 +865,40 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
       color: var(--error-color, #db4437);
       font-size: 13px;
     }
-  `,l([m({attribute:!1})],w.prototype,"hass",2),l([m({type:String})],w.prototype,"miniserverId",2),l([h()],w.prototype,"_events",2),l([h()],w.prototype,"_paused",2),l([h()],w.prototype,"_filter",2),l([h()],w.prototype,"_connected",2),l([h()],w.prototype,"_error",2),w=l([x("monitor-view")],w);var et=500,ie={DEBUG:"var(--secondary-text-color, #727272)",INFO:"var(--primary-color, #03a9f4)",WARNING:"var(--warning-color, #ff9800)",ERROR:"var(--error-color, #db4437)",CRITICAL:"var(--error-color, #db4437)"},It={DEBUG:10,INFO:20,WARNING:30,ERROR:40,CRITICAL:50},E=class extends v{constructor(){super(...arguments);this._logs=[];this._paused=!1;this._filter="";this._levelFilter="";this._connected=!1;this._error="";this._run=0;this._pending=[]}connectedCallback(){super.connectedCallback(),this._subscribe()}disconnectedCallback(){super.disconnectedCallback(),this._unsubscribe()}async _subscribe(){let t=++this._run;this._error="";try{let r=await this.hass.connection.subscribeMessage(s=>{let o=s;if(!o.message)return;let a={name:o.name,level:o.level,message:o.message,timestamp:o.timestamp};if(this._paused){this._pending.push(a),this._pending.length>et&&(this._pending=this._pending.slice(-et));return}this._logs=[a,...this._logs].slice(0,et)},{type:"loxone/subscribe_logs"});if(t!==this._run){r();return}this._unsub=r,this._connected=!0}catch(r){if(t!==this._run)return;this._error=r instanceof Error?r.message:String(r),this._connected=!1}}_unsubscribe(){this._run++,this._unsub&&(this._unsub(),this._unsub=void 0),this._connected=!1}_togglePause(){this._paused=!this._paused,!this._paused&&this._pending.length>0&&(this._logs=[...this._pending.reverse(),...this._logs].slice(0,et),this._pending=[])}_clear(){this._logs=[],this._pending=[]}_formatTime(t){try{return new Date(t*1e3).toLocaleTimeString(this.hass.language||"en",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}catch{return String(t)}}_shortName(t){return t.replace(/^custom_components\.loxone\.?/,"")}render(){let t=this._filter.toLowerCase(),r=this._levelFilter,s=this._logs;if(t&&(s=s.filter(o=>o.message.toLowerCase().includes(t)||o.name.toLowerCase().includes(t))),r){let o=It[r]??0;s=s.filter(a=>(It[a.level]??0)>=o)}return n`
-      <p class="page-intro">
-        Live log output from the integration and <code>pyloxone_api</code>, streamed over WebSocket.
-        To see <code>DEBUG</code> messages, add <code>custom_components.loxone: debug</code>
-        under <code>logger:</code> in your <code>configuration.yaml</code>, then restart.
-        Use the level filter to reduce noise, or the text filter to focus on a specific area.
-      </p>
+  `,d([v({attribute:!1})],k.prototype,"hass",2),d([v({type:String})],k.prototype,"miniserverId",2),d([h()],k.prototype,"_events",2),d([h()],k.prototype,"_paused",2),d([h()],k.prototype,"_filter",2),d([h()],k.prototype,"_connected",2),d([h()],k.prototype,"_error",2),k=d([y("monitor-view")],k);var ot=500,pe={DEBUG:"var(--secondary-text-color, #727272)",INFO:"var(--primary-color, #03a9f4)",WARNING:"var(--warning-color, #ff9800)",ERROR:"var(--error-color, #db4437)",CRITICAL:"var(--error-color, #db4437)"},jt={DEBUG:10,INFO:20,WARNING:30,ERROR:40,CRITICAL:50},S=class extends b{constructor(){super(...arguments);this._logs=[];this._paused=!1;this._filter="";this._levelFilter="";this._connected=!1;this._error="";this._run=0;this._pending=[]}connectedCallback(){super.connectedCallback(),this._subscribe()}disconnectedCallback(){super.disconnectedCallback(),this._unsubscribe()}async _subscribe(){let t=++this._run;this._error="";try{let s=await this.hass.connection.subscribeMessage(r=>{let o=r;if(!o.message)return;let a={name:o.name,level:o.level,message:o.message,timestamp:o.timestamp};if(this._paused){this._pending.push(a),this._pending.length>ot&&(this._pending=this._pending.slice(-ot));return}this._logs=[a,...this._logs].slice(0,ot)},{type:"loxone/subscribe_logs"});if(t!==this._run){s();return}this._unsub=s,this._connected=!0}catch(s){if(t!==this._run)return;this._error=$(s),this._connected=!1}}_unsubscribe(){this._run++,this._unsub&&(this._unsub(),this._unsub=void 0),this._connected=!1}_togglePause(){this._paused=!this._paused,!this._paused&&this._pending.length>0&&(this._logs=[...this._pending.reverse(),...this._logs].slice(0,ot),this._pending=[])}_clear(){this._logs=[],this._pending=[]}_formatTime(t){try{return new Date(t*1e3).toLocaleTimeString(this.hass.language||"en",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}catch{return String(t)}}_shortName(t){return t.replace(/^custom_components\.loxone\.?/,"")}render(){let t=this._filter.toLowerCase(),s=this._levelFilter,r=this._logs;if(t&&(r=r.filter(o=>o.message.toLowerCase().includes(t)||o.name.toLowerCase().includes(t))),s){let o=jt[s]??0;r=r.filter(a=>(jt[a.level]??0)>=o)}return c`
+      <p class="page-intro">${E(this.hass,"New log entries of the integration and `pyloxone_api` while this tab is open. Without a `logger:` setting, Home Assistant shows warnings and errors only. For more, add `custom_components.loxone: debug` under `logger:` in `configuration.yaml` and restart.")}</p>
       <div class="toolbar">
         <span class="status-dot ${this._connected?"on":"off"}"></span>
         <button
           type="button"
           class="${this._paused?"active":""}"
           aria-pressed=${this._paused?"true":"false"}
-          aria-label=${this._paused?"Resume log streaming":"Pause log streaming"}
+          aria-label=${this._paused?n(this.hass,"Resume log streaming"):n(this.hass,"Pause log streaming")}
           @click=${this._togglePause}
         >
-          ${this._paused?"\u25B6 Resume":"\u23F8 Pause"}
+          ${this._paused?`\u25B6 ${n(this.hass,"Resume")}`:`\u23F8 ${n(this.hass,"Pause")}`}
         </button>
-        <button type="button" @click=${this._clear}>Clear</button>
-        <input type="text" placeholder="Filter…" .value=${this._filter}
+        <button type="button" @click=${this._clear}>${n(this.hass,"Clear")}</button>
+        <input type="text" placeholder=${n(this.hass,"Filter\u2026")} .value=${this._filter}
           @input=${o=>{this._filter=o.target.value}} />
         <select .value=${this._levelFilter}
           @change=${o=>{this._levelFilter=o.target.value}}>
-          <option value="">All levels</option>
+          <option value="">${n(this.hass,"All levels")}</option>
           <option value="DEBUG">DEBUG+</option>
           <option value="INFO">INFO+</option>
           <option value="WARNING">WARNING+</option>
           <option value="ERROR">ERROR+</option>
         </select>
-        <span class="count">${s.length} log${s.length!==1?"s":""}</span>
-        ${this._error?n`<span class="error">${this._error}</span>`:""}
+        <span class="count">${r.length===1?n(this.hass,"1 log entry"):n(this.hass,"{count} log entries",{count:r.length})}</span>
+        ${this._error?c`<span class="error">${n(this.hass,this._error)}</span>`:""}
       </div>
-      <p class="hint">Showing warnings and errors by default. For debug/info logs, add <code>custom_components.loxone: debug</code> to your <code>logger:</code> in <code>configuration.yaml</code>.</p>
       <div class="log-container">
-        ${s.length===0?n`<div class="empty">${this._connected?"Waiting for log messages\u2026":"Not connected"}</div>`:n`
+        ${r.length===0?c`<div class="empty">${this._connected?n(this.hass,"Waiting for log messages\u2026"):n(this.hass,"Not connected")}</div>`:c`
             <div class="scroll-box">
-              ${s.map(o=>n`
+              ${r.map(o=>c`
                 <div class="log-line">
                   <span class="log-ts">${this._formatTime(o.timestamp)}</span>
-                  <span class="log-level" style="color:${ie[o.level]||"inherit"}">${o.level}</span>
+                  <span class="log-level" style="color:${pe[o.level]||"inherit"}">${o.level}</span>
                   <span class="log-name" title=${o.name}>${this._shortName(o.name)}</span>
                   <span class="log-msg">${o.message}</span>
                 </div>
@@ -933,7 +906,7 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
             </div>
           `}
       </div>
-    `}};E.styles=_`
+    `}};S.styles=_`
     :host { display: block; }
     .page-intro {
       font-size: 13px;
@@ -1006,52 +979,38 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
       color: var(--secondary-text-color); font-size: 14px;
       line-height: 1.6;
     }
-    .hint {
-      font-size: 12px; color: var(--secondary-text-color);
-      margin-bottom: 12px;
-    }
-    .hint code {
-      background: var(--secondary-background-color, #e8e8e8);
-      padding: 1px 5px; border-radius: 4px;
-      font-family: var(--ha-font-family-code, monospace);
-      font-size: 11px;
-    }
     .error { color: var(--error-color, #db4437); font-size: 13px; }
-  `,l([m({attribute:!1})],E.prototype,"hass",2),l([h()],E.prototype,"_logs",2),l([h()],E.prototype,"_paused",2),l([h()],E.prototype,"_filter",2),l([h()],E.prototype,"_levelFilter",2),l([h()],E.prototype,"_connected",2),l([h()],E.prototype,"_error",2),E=l([x("logs-view")],E);var $=class extends v{constructor(){super(...arguments);this.refreshKey=0;this._data=null;this._loading=!0;this._error="";this._filter="";this._groupBy="room";this._expanded=new Set}connectedCallback(){super.connectedCallback(),this._load()}updated(t){t.has("refreshKey")&&t.get("refreshKey")!==void 0&&this._load()}async _load(){this._loading=!0,this._error="";try{this._data=await Nt(this.hass,this.miniserverId)}catch(t){this._error=t instanceof Error?t.message:String(t)}finally{this._loading=!1}}_toggle(t){let r=new Set(this._expanded);r.has(t)?r.delete(t):r.add(t),this._expanded=r}_groupControls(t){let r=new Map;for(let s of t){let o=this._groupBy==="room"?s.room||"No room":this._groupBy==="category"?s.category||"No category":s.type,a=r.get(o)||[];a.push(s),r.set(o,a)}return new Map([...r.entries()].sort((s,o)=>s[0].localeCompare(o[0])))}render(){if(this._loading)return n`<p class="status">Loading structure…</p>`;if(this._error)return n`<p class="status error">Error: ${this._error}</p>`;if(!this._data)return n`<p class="status">No data.</p>`;let t=this._data.controls;if(this._filter){let o=this._filter.toLowerCase();t=t.filter(a=>a.name.toLowerCase().includes(o)||a.type.toLowerCase().includes(o)||a.room.toLowerCase().includes(o)||a.uuid.toLowerCase().includes(o))}let r=this._groupControls(t),s=t.reduce((o,a)=>o+a.sub_controls.length,0);return n`
-      <p class="page-intro">
-        The full control hierarchy from <code>LoxAPP3.json</code> — rooms, categories, controls,
-        and their sub-controls with state key names. Use this to find a control's UUID
-        or to verify what the Miniserver exposes after a structure change.
-      </p>
+  `,d([v({attribute:!1})],S.prototype,"hass",2),d([h()],S.prototype,"_logs",2),d([h()],S.prototype,"_paused",2),d([h()],S.prototype,"_filter",2),d([h()],S.prototype,"_levelFilter",2),d([h()],S.prototype,"_connected",2),d([h()],S.prototype,"_error",2),S=d([y("logs-view")],S);var A=class extends b{constructor(){super(...arguments);this.refreshKey=0;this._data=null;this._loading=!0;this._error="";this._filter="";this._groupBy="room";this._expanded=new Set}connectedCallback(){super.connectedCallback(),this._load()}updated(t){t.has("refreshKey")&&t.get("refreshKey")!==void 0&&this._load()}async _load(){this._loading=!0,this._error="";try{this._data=await Bt(this.hass,this.miniserverId)}catch(t){this._error=$(t)}finally{this._loading=!1}}_toggle(t){let s=new Set(this._expanded);s.has(t)?s.delete(t):s.add(t),this._expanded=s}_groupControls(t){let s=new Map;for(let r of t){let o=this._groupBy==="room"?r.room||n(this.hass,"No room"):this._groupBy==="category"?r.category||n(this.hass,"No category"):r.type,a=s.get(o)||[];a.push(r),s.set(o,a)}return new Map([...s.entries()].sort((r,o)=>r[0].localeCompare(o[0])))}render(){if(this._loading)return c`<p class="status">${n(this.hass,"Loading structure\u2026")}</p>`;if(this._error)return c`<p class="status error">${n(this.hass,"Error: {error}",{error:n(this.hass,this._error)})}</p>`;if(!this._data)return c`<p class="status">${n(this.hass,"No data.")}</p>`;let t=this._data.controls;if(this._filter){let o=this._filter.toLowerCase();t=t.filter(a=>a.name.toLowerCase().includes(o)||a.type.toLowerCase().includes(o)||a.room.toLowerCase().includes(o)||a.uuid.toLowerCase().includes(o))}let s=this._groupControls(t),r=t.reduce((o,a)=>o+a.sub_controls.length,0);return c`
+      <p class="page-intro">${E(this.hass,"The controls from the structure file `LoxAPP3.json` with their sub-controls and states. Use this to check what the Miniserver exposes after a change in Loxone Config.")}</p>
       <div class="toolbar">
-        <input type="search" placeholder="Search controls…" .value=${this._filter}
+        <input type="search" placeholder=${n(this.hass,"Search controls\u2026")} .value=${this._filter}
           @input=${o=>{this._filter=o.target.value}} />
         <select .value=${this._groupBy}
           @change=${o=>{this._groupBy=o.target.value}}>
-          <option value="room">Group by room</option>
-          <option value="category">Group by category</option>
-          <option value="type">Group by type</option>
+          <option value="room">${n(this.hass,"Group by room")}</option>
+          <option value="category">${n(this.hass,"Group by category")}</option>
+          <option value="type">${n(this.hass,"Group by type")}</option>
         </select>
       </div>
       <p class="summary">
-        <span class="count">${t.length}</span> controls,
-        <span class="count">${s}</span> sub-controls,
-        <span class="count">${this._data.rooms.length}</span> rooms,
-        <span class="count">${this._data.categories.length}</span> categories
+        <span class="count">${t.length}</span> ${n(this.hass,"controls")},
+        <span class="count">${r}</span> ${n(this.hass,"sub-controls")},
+        <span class="count">${this._data.rooms.length}</span> ${n(this.hass,"rooms")},
+        <span class="count">${this._data.categories.length}</span> ${n(this.hass,"categories")}
       </p>
-      ${[...r.entries()].map(([o,a])=>{let c=`g_${o}`,d=this._expanded.has(c);return n`
+      ${[...s.entries()].map(([o,a])=>{let u=`g_${o}`,l=this._expanded.has(u);return c`
           <div class="group-card">
-            <div class="group-header" @click=${()=>this._toggle(c)}>
-              <div><span class="arrow">${d?"\u25BC":"\u25B6"}</span>${o}</div>
+            <div class="group-header" @click=${()=>this._toggle(u)}>
+              <div><span class="arrow">${l?"\u25BC":"\u25B6"}</span>${o}</div>
               <span class="group-count">${a.length}</span>
             </div>
-            ${d?a.map(p=>n`
+            ${l?a.map(p=>c`
               <div class="ctrl-row">
                 <div>
                   <span class="ctrl-name">${p.name}</span>
-                  ${p.states.length>0?n`
+                  ${p.states.length>0?c`
                     <div class="states-chips">
-                      ${p.states.map(u=>n`<span class="state-chip">${u}</span>`)}
+                      ${p.states.map(g=>c`<span class="state-chip">${g}</span>`)}
                     </div>
                   `:f}
                 </div>
@@ -1061,12 +1020,12 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
                         title=${p.uuid}>${p.uuid.slice(0,8)}…</span>
                 </div>
               </div>
-              ${p.sub_controls.map(u=>n`
+              ${p.sub_controls.map(g=>c`
                 <div class="sub-row">
-                  ${u.name} <span class="badge">${u.type}</span>
-                  ${u.states.length>0?n`
+                  ${g.name} <span class="badge">${g.type}</span>
+                  ${g.states.length>0?c`
                     <div class="states-chips">
-                      ${u.states.map(g=>n`<span class="state-chip">${g}</span>`)}
+                      ${g.states.map(m=>c`<span class="state-chip">${m}</span>`)}
                     </div>
                   `:f}
                 </div>
@@ -1074,7 +1033,7 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
             `):f}
           </div>
         `})}
-    `}};$.styles=_`
+    `}};A.styles=_`
     :host { display: block; }
     .page-intro {
       font-size: 13px;
@@ -1161,28 +1120,28 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
     }
     .status { color: var(--secondary-text-color); font-size: 14px; padding: 16px; }
     .error { color: var(--error-color, #db4437); }
-  `,l([m({attribute:!1})],$.prototype,"hass",2),l([m({type:Number})],$.prototype,"refreshKey",2),l([m({type:String})],$.prototype,"miniserverId",2),l([h()],$.prototype,"_data",2),l([h()],$.prototype,"_loading",2),l([h()],$.prototype,"_error",2),l([h()],$.prototype,"_filter",2),l([h()],$.prototype,"_groupBy",2),l([h()],$.prototype,"_expanded",2),$=l([x("structure-view")],$);var T=["devices","areas","monitor","logs","structure","status"],Ot="loxone-main-tabpanel";function gt(i){return`loxone-tab-${i}`}function jt(){let i=window.location.hash.replace(/^#/,"").split("?")[0];return T.includes(i)?i:"devices"}var A=class extends v{constructor(){super(...arguments);this.narrow=!1;this._activeTab=jt();this._refreshKey=0;this._entries=[];this._onHashChange=()=>{this._activeTab=jt()}}connectedCallback(){super.connectedCallback(),window.addEventListener("hashchange",this._onHashChange),this._loadEntries()}disconnectedCallback(){super.disconnectedCallback(),window.removeEventListener("hashchange",this._onHashChange)}async _loadEntries(){try{let t=await Ht(this.hass);this._entries=t.entries,!this._selectedMiniserver&&this._entries.length>0&&(this._selectedMiniserver=this._entries[0].miniserver)}catch{}}_toggleMenu(){this.dispatchEvent(new CustomEvent("hass-toggle-menu",{bubbles:!0,composed:!0}))}_setTab(t){this._activeTab=t,window.location.hash=t==="devices"?"":t}_refresh(){this._refreshKey++}_onTabKeydown(t,r){let s=T.indexOf(r);if(s<0)return;let o=null;if(t.key==="ArrowRight"||t.key==="ArrowDown"?o=(s+1)%T.length:t.key==="ArrowLeft"||t.key==="ArrowUp"?o=(s-1+T.length)%T.length:t.key==="Home"?o=0:t.key==="End"&&(o=T.length-1),o===null)return;t.preventDefault();let a=T[o];this._setTab(a),this.updateComplete.then(()=>{this.shadowRoot?.querySelector(`#${gt(a)}`)?.focus()})}_onEntryChange(t){let r=t.target;this._selectedMiniserver=r.value,this._refreshKey++}render(){let t=this._entries.length>1;return n`
+  `,d([v({attribute:!1})],A.prototype,"hass",2),d([v({type:Number})],A.prototype,"refreshKey",2),d([v({type:String})],A.prototype,"miniserverId",2),d([h()],A.prototype,"_data",2),d([h()],A.prototype,"_loading",2),d([h()],A.prototype,"_error",2),d([h()],A.prototype,"_filter",2),d([h()],A.prototype,"_groupBy",2),d([h()],A.prototype,"_expanded",2),A=d([y("structure-view")],A);var M=["devices","areas","monitor","logs","structure","status"],he={devices:"Devices",areas:"Areas",monitor:"Monitor",logs:"Logs",structure:"Structure",status:"Status"},Ft="loxone-main-tabpanel";function vt(i){return`loxone-tab-${i}`}function Wt(){let i=window.location.hash.replace(/^#/,"").split("?")[0];return M.includes(i)?i:"devices"}var R=class extends b{constructor(){super(...arguments);this.narrow=!1;this._activeTab=Wt();this._refreshKey=0;this._entries=[];this._onHashChange=()=>{this._activeTab=Wt()}}connectedCallback(){super.connectedCallback(),window.addEventListener("hashchange",this._onHashChange),this._loadEntries()}disconnectedCallback(){super.disconnectedCallback(),window.removeEventListener("hashchange",this._onHashChange)}async _loadEntries(){try{let t=await zt(this.hass);this._entries=t.entries,!this._selectedMiniserver&&this._entries.length>0&&(this._selectedMiniserver=this._entries[0].miniserver)}catch{}}_toggleMenu(){this.dispatchEvent(new CustomEvent("hass-toggle-menu",{bubbles:!0,composed:!0}))}_setTab(t){this._activeTab=t,window.location.hash=t==="devices"?"":t}_refresh(){this._refreshKey++}_onTabKeydown(t,s){let r=M.indexOf(s);if(r<0)return;let o=null;if(t.key==="ArrowRight"||t.key==="ArrowDown"?o=(r+1)%M.length:t.key==="ArrowLeft"||t.key==="ArrowUp"?o=(r-1+M.length)%M.length:t.key==="Home"?o=0:t.key==="End"&&(o=M.length-1),o===null)return;t.preventDefault();let a=M[o];this._setTab(a),this.updateComplete.then(()=>{this.shadowRoot?.querySelector(`#${vt(a)}`)?.focus()})}_onEntryChange(t){let s=t.target;this._selectedMiniserver=s.value,this._refreshKey++}render(){let t=this._entries.length>1;return c`
       <div class="header">
         <div class="header-left">
-          ${this.narrow?n`<button
+          ${this.narrow?c`<button
                 type="button"
                 class="refresh-btn"
-                aria-label="Open sidebar"
+                aria-label=${n(this.hass,"Open sidebar")}
                 @click=${this._toggleMenu}
               >
                 ☰
               </button>`:f}
           <h1>Loxone</h1>
-          ${t?n`
+          ${t?c`
                 <select
                   class="entry-select"
                   aria-label="Miniserver"
                   .value=${this._selectedMiniserver??""}
                   @change=${this._onEntryChange}
                 >
-                  ${this._entries.map(r=>n`
-                      <option value=${r.miniserver}>
-                        ${r.name||r.title||r.host}
+                  ${this._entries.map(s=>c`
+                      <option value=${s.miniserver}>
+                        ${s.name||s.title||s.host}
                       </option>
                     `)}
                 </select>
@@ -1191,24 +1150,24 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
         <button
           type="button"
           class="refresh-btn"
-          aria-label="Refresh current view"
+          aria-label=${n(this.hass,"Refresh current view")}
           @click=${this._refresh}
         >
-          ↻ Refresh
+          ↻ ${n(this.hass,"Refresh")}
         </button>
       </div>
-      <div class="tabs" role="tablist" aria-label="Loxone sections">
-        ${T.map(r=>{let s=this._activeTab===r,o=r.charAt(0).toUpperCase()+r.slice(1);return n`
+      <div class="tabs" role="tablist" aria-label=${n(this.hass,"Loxone sections")}>
+        ${M.map(s=>{let r=this._activeTab===s,o=n(this.hass,he[s]);return c`
               <button
                 type="button"
                 role="tab"
-                id=${gt(r)}
-                class="tab ${s?"active":""}"
-                aria-selected=${s?"true":"false"}
-                aria-controls=${Ot}
-                tabindex=${s?0:-1}
-                @click=${()=>this._setTab(r)}
-                @keydown=${a=>this._onTabKeydown(a,r)}
+                id=${vt(s)}
+                class="tab ${r?"active":""}"
+                aria-selected=${r?"true":"false"}
+                aria-controls=${Ft}
+                tabindex=${r?0:-1}
+                @click=${()=>this._setTab(s)}
+                @keydown=${a=>this._onTabKeydown(a,s)}
               >
                 ${o}
               </button>
@@ -1216,12 +1175,12 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
       </div>
       <div
         role="tabpanel"
-        id=${Ot}
-        aria-labelledby=${gt(this._activeTab)}
+        id=${Ft}
+        aria-labelledby=${vt(this._activeTab)}
       >
         ${this._renderTab()}
       </div>
-    `}_renderTab(){let t=this._refreshKey,r=this._selectedMiniserver;switch(this._activeTab){case"devices":return n`<devices-view .hass=${this.hass} .refreshKey=${t} .miniserverId=${r}></devices-view>`;case"areas":return n`<areas-view .hass=${this.hass} .refreshKey=${t} .miniserverId=${r}></areas-view>`;case"monitor":return n`<monitor-view .hass=${this.hass} .miniserverId=${r}></monitor-view>`;case"logs":return n`<logs-view .hass=${this.hass}></logs-view>`;case"structure":return n`<structure-view .hass=${this.hass} .refreshKey=${t} .miniserverId=${r}></structure-view>`;case"status":return n`<status-view .hass=${this.hass} .refreshKey=${t} .miniserverId=${r}></status-view>`}}};A.styles=_`
+    `}_renderTab(){let t=this._refreshKey,s=this._selectedMiniserver;switch(this._activeTab){case"devices":return c`<devices-view .hass=${this.hass} .refreshKey=${t} .miniserverId=${s}></devices-view>`;case"areas":return c`<areas-view .hass=${this.hass} .refreshKey=${t} .miniserverId=${s}></areas-view>`;case"monitor":return c`<monitor-view .hass=${this.hass} .miniserverId=${s}></monitor-view>`;case"logs":return c`<logs-view .hass=${this.hass}></logs-view>`;case"structure":return c`<structure-view .hass=${this.hass} .refreshKey=${t} .miniserverId=${s}></structure-view>`;case"status":return c`<status-view .hass=${this.hass} .refreshKey=${t} .miniserverId=${s}></status-view>`}}};R.styles=_`
     :host {
       display: block;
       padding: 24px;
@@ -1314,7 +1273,7 @@ var Gt=Object.defineProperty;var Kt=Object.getOwnPropertyDescriptor;var l=(i,e,t
       outlineOffset: 2px;
       outline: 2px solid var(--primary-color, #03a9f4);
     }
-  `,l([m({attribute:!1})],A.prototype,"hass",2),l([m({type:Boolean})],A.prototype,"narrow",2),l([h()],A.prototype,"_activeTab",2),l([h()],A.prototype,"_refreshKey",2),l([h()],A.prototype,"_entries",2),l([h()],A.prototype,"_selectedMiniserver",2),A=l([x("loxone-panel")],A);export{A as LoxonePanel};
+  `,d([v({attribute:!1})],R.prototype,"hass",2),d([v({type:Boolean})],R.prototype,"narrow",2),d([h()],R.prototype,"_activeTab",2),d([h()],R.prototype,"_refreshKey",2),d([h()],R.prototype,"_entries",2),d([h()],R.prototype,"_selectedMiniserver",2),R=d([y("loxone-panel")],R);export{R as LoxonePanel};
 /*! Bundled license information:
 
 @lit/reactive-element/css-tag.js:

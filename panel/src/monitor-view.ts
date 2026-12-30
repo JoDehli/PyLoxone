@@ -1,6 +1,7 @@
 import { LitElement, html, css } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import type { HomeAssistant, MonitorEvent, MonitorEventMessage } from "./types";
+import { errorText, t, tRich } from "./i18n";
 
 const MAX_EVENTS = 500;
 
@@ -203,7 +204,7 @@ export class MonitorView extends LitElement {
       this._connected = true;
     } catch (err: unknown) {
       if (run !== this._run) return;
-      this._error = err instanceof Error ? err.message : String(err);
+      this._error = errorText(err);
       this._connected = false;
     }
   }
@@ -267,47 +268,42 @@ export class MonitorView extends LitElement {
       : this._events;
 
     return html`
-      <p class="page-intro">
-        Live event stream from the Miniserver WebSocket — every state change pushed by
-        Loxone appears here in real time. Useful for verifying automations fire, debugging
-        timing issues, or finding the UUID of a control by operating it physically.
-        Filter by name, room, or UUID. The stream buffers the last ${MAX_EVENTS} events.
-      </p>
+      <p class="page-intro">${tRich(this.hass, "Value updates from the Miniserver as they arrive. Use this to check whether an automation fires, or to find the UUID of a control by operating it. Keeps the last 500 events.")}</p>
       <div class="toolbar">
         <span class="status-dot ${this._connected ? "on" : "off"}"></span>
         <button
           type="button"
           class="${this._paused ? "active" : ""}"
           aria-pressed=${this._paused ? "true" : "false"}
-          aria-label=${this._paused ? "Resume event stream" : "Pause event stream"}
+          aria-label=${this._paused ? t(this.hass, "Resume event stream") : t(this.hass, "Pause event stream")}
           @click=${this._togglePause}
         >
-          ${this._paused ? "▶ Resume" : "⏸ Pause"}
+          ${this._paused ? `▶ ${t(this.hass, "Resume")}` : `⏸ ${t(this.hass, "Pause")}`}
         </button>
-        <button type="button" @click=${this._clear}>Clear</button>
+        <button type="button" @click=${this._clear}>${t(this.hass, "Clear")}</button>
         <input
           type="text"
-          placeholder="Filter by name, room, UUID…"
+          placeholder=${t(this.hass, "Filter by name, room, UUID…")}
           .value=${this._filter}
           @input=${this._onFilterInput}
         />
-        <span class="count">${filtered.length} event${filtered.length !== 1 ? "s" : ""}</span>
-        ${this._error ? html`<span class="error">${this._error}</span>` : ""}
+        <span class="count">${filtered.length === 1 ? t(this.hass, "1 event") : t(this.hass, "{count} events", { count: filtered.length })}</span>
+        ${this._error ? html`<span class="error">${t(this.hass, this._error)}</span>` : ""}
       </div>
       <div class="log-container">
         ${filtered.length === 0
           ? html`<div class="empty">
-              ${this._connected ? "Waiting for events…" : "Not connected"}
+              ${this._connected ? t(this.hass, "Waiting for events…") : t(this.hass, "Not connected")}
             </div>`
           : html`
               <div class="scroll-box">
                 <table>
                   <thead>
                     <tr>
-                      <th>Time</th>
-                      <th>Name</th>
-                      <th>Room</th>
-                      <th>Value</th>
+                      <th>${t(this.hass, "Time")}</th>
+                      <th>${t(this.hass, "Name")}</th>
+                      <th>${t(this.hass, "Room")}</th>
+                      <th>${t(this.hass, "Value")}</th>
                       <th>UUID</th>
                     </tr>
                   </thead>

@@ -6,7 +6,7 @@ To hide it, open **Settings → Devices & Services → PyLoxone → Configure** 
 
 | Tab | Shows |
 |---|---|
-| Devices | All controls and sub-controls with their Home Assistant entities. Click a row for UUIDs and details; logins are masked. |
+| Devices | All controls and sub-controls with their Home Assistant entities. Click a row for UUIDs and details; logins are masked. "via the light controller" marks the master brightness and colour, which have no entity of their own. |
 | Areas | Loxone rooms and the Home Assistant areas of the same name. The buttons call the `loxone.sync_areas` action, which gives entities without an area the area of their room, for all Miniservers. |
 | Monitor | Value updates of the selected Miniserver as they arrive. |
 | Logs | New log entries of PyLoxone and `pyloxone-api` while the tab is open. The level follows your `logger:` settings. |
@@ -14,6 +14,8 @@ To hide it, open **Settings → Devices & Services → PyLoxone → Configure** 
 | Status | Connection, firmware and entity counts. **Download** saves this overview, including serial number and host. Check the file before you post it. |
 
 With several Miniservers, select one at the top.
+
+The panel is available in English and German and follows the language of your Home Assistant profile.
 
 ## Development
 
@@ -24,6 +26,8 @@ cd panel
 npm ci --ignore-scripts
 npm run typecheck && npm test && npm run build
 ```
+
+Texts are written in English in the sources; the German ones are in `panel/src/translations/de.ts`. A test fails if one is missing.
 
 `panel/preview/index.html` shows the panel with demo data, without Home Assistant. Run `python3 -m http.server --bind 127.0.0.1` in the root of the repository and open `/panel/preview/index.html`.
 
