@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loxone-Panel: Vorschau</title>
+<style>
+  :root {
+    --primary-color: #03a9f4; --primary-text-color: #212121; --secondary-text-color: #727272;
+    --primary-background-color: #fafafa; --secondary-background-color: #e5e5e5;
+    --card-background-color: #fff; --divider-color: #e0e0e0; --text-primary-color: #fff;
+    --error-color: #db4437; --warning-color: #ffa600; --success-color: #43a047;
+    --ha-font-family: Roboto, system-ui, sans-serif;
+  }
+  :root.dark {
+    --primary-text-color: #e1e1e1; --secondary-text-color: #9b9b9b;
+    --primary-background-color: #111; --secondary-background-color: #282828;
+    --card-background-color: #1c1c1c; --divider-color: #3a3a3a; color-scheme: dark;
+  }
+  body { margin: 0; background: var(--primary-background-color); font-family: var(--ha-font-family); }
+  #bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 8px 24px;
+         background: #37474f; color: #fff; font-size: 13px; }
+  #msg { flex: 1; min-width: 0; }
+</style>
+</head>
+<body>
+<div id="bar"><b>Vorschau mit Testdaten, kein Miniserver</b><span id="msg" role="status"></span>
+<button id="theme">Hell / Dunkel</button></div>
+<script type="module" src="page.js"></script>
+</body>
+</html>

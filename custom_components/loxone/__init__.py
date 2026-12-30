@@ -48,6 +48,8 @@ from .issues import (create_public_key_issue, create_remote_connect_issue,
 from .helpers import is_placeholder_value_table
 from .miniserver import get_miniserver_from_hass
 from .structure_cache import async_remove_structure_cache
+from .websocket import (async_setup_panel, async_update_panel,
+                        monitor_signal)
 from pyloxone_api.exceptions import (LoxoneAuthEscalatedError,
                                       LoxoneCommandError,
                                       LoxoneConnectionClosedOk,
@@ -349,6 +351,7 @@ async def async_remove_entry(hass, config_entry) -> None:
 
     Also removes the entry's repair issues and cached structure file.
     """
+    await async_update_panel(hass)
     try:
         delete_all_issues(hass, config_entry)
     except Exception as err:  # noqa: BLE001 - cleanup must not block the removal
@@ -383,6 +386,8 @@ async def async_remove_entry(hass, config_entry) -> None:
 
 async def async_unload_entry(hass, config_entry):
     """Completely unloads the Loxone integration and closes all connections."""
+    # The entry may be unloaded because it was disabled.
+    await async_update_panel(hass)
     # Get the Miniserver instance from hass.data
     coordinator = None
     for co in getattr(hass.data.get(DOMAIN, {}), "values", lambda: [])():
@@ -474,6 +479,8 @@ async def async_setup(hass, config):
             partial(_async_handle_get_control_notes, hass),
             supports_response=SupportsResponse.ONLY,
         )
+
+    await async_setup_panel(hass)
 
     if DOMAIN in config:
         hass.async_create_task(
@@ -607,6 +614,9 @@ async def create_group_for_loxone_entities(hass, entities, name, object_id):
 async def async_setup_entry(hass, config_entry):
     if DOMAIN not in hass.data:
         hass.data[DOMAIN] = {}
+
+    # Before connecting: the option also applies while the Miniserver is down.
+    await async_update_panel(hass)
 
     if not config_entry.options:
         await async_set_options(hass, config_entry)
@@ -926,6 +936,9 @@ async def async_setup_entry(hass, config_entry):
             async_dispatcher_send(
                 hass, intercom_state_signal(config_entry.entry_id), intercom_states
             )
+        # The bus event does not name its Miniserver, the panel's monitor
+        # needs to know it.
+        async_dispatcher_send(hass, monitor_signal(config_entry.entry_id), message)
         hass.bus.async_fire(EVENT, message)
 
     async def loxone_discovered(event):

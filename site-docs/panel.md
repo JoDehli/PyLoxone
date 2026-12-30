@@ -1,0 +1,30 @@
+# Sidebar panel
+
+PyLoxone adds a **Loxone** entry to the Home Assistant sidebar. The panel helps to look into the integration, for example before you report a problem. Only administrators see it. It sends no commands to the Miniserver.
+
+To hide it, open **Settings → Devices & Services → PyLoxone → Configure** and turn off **"Show the Loxone panel in the sidebar"**. It is on by default. With several Miniservers, the panel disappears once the option is off for all of them.
+
+| Tab | Shows |
+|---|---|
+| Devices | All controls and sub-controls with their Home Assistant entities. Click a row for UUIDs and details; logins are masked. |
+| Areas | Loxone rooms and the Home Assistant areas of the same name. The buttons call the `loxone.sync_areas` action, which gives entities without an area the area of their room, for all Miniservers. |
+| Monitor | Value updates of the selected Miniserver as they arrive. |
+| Logs | New log entries of PyLoxone and `pyloxone-api` while the tab is open. The level follows your `logger:` settings. |
+| Structure | The controls from the structure file with their states. |
+| Status | Connection, firmware and entity counts. **Download** saves this overview, including serial number and host. Check the file before you post it. |
+
+With several Miniservers, select one at the top.
+
+## Development
+
+The sources are in `panel/` (Lit, TypeScript), the backend is `custom_components/loxone/websocket.py`. After a change, build the bundle `custom_components/loxone/frontend/loxone-panel.js` and commit it together with the sources. CI checks that both match.
+
+```bash
+cd panel
+npm ci --ignore-scripts
+npm run typecheck && npm test && npm run build
+```
+
+`panel/preview/index.html` shows the panel with demo data, without Home Assistant. Run `python3 -m http.server --bind 127.0.0.1` in the root of the repository and open `/panel/preview/index.html`.
+
+The panel is based on the fork [diederich/PyLoxone](https://github.com/diederich/PyLoxone) by Stephan Diederich (Apache-2.0).

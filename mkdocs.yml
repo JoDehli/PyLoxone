@@ -40,6 +40,7 @@ nav:
   - Sensors: sensors.md
   - Message Center and repairs: message-center.md
   - Intercom Gen 2: intercom-gen2.md
+  - Sidebar panel: panel.md
   - Known limitations: known-limitations.md
   - Blueprints: blueprints.md
   - Advanced usage: advanced.md

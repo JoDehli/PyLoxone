@@ -116,7 +116,8 @@
       "init": {
         "data": {
           "irc_setpoint_mode": "Regulátor místnosti: nastavit teplotu jako",
-          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách"
+          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách",
+          "show_panel": "Zobrazit panel Loxone v postranním panelu (pouze pro správce)"
         }
       }
     }

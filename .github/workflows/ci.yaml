@@ -30,6 +30,26 @@ jobs:
       - name: Run tests
         run: pytest -q
 
+  # The sidebar panel: sources in panel/, the built bundle is committed.
+  panel:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: panel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: panel/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Bundle matches the sources
+        run: git diff --exit-code -- ../custom_components/loxone/frontend
+
   # Advisory for now: the tree is not yet `ruff format` clean and the
   # `ruff check` backlog is large. Once scripts/lint has been run over the
   # tree, drop the continue-on-error on the format step to make it blocking.

@@ -147,7 +147,8 @@
           "generate_lightcontroller_subcontrols": "LightControllerV2-Subcontrols standardmäßig aktivieren",
           "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
           "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
-          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden"
+          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden",
+          "show_panel": "Loxone-Panel in der Seitenleiste anzeigen (nur für Administratoren)"
         },
         "description": "PyLoxone Einstellungen editieren:",
         "title": "PyLoxone Einstellungen",

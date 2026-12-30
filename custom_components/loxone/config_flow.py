@@ -36,10 +36,10 @@ from pyloxone_api.exceptions import (LoxoneConnectionClosedOk,
 
 from .const import (CONF_IRC_OVERRIDE_HOURS, CONF_IRC_SETPOINT_MODE,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
-                    CONF_OTP, CONF_SCENE_GEN_DELAY, CONF_VERIFY_SSL,
+                    CONF_OTP, CONF_SCENE_GEN_DELAY, CONF_SHOW_PANEL, CONF_VERIFY_SSL,
                     DEFAULT_DELAY_SCENE, DEFAULT_IP,
                     DEFAULT_IRC_OVERRIDE_HOURS, DEFAULT_IRC_SETPOINT_MODE,
-                    DEFAULT_PORT, DEFAULT_VERIFY_SSL, DOMAIN,
+                    DEFAULT_PORT, DEFAULT_SHOW_PANEL, DEFAULT_VERIFY_SSL, DOMAIN,
                     IRC_SETPOINT_COMFORT_OFFSET, IRC_SETPOINT_MANUAL_OVERRIDE)
 from .coordinator import CLIENT_INFO, cleared_token_data, is_user_blocked
 
@@ -152,6 +152,7 @@ DATA_SCHEMA_OPTIONS = vol.Schema(
         ): NumberSelector(
             NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=0.5, max=168, step=0.5)
         ),
+        vol.Optional(CONF_SHOW_PANEL, default=DEFAULT_SHOW_PANEL): BooleanSelector(),
     }
 )
 

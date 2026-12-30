@@ -147,7 +147,8 @@
           "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
           "generate_scenes_delay": "Delay for the scene generation if enabled",
           "irc_setpoint_mode": "Room controller: set temperature as",
-          "irc_override_hours": "Room controller: manual override length in hours"
+          "irc_override_hours": "Room controller: manual override length in hours",
+          "show_panel": "Show the Loxone panel in the sidebar (administrators only)"
         },
         "description": "PyLoxone edit settings:",
         "title": "PyLoxone settings",
