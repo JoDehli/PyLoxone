@@ -116,11 +116,19 @@
       "init": {
         "data": {
           "irc_setpoint_mode": "Regulátor místnosti: nastavit teplotu jako",
-          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách",
-          "sensor_device_class_keywords": "Senzory: další klíčová slova pro třídu zařízení"
+          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách"
         },
-        "data_description": {
-          "sensor_device_class_keywords": "Jedno pravidlo na řádek nebo oddělené čárkou: klíčové_slovo=třída_zařízení, např. `vlhkost=humidity` nebo `tlak=pressure`. Senzor, jehož název nebo kategorie obsahuje klíčové slovo, dostane tuto třídu zařízení, pokud odpovídá jeho jednotka."
+        "sections": {
+          "sensor_device_classes": {
+            "name": "Třídy zařízení pro senzory",
+            "description": "Pravidla pro senzory, které nejsou rozpoznány automaticky nebo podle vašich představ.",
+            "data": {
+              "sensor_device_class_keywords": "Vlastní klíčová slova"
+            },
+            "data_description": {
+              "sensor_device_class_keywords": "Jedno pravidlo na řádek nebo oddělené čárkou: klíčové_slovo=třída_zařízení, např. `vlhkost=humidity` nebo `tlak=pressure`. Senzor, jehož název nebo kategorie obsahuje klíčové slovo, dostane tuto třídu zařízení, pokud odpovídá jeho jednotka."
+            }
+          }
         }
       }
     },

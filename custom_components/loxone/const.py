@@ -102,6 +102,8 @@ CONF_IRC_OVERRIDE_HOURS = "irc_override_hours"
 DEFAULT_IRC_OVERRIDE_HOURS = 4
 # User keyword rules for sensor device classes, e.g. "feuchte=humidity".
 CONF_SENSOR_KEYWORDS = "sensor_device_class_keywords"
+# Section of the options form around it; not part of the stored options.
+SECTION_SENSOR_KEYWORDS = "sensor_device_classes"
 DEFAULT_SENSOR_KEYWORDS = ""
 
 STATE_ON = "on"

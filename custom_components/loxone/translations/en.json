@@ -147,14 +147,24 @@
           "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
           "generate_scenes_delay": "Delay for the scene generation if enabled",
           "irc_setpoint_mode": "Room controller: set temperature as",
-          "irc_override_hours": "Room controller: manual override length in hours",
-          "sensor_device_class_keywords": "Sensors: extra device class keywords"
+          "irc_override_hours": "Room controller: manual override length in hours"
         },
         "description": "PyLoxone edit settings:",
         "title": "PyLoxone settings",
         "data_description": {
-          "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect.",
-          "sensor_device_class_keywords": "One rule per line or comma separated: keyword=device_class, e.g. `feuchte=humidity` or `druck=pressure`. A sensor whose name or category contains the keyword gets that device class if its unit fits."
+          "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect."
+        },
+        "sections": {
+          "sensor_device_classes": {
+            "name": "Sensor device classes",
+            "description": "Rules for sensors that are not recognized automatically, or not as you want.",
+            "data": {
+              "sensor_device_class_keywords": "Own keywords"
+            },
+            "data_description": {
+              "sensor_device_class_keywords": "One rule per line or comma separated: keyword=device_class, e.g. `feuchte=humidity` or `druck=pressure`. A sensor whose name or category contains the keyword gets that device class if its unit fits."
+            }
+          }
         }
       }
     },

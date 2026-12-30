@@ -13,11 +13,10 @@ from unittest.mock import patch
 
 import pytest
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
-from homeassistant.helpers.schema_config_entry_flow import SchemaFlowError
 
 from custom_components.loxone import sensor as sensor_module
-from custom_components.loxone.config_flow import validate_loxone_setup
-from custom_components.loxone.const import CONF_SENSOR_KEYWORDS
+from custom_components.loxone.const import (CONF_SENSOR_KEYWORDS,
+                                            SECTION_SENSOR_KEYWORDS)
 from custom_components.loxone.helpers import parse_sensor_keyword_rules
 from custom_components.loxone.sensor import (LoxoneSensor,
                                              build_custom_descriptions,
@@ -189,11 +188,39 @@ def test_setup_ignores_invalid_option():
 # ---------------------------------------------------------------------------
 
 
-def test_options_validation_accepts_valid_rules():
-    result = asyncio.run(validate_loxone_setup(None, {CONF_SENSOR_KEYWORDS: "feuchte=humidity"}))
-    assert result[CONF_SENSOR_KEYWORDS] == "feuchte=humidity"
+def _options_input(keywords):
+    return {
+        "username": "u", "host": "192.0.2.1", "port": 80, "verify_ssl": True, "generate_scenes": False,
+        "generate_lightcontroller_subcontrols": False,
+        SECTION_SENSOR_KEYWORDS: {} if keywords is None else {CONF_SENSOR_KEYWORDS: keywords},
+    }
 
 
-def test_options_validation_rejects_invalid_rules():
-    with pytest.raises(SchemaFlowError, match="invalid_sensor_keywords"):
-        asyncio.run(validate_loxone_setup(None, {CONF_SENSOR_KEYWORDS: "feuchte=bogus"}))
+def _shown_keywords(result):
+    fields = next(v for k, v in result["data_schema"].schema.items() if k == SECTION_SENSOR_KEYWORDS)
+    marker = next(k for k in fields.schema.schema if k == CONF_SENSOR_KEYWORDS)
+    return marker.description["suggested_value"]
+
+
+async def test_options_form(hass, mock_entry):
+    """Save rules, see them again, refuse a wrong one, clear them."""
+    mock_entry.add_to_hass(hass)
+    flow = hass.config_entries.options
+
+    form = await flow.async_init(mock_entry.entry_id)
+    assert _shown_keywords(form) == ""
+    await flow.async_configure(form["flow_id"], _options_input("raumklima=humidity"))
+    # Stored flat, the section only exists in the form.
+    assert mock_entry.options[CONF_SENSOR_KEYWORDS] == "raumklima=humidity"
+    assert SECTION_SENSOR_KEYWORDS not in mock_entry.options
+
+    form = await flow.async_init(mock_entry.entry_id)
+    assert _shown_keywords(form) == "raumklima=humidity"
+    form = await flow.async_configure(form["flow_id"], _options_input("feuchte=bogus"))
+    assert form["errors"] == {"base": "invalid_sensor_keywords"}
+    assert _shown_keywords(form) == "feuchte=bogus"
+    assert mock_entry.options[CONF_SENSOR_KEYWORDS] == "raumklima=humidity"
+
+    # The frontend leaves out an emptied field.
+    await flow.async_configure(form["flow_id"], _options_input(None))
+    assert mock_entry.options[CONF_SENSOR_KEYWORDS] == ""

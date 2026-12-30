@@ -14,6 +14,7 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.const import (CONF_HOST, CONF_PASSWORD, CONF_PORT,
                                  CONF_USERNAME)
+from homeassistant.data_entry_flow import section
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.schema_config_entry_flow import (
     SchemaCommonFlowHandler, SchemaConfigFlowHandler, SchemaFlowError,
@@ -41,7 +42,8 @@ from .const import (CONF_IRC_OVERRIDE_HOURS, CONF_IRC_SETPOINT_MODE,
                     DEFAULT_IRC_OVERRIDE_HOURS, DEFAULT_IRC_SETPOINT_MODE,
                     DEFAULT_PORT, DEFAULT_SENSOR_KEYWORDS,
                     DEFAULT_VERIFY_SSL, DOMAIN,
-                    IRC_SETPOINT_COMFORT_OFFSET, IRC_SETPOINT_MANUAL_OVERRIDE)
+                    IRC_SETPOINT_COMFORT_OFFSET, IRC_SETPOINT_MANUAL_OVERRIDE,
+                    SECTION_SENSOR_KEYWORDS)
 from .coordinator import CLIENT_INFO, cleared_token_data, is_user_blocked
 from .helpers import parse_sensor_keyword_rules
 
@@ -76,11 +78,15 @@ async def validate_loxone_setup(
         user_input[CONF_SCENE_GEN_DELAY] = int(user_input[CONF_SCENE_GEN_DELAY])
     if CONF_IRC_OVERRIDE_HOURS in user_input:
         user_input[CONF_IRC_OVERRIDE_HOURS] = float(user_input[CONF_IRC_OVERRIDE_HOURS])
-    if CONF_SENSOR_KEYWORDS in user_input:
+    if SECTION_SENSOR_KEYWORDS in user_input:
+        fields = user_input[SECTION_SENSOR_KEYWORDS]
         try:
-            parse_sensor_keyword_rules(user_input[CONF_SENSOR_KEYWORDS])
+            parse_sensor_keyword_rules(fields.get(CONF_SENSOR_KEYWORDS))
         except ValueError as err:
             raise SchemaFlowError("invalid_sensor_keywords") from err
+        # The section is only for the form, the options stay flat.
+        del user_input[SECTION_SENSOR_KEYWORDS]
+        user_input.update(fields)
 
     return user_input
 
@@ -159,11 +165,28 @@ DATA_SCHEMA_OPTIONS = vol.Schema(
         ): NumberSelector(
             NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=0.5, max=168, step=0.5)
         ),
-        vol.Optional(
-            CONF_SENSOR_KEYWORDS, default=DEFAULT_SENSOR_KEYWORDS
-        ): TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT, multiline=True)),
     }
 )
+
+
+async def options_schema(handler: SchemaCommonFlowHandler) -> vol.Schema:
+    """The options form, with the sensor keywords in a section of their own.
+
+    The stored value is filled in here: Home Assistant before 2025.4 does not
+    do that inside a section, and saving would then clear the rules.
+    """
+    keywords = vol.Optional(
+        CONF_SENSOR_KEYWORDS,
+        default=DEFAULT_SENSOR_KEYWORDS,
+        description={
+            "suggested_value": handler.options.get(CONF_SENSOR_KEYWORDS, DEFAULT_SENSOR_KEYWORDS)
+        },
+    )
+    text = TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT, multiline=True))
+    return DATA_SCHEMA_OPTIONS.extend(
+        {vol.Required(SECTION_SENSOR_KEYWORDS): section(vol.Schema({keywords: text}))}
+    )
+
 
 DATA_SCHEMA_REAUTH = vol.Schema(
     {
@@ -261,7 +284,7 @@ class _CapturingTokenStore:
 
 OPTIONS_FLOW = {
     "init": SchemaFlowFormStep(
-        schema=DATA_SCHEMA_OPTIONS,
+        schema=options_schema,
         validate_user_input=validate_loxone_setup,
     ),
 }
