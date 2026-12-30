@@ -34,6 +34,10 @@ The integration shows a repair issue when:
 - the Miniserver supports HTTPS but the integration connects over plain HTTP (the issue names the host to use for TLS),
 - the TLS certificate of the Miniserver has expired.
 
+## Integration options
+
+Open **Settings → Devices & Services → PyLoxone** and select the gear icon to change the options. They are grouped into **Connection**, **Lights and scenes**, **Room controller** and **Audio**. **Connection** is open at first; open the other groups to see their settings.
+
 ## LightControllerV2 Sub-Controls
 
 Each `LightControllerV2` in Loxone groups individual lighting outputs (dimmers, color pickers, switches) as sub-controls. These are registered in the Home Assistant entity registry but **disabled by default** to keep the UI clean.
@@ -59,12 +63,12 @@ While the option is set to PyLoxone Audio and that integration is not set up, is
 
 ## Room controller: set temperature
 
-These two integration options control what happens when a temperature is set on an `IRoomControllerV2` while it runs in an automatic mode, for example from the thermostat card or by voice ("Alexa, set the kitchen to 22 degrees").
+These two integration options in the group **Room controller** control what happens when a temperature is set on an `IRoomControllerV2` while it runs in an automatic mode, for example from the thermostat card or by voice ("Alexa, set the kitchen to 22 degrees").
 
-- **Room controller: set temperature as**
+- **Set temperature as**
     - **Comfort temperature adjustment** (default): adjusts the comfort temperature until the scheduled comfort period ends. This is the behaviour of earlier versions.
     - **Manual override (fixed setpoint)**: starts the Loxone manual override timer at the requested temperature, as the Loxone app does. The controller stays in its automatic mode and returns to the schedule when the timer ends. A new temperature while an override runs replaces it.
-- **Room controller: manual override length in hours**: how long the manual override lasts. Default 4, minimum 0.5. The Miniserver needs an end time, so an override without one is not possible.
+- **Manual override length in hours**: how long the manual override lasts. Default 4, minimum 0.5. The Miniserver needs an end time, so an override without one is not possible.
 - While an override runs, the climate entity shows its end in the attribute `override_until` (local time, taken from the Miniserver's override timer). It is empty when no timer runs.
 
 Manual operating modes and heat/cool ranges are not affected by these options. Voice assistants cannot pass a duration with the temperature, so voice commands always use the configured length.

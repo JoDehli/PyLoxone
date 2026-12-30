@@ -138,22 +138,41 @@
   "options": {
     "step": {
       "init": {
-        "data": {
-          "username": "Benutzer",
-          "port": "Port",
-          "host": "Miniserver Ip",
-          "verify_ssl": "TLS-Zertifikat des Miniservers prüfen",
-          "generate_scenes": "Scenen generieren",
-          "generate_lightcontroller_subcontrols": "LightControllerV2-Subcontrols standardmäßig aktivieren",
-          "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
-          "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
-          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden",
-          "audio_provider": "Audio-Player (AudioZoneV2)"
-        },
-        "description": "PyLoxone Einstellungen editieren:",
         "title": "PyLoxone Einstellungen",
-        "data_description": {
-          "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect."
+        "sections": {
+          "connection": {
+            "name": "Verbindung",
+            "data": {
+              "username": "Benutzer",
+              "host": "Miniserver Ip",
+              "port": "Port",
+              "verify_ssl": "TLS-Zertifikat des Miniservers prüfen"
+            },
+            "data_description": {
+              "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect."
+            }
+          },
+          "lights": {
+            "name": "Licht und Szenen",
+            "data": {
+              "generate_scenes": "Scenen generieren",
+              "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
+              "generate_lightcontroller_subcontrols": "LightControllerV2-Subcontrols standardmäßig aktivieren"
+            }
+          },
+          "room_controller": {
+            "name": "Raumregler",
+            "data": {
+              "irc_setpoint_mode": "Temperatur setzen als",
+              "irc_override_hours": "Dauer der manuellen Übersteuerung in Stunden"
+            }
+          },
+          "audio": {
+            "name": "Audio",
+            "data": {
+              "audio_provider": "Audio-Player (AudioZoneV2)"
+            }
+          }
         }
       }
     }

@@ -138,22 +138,41 @@
   "options": {
     "step": {
       "init": {
-        "data": {
-          "username": "User",
-          "port": "Port",
-          "host": "Miniserver Ip",
-          "verify_ssl": "Verify the Miniserver TLS certificate",
-          "generate_scenes": "Generate scenes",
-          "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
-          "generate_scenes_delay": "Delay for the scene generation if enabled",
-          "irc_setpoint_mode": "Room controller: set temperature as",
-          "irc_override_hours": "Room controller: manual override length in hours",
-          "audio_provider": "Audio players (AudioZoneV2)"
-        },
-        "description": "PyLoxone edit settings:",
         "title": "PyLoxone settings",
-        "data_description": {
-          "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect."
+        "sections": {
+          "connection": {
+            "name": "Connection",
+            "data": {
+              "username": "User",
+              "host": "Miniserver Ip",
+              "port": "Port",
+              "verify_ssl": "Verify the Miniserver TLS certificate"
+            },
+            "data_description": {
+              "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect."
+            }
+          },
+          "lights": {
+            "name": "Lights and scenes",
+            "data": {
+              "generate_scenes": "Generate scenes",
+              "generate_scenes_delay": "Delay for the scene generation if enabled",
+              "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default"
+            }
+          },
+          "room_controller": {
+            "name": "Room controller",
+            "data": {
+              "irc_setpoint_mode": "Set temperature as",
+              "irc_override_hours": "Manual override length in hours"
+            }
+          },
+          "audio": {
+            "name": "Audio",
+            "data": {
+              "audio_provider": "Audio players (AudioZoneV2)"
+            }
+          }
         }
       }
     }

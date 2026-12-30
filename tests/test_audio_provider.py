@@ -38,9 +38,9 @@ def _issue(hass, entry):
 async def _set_option(hass, entry, value):
     """Change the option the way a user does; the entry reloads by itself."""
     result = await hass.config_entries.options.async_init(entry.entry_id)
-    options = {k: v for k, v in entry.options.items() if k != "password"}
     result = await hass.config_entries.options.async_configure(
-        result["flow_id"], user_input={**options, "audio_provider": value}
+        result["flow_id"],
+        user_input={"connection": {}, "lights": {}, "room_controller": {}, "audio": {"audio_provider": value}},
     )
     assert result["type"] == "create_entry"
     await hass.async_block_till_done()

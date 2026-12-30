@@ -118,10 +118,26 @@
   "options": {
     "step": {
       "init": {
-        "data": {
-          "irc_setpoint_mode": "Regulátor místnosti: nastavit teplotu jako",
-          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách",
-          "audio_provider": "Audio přehrávače (AudioZoneV2)"
+        "sections": {
+          "connection": {
+            "name": "Připojení"
+          },
+          "lights": {
+            "name": "Světla a scény"
+          },
+          "room_controller": {
+            "name": "Regulátor místnosti",
+            "data": {
+              "irc_setpoint_mode": "Nastavit teplotu jako",
+              "irc_override_hours": "Délka ruční změny v hodinách"
+            }
+          },
+          "audio": {
+            "name": "Audio",
+            "data": {
+              "audio_provider": "Audio přehrávače (AudioZoneV2)"
+            }
+          }
         }
       }
     }

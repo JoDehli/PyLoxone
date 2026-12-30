@@ -14,6 +14,7 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.const import (CONF_HOST, CONF_PASSWORD, CONF_PORT,
                                  CONF_USERNAME)
+from homeassistant.data_entry_flow import section
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.schema_config_entry_flow import (
     SchemaCommonFlowHandler, SchemaConfigFlowHandler, SchemaFlowError,
@@ -119,52 +120,95 @@ DATA_SCHEMA_SETUP = vol.Schema(
     }
 )
 
-DATA_SCHEMA_OPTIONS = vol.Schema(
-    {
+# The groups of the options form. Only the form is grouped: the values are
+# stored flat in the entry options (see ``validate_loxone_options``).
+SECTION_CONNECTION = "connection"
+SECTION_LIGHTS = "lights"
+SECTION_ROOM_CONTROLLER = "room_controller"
+SECTION_AUDIO = "audio"
+
+
+async def options_schema(handler: SchemaCommonFlowHandler) -> vol.Schema:
+    """Return the options form: sections with the stored values.
+
+    Only the connection section is open at first.
+    """
+
+    def key(marker: type[vol.Marker], name: str, default: Any) -> vol.Marker:
+        # The stored value is the default, so that a field the user did not
+        # touch keeps it. Home Assistant fills in suggested values from
+        # nested options only, and ours are flat.
+        return marker(name, default=handler.options.get(name, default))
+
+    sections = {
         # No password here: it is only entered at setup or reauth and is
         # not kept once a token exists.
-        vol.Required(CONF_USERNAME, default=""): TextSelector(
-            TextSelectorConfig(type=TextSelectorType.TEXT)
-        ),
-        vol.Required(CONF_HOST, default=DEFAULT_IP): TextSelector(
-            TextSelectorConfig(type=TextSelectorType.TEXT)
-        ),
-        vol.Required(CONF_PORT, default=DEFAULT_PORT): NumberSelector(
-            NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=1, max=65535)
-        ),
-        vol.Required(CONF_VERIFY_SSL, default=DEFAULT_VERIFY_SSL): BooleanSelector(),
-        vol.Required(CONF_SCENE_GEN, default=True): BooleanSelector(),
-        vol.Optional(CONF_SCENE_GEN_DELAY, default=DEFAULT_DELAY_SCENE): NumberSelector(
-            NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=3)
-        ),
-        vol.Required(
-            CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, default=False
-        ): BooleanSelector(),
-        vol.Optional(
-            CONF_IRC_SETPOINT_MODE, default=DEFAULT_IRC_SETPOINT_MODE
-        ): SelectSelector(
-            SelectSelectorConfig(
-                options=[IRC_SETPOINT_COMFORT_OFFSET, IRC_SETPOINT_MANUAL_OVERRIDE],
-                mode=SelectSelectorMode.DROPDOWN,
-                translation_key=CONF_IRC_SETPOINT_MODE,
-            )
-        ),
-        vol.Optional(
-            CONF_IRC_OVERRIDE_HOURS, default=DEFAULT_IRC_OVERRIDE_HOURS
-        ): NumberSelector(
-            NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=0.5, max=168, step=0.5)
-        ),
-        vol.Optional(
-            CONF_AUDIO_PROVIDER, default=DEFAULT_AUDIO_PROVIDER
-        ): SelectSelector(
-            SelectSelectorConfig(
-                options=[AUDIO_PROVIDER_BUILTIN, AUDIO_PROVIDER_EXTERNAL],
-                mode=SelectSelectorMode.DROPDOWN,
-                translation_key=CONF_AUDIO_PROVIDER,
-            )
-        ),
+        SECTION_CONNECTION: {
+            key(vol.Required, CONF_USERNAME, ""): TextSelector(
+                TextSelectorConfig(type=TextSelectorType.TEXT)
+            ),
+            key(vol.Required, CONF_HOST, DEFAULT_IP): TextSelector(
+                TextSelectorConfig(type=TextSelectorType.TEXT)
+            ),
+            key(vol.Required, CONF_PORT, DEFAULT_PORT): NumberSelector(
+                NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=1, max=65535)
+            ),
+            key(vol.Required, CONF_VERIFY_SSL, DEFAULT_VERIFY_SSL): BooleanSelector(),
+        },
+        SECTION_LIGHTS: {
+            key(vol.Required, CONF_SCENE_GEN, True): BooleanSelector(),
+            key(vol.Optional, CONF_SCENE_GEN_DELAY, DEFAULT_DELAY_SCENE): NumberSelector(
+                NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=3)
+            ),
+            key(
+                vol.Required, CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, False
+            ): BooleanSelector(),
+        },
+        SECTION_ROOM_CONTROLLER: {
+            key(
+                vol.Optional, CONF_IRC_SETPOINT_MODE, DEFAULT_IRC_SETPOINT_MODE
+            ): SelectSelector(
+                SelectSelectorConfig(
+                    options=[IRC_SETPOINT_COMFORT_OFFSET, IRC_SETPOINT_MANUAL_OVERRIDE],
+                    mode=SelectSelectorMode.DROPDOWN,
+                    translation_key=CONF_IRC_SETPOINT_MODE,
+                )
+            ),
+            key(
+                vol.Optional, CONF_IRC_OVERRIDE_HOURS, DEFAULT_IRC_OVERRIDE_HOURS
+            ): NumberSelector(
+                NumberSelectorConfig(
+                    mode=NumberSelectorMode.BOX, min=0.5, max=168, step=0.5
+                )
+            ),
+        },
+        SECTION_AUDIO: {
+            key(vol.Optional, CONF_AUDIO_PROVIDER, DEFAULT_AUDIO_PROVIDER): SelectSelector(
+                SelectSelectorConfig(
+                    options=[AUDIO_PROVIDER_BUILTIN, AUDIO_PROVIDER_EXTERNAL],
+                    mode=SelectSelectorMode.DROPDOWN,
+                    translation_key=CONF_AUDIO_PROVIDER,
+                )
+            ),
+        },
     }
-)
+    return vol.Schema(
+        {
+            vol.Required(name): section(
+                vol.Schema(fields), {"collapsed": name != SECTION_CONNECTION}
+            )
+            for name, fields in sections.items()
+        }
+    )
+
+
+async def validate_loxone_options(
+    handler: SchemaCommonFlowHandler, user_input: dict[str, Any]
+) -> dict[str, Any]:
+    """Validate the options form and take the values out of its sections."""
+    flat = {name: value for fields in user_input.values() for name, value in fields.items()}
+    return await validate_loxone_setup(handler, flat)
+
 
 DATA_SCHEMA_REAUTH = vol.Schema(
     {
@@ -262,8 +306,8 @@ class _CapturingTokenStore:
 
 OPTIONS_FLOW = {
     "init": SchemaFlowFormStep(
-        schema=DATA_SCHEMA_OPTIONS,
-        validate_user_input=validate_loxone_setup,
+        schema=options_schema,
+        validate_user_input=validate_loxone_options,
     ),
 }
 
