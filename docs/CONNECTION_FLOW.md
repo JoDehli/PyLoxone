@@ -71,7 +71,7 @@ Completion: `_authenticated_event.set()`, token-change callback, `jdev/sps/enabl
 ## Phase 5 – Supervision (`run()`)
 
 - Loop over `open()`/`start_listening()`.
-- Retryable errors → `close()`, backoff ±20 % jitter, retry.
+- Retryable errors → `close()`, backoff ±20 % jitter, retry. The backoff starts over after a session of at least five minutes.
 - Auth errors → pass on to the integration (delete token / reload).
 - User block (close 4003, temporary): the integration keeps the stored token and reloads after `USER_BLOCK_RETRY_DELAY` (600 s), doubling the delay with each consecutive block up to `USER_BLOCK_RETRY_MAX_DELAY` (3600 s). The counter is kept in `hass.data` across reloads and reset once the session is authenticated (`connected`). It does not delete the token, so the entry does not fall back to reauth. Attempts during the block can extend it, hence the long delays.
 - User disabled (close 4006): final. The integration logs an error and marks the entities unavailable; no reload is scheduled and the token is kept. The user has to be enabled in the Miniserver.
