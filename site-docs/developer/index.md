@@ -35,6 +35,8 @@ The recommended setup is the [dev container](devcontainer.md). It contains Pytho
 ./scripts/test tests/test_light_commands.py -x  # one file, stop at first failure
 ```
 
+After each test, `tests/ha_entity_check.py` checks the entities the test created against the rules of Home Assistant: device class, unit, state class, options and entity category. A finding fails the test, and so does anything Home Assistant reports as deprecated.
+
 The test virtualenv is created on first use. It is separate from `.venv` on purpose: the test requirements pin a specific Home Assistant version.
 
 ## Working on the documentation
