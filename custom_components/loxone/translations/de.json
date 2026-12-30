@@ -172,9 +172,22 @@
             "data": {
               "audio_provider": "Audio-Player (AudioZoneV2)"
             }
+          },
+          "sensor_device_classes": {
+            "name": "Geräteklassen für Sensoren",
+            "description": "Regeln für Sensoren, die nicht automatisch oder nicht wie gewünscht erkannt werden.",
+            "data": {
+              "sensor_device_class_keywords": "Eigene Schlüsselwörter"
+            },
+            "data_description": {
+              "sensor_device_class_keywords": "Eine Regel pro Zeile oder durch Komma getrennt: Schlüsselwort=Geräteklasse, z. B. `feuchte=humidity` oder `druck=pressure`. Ein Sensor, dessen Name oder Kategorie das Schlüsselwort enthält, bekommt diese Geräteklasse, wenn seine Einheit passt. Nur für einen Raum: Raum/Schlüsselwort, z. B. `keller/raumklima=humidity`. `*` steht für beliebigen Text."
+            }
           }
         }
       }
+    },
+    "error": {
+      "invalid_sensor_keywords": "Ungültige Sensor-Regel. Format: Schlüsselwort=Geräteklasse mit einer Home-Assistant-Sensor-Geräteklasse, z. B. feuchte=humidity."
     }
   },
   "selector": {

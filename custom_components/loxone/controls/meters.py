@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Meter blocks: one analog sensor per state (actual, total, negative total, level).
 
 The entity class stays in sensor.py; the factory imports it lazily.

@@ -45,6 +45,7 @@ recorder:
 
 - [Supported devices](https://jodehli.github.io/PyLoxone/supported-devices/): which Loxone controls become which Home Assistant entities
 - [Setup and configuration](https://jodehli.github.io/PyLoxone/setup/): local or cloud connection, options, logging
+- [Sensor device classes](https://jodehli.github.io/PyLoxone/sensor-device-classes/): automatic detection and your own keywords
 - [Miniserver firmware update](https://jodehli.github.io/PyLoxone/setup/#miniserver-firmware-update): optional update entity, off by default
 - [Sensors](https://jodehli.github.io/PyLoxone/sensors/): device class detection
 - [Message Center and repairs](https://jodehli.github.io/PyLoxone/message-center/): system status sensor, repair issues, automations
@@ -55,3 +56,9 @@ recorder:
 - [Developer guide](https://jodehli.github.io/PyLoxone/developer/): dev container, tests, architecture
 
 Commands and states for each control are described in the Loxone [Structure File](https://www.loxone.com/wp-content/uploads/datasheets/StructureFile.pdf).
+
+## License
+
+PyLoxone is licensed under the [Apache License 2.0](LICENSE), see also [NOTICE](NOTICE).
+
+It installs the library [pyloxone-api](https://github.com/JoDehli/pyloxone-api), which has its own license: AGPL-3.0-only.

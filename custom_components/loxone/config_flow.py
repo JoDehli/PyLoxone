@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """
 Config Flow for PyLoxone
 
@@ -39,12 +42,16 @@ from .const import (AUDIO_PROVIDER_BUILTIN, AUDIO_PROVIDER_EXTERNAL,
                     CONF_AUDIO_PROVIDER, CONF_IRC_OVERRIDE_HOURS,
                     CONF_IRC_SETPOINT_MODE,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
-                    CONF_OTP, CONF_SCENE_GEN_DELAY, CONF_VERIFY_SSL,
-                    DEFAULT_AUDIO_PROVIDER, DEFAULT_DELAY_SCENE, DEFAULT_IP,
+                    CONF_OTP, CONF_SCENE_GEN_DELAY, CONF_SENSOR_KEYWORDS,
+                    CONF_VERIFY_SSL, DEFAULT_AUDIO_PROVIDER,
+                    DEFAULT_DELAY_SCENE, DEFAULT_IP,
                     DEFAULT_IRC_OVERRIDE_HOURS, DEFAULT_IRC_SETPOINT_MODE,
-                    DEFAULT_PORT, DEFAULT_VERIFY_SSL, DOMAIN,
-                    IRC_SETPOINT_COMFORT_OFFSET, IRC_SETPOINT_MANUAL_OVERRIDE)
+                    DEFAULT_PORT, DEFAULT_SENSOR_KEYWORDS,
+                    DEFAULT_VERIFY_SSL, DOMAIN,
+                    IRC_SETPOINT_COMFORT_OFFSET, IRC_SETPOINT_MANUAL_OVERRIDE,
+                    SECTION_SENSOR_KEYWORDS)
 from .coordinator import CLIENT_INFO, cleared_token_data, is_user_blocked
+from .helpers import parse_sensor_keyword_rules
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -77,6 +84,11 @@ async def validate_loxone_setup(
         user_input[CONF_SCENE_GEN_DELAY] = int(user_input[CONF_SCENE_GEN_DELAY])
     if CONF_IRC_OVERRIDE_HOURS in user_input:
         user_input[CONF_IRC_OVERRIDE_HOURS] = float(user_input[CONF_IRC_OVERRIDE_HOURS])
+    if CONF_SENSOR_KEYWORDS in user_input:
+        try:
+            parse_sensor_keyword_rules(user_input[CONF_SENSOR_KEYWORDS])
+        except ValueError as err:
+            raise SchemaFlowError("invalid_sensor_keywords") from err
 
     return user_input
 
@@ -190,6 +202,19 @@ async def options_schema(handler: SchemaCommonFlowHandler) -> vol.Schema:
                     translation_key=CONF_AUDIO_PROVIDER,
                 )
             ),
+        },
+        SECTION_SENSOR_KEYWORDS: {
+            # Suggested instead of default: an emptied field is left out, and
+            # the stored value as default would bring the rules back.
+            vol.Optional(
+                CONF_SENSOR_KEYWORDS,
+                default=DEFAULT_SENSOR_KEYWORDS,
+                description={
+                    "suggested_value": handler.options.get(
+                        CONF_SENSOR_KEYWORDS, DEFAULT_SENSOR_KEYWORDS
+                    )
+                },
+            ): TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT, multiline=True)),
         },
     }
     return vol.Schema(

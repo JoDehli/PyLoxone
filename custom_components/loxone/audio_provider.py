@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Who creates the ``AudioZoneV2`` media players: PyLoxone or ``loxone_audio``.
 
 With the entry option ``audio_provider`` set to ``external`` PyLoxone creates

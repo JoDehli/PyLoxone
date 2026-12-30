@@ -20,6 +20,7 @@ STORED = {
     "irc_setpoint_mode": "manual_override",
     "irc_override_hours": 2.5,
     "audio_provider": "external",
+    "sensor_device_class_keywords": "keller/raumklima=humidity",
 }
 
 
@@ -30,9 +31,11 @@ async def _open_form(hass, entry):
 
 
 def _fields(result):
-    """{section: {field: default}} of the form."""
+    """{section: {field: value shown}} of the form."""
     return {
-        str(name): {str(key): key.default() for key in group.schema.schema}
+        str(name): {
+            str(key): (key.description or {}).get("suggested_value", key.default()) for key in group.schema.schema
+        }
         for name, group in result["data_schema"].schema.items()
     }
 
@@ -42,10 +45,16 @@ async def test_form_shows_the_stored_values_in_sections(hass, mock_entry, enable
     hass.config_entries.async_update_entry(mock_entry, options=STORED)
     result = await _open_form(hass, mock_entry)
     fields = _fields(result)
-    assert list(fields) == ["connection", "lights", "room_controller", "audio"]
+    assert list(fields) == ["connection", "lights", "room_controller", "audio", "sensor_device_classes"]
     assert {key: value for group in fields.values() for key, value in group.items()} == STORED
     collapsed = {str(name): group.options["collapsed"] for name, group in result["data_schema"].schema.items()}
-    assert collapsed == {"connection": False, "lights": True, "room_controller": True, "audio": True}
+    assert collapsed == {
+        "connection": False,
+        "lights": True,
+        "room_controller": True,
+        "audio": True,
+        "sensor_device_classes": True,
+    }
 
 
 async def test_untouched_form_keeps_every_option(hass, mock_entry, enable_custom_integrations):

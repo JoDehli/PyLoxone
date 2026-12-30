@@ -36,7 +36,7 @@ The integration shows a repair issue when:
 
 ## Integration options
 
-Open **Settings → Devices & Services → PyLoxone** and select the gear icon to change the options. They are grouped into **Connection**, **Lights and scenes**, **Room controller** and **Audio**. **Connection** is open at first; open the other groups to see their settings.
+Open **Settings → Devices & Services → PyLoxone** and select the gear icon to change the options. They are grouped into **Connection**, **Lights and scenes**, **Room controller**, **Audio** and [**Sensor device classes**](sensor-device-classes.md). **Connection** is open at first; open the other groups to see their settings.
 
 ## LightControllerV2 Sub-Controls
 

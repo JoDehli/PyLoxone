@@ -40,7 +40,13 @@ async def _set_option(hass, entry, value):
     result = await hass.config_entries.options.async_init(entry.entry_id)
     result = await hass.config_entries.options.async_configure(
         result["flow_id"],
-        user_input={"connection": {}, "lights": {}, "room_controller": {}, "audio": {"audio_provider": value}},
+        user_input={
+            "connection": {},
+            "lights": {},
+            "room_controller": {},
+            "audio": {"audio_provider": value},
+            "sensor_device_classes": {},
+        },
     )
     assert result["type"] == "create_entry"
     await hass.async_block_till_done()

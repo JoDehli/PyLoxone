@@ -60,7 +60,7 @@ Each active Message Center entry also appears as a repair issue under **Settings
 - a link to the affected Home Assistant entity, when there is one;
 - a **Learn more** link to the Loxone help page, when Loxone provides one.
 
-Loxone severities map to Home Assistant repair severities as follows: Info and Warning → `warning`, Error → `error`, Critical → `critical`. You can't fix these issues from Home Assistant. When an entry is resolved or acknowledged in Loxone, the repair issue is removed automatically.
+Loxone severities map to Home Assistant repair severities as follows: Info and Warning → `warning`, Error → `error`, Critical → `critical`. You can't fix these issues from Home Assistant. When an entry is resolved or acknowledged in Loxone, the repair issue is removed automatically. With several Miniservers, each one only removes its own issues. Removing a Miniserver from Home Assistant also removes its issues.
 
 #### Example: automation for new repair issues
 
