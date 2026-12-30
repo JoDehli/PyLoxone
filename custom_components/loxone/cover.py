@@ -541,7 +541,7 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
         )
 
         if (
-            self.current_cover_tilt_position is not None
+            self.states.get("shadePosition")
             and self.device_class == CoverDeviceClass.BLIND
         ):
             supported_features |= (
