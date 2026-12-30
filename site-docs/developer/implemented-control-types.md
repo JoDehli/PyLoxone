@@ -29,7 +29,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
 | `Switch` | `controls/basic.py` → `switch.py` | implemented | States `lockedOn`, `jLocked` not used |
-| `TimedSwitch` | `controls/basic.py` → `switch.py` | implemented | `turn_on` only sends `pulse`; the permanent `on` command is missing |
+| `TimedSwitch` | `controls/basic.py` → `switch.py` | implemented | `turn_on` sends `pulse`, but nothing when a comfort switch (`isStairwayLs` false) is already on, because `pulse` would turn it off; the permanent `on` command is missing |
 | `Pushbutton` | `controls/basic.py` → `button.py` | implemented | Only `pulse`; `on` / `off` missing |
 | `Slider` | `controls/basic.py` → `number.py` | implemented | States `error`, `jLocked` not used |
 | `ValueSelector` | `controls/basic.py` → `number.py` | implemented | States `increaseOnly`, `jLocked` not used |
@@ -56,7 +56,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `IRoomController` | `controls/hvac.py` → `climate.py` | partial | Timer commands, `stop` / `error` / `manualMode` missing; undocumented valve/prepare states to verify |
 | `AcControl` | `controls/hvac.py` → `climate.py` | partial | Direct state access, `minTemp` / `maxTemp` ignored, stray `setMode` on power-off; no real instance tested |
 | `ClimateController`, `ClimateControllerUS` | `controls/hvac.py` → `sensor.py`, `climate_controller.py` | partial | Linked-room demand relay. [Stage, status, demand percentages and switch-on threshold](../sensors.md#heating-diagnostics) are exposed on both types when reported. Attributes and actions (`setMode`, `setMinimumTempCooling`, `setMaximumTempHeating`) are in `climate_controller.py`. On firmware 17.3 both blocks report `ClimateControllerUS`; `details.ctype` is 510 for the HVAC Controller and 487 for the Heating and Cooling Controller. Both use the modes 0 off, 1 auto, 2 heating, 3 cooling (recorded in the web interface). The structure file specification and the web interface disagree on which bit of `connectedParameters` (6 or 7) belongs to which outdoor temperature limit; the specification is used, not checked on a Miniserver. The older states of `ClimateController` (`autoMode`, `heatingTempBoundary`, ...) are not read. Missing: `setServiceMode`, `ventilation`, `useEmergency` and the timer commands |
-| `Ventilation` | `controls/fans.py` → `fan.py` | partial | Speed and presets on the fan platform, plus presence (binary sensor) and humidity, air-quality and outdoor-temperature (sensors) as sub-entities, which older versions created on the fan platform. `setMode/2..6` is undocumented and the preset ids are hardcoded |
+| `Ventilation` | `controls/fans.py` → `fan.py` | partial | Speed and presets on the fan platform, plus presence (binary sensor) and humidity, air-quality and outdoor-temperature (sensors) as sub-entities, which older versions created on the fan platform. Presets come from `details.modes` and are sent with `setTimer`; the preset `Auto` sends `setTimer/0`. Timer profiles and the `setPresence…` / `setAbsence…` commands missing |
 
 ## Energy
 

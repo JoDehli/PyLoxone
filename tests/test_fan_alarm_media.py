@@ -8,6 +8,8 @@ those fixtures: the pure-function tables and entity features.
 
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 import pytest
 from homeassistant.components.fan import FanEntityFeature
 from homeassistant.components.media_player import MediaPlayerEntityFeature
@@ -17,8 +19,8 @@ from custom_components.loxone.alarm_control_panel import alarm_arm_value
 from custom_components.loxone.fan import (
     LoxoneVentilation,
     fan_speed_percentage,
-    ventilation_profile_id,
-    ventilation_set_mode_command,
+    ventilation_mode_id,
+    ventilation_modes,
     ventilation_set_timer_command,
 )
 from custom_components.loxone.media_player import (
@@ -89,22 +91,31 @@ def test_fan_speed_state_missing_from_structure() -> None:
     assert e.get_state_value("speed") is None
 
 
-def test_ventilation_set_mode_command_table() -> None:
-    """Profile id, not name."""
-    assert ventilation_set_mode_command("Low") == "setMode/2"
-    assert ventilation_set_mode_command("Medium") == "setMode/3"
-    assert ventilation_set_mode_command("High") == "setMode/4"
-    assert ventilation_set_mode_command("Auto") == "setMode/5"
-    assert ventilation_set_mode_command("Away") == "setMode/6"
+MODES = [{"name": "Exhaust", "id": 1}, {"name": "Heat exchanger", "id": 2}, {"name": "Off", "id": 0}]
 
 
-def test_fan_profile_id_table() -> None:
-    """Only the raw integer profile ids 2..6 are valid modes."""
-    assert ventilation_profile_id(2) == 2
-    assert ventilation_profile_id(6.0) == 6
-    assert ventilation_profile_id(None) is None
-    assert ventilation_profile_id(99) is None
-    assert ventilation_profile_id("nope") is None
+def test_ventilation_modes_come_from_the_structure() -> None:
+    assert ventilation_modes({"modes": MODES}) == {"Exhaust": 1, "Heat exchanger": 2, "Off": 0}
+    assert ventilation_modes({}) == {}
+    assert ventilation_modes({"modes": None}) == {}
+    assert ventilation_modes({"modes": ["x", {"name": "A"}, {"id": 1}, {"name": "B", "id": "x"}]}) == {}
+
+
+@pytest.mark.parametrize(
+    ("mode", "expected"), [(0, 0), (2.0, 2), (99, 99), (None, None), ("nope", None), (float("nan"), None)]
+)
+def test_ventilation_mode_id(mode, expected) -> None:
+    assert ventilation_mode_id(mode) == expected
+
+
+def test_fan_presets_show_the_modes_of_the_block() -> None:
+    fan = _fan(details={"modes": MODES}, states={"speed": "s", "mode": "m"})
+    assert fan.preset_modes == ["Exhaust", "Heat exchanger", "Off", "Auto"]
+    assert fan.preset_mode is None
+    fan._stateAttribValues = {"m": 0.0}
+    assert fan.preset_mode == "Off"
+    fan._stateAttribValues = {"m": 7.0}
+    assert fan.preset_mode is None
 
 
 def test_ventilation_set_timer_command_table() -> None:
@@ -166,6 +177,15 @@ def test_media_player_advertises_stop_feature() -> None:
     # SELECT_SOURCE is not (and has never been) advertised:
     assert not (SUPPORT_LOXONE_AUDIO_ZONE & MediaPlayerEntityFeature.SELECT_SOURCE)
 
+
+def _sending_fan(speed, mode):
+    fan = _fan(details={"modes": MODES}, states={"speed": "s", "mode": "m"})
+    fan._stateAttribValues = {"s": speed, "m": mode}
+    sent = []
+    fan.hass = SimpleNamespace(bus=SimpleNamespace(fire=lambda domain, data: sent.append(data["value"])))
+    return fan, sent
+
+
 @pytest.mark.parametrize(
     ("speed", "mode", "kwargs", "expected"),
     [
@@ -173,15 +193,25 @@ def test_media_player_advertises_stop_feature() -> None:
         (60, 3, {}, []),
         (0, None, {}, []),
         (0, 3, {"percentage": 45}, ["setTimer/3600/45/3/-1"]),
-        (0, 3, {"preset_mode": "Auto"}, ["setMode/5"]),
+        # Mode ids 0 and 1 are valid.
+        (0, 0, {"percentage": 45}, ["setTimer/3600/45/0/-1"]),
+        (0, 3, {"preset_mode": "Auto"}, ["setTimer/0"]),
+        (0, 3, {"preset_mode": "Exhaust"}, ["setTimer/3600/30/1/-1"]),
+        (60, 3, {"preset_mode": "Exhaust"}, ["setTimer/3600/60/1/-1"]),
+        # Speed and mode go out in one command.
+        (60, 3, {"preset_mode": "Exhaust", "percentage": 80}, ["setTimer/3600/80/1/-1"]),
+        (60, 3, {"preset_mode": "Auto", "percentage": 80}, ["setTimer/3600/80/3/-1"]),
+        (60, 3, {"preset_mode": "Low"}, []),
     ],
 )
 async def test_fan_turn_on(speed, mode, kwargs, expected):
-    from types import SimpleNamespace
-
-    fan = _fan(states={"speed": "s", "mode": "m"})
-    fan._stateAttribValues = {"s": speed, "m": mode}
-    sent = []
-    fan.hass = SimpleNamespace(bus=SimpleNamespace(fire=lambda domain, data: sent.append(data["value"])))
+    fan, sent = _sending_fan(speed, mode)
     await fan.async_turn_on(**kwargs)
+    assert sent == expected
+
+
+@pytest.mark.parametrize(("speed", "expected"), [(60, ["setTimer/3600/0/1/-1"]), (0, [])])
+async def test_fan_turn_off(speed, expected):
+    fan, sent = _sending_fan(speed, 1)
+    await fan.async_turn_off()
     assert sent == expected

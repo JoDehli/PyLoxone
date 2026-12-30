@@ -101,7 +101,14 @@ class LoxoneTimedSwitch(ControlEntity, SwitchEntity):
         return self._icon
 
     def turn_on(self, **kwargs):
-        """Turn the switch on."""
+        """Turn the switch on and start its countdown.
+
+        Structure File: "pulse" starts the countdown when the switch is off and
+        restarts it on a stairwell light switch, but turns a running comfort
+        switch off. "on" would keep the switch on permanently.
+        """
+        if self._attr_is_on is True and not self.details.get("isStairwayLs", False):
+            return
         self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="pulse"))
         self._attr_is_on = True
         self.schedule_update_ha_state()
