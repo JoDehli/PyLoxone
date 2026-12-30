@@ -113,6 +113,10 @@ export class AreasView extends LitElement {
       font-weight: 500;
       color: var(--primary-color, #03a9f4);
     }
+    @media (max-width: 700px) {
+      th, td { padding: 10px 8px; overflow-wrap: anywhere; }
+      th { letter-spacing: 0; }
+    }
   `;
 
   updated(changed: Map<string, unknown>): void {

@@ -148,6 +148,10 @@ export class LoxonePanel extends LitElement {
       outlineOffset: 2px;
       outline: 2px solid var(--primary-color, #03a9f4);
     }
+    @media (max-width: 700px) {
+      :host { padding: 16px 12px; }
+      .tab { padding: 10px 14px; }
+    }
   `;
 
   connectedCallback(): void {

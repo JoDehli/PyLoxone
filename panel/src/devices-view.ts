@@ -203,6 +203,39 @@ export class DevicesView extends LitElement {
       padding: 6px 0; border-bottom: 1px solid var(--divider-color, #e0e0e0); font-size: 13px;
     }
     .drawer .entity-row:last-child { border-bottom: none; }
+    @media (max-width: 700px) {
+      .toolbar { gap: 8px; }
+      input[type="search"] { flex-basis: 100%; }
+      .filter-select { flex: 1; min-width: 0; }
+      .drawer { width: 100%; padding: 16px; }
+      .drawer h2 { padding-right: 40px; overflow-wrap: anywhere; }
+      .drawer .detail-value { max-width: 75%; }
+    }
+    /* Too narrow for columns (phone, or tablet with the sidebar open): one
+       block per control, the header row stays as sort buttons. */
+    .table { container-type: inline-size; }
+    @container (max-width: 900px) {
+      table, thead, tbody { display: block; }
+      thead tr { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--divider-color, #e0e0e0); }
+      th { border-bottom: none; padding: 12px; }
+      tbody tr {
+        display: grid;
+        grid-template: "name type" "room ms" "entities entities" / 1fr auto;
+        gap: 4px 12px;
+        padding: 12px;
+        border-bottom: 1px solid var(--divider-color, #e0e0e0);
+      }
+      tbody tr:last-child { border-bottom: none; }
+      tbody tr.sub-control { padding-left: 28px; }
+      td, tr.sub-control td.name { padding: 0; border-bottom: none; min-width: 0; overflow-wrap: anywhere; }
+      td.name { grid-area: name; font-weight: 500; }
+      td.type { grid-area: type; }
+      td.room { grid-area: room; }
+      td.ms { grid-area: ms; text-align: right; }
+      td.room, td.ms { font-size: 13px; color: var(--secondary-text-color, #727272); }
+      td.entities { grid-area: entities; }
+      .entity-chip { margin: 2px 4px 2px 0; }
+    }
   `;
 
   updated(changed: Map<string, unknown>): void {
@@ -423,7 +456,7 @@ export class DevicesView extends LitElement {
           ? html`<span class="domain-breakdown">(${domainSummary})</span>`
           : ""}
       </p>
-      <table>
+      <div class="table"><table>
         <thead>
           <tr>
             ${several
@@ -465,11 +498,11 @@ export class DevicesView extends LitElement {
             (d) => html`
               <tr class="${d.parent && visible.has(key(d, d.parent)) ? "sub-control" : ""} clickable"
                   @click=${() => this._openDetail(d)}>
-                ${several ? html`<td>${d.miniserver.title}</td>` : nothing}
+                ${several ? html`<td class="ms">${d.miniserver.title}</td>` : nothing}
                 <td class="name">${d.name}</td>
-                <td><span class="badge">${d.type}</span></td>
-                <td>${d.room || "—"}</td>
-                <td>
+                <td class="type"><span class="badge">${d.type}</span></td>
+                <td class="room">${d.room || "—"}</td>
+                <td class="entities">
                   ${d.ha_entities.length === 0
                     ? html`<span style="color: var(--secondary-text-color)"
                         >${viaLightController(d, byKey) ? t(this.hass, "via the light controller") : "—"}</span
@@ -490,7 +523,7 @@ export class DevicesView extends LitElement {
             `,
           )}
         </tbody>
-      </table>
+      </table></div>
       ${this._detailLoading ? html`<div class="drawer-overlay"><div class="drawer"><p class="status">${t(this.hass, "Loading…")}</p></div></div>` : ""}
       ${this._detail ? this._renderDrawer(this._detail) : ""}
     `;
