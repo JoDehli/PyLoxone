@@ -2186,6 +2186,8 @@
       "reset_active": null,
       "room": "Parlour",
       "supported_features": 1,
+      "text_off": "Lights off",
+      "text_on": "Lights on",
       "uuid": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f09",
       "value_text": "Lights on"
     },

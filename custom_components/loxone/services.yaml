@@ -695,3 +695,15 @@ daytimer_activate:
     entity:
       integration: loxone
       domain: sensor
+
+daytimer_set_schedule:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    days:
+      required: true
+      example: '[{"mode": 3, "entries": [{"from": 360, "to": 1320, "value": 21.5}]}]'
+      selector:
+        object:

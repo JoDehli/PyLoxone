@@ -108,6 +108,7 @@ async def test_digital_daytimer(hass, setup, controls):
         state = hass.states.get(sensor)
         assert state.state == expected
         assert state.attributes["value_text"] == text
+        assert (state.attributes["text_on"], state.attributes["text_off"]) == ("Lights on", "Lights off")
 
 
 async def test_override_services(hass, setup, controls):
@@ -167,3 +168,8 @@ async def test_daytimer_has_only_one_entity(hass, setup, controls):
     for control in controls.values():
         entities = [e for e in er.async_get(hass).entities.values() if e.unique_id.startswith(control["uuidAction"])]
         assert [e.domain for e in entities] == ["sensor"]
+
+
+async def test_decimals_follow_the_loxone_format(hass, setup, controls):
+    options = er.async_get(hass).async_get(_entity_id(hass, "sensor", controls[ANALOG]["uuidAction"])).options
+    assert options["sensor"]["suggested_display_precision"] == 1

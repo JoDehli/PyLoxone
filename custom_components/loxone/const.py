@@ -86,6 +86,7 @@ SERVICE_SET_TEMPORARY_TEMPERATURE = "set_temporary_temperature"
 SERVICE_DAYTIMER_START_OVERRIDE = "daytimer_start_override"
 SERVICE_DAYTIMER_STOP_OVERRIDE = "daytimer_stop_override"
 SERVICE_DAYTIMER_ACTIVATE = "daytimer_activate"
+SERVICE_DAYTIMER_SET_SCHEDULE = "daytimer_set_schedule"
 # Sensor feature bit: only daytimers get these services.
 SUPPORT_DAYTIMER_OVERRIDE = 1
 

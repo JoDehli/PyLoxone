@@ -483,8 +483,6 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
     # Every operating mode of the Miniserver.
     _every_mode: tuple | list = ()
     # Set while a new schedule is being stored (irc_actions.py).
-    _schedule_lock = None
-    _schedule_check = None
     _setpoint_mode = DEFAULT_IRC_SETPOINT_MODE
     _override_hours = DEFAULT_IRC_OVERRIDE_HOURS
 

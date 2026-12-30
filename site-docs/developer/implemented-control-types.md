@@ -81,7 +81,7 @@ Central objects and other blocks registered in the `controls/` package.
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
 | `CentralLightController` | `controls/central.py` → `light` | partial | One light entity. On and off send `selectedcontrols/{ids}/on` and `.../reset` for all members; no entity without member ids. No states of its own: on if any member light controller is on (`activeMoods`; in the manual mode the circuits decide, as for the light controller itself). Attribute `members`. `setMoods` not implemented |
-| `Daytimer` | `controls/daytimer.py` → `sensor` | partial | The actions `loxone.daytimer_start_override`, `loxone.daytimer_stop_override` and `loxone.daytimer_activate` (`pulse`) are registered in `sensor.py`. `entriesAndDefaultValue` (the schedule) and the commands `default`, `set` and `modeslist` are not used. `override` is the remaining time in seconds, sent every second; the sensor shows the end instead (`override_until`). Commands verified on 17.3 with a digital and an analog Daytimer |
+| `Daytimer` | `controls/daytimer.py` → `sensor` | partial | The actions `loxone.daytimer_start_override`, `loxone.daytimer_stop_override`, `loxone.daytimer_activate` (`pulse`) and `loxone.daytimer_set_schedule` (`set/`, see `daytimer_schedule.py`) are registered in `sensor.py`. `entriesAndDefaultValue` is the attribute `schedule`. The commands `default` and `modeslist` are not used. `override` is the remaining time in seconds, sent every second; the sensor shows the end instead (`override_until`). Commands verified on 17.3 with a digital and an analog Daytimer |
 
 ## Not implemented
 

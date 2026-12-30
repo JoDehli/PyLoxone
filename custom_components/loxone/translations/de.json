@@ -734,6 +734,16 @@
     "daytimer_activate": {
       "name": "Schaltuhr aktivieren",
       "description": "Den aktuellen Eintrag einer Loxone Schaltuhr bestätigen, der eine Aktivierung braucht. Erst danach gilt sein Wert."
+    },
+    "daytimer_set_schedule": {
+      "name": "Schaltzeiten der Schaltuhr setzen",
+      "description": "Die Einträge einzelner Betriebsmodi (Tage) einer Loxone Schaltuhr ersetzen. Die übrigen bleiben unverändert.",
+      "fields": {
+        "days": {
+          "name": "Tage",
+          "description": "Liste der Betriebsmodi mit ihren Einträgen. Zeiten sind Minuten seit Mitternacht. Eine analoge Schaltuhr braucht pro Eintrag einen Wert, eine digitale hat keinen."
+        }
+      }
     }
   },
   "issues": {

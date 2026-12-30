@@ -744,6 +744,16 @@
     "daytimer_activate": {
       "name": "Daytimer activate",
       "description": "Confirm the current entry of a Loxone Daytimer that needs activation. Its value only applies after that."
+    },
+    "daytimer_set_schedule": {
+      "name": "Daytimer set schedule",
+      "description": "Replace the entries of single operating modes (days) of a Loxone Daytimer. The others stay as they are.",
+      "fields": {
+        "days": {
+          "name": "Days",
+          "description": "List of operating modes with their entries. Times are minutes since midnight. An analog Daytimer needs a value for each entry, a digital one has none."
+        }
+      }
     }
   },
   "issues": {

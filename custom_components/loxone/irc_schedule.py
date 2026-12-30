@@ -126,12 +126,12 @@ def encode_value(entry: dict[str, Any]) -> int:
     )
 
 
-def _minutes(value: Any) -> int:
+def minutes(value: Any) -> int:
     """A whole number of minutes since midnight, 1440 for the end of the day."""
     return vol.All(vol.Coerce(int), vol.Range(min=0, max=MINUTES_PER_DAY))(value)
 
 
-def _day(day: dict[str, Any]) -> dict[str, Any]:
+def check_times(day: dict[str, Any]) -> dict[str, Any]:
     """Entries of one operating mode: each with a length, none over another."""
     end = 0
     for entry in sorted(day["entries"], key=lambda e: e["from"]):
@@ -139,16 +139,21 @@ def _day(day: dict[str, Any]) -> dict[str, Any]:
             raise vol.Invalid("An entry must end after it starts")
         if entry["from"] < end:
             raise vol.Invalid("The entries of an operating mode must not overlap")
+        end = entry["to"]
+    return day
+
+
+def _check_temperatures(day: dict[str, Any]) -> dict[str, Any]:
+    for entry in day["entries"]:
         if (entry["temperature_mode"] == "fixed") != ("temperature" in entry):
             raise vol.Invalid("A temperature belongs to the temperature mode 'fixed', and only there")
-        end = entry["to"]
     return day
 
 
 ENTRY_SCHEMA = vol.Schema(
     {
-        vol.Required("from"): _minutes,
-        vol.Required("to"): _minutes,
+        vol.Required("from"): minutes,
+        vol.Required("to"): minutes,
         vol.Required("temperature_mode"): vol.In([*_TEMPERATURE_MODES.values(), "fixed"]),
         vol.Optional("temperature"): vol.Coerce(float),
         vol.Optional("heating"): bool,
@@ -158,16 +163,16 @@ ENTRY_SCHEMA = vol.Schema(
 )
 
 
-def _different_days(days: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def different_days(days: list[dict[str, Any]]) -> list[dict[str, Any]]:
     if len({day["mode"] for day in days}) != len(days):
         raise vol.Invalid("Each operating mode can be given once")
     return days
 
 
 DAYS_SCHEMA = vol.All(
-    [vol.All(vol.Schema({vol.Required("mode"): vol.Coerce(int), vol.Required("entries"): [ENTRY_SCHEMA]}), _day)],
+    [vol.All(vol.Schema({vol.Required("mode"): vol.Coerce(int), vol.Required("entries"): [ENTRY_SCHEMA]}), check_times, _check_temperatures)],
     vol.Length(min=1),
-    _different_days,
+    different_days,
 )
 
 
