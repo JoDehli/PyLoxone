@@ -74,8 +74,7 @@ async def async_setup_entry(
             if not _belongs_to_entry(entity, config_entry):
                 continue
 
-            for effect in entity.effect_list:
-                mood_id = entity.get_id_by_moodname(effect)
+            for mood_id, effect in entity.iter_moods():
                 uuid = entity.uuidAction
                 scenes.append(
                     Loxonelightscene(

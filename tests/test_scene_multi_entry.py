@@ -1,6 +1,7 @@
 """Scenes are generated only from the light controllers of their own entry."""
 
 import asyncio
+import pytest
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -37,14 +38,15 @@ def test_light_without_platform_is_skipped():
     assert not _belongs_to_entry(SimpleNamespace(), SimpleNamespace(entry_id="a"))
 
 
-def test_scenes_come_from_light_controllers_only():
+@pytest.mark.parametrize("second_name", ["Dark", "Bright"])
+def test_scenes_come_from_light_controllers_only(second_name):
     """A light circuit has type "LightControllerV2" too, but no moods."""
     entry = SimpleNamespace(entry_id="a", options={CONF_SCENE_GEN: True}, async_on_unload=Mock())
     controller = LoxoneLightControllerV2(
         uuidAction="lc-uuid", name="Living", states={}, room="", cat="", details={},
         async_add_devices=lambda *args, **kwargs: None, subControls={},
     )
-    controller._moodlist = [{"id": 1, "name": "Bright"}, {"id": 2, "name": "Dark"}]
+    controller._moodlist = [{"id": 1, "name": "Bright"}, {"id": 2, "name": second_name}]
     controller.platform = _light("a").platform
     circuit = SimpleNamespace(type="LightControllerV2", platform=controller.platform)
     entities = {"light.living": controller, "light.circuit": circuit}
@@ -73,4 +75,6 @@ def test_scenes_come_from_light_controllers_only():
 
     asyncio.run(run())
 
-    assert [scene.name for scene in added] == ["Living-Bright", "Living-Dark"]
+    assert [scene.name for scene in added] == ["Living-Bright", f"Living-{second_name}"]
+    assert [scene.mood_id for scene in added] == [1, 2]
+    assert len({scene.unique_id for scene in added}) == 2
