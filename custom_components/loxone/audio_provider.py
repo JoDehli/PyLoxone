@@ -10,6 +10,9 @@ going back to ``builtin`` restores the same entity IDs.
 
 A repair issue is raised while no ``loxone_audio`` entry works. There is no
 link between its entries and the Miniservers here: one loaded entry is enough.
+
+``async_get_active_audio_provider`` is for ``loxone_audio``: it tells when an
+entry really runs with the option, which is later than the option is stored.
 """
 
 from __future__ import annotations
@@ -28,6 +31,7 @@ from .const import (
     AUDIO_PROVIDER_EXTERNAL,
     CONF_AUDIO_PROVIDER,
     DEFAULT_AUDIO_PROVIDER,
+    DOMAIN,
     EXTERNAL_AUDIO_DOMAIN,
 )
 from .issues import create_audio_provider_issue, delete_audio_provider_issue
@@ -42,6 +46,20 @@ _FAILED_STATES = (
 def uses_external_audio(entry: ConfigEntry) -> bool:
     """Return True if another integration provides the audio players."""
     return entry.options.get(CONF_AUDIO_PROVIDER, DEFAULT_AUDIO_PROVIDER) == AUDIO_PROVIDER_EXTERNAL
+
+
+@callback
+def async_get_active_audio_provider(hass: HomeAssistant, entry_id: str) -> str | None:
+    """Return the provider the Loxone entry was set up with, for other integrations.
+
+    ``None`` while the entry is not completely set up. A changed option counts
+    only after the reload it causes. Every change of the result comes with
+    Home Assistant's ``SIGNAL_CONFIG_ENTRY_CHANGED`` for the entry.
+    """
+    entry = hass.config_entries.async_get_entry(entry_id)
+    if entry is None or entry.domain != DOMAIN or entry.state is not ConfigEntryState.LOADED:
+        return None
+    return hass.data[DOMAIN][entry_id].audio_provider
 
 
 @callback

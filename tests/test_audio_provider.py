@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import pytest
-from homeassistant.config_entries import ConfigEntryDisabler, ConfigEntryState
+from homeassistant.config_entries import SIGNAL_CONFIG_ENTRY_CHANGED, ConfigEntryDisabler, ConfigEntryState
 from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
-from homeassistant.core import CoreState
+from homeassistant.core import CoreState, callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from pytest_homeassistant.common import MockConfigEntry
+
+from custom_components.loxone.audio_provider import async_get_active_audio_provider
 
 ZONE_UUID = "63746c3a-01b6-9726-ffff-f75722041756000182"  # AudioZoneV2 in LoxAPP3_harness.json
 
@@ -96,6 +99,45 @@ async def test_registry_entry_can_move_to_the_other_integration(
     assert (moved.entity_id, moved.unique_id, moved.name) == (zone.entity_id, ZONE_UUID, "My speaker")
     assert moved.platform == "loxone_audio"
     assert moved.config_entry_id == audio.entry_id
+
+
+async def test_active_provider_changes_with_the_reload(hass, mock_connection, mock_entry, setup_loxone_entry):
+    """The stored option is not enough: the old players run until the reload."""
+    entry = await setup_loxone_entry(mock_entry)
+    zone_id = _zone(hass).entity_id
+    assert async_get_active_audio_provider(hass, entry.entry_id) == "builtin"
+
+    seen = []
+
+    @callback
+    def _changed(_change, changed):
+        if changed is entry:
+            active = async_get_active_audio_provider(hass, entry.entry_id)
+            seen.append((active, zone_id in _loaded_ids(hass)))
+
+    async_dispatcher_connect(hass, SIGNAL_CONFIG_ENTRY_CHANGED, _changed)
+    hass.config_entries.async_update_entry(entry, options={**entry.options, "audio_provider": "external"})
+    # Stored, but the old player is still there.
+    assert zone_id in _loaded_ids(hass)
+    assert async_get_active_audio_provider(hass, entry.entry_id) != "external"
+    await hass.async_block_till_done()
+
+    assert async_get_active_audio_provider(hass, entry.entry_id) == "external"
+    # The signal comes with the new result, and never while the player is loaded.
+    assert seen[-1] == ("external", False)
+    assert ("external", True) not in seen
+
+
+async def test_active_provider_needs_a_loaded_loxone_entry(hass, mock_connection, mock_entry, setup_loxone_entry):
+    entry = await setup_loxone_entry(_external_entry(mock_entry))
+    assert async_get_active_audio_provider(hass, entry.entry_id) == "external"
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    assert async_get_active_audio_provider(hass, entry.entry_id) is None
+
+    other = MockConfigEntry(domain="loxone_audio", state=ConfigEntryState.LOADED)
+    other.add_to_hass(hass)
+    assert async_get_active_audio_provider(hass, other.entry_id) is None
+    assert async_get_active_audio_provider(hass, "unknown") is None
 
 
 @pytest.mark.parametrize(

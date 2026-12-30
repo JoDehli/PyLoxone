@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from homeassistant.const import Platform
 
-from ..audio_provider import uses_external_audio
+from ..const import AUDIO_PROVIDER_EXTERNAL, DOMAIN
 from .base import ControlDef, SetupContext
 
 
@@ -22,7 +22,8 @@ def _alarm(control: dict, ctx: SetupContext) -> list:
 
 
 def _audio_zone(control: dict, ctx: SetupContext) -> list:
-    if uses_external_audio(ctx.config_entry):
+    coordinator = ctx.hass.data[DOMAIN][ctx.config_entry.entry_id]
+    if coordinator.audio_provider == AUDIO_PROVIDER_EXTERNAL:
         return []
 
     from ..media_player import LoxoneAudioZoneV2
