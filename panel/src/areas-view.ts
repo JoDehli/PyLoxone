@@ -1,21 +1,22 @@
 import { LitElement, html, css } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import type { HomeAssistant, LoxoneRoom, HaArea } from "./types";
+import type { From, HomeAssistant, LoxoneRoom, MiniserverRef } from "./types";
 import { showToast } from "./types";
-import { fetchAreas, syncAreas } from "./api";
+import { MINISERVERS, fetchAreas, fetchFromAll, syncAreas } from "./api";
 import { errorText, t, tRich } from "./i18n";
 
 @customElement("areas-view")
 export class AreasView extends LitElement {
   @property({ attribute: false }) hass!: HomeAssistant;
   @property({ type: Number }) refreshKey = 0;
-  @property({ type: String }) miniserverId?: string;
-  @state() private _rooms: LoxoneRoom[] = [];
-  @state() private _haAreas: HaArea[] = [];
+  @property(MINISERVERS) miniservers: MiniserverRef[] = [];
+  @state() private _rooms: From<LoxoneRoom>[] = [];
   @state() private _loading = true;
   @state() private _syncing = false;
   @state() private _error = "";
   @state() private _message = "";
+
+  private _run = 0;
 
   static styles = css`
     :host {
@@ -114,29 +115,20 @@ export class AreasView extends LitElement {
     }
   `;
 
-  connectedCallback(): void {
-    super.connectedCallback();
-    this._load();
-  }
-
   updated(changed: Map<string, unknown>): void {
-    if (changed.has("refreshKey") && changed.get("refreshKey") !== undefined) {
-      this._load();
+    if (changed.has("miniservers") || (changed.has("refreshKey") && changed.get("refreshKey") !== undefined)) {
+      void this._load();
     }
   }
 
   private async _load(): Promise<void> {
+    const run = ++this._run;
     this._loading = true;
-    this._error = "";
-    try {
-      const result = await fetchAreas(this.hass, this.miniserverId);
-      this._rooms = result.rooms;
-      this._haAreas = result.ha_areas;
-    } catch (err: unknown) {
-      this._error = errorText(err);
-    } finally {
-      this._loading = false;
-    }
+    const { results, error } = await fetchFromAll(this.hass, this.miniservers, fetchAreas);
+    if (run !== this._run) return;
+    this._rooms = results.flatMap(({ miniserver, data }) => data.rooms.map((r) => ({ ...r, miniserver })));
+    this._error = error;
+    this._loading = false;
   }
 
   private async _syncAreas(createAreas: boolean): Promise<void> {
@@ -161,15 +153,17 @@ export class AreasView extends LitElement {
     if (this._loading) {
       return html`<p class="status">${t(this.hass, "Loading areas…")}</p>`;
     }
-    if (this._error) {
+    if (this._error && this._rooms.length === 0) {
       return html`<p class="status error">${t(this.hass, "Error: {error}", { error: t(this.hass, this._error) })}</p>`;
     }
 
     const mapped = this._rooms.filter((r) => r.ha_area_id).length;
     const total = this._rooms.length;
+    const several = this.miniservers.length > 1;
 
     return html`
       <p class="page-intro">${tRich(this.hass, "Maps Loxone rooms to Home Assistant areas. *Sync to existing areas* gives entities without an area the HA area named like their Loxone room; *Sync + create missing areas* also creates missing areas. Both apply to all Miniservers and never change an area that is already set.")}</p>
+      ${this._error ? html`<p class="status error">${t(this.hass, "Error: {error}", { error: this._error })}</p>` : ""}
       <div class="toolbar">
         <button
           ?disabled=${this._syncing}
@@ -192,6 +186,7 @@ export class AreasView extends LitElement {
       <table>
         <thead>
           <tr>
+            ${several ? html`<th>${t(this.hass, "Miniserver")}</th>` : ""}
             <th>${t(this.hass, "Loxone Room")}</th>
             <th>${t(this.hass, "HA Area")}</th>
             <th>${t(this.hass, "Devices")}</th>
@@ -201,6 +196,7 @@ export class AreasView extends LitElement {
           ${this._rooms.map(
             (room) => html`
               <tr>
+                ${several ? html`<td>${room.miniserver.title}</td>` : ""}
                 <td>${room.name}</td>
                 <td>
                   ${room.ha_area_name

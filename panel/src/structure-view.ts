@@ -113,7 +113,8 @@ export class StructureView extends LitElement {
   }
 
   updated(changed: Map<string, unknown>): void {
-    if (changed.has("refreshKey") && changed.get("refreshKey") !== undefined) {
+    const again = (key: string) => changed.has(key) && changed.get(key) !== undefined;
+    if (again("refreshKey") || again("miniserverId")) {
       this._load();
     }
   }

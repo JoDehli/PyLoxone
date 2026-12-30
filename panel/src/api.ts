@@ -6,7 +6,9 @@ import type {
   GetStructureResult,
   HomeAssistant,
   ListEntriesResult,
+  MiniserverRef,
 } from "./types";
+import { errorText, t } from "./i18n";
 
 export async function fetchEntries(
   hass: HomeAssistant,
@@ -81,4 +83,32 @@ export async function reloadEntry(
   entryId: string,
 ): Promise<{ require_restart: boolean }> {
   return hass.callApi("POST", `config/config_entries/entry/${entryId}/reload`);
+}
+
+/** Lit property option: compare the list by content, the panel rebuilds it on every render. */
+export const MINISERVERS = {
+  attribute: false,
+  hasChanged: (a: unknown, b: unknown) => JSON.stringify(a) !== JSON.stringify(b),
+} as const;
+
+/** Error text that names the Miniserver if there are several. */
+export function errorOf(hass: HomeAssistant, all: MiniserverRef[], one: MiniserverRef, err: unknown): string {
+  const text = t(hass, errorText(err));
+  return all.length > 1 ? `${one.title}: ${text}` : text;
+}
+
+/** Ask every Miniserver; one that fails does not hide the others. */
+export async function fetchFromAll<T>(
+  hass: HomeAssistant,
+  miniservers: MiniserverRef[],
+  fetch: (hass: HomeAssistant, miniserverId: string) => Promise<T>,
+): Promise<{ results: { miniserver: MiniserverRef; data: T }[]; error: string }> {
+  const answers = await Promise.allSettled(miniservers.map((m) => fetch(hass, m.id)));
+  const results: { miniserver: MiniserverRef; data: T }[] = [];
+  const errors: string[] = [];
+  answers.forEach((answer, i) => {
+    if (answer.status === "fulfilled") results.push({ miniserver: miniservers[i], data: answer.value });
+    else errors.push(errorOf(hass, miniservers, miniservers[i], answer.reason));
+  });
+  return { results, error: errors.join(" · ") };
 }

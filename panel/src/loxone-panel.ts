@@ -1,8 +1,8 @@
 import { LitElement, html, css, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import type { HomeAssistant, LoxoneEntry } from "./types";
+import type { HomeAssistant, LoxoneEntry, MiniserverRef } from "./types";
 import { fetchEntries } from "./api";
-import { t } from "./i18n";
+import { errorText, t } from "./i18n";
 import "./overview-view";
 import "./devices-view";
 import "./areas-view";
@@ -23,6 +23,12 @@ const TAB_LABELS: Record<TabId, string> = {
   status: "Status",
 };
 
+/** Tabs that can show all Miniservers together. */
+const ALL_TABS: TabId[] = ["devices", "areas", "monitor"];
+/** Tabs with a Miniserver to select. */
+const SELECT_TABS: TabId[] = [...ALL_TABS, "structure", "status"];
+const ALL = "";
+
 const TAB_PANEL_ID = "loxone-main-tabpanel";
 
 function _tabId(tab: TabId): string {
@@ -41,8 +47,9 @@ export class LoxonePanel extends LitElement {
   @property({ type: Boolean }) narrow = false;
   @state() private _activeTab: TabId = _readTabFromHash();
   @state() private _refreshKey = 0;
-  @state() private _entries: LoxoneEntry[] = [];
-  @state() private _selectedMiniserver: string | undefined;
+  @state() private _entries: LoxoneEntry[] | null = null;
+  @state() private _error = "";
+  @state() private _selectedMiniserver = ALL;
 
   private _onHashChange = () => {
     this._activeTab = _readTabFromHash();
@@ -157,8 +164,9 @@ export class LoxonePanel extends LitElement {
   private async _loadEntries(): Promise<void> {
     try {
       this._setEntries((await fetchEntries(this.hass)).entries);
-    } catch {
-      // Single-entry fallback
+      this._error = "";
+    } catch (err: unknown) {
+      this._error = errorText(err);
     }
   }
 
@@ -166,8 +174,15 @@ export class LoxonePanel extends LitElement {
   private _setEntries(entries: LoxoneEntry[]): void {
     this._entries = entries.filter((e) => e.loaded);
     if (!this._entries.some((e) => e.miniserver === this._selectedMiniserver)) {
-      this._selectedMiniserver = this._entries[0]?.miniserver;
+      this._selectedMiniserver = ALL;
     }
+  }
+
+  /** The Miniservers the active tab shows; single-Miniserver tabs fall back to the first. */
+  private get _shown(): MiniserverRef[] {
+    const all = (this._entries ?? []).map((e) => ({ id: e.miniserver, title: e.title || e.name || e.host }));
+    if (this._selectedMiniserver !== ALL) return all.filter((m) => m.id === this._selectedMiniserver);
+    return ALL_TABS.includes(this._activeTab) ? all : all.slice(0, 1);
   }
 
   private _showDevices(miniserver: string): void {
@@ -186,6 +201,7 @@ export class LoxonePanel extends LitElement {
 
   private _refresh(): void {
     this._refreshKey++;
+    void this._loadEntries();
   }
 
   private _onTabKeydown(e: KeyboardEvent, tab: TabId): void {
@@ -215,11 +231,13 @@ export class LoxonePanel extends LitElement {
   private _onEntryChange(e: Event): void {
     const select = e.target as HTMLSelectElement;
     this._selectedMiniserver = select.value;
-    this._refreshKey++;
   }
 
   protected render() {
-    const showSelector = this._entries.length > 1 && this._activeTab !== "overview";
+    const entries = this._entries ?? [];
+    const showSelector = entries.length > 1 && SELECT_TABS.includes(this._activeTab);
+    const shown = this._shown;
+    const selected = shown.length === 1 ? shown[0].id : ALL;
     return html`
       <div class="header">
         <div class="header-left">
@@ -239,12 +257,15 @@ export class LoxonePanel extends LitElement {
                 <select
                   class="entry-select"
                   aria-label="Miniserver"
-                  .value=${this._selectedMiniserver ?? ""}
+                  .value=${selected}
                   @change=${this._onEntryChange}
                 >
-                  ${this._entries.map(
+                  ${ALL_TABS.includes(this._activeTab)
+                    ? html`<option value=${ALL} ?selected=${selected === ALL}>${t(this.hass, "All Miniservers")}</option>`
+                    : nothing}
+                  ${entries.map(
                     (e) => html`
-                      <option value=${e.miniserver} ?selected=${e.miniserver === this._selectedMiniserver}>
+                      <option value=${e.miniserver} ?selected=${e.miniserver === selected}>
                         ${e.name || e.title || e.host}
                       </option>
                     `,
@@ -297,7 +318,14 @@ export class LoxonePanel extends LitElement {
 
   private _renderTab() {
     const k = this._refreshKey;
-    const eid = this._selectedMiniserver;
+    const shown = this._shown;
+    if (SELECT_TABS.includes(this._activeTab) && shown.length === 0) {
+      return this._error
+        ? html`<p>${t(this.hass, "Error: {error}", { error: t(this.hass, this._error) })}</p>`
+        : this._entries
+          ? html`<p>${t(this.hass, "No Miniserver is loaded. The overview shows why.")}</p>`
+          : html`<p>${t(this.hass, "Loading Miniservers…")}</p>`;
+    }
     switch (this._activeTab) {
       case "overview":
         return html`<overview-view
@@ -307,17 +335,17 @@ export class LoxonePanel extends LitElement {
           @show-devices=${(e: CustomEvent<string>) => this._showDevices(e.detail)}
         ></overview-view>`;
       case "devices":
-        return html`<devices-view .hass=${this.hass} .refreshKey=${k} .miniserverId=${eid}></devices-view>`;
+        return html`<devices-view .hass=${this.hass} .refreshKey=${k} .miniservers=${shown}></devices-view>`;
       case "areas":
-        return html`<areas-view .hass=${this.hass} .refreshKey=${k} .miniserverId=${eid}></areas-view>`;
+        return html`<areas-view .hass=${this.hass} .refreshKey=${k} .miniservers=${shown}></areas-view>`;
       case "monitor":
-        return html`<monitor-view .hass=${this.hass} .miniserverId=${eid}></monitor-view>`;
+        return html`<monitor-view .hass=${this.hass} .miniservers=${shown}></monitor-view>`;
       case "logs":
         return html`<logs-view .hass=${this.hass}></logs-view>`;
       case "structure":
-        return html`<structure-view .hass=${this.hass} .refreshKey=${k} .miniserverId=${eid}></structure-view>`;
+        return html`<structure-view .hass=${this.hass} .refreshKey=${k} .miniserverId=${shown[0].id}></structure-view>`;
       case "status":
-        return html`<status-view .hass=${this.hass} .refreshKey=${k} .miniserverId=${eid}></status-view>`;
+        return html`<status-view .hass=${this.hass} .refreshKey=${k} .miniserverId=${shown[0].id}></status-view>`;
     }
   }
 }

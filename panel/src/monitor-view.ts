@@ -1,23 +1,24 @@
 import { LitElement, html, css } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import type { HomeAssistant, MonitorEvent, MonitorEventMessage } from "./types";
-import { errorText, t, tRich } from "./i18n";
+import type { From, HomeAssistant, MiniserverRef, MonitorEvent, MonitorEventMessage } from "./types";
+import { MINISERVERS, errorOf } from "./api";
+import { t, tRich } from "./i18n";
 
 const MAX_EVENTS = 500;
 
 @customElement("monitor-view")
 export class MonitorView extends LitElement {
   @property({ attribute: false }) hass!: HomeAssistant;
-  @property({ type: String }) miniserverId?: string;
-  @state() private _events: MonitorEvent[] = [];
+  @property(MINISERVERS) miniservers: MiniserverRef[] = [];
+  @state() private _events: From<MonitorEvent>[] = [];
   @state() private _paused = false;
   @state() private _filter = "";
   @state() private _connected = false;
   @state() private _error = "";
 
-  private _unsub?: () => void;
+  private _unsubs: (() => void)[] = [];
   private _run = 0;
-  private _pendingEvents: MonitorEvent[] = [];
+  private _pendingEvents: From<MonitorEvent>[] = [];
 
   static styles = css`
     :host {
@@ -157,7 +158,8 @@ export class MonitorView extends LitElement {
 
   connectedCallback(): void {
     super.connectedCallback();
-    this._subscribe();
+    // Back on the page; the first subscription follows from ``updated``.
+    if (this.hasUpdated) void this._subscribe();
   }
 
   disconnectedCallback(): void {
@@ -166,55 +168,53 @@ export class MonitorView extends LitElement {
   }
 
   updated(changed: Map<string, unknown>): void {
-    if (changed.has("miniserverId") && this.isConnected) {
+    if (changed.has("miniservers") && this.isConnected) {
       this._unsubscribe();
-      this._events = [];
-      this._subscribe();
+      this._clear();
+      void this._subscribe();
     }
   }
 
   private async _subscribe(): Promise<void> {
     const run = ++this._run;
     this._error = "";
-    try {
-      const unsub = await this.hass.connection.subscribeMessage(
-        (msg: unknown) => {
-          const data = msg as MonitorEventMessage;
-          if (!data.events) return;
-          if (this._paused) {
-            this._pendingEvents.push(...data.events);
-            if (this._pendingEvents.length > MAX_EVENTS) {
-              this._pendingEvents = this._pendingEvents.slice(-MAX_EVENTS);
-            }
+    const errors: string[] = [];
+    await Promise.all(
+      this.miniservers.map(async (miniserver) => {
+        try {
+          const unsub = await this.hass.connection.subscribeMessage(
+            (msg: unknown) => this._onEvents((msg as MonitorEventMessage).events, miniserver),
+            { type: "loxone/subscribe_events", miniserver: miniserver.id },
+          );
+          // Closed or restarted while the request was under way.
+          if (run !== this._run) {
+            unsub();
             return;
           }
-          this._events = [...data.events, ...this._events].slice(0, MAX_EVENTS);
-        },
-        {
-          type: "loxone/subscribe_events",
-          ...(this.miniserverId ? { miniserver: this.miniserverId } : {}),
-        },
-      );
-      // Closed or restarted while the request was under way.
-      if (run !== this._run) {
-        unsub();
-        return;
-      }
-      this._unsub = unsub;
-      this._connected = true;
-    } catch (err: unknown) {
-      if (run !== this._run) return;
-      this._error = errorText(err);
-      this._connected = false;
+          this._unsubs.push(unsub);
+          this._connected = true;
+        } catch (err: unknown) {
+          errors.push(errorOf(this.hass, this.miniservers, miniserver, err));
+        }
+      }),
+    );
+    if (run === this._run) this._error = errors.join(" · ");
+  }
+
+  private _onEvents(received: MonitorEvent[] | undefined, miniserver: MiniserverRef): void {
+    if (!received) return;
+    const events = received.map((e) => ({ ...e, miniserver }));
+    if (this._paused) {
+      this._pendingEvents = [...events, ...this._pendingEvents].slice(0, MAX_EVENTS);
+      return;
     }
+    this._events = [...events, ...this._events].slice(0, MAX_EVENTS);
   }
 
   private _unsubscribe(): void {
     this._run++;
-    if (this._unsub) {
-      this._unsub();
-      this._unsub = undefined;
-    }
+    for (const unsub of this._unsubs) unsub();
+    this._unsubs = [];
     this._connected = false;
   }
 
@@ -258,6 +258,7 @@ export class MonitorView extends LitElement {
 
   protected render() {
     const filter = this._filter;
+    const several = this.miniservers.length > 1;
     const filtered = filter
       ? this._events.filter(
           (ev) =>
@@ -288,7 +289,7 @@ export class MonitorView extends LitElement {
           @input=${this._onFilterInput}
         />
         <span class="count">${filtered.length === 1 ? t(this.hass, "1 event") : t(this.hass, "{count} events", { count: filtered.length })}</span>
-        ${this._error ? html`<span class="error">${t(this.hass, this._error)}</span>` : ""}
+        ${this._error ? html`<span class="error">${this._error}</span>` : ""}
       </div>
       <div class="log-container">
         ${filtered.length === 0
@@ -301,6 +302,7 @@ export class MonitorView extends LitElement {
                   <thead>
                     <tr>
                       <th>${t(this.hass, "Time")}</th>
+                      ${several ? html`<th>${t(this.hass, "Miniserver")}</th>` : ""}
                       <th>${t(this.hass, "Name")}</th>
                       <th>${t(this.hass, "Room")}</th>
                       <th>${t(this.hass, "Value")}</th>
@@ -312,6 +314,7 @@ export class MonitorView extends LitElement {
                       (ev) => html`
                         <tr>
                           <td class="ts">${this._formatTime(ev.timestamp)}</td>
+                          ${several ? html`<td class="room">${ev.miniserver.title}</td>` : ""}
                           <td class="name">${ev.name || "—"}</td>
                           <td class="room">${ev.room || "—"}</td>
                           <td class="value">${this._formatValue(ev.value)}</td>

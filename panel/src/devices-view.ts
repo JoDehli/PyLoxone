@@ -1,15 +1,18 @@
 import { LitElement, html, css, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import type { HomeAssistant, LoxoneDevice, GetControlDetailResult } from "./types";
-import { fetchDevices, fetchControlDetail } from "./api";
-import { errorText, t, tRich } from "./i18n";
+import type { From, HomeAssistant, LoxoneDevice, GetControlDetailResult, MiniserverRef } from "./types";
+import { MINISERVERS, errorOf, fetchDevices, fetchControlDetail, fetchFromAll } from "./api";
+import { t, tRich } from "./i18n";
 
-type SortKey = "name" | "type" | "room" | "entities";
+type SortKey = "miniserver" | "name" | "type" | "room" | "entities";
 type SortDir = "asc" | "desc";
 
+/** UUIDs are only unique within one Miniserver, for example after copying a configuration. */
+const key = (d: From<LoxoneDevice>, uuid = d.uuid) => `${d.miniserver.id}/${uuid}`;
+
 /** The master brightness and colour have no entity: the light controller's own one sets them. */
-export function viaLightController(d: LoxoneDevice, byUuid: Map<string, LoxoneDevice>): boolean {
-  const parent = d.parent ? byUuid.get(d.parent) : undefined;
+export function viaLightController(d: From<LoxoneDevice>, byKey: Map<string, LoxoneDevice>): boolean {
+  const parent = d.parent ? byKey.get(key(d, d.parent)) : undefined;
   return (
     d.ha_entities.length === 0 &&
     /master(Value|Color)/.test(d.uuid) &&
@@ -22,8 +25,8 @@ export function viaLightController(d: LoxoneDevice, byUuid: Map<string, LoxoneDe
 export class DevicesView extends LitElement {
   @property({ attribute: false }) hass!: HomeAssistant;
   @property({ type: Number }) refreshKey = 0;
-  @property({ type: String }) miniserverId?: string;
-  @state() private _devices: LoxoneDevice[] = [];
+  @property(MINISERVERS) miniservers: MiniserverRef[] = [];
+  @state() private _devices: From<LoxoneDevice>[] = [];
   @state() private _filter = "";
   @state() private _filterDomain = "";
   @state() private _filterRoom = "";
@@ -34,6 +37,9 @@ export class DevicesView extends LitElement {
   @state() private _sortDir: SortDir = "asc";
   @state() private _detail: GetControlDetailResult | null = null;
   @state() private _detailLoading = false;
+
+  private _detailDevice?: From<LoxoneDevice>;
+  private _run = 0;
 
   static styles = css`
     :host {
@@ -112,7 +118,7 @@ export class DevicesView extends LitElement {
       line-height: 1.6;
       max-width: 800px;
     }
-    tr.sub-control td:first-child {
+    tr.sub-control td.name {
       padding-left: 32px;
     }
     .entity-chip {
@@ -199,28 +205,20 @@ export class DevicesView extends LitElement {
     .drawer .entity-row:last-child { border-bottom: none; }
   `;
 
-  connectedCallback(): void {
-    super.connectedCallback();
-    this._loadDevices();
-  }
-
   updated(changed: Map<string, unknown>): void {
-    if (changed.has("refreshKey") && changed.get("refreshKey") !== undefined) {
-      this._loadDevices();
+    if (changed.has("miniservers") || (changed.has("refreshKey") && changed.get("refreshKey") !== undefined)) {
+      void this._loadDevices();
     }
   }
 
   async _loadDevices(): Promise<void> {
+    const run = ++this._run;
     this._loading = true;
-    this._error = "";
-    try {
-      const result = await fetchDevices(this.hass, this.miniserverId);
-      this._devices = result.devices;
-    } catch (err: unknown) {
-      this._error = errorText(err);
-    } finally {
-      this._loading = false;
-    }
+    const { results, error } = await fetchFromAll(this.hass, this.miniservers, fetchDevices);
+    if (run !== this._run) return;
+    this._devices = results.flatMap(({ miniserver, data }) => data.devices.map((d) => ({ ...d, miniserver })));
+    this._error = error;
+    this._loading = false;
   }
 
   private get _allDomains(): string[] {
@@ -235,7 +233,7 @@ export class DevicesView extends LitElement {
     return [...s].sort();
   }
 
-  private get _filteredDevices(): LoxoneDevice[] {
+  private get _filteredDevices(): From<LoxoneDevice>[] {
     let devices = this._devices;
     if (this._filter) {
       const lower = this._filter.toLowerCase();
@@ -262,11 +260,17 @@ export class DevicesView extends LitElement {
     return this._sortDevices(devices);
   }
 
-  private _sortDevices(devices: LoxoneDevice[]): LoxoneDevice[] {
+  private _sortDevices(devices: From<LoxoneDevice>[]): From<LoxoneDevice>[] {
     const dir = this._sortDir === "asc" ? 1 : -1;
-    const cmpFn = (a: LoxoneDevice, b: LoxoneDevice): number => {
+    const cmpFn = (a: From<LoxoneDevice>, b: From<LoxoneDevice>): number => {
       let cmp = 0;
       switch (this._sortKey) {
+        case "miniserver":
+          cmp =
+            a.miniserver.title.localeCompare(b.miniserver.title) ||
+            (a.room || "").localeCompare(b.room || "") ||
+            a.name.localeCompare(b.name);
+          break;
         case "name":
           cmp = a.name.localeCompare(b.name);
           break;
@@ -286,16 +290,16 @@ export class DevicesView extends LitElement {
     };
 
     const parentUuids = new Set(
-      devices.filter((d) => !d.parent).map((d) => d.uuid),
+      devices.filter((d) => !d.parent).map((d) => key(d)),
     );
-    const childrenByParent = new Map<string, LoxoneDevice[]>();
-    const topLevel: LoxoneDevice[] = [];
+    const childrenByParent = new Map<string, From<LoxoneDevice>[]>();
+    const topLevel: From<LoxoneDevice>[] = [];
 
     for (const d of devices) {
-      if (d.parent && parentUuids.has(d.parent)) {
-        const siblings = childrenByParent.get(d.parent) || [];
+      if (d.parent && parentUuids.has(key(d, d.parent))) {
+        const siblings = childrenByParent.get(key(d, d.parent)) || [];
         siblings.push(d);
-        childrenByParent.set(d.parent, siblings);
+        childrenByParent.set(key(d, d.parent), siblings);
       } else {
         topLevel.push(d);
       }
@@ -306,10 +310,10 @@ export class DevicesView extends LitElement {
       children.sort(cmpFn);
     }
 
-    const result: LoxoneDevice[] = [];
+    const result: From<LoxoneDevice>[] = [];
     for (const d of topLevel) {
       result.push(d);
-      const children = childrenByParent.get(d.uuid);
+      const children = childrenByParent.get(key(d));
       if (children) {
         result.push(...children);
       }
@@ -317,38 +321,40 @@ export class DevicesView extends LitElement {
     return result;
   }
 
-  private _toggleSort(key: SortKey): void {
-    if (this._sortKey === key) {
+  private _toggleSort(sortKey: SortKey): void {
+    if (this._sortKey === sortKey) {
       this._sortDir = this._sortDir === "asc" ? "desc" : "asc";
     } else {
-      this._sortKey = key;
+      this._sortKey = sortKey;
       this._sortDir = "asc";
     }
   }
 
-  private _sortIndicator(key: SortKey): unknown {
-    if (this._sortKey !== key) return nothing;
+  private _sortIndicator(sortKey: SortKey): unknown {
+    if (this._sortKey !== sortKey) return nothing;
     return html`<span class="sort-arrow"
       >${this._sortDir === "asc" ? "▲" : "▼"}</span
     >`;
   }
 
-  private async _openDetail(uuid: string): Promise<void> {
+  private async _openDetail(device: From<LoxoneDevice>): Promise<void> {
     this._detailLoading = true;
     this._detail = null;
+    this._detailDevice = device;
     try {
-      this._detail = await fetchControlDetail(this.hass, uuid, this.miniserverId);
+      this._detail = await fetchControlDetail(this.hass, device.uuid, device.miniserver.id);
     } catch (err: unknown) {
-      this._error = errorText(err);
+      this._error = errorOf(this.hass, this.miniservers, device.miniserver, err);
     } finally {
       this._detailLoading = false;
     }
   }
 
-  private _isViaLightController(uuid: string): boolean {
-    const byUuid = new Map(this._devices.map((d) => [d.uuid, d]));
-    const device = byUuid.get(uuid);
-    return device !== undefined && viaLightController(device, byUuid);
+  private _isViaLightController(): boolean {
+    return (
+      this._detailDevice !== undefined &&
+      viaLightController(this._detailDevice, new Map(this._devices.map((d) => [key(d), d])))
+    );
   }
 
   private _closeDetail(): void { this._detail = null; }
@@ -357,13 +363,14 @@ export class DevicesView extends LitElement {
     if (this._loading) {
       return html`<p class="status">${t(this.hass, "Loading devices…")}</p>`;
     }
-    if (this._error) {
+    if (this._error && this._devices.length === 0) {
       return html`<p class="status error">${t(this.hass, "Error: {error}", { error: t(this.hass, this._error) })}</p>`;
     }
 
     const devices = this._filteredDevices;
-    const byUuid = new Map(this._devices.map((d) => [d.uuid, d]));
-    const visibleUuids = new Set(devices.map((d) => d.uuid));
+    const several = this.miniservers.length > 1;
+    const byKey = new Map(this._devices.map((d) => [key(d), d]));
+    const visible = new Set(devices.map((d) => key(d)));
 
     const domainCounts = new Map<string, number>();
     for (const d of this._devices) {
@@ -383,6 +390,7 @@ export class DevicesView extends LitElement {
 
     return html`
       <p class="page-intro">${tRich(this.hass, "All Loxone controls with their Home Assistant entities. Click a row for UUIDs, details and entity states. Disabled entities are grey.")}</p>
+      ${this._error ? html`<p class="status error">${t(this.hass, "Error: {error}", { error: this._error })}</p>` : ""}
       <div class="toolbar">
         <input
           type="search"
@@ -418,6 +426,14 @@ export class DevicesView extends LitElement {
       <table>
         <thead>
           <tr>
+            ${several
+              ? html`<th
+                  class=${this._sortKey === "miniserver" ? "active" : ""}
+                  @click=${() => this._toggleSort("miniserver")}
+                >
+                  ${t(this.hass, "Miniserver")}${this._sortIndicator("miniserver")}
+                </th>`
+              : nothing}
             <th
               class=${this._sortKey === "name" ? "active" : ""}
               @click=${() => this._toggleSort("name")}
@@ -447,15 +463,16 @@ export class DevicesView extends LitElement {
         <tbody>
           ${devices.map(
             (d) => html`
-              <tr class="${d.parent && visibleUuids.has(d.parent) ? "sub-control" : ""} clickable"
-                  @click=${() => this._openDetail(d.uuid)}>
-                <td>${d.name}</td>
+              <tr class="${d.parent && visible.has(key(d, d.parent)) ? "sub-control" : ""} clickable"
+                  @click=${() => this._openDetail(d)}>
+                ${several ? html`<td>${d.miniserver.title}</td>` : nothing}
+                <td class="name">${d.name}</td>
                 <td><span class="badge">${d.type}</span></td>
                 <td>${d.room || "—"}</td>
                 <td>
                   ${d.ha_entities.length === 0
                     ? html`<span style="color: var(--secondary-text-color)"
-                        >${viaLightController(d, byUuid) ? t(this.hass, "via the light controller") : "—"}</span
+                        >${viaLightController(d, byKey) ? t(this.hass, "via the light controller") : "—"}</span
                       >`
                     : d.ha_entities.map(
                         (ent) => html`
@@ -523,7 +540,7 @@ export class DevicesView extends LitElement {
               ${ent.last_changed ? html`<div style="font-size:11px;color:var(--secondary-text-color);margin-top:2px">${t(this.hass, "Last changed: {time}", { time: new Date(ent.last_changed).toLocaleString(this.hass.language || "en") })}</div>` : ""}
             </div>
           `)}
-        ` : html`<div class="section-title">${this._isViaLightController(d.uuid) ? t(this.hass, "No entity of its own: controlled via the light controller") : t(this.hass, "No HA entities")}</div>`}
+        ` : html`<div class="section-title">${this._isViaLightController() ? t(this.hass, "No entity of its own: controlled via the light controller") : t(this.hass, "No HA entities")}</div>`}
         ${Object.keys(d.details).length > 0 ? html`
           <div class="section-title">${t(this.hass, "Details")}</div>
           ${Object.entries(d.details).map(([k, v]) => html`

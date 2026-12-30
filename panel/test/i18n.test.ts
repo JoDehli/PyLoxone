@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import { errorText, t } from "../src/i18n";
 import { de } from "../src/translations/de";
 import { viaLightController } from "../src/devices-view";
-import type { HomeAssistant, LoxoneDevice } from "../src/types";
+import type { From, HomeAssistant, LoxoneDevice } from "../src/types";
 
 const hass = (language: string) => ({ language }) as HomeAssistant;
 const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort();
@@ -45,11 +45,12 @@ it("reads the message of a rejected Home Assistant command", () => {
 });
 
 describe("viaLightController", () => {
-  const device = (uuid: string, type: string, entities: string[], parent?: string): LoxoneDevice => ({
-    uuid, type, parent, name: "", room: "",
+  const device = (uuid: string, type: string, entities: string[], parent?: string, id = "a"): From<LoxoneDevice> => ({
+    miniserver: { id, title: id }, uuid, type, parent, name: "", room: "",
     ha_entities: entities.map((entity_id) => ({ entity_id, disabled_by: null, area_id: null })),
   });
-  const check = (d: LoxoneDevice, parent: LoxoneDevice) => viaLightController(d, new Map([[parent.uuid, parent]]));
+  const check = (d: From<LoxoneDevice>, parent: From<LoxoneDevice>) =>
+    viaLightController(d, new Map([[`${parent.miniserver.id}/${parent.uuid}`, parent]]));
   const controller = device("c", "LightControllerV2", ["light.living"]);
 
   it("covers only the masters of a light controller with an entity", () => {
@@ -58,5 +59,6 @@ describe("viaLightController", () => {
     expect(check(device("c/AI1", "Dimmer", [], "c"), controller)).toBe(false);
     expect(check(device("c/masterValue", "Dimmer", [], "c"), device("c", "LightControllerV2", []))).toBe(false);
     expect(check(device("d", "Daytimer", []), controller)).toBe(false);
+    expect(check(device("c/masterValue", "Dimmer", [], "c", "b"), controller)).toBe(false);
   });
 });

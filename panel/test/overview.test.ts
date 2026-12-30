@@ -62,7 +62,8 @@ describe("overview", () => {
     await settle();
     expect(hass.callWS).toHaveBeenLastCalledWith({ type: "loxone/get_devices", miniserver: "b" });
     const select = panel.shadowRoot!.querySelector<HTMLSelectElement>(".entry-select")!;
-    expect([select.value, select.options.length]).toEqual(["b", 2]);
+    // All, a and b; the one that is not loaded cannot be selected.
+    expect([select.value, ...[...select.options].map((o) => o.value)]).toEqual(["b", "", "a", "b"]);
   });
 
   it("stops asking once it is closed", async () => {

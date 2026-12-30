@@ -45,6 +45,15 @@ export interface LoxoneEntry {
   entities_disabled: number;
 }
 
+/** A Miniserver whose data a view shows. */
+export interface MiniserverRef {
+  id: string;
+  title: string;
+}
+
+/** Marks which Miniserver an item came from; UUIDs may repeat between them. */
+export type From<T> = T & { miniserver: MiniserverRef };
+
 export interface ListEntriesResult {
   entries: LoxoneEntry[];
 }

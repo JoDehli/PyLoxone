@@ -9,12 +9,12 @@ To hide it, open **Settings → Devices & Services → PyLoxone → Configure** 
 | Overview | All Miniservers set up in Home Assistant, also those that are disabled or failed to load, with their connection, firmware and entity counts. **Reload** reconnects one Miniserver; its entities are unavailable for a moment. **Settings** and **Add Miniserver** open the pages of Home Assistant. |
 | Devices | All controls and sub-controls with their Home Assistant entities. Click a row for UUIDs and details; logins are masked. "via the light controller" marks the master brightness and colour, which have no entity of their own. |
 | Areas | Loxone rooms and the Home Assistant areas of the same name. The buttons call the `loxone.sync_areas` action, which gives entities without an area the area of their room, for all Miniservers. |
-| Monitor | Value updates of the selected Miniserver as they arrive. |
+| Monitor | Value updates of the selected Miniservers as they arrive. |
 | Logs | New log entries of PyLoxone and `pyloxone-api` while the tab is open. The level follows your `logger:` settings. |
 | Structure | The controls from the structure file with their states. |
 | Status | Connection, firmware and entity counts. **Download** saves this overview, including serial number and host. Check the file before you post it. |
 
-With several Miniservers, select one at the top of the other tabs, or with **Show devices** in the overview. Only loaded Miniservers can be selected.
+With several Miniservers, Devices, Areas and Monitor show **All Miniservers** together, with a column that names the Miniserver. Select a single one at the top, or with **Show devices** in the overview. Structure and Status show one at a time. Logs always contains all of them. Only loaded Miniservers can be selected.
 
 The panel is available in English and German and follows the language of your Home Assistant profile.
 

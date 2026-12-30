@@ -14,6 +14,8 @@ export const de: Record<string, string> = {
   "Status": "Status",
   // Shared
   "Error: {error}": "Fehler: {error}",
+  "All Miniservers": "Alle Miniserver",
+  "No Miniserver is loaded. The overview shows why.": "Kein Miniserver ist geladen. Der Grund steht in der Übersicht.",
   "Loxone Miniserver not loaded": "Der Miniserver ist nicht geladen",
   "Name": "Name",
   "Type": "Typ",

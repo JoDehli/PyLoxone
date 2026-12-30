@@ -12,9 +12,9 @@ describe.each(["monitor-view", "logs-view"])("%s", (tag) => {
       await new Promise((resolve) => setTimeout(resolve, 5));
       return () => { active--; };
     });
-    const el = document.createElement(tag) as HTMLElement & { hass: unknown; miniserverId?: string };
+    const el = document.createElement(tag) as HTMLElement & { hass: unknown; miniservers?: unknown };
     el.hass = { language: "en", connection: { subscribeMessage } };
-    el.miniserverId = "entry1";
+    el.miniservers = [{ id: "entry1", title: "One" }];
     document.body.append(el);
     return { el, active: () => active };
   }
