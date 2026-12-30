@@ -8,6 +8,7 @@ https://github.com/JoDehli/PyLoxone
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from enum import Enum
+from functools import partial
 import json
 import logging
 from abc import ABC
@@ -16,10 +17,11 @@ from homeassistant.components.climate import PLATFORM_SCHEMA, ClimateEntity
 from homeassistant.components.climate.const import ClimateEntityFeature, HVACAction, HVACMode
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform, UnitOfTemperature
-from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_platform
+from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 from homeassistant.util import dt as dt_util
@@ -27,14 +29,18 @@ from homeassistant.util.unit_conversion import TemperatureConverter
 import voluptuous as vol
 from voluptuous import All, Optional, Range
 
-from . import LoxoneEntity
+from . import LoxoneEntity, daytimer_signal
 from .const import (CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_HVAC_AUTO_MODE, CONF_IRC_OVERRIDE_HOURS,
                     CONF_IRC_SETPOINT_MODE, DEFAULT_IRC_OVERRIDE_HOURS,
-                    DEFAULT_IRC_SETPOINT_MODE, IRC_SETPOINT_MANUAL_OVERRIDE,
+                    DEFAULT_IRC_SETPOINT_MODE, DOMAIN, IRC_SETPOINT_MANUAL_OVERRIDE,
                     PRESET_PAUSED_WINDOW, PRESET_SCHEDULE, SENDDOMAIN,
                     SERVICE_SET_TEMPORARY_TEMPERATURE)
 from .controls import SetupContext, build_control_entities
-from .helpers import get_or_create_device, temperature_unit_from_format
+from .helpers import get_or_create_device, parse_loxone_state_code, temperature_unit_from_format
+from .irc_actions import (ACTIONS as IRC_ACTIONS, IRC_OVERRIDE_MANUAL_MODE_ID,
+                          LOXONE_EPOCH, RoomControllerActionsMixin,
+                          async_handle_action)
+from .irc_schedule import all_modes, build_schedule, daytimer_states
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -96,8 +102,6 @@ AUTO_OPERATING_MODES = (
 # the end of the timer in seconds since 2009-01-01. Tested on a Miniserver:
 # without ``until`` the controller stays in automatic mode and no override
 # starts, so an end time is always sent.
-IRC_OVERRIDE_MANUAL_MODE_ID = 3
-LOXONE_EPOCH = datetime(2009, 1, 1)  # naive, UTC based
 
 
 def override_end_from_entries(raw) -> datetime | None:
@@ -176,6 +180,12 @@ async def async_setup_entry(
         SET_TEMPORARY_TEMPERATURE_SCHEMA,
         _async_set_temporary_temperature,
     )
+    for name, (schema, method) in IRC_ACTIONS.items():
+        platform.async_register_entity_service(
+            name,
+            schema,
+            partial(async_handle_action, method=method, fields=[str(key) for key in schema]),
+        )
 
 
 ATTR_TEMPERATURE = "temperature"
@@ -457,13 +467,24 @@ class LoxoneRoomController(LoxoneEntity, ClimateEntity, ABC):
         self.schedule_update_ha_state()
 
 
-class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
+class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEntity, ABC):
     """Loxone room controller V2 with demand tracking and dynamic capabilities."""
 
     # msInfo.tempUnit, used when the format string has no unit.
     ms_temp_unit: int | None = None
 
     _attr_translation_key = "room_controller_v2"
+    # Rarely changes and can be long: no need to keep it with every state.
+    _unrecorded_attributes = frozenset({"schedule"})
+    # The heating and cooling schedule (irc_schedule.py) and its state uuids.
+    _schedule: dict | None = None
+    _schedule_states: dict[str, str] = {}
+    _schedule_values: dict = {}
+    # Every operating mode of the Miniserver.
+    _every_mode: tuple | list = ()
+    # Set while a new schedule is being stored (irc_actions.py).
+    _schedule_lock = None
+    _schedule_check = None
     _setpoint_mode = DEFAULT_IRC_SETPOINT_MODE
     _override_hours = DEFAULT_IRC_OVERRIDE_HOURS
 
@@ -484,6 +505,8 @@ class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
         self._states = kwargs["states"]
         self._states_reversed = { value: key for key, value in self._states.items() }
         self._state_attr_values = {}
+        self._schedule_states = daytimer_states(kwargs)
+        self._schedule_values = {}
         self.operating_mode = OperatingMode.OFF
         self.active_state = ActiveState.from_raw(ActiveMode.OFF.value)
         self.type = "RoomControllerV2"
@@ -516,6 +539,17 @@ class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
         known = self.hass.data.get(CLIMATE_DEMAND_KEY, {}).get(self.uuidAction)
         if known is not None:
             self._demand = known
+        entry = getattr(self, "registry_entry", None)
+        if self._schedule_states and entry is not None and entry.config_entry_id:
+            self.async_on_remove(
+                async_dispatcher_connect(
+                    self.hass, daytimer_signal(entry.config_entry_id), self._handle_daytimers
+                )
+            )
+            coordinator = self.hass.data.get(DOMAIN, {}).get(entry.config_entry_id)
+            if coordinator is not None:
+                self._every_mode = all_modes(coordinator.miniserver.lox_config.json)
+                self._update_schedule(coordinator.daytimers)
 
     @property
     def supported_features(self) -> ClimateEntityFeature:
@@ -547,13 +581,39 @@ class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
                 self._demand = demand
                 self.schedule_update_ha_state()
 
+    def _update_schedule(self, values: dict) -> bool:
+        """Take over the schedule states in ``values``; True if it changed."""
+        known = {uuid: values[uuid] for uuid in self._schedule_states.values() if uuid in values}
+        if not known:
+            return False
+        self._schedule_values.update(known)
+        schedule = build_schedule(
+            *(
+                self._schedule_values.get(self._schedule_states.get(name))
+                for name in ("entriesAndDefaultValue", "modeList", "mode")
+            ),
+            self._every_mode,
+        )
+        if schedule == self._schedule:
+            return False
+        self._schedule = schedule
+        if self._schedule_check is not None:
+            self._schedule_check()
+        return True
+
+    @callback
+    def _handle_daytimers(self, daytimers: dict) -> None:
+        """A new schedule from the Miniserver."""
+        if self._update_schedule(daytimers):
+            self.async_write_ha_state()
+
     def get_mode_from_id(self, mode_id):
         for mode in self._modeList:
             if mode["id"] == mode_id:
                 return mode["name"]
 
     async def event_handler(self, event):
-        update = False
+        update = self._update_schedule(event.data)
 
         for key in set(self._states.values()) & event.data.keys():
             val = event.data[key]
@@ -600,6 +660,9 @@ class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
             # "mode_list": self._modeList,
             # **extra,
         }
+        prepare_state = parse_loxone_state_code(self.get_state_value("prepareState"))
+        if prepare_state is not None:
+            attrs["prepare_state"] = prepare_state
         # CO2 in ppm, only added if the controller delivers a valid value
         # (controllers without a CO2 sensor deliver no meaningful value).
         co2 = self._positive_value("co2", 10000)
@@ -623,6 +686,9 @@ class LoxoneRoomControllerV2(LoxoneEntity, ClimateEntity, ABC):
                 attrs[attribute] = float(self.get_state_value(state))
             except (TypeError, ValueError):
                 pass
+        # The heating and cooling schedule, read only.
+        if self._schedule is not None:
+            attrs["schedule"] = self._schedule
         return attrs
 
     def _positive_value(self, name, maximum):
@@ -1092,7 +1158,7 @@ class LoxoneAcControl(LoxoneEntity, ClimateEntity, ABC):
         super().__init__(**kwargs)
         self.hass = kwargs["hass"]
 
-        self._stateAttribUuids = kwargs["states"]
+        self._stateAttribUuids = kwargs.get("states") or {}
         self._stateAttribValues = {}
         self.type = "AcControl"
         self._attr_device_info = get_or_create_device(
@@ -1113,7 +1179,7 @@ class LoxoneAcControl(LoxoneEntity, ClimateEntity, ABC):
         # _LOGGER.debug(f"State attribs after event handling: {self._stateAttribValues}")
 
     def get_state_value(self, name):
-        uuid = self._stateAttribUuids[name]
+        uuid = self._stateAttribUuids.get(name)
         return (
             self._stateAttribValues[uuid] if uuid in self._stateAttribValues else None
         )
@@ -1247,67 +1313,59 @@ class LoxoneAcControl(LoxoneEntity, ClimateEntity, ABC):
         """Return the supported step of target temperature."""
         return 0.5
 
-    @property
-    def fan_mode(self) -> str | None:
-        """Return current fan mode."""
+    def _mode_options(self, state: str) -> list[tuple[int, str]]:
+        """Read the available modes, ignoring incomplete entries."""
+        raw = self.get_state_value(state)
+        if not isinstance(raw, str) or not raw:
+            return []
+        try:
+            modes = json.loads(raw)
+        except ValueError:
+            return []
+        if not isinstance(modes, list):
+            return []
+        return [
+            (mode["id"], mode["name"])
+            for mode in modes
+            if isinstance(mode, dict)
+            and isinstance(mode.get("id"), int)
+            and not isinstance(mode["id"], bool)
+            and isinstance(mode.get("name"), str)
+        ]
 
-        if self.get_state_value("fanspeeds") is not None:
-            modes = json.loads(self.get_state_value("fanspeeds"))
-
-            for mode in modes:
-                if self.get_state_value("fan") == mode["id"]:
-                    return mode["name"]
-
-        return "Auto"
-
-    def set_fan_mode(self, fan_mode):
-        """Set new target fan mode."""
-        self.hass.bus.fire(
-            SENDDOMAIN,
-            dict(
-                uuid=self.uuidAction,
-                value=f'setFan/{next((o["id"] for o in json.loads(self.get_state_value("fanspeeds")) if o["name"] == fan_mode), None)}',
-            ),
-        )
-
-    @property
-    def fan_modes(self) -> list[str]:
-        """Return the list of available hvac operation modes."""
-
-        if self.get_state_value("fanspeeds") is not None:
-            return [o["name"] for o in json.loads(self.get_state_value("fanspeeds"))]
-        else:
-            return None
+    def _set_mode_option(self, state: str, name: str, command: str) -> None:
+        for mode_id, label in self._mode_options(state):
+            if label == name:
+                self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=f"{command}/{mode_id}"))
+                return
+        raise ServiceValidationError(f"Unknown AC mode {name!r} for {state}")
 
     @property
-    def swing_mode(self) -> str | None:
-        """Return current swing mode."""
+    def fan_mode(self) -> str:
+        """Return the current fan mode."""
+        current = self.get_state_value("fan")
+        return next((name for key, name in self._mode_options("fanspeeds") if key == current), "Auto")
 
-        if self.get_state_value("airflows") is not None:
-            modes = json.loads(self.get_state_value("airflows"))
-
-            for mode in modes:
-                if self.get_state_value("ventMode") == mode["id"]:
-                    return mode["name"]
-
-        return "Auto"
-
-    def set_swing_mode(self, swing_mode):
-        """Set new target swing mode."""
-
-        self.hass.bus.fire(
-            SENDDOMAIN,
-            dict(
-                uuid=self.uuidAction,
-                value=f'setAirDir/{next((o["id"] for o in json.loads(self.get_state_value("airflows")) if o["name"] == swing_mode), None)}',
-            ),
-        )
+    def set_fan_mode(self, fan_mode: str) -> None:
+        """Set the target fan mode."""
+        self._set_mode_option("fanspeeds", fan_mode, "setFan")
 
     @property
-    def swing_modes(self) -> list[str]:
-        """Return the list of available swing modes."""
+    def fan_modes(self) -> list[str] | None:
+        """Return the available fan modes."""
+        return [name for _, name in self._mode_options("fanspeeds")] or None
 
-        if self.get_state_value("airflows") is not None:
-            return [o["name"] for o in json.loads(self.get_state_value("airflows"))]
-        else:
-            return None
+    @property
+    def swing_mode(self) -> str:
+        """Return the current swing mode."""
+        current = self.get_state_value("ventMode")
+        return next((name for key, name in self._mode_options("airflows") if key == current), "Auto")
+
+    def set_swing_mode(self, swing_mode: str) -> None:
+        """Set the target swing mode."""
+        self._set_mode_option("airflows", swing_mode, "setAirDir")
+
+    @property
+    def swing_modes(self) -> list[str] | None:
+        """Return the available swing modes."""
+        return [name for _, name in self._mode_options("airflows")] or None

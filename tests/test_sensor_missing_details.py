@@ -22,3 +22,12 @@ def test_sensor_with_format_unchanged():
     )
     assert sensor.native_unit_of_measurement == "°C"
     assert sensor.suggested_display_precision == 1
+
+
+@pytest.mark.parametrize("unit", ["Lx", "lx", "lux"])
+def test_illuminance_unit_is_the_one_home_assistant_takes(unit):
+    sensor = LoxoneSensor(
+        name="Light", uuidAction=f"uuid-{unit}", type="analog", room="", details={"format": f"%.0f {unit}"}
+    )
+    assert sensor.device_class == "illuminance"
+    assert sensor.native_unit_of_measurement == "lx"

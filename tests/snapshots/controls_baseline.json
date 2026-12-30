@@ -48,7 +48,7 @@
       "translation_key": null,
       "unit_of_measurement": null
     },
-    "state": "disarmed",
+    "state": "unknown",
     "unique_id": "63746c3a-019c-96d6-ffff-0416c61726d30001c1"
   },
   {
@@ -100,7 +100,7 @@
       "translation_key": null,
       "unit_of_measurement": null
     },
-    "state": "disarmed",
+    "state": "unknown",
     "unique_id": "63746c3a-01a7-96d6-ffff-0416c61726d3000167"
   },
   {
@@ -951,6 +951,7 @@
       "room": "Bedroom",
       "supported_features": 256,
       "target_temp_step": 0.5,
+      "temperature_unit": "\u00b0C",
       "uuid": "63746c3a-0126-9647-ffff-f6f6d20436f6000038"
     },
     "device": {
@@ -985,7 +986,8 @@
         ],
         "max_temp": 40.0,
         "min_temp": 5.0,
-        "target_temp_step": 0.5
+        "target_temp_step": 0.5,
+        "temperature_unit": "\u00b0C"
       },
       "entity_category": "None",
       "has_entity_name": false,
@@ -1022,6 +1024,7 @@
       "supported_features": 385,
       "target_temp_step": 0.5,
       "temperature": null,
+      "temperature_unit": "\u00b0C",
       "uuid": "63746c3a-013e-9666-ffff-36520436f6e7000062"
     },
     "device": {
@@ -1055,7 +1058,8 @@
         ],
         "max_temp": 35.0,
         "min_temp": 7.0,
-        "target_temp_step": 0.5
+        "target_temp_step": 0.5,
+        "temperature_unit": "\u00b0C"
       },
       "entity_category": "None",
       "has_entity_name": false,
@@ -1093,6 +1097,7 @@
       "swing_modes": null,
       "target_temp_step": 0.5,
       "temperature": null,
+      "temperature_unit": "\u00b0C",
       "uuid": "63746c3a-0145-9204-ffff-16c6c7761793000069"
     },
     "device": {
@@ -1130,7 +1135,8 @@
         "max_temp": 35,
         "min_temp": 7,
         "swing_modes": null,
-        "target_temp_step": 0.5
+        "target_temp_step": 0.5,
+        "temperature_unit": "\u00b0C"
       },
       "entity_category": "None",
       "has_entity_name": false,
@@ -1146,13 +1152,13 @@
   {
     "attributes": {
       "category": "Doors",
-      "current_position": 0,
+      "current_position": null,
       "current_position_loxone_style": -1,
       "current_shade_mode": " ",
       "device_class": "shutter",
       "device_type": "Jalousie",
       "friendly_name": "Living Jalousie",
-      "is_closed": true,
+      "is_closed": null,
       "platform": "loxone",
       "room": "Parlour",
       "supported_features": 15,
@@ -1189,7 +1195,7 @@
       "translation_key": null,
       "unit_of_measurement": null
     },
-    "state": "closed",
+    "state": "unknown",
     "unique_id": "63746c3a-0172-9766-ffff-e67204a616c6000114"
   },
   {
@@ -1248,7 +1254,7 @@
       "device_class": "garage",
       "device_type": "Gate",
       "friendly_name": "Garden Gate",
-      "is_closed": true,
+      "is_closed": null,
       "platform": "loxone",
       "room": "Garden",
       "supported_features": 11,
@@ -1285,7 +1291,7 @@
       "translation_key": null,
       "unit_of_measurement": null
     },
-    "state": "closed",
+    "state": "unknown",
     "unique_id": "63746c3a-017f-9726-ffff-56e204761746000127"
   },
   {
@@ -1293,13 +1299,13 @@
       "auto_state": "off",
       "automatic_text": "",
       "category": "Doors",
-      "current_position": 0,
+      "current_position": null,
       "current_position_loxone_style": -1,
       "current_shade_mode": " ",
       "device_class": "blind",
       "device_type": "Jalousie",
       "friendly_name": "Terrace Jalousie",
-      "is_closed": true,
+      "is_closed": null,
       "is_sun_automation_enabled": "off",
       "platform": "loxone",
       "room": "Parlour",
@@ -1338,7 +1344,7 @@
       "translation_key": null,
       "unit_of_measurement": null
     },
-    "state": "closed",
+    "state": "unknown",
     "unique_id": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0"
   },
   {
@@ -1406,7 +1412,6 @@
   },
   {
     "attributes": {
-      "device_class": "LightControllerV2",
       "effect_list": [],
       "friendly_name": "Living Light Controller",
       "icon": "mdi:hubspot",
@@ -1445,7 +1450,7 @@
       },
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": "LightControllerV2",
+      "original_device_class": null,
       "original_icon": "mdi:hubspot",
       "supported_features": 4,
       "translation_key": null,
@@ -2280,7 +2285,15 @@
         "Load shedding",
         "Locked",
         "Device offline",
-        "Different mode than central"
+        "Different mode than central",
+        "Air device inactive",
+        "Mode differs from AC central",
+        "Mode differs from AC unit",
+        "Heating blocked by outdoor temperature limit",
+        "Cooling blocked by outdoor temperature limit",
+        "Heating mode disabled",
+        "Cooling mode disabled",
+        "AC silent mode"
       ]
     },
     "device": {
@@ -2327,7 +2340,15 @@
           "Load shedding",
           "Locked",
           "Device offline",
-          "Different mode than central"
+          "Different mode than central",
+          "Air device inactive",
+          "Mode differs from AC central",
+          "Mode differs from AC unit",
+          "Heating blocked by outdoor temperature limit",
+          "Cooling blocked by outdoor temperature limit",
+          "Heating mode disabled",
+          "Cooling mode disabled",
+          "AC silent mode"
         ]
       },
       "entity_category": "diagnostic",
@@ -2873,202 +2894,6 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_type": "Application",
-      "friendly_name": "Camera App",
-      "icon": "mdi:application-outline",
-      "icon_color": "#FF0000",
-      "image": "img.png",
-      "platform": "loxone",
-      "room": "Parlour",
-      "url": "https://camera.local",
-      "uuid": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6001"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "Application",
-      "model_id": null,
-      "name": "Camera App",
-      "suggested_area": "Parlour",
-      "sw_version": null,
-      "via_device": null
-    },
-    "device_identifiers": [
-      [
-        "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6001",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.parlour_camera_app",
-    "original_name": "Camera App",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "None",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:application-outline",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": null
-    },
-    "state": "https://camera.local",
-    "unique_id": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6001"
-  },
-  {
-    "attributes": {
-      "category": "Comfort",
-      "device_type": "MsShortcut",
-      "friendly_name": "Garage Miniserver",
-      "icon": "mdi:server-network",
-      "local_url": "192.168.1.20",
-      "platform": "loxone",
-      "remote_url": "dns.example",
-      "room": "Parlour",
-      "serial_number": "504F11223344",
-      "trust": false,
-      "uuid": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6002"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "MsShortcut",
-      "model_id": null,
-      "name": "Garage Miniserver",
-      "suggested_area": "Parlour",
-      "sw_version": null,
-      "via_device": null
-    },
-    "device_identifiers": [
-      [
-        "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6002",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.parlour_garage_miniserver",
-    "original_name": "Garage Miniserver",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "None",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:server-network",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": null
-    },
-    "state": "192.168.1.20",
-    "unique_id": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6002"
-  },
-  {
-    "attributes": {
-      "category": "Comfort",
-      "device_type": "MsShortcut",
-      "friendly_name": "Trust Miniserver",
-      "icon": "mdi:server-network",
-      "local_url": null,
-      "platform": "loxone",
-      "remote_url": null,
-      "room": "Parlour",
-      "serial_number": "504F99887766",
-      "trust": true,
-      "uuid": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6003"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "MsShortcut",
-      "model_id": null,
-      "name": "Trust Miniserver",
-      "suggested_area": "Parlour",
-      "sw_version": null,
-      "via_device": null
-    },
-    "device_identifiers": [
-      [
-        "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6003",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.parlour_trust_miniserver",
-    "original_name": "Trust Miniserver",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "None",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:server-network",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": null
-    },
-    "state": "504F99887766",
-    "unique_id": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6003"
-  },
-  {
-    "attributes": {
-      "category": "Comfort",
-      "controls": [
-        "Free Places",
-        "not-visible-uuid",
-        "Parking Reservations 3",
-        "Parking Reservations 4"
-      ],
-      "device_type": "SystemScheme",
-      "friendly_name": "Parking Reservations",
-      "icon": "mdi:sitemap-outline",
-      "image_path": "scheme.png",
-      "image_version": 3,
-      "main_control": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6005",
-      "platform": "loxone",
-      "room": "Parlour",
-      "uuid": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6004"
-    },
-    "device": {
-      "entry_type": "None",
-      "hw_version": null,
-      "manufacturer": "Loxone",
-      "model": "SystemScheme",
-      "model_id": null,
-      "name": "Parking Reservations",
-      "suggested_area": "Parlour",
-      "sw_version": null,
-      "via_device": null
-    },
-    "device_identifiers": [
-      [
-        "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6004",
-        "loxone"
-      ]
-    ],
-    "disabled": false,
-    "domain": "sensor",
-    "entity_id": "sensor.parlour_parking_reservations",
-    "original_name": "Parking Reservations",
-    "registry": {
-      "capabilities": null,
-      "entity_category": "None",
-      "has_entity_name": false,
-      "original_device_class": null,
-      "original_icon": "mdi:sitemap-outline",
-      "supported_features": 0,
-      "translation_key": null,
-      "unit_of_measurement": null
-    },
-    "state": "Free Places",
-    "unique_id": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6004"
-  },
-  {
-    "attributes": {
-      "category": "Comfort",
       "device_class": "InfoOnlyText",
       "device_type": "InfoOnlyText",
       "friendly_name": "Free Places",
@@ -3236,6 +3061,7 @@
   {
     "attributes": {
       "category": "Energy",
+      "connected_inputs": 1,
       "cool_demand": 0,
       "device_type": "ClimateController",
       "friendly_name": "Climate Controller US",
@@ -3396,6 +3222,7 @@
   {
     "attributes": {
       "category": "Energy",
+      "connected_inputs": 1,
       "cool_demand": 0,
       "device_type": "ClimateController",
       "friendly_name": "Climate Controller",
@@ -3763,7 +3590,7 @@
       "model": "Switch",
       "model_id": null,
       "name": "Main Intercom - Micro",
-      "suggested_area": "",
+      "suggested_area": null,
       "sw_version": null,
       "via_device": null
     },

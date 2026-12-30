@@ -1,4 +1,4 @@
-"""Application, MsShortcut, SystemScheme, and the unnamed text cells of a scheme.
+"""The unnamed text cells of a system scheme.
 
 A parking scheme in a real installation places about 50 text cells called "-"
 on its image. They become sensors named after the scheme and their position,
@@ -11,11 +11,8 @@ import pytest
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
-from custom_components.loxone.controls.info import has_meaningful_name
+from custom_components.loxone.controls.scheme_cells import has_meaningful_name
 
-APPLICATION = "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6001"
-SHORTCUT = "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6002"
-TRUST_SHORTCUT = "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6003"
 SCHEME = "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6004"
 NAMED = "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6005"
 CELL_TEXT = "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6006"
@@ -43,32 +40,6 @@ def test_has_meaningful_name(name, expected):
     assert has_meaningful_name(name) is expected
 
 
-async def test_application(hass, setup):
-    state = _state(hass, APPLICATION)
-    assert state.state == "https://camera.local"
-    assert state.attributes["icon_color"] == "#FF0000"
-
-
-async def test_ms_shortcut(hass, setup):
-    state = _state(hass, SHORTCUT)
-    assert state.state == "192.168.1.20"
-    assert state.attributes["remote_url"] == "dns.example"
-    assert state.attributes["trust"] is False
-
-    trust = _state(hass, TRUST_SHORTCUT)
-    assert trust.state == "504F99887766"
-    assert trust.attributes["trust"] is True
-
-
-async def test_system_scheme(hass, setup):
-    state = _state(hass, SCHEME)
-    assert state.state == "Free Places"
-    assert state.attributes["controls"] == [
-        "Free Places", "not-visible-uuid", "Parking Reservations 3", "Parking Reservations 4",
-    ]
-    assert state.attributes["image_version"] == 3
-
-
 async def test_named_text_is_unchanged(hass, setup):
     entry = _entry(hass, NAMED)
     assert entry.original_name == "Free Places"
@@ -77,7 +48,9 @@ async def test_named_text_is_unchanged(hass, setup):
 
 
 async def test_unnamed_scheme_cells(hass, setup):
-    scheme_device = _entry(hass, SCHEME).device_id
+    # The scheme is only the device of its cells, not an entity.
+    assert er.async_get(hass).async_get_entity_id("sensor", "loxone", SCHEME) is None
+    scheme_device = _entry(hass, CELL_TEXT).device_id
     for uuid, name in ((CELL_TEXT, "Parking Reservations 3"), (CELL_STATE, "Parking Reservations 4")):
         entry = _entry(hass, uuid)
         assert entry.original_name == name

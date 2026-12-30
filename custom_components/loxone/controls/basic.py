@@ -9,7 +9,7 @@ from __future__ import annotations
 from homeassistant.const import Platform
 
 from .base import ControlDef, SetupContext
-from .info import text_entity
+from .scheme_cells import text_entity
 
 
 def _info_only_analog(control: dict, ctx: SetupContext) -> list:

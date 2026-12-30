@@ -11,6 +11,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from .const import CONF_VERIFY_SSL, DEFAULT_VERIFY_SSL
 from .intercom.device import intercom_state_uuids
 from .miniserver import MiniServer
+from .structure_cache import FileStructureCache, structure_cache_path
 from pyloxone_api.connection import LoxoneConnection, LoxoneException
 
 _LOGGER = logging.getLogger(__name__)
@@ -202,6 +203,9 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         # Cleared when the connection goes down.
         self.intercom_state_values: dict[str, object] = {}
         self._intercom_state_uuids: frozenset[str] = frozenset()
+        # Last daytimer table (schedule) per state uuid. Entities added
+        # after it arrived read it from here.
+        self.daytimers: dict[str, dict] = {}
 
     async def async_config_entry_first_refresh(self) -> None:
         _LOGGER.debug("async_config_entry_first_refresh")
@@ -223,6 +227,13 @@ class LoxoneCoordinator(DataUpdateCoordinator):
             # connection) and saves every new token through the store.
             token_store=_ConfigEntryTokenStore(self.hass, self.config_entry),
             client_info=CLIENT_INFO,
+            # Schedules arrive as daytimer tables, see ``update_daytimers``.
+            forward_daytimer_weather=True,
+            # Keeps the structure file across restarts; the library asks the
+            # Miniserver whether it is still current.
+            structure_cache=FileStructureCache(
+                structure_cache_path(self.hass, self.config_entry.entry_id)
+            ),
         )
         try:
             session = async_get_clientsession(self.hass)
@@ -287,6 +298,16 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         }
         self.intercom_state_values.update(states)
         return states
+
+    def update_daytimers(self, message: dict) -> dict[str, dict]:
+        """Cache and return the daytimer tables contained in ``message``."""
+        daytimers = {
+            uuid: table
+            for uuid, table in message.items()
+            if isinstance(table, dict) and "default_value" in table
+        }
+        self.daytimers.update(daytimers)
+        return daytimers
 
     def owns_uuid(self, uuid: str) -> bool:
         """Return True if ``uuid`` is a control or subcontrol of this Miniserver.

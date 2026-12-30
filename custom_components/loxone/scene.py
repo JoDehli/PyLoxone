@@ -15,6 +15,7 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from .const import (CONF_SCENE_GEN, CONF_SCENE_GEN_DELAY, DEFAULT_DELAY_SCENE,
                     DOMAIN, SENDDOMAIN)
+from .lights.lightcontroller import LoxoneLightControllerV2
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -63,7 +64,7 @@ async def async_setup_entry(
                 continue
 
             entity = hass.data["light"].get_entity(entity_id)
-            if not entity or entity.device_class != "LightControllerV2":
+            if not isinstance(entity, LoxoneLightControllerV2):
                 continue
 
             # With several Miniservers every entry runs this generation:
@@ -73,8 +74,7 @@ async def async_setup_entry(
             if not _belongs_to_entry(entity, config_entry):
                 continue
 
-            for effect in entity.effect_list:
-                mood_id = entity.get_id_by_moodname(effect)
+            for mood_id, effect in entity.iter_moods():
                 uuid = entity.uuidAction
                 scenes.append(
                     Loxonelightscene(
@@ -96,7 +96,8 @@ async def async_setup_entry(
             _LOGGER.debug("No scenes generated")
 
     # Wait for platforms to be ready and then generate scenes
-    hass.loop.call_later(delay_scene, lambda: hass.async_create_task(gen_scenes()))
+    timer = hass.loop.call_later(delay_scene, lambda: hass.async_create_task(gen_scenes()))
+    config_entry.async_on_unload(timer.cancel)
 
     return True
 

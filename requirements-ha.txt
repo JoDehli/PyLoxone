@@ -1,7 +1,6 @@
 # Home Assistant for the dev container (`hass`, run against a live Miniserver).
 #
-# This is deliberately NOT the version of requirements-dev.txt: the test package
-# pins an older Home Assistant (2026.10.4) and the tests run in their own
-# virtualenv (`.venv-test`, see scripts/test). The dev container runs the newest
-# release. Bump this pin together with requirements-ha-integrations.txt.
-homeassistant==2026.12.2
+# Separate from requirements-dev.txt: there the test package pins Home Assistant,
+# and the tests run in their own virtualenv (`.venv-test`, see scripts/test). The
+# two versions may differ. The dev container runs the newest release. Bump this pin together with requirements-ha-integrations.txt.
+homeassistant==2026.12.3
