@@ -19,8 +19,8 @@ describe("translations", () => {
   });
 
   it("has no unused German text", () => {
-    // These two come from the backend.
-    const backend = ["Loxone Miniserver not loaded", "disconnected"];
+    // Comes from the backend.
+    const backend = ["Loxone Miniserver not loaded"];
     expect(Object.keys(de).filter((text) => !sources.includes(`"${text}"`) && !backend.includes(text))).toEqual([]);
   });
 
@@ -40,6 +40,7 @@ describe("translations", () => {
 it("reads the message of a rejected Home Assistant command", () => {
   expect(errorText({ code: "not_connected", message: "Loxone Miniserver not loaded" })).toBe("Loxone Miniserver not loaded");
   expect(errorText(new Error("boom"))).toBe("boom");
+  expect(errorText({ error: "Response error: 403", status_code: 403, body: { message: "Entry cannot be reloaded" } })).toBe("Entry cannot be reloaded");
   expect(errorText("plain")).toBe("plain");
 });
 

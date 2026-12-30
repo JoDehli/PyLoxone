@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 from homeassistant.components.frontend import DATA_PANELS
-from homeassistant.config_entries import ConfigEntryDisabler
+from homeassistant.config_entries import ConfigEntryDisabler, ConfigEntryState
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry
 
@@ -62,8 +62,33 @@ async def test_unknown_miniserver(client, command):
 
 async def test_unloaded_entry(hass, client, mock_entry):
     assert await hass.config_entries.async_unload(mock_entry.entry_id)
-    assert (await _call(client, "list_entries"))["result"] == {"entries": []}
+    (entry,) = (await _call(client, "list_entries"))["result"]["entries"]
+    assert (entry["state"], entry["loaded"], entry["connected"]) == ("not_loaded", False, False)
+    assert entry["entities_total"] > 0
     assert (await _call(client, "get_devices"))["error"]["code"] == "not_connected"
+
+
+async def test_overview_lists_every_miniserver(hass, client, mock_entry, loxapp3):
+    failed = MockConfigEntry(domain=DOMAIN, version=5, title="Failed", options={"host": "192.0.2.2"}, unique_id="F")
+    failed.add_to_hass(hass)
+    failed.mock_state(hass, ConfigEntryState.SETUP_RETRY, "no answer")
+    MockConfigEntry(
+        domain=DOMAIN, version=5, title="Off", unique_id="OFF", disabled_by=ConfigEntryDisabler.USER
+    ).add_to_hass(hass)
+    # Left behind by the failed setup, must not count as loaded.
+    hass.data[DOMAIN][failed.entry_id] = hass.data[DOMAIN][mock_entry.entry_id]
+
+    entries = (await _call(client, "list_entries"))["result"]["entries"]
+    running, retry, disabled = entries
+    assert (running["loaded"], running["connected"], running["disabled"]) == (True, True, False)
+    assert running["controls_count"] == len(loxapp3["controls"])
+    assert (retry["host"], retry["state"], retry["reason"]) == ("192.0.2.2", "setup_retry", "no answer")
+    assert (retry["loaded"], retry["connected"], retry["controls_count"]) == (False, False, 0)
+    assert (disabled["disabled"], disabled["loaded"]) == (True, False)
+
+    hass.data[DOMAIN][mock_entry.entry_id].connection_available = False
+    running = (await _call(client, "list_entries"))["result"]["entries"][0]
+    assert (running["loaded"], running["connected"]) == (True, False)
 
 
 async def test_overview_commands(hass, client, mock_entry, loxapp3):

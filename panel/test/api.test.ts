@@ -9,6 +9,7 @@ function mockHass(
 ): HomeAssistant {
   return {
     callWS: vi.fn().mockResolvedValue(wsResponse),
+    callApi: vi.fn().mockResolvedValue({ require_restart: false }),
     callService: vi.fn().mockResolvedValue(undefined),
     connection: {
       subscribeMessage: vi.fn().mockResolvedValue(() => {}),

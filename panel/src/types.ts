@@ -1,6 +1,7 @@
 /** Minimal typing for the Home Assistant `hass` object passed to panels. */
 export interface HomeAssistant {
   callWS<T = unknown>(msg: Record<string, unknown>): Promise<T>;
+  callApi<T = unknown>(method: string, path: string): Promise<T>;
   callService(
     domain: string,
     service: string,
@@ -29,8 +30,19 @@ export interface LoxoneEntry {
   miniserver: string;
   title: string;
   host: string;
-  serial: string | null;
   name: string | null;
+  /** State of the config entry in Home Assistant, such as `setup_retry`. */
+  state: string;
+  reason: string | null;
+  disabled: boolean;
+  loaded: boolean;
+  connected: boolean;
+  software_version: string;
+  controls_count: number;
+  rooms_count: number;
+  entities_total: number;
+  entities_enabled: number;
+  entities_disabled: number;
 }
 
 export interface ListEntriesResult {

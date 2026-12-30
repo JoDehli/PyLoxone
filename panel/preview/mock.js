@@ -50,10 +50,23 @@ for (const [key, c] of Object.entries(controls)) {
   }
 }
 
+const allEntities = devices.flatMap((d) => d.ha_entities);
+const disabledCount = allEntities.filter((e) => e.disabled_by).length;
+const entry = (miniserver, title, host, more) => ({
+  miniserver, title, host, name: title, state: "loaded", reason: null, disabled: false, loaded: true, connected: true,
+  software_version: String(structure.softwareVersion), controls_count: Object.keys(controls).length,
+  rooms_count: roomList.length, entities_total: allEntities.length,
+  entities_enabled: allEntities.length - disabledCount, entities_disabled: disabledCount, ...more,
+});
+const entries = [
+  entry("demo", "Wohnhaus", "192.0.2.10"),
+  entry("demo2", "Büro", "192.0.2.11", { connected: false }),
+  entry("demo3", "Ferienhaus", "192.0.2.12", { state: "setup_retry", loaded: false, connected: false, reason: "Timeout connecting to the Miniserver" }),
+  entry("demo4", "Testaufbau", "192.0.2.13", { state: "not_loaded", disabled: true, loaded: false, connected: false }),
+];
+
 const handlers = {
-  "loxone/list_entries": () => ({ entries: [
-    { miniserver: "demo", title: "Demo-Miniserver", host: "192.0.2.10", serial: "AABBCCDDEEFF", name: "Demo" },
-  ] }),
+  "loxone/list_entries": () => ({ entries }),
   "loxone/get_devices": () => ({ devices }),
   "loxone/get_areas": () => ({
     rooms: roomList.map((r) => ({
@@ -123,6 +136,13 @@ export const createMockHass = (language, notify) => ({
     const handler = handlers[request.type];
     if (!handler) throw new Error(`Preview: no mock for ${request.type}`);
     return structuredClone(handler(request));
+  },
+  async callApi(method, path) {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    Object.assign(entries.find((e) => path.includes(`/${e.miniserver}/`)), {
+      state: "loaded", loaded: true, connected: true, reason: null,
+    });
+    return { require_restart: false };
   },
   async callService(domain, service) {
     notify(`Dienst ${domain}.${service} (nur simuliert)`);

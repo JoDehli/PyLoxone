@@ -74,3 +74,11 @@ export async function fetchStructure(
     ...(miniserverId ? { miniserver: miniserverId } : {}),
   });
 }
+
+/** Home Assistant's own reload of one config entry. */
+export async function reloadEntry(
+  hass: HomeAssistant,
+  entryId: string,
+): Promise<{ require_restart: boolean }> {
+  return hass.callApi("POST", `config/config_entries/entry/${entryId}/reload`);
+}

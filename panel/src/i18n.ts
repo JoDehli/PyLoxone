@@ -24,8 +24,12 @@ export function tRich(hass: HomeAssistant | undefined, text: string) {
     });
 }
 
-/** Home Assistant rejects a command with `{code, message}`, not with an `Error`. */
+/**
+ * Home Assistant rejects a command with `{code, message}` and a REST call with
+ * `{body: {message}}` or `{error}`, not with an `Error`.
+ */
 export function errorText(err: unknown): string {
-  const message = (err as { message?: unknown } | null)?.message;
+  const e = err as { message?: unknown; body?: { message?: unknown }; error?: unknown } | null;
+  const message = e?.body?.message ?? e?.message ?? e?.error;
   return typeof message === "string" && message ? message : String(err);
 }

@@ -5,6 +5,7 @@ export const de: Record<string, string> = {
   "Refresh current view": "Aktuelle Ansicht aktualisieren",
   "Refresh": "Aktualisieren",
   "Loxone sections": "Loxone-Bereiche",
+  "Overview": "Übersicht",
   "Devices": "Geräte",
   "Areas": "Bereiche",
   "Monitor": "Monitor",
@@ -22,6 +23,25 @@ export const de: Record<string, string> = {
   "Pause": "Pause",
   "Clear": "Leeren",
   "Not connected": "Nicht verbunden",
+  // Overview
+  "All Miniservers set up in Home Assistant. *Reload* reconnects one Miniserver; its entities are unavailable for a moment.":
+    "Alle in Home Assistant eingerichteten Miniserver. *Neu laden* verbindet einen Miniserver neu; seine Entitäten sind dabei kurz nicht verfügbar.",
+  "Loading Miniservers…": "Miniserver werden geladen…",
+  "Add Miniserver": "Miniserver hinzufügen",
+  "Show devices": "Geräte anzeigen",
+  "Reload": "Neu laden",
+  "Reloading…": "Wird neu geladen…",
+  "Settings": "Einstellungen",
+  "{total} ({disabled} disabled)": "{total} ({disabled} deaktiviert)",
+  "{name} reloaded": "{name} neu geladen",
+  "{name} could not be loaded": "{name} konnte nicht geladen werden",
+  "Restart Home Assistant to finish reloading {name}":
+    "Home Assistant neu starten, um {name} vollständig neu zu laden",
+  "retrying": "neuer Versuch",
+  "starting": "startet",
+  "stopping": "wird beendet",
+  "not loaded": "nicht geladen",
+  "setup failed": "Einrichtung fehlgeschlagen",
   // Devices
   "All Loxone controls with their Home Assistant entities. Click a row for UUIDs, details and entity states. Disabled entities are grey.":
     "Alle Loxone-Bausteine mit ihren Home-Assistant-Entitäten. Ein Klick auf eine Zeile zeigt UUIDs, Details und Zustände. Deaktivierte Entitäten sind grau.",

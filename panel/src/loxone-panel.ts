@@ -3,6 +3,7 @@ import { customElement, property, state } from "lit/decorators.js";
 import type { HomeAssistant, LoxoneEntry } from "./types";
 import { fetchEntries } from "./api";
 import { t } from "./i18n";
+import "./overview-view";
 import "./devices-view";
 import "./areas-view";
 import "./status-view";
@@ -10,9 +11,10 @@ import "./monitor-view";
 import "./logs-view";
 import "./structure-view";
 
-type TabId = "devices" | "areas" | "monitor" | "logs" | "structure" | "status";
-const TABS: TabId[] = ["devices", "areas", "monitor", "logs", "structure", "status"];
+type TabId = "overview" | "devices" | "areas" | "monitor" | "logs" | "structure" | "status";
+const TABS: TabId[] = ["overview", "devices", "areas", "monitor", "logs", "structure", "status"];
 const TAB_LABELS: Record<TabId, string> = {
+  overview: "Overview",
   devices: "Devices",
   areas: "Areas",
   monitor: "Monitor",
@@ -29,7 +31,7 @@ function _tabId(tab: TabId): string {
 
 function _readTabFromHash(): TabId {
   const raw = window.location.hash.replace(/^#/, "").split("?")[0];
-  return TABS.includes(raw as TabId) ? (raw as TabId) : "devices";
+  return TABS.includes(raw as TabId) ? (raw as TabId) : "overview";
 }
 
 @customElement("loxone-panel")
@@ -154,14 +156,23 @@ export class LoxonePanel extends LitElement {
 
   private async _loadEntries(): Promise<void> {
     try {
-      const result = await fetchEntries(this.hass);
-      this._entries = result.entries;
-      if (!this._selectedMiniserver && this._entries.length > 0) {
-        this._selectedMiniserver = this._entries[0].miniserver;
-      }
+      this._setEntries((await fetchEntries(this.hass)).entries);
     } catch {
       // Single-entry fallback
     }
+  }
+
+  /** Offer the loaded Miniservers; the views can only show those. */
+  private _setEntries(entries: LoxoneEntry[]): void {
+    this._entries = entries.filter((e) => e.loaded);
+    if (!this._entries.some((e) => e.miniserver === this._selectedMiniserver)) {
+      this._selectedMiniserver = this._entries[0]?.miniserver;
+    }
+  }
+
+  private _showDevices(miniserver: string): void {
+    this._selectedMiniserver = miniserver;
+    this._setTab("devices");
   }
 
   private _toggleMenu(): void {
@@ -170,7 +181,7 @@ export class LoxonePanel extends LitElement {
 
   private _setTab(tab: TabId): void {
     this._activeTab = tab;
-    window.location.hash = tab === "devices" ? "" : tab;
+    window.location.hash = tab === "overview" ? "" : tab;
   }
 
   private _refresh(): void {
@@ -208,7 +219,7 @@ export class LoxonePanel extends LitElement {
   }
 
   protected render() {
-    const showSelector = this._entries.length > 1;
+    const showSelector = this._entries.length > 1 && this._activeTab !== "overview";
     return html`
       <div class="header">
         <div class="header-left">
@@ -233,7 +244,7 @@ export class LoxonePanel extends LitElement {
                 >
                   ${this._entries.map(
                     (e) => html`
-                      <option value=${e.miniserver}>
+                      <option value=${e.miniserver} ?selected=${e.miniserver === this._selectedMiniserver}>
                         ${e.name || e.title || e.host}
                       </option>
                     `,
@@ -288,6 +299,13 @@ export class LoxonePanel extends LitElement {
     const k = this._refreshKey;
     const eid = this._selectedMiniserver;
     switch (this._activeTab) {
+      case "overview":
+        return html`<overview-view
+          .hass=${this.hass}
+          .refreshKey=${k}
+          @entries-loaded=${(e: CustomEvent<LoxoneEntry[]>) => this._setEntries(e.detail)}
+          @show-devices=${(e: CustomEvent<string>) => this._showDevices(e.detail)}
+        ></overview-view>`;
       case "devices":
         return html`<devices-view .hass=${this.hass} .refreshKey=${k} .miniserverId=${eid}></devices-view>`;
       case "areas":

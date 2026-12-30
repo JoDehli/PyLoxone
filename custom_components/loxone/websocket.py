@@ -17,6 +17,7 @@ import voluptuous as vol
 from homeassistant.components import frontend, panel_custom, websocket_api
 from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.components.http import StaticPathConfig
+from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import area_registry as ar
@@ -179,26 +180,48 @@ def _entities_by_control(hass: HomeAssistant, coordinator: Any) -> dict[str, lis
     return result
 
 
+def _counts(hass: HomeAssistant, entry: ConfigEntry, structure: dict[str, Any]) -> dict[str, Any]:
+    """Return the firmware and the number of controls, rooms and entities."""
+    version = structure.get("softwareVersion", "")
+    if isinstance(version, list):
+        version = ".".join(str(part) for part in version)
+    entities = er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)
+    enabled = sum(e.disabled_by is None for e in entities)
+    return {
+        "software_version": version,
+        "controls_count": len(structure.get("controls") or {}),
+        "rooms_count": len(structure.get("rooms") or {}),
+        "entities_total": len(entities),
+        "entities_enabled": enabled,
+        "entities_disabled": len(entities) - enabled,
+    }
+
+
 @websocket_api.require_admin
 @websocket_api.websocket_command({vol.Required("type"): "loxone/list_entries"})
 @callback
 def ws_list_entries(hass, connection, msg) -> None:
-    """Return the loaded Miniservers."""
-    connection.send_result(
-        msg["id"],
-        {
-            "entries": [
-                {
-                    "miniserver": entry.entry_id,
-                    "title": entry.title,
-                    "host": entry.options.get(CONF_HOST, ""),
-                    "serial": coordinator.miniserver.serial,
-                    "name": coordinator.miniserver.name,
-                }
-                for entry, coordinator in _loaded(hass)
-            ]
-        },
-    )
+    """Return all configured Miniservers, also those that are not loaded."""
+    loaded = {entry.entry_id: coordinator for entry, coordinator in _loaded(hass)}
+    entries = []
+    for entry in hass.config_entries.async_entries(DOMAIN):
+        # A failed setup may leave its coordinator behind.
+        coordinator = loaded.get(entry.entry_id) if entry.state is ConfigEntryState.LOADED else None
+        entries.append(
+            {
+                "miniserver": entry.entry_id,
+                "title": entry.title,
+                "host": entry.options.get(CONF_HOST, ""),
+                "state": entry.state.value,
+                "reason": entry.reason,
+                "disabled": entry.disabled_by is not None,
+                "loaded": coordinator is not None,
+                "connected": coordinator is not None and coordinator.connection_available,
+                "name": coordinator.miniserver.name if coordinator else None,
+                **_counts(hass, entry, _structure(coordinator) if coordinator else {}),
+            }
+        )
+    connection.send_result(msg["id"], {"entries": entries})
 
 
 @websocket_api.require_admin
@@ -268,9 +291,6 @@ def ws_get_status(hass, connection, msg) -> None:
         return
     structure = _structure(coordinator)
     info = structure.get("msInfo") or {}
-    version = structure.get("softwareVersion", "")
-    if isinstance(version, list):
-        version = ".".join(str(part) for part in version)
     entry = coordinator.config_entry
     entities = er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)
     enabled = [e.entity_id for e in entities if e.disabled_by is None]
@@ -284,12 +304,7 @@ def ws_get_status(hass, connection, msg) -> None:
             "location": info.get("location", ""),
             "serial_number": info.get("serialNr", ""),
             "miniserver_type": str(info.get("miniserverType", "")),
-            "software_version": version,
-            "controls_count": len(structure.get("controls") or {}),
-            "rooms_count": len(structure.get("rooms") or {}),
-            "entities_total": len(entities),
-            "entities_enabled": len(enabled),
-            "entities_disabled": len(entities) - len(enabled),
+            **_counts(hass, entry, structure),
             "entities_without_state": [e for e in enabled if hass.states.get(e) is None],
         },
     )
