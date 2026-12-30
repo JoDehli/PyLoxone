@@ -73,6 +73,7 @@ const handlers = {
       ...r,
       ha_area_id: hasArea(r.name) ? areaId(r.name) : null,
       ha_area_name: hasArea(r.name) ? r.name : null,
+      has_entities: devices.some((d) => d.room === r.name && d.ha_entities.length > 0),
       device_count: hasArea(r.name) ? devices.filter((d) => d.room === r.name && !d.parent).length : 0,
     })),
     ha_areas: haAreas,

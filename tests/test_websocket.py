@@ -118,6 +118,14 @@ async def test_area_of_the_same_name(hass, client, loxapp3):
     assert next(r for r in rooms if r["uuid"] == uuid)["ha_area_id"] == area.id
 
 
+async def test_rooms_without_entities(hass, client, mock_entry):
+    structure = hass.data[DOMAIN][mock_entry.entry_id].miniserver.lox_config.json
+    structure["rooms"]["empty"] = {"name": "Empty room"}
+    rooms = (await _call(client, "get_areas"))["result"]["rooms"]
+    assert next(r for r in rooms if r["uuid"] == "empty")["has_entities"] is False
+    assert any(r["has_entities"] for r in rooms)
+
+
 async def test_entities_belong_to_their_control(hass, client, mock_entry, loxapp3):
     """Plain, suffixed, state-based and foreign unique IDs."""
     switch = next(c for c in loxapp3["controls"].values() if c["type"] == "Switch")

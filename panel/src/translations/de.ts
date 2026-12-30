@@ -69,17 +69,18 @@ export const de: Record<string, string> = {
     "Keine eigene Entität: wird über den Lichtcontroller gesteuert",
   "Details": "Details",
   // Areas
-  "Maps Loxone rooms to Home Assistant areas. *Sync to existing areas* gives entities without an area the HA area named like their Loxone room; *Sync + create missing areas* also creates missing areas. Both apply to all Miniservers and never change an area that is already set.":
-    "Ordnet Loxone-Räume den Bereichen in Home Assistant zu. *Vorhandenen Bereichen zuordnen* gibt Entitäten ohne Bereich den HA-Bereich, der wie ihr Loxone-Raum heißt. *Zuordnen und fehlende anlegen* legt zusätzlich fehlende Bereiche an. Beides gilt für alle Miniserver und ändert nie einen bereits gesetzten Bereich.",
+  "Maps Loxone rooms to Home Assistant areas. *Sync to existing areas* gives entities without an area the HA area named like their Loxone room; *Sync + create missing areas* also creates missing areas for rooms with entities. Both apply to all Miniservers and never change an area that is already set.":
+    "Ordnet Loxone-Räume den Bereichen in Home Assistant zu. *Vorhandenen Bereichen zuordnen* gibt Entitäten ohne Bereich den HA-Bereich, der wie ihr Loxone-Raum heißt. *Zuordnen und fehlende anlegen* legt zusätzlich fehlende Bereiche an, aber nur für Räume mit Entitäten. Beides gilt für alle Miniserver und ändert nie einen bereits gesetzten Bereich.",
   "Loading areas…": "Bereiche werden geladen…",
   "Synced areas and created missing ones.": "Bereiche zugeordnet und fehlende angelegt.",
   "Synced devices to existing areas.": "Vorhandenen Bereichen zugeordnet.",
   "Sync to existing areas": "Vorhandenen Bereichen zuordnen",
   "Sync + create missing areas": "Zuordnen und fehlende anlegen",
-  "{total} Loxone rooms mapped to HA areas": "{total} Loxone-Räumen einem HA-Bereich zugeordnet",
+  "{total} Loxone rooms with entities mapped to HA areas": "{total} Loxone-Räumen mit Entitäten einem HA-Bereich zugeordnet",
   "Loxone Room": "Loxone-Raum",
   "HA Area": "HA-Bereich",
   "Not mapped": "Nicht zugeordnet",
+  "No entities in this room": "Keine Entitäten im Raum",
   // Monitor
   "Value updates from the Miniserver as they arrive. Use this to check whether an automation fires, or to find the UUID of a control by operating it. Keeps the last 500 events.":
     "Zeigt Wertänderungen des Miniservers, sobald sie eintreffen. Damit lässt sich prüfen, ob eine Automation auslöst, oder die UUID eines Bausteins finden, indem man ihn bedient. Die letzten 500 Ereignisse bleiben stehen.",

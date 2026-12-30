@@ -88,6 +88,8 @@ export interface LoxoneRoom {
   name: string;
   ha_area_id: string | null;
   ha_area_name: string | null;
+  /** Without entities there is nothing to map, and no area is created. */
+  has_entities: boolean;
   device_count: number;
 }
 

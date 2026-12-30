@@ -19,7 +19,7 @@ async function mount(tab: string, fail?: string, ids = ["a", "b"]) {
         { uuid: "c/masterValue", name: "Master", type: "Dimmer", room: "R", parent: "c", ha_entities: [] },
       ] };
     }
-    if (type === "loxone/get_areas") return { rooms: [{ uuid: "r", name: `Room ${miniserver}`, ha_area_id: null, device_count: 1 }], ha_areas: [] };
+    if (type === "loxone/get_areas") return { rooms: [{ uuid: "r", name: `Room ${miniserver}`, ha_area_id: null, has_entities: miniserver === "a", device_count: 1 }], ha_areas: [] };
     if (type === "loxone/get_control_detail") return { uuid, name: "Light", type: "x", states: {}, ha_entities: [], details: {} };
     return { rooms: [], categories: [], controls: [], entities_without_state: [], connection_state: "connected" };
   });
@@ -83,7 +83,9 @@ describe("all Miniservers", () => {
 
   it("lists the rooms of both", async () => {
     const { rows } = await mount("areas");
-    expect(rows().map((r) => r.slice(0, 2))).toEqual([["A", "Room a"], ["B", "Room b"]]);
+    expect(rows().map((r) => r.slice(0, 3))).toEqual([
+      ["A", "Room a", "Not mapped"], ["B", "Room b", "No entities in this room"],
+    ]);
   });
 
   it("monitors both and drops the subscription that is no longer wanted", async () => {

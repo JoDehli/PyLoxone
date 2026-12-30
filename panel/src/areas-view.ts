@@ -117,6 +117,7 @@ export class AreasView extends LitElement {
       th, td { padding: 10px 8px; overflow-wrap: anywhere; }
       th { letter-spacing: 0; }
     }
+    .unused { color: var(--secondary-text-color, #727272); }
   `;
 
   updated(changed: Map<string, unknown>): void {
@@ -161,12 +162,13 @@ export class AreasView extends LitElement {
       return html`<p class="status error">${t(this.hass, "Error: {error}", { error: t(this.hass, this._error) })}</p>`;
     }
 
-    const mapped = this._rooms.filter((r) => r.ha_area_id).length;
-    const total = this._rooms.length;
+    const used = this._rooms.filter((r) => r.has_entities);
+    const mapped = used.filter((r) => r.ha_area_id).length;
+    const total = used.length;
     const several = this.miniservers.length > 1;
 
     return html`
-      <p class="page-intro">${tRich(this.hass, "Maps Loxone rooms to Home Assistant areas. *Sync to existing areas* gives entities without an area the HA area named like their Loxone room; *Sync + create missing areas* also creates missing areas. Both apply to all Miniservers and never change an area that is already set.")}</p>
+      <p class="page-intro">${tRich(this.hass, "Maps Loxone rooms to Home Assistant areas. *Sync to existing areas* gives entities without an area the HA area named like their Loxone room; *Sync + create missing areas* also creates missing areas for rooms with entities. Both apply to all Miniservers and never change an area that is already set.")}</p>
       ${this._error ? html`<p class="status error">${t(this.hass, "Error: {error}", { error: this._error })}</p>` : ""}
       <div class="toolbar">
         <button
@@ -185,7 +187,7 @@ export class AreasView extends LitElement {
       </div>
       ${this._message ? html`<p class="message">${this._message}</p>` : ""}
       <p class="summary">
-        <span class="count">${mapped}</span> / ${t(this.hass, "{total} Loxone rooms mapped to HA areas", { total })}
+        <span class="count">${mapped}</span> / ${t(this.hass, "{total} Loxone rooms with entities mapped to HA areas", { total })}
       </p>
       <table>
         <thead>
@@ -205,7 +207,9 @@ export class AreasView extends LitElement {
                 <td>
                   ${room.ha_area_name
                     ? html`<span class="mapped">${room.ha_area_name}</span>`
-                    : html`<span class="unmapped">${t(this.hass, "Not mapped")}</span>`}
+                    : room.has_entities
+                      ? html`<span class="unmapped">${t(this.hass, "Not mapped")}</span>`
+                      : html`<span class="unused">${t(this.hass, "No entities in this room")}</span>`}
                 </td>
                 <td>${room.device_count}</td>
               </tr>

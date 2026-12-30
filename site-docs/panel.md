@@ -8,7 +8,7 @@ To hide it, open **Settings → Devices & Services → PyLoxone → Configure** 
 |---|---|
 | Overview | All Miniservers set up in Home Assistant, also those that are disabled or failed to load, with their connection, firmware and entity counts. **Reload** reconnects one Miniserver; its entities are unavailable for a moment. **Settings** and **Add Miniserver** open the pages of Home Assistant. |
 | Devices | All controls and sub-controls with their Home Assistant entities. Click a row for UUIDs and details; logins are masked. "via the light controller" marks the master brightness and colour, which have no entity of their own. |
-| Areas | Loxone rooms and the Home Assistant areas of the same name. The buttons call the `loxone.sync_areas` action, which gives entities without an area the area of their room, for all Miniservers. For an entity named like its device, the device gets the area. |
+| Areas | Loxone rooms and the Home Assistant areas of the same name. The buttons call the `loxone.sync_areas` action, which gives entities without an area the area of their room, for all Miniservers. For an entity named like its device, the device gets the area. No area is created for a room without entities. |
 | Monitor | Value updates of the selected Miniservers as they arrive. |
 | Logs | New log entries of PyLoxone and `pyloxone-api` while the tab is open. The level follows your `logger:` settings. |
 | Structure | The controls from the structure file with their states. |

@@ -264,6 +264,9 @@ def ws_get_areas(hass, connection, msg) -> None:
     devices: dict[str | None, int] = {}
     for device in dr.async_entries_for_config_entry(dr.async_get(hass), coordinator.config_entry.entry_id):
         devices[device.area_id] = devices.get(device.area_id, 0) + 1
+    # ``sync_areas`` goes by the room of the entities, a room without any gets no area.
+    entities = er.async_entries_for_config_entry(er.async_get(hass), coordinator.config_entry.entry_id)
+    used = {state.attributes.get("room") for e in entities if (state := hass.states.get(e.entity_id))}
     rooms = []
     for uuid, room in (_structure(coordinator).get("rooms") or {}).items():
         name = room.get("name", "")
@@ -274,6 +277,7 @@ def ws_get_areas(hass, connection, msg) -> None:
                 "name": name,
                 "ha_area_id": area_id,
                 "ha_area_name": areas.get(area_id),
+                "has_entities": name in used,
                 "device_count": devices.get(area_id, 0) if area_id else 0,
             }
         )
