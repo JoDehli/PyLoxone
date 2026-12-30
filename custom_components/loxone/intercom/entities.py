@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Intercom Gen 2 (``IntercomV2``) sensors and controls (#466).
 
 Ringing, bell mute, dismissal, the configured outputs and voice replies,

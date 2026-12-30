@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Alarm panels (Alarm) and audio zones (AudioZoneV2).
 
 The entity classes stay in alarm_control_panel.py and media_player.py; the

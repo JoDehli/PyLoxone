@@ -44,7 +44,7 @@ If your control is missing or only partly supported, please open a [feature requ
 
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
-| `InfoOnlyAnalog` | `sensor` | ✅ Supported | Device class is detected from the unit, see [Sensors](sensors.md). |
+| `InfoOnlyAnalog` | `sensor` | ✅ Supported | Device class is detected from the unit, or set with [your own keywords](sensor-device-classes.md#own-keywords). |
 | `InfoOnlyDigital` | `binary_sensor` | ✅ Supported | Shows `unknown` until the first value arrives. |
 | `InfoOnlyText` | `sensor` | ✅ Supported | Also text memory flags once "Use" is ticked in Loxone Config. Texts without a real name (like "-") that belong to a system scheme are called "*scheme name* *position*"; this also applies to `TextState`. They are grouped under the scheme and disabled by default. |
 | `TextState` | `sensor` | ✅ Supported | Read-only. State is limited to 255 characters; the full text is in the `text` attribute. |

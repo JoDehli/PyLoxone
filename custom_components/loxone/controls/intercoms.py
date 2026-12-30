@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Intercom (V1): one switch per sub-control, named "<intercom> - <sub-control>".
 
 The entity class stays in switch.py; the factory imports it lazily.

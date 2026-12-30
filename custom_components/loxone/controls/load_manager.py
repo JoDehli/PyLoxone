@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Load managers (LoadManager): sensors and binary sensors per load.
 
 The entity classes and the per-control builders stay in load_manager.py; the

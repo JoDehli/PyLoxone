@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Discovery and shared device identity of native Intercom Gen 2 controls."""
 
 from __future__ import annotations

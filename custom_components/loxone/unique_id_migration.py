@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Rename entity unique IDs that moved to the ``-`` separator, and move the
 ventilation sensors to their own platforms.
 

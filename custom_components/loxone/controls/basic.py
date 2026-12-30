@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Simple leaf controls: one entity class per control, no subcontrols.
 
 Factories import the entity classes lazily. The platform modules import this

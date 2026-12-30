@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Values and actions of the heating/cooling source controllers.
 
 Loxone Config has two blocks, "HVAC Controller" (``details.ctype`` 510) and

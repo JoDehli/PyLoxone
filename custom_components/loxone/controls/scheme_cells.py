@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Names for the unnamed text cells of a ``SystemScheme``.
 
 A system scheme places many text controls called ``-`` on an image. The text
