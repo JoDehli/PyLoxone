@@ -1,0 +1,73 @@
+"""Who creates the ``AudioZoneV2`` media players: PyLoxone or ``loxone_audio``.
+
+With the entry option ``audio_provider`` set to ``external`` PyLoxone creates
+no ``AudioZoneV2`` players (see ``controls/alarm_media.py``). Their entries in
+the entity registry are kept, so the other integration can take them over and
+going back to ``builtin`` restores the same entity IDs.
+
+A repair issue is raised while no ``loxone_audio`` entry works. There is no
+link between its entries and the Miniservers here: one loaded entry is enough.
+"""
+
+from __future__ import annotations
+
+from homeassistant.config_entries import (
+    SIGNAL_CONFIG_ENTRY_CHANGED,
+    ConfigEntry,
+    ConfigEntryChange,
+    ConfigEntryState,
+)
+from homeassistant.core import CoreState, HomeAssistant, callback
+from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.helpers.start import async_at_started
+
+from .const import (
+    AUDIO_PROVIDER_EXTERNAL,
+    CONF_AUDIO_PROVIDER,
+    DEFAULT_AUDIO_PROVIDER,
+    EXTERNAL_AUDIO_DOMAIN,
+)
+from .issues import create_audio_provider_issue, delete_audio_provider_issue
+
+_FAILED_STATES = (
+    ConfigEntryState.SETUP_ERROR,
+    ConfigEntryState.SETUP_RETRY,
+    ConfigEntryState.MIGRATION_ERROR,
+)
+
+
+def uses_external_audio(entry: ConfigEntry) -> bool:
+    """Return True if another integration provides the audio players."""
+    return entry.options.get(CONF_AUDIO_PROVIDER, DEFAULT_AUDIO_PROVIDER) == AUDIO_PROVIDER_EXTERNAL
+
+
+@callback
+def async_watch_audio_provider(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Keep the repair issue in line with the state of ``loxone_audio``."""
+    delete_audio_provider_issue(hass, entry)
+    if not uses_external_audio(entry):
+        return
+
+    @callback
+    def _check(_hass: HomeAssistant) -> None:
+        states = [
+            other.state
+            for other in hass.config_entries.async_entries(
+                EXTERNAL_AUDIO_DOMAIN, include_ignore=False, include_disabled=False
+            )
+        ]
+        if ConfigEntryState.LOADED in states:
+            delete_audio_provider_issue(hass, entry)
+        elif all(state in _FAILED_STATES for state in states):
+            # Also without any entry. Other states are on their way to one of these.
+            create_audio_provider_issue(hass, entry)
+
+    @callback
+    def _entry_changed(_change: ConfigEntryChange, changed: ConfigEntry) -> None:
+        if changed.domain == EXTERNAL_AUDIO_DOMAIN and hass.state is CoreState.running:
+            _check(hass)
+
+    # Not before Home Assistant has started: loxone_audio may load after PyLoxone.
+    entry.async_on_unload(async_at_started(hass, _check))
+    entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_CONFIG_ENTRY_CHANGED, _entry_changed))
+    entry.async_on_unload(lambda: delete_audio_provider_issue(hass, entry))

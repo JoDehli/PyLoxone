@@ -99,6 +99,10 @@
           }
         }
       }
+    },
+    "audio_provider_missing": {
+      "title": "PyLoxone Audio neběží ({title})",
+      "description": "Volba „Audio přehrávače (AudioZoneV2)“ předává audio přehrávače samostatné integraci PyLoxone Audio (`loxone_audio`), ta ale není nastavená nebo se ji nepodařilo načíst. Do té doby nejsou k dispozici žádné funkční audio přehrávače.\n\nNastav nebo oprav PyLoxone Audio, nebo vrať volbu na „Vestavěné (PyLoxone)“."
     }
   },
   "config": {
@@ -116,7 +120,8 @@
       "init": {
         "data": {
           "irc_setpoint_mode": "Regulátor místnosti: nastavit teplotu jako",
-          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách"
+          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách",
+          "audio_provider": "Audio přehrávače (AudioZoneV2)"
         }
       }
     }
@@ -126,6 +131,12 @@
       "options": {
         "comfort_offset": "Úprava komfortní teploty (do konce komfortního období)",
         "manual_override": "Ruční přepsání (pevná žádaná hodnota)"
+      }
+    },
+    "audio_provider": {
+      "options": {
+        "builtin": "Vestavěné (PyLoxone)",
+        "external": "PyLoxone Audio (loxone_audio, samostatná integrace)"
       }
     }
   }

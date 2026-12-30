@@ -34,10 +34,12 @@ from pyloxone_api.exceptions import (LoxoneConnectionClosedOk,
                                      LoxoneTwoStepError,
                                      LoxoneUnauthorisedError)
 
-from .const import (CONF_IRC_OVERRIDE_HOURS, CONF_IRC_SETPOINT_MODE,
+from .const import (AUDIO_PROVIDER_BUILTIN, AUDIO_PROVIDER_EXTERNAL,
+                    CONF_AUDIO_PROVIDER, CONF_IRC_OVERRIDE_HOURS,
+                    CONF_IRC_SETPOINT_MODE,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
                     CONF_OTP, CONF_SCENE_GEN_DELAY, CONF_VERIFY_SSL,
-                    DEFAULT_DELAY_SCENE, DEFAULT_IP,
+                    DEFAULT_AUDIO_PROVIDER, DEFAULT_DELAY_SCENE, DEFAULT_IP,
                     DEFAULT_IRC_OVERRIDE_HOURS, DEFAULT_IRC_SETPOINT_MODE,
                     DEFAULT_PORT, DEFAULT_VERIFY_SSL, DOMAIN,
                     IRC_SETPOINT_COMFORT_OFFSET, IRC_SETPOINT_MANUAL_OVERRIDE)
@@ -151,6 +153,15 @@ DATA_SCHEMA_OPTIONS = vol.Schema(
             CONF_IRC_OVERRIDE_HOURS, default=DEFAULT_IRC_OVERRIDE_HOURS
         ): NumberSelector(
             NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=0.5, max=168, step=0.5)
+        ),
+        vol.Optional(
+            CONF_AUDIO_PROVIDER, default=DEFAULT_AUDIO_PROVIDER
+        ): SelectSelector(
+            SelectSelectorConfig(
+                options=[AUDIO_PROVIDER_BUILTIN, AUDIO_PROVIDER_EXTERNAL],
+                mode=SelectSelectorMode.DROPDOWN,
+                translation_key=CONF_AUDIO_PROVIDER,
+            )
         ),
     }
 )

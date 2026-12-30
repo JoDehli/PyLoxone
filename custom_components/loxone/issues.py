@@ -11,6 +11,8 @@
 * ``remote_connect_denied``: Loxone Remote Connect refused to give out the
   Miniserver's address (``LoxoneRemoteConnectDeniedError``, e.g. remote
   access only permitted for the Loxone App and Loxone Config).
+* ``audio_provider_missing``: the option ``audio_provider`` is ``external``,
+  but no ``loxone_audio`` entry works (see ``audio_provider.py``).
 """
 
 from __future__ import annotations
@@ -27,6 +29,7 @@ ISSUE_PUBLIC_KEY_CHANGED = "public_key_changed"
 ISSUE_HTTPS_AVAILABLE = "https_available"
 ISSUE_CERTIFICATE_EXPIRED = "certificate_expired"
 ISSUE_REMOTE_CONNECT_DENIED = "remote_connect_denied"
+ISSUE_AUDIO_PROVIDER_MISSING = "audio_provider_missing"
 
 HTTPS_STATUS_AVAILABLE = 1
 HTTPS_STATUS_EXPIRED = 2
@@ -111,11 +114,28 @@ def delete_remote_connect_issue(hass: HomeAssistant, entry: ConfigEntry) -> None
     ir.async_delete_issue(hass, DOMAIN, issue_id(ISSUE_REMOTE_CONNECT_DENIED, entry))
 
 
+def create_audio_provider_issue(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    ir.async_create_issue(
+        hass,
+        DOMAIN,
+        issue_id(ISSUE_AUDIO_PROVIDER_MISSING, entry),
+        is_fixable=False,
+        severity=ir.IssueSeverity.WARNING,
+        translation_key=ISSUE_AUDIO_PROVIDER_MISSING,
+        translation_placeholders=_placeholders(entry),
+    )
+
+
+def delete_audio_provider_issue(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    ir.async_delete_issue(hass, DOMAIN, issue_id(ISSUE_AUDIO_PROVIDER_MISSING, entry))
+
+
 def delete_all_issues(hass: HomeAssistant, entry: ConfigEntry) -> None:
     for kind in (
         ISSUE_PUBLIC_KEY_CHANGED,
         ISSUE_HTTPS_AVAILABLE,
         ISSUE_CERTIFICATE_EXPIRED,
         ISSUE_REMOTE_CONNECT_DENIED,
+        ISSUE_AUDIO_PROVIDER_MISSING,
     ):
         ir.async_delete_issue(hass, DOMAIN, issue_id(kind, entry))

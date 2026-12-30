@@ -30,12 +30,15 @@ from homeassistant.helpers.dispatcher import (async_dispatcher_connect,
 from homeassistant.helpers.entity import Entity
 from homeassistant.setup import async_setup_component
 
+from .audio_provider import async_watch_audio_provider
 from .const import (ATTR_AREA_CREATE, ATTR_CODE, ATTR_DEVICE,
-                    ATTR_UUID, ATTR_VALUE, CONF_IRC_OVERRIDE_HOURS,
+                    ATTR_UUID, ATTR_VALUE, CONF_AUDIO_PROVIDER,
+                    CONF_IRC_OVERRIDE_HOURS,
                     CONF_IRC_SETPOINT_MODE,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
                     CONF_SCENE_GEN_DELAY, CONF_VERIFY_SSL, DEFAULT,
-                    DEFAULT_DELAY_SCENE, DEFAULT_IRC_OVERRIDE_HOURS,
+                    DEFAULT_AUDIO_PROVIDER, DEFAULT_DELAY_SCENE,
+                    DEFAULT_IRC_OVERRIDE_HOURS,
                     DEFAULT_IRC_SETPOINT_MODE, DEFAULT_PORT, DEFAULT_VERIFY_SSL,
                     DOMAIN, EVENT, LOXONE_PLATFORMS,
                     SECUREDSENDDOMAIN, SENDDOMAIN, SERVICE_REFRESH_TOKEN, cfmt)
@@ -540,6 +543,9 @@ async def async_set_options(hass, config_entry):
         ),
         CONF_IRC_OVERRIDE_HOURS: options_in.pop(
             CONF_IRC_OVERRIDE_HOURS, DEFAULT_IRC_OVERRIDE_HOURS
+        ),
+        CONF_AUDIO_PROVIDER: options_in.pop(
+            CONF_AUDIO_PROVIDER, DEFAULT_AUDIO_PROVIDER
         ),
     }
     hass.config_entries.async_update_entry(
@@ -1209,6 +1215,8 @@ async def async_setup_entry(hass, config_entry):
         hass.bus.async_listen(SENDDOMAIN, loxone_send),
         hass.bus.async_listen(SECUREDSENDDOMAIN, loxone_send),
     ]
+
+    async_watch_audio_provider(hass, config_entry)
 
     await start_event()
 

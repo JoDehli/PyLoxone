@@ -46,6 +46,17 @@ To access individual light outputs:
 
 The integration option **"Generate sub-controls for LightControllerV2"** controls the default enabled state for newly created sub-control entities. When enabled, new sub-controls start as enabled; when disabled (the default), they start as disabled but remain visible in the entity registry for manual activation.
 
+## Audio players
+
+The integration option **"Audio players (AudioZoneV2)"** decides who creates the media players of the `AudioZoneV2` controls:
+
+- **Built in (PyLoxone)** (default): PyLoxone creates them, as in earlier versions.
+- **PyLoxone Audio**: PyLoxone creates no `AudioZoneV2` players and leaves them to the separate integration [PyLoxone Audio](https://github.com/davehocking/PyLoxone-Audio) (`loxone_audio`). Everything else stays in PyLoxone.
+
+Only change this option if PyLoxone Audio asks for it. PyLoxone does not install that integration and does not move the players to it. The previous players stay in the entity registry as unavailable; do not delete them, so that switching back brings them back with the same entity IDs.
+
+While the option is set to PyLoxone Audio and that integration is not set up, is disabled or fails to load, PyLoxone shows a repair issue. With several Miniservers, one working PyLoxone Audio entry is enough: PyLoxone cannot tell which Miniserver it belongs to.
+
 ## Room controller: set temperature
 
 These two integration options control what happens when a temperature is set on an `IRoomControllerV2` while it runs in an automatic mode, for example from the thermostat card or by voice ("Alexa, set the kitchen to 22 degrees").

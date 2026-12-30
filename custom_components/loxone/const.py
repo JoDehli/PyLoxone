@@ -101,6 +101,15 @@ DEFAULT_IRC_SETPOINT_MODE = IRC_SETPOINT_COMFORT_OFFSET
 CONF_IRC_OVERRIDE_HOURS = "irc_override_hours"
 DEFAULT_IRC_OVERRIDE_HOURS = 4
 
+# Who creates the AudioZoneV2 media players (see ``audio_provider.py``):
+# - builtin: PyLoxone (default).
+# - external: the separate ``loxone_audio`` integration.
+CONF_AUDIO_PROVIDER = "audio_provider"
+AUDIO_PROVIDER_BUILTIN = "builtin"
+AUDIO_PROVIDER_EXTERNAL = "external"
+DEFAULT_AUDIO_PROVIDER = AUDIO_PROVIDER_BUILTIN
+EXTERNAL_AUDIO_DOMAIN = "loxone_audio"
+
 STATE_ON = "on"
 STATE_OFF = "off"
 

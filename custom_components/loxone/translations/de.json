@@ -147,7 +147,8 @@
           "generate_lightcontroller_subcontrols": "LightControllerV2-Subcontrols standardmäßig aktivieren",
           "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
           "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
-          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden"
+          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden",
+          "audio_provider": "Audio-Player (AudioZoneV2)"
         },
         "description": "PyLoxone Einstellungen editieren:",
         "title": "PyLoxone Einstellungen",
@@ -187,6 +188,12 @@
         "heating": "Heizen",
         "cooling": "Kühlen",
         "off": "Aus"
+      }
+    },
+    "audio_provider": {
+      "options": {
+        "builtin": "Eingebaut (PyLoxone)",
+        "external": "PyLoxone Audio (loxone_audio, eigene Integration)"
       }
     }
   },
@@ -745,6 +752,10 @@
           }
         }
       }
+    },
+    "audio_provider_missing": {
+      "title": "PyLoxone Audio läuft nicht ({title})",
+      "description": "Die Option „Audio-Player (AudioZoneV2)“ übergibt die Audio-Player an die eigene Integration PyLoxone Audio (`loxone_audio`). Diese ist aber nicht eingerichtet oder konnte nicht geladen werden. Bis dahin gibt es keine funktionierenden Audio-Player.\n\nRichte PyLoxone Audio ein oder behebe den Fehler dort, oder stelle die Option auf „Eingebaut (PyLoxone)“ zurück."
     }
   }
 }

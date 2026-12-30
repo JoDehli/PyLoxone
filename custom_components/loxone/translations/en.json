@@ -147,7 +147,8 @@
           "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
           "generate_scenes_delay": "Delay for the scene generation if enabled",
           "irc_setpoint_mode": "Room controller: set temperature as",
-          "irc_override_hours": "Room controller: manual override length in hours"
+          "irc_override_hours": "Room controller: manual override length in hours",
+          "audio_provider": "Audio players (AudioZoneV2)"
         },
         "description": "PyLoxone edit settings:",
         "title": "PyLoxone settings",
@@ -187,6 +188,12 @@
         "heating": "Heating",
         "cooling": "Cooling",
         "off": "Off"
+      }
+    },
+    "audio_provider": {
+      "options": {
+        "builtin": "Built in (PyLoxone)",
+        "external": "PyLoxone Audio (loxone_audio, separate integration)"
       }
     }
   },
@@ -755,6 +762,10 @@
           }
         }
       }
+    },
+    "audio_provider_missing": {
+      "title": "PyLoxone Audio is not running ({title})",
+      "description": "The option \"Audio players (AudioZoneV2)\" hands the audio players to the separate integration PyLoxone Audio (`loxone_audio`), but that integration is not set up or could not be loaded. Until then there are no working audio players.\n\nSet up or repair PyLoxone Audio, or set the option back to \"Built in (PyLoxone)\"."
     }
   }
 }
