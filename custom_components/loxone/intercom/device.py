@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Discovery and shared device identity of native Intercom Gen 2 controls."""
 
 from __future__ import annotations
@@ -50,13 +53,15 @@ class IntercomDevice:
 
     def device_info(self, hass, firmware=None):
         """Group every Intercom entity on one device below its Miniserver."""
-        info = DeviceInfo(
-            identifiers={(DOMAIN, self.key)},
-            manufacturer="Loxone",
-            model="Intercom Gen 2",
-            name=self.name,
-            suggested_area=self.room or None,
-        )
+        # Collected first: newer Home Assistant versions deprecate setting items
+        # of a DeviceInfo, older ones do not know its attributes.
+        info = {
+            "identifiers": {(DOMAIN, self.key)},
+            "manufacturer": "Loxone",
+            "model": "Intercom Gen 2",
+            "name": self.name,
+            "suggested_area": self.room or None,
+        }
         if firmware:
             info["sw_version"] = firmware
         if serial := self.details.get("serialNo") or self.details.get("serialNr"):
@@ -70,7 +75,7 @@ class IntercomDevice:
         )
         if parent_device is not None:
             info["via_device_id"] = parent_device.id
-        return info
+        return DeviceInfo(**info)
 
 
 def intercom_devices(coordinator, entry):

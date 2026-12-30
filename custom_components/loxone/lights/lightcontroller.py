@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 import logging
 import re
 from collections import OrderedDict
@@ -11,7 +14,7 @@ from homeassistant.const import STATE_UNKNOWN
 from .. import LoxoneEntity
 from ..const import SENDDOMAIN
 from ..light_actions import LightControllerActionsMixin
-from ..helpers import (get_or_create_device, hass_to_lox, lox2hass_mapped,
+from ..helpers import (get_or_create_device, hass_to_lox_position, lox2hass_mapped,
                        lox_to_hass, parse_lox_json)
 
 _LOGGER = logging.getLogger(__name__)
@@ -298,7 +301,7 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
                 SENDDOMAIN,
                 dict(
                     uuid=self._master_value_uuid,
-                    value=round(hass_to_lox(kwargs[ATTR_BRIGHTNESS])),
+                    value=hass_to_lox_position(kwargs[ATTR_BRIGHTNESS]),
                 ),
             )
         elif kwargs == {}:
@@ -395,7 +398,6 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
             ):
                 self._attr_brightness = lox2hass_mapped(
                     event.data[self._master_position_uuid],
-                    self._master_min,
                     self._master_max,
                 )
             else:

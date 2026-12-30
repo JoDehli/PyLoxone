@@ -5,7 +5,7 @@
 # not loaded, so their packages are not listed here.
 #
 # Pins are copied from the `requirements` lists in
-# homeassistant/components/<domain>/manifest.json for homeassistant==2026.12.3
+# homeassistant/components/<domain>/manifest.json for homeassistant==2026.12.4
 # (see requirements-ha.txt). Update them together with that pin.
 
 # frontend

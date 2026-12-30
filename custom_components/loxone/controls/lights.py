@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Light controllers (LightControllerV2) and their sub-controls.
 
 One LightControllerV2 yields its controller entity plus the switch, dimmer and

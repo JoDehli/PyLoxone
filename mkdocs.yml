@@ -38,6 +38,7 @@ nav:
   - Supported devices: supported-devices.md
   - Setup and configuration: setup.md
   - Sensors: sensors.md
+  - Sensor device classes: sensor-device-classes.md
   - Message Center and repairs: message-center.md
   - Intercom Gen 2: intercom-gen2.md
   - Sidebar panel: panel.md

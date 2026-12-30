@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Top-level dimmers (Dimmer, EIBDimmer).
 
 Dimmers that belong to a light controller are still created by light.py from

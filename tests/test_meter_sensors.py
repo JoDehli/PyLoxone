@@ -65,7 +65,7 @@ def _setup_meter_entities(loxconfig: dict) -> list:
     try:
         with patch.object(sensor_module.entity_platform, "async_get_current_platform"):
             asyncio.run(sensor_module.async_setup_entry(
-                hass=hass, config_entry=SimpleNamespace(),
+                hass=hass, config_entry=SimpleNamespace(options={}),
                 async_add_entities=lambda es, update_before_add=False: created.extend(es),
             ))
     finally:

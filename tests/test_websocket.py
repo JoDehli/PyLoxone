@@ -257,8 +257,10 @@ async def test_option_disable_and_removal_apply_at_once(
 
     for shown in (False, True):
         flow = await hass.config_entries.options.async_init(entry_id)
-        values = {k: v for k, v in mock_entry.options.items() if k != "password"}
-        done = await hass.config_entries.options.async_configure(flow["flow_id"], {**values, "show_panel": shown})
+        values = {k: v for k, v in mock_entry.options.items() if k not in ("password", "sensor_device_class_keywords")}
+        done = await hass.config_entries.options.async_configure(
+            flow["flow_id"], {**values, "show_panel": shown, "sensor_device_classes": {}}
+        )
         assert done["type"] == "create_entry"
         await hass.async_block_till_done()
         assert (DOMAIN in panels) is shown

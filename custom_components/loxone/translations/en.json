@@ -154,8 +154,23 @@
         "title": "PyLoxone settings",
         "data_description": {
           "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect."
+        },
+        "sections": {
+          "sensor_device_classes": {
+            "name": "Sensor device classes",
+            "description": "Rules for sensors that are not recognized automatically, or not as you want.",
+            "data": {
+              "sensor_device_class_keywords": "Own keywords"
+            },
+            "data_description": {
+              "sensor_device_class_keywords": "One rule per line or comma separated: keyword=device_class, e.g. `feuchte=humidity` or `druck=pressure`. A sensor whose name or category contains the keyword gets that device class if its unit fits. For one room only: room/keyword, e.g. `keller/raumklima=humidity`. `*` stands for any text."
+            }
+          }
         }
       }
+    },
+    "error": {
+      "invalid_sensor_keywords": "Invalid sensor keyword rule. Use keyword=device_class with a Home Assistant sensor device class, e.g. feuchte=humidity."
     }
   },
   "selector": {

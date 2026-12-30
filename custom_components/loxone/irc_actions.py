@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Actions of the Intelligent Room Controller V2 (``IRoomControllerV2``).
 
 Each action sends the command the Loxone web interface sends for the same

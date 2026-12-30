@@ -383,6 +383,7 @@
       "current_mode": null,
       "current_temperature": 1,
       "demand": 0,
+      "effective_target_temperature": 1,
       "friendly_name": "Bedroom Controller",
       "hvac_action": "idle",
       "hvac_modes": [
@@ -947,11 +948,7 @@
       "platform": "loxone",
       "preset_mode": null,
       "preset_modes": [
-        "Low",
-        "Medium",
-        "High",
-        "Auto",
-        "Away"
+        "Auto"
       ],
       "room": "Kitchen",
       "supported_features": 57,
@@ -2051,7 +2048,6 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_class": "InfoOnlyText",
       "device_type": "InfoOnlyText",
       "friendly_name": "Dev Status",
       "platform": "loxone",
@@ -2263,7 +2259,6 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_class": "TextState",
       "device_type": "TextState",
       "friendly_name": "Status Text",
       "platform": "loxone",
@@ -2356,7 +2351,6 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_class": "TextInput",
       "device_type": "TextInput",
       "friendly_name": "Status Input",
       "platform": "loxone",
@@ -2434,13 +2428,7 @@
     "data": {},
     "entity_id": "switch.hall_door_timed_switch",
     "error": null,
-    "sent": [
-      [
-        "63746c3a-015d-96f7-ffff-054696d65642000093",
-        "pulse",
-        null
-      ]
-    ],
+    "sent": [],
     "service": "turn_on"
   },
   {

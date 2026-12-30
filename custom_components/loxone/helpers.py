@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """
 Helper functions
 
@@ -123,6 +126,15 @@ def hass_to_lox(level):
     return (level * 100.0) / 255.0
 
 
+def hass_to_lox_position(level):
+    """Convert a HASS light level (0-255) to a whole dimmer position (0-100).
+
+    Any level above 0 stays at least 1, because position 0 turns the dimmer off.
+    """
+    position = round(hass_to_lox(level))
+    return max(1, position) if level > 0 else position
+
+
 def lox_to_hass(lox_val):
     """Convert the given Loxone (0.0-100.0) light level to HASS (0-255)."""
     return (lox_val / 100.0) * 255.0
@@ -136,8 +148,12 @@ def lox2lox_mapped(x, min_v, max_v):
     return x
 
 
-def lox2hass_mapped(x, min_v, max_v):
-    if x <= min_v:
+def lox2hass_mapped(x, max_v):
+    """Convert a dimmer position to a HASS light level, capped at max_v.
+
+    Only position 0 is off; the dimmer's min is its lowest "on" position.
+    """
+    if x <= 0:
         return 0
     if x >= max_v:
         return lox_to_hass(max_v)
@@ -288,3 +304,36 @@ def get_datetime_from_loxone(timestamp: float):
     timestamp /= 1000
     timestamp += LOXONE_EPOCH.timestamp()
     return dt_util.utc_from_timestamp(timestamp)
+
+
+# Device classes a keyword rule must not set: their state is not a number
+# with a unit, so a Loxone analog value can never fit them.
+_NON_NUMERIC_DEVICE_CLASSES = frozenset({"date", "enum", "timestamp"})
+
+
+def parse_sensor_keyword_rules(text: str | None) -> list[tuple[str, str]]:
+    """Parse the sensor keyword option into ``(keyword, device_class)`` pairs.
+
+    One rule per line or comma separated, each ``keyword=device_class``,
+    e.g. ``feuchte=humidity, druck=pressure``. Keywords are matched case
+    insensitive against the sensor name and category; ``room/keyword`` only
+    applies in that room, and ``*`` stands for any text. Empty entries are
+    skipped. Raises ``ValueError`` naming the first invalid rule.
+    """
+    from homeassistant.components.sensor import SensorDeviceClass
+
+    valid = {dc.value for dc in SensorDeviceClass} - _NON_NUMERIC_DEVICE_CLASSES
+    rules: list[tuple[str, str]] = []
+    for raw in re.split(r"[,\n;]", text or ""):
+        entry = raw.strip()
+        if not entry:
+            continue
+        keyword, sep, device_class = entry.partition("=")
+        keyword = keyword.strip().lower()
+        device_class = device_class.strip().lower()
+        # "keller/" or "/raumklima": one side of a room rule is missing.
+        incomplete = not keyword or keyword.startswith("/") or keyword.endswith("/")
+        if not sep or incomplete or device_class not in valid:
+            raise ValueError(entry)
+        rules.append((keyword, device_class))
+    return rules
