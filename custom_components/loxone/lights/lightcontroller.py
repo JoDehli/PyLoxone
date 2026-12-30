@@ -228,6 +228,12 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
     def mood_list_uuid(self):
         return self.states.get("moodList")
 
+    def iter_moods(self):
+        """Yield each scene's own id and name, even when names repeat."""
+        for mood in self._moodlist:
+            if "id" in mood and "name" in mood:
+                yield mood["id"], mood["name"]
+
     def get_moodname_by_id(self, _id):
         for mood in self._moodlist:
             if "id" in mood and "name" in mood:
