@@ -225,7 +225,7 @@ def _resolve_command_target(
 async def _async_handle_websocket_command(hass: HomeAssistant, call) -> None:
     """Handle websocket command services."""
     value = call.data.get(ATTR_VALUE, DEFAULT)
-    coordinator, entity_uuid = _resolve_command_target(hass, call)
+    coordinator, entity_uuid = _resolve_control(hass, call)
     await coordinator.api.send_websocket_command(entity_uuid, value)
 
 
@@ -235,7 +235,7 @@ async def _async_handle_secured_websocket_command(
     """Handle secured websocket command services."""
     value = call.data.get(ATTR_VALUE, DEFAULT)
     code = call.data.get(ATTR_CODE, DEFAULT)
-    coordinator, entity_uuid = _resolve_command_target(hass, call)
+    coordinator, entity_uuid = _resolve_control(hass, call)
     await coordinator.api.send_secured_websocket_command(entity_uuid, value, code)
 
 
