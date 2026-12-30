@@ -37,7 +37,7 @@ raumklima=humidity, ertrag=energy
 - The device class is a [Home Assistant sensor device class](https://www.home-assistant.io/integrations/sensor/#device-class), written in lowercase like `humidity`, `pressure` or `voltage`. `date`, `enum` and `timestamp` are not allowed.
 - A rule only applies when Home Assistant accepts the sensor's unit for that device class. `feuchte=humidity` sets the class only on `%` sensors; a `°C` sensor named "Feuchte Fühler" keeps `temperature`.
 - Your rules are checked before the built-in ones, so they also replace a built-in match (e.g. `akku=humidity` wins over the built-in battery keyword).
-- The state class is set to `measurement`, or to `total_increasing` for device classes that don't allow `measurement` (like `energy` or `water`).
+- The state class is set to `measurement`, or to `total_increasing` for device classes that don't allow `measurement` (like `energy` or `water`). `wind_direction` gets `measurement_angle`.
 - Saving the options reloads the integration, which applies the new rules.
 
 ### Overriding the detected device class

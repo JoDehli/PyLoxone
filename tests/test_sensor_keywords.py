@@ -97,6 +97,23 @@ def test_custom_total_class_gets_total_increasing():
     assert desc.state_class == SensorStateClass.TOTAL_INCREASING
 
 
+@pytest.mark.parametrize(
+    ("unit", "rule", "device_class", "state_class"),
+    [
+        ("m³", "zähler=gas", SensorDeviceClass.GAS, SensorStateClass.TOTAL_INCREASING),
+        ("°", "zähler=wind_direction", SensorDeviceClass.WIND_DIRECTION, SensorStateClass.MEASUREMENT_ANGLE),
+    ],
+)
+def test_rule_replaces_the_state_class_of_an_unclassified_sensor(unit, rule, device_class, state_class):
+    """Without a match the sensor starts as measurement; the rule's class must win."""
+    sensor = LoxoneSensor(
+        name="Zähler", type="analog", uuidAction="z", room="", cat="",
+        details={"format": f"%.1f {unit}"}, states={"value": "z-value"},
+    )
+    sensor.classify(build_custom_descriptions(parse_sensor_keyword_rules(rule)))
+    assert (sensor.device_class, sensor.state_class) == (device_class, state_class)
+
+
 # ---------------------------------------------------------------------------
 # Setup: rules from the config entry options reach the sensors
 # ---------------------------------------------------------------------------

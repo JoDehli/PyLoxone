@@ -201,7 +201,11 @@ def _state_class_for(device_class: SensorDeviceClass) -> SensorStateClass | None
     allowed = DEVICE_CLASS_STATE_CLASSES.get(device_class)
     if allowed is None:
         return SensorStateClass.MEASUREMENT
-    for state_class in (SensorStateClass.MEASUREMENT, SensorStateClass.TOTAL_INCREASING):
+    for state_class in (
+        SensorStateClass.MEASUREMENT,
+        SensorStateClass.TOTAL_INCREASING,
+        SensorStateClass.MEASUREMENT_ANGLE,
+    ):
         if state_class in allowed:
             return state_class
     return None
@@ -642,9 +646,7 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
             if desc.device_class == SensorDeviceClass.ILLUMINANCE:
                 # Loxone also writes "Lx" or "lux"; Home Assistant only takes "lx".
                 self._attr_native_unit_of_measurement = LIGHT_LUX
-            # An explicit _attr_state_class would shadow the description's.
-            if "_attr_state_class" in self.__dict__:
-                del self._attr_state_class
+            self._attr_state_class = desc.state_class
         else:
             self._attr_state_class = SensorStateClass.MEASUREMENT
 
