@@ -38,10 +38,7 @@ def test_native_temperature_and_codes_do_not_change_range():
         comfortTemperature=21.0,
         comfortTemperatureCool=24.0,
         comfortTemperatureOffset=0,
-        comfortTolerance=0.5,
         excessEnergyTempOffset=-0.2,
-        temperatureBoundaryInfo=1.0,
-        capabilities=3.0,
         openWindow=0.0,
     )
     controller.operating_mode = OperatingMode.AUTO_HEAT_COOL
@@ -50,10 +47,7 @@ def test_native_temperature_and_codes_do_not_change_range():
     attrs = controller.extra_state_attributes
     assert attrs["effective_target_temperature"] == 21.5
     assert attrs["comfort_temperature_offset"] == 0
-    assert attrs["comfort_tolerance"] == 0.5
     assert attrs["excess_energy_temp_offset"] == -0.2
-    assert attrs["temperature_boundary_info"] == 1
-    assert attrs["capabilities"] == 3
     assert attrs["open_window"] is False
     assert controller.native_target_temperature is None
     assert controller.native_target_temperature_low == 21.0
@@ -69,32 +63,26 @@ def test_bad_native_temperature_values_are_omitted(value):
 
 def test_absent_states_are_distinct_from_zero():
     attrs = _controller().extra_state_attributes
-    assert "capabilities" not in attrs
+    assert "excess_energy_temp_offset" not in attrs
     assert "open_window" not in attrs
-    assert "temperature_boundary_info" not in attrs
     assert "override_entries" not in attrs
-    attrs = _controller(capabilities=0, openWindow=1, temperatureBoundaryInfo=0).extra_state_attributes
-    assert attrs["capabilities"] == 0
-    assert attrs["temperature_boundary_info"] == 0
+    attrs = _controller(excessEnergyTempOffset=0, openWindow=1).extra_state_attributes
+    assert attrs["excess_energy_temp_offset"] == 0
     assert attrs["open_window"] is True
 
 
 def test_invalid_optional_states_are_omitted():
     attrs = _controller(
         overrideReason="bad",
-        active=float("inf"),
-        useOutdoor=0.5,
-        shadingHeatTemp=True,
-        shadingOut=float("nan"),
-        fan="bad",
-        ventMode=None,
-        airDeviceState=-1,
+        openWindow=0.5,
+        excessEnergyTempOffset=float("nan"),
     ).extra_state_attributes
     assert attrs["is_overridden"] is False
-    assert {
-        "override_reason", "active", "use_outdoor", "shading_heat_temperature",
-        "shading_output", "fan", "vent_mode", "air_device_state",
-    }.isdisjoint(attrs)
+    assert {"open_window", "excess_energy_temp_offset"}.isdisjoint(attrs)
+
+
+def test_override_entries_are_not_recorded():
+    assert "override_entries" in LoxoneRoomControllerV2._unrecorded_attributes  # noqa: SLF001
 
 
 def test_override_entries_preserve_context_and_timer_end():
@@ -137,14 +125,14 @@ def test_bad_override_data_never_produces_an_invalid_timer(raw):
 
 
 async def test_partial_irc_updates_preserve_other_diagnostics():
-    controller = _controller(tempTarget=22, comfortTemperatureOffset=0, capabilities=3)
+    controller = _controller(tempTarget=22, comfortTemperatureOffset=0, openWindow=1)
     with patch.object(controller, "schedule_update_ha_state") as write:
         await controller.event_handler(SimpleNamespace(data={"uuid-tempTarget": 20.5}))
         assert write.call_count == 1
     attrs = controller.extra_state_attributes
     assert attrs["effective_target_temperature"] == 20.5
     assert attrs["comfort_temperature_offset"] == 0
-    assert attrs["capabilities"] == 3
+    assert attrs["open_window"] is True
 
 
 async def test_irc_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
@@ -157,21 +145,10 @@ async def test_irc_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
     values = {
         "tempTarget": 22.5,
         "comfortTemperatureOffset": 0.0,
-        "comfortTolerance": 0.5,
         "excessEnergyTempOffset": -0.5,
-        "temperatureBoundaryInfo": 1.0,
-        "capabilities": 3.0,
         "openWindow": 1.0,
         "overrideEntries": '[{"reason":2,"start":1,"end":0,"isTimer":false}]',
         "overrideReason": 2.0,
-        "shadingHeatTemp": 23.0,
-        "shadingCoolTemp": 25.5,
-        "shadingOut": 0.0,
-        "fan": 1.0,
-        "ventMode": 2.0,
-        "airDeviceState": 255.0,
-        "useOutdoor": 0.0,
-        "active": 1.0,
     }
     states = {
         name: f"63746c3a-0121-9696-ffff-0000000000{i:02d}{i:04d}"
@@ -190,21 +167,9 @@ async def test_irc_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
     attrs = hass.states.get(entity_id).attributes
     assert attrs["effective_target_temperature"] == 22.5
     assert attrs["comfort_temperature_offset"] == 0
-    assert attrs["comfort_tolerance"] == 0.5
     assert attrs["excess_energy_temp_offset"] == -0.5
-    assert attrs["temperature_boundary_info"] == 1
-    assert attrs["capabilities"] == 3
     assert attrs["open_window"] is True
-    assert attrs["override_reason"] == 2
     assert attrs["is_overridden"] is True
-    assert attrs["shading_heat_temperature"] == 23
-    assert attrs["shading_cool_temperature"] == 25.5
-    assert attrs["shading_output"] == 0
-    assert attrs["fan"] == 1
-    assert attrs["vent_mode"] == 2
-    assert attrs["air_device_state"] == 255
-    assert attrs["use_outdoor"] == 0
-    assert attrs["active"] == 1
     assert attrs["override_entries"] == [
         {"reason": 2, "start": "2009-01-01T00:00:01+00:00", "end": None, "is_timer": False}
     ]

@@ -103,26 +103,18 @@ for the status flags and controller state definitions.
 The `IRoomControllerV2` climate entity includes additional read-only
 diagnostics when reported by the Miniserver:
 
-- `effective_target_temperature`: the native current target (`tempTarget`),
-  independently of the Home Assistant target or target range.
-- `comfort_temperature_offset`, `comfort_tolerance`, and
-  `excess_energy_temp_offset`: room temperature adjustments and tolerance,
-  in native Miniserver temperature units, like the existing temperature
-  settings.
-- `temperature_boundary_info`: native information code (0 insufficient
-  data, 1 available, 2 no data); `capabilities`: native capability bitmask.
-- `shading_heat_temperature`, `shading_cool_temperature`, and
-  `shading_output`: the two shading thresholds and the current output value.
-- `fan`, `vent_mode`, and `air_device_state`: native fan and ventilation
-  values when the room controller has them.
-- `override_reason`, `active`, and `use_outdoor`: native codes, including
-  zero when reported.
+- `effective_target_temperature`: the target the Miniserver currently
+  controls to (`tempTarget`), also when Home Assistant shows a target range.
+- `comfort_temperature_offset`: temporary change of the comfort temperature.
+  The Miniserver resets it when the next scheduled comfort window ends.
+- `excess_energy_temp_offset`: shift of the planned target requested by the
+  heating or cooling source.
 - `open_window`: reported window state.
 - `override_entries`: current override entries, including reason, level,
   severity, source and timer flag when provided. Start and end are UTC
   ISO timestamps; zero timestamps are null. An empty list means no
-  entries; an unavailable or unreadable list is omitted. Existing
-  `override_until` retains its local-time representation.
+  entries; an unavailable or unreadable list is omitted. It is not stored
+  in the history. `override_until` keeps its local-time representation.
 
 The existing `absent_min_offset` and `absent_max_offset` are the economy
 temperature offsets. Outdoor temperature readings are available from the

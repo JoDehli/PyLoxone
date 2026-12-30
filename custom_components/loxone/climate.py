@@ -134,7 +134,13 @@ def _override_timestamp(value) -> datetime | None:
 
 
 def override_end_from_entries(raw) -> datetime | None:
-    """Return the latest end (UTC, aware) of a running override timer."""
+    """Return the end (UTC, aware) of the running manual override timer.
+
+    The state ``overrideEntries`` is a JSON list, e.g.
+    ``[{"start": 565296777, "end": 565298575, "reason": 11, "isTimer": true}]``
+    with seconds since 2009-01-01 UTC. Entries without a timer (``isTimer``
+    false, end 0) are ignored. Returns None if there is no running timer.
+    """
     entries = _read_override_entries(raw)
     if entries is None:
         return None
@@ -516,7 +522,7 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
 
     _attr_translation_key = "room_controller_v2"
     # Rarely changes and can be long: no need to keep it with every state.
-    _unrecorded_attributes = frozenset({"schedule"})
+    _unrecorded_attributes = frozenset({"schedule", "override_entries"})
     # The heating and cooling schedule (irc_schedule.py) and its state uuids.
     _schedule: dict | None = None
     _schedule_states: dict[str, str] = {}
@@ -736,12 +742,7 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
         for attribute, state in (
             ("effective_target_temperature", "tempTarget"),
             ("comfort_temperature_offset", "comfortTemperatureOffset"),
-            ("comfort_tolerance", "comfortTolerance"),
             ("excess_energy_temp_offset", "excessEnergyTempOffset"),
-            ("shading_heat_temperature", "shadingHeatTemp"),
-            ("shading_cool_temperature", "shadingCoolTemp"),
-            ("shading_output", "shadingOut"),
-            ("fan", "fan"),
         ):
             value = self.get_state_value(state)
             if (
@@ -751,18 +752,6 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
             ):
                 attrs[attribute] = value
 
-        for attribute, state in (
-            ("temperature_boundary_info", "temperatureBoundaryInfo"),
-            ("capabilities", "capabilities"),
-            ("override_reason", "overrideReason"),
-            ("use_outdoor", "useOutdoor"),
-            ("active", "active"),
-            ("vent_mode", "ventMode"),
-            ("air_device_state", "airDeviceState"),
-        ):
-            value = parse_loxone_state_code(self.get_state_value(state))
-            if value is not None and value >= 0:
-                attrs[attribute] = value
         open_window = parse_loxone_state_code(self.get_state_value("openWindow"))
         if open_window in (0, 1):
             attrs["open_window"] = bool(open_window)
