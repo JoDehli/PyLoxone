@@ -151,6 +151,8 @@ class TunableWhiteLight(ControlEntity, LightEntity):
             elif _color.startswith("hsv"):
                 if _color == "hsv(0,0,0)":
                     self._attr_brightness = 0
+                    self._attr_color_mode = ColorMode.COLOR_TEMP
+                    request_update = True
                 else:
                     _LOGGER.warning("hsv not supported for TunableWhiteLight")
             else:
