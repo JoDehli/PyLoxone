@@ -41,15 +41,13 @@ from .controls.base import ControlEntity
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
                       get_or_create_device, parse_loxone_state_code,
                       temperature_unit_from_format)
+from .issues import MESSAGE_CENTER_ISSUE_KEY, message_center_issue_ids
 from .miniserver import get_miniserver_from_hass
 from custom_components.loxone import LoxoneEntity, miniserver
 
 NEW_SENSOR = "sensors"
 
 _LOGGER = logging.getLogger(__name__)
-
-# Translation key of the repair issues created from message center entries.
-MESSAGE_CENTER_ISSUE_KEY = "loxone_device_status"
 
 DEFAULT_NAME = "Loxone Sensor"
 
@@ -977,15 +975,13 @@ class LoxoneMessageCenterSensor(LoxoneEntity, SensorEntity):
         self._attr_native_value = max_severity
         self.schedule_update_ha_state()
 
-        # Only issues of the message center: the integration's own repair issues
-        # (see issues.py) are not in the entry list and must stay.
-        cleared = {
-            id
-            for (domain, id), issue in ir.async_get(self.hass).issues.items()
-            if domain == DOMAIN
-            and issue.translation_key == MESSAGE_CENTER_ISSUE_KEY
-            and id not in issue_ids
-        }
+        # Only issues of this Miniserver's message center: the integration's own
+        # repair issues (see issues.py) and those of other Miniservers are not
+        # in the entry list and must stay. Issues stored by older versions have
+        # no owner; their Miniserver creates them again if they are active.
+        cleared = message_center_issue_ids(
+            self.hass, self.platform.config_entry.entry_id, include_unowned=True
+        ).difference(issue_ids)
         for id in cleared:
             _LOGGER.warning(f"issue registry has id {id} which is no longer an issue and was never deleted removing")
             ir.async_delete_issue(
@@ -1033,7 +1029,8 @@ class LoxoneMessageCenterSensor(LoxoneEntity, SensorEntity):
         }
         data = {
             "entry": entry,
-            "devices": []
+            "devices": [],
+            "config_entry_id": self.platform.config_entry.entry_id,
         }
         for affected in affected_uuids:
             device = get_device(affected, {})
