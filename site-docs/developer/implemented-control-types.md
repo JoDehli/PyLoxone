@@ -29,7 +29,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
 | `Switch` | `controls/basic.py` → `switch.py` | implemented | States `lockedOn`, `jLocked` not used |
-| `TimedSwitch` | `controls/basic.py` → `switch.py` | implemented | `turn_on` only sends `pulse`; the permanent `on` command is missing |
+| `TimedSwitch` | `controls/basic.py` → `switch.py` | implemented | `turn_on` sends `pulse`, but nothing when a comfort switch (`isStairwayLs` false) is already on, because `pulse` would turn it off; the permanent `on` command is missing |
 | `Pushbutton` | `controls/basic.py` → `button.py` | implemented | Only `pulse`; `on` / `off` missing |
 | `Slider` | `controls/basic.py` → `number.py` | implemented | States `error`, `jLocked` not used |
 | `ValueSelector` | `controls/basic.py` → `number.py` | implemented | States `increaseOnly`, `jLocked` not used |

@@ -2434,13 +2434,7 @@
     "data": {},
     "entity_id": "switch.hall_door_timed_switch",
     "error": null,
-    "sent": [
-      [
-        "63746c3a-015d-96f7-ffff-054696d65642000093",
-        "pulse",
-        null
-      ]
-    ],
+    "sent": [],
     "service": "turn_on"
   },
   {
