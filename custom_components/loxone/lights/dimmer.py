@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 from functools import cached_property
 
 from homeassistant.components.light import (ATTR_BRIGHTNESS, ColorMode,

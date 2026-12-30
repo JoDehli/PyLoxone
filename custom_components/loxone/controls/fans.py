@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Ventilation blocks: the fan plus its presence, humidity, air-quality and
 outdoor-temperature sensors.
 

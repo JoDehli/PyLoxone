@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Wallbox Gen. 2 (Wallbox2): switch, select, number and binary sensors per wallbox.
 
 The per-control builders and the entity classes stay in wallbox2.py; the

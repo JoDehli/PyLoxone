@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Repair issues of the Loxone integration.
 
 * ``public_key_changed``: the Miniserver presented another public key than
@@ -11,6 +14,9 @@
 * ``remote_connect_denied``: Loxone Remote Connect refused to give out the
   Miniserver's address (``LoxoneRemoteConnectDeniedError``, e.g. remote
   access only permitted for the Loxone App and Loxone Config).
+* ``loxone_device_status``: an active entry of the Miniserver's message
+  center, created in ``sensor.py``. ``config_entry_id`` in its data names the
+  Miniserver it belongs to.
 """
 
 from __future__ import annotations
@@ -27,6 +33,8 @@ ISSUE_PUBLIC_KEY_CHANGED = "public_key_changed"
 ISSUE_HTTPS_AVAILABLE = "https_available"
 ISSUE_CERTIFICATE_EXPIRED = "certificate_expired"
 ISSUE_REMOTE_CONNECT_DENIED = "remote_connect_denied"
+# Translation key of the repair issues created from message center entries.
+MESSAGE_CENTER_ISSUE_KEY = "loxone_device_status"
 
 HTTPS_STATUS_AVAILABLE = 1
 HTTPS_STATUS_EXPIRED = 2
@@ -111,6 +119,24 @@ def delete_remote_connect_issue(hass: HomeAssistant, entry: ConfigEntry) -> None
     ir.async_delete_issue(hass, DOMAIN, issue_id(ISSUE_REMOTE_CONNECT_DENIED, entry))
 
 
+def message_center_issue_ids(
+    hass: HomeAssistant, entry_id: str, *, include_unowned: bool = False
+) -> set[str]:
+    """Return the ids of the message center issues of one config entry.
+
+    ``include_unowned`` adds issues without an owner, stored by versions that
+    did not save the config entry.
+    """
+    owners = {entry_id, None} if include_unowned else {entry_id}
+    return {
+        id_
+        for (domain, id_), issue in ir.async_get(hass).issues.items()
+        if domain == DOMAIN
+        and issue.translation_key == MESSAGE_CENTER_ISSUE_KEY
+        and (issue.data or {}).get("config_entry_id") in owners
+    }
+
+
 def delete_all_issues(hass: HomeAssistant, entry: ConfigEntry) -> None:
     for kind in (
         ISSUE_PUBLIC_KEY_CHANGED,
@@ -119,3 +145,5 @@ def delete_all_issues(hass: HomeAssistant, entry: ConfigEntry) -> None:
         ISSUE_REMOTE_CONNECT_DENIED,
     ):
         ir.async_delete_issue(hass, DOMAIN, issue_id(kind, entry))
+    for id_ in message_center_issue_ids(hass, entry.entry_id):
+        ir.async_delete_issue(hass, DOMAIN, id_)
