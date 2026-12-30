@@ -14,6 +14,7 @@ from enum import Enum
 from functools import partial
 import json
 import logging
+import math
 from abc import ABC
 
 from homeassistant.components.climate import PLATFORM_SCHEMA, ClimateEntity
@@ -107,14 +108,8 @@ AUTO_OPERATING_MODES = (
 # starts, so an end time is always sent.
 
 
-def override_end_from_entries(raw) -> datetime | None:
-    """Return the end (UTC, aware) of the running manual override timer.
-
-    The state ``overrideEntries`` is a JSON list, e.g.
-    ``[{"start": 565296777, "end": 565298575, "reason": 11, "isTimer": true}]``
-    with seconds since 2009-01-01 UTC. Entries without a timer (``isTimer``
-    false, end 0) are ignored. Returns None if there is no running timer.
-    """
+def _read_override_entries(raw) -> list[dict] | None:
+    """Parse the native override list without inventing entries for missing data."""
     if not isinstance(raw, str) or not raw:
         return None
     try:
@@ -123,17 +118,69 @@ def override_end_from_entries(raw) -> datetime | None:
         return None
     if not isinstance(entries, list):
         return None
-    ends = [
-        entry["end"]
-        for entry in entries
-        if isinstance(entry, dict)
-        and entry.get("isTimer") is True
-        and isinstance(entry.get("end"), (int, float))
-        and entry["end"] > 0
-    ]
-    if not ends:
+    valid = [entry for entry in entries if isinstance(entry, dict)]
+    return valid if valid or not entries else None
+
+
+def _override_timestamp(value) -> datetime | None:
+    """Convert positive Loxone epoch seconds to UTC; zero means no timestamp."""
+    if (
+        not isinstance(value, (int, float))
+        or isinstance(value, bool)
+        or value <= 0
+    ):
         return None
-    return datetime(2009, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=max(ends))
+    try:
+        return LOXONE_EPOCH.replace(tzinfo=timezone.utc) + timedelta(seconds=value)
+    except (OverflowError, ValueError):
+        return None
+
+
+def override_end_from_entries(raw) -> datetime | None:
+    """Return the end (UTC, aware) of the running manual override timer.
+
+    The state ``overrideEntries`` is a JSON list, e.g.
+    ``[{"start": 565296777, "end": 565298575, "reason": 11, "isTimer": true}]``
+    with seconds since 2009-01-01 UTC. Entries without a timer (``isTimer``
+    false, end 0) are ignored. Returns None if there is no running timer.
+    """
+    entries = _read_override_entries(raw)
+    if entries is None:
+        return None
+    ends = [
+        end for entry in entries
+        if entry.get("isTimer") is True
+        and (end := _override_timestamp(entry.get("end"))) is not None
+    ]
+    return max(ends, default=None)
+
+
+def _override_entry_attributes(raw) -> list[dict] | None:
+    """Expose the documented override entry fields with UTC timestamps."""
+    entries = _read_override_entries(raw)
+    if entries is None:
+        return None
+    result = []
+    for entry in entries:
+        normalized = {}
+        for field in ("start", "end"):
+            if field in entry:
+                timestamp = _override_timestamp(entry[field])
+                if timestamp is not None:
+                    normalized[field] = timestamp.isoformat()
+                elif type(entry[field]) in (int, float) and entry[field] == 0:
+                    normalized[field] = None
+        for field in ("reason", "level", "severity"):
+            if (value := parse_loxone_state_code(entry.get(field))) is not None:
+                normalized[field] = value
+        if isinstance(entry.get("isTimer"), bool):
+            normalized["is_timer"] = entry["isTimer"]
+        if "source" in entry and (entry["source"] is None or isinstance(entry["source"], str)):
+            normalized["source"] = entry["source"]
+        if normalized:
+            result.append(normalized)
+    # A nonempty but entirely unusable list is not proof of no overrides.
+    return result if result or not entries else None
 
 
 PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend(
@@ -478,7 +525,7 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
 
     _attr_translation_key = "room_controller_v2"
     # Rarely changes and can be long: no need to keep it with every state.
-    _unrecorded_attributes = frozenset({"schedule"})
+    _unrecorded_attributes = frozenset({"schedule", "override_entries"})
     # The heating and cooling schedule (irc_schedule.py) and its state uuids.
     _schedule: dict | None = None
     _schedule_states: dict[str, str] = {}
@@ -690,6 +737,29 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
         # The heating and cooling schedule, read only.
         if self._schedule is not None:
             attrs["schedule"] = self._schedule
+
+        # Additional read-only IRCv2 states, in the Miniserver's native units.
+        # Keep tempTarget independent of the HA single target/range properties.
+        for attribute, state in (
+            ("effective_target_temperature", "tempTarget"),
+            ("comfort_temperature_offset", "comfortTemperatureOffset"),
+            ("excess_energy_temp_offset", "excessEnergyTempOffset"),
+        ):
+            value = self.get_state_value(state)
+            if (
+                isinstance(value, (int, float))
+                and not isinstance(value, bool)
+                and (not isinstance(value, float) or math.isfinite(value))
+            ):
+                attrs[attribute] = value
+
+        open_window = parse_loxone_state_code(self.get_state_value("openWindow"))
+        if open_window in (0, 1):
+            attrs["open_window"] = bool(open_window)
+
+        entries = _override_entry_attributes(self.get_state_value("overrideEntries"))
+        if entries is not None:
+            attrs["override_entries"] = entries
         return attrs
 
     def _positive_value(self, name, maximum):
@@ -707,7 +777,8 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
 
     @property
     def is_overridden(self) -> bool:
-        return self.get_state_value("overrideReason", 0) > 0
+        reason = parse_loxone_state_code(self.get_state_value("overrideReason"))
+        return reason is not None and reason > 0
 
     @property
     def active_mode(self) -> ActiveMode:

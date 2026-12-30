@@ -127,3 +127,29 @@ when the Miniserver reports the new schedule, and fails if it refuses it or does
 answer within 10 seconds. The Loxone user may need the right to change
 operating times. Operating modes can't be added or removed, and the value
 outside the entries can't be changed.
+
+## Room controller diagnostics
+
+The `IRoomControllerV2` climate entity includes additional read-only
+diagnostics when reported by the Miniserver:
+
+- `effective_target_temperature`: the target the Miniserver currently
+  controls to (`tempTarget`), also when Home Assistant shows a target range.
+- `comfort_temperature_offset`: temporary change of the comfort temperature.
+  The Miniserver resets it when the next scheduled comfort window ends.
+- `excess_energy_temp_offset`: shift of the planned target requested by the
+  heating or cooling source.
+- `open_window`: reported window state.
+- `override_entries`: current override entries, including reason, level,
+  severity, source and timer flag when provided. Start and end are UTC
+  ISO timestamps; zero timestamps are null. An empty list means no
+  entries; an unavailable or unreadable list is omitted. It is not stored
+  in the history. `override_until` keeps its local-time representation.
+
+The existing `absent_min_offset` and `absent_max_offset` are the economy
+temperature offsets. Outdoor temperature readings are available from the
+source or weather integration, so the room entity does not duplicate them.
+
+The diagnostics do not change the standard climate state, its commands
+or target/range semantics. See the [Loxone structure-file specification](https://www.loxone.com/enen/wp-content/uploads/sites/3/2026/04/1700_Structure-File.pdf)
+(pp. 73–76).

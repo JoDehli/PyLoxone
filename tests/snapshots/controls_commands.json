@@ -383,6 +383,7 @@
       "current_mode": null,
       "current_temperature": 1,
       "demand": 0,
+      "effective_target_temperature": 1,
       "friendly_name": "Bedroom Controller",
       "hvac_action": "idle",
       "hvac_modes": [
