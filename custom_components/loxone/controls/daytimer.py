@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Daytimer (Schedule block, structure file spec V17).
 
 Details: ``analog`` (analog or digital output), ``text.on`` / ``text.off``

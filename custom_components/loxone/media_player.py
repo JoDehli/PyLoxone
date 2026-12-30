@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Support for Loxone Audio zone media player."""
 
 from __future__ import annotations

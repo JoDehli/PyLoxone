@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Intercom Gen 2 (IntercomV2): one set of entities per native Intercom.
 
 The device objects and the entity classes stay in intercom/; a device is looked

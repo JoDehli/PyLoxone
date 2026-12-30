@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """The schedule of a Daytimer (Schedule block).
 
 It arrives like the one of a room controller (``irc_schedule.py``), but an

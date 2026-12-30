@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Registry of Loxone control types.
 
 ``MODULES`` lists every control module explicitly. ``INDEX`` is built once

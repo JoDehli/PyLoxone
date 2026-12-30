@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Repair issues of the Loxone integration.
 
 * ``public_key_changed``: the Miniserver presented another public key than
