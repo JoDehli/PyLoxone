@@ -56,3 +56,9 @@ recorder:
 - [Developer guide](https://jodehli.github.io/PyLoxone/developer/): dev container, tests, architecture
 
 Commands and states for each control are described in the Loxone [Structure File](https://www.loxone.com/wp-content/uploads/datasheets/StructureFile.pdf).
+
+## License
+
+PyLoxone is licensed under the [Apache License 2.0](LICENSE), see also [NOTICE](NOTICE).
+
+It installs the library [pyloxone-api](https://github.com/JoDehli/pyloxone-api), which has its own license: AGPL-3.0-only.

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Window and door monitors (WindowMonitor, #524).
 
 Per monitor: one contact sensor and one position sensor per contact it feeds,

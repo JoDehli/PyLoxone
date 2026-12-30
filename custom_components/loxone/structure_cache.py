@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Persistent cache for the Miniserver's ``LoxAPP3.json`` structure file.
 
 Passed to pyloxone-api as ``structure_cache``. It stores the last structure

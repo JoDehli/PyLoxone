@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Room and air-conditioning controllers: IRoomController (V1), IRoomControllerV2
 (with its sensor and override switch), AcControl and the climate controllers
 (demand sensors).

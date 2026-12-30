@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Blinds, gates and windows (Jalousie, Gate, Window).
 
 Single-platform loop moved from cover.py. The entity classes stay there.
