@@ -334,7 +334,7 @@
     },
     "activate_presence": {
       "name": "Activate presence",
-      "description": "Turns the presence of a Loxone presence detector on for a period. Not yet checked on a Miniserver.",
+      "description": "Turns the presence of a Loxone presence detector on for a period.",
       "fields": {
         "duration": {
           "name": "Duration",
@@ -344,7 +344,7 @@
     },
     "deactivate_presence": {
       "name": "Deactivate presence",
-      "description": "Turns the presence of a Loxone presence detector off for a period. Not yet checked on a Miniserver.",
+      "description": "Turns the presence of a Loxone presence detector off for a period.",
       "fields": {
         "duration": {
           "name": "Duration",
@@ -354,7 +354,7 @@
     },
     "set_presence_overrun_time": {
       "name": "Set presence overrun time",
-      "description": "Sets how long a Loxone presence detector stays on after the last detection. Rejected when the time is set by the logic in Loxone Config. Not yet checked on a Miniserver.",
+      "description": "Sets how long a Loxone presence detector stays on after the last detection. Rejected when the time is set by the logic in Loxone Config.",
       "fields": {
         "duration": {
           "name": "Overrun time",

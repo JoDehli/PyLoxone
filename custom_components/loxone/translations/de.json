@@ -324,7 +324,7 @@
     },
     "activate_presence": {
       "name": "Anwesenheit aktivieren",
-      "description": "Schaltet die Anwesenheit eines Loxone Präsenzmelders für eine bestimmte Zeit ein. Noch nicht auf einem Miniserver geprüft.",
+      "description": "Schaltet die Anwesenheit eines Loxone Präsenzmelders für eine bestimmte Zeit ein.",
       "fields": {
         "duration": {
           "name": "Dauer",
@@ -334,7 +334,7 @@
     },
     "deactivate_presence": {
       "name": "Anwesenheit deaktivieren",
-      "description": "Schaltet die Anwesenheit eines Loxone Präsenzmelders für eine bestimmte Zeit aus. Noch nicht auf einem Miniserver geprüft.",
+      "description": "Schaltet die Anwesenheit eines Loxone Präsenzmelders für eine bestimmte Zeit aus.",
       "fields": {
         "duration": {
           "name": "Dauer",
@@ -344,7 +344,7 @@
     },
     "set_presence_overrun_time": {
       "name": "Nachlaufzeit der Anwesenheit festlegen",
-      "description": "Legt fest, wie lange ein Loxone Präsenzmelder nach der letzten Erkennung eingeschaltet bleibt. Wird abgelehnt, wenn die Zeit in Loxone Config durch die Logik vorgegeben ist. Noch nicht auf einem Miniserver geprüft.",
+      "description": "Legt fest, wie lange ein Loxone Präsenzmelder nach der letzten Erkennung eingeschaltet bleibt. Wird abgelehnt, wenn die Zeit in Loxone Config durch die Logik vorgegeben ist.",
       "fields": {
         "duration": {
           "name": "Nachlaufzeit",
