@@ -4,7 +4,7 @@
 #   pip install -r requirements.txt -r requirements-dev.txt
 #
 # `pytest-homeassistant` is the official test harness from home-assistant/core. Its
-# version is the Home Assistant version it pins (2026.12.3), and it brings in
+# version is the Home Assistant version it pins (2026.12.4), and it brings in
 # pytest, pytest-asyncio, respx and the `hass` fixture. It replaces
 # `pytest-homeassistant-custom-component`; never install both, they overlap.
 # The dev container does not install this file; it takes Home Assistant from
@@ -16,12 +16,7 @@
 # environment means the next HA upgrade silently reinstalls the pinned
 # version here — or, when HA moved on in between, the test run dies with a
 # missing pytest. Keeping them apart keeps both usable at the same time.
-pytest-homeassistant==2026.12.3
-# Not pulled in as a pinned version by the line above. habluetooth 10 removed
-# `recover_adapter`, which the test harness patches. 7.2.1 is what the Home
-# Assistant version above pins; bump both together. From 2026.12.4 on the test
-# package pins it itself, so this line can go with that bump.
-habluetooth==7.2.1
+pytest-homeassistant==2026.12.4
 
 # Linting / formatting (kept in lock-step with the version enforced in CI).
 ruff==0.15.20
