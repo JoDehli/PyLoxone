@@ -322,6 +322,36 @@
       "name": "Tor teilweise öffnen",
       "description": "Loxone Tor in die teilweise geöffnete Position bringen. Benötigt Miniserver 14.2.6.12 oder neuer."
     },
+    "activate_presence": {
+      "name": "Anwesenheit aktivieren",
+      "description": "Schaltet die Anwesenheit eines Loxone Präsenzmelders für eine bestimmte Zeit ein. Noch nicht auf einem Miniserver geprüft.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Anwesenheit eingeschaltet bleibt."
+        }
+      }
+    },
+    "deactivate_presence": {
+      "name": "Anwesenheit deaktivieren",
+      "description": "Schaltet die Anwesenheit eines Loxone Präsenzmelders für eine bestimmte Zeit aus. Noch nicht auf einem Miniserver geprüft.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Anwesenheit ausgeschaltet bleibt."
+        }
+      }
+    },
+    "set_presence_overrun_time": {
+      "name": "Nachlaufzeit der Anwesenheit festlegen",
+      "description": "Legt fest, wie lange ein Loxone Präsenzmelder nach der letzten Erkennung eingeschaltet bleibt. Wird abgelehnt, wenn die Zeit in Loxone Config durch die Logik vorgegeben ist. Noch nicht auf einem Miniserver geprüft.",
+      "fields": {
+        "duration": {
+          "name": "Nachlaufzeit",
+          "description": "Wie lange die Anwesenheit nach der letzten Erkennung eingeschaltet bleibt."
+        }
+      }
+    },
     "set_temporary_temperature": {
       "name": "Temperatur vorübergehend festlegen",
       "description": "Hält einen Intelligenten Raumregler V2 mit dem manuellen Übersteuerungs-Timer von Loxone für eine bestimmte Zeit auf einer festen Temperatur. Nach Ablauf kehrt der Miniserver zum Zeitplan zurück. Nur in einer automatischen Betriebsart möglich.",

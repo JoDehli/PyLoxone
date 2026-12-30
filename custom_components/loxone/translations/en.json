@@ -332,6 +332,36 @@
       "name": "Gate partially open",
       "description": "Move a Loxone Gate to its partially open position. Needs Miniserver 14.2.6.12 or newer."
     },
+    "activate_presence": {
+      "name": "Activate presence",
+      "description": "Turns the presence of a Loxone presence detector on for a period. Not yet checked on a Miniserver.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "How long presence stays on."
+        }
+      }
+    },
+    "deactivate_presence": {
+      "name": "Deactivate presence",
+      "description": "Turns the presence of a Loxone presence detector off for a period. Not yet checked on a Miniserver.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "How long presence stays off."
+        }
+      }
+    },
+    "set_presence_overrun_time": {
+      "name": "Set presence overrun time",
+      "description": "Sets how long a Loxone presence detector stays on after the last detection. Rejected when the time is set by the logic in Loxone Config. Not yet checked on a Miniserver.",
+      "fields": {
+        "duration": {
+          "name": "Overrun time",
+          "description": "How long presence stays on after the last detection."
+        }
+      }
+    },
     "set_temporary_temperature": {
       "name": "Set temporary temperature",
       "description": "Holds an Intelligent Room Controller V2 at a fixed temperature for a period using the Loxone manual override timer. When the time is up, the Miniserver returns the room controller to its schedule. Only works in an automatic operating mode.",

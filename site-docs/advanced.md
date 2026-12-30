@@ -57,6 +57,18 @@ data:
 
 Use `start` and `stop` for a button that moves the cover only while it is held down. If `stop` is never sent, the cover keeps moving.
 
+## Presence on or off for a time
+
+`loxone.activate_presence` turns the presence of a `PresenceDetector` on for a `duration`, and `loxone.deactivate_presence` turns it off, whatever the sensors detect. `loxone.set_presence_overrun_time` sets how long presence stays on after the last detection. It fails when that time is set by the logic in Loxone Config.
+
+```yaml
+action: loxone.deactivate_presence
+target:
+  entity_id: binary_sensor.living_room
+data:
+  duration: "01:30:00"
+```
+
 ## Automations for closed covers after a restart
 
 After a start of Home Assistant or a reload of the integration, blinds, gates and windows are `unknown` until the Miniserver sends the first position. A cover that is closed then changes from `unknown` to `closed`, which also fires a trigger with only `to: closed`. Exclude `unknown` and `unavailable` if the automation should only run when the cover really closes:

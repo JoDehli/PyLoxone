@@ -177,6 +177,45 @@ gate_partially_open:
         - gate
         - door
 
+activate_presence:
+  target:
+    entity:
+      integration: loxone
+      domain: binary_sensor
+      device_class: presence
+  fields:
+    duration:
+      required: true
+      example: "01:30:00"
+      selector:
+        duration:
+
+deactivate_presence:
+  target:
+    entity:
+      integration: loxone
+      domain: binary_sensor
+      device_class: presence
+  fields:
+    duration:
+      required: true
+      example: "01:30:00"
+      selector:
+        duration:
+
+set_presence_overrun_time:
+  target:
+    entity:
+      integration: loxone
+      domain: binary_sensor
+      device_class: presence
+  fields:
+    duration:
+      required: true
+      example: "00:15:00"
+      selector:
+        duration:
+
 set_temporary_temperature:
   target:
     entity:
