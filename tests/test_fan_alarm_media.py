@@ -165,3 +165,23 @@ def test_media_player_advertises_stop_feature() -> None:
     assert SUPPORT_LOXONE_AUDIO_ZONE & MediaPlayerEntityFeature.PLAY
     # SELECT_SOURCE is not (and has never been) advertised:
     assert not (SUPPORT_LOXONE_AUDIO_ZONE & MediaPlayerEntityFeature.SELECT_SOURCE)
+
+@pytest.mark.parametrize(
+    ("speed", "mode", "kwargs", "expected"),
+    [
+        (0, 3, {}, ["setTimer/3600/30/3/-1"]),
+        (60, 3, {}, []),
+        (0, None, {}, []),
+        (0, 3, {"percentage": 45}, ["setTimer/3600/45/3/-1"]),
+        (0, 3, {"preset_mode": "Auto"}, ["setMode/5"]),
+    ],
+)
+async def test_fan_turn_on(speed, mode, kwargs, expected):
+    from types import SimpleNamespace
+
+    fan = _fan(states={"speed": "s", "mode": "m"})
+    fan._stateAttribValues = {"s": speed, "m": mode}
+    sent = []
+    fan.hass = SimpleNamespace(bus=SimpleNamespace(fire=lambda domain, data: sent.append(data["value"])))
+    await fan.async_turn_on(**kwargs)
+    assert sent == expected
