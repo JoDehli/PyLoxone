@@ -3,4 +3,4 @@
 # Separate from requirements-dev.txt: there the test package pins Home Assistant,
 # and the tests run in their own virtualenv (`.venv-test`, see scripts/test). The
 # two versions may differ. The dev container runs the newest release. Bump this pin together with requirements-ha-integrations.txt.
-homeassistant==2026.12.3
+homeassistant==2026.12.4
