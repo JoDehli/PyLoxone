@@ -57,21 +57,23 @@ variables:
   issue_id: "{{ trigger.event.data.issue_id }}"
   # Each variable looks the issue up itself: template results are rendered
   # to strings, so the issue object cannot be stored in a variable.
+  # Message Center issues are persistent. Templates get no details of other
+  # issues (e.g. the HTTPS hint), so those have no severity and are skipped.
   issue_title: >-
-    {% set i = issue('loxone', issue_id) %}{% if i %}{{
+    {% set i = issue('loxone', issue_id) %}{% if i and i.is_persistent %}{{
     i.translation_placeholders.title }}{% if i.translation_placeholders.name
     %}: {{ i.translation_placeholders.name }}{% endif %}{% endif %}
   issue_message: >-
     {% set i = issue('loxone', issue_id) %}{{
-    i.translation_placeholders.description if i else '' }}
+    i.translation_placeholders.description if i and i.is_persistent else '' }}
   issue_help_url: >-
     {% set i = issue('loxone', issue_id) %}{{
-    (i.learn_more_url or '') if i else '' }}
+    (i.learn_more_url or '') if i and i.is_persistent else '' }}
   issue_severity: >-
-    {% set i = issue('loxone', issue_id) %}{{ i.severity if i else '' }}
+    {% set i = issue('loxone', issue_id) %}{{ i.severity if i and i.is_persistent else '' }}
   issue_entry: >-
     {% set i = issue('loxone', issue_id) %}{{
-    i.data.entry if i and i.data and i.data.entry else {} }}
+    i.data.entry if i and i.is_persistent and i.data and i.data.entry else {} }}
 
 conditions:
   - condition: template

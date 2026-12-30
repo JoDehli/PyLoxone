@@ -35,7 +35,7 @@ template:
           {{ {0: 'OK', 1: 'Info', 2: 'Warning', 3: 'Error', 4: 'Critical'}.get(level, 'Unknown') }}
 ```
 
-A Markdown card that shows the entry counts and lists every active Loxone issue. It uses the `status` attribute and the `issues()` template function:
+A Markdown card that shows the entry counts and lists every active Message Center issue. It uses the `status` attribute and the `issues()` template function:
 
 ```yaml
 type: markdown
@@ -44,7 +44,7 @@ content: >-
   {% set counts = state_attr('sensor.system_status', 'status') or {} %}
   **{{ counts.get(4, 0) }}** critical, **{{ counts.get(3, 0) }}** errors, **{{ counts.get(2, 0) }}** warnings
 
-  {% for key, item in issues().items() if key[0] == 'loxone' %}
+  {% for key, item in issues().items() if key[0] == 'loxone' and item.is_persistent %}
   - **{{ item.translation_placeholders.title }}**{% if item.translation_placeholders.name %}: {{ item.translation_placeholders.name }}{% endif %} ({{ item.severity }})
   {% else %}
   No active Loxone issues.
@@ -75,7 +75,14 @@ triggers:
     event_data:
       action: create
       domain: loxone
-conditions: []
+conditions:
+  # Message Center issues are persistent. Templates get no title or text of
+  # other issues, such as the HTTPS hint.
+  - condition: template
+    value_template: >-
+      {% set issue_item = issue(trigger.event.data.domain,
+      trigger.event.data.issue_id) %}{{
+      issue_item is not none and issue_item.is_persistent }}
 actions:
   - variables:
       title: >-
