@@ -259,35 +259,30 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
         return None
 
     async def got_effect(self, **kwargs):
-        effects = kwargs["effect"].split(",")
-        if len(effects) == 1:
-            mood_id = self.get_id_by_moodname(kwargs["effect"])
-            if mood_id != kwargs["effect"]:
-                self.hass.bus.async_fire(
-                    SENDDOMAIN,
-                    dict(uuid=self.uuidAction, value="changeTo/{}".format(mood_id)),
-                )
-            else:
-                self.hass.bus.async_fire(
-                    SENDDOMAIN, dict(uuid=self.uuidAction, value="plus")
-                )
+        effect = kwargs[ATTR_EFFECT]
+        mood_id = self.get_id_by_moodname(effect)
+        if mood_id != effect:
+            # A single mood name can itself contain a comma.
+            effect_ids = [mood_id]
+        elif "," not in effect:
+            # Preserve the existing fallback for an unknown single effect.
+            self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="plus"))
+            return
         else:
             effect_ids = []
-            for _ in effects:
-                mood_id = self.get_id_by_moodname(_.strip())
-                if mood_id != _:
-                    effect_ids.append(mood_id)
+            for part in effect.split(","):
+                name = part.strip()
+                mood_id = self.get_id_by_moodname(name)
+                if mood_id == name:
+                    _LOGGER.warning("Unknown mood %r in effect list", name)
+                    return
+                effect_ids.append(mood_id)
 
+        for index, mood_id in enumerate(effect_ids):
+            command = "changeTo" if index == 0 else "addMood"
             self.hass.bus.async_fire(
-                SENDDOMAIN,
-                dict(uuid=self.uuidAction, value="changeTo/{}".format(effect_ids[0])),
+                SENDDOMAIN, dict(uuid=self.uuidAction, value=f"{command}/{mood_id}")
             )
-
-            for _ in effect_ids[1:]:
-                self.hass.bus.async_fire(
-                    SENDDOMAIN,
-                    dict(uuid=self.uuidAction, value="addMood/{}".format(_)),
-                )
 
     async def async_turn_on(self, **kwargs) -> None:
         if ATTR_EFFECT in kwargs:
