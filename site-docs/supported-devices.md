@@ -91,7 +91,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
 | `CentralLightController` | `light` | 🟡 Partial | One light that switches all member controllers, on if any of them is on. The attribute `members` lists the members and their state. |
-| `Daytimer` (Schedule) | `sensor` | 🟡 Partial | The sensor shows the output, with the mode and the remaining override time as attributes. [Three actions](sensors.md#schedule-daytimer) override the output or confirm an entry that needs activation. The schedule itself is not shown. Commands not verified on hardware. |
+| `Daytimer` (Schedule) | `sensor` | 🟡 Partial | The sensor shows the output, with the mode and the end of a running override as attributes. [Three actions](sensors.md#schedule-daytimer) override the output or confirm an entry that needs activation. The schedule itself is not shown. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).

@@ -6,6 +6,7 @@ Uses the two Daytimers of the harness structure (one analog, one digital).
 from __future__ import annotations
 
 import asyncio
+from datetime import UTC, datetime, timedelta
 
 import pytest
 import voluptuous as vol
@@ -13,7 +14,6 @@ from homeassistant.const import STATE_UNKNOWN
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 
-from custom_components.loxone.controls.daytimer import LoxoneDaytimerSensor
 
 ANALOG = "Heating Schedule"
 DIGITAL = "Light Schedule"
@@ -43,10 +43,6 @@ async def _call(hass, domain, service, data):
         await asyncio.sleep(0)
 
 
-def test_override_countdown_is_not_recorded():
-    assert "override_remaining" in LoxoneDaytimerSensor._unrecorded_attributes  # noqa: SLF001
-
-
 async def test_analog_daytimer(hass, setup, controls):
     control = controls[ANALOG]
     sensor = _entity_id(hass, "sensor", control["uuidAction"])
@@ -64,8 +60,43 @@ async def test_analog_daytimer(hass, setup, controls):
     assert state.attributes["mode"] == "Montag"
     assert state.attributes["mode_id"] == 3
     assert state.attributes["override_active"] is True
-    assert state.attributes["override_remaining"] == 600.0
+    assert state.attributes["override_until"] is not None
     assert state.attributes["needs_activation"] is True
+
+
+async def test_override_countdown_writes_only_changes(hass, setup, controls, monkeypatch):
+    """The remaining seconds arrive every second, the end stays the same."""
+    control = controls[ANALOG]
+    sensor = _entity_id(hass, "sensor", control["uuidAction"])
+    start = datetime(2026, 12, 30, 16, 0, tzinfo=UTC)
+    states = []
+    hass.bus.async_listen(
+        "state_changed", lambda e: states.append(e.data["new_state"]) if e.data["entity_id"] == sensor else None
+    )
+
+    async def feed(elapsed, remaining):
+        monkeypatch.setattr(
+            "custom_components.loxone.controls.daytimer.dt_util.utcnow", lambda: start + timedelta(seconds=elapsed)
+        )
+        setup.feed(control["states"]["override"], float(remaining))
+        await hass.async_block_till_done()
+
+    def until():
+        return datetime.fromisoformat(hass.states.get(sensor).attributes["override_until"])
+
+    for second in range(30):
+        await feed(second + 0.4 * (second % 2), 60 - second)
+    assert len(states) == 1
+    assert until() == start + timedelta(seconds=60)
+
+    await feed(30, 60)  # started again
+    assert len(states) == 2
+    assert until() == start + timedelta(seconds=90)
+
+    await feed(40, 0)  # stopped
+    assert len(states) == 3
+    assert states[-1].attributes["override_until"] is None
+    assert states[-1].attributes["override_active"] is False
 
 
 async def test_digital_daytimer(hass, setup, controls):

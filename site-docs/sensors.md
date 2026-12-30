@@ -102,9 +102,9 @@ for the status flags and controller state definitions.
 
 A Loxone Schedule block (`Daytimer`) is one sensor with its current output:
 a number, or `on` / `off` for a digital one. The attributes show the operating
-mode (`mode`, `mode_id`), a running override (`override_active`,
-`override_remaining`) and whether an entry waits for its activation
-(`needs_activation`). `override_remaining` is not stored in the history.
+mode (`mode`, `mode_id`), a running override and its end (`override_active`,
+`override_until`) and whether an entry waits for its activation
+(`needs_activation`).
 
 ```yaml
 action: loxone.daytimer_start_override
@@ -115,6 +115,6 @@ data:
   duration: "01:30:00"
 ```
 
-`loxone.daytimer_stop_override` ends the override early.
+A new override replaces the running one. `loxone.daytimer_stop_override` ends it early.
 `loxone.daytimer_activate` confirms an entry that needs activation: its value
-only applies after that. The actions have not been tested on a real Miniserver yet.
+only applies after that.

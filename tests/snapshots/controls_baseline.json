@@ -2902,7 +2902,7 @@
       "mode_id": null,
       "needs_activation": null,
       "override_active": null,
-      "override_remaining": null,
+      "override_until": null,
       "platform": "loxone",
       "reset_active": null,
       "room": "Parlour",
@@ -2960,7 +2960,7 @@
         "on"
       ],
       "override_active": null,
-      "override_remaining": null,
+      "override_until": null,
       "platform": "loxone",
       "reset_active": null,
       "room": "Parlour",

@@ -2154,7 +2154,7 @@
       "mode_id": 3,
       "needs_activation": null,
       "override_active": false,
-      "override_remaining": 0.0,
+      "override_until": null,
       "platform": "loxone",
       "reset_active": null,
       "room": "Parlour",
@@ -2181,7 +2181,7 @@
         "on"
       ],
       "override_active": false,
-      "override_remaining": 0.0,
+      "override_until": null,
       "platform": "loxone",
       "reset_active": null,
       "room": "Parlour",
