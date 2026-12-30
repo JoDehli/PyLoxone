@@ -300,7 +300,8 @@ def parse_sensor_keyword_rules(text: str | None) -> list[tuple[str, str]]:
 
     One rule per line or comma separated, each ``keyword=device_class``,
     e.g. ``feuchte=humidity, druck=pressure``. Keywords are matched case
-    insensitive against the sensor name and category. Empty entries are
+    insensitive against the sensor name and category; ``room/keyword`` only
+    applies in that room, and ``*`` stands for any text. Empty entries are
     skipped. Raises ``ValueError`` naming the first invalid rule.
     """
     from homeassistant.components.sensor import SensorDeviceClass
@@ -314,7 +315,9 @@ def parse_sensor_keyword_rules(text: str | None) -> list[tuple[str, str]]:
         keyword, sep, device_class = entry.partition("=")
         keyword = keyword.strip().lower()
         device_class = device_class.strip().lower()
-        if not sep or not keyword or device_class not in valid:
+        # "keller/" or "/raumklima": one side of a room rule is missing.
+        incomplete = not keyword or keyword.startswith("/") or keyword.endswith("/")
+        if not sep or incomplete or device_class not in valid:
             raise ValueError(entry)
         rules.append((keyword, device_class))
     return rules

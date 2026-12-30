@@ -42,7 +42,10 @@ Each rule has the form `keyword=device_class`. Every sensor whose name or Loxone
 
 | Rule | Applies to | Result |
 |---|---|---|
-| `raumklima=humidity` | "Keller Raumklima" in % | Humidity |
+| `raumklima=humidity` | "Raumklima" in %, in every room | Humidity |
+| `keller/raumklima=humidity` | "Raumklima" in %, only in the room "Keller" | Humidity |
+| `keller*/raumklima=humidity` | "Raumklima" in %, in "Keller", "Keller Nord" and so on | Humidity |
+| `keller/*=humidity` | Every sensor in % in the room "Keller" | Humidity |
 | `bodenfeuchte=moisture` | "Bodenfeuchte Beet" in % | Moisture, instead of the detected humidity |
 | `druck=pressure` | "Luftdruck Garten" in hPa | Pressure |
 | `gaszähler=gas` | "Gaszähler" in m³ | Gas, as a rising meter reading |
@@ -51,6 +54,8 @@ Each rule has the form `keyword=device_class`. Every sensor whose name or Loxone
 ### How the rules work
 
 - **Keyword:** upper and lower case do not matter, and it only needs to be part of the name or category. Short keywords can match more sensors than you want.
+- **Room:** `room/keyword` limits a rule to one room. Write the full room name as in Loxone, upper and lower case do not matter. A room with a comma in its name can't be used.
+- **Wildcard:** `*` stands for any text, also none: `luft*garten` matches "Luftfeuchte Garten". Before and after a keyword it is not needed. Regular expressions are not supported.
 - **Device class:** one of [Home Assistant's sensor device classes](https://www.home-assistant.io/integrations/sensor/#device-class), written in lowercase. `date`, `enum` and `timestamp` are not allowed.
 - **Unit:** a rule only applies if Home Assistant accepts the sensor's unit for that device class. With `feuchte=humidity`, a sensor "Feuchte Fühler" in °C keeps `temperature`.
 - **Order:** your rules are checked before the automatic detection, from top to bottom. The first one that fits wins.
@@ -60,11 +65,14 @@ Each rule has the form `keyword=device_class`. Every sensor whose name or Loxone
 ### A rule does not work
 
 - **The form reports an invalid rule:** check the spelling of the device class and that the rule has an `=`.
+- **A rule with a room does not apply:** the room name has to be complete, `keller` does not match "Keller Nord", but `keller*` does.
 - **The sensor does not change:** compare its unit with the units Home Assistant lists for the device class, and check whether an earlier rule already applies.
 
 ## A single sensor
 
-To set the device class of one sensor only, use Home Assistant's built-in [entity customization](https://www.home-assistant.io/docs/configuration/customizing-devices/) in `configuration.yaml`:
+Use the full sensor name as the keyword, with the room if the name exists more than once: `keller/raumklima=humidity`.
+
+Alternatively, use Home Assistant's built-in [entity customization](https://www.home-assistant.io/docs/configuration/customizing-devices/) in `configuration.yaml`:
 
 ```yaml
 homeassistant:

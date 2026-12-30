@@ -90,6 +90,46 @@ def test_custom_rule_without_keyword_hit_falls_through():
     assert match_sensor_description("%", name="Ventil", custom=_custom("feuchte=humidity")) is None
 
 
+@pytest.mark.parametrize(
+    ("rule", "room", "name", "category", "matches"),
+    [
+        ("keller/raumklima", "Keller", "Raumklima", "", True),
+        ("Keller / Raumklima", "Keller", "Raumklima", "", True),
+        ("keller/klima", "Keller", "Sensor 1", "Klima", True),
+        ("keller/raumklima", "Bad", "Raumklima", "", False),
+        ("keller/raumklima", "Keller Nord", "Raumklima", "", False),
+        ("keller/raumklima", "", "Raumklima", "", False),
+        ("keller/raumklima", "Keller", "Ventil", "", False),
+        # A slash in the name of the sensor or of the room.
+        ("zu/abluft", "Technik", "Zu/Abluft", "", True),
+        ("flur/diele/raumklima", "Flur/Diele", "Raumklima", "", True),
+        # Wildcards.
+        ("luft*garten", "", "Luftfeuchte Garten", "", True),
+        ("luft*garten", "", "Garten Luftfeuchte", "", False),
+        ("*klima*", "", "Raumklima 2", "", True),
+        ("wetter*außen", "", "Sensor 1", "Wetter (außen)", True),
+        ("keller/*", "Keller", "Sensor 1", "", True),
+        ("keller/*", "Bad", "Sensor 1", "", False),
+        ("keller*/raumklima", "Keller Nord", "Raumklima", "", True),
+        ("keller*/raumklima", "Weinkeller", "Raumklima", "", False),
+        ("*/raumklima", "Bad", "Raumklima", "", True),
+        # Anything else is plain text, not a regular expression.
+        ("klima.", "", "Klima 1", "", False),
+        ("(sued)*klima", "", "Fenster (Sued) Klima", "", True),
+    ],
+)
+def test_rooms_and_wildcards(rule, room, name, category, matches):
+    desc = match_sensor_description("%", name=name, category=category, room=room, custom=_custom(f"{rule}=moisture"))
+    # A built-in keyword may match instead, so look for the class of the rule.
+    assert (desc is not None and desc.device_class == SensorDeviceClass.MOISTURE) is matches
+
+
+@pytest.mark.parametrize("rule", ["keller/=humidity", "/raumklima=humidity", "/=humidity"])
+def test_incomplete_room_rule_is_invalid(rule):
+    with pytest.raises(ValueError):
+        parse_sensor_keyword_rules(rule)
+
+
 def test_custom_total_class_gets_total_increasing():
     """energy does not allow measurement, so the rule picks total_increasing."""
     desc = match_sensor_description("kWh", name="PV Ertrag", custom=_custom("ertrag=energy"))
@@ -133,9 +173,11 @@ def _loxconfig() -> dict:
     return {
         "controls": {
             "a": analog("a", "Keller Raumklima", "%.1f%%"),
+            "c": {**analog("c", "Klima", "%.0f%%"), "room": "r1"},
+            "d": {**analog("d", "Klima", "%.0f%%"), "room": "r2"},
             "b": analog("b", "Ventilstellung", "%.0f%%"),
         },
-        "rooms": {},
+        "rooms": {"r1": {"name": "Küche", "uuid": "r1"}, "r2": {"name": "Bad", "uuid": "r2"}},
         "cats": {},
     }
 
@@ -176,6 +218,13 @@ def test_setup_applies_option_rules():
     assert sensors["a"].device_class == SensorDeviceClass.HUMIDITY
     assert sensors["a"].state_class == SensorStateClass.MEASUREMENT
     assert sensors["b"].device_class is None
+
+
+def test_setup_applies_a_rule_to_one_room():
+    """Two sensors with the same name, only the one in the kitchen is meant."""
+    sensors = _setup({CONF_SENSOR_KEYWORDS: "küche/klima=humidity"})
+    assert sensors["c"].device_class == SensorDeviceClass.HUMIDITY
+    assert sensors["d"].device_class is None
 
 
 def test_setup_ignores_invalid_option():

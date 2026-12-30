@@ -126,7 +126,7 @@
               "sensor_device_class_keywords": "Vlastní klíčová slova"
             },
             "data_description": {
-              "sensor_device_class_keywords": "Jedno pravidlo na řádek nebo oddělené čárkou: klíčové_slovo=třída_zařízení, např. `vlhkost=humidity` nebo `tlak=pressure`. Senzor, jehož název nebo kategorie obsahuje klíčové slovo, dostane tuto třídu zařízení, pokud odpovídá jeho jednotka."
+              "sensor_device_class_keywords": "Jedno pravidlo na řádek nebo oddělené čárkou: klíčové_slovo=třída_zařízení, např. `vlhkost=humidity` nebo `tlak=pressure`. Senzor, jehož název nebo kategorie obsahuje klíčové slovo, dostane tuto třídu zařízení, pokud odpovídá jeho jednotka. Pouze pro jednu místnost: místnost/klíčové_slovo, např. `sklep/klima=humidity`. `*` zastupuje libovolný text."
             }
           }
         }

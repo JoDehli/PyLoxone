@@ -162,7 +162,7 @@
               "sensor_device_class_keywords": "Eigene Schlüsselwörter"
             },
             "data_description": {
-              "sensor_device_class_keywords": "Eine Regel pro Zeile oder durch Komma getrennt: Schlüsselwort=Geräteklasse, z. B. `feuchte=humidity` oder `druck=pressure`. Ein Sensor, dessen Name oder Kategorie das Schlüsselwort enthält, bekommt diese Geräteklasse, wenn seine Einheit passt."
+              "sensor_device_class_keywords": "Eine Regel pro Zeile oder durch Komma getrennt: Schlüsselwort=Geräteklasse, z. B. `feuchte=humidity` oder `druck=pressure`. Ein Sensor, dessen Name oder Kategorie das Schlüsselwort enthält, bekommt diese Geräteklasse, wenn seine Einheit passt. Nur für einen Raum: Raum/Schlüsselwort, z. B. `keller/raumklima=humidity`. `*` steht für beliebigen Text."
             }
           }
         }

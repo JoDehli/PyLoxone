@@ -162,7 +162,7 @@
               "sensor_device_class_keywords": "Own keywords"
             },
             "data_description": {
-              "sensor_device_class_keywords": "One rule per line or comma separated: keyword=device_class, e.g. `feuchte=humidity` or `druck=pressure`. A sensor whose name or category contains the keyword gets that device class if its unit fits."
+              "sensor_device_class_keywords": "One rule per line or comma separated: keyword=device_class, e.g. `feuchte=humidity` or `druck=pressure`. A sensor whose name or category contains the keyword gets that device class if its unit fits. For one room only: room/keyword, e.g. `keller/raumklima=humidity`. `*` stands for any text."
             }
           }
         }

@@ -239,10 +239,38 @@ def build_custom_descriptions(
     return tuple(descriptions)
 
 
+def _wildcard(text: str) -> str:
+    """Regular expression for ``text``, where only ``*`` is special."""
+    return ".*".join(re.escape(part) for part in re.split(r"\*+", text))
+
+
+def _keyword_in(keyword: str, text: str) -> bool:
+    """Whether ``keyword`` is anywhere in ``text``."""
+    if "*" not in keyword:
+        return keyword in text
+    return re.search(_wildcard(keyword), text) is not None
+
+
+def _room_rule_matches(rule: str, room: str, name: str, category: str) -> bool:
+    """Whether ``room/keyword`` applies; the room must be the whole room name.
+
+    Every slash is tried, as a room or a sensor can have one in its name.
+    """
+    parts = rule.split("/")
+    for i in range(1, len(parts)):
+        keyword = "/".join(parts[i:]).strip()
+        if re.fullmatch(_wildcard("/".join(parts[:i]).strip()), room) and (
+            _keyword_in(keyword, name) or _keyword_in(keyword, category)
+        ):
+            return True
+    return False
+
+
 def match_sensor_description(
     unit: str,
     name: str = "",
     category: str = "",
+    room: str = "",
     custom: tuple[LoxoneEntityDescription, ...] = (),
 ) -> LoxoneEntityDescription | None:
     """
@@ -255,14 +283,17 @@ def match_sensor_description(
     """
     name_lower = name.lower()
     cat_lower = category.lower()
+    room_lower = room.strip().lower()
     for desc in (*custom, *SENSOR_TYPES):
         if unit not in desc.loxone_format_strings:
             continue
         if not desc.category_keywords and not desc.name_keywords:
             return desc
-        cat_match = any(kw in cat_lower for kw in desc.category_keywords)
-        name_match = any(kw in name_lower for kw in desc.name_keywords)
+        cat_match = any(_keyword_in(kw, cat_lower) for kw in desc.category_keywords)
+        name_match = any(_keyword_in(kw, name_lower) for kw in desc.name_keywords)
         if cat_match or name_match:
+            return desc
+        if any(_room_rule_matches(kw, room_lower, name_lower, cat_lower) for kw in desc.name_keywords):
             return desc
     return None
 
@@ -639,6 +670,7 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
             unit=self._attr_native_unit_of_measurement,
             name=self.name,
             category=self._category,
+            room=self.room or "",
             custom=custom,
         )
         if desc:
