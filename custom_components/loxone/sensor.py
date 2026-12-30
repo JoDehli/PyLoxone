@@ -8,8 +8,7 @@ https://github.com/JoDehli/PyLoxone
 import json
 import logging
 import re
-from datetime import timedelta
-from functools import cached_property
+from functools import cached_property, partial
 from typing import Any
 
 import homeassistant.helpers.config_validation as cv
@@ -25,7 +24,7 @@ from homeassistant.const import (CONF_DEVICE_CLASS, CONF_NAME,
                                  UnitOfEnergy, UnitOfPower, UnitOfRatio,
                                  UnitOfSpeed, UnitOfTemperature, UnitOfVolume,
                                  UnitOfVolumeFlowRate, EntityCategory)
-from homeassistant.core import HomeAssistant, callback
+from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.helpers import entity_platform, issue_registry as ir, entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import DeviceInfo
@@ -34,10 +33,16 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 from homeassistant.util import dt as dt_util
 
 from homeassistant.const import Platform
-from .const import CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, SERVICE_DAYTIMER_START_OVERRIDE, SERVICE_DAYTIMER_STOP_OVERRIDE, SUPPORT_DAYTIMER_OVERRIDE, THROTTLE_KEEP_ALIVE_TIME
+from .const import CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, SUPPORT_DAYTIMER_OVERRIDE, THROTTLE_KEEP_ALIVE_TIME
+from .climate_controller import (ACTIONS as CLIMATE_CONTROLLER_ACTIONS,
+                                 ClimateControllerMixin, async_handle_action)
 from .controls import SetupContext, build_control_entities
+from .controls.base import ControlEntity
+from .controls.daytimer import ACTIONS as DAYTIMER_ACTIONS
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
-                      get_or_create_device, temperature_unit_from_format)
+                      get_or_create_device, parse_loxone_state_code,
+                      temperature_unit_from_format)
+from .issues import MESSAGE_CENTER_ISSUE_KEY, message_center_issue_ids
 from .miniserver import get_miniserver_from_hass
 from custom_components.loxone import LoxoneEntity, miniserver
 
@@ -58,6 +63,8 @@ PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend(
 )
 
 # IRoomControllerV2 overrideReason (structure file spec: overrideEntries.reason).
+# 21-28 are not in the spec yet; they follow the OverrideReason enum of the
+# Loxone web interface.
 OVERRIDE_REASONS = {
     0: "None",
     1: "Presence",
@@ -80,6 +87,14 @@ OVERRIDE_REASONS = {
     18: "Locked",
     19: "Device offline",
     20: "Different mode than central",
+    21: "Air device inactive",
+    22: "Mode differs from AC central",
+    23: "Mode differs from AC unit",
+    24: "Heating blocked by outdoor temperature limit",
+    25: "Cooling blocked by outdoor temperature limit",
+    26: "Heating mode disabled",
+    27: "Cooling mode disabled",
+    28: "AC silent mode",
 }
 
 class LoxoneEntityDescription(SensorEntityDescription, frozen_or_thawed=True):
@@ -279,24 +294,14 @@ async def async_setup_entry(
     )
     async_add_entities(entities, update_before_add=True)
 
-    # Only Daytimer sensors advertise SUPPORT_DAYTIMER_OVERRIDE, so the
-    # services reject other sensors instead of failing on a missing method.
     platform = entity_platform.async_get_current_platform()
-    platform.async_register_entity_service(
-        SERVICE_DAYTIMER_START_OVERRIDE,
-        {
-            vol.Required("value"): vol.Coerce(float),
-            vol.Required("duration"): vol.All(cv.time_period, vol.Range(min=timedelta(seconds=1))),
-        },
-        "async_start_override",
-        [SUPPORT_DAYTIMER_OVERRIDE],
-    )
-    platform.async_register_entity_service(
-        SERVICE_DAYTIMER_STOP_OVERRIDE,
-        {},
-        "async_stop_override",
-        [SUPPORT_DAYTIMER_OVERRIDE],
-    )
+    for name, (schema, method) in CLIMATE_CONTROLLER_ACTIONS.items():
+        platform.async_register_entity_service(
+            name, schema, partial(async_handle_action, method=method)
+        )
+    # Only Daytimer sensors have the feature, so other sensors are left out.
+    for name, (schema, method) in DAYTIMER_ACTIONS.items():
+        platform.async_register_entity_service(name, schema, method, [SUPPORT_DAYTIMER_OVERRIDE])
 
 
 class LoxoneCustomSensor(LoxoneEntity, SensorEntity):
@@ -560,6 +565,9 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
         )
         if desc:
             self.entity_description = desc
+            if desc.device_class == SensorDeviceClass.ILLUMINANCE:
+                # Loxone also writes "Lx" or "lux"; Home Assistant only takes "lx".
+                self._attr_native_unit_of_measurement = LIGHT_LUX
         else:
             self._attr_state_class = SensorStateClass.MEASUREMENT
 
@@ -700,7 +708,34 @@ class LoxoneRoomControllerOverrideSensor(SensorEntity):
                 self._attr_options.append(self._attr_native_value)
             self.async_schedule_update_ha_state()
 
-class LoxoneClimateController(LoxoneEntity, SensorEntity):
+# Structure File V17.0, p. 51, ClimateControllerUS currentStatus.
+# The documented bit numbers are one-based; unknown bits stay in the raw code.
+_HVAC_STATUS_FLAGS = (
+    "heating_stage_1",
+    "heating_stage_2",
+    "emergency_heating",
+    "cooling_stage_1",
+    "cooling_stage_2",
+    "switching_to_cooling",
+    "switching_to_heating",
+    "reversing_valve_delay",
+    "fan_overrun_delay",
+    "minimum_off_time_delay",
+    "heating_outdoor_temperature_limit",
+    "cooling_outdoor_temperature_limit",
+    "insufficient_cooling_demand",
+    "insufficient_heating_demand",
+)
+
+
+def _hvac_status_flags(status: int) -> list[str]:
+    """Decode known set bits; the raw code remains independently available."""
+    return [
+        flag for bit, flag in enumerate(_HVAC_STATUS_FLAGS) if status & (1 << bit)
+    ]
+
+
+class LoxoneClimateController(ClimateControllerMixin, LoxoneEntity, SensorEntity):
     """Climate controller sensor that fires demand events for IRoomControllerV2.
 
     Reads the control list from the ClimateController's state and fires
@@ -733,7 +768,11 @@ class LoxoneClimateController(LoxoneEntity, SensorEntity):
         for key in set(self._stateAttribUuids.values()) & e.data.keys():
             raw = e.data[key]
             # Parse JSON control lists from the Miniserver
-            if isinstance(raw, str) and raw.startswith("["):
+            if (
+                key == self._stateAttribUuids.get("controls")
+                and isinstance(raw, str)
+                and raw.startswith("[")
+            ):
                 try:
                     parsed = json.loads(raw)
                     self._stateAttribValues[key] = parsed
@@ -777,13 +816,60 @@ class LoxoneClimateController(LoxoneEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self):
-        """Return detailed demand attributes."""
-        return {
+        """Return linked-room counts and native HVAC diagnostics."""
+        attrs = {
             **self._attr_extra_state_attributes,
+            **self._controller_attributes(),
             "heat_demand": self._heat_demand,
             "cool_demand": self._cool_demand,
             "device_type": self.type,
         }
+        for state_name, attribute_name in (
+            ("stage", "stage"),
+            ("currentStatus", "current_status"),
+        ):
+            state_uuid = self._stateAttribUuids.get(state_name)
+            value = parse_loxone_state_code(self._stateAttribValues.get(state_uuid))
+            if value is not None:
+                attrs[attribute_name] = value
+        status = attrs.get("current_status")
+        if status is not None and status >= 0:
+            attrs["current_status_flags"] = _hvac_status_flags(status)
+        return attrs
+
+class LoxoneHVACPercentageSensor(ControlEntity, SensorEntity):
+    """An optional diagnostic sensor for a native HVAC percentage."""
+
+    _attr_native_unit_of_measurement = PERCENTAGE
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_entity_registry_enabled_default = False
+
+    def __init__(
+        self,
+        control: dict,
+        state_uuid: str,
+        *,
+        key: str,
+        label: str,
+        state_class: SensorStateClass | None,
+    ) -> None:
+        """Follow one native state while sharing the parent HVAC device."""
+        super().__init__(control, key=key, suffix=label)
+        self._state_uuid = state_uuid
+        self._attr_state_class = state_class
+
+    async def event_handler(self, event: Event) -> None:
+        """Store a valid percentage when the Miniserver pushes its state."""
+        value = event.data.get(self._state_uuid)
+        if (
+            isinstance(value, (int, float))
+            and not isinstance(value, bool)
+            and 0 <= value <= 100  # noqa: PLR2004
+            and value != self.native_value
+        ):
+            self._attr_native_value = value
+            self.async_write_ha_state()
+
 
 class LoxoneNotificationsSensor(LoxoneEntity, SensorEntity):
     _attr_should_poll = False
@@ -893,7 +979,13 @@ class LoxoneMessageCenterSensor(LoxoneEntity, SensorEntity):
         self._attr_native_value = max_severity
         self.schedule_update_ha_state()
 
-        cleared = set(id for domain, id in ir.async_get(self.hass).issues if domain == "loxone" and id not in issue_ids)
+        # Only issues of this Miniserver's message center: the integration's own
+        # repair issues (see issues.py) and those of other Miniservers are not
+        # in the entry list and must stay. Issues stored by older versions have
+        # no owner; their Miniserver creates them again if they are active.
+        cleared = message_center_issue_ids(
+            self.hass, self.platform.config_entry.entry_id, include_unowned=True
+        ).difference(issue_ids)
         for id in cleared:
             _LOGGER.warning(f"issue registry has id {id} which is no longer an issue and was never deleted removing")
             ir.async_delete_issue(
@@ -941,7 +1033,8 @@ class LoxoneMessageCenterSensor(LoxoneEntity, SensorEntity):
         }
         data = {
             "entry": entry,
-            "devices": []
+            "devices": [],
+            "config_entry_id": self.platform.config_entry.entry_id,
         }
         for affected in affected_uuids:
             device = get_device(affected, {})
@@ -961,7 +1054,7 @@ class LoxoneMessageCenterSensor(LoxoneEntity, SensorEntity):
             is_fixable=False,
             is_persistent=True,
             severity=issue_severity,
-            translation_key="loxone_device_status",
+            translation_key=MESSAGE_CENTER_ISSUE_KEY,
             translation_placeholders=translation_placeholders,
             learn_more_url=help_link,
             data=data,

@@ -29,6 +29,15 @@ def parse_lox_json(text):
     return json.loads(text)
 
 
+def parse_loxone_state_code(value: object) -> int | None:
+    """Return an integer code from a native value-table entry."""
+    if type(value) is int:
+        return value
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    return None
+
+
 def parse_lox_color(text: str) -> tuple[str, list[int | float]]:
     """Parse ``hsv(h,s,v)`` / ``temp(brightness,kelvin)`` color states.
 

@@ -66,21 +66,27 @@ CONF_SCENE_GEN = "generate_scenes"
 CONF_SCENE_GEN_DELAY = "generate_scenes_delay"
 CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN = "generate_lightcontroller_subcontrols"
 CONF_VERIFY_SSL = "verify_ssl"
+# One-time code (TOTP) typed in the reauth flow. Used once for a login and
+# never stored: the token replaces it.
+CONF_OTP = "otp"
 DEFAULT_FORCE_UPDATE = False
 
 SUPPORT_SUN_AUTOMATION = 1024
 SUPPORT_QUICK_SHADE = 2048
 SUPPORT_SLIGHTLY_OPEN = 4096
+SUPPORT_GATE_PARTIALLY_OPEN = 8192
 
 SERVICE_ENABLE_SUN_AUTOMATION = "enable_sun_automation"
 SERVICE_DISABLE_SUN_AUTOMATION = "disable_sun_automation"
 SERVICE_QUICK_SHADE = "quick_shade"
 SERVICE_WINDOW_SLIGHTLY_OPEN = "window_slightly_open"
+SERVICE_GATE_PARTIALLY_OPEN = "gate_partially_open"
 SERVICE_REFRESH_TOKEN = "refresh_token"
 SERVICE_SET_TEMPORARY_TEMPERATURE = "set_temporary_temperature"
 SERVICE_DAYTIMER_START_OVERRIDE = "daytimer_start_override"
 SERVICE_DAYTIMER_STOP_OVERRIDE = "daytimer_stop_override"
-# Sensor feature bit: only daytimers get the two override services.
+SERVICE_DAYTIMER_ACTIVATE = "daytimer_activate"
+# Sensor feature bit: only daytimers get these services.
 SUPPORT_DAYTIMER_OVERRIDE = 1
 
 CONF_HVAC_AUTO_MODE = "hvac_auto_mode"

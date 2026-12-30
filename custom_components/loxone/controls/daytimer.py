@@ -7,47 +7,57 @@ Details: ``analog`` (analog or digital output), ``text.on`` / ``text.off``
 ``needsActivation``. Commands used: ``pulse``,
 ``startOverride/{value}/{seconds}``, ``stopOverride``.
 
-The main entity is a sensor with the current output value. Overrides are
-entity services (registered in ``sensor.py``), ``pulse`` is a button.
+The only entity is a sensor with the current output value. The commands are
+entity services, see ``ACTIONS`` (registered in ``sensor.py``).
 """
 
 from __future__ import annotations
 
-import re
+import math
 from datetime import timedelta
 from typing import Any
 
-from homeassistant.components.button import ButtonEntity
+import voluptuous as vol
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 from homeassistant.const import Platform
+from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import config_validation as cv
 
-from ..const import SUPPORT_DAYTIMER_OVERRIDE
+from ..const import (SERVICE_DAYTIMER_ACTIVATE, SERVICE_DAYTIMER_START_OVERRIDE,
+                     SERVICE_DAYTIMER_STOP_OVERRIDE, SUPPORT_DAYTIMER_OVERRIDE)
 from ..helpers import clean_unit
+from ..irc_schedule import parse_mode_list
 from .base import ControlDef, ControlEntity, SetupContext
 
-# modeList: 0:mode=0;name=\"Feiertag\",1:mode=1;name=\"Urlaub\"
-_MODE_RE = re.compile(r'(\d+):mode=(-?\d+);name=\\?"((?:[^"\\]|\\.)*?)\\?"')
-
-
-def parse_mode_list(text: Any) -> dict[int, str]:
-    """Mode id -> name from the proprietary ``modeList`` format."""
-    if not isinstance(text, str):
-        return {}
-    return {int(mode): name for _index, mode, name in _MODE_RE.findall(text)}
+# name -> (schema, method of LoxoneDaytimerSensor). The range keeps out NaN and infinity.
+ACTIONS: dict[str, tuple[Any, str]] = {
+    SERVICE_DAYTIMER_START_OVERRIDE: (
+        {
+            vol.Required("value"): vol.All(vol.Coerce(float), vol.Range(min=-100000, max=100000)),
+            vol.Required("duration"): vol.All(cv.time_period, vol.Range(min=timedelta(seconds=1))),
+        },
+        "async_start_override",
+    ),
+    SERVICE_DAYTIMER_STOP_OVERRIDE: ({}, "async_stop_override"),
+    SERVICE_DAYTIMER_ACTIVATE: ({}, "async_activate"),
+}
 
 
 def _number(value: Any) -> float | None:
-    """A number, or None for anything that is not one."""
+    """A finite number, or None for anything that is not one."""
     try:
-        return float(value)
+        number = float(value)
     except (TypeError, ValueError):
         return None
+    return number if math.isfinite(number) else None
 
 
 class LoxoneDaytimerSensor(ControlEntity, SensorEntity):
     """The daytimer's output value with mode and override as attributes."""
 
     _attr_supported_features = SUPPORT_DAYTIMER_OVERRIDE
+    # Counts down while an override runs: no need to keep every step.
+    _unrecorded_attributes = frozenset({"override_remaining"})
 
     def __init__(self, control: dict) -> None:
         super().__init__(control, icon="mdi:calendar-clock")
@@ -67,7 +77,7 @@ class LoxoneDaytimerSensor(ControlEntity, SensorEntity):
         for uuid in self._state_names.keys() & e.data.keys():
             name, raw = self._state_names[uuid], e.data[uuid]
             if name == "modeList":
-                self._modes = parse_mode_list(raw)
+                self._modes = {mode["id"]: mode["name"] for mode in parse_mode_list(raw)}
             elif name in ("value", "mode", "override", "resetActive", "needsActivation"):
                 self._values[name] = _number(raw)
             else:
@@ -104,20 +114,18 @@ class LoxoneDaytimerSensor(ControlEntity, SensorEntity):
 
     async def async_start_override(self, value: float, duration: timedelta) -> None:
         """Override the output with ``value`` for ``duration``."""
-        number = f"{value:.10g}" if self.analog else str(int(bool(value)))
+        if not self.analog and value not in (0, 1):
+            raise ServiceValidationError(f"{self.entity_id} is digital, the value must be 0 or 1")
+        number = f"{value:.10g}"
         self.send(f"startOverride/{number}/{int(duration.total_seconds())}")
 
     async def async_stop_override(self) -> None:
         self.send("stopOverride")
 
-
-class LoxoneDaytimerActivateButton(ControlEntity, ButtonEntity):
-    """Activates an entry of a daytimer that needs activation."""
-
-    def __init__(self, control: dict) -> None:
-        super().__init__(control, key="cmd-pulse", suffix="Activate", icon="mdi:play-circle-outline")
-
-    async def async_press(self) -> None:
+    async def async_activate(self) -> None:
+        """Confirm an entry that needs activation, its value applies after that."""
+        if "needsActivation" not in self._state_names.values():
+            raise ServiceValidationError(f"{self.entity_id} has no entries that need activation")
         self.send("pulse")
 
 
@@ -125,12 +133,4 @@ def _sensor(control: dict, ctx: SetupContext) -> list:
     return [LoxoneDaytimerSensor(control)] if (control.get("states") or {}).get("value") else []
 
 
-def _button(control: dict, ctx: SetupContext) -> list:
-    # Only offered when the daytimer has the needsActivation state at all.
-    return [LoxoneDaytimerActivateButton(control)] if (control.get("states") or {}).get("needsActivation") else []
-
-
-CONTROLS = (
-    ControlDef(types=("Daytimer",), platform=Platform.SENSOR, factory=_sensor),
-    ControlDef(types=("Daytimer",), platform=Platform.BUTTON, factory=_button),
-)
+CONTROLS = (ControlDef(types=("Daytimer",), platform=Platform.SENSOR, factory=_sensor),)

@@ -1,4 +1,5 @@
 import logging
+import re
 from collections import OrderedDict
 from functools import cached_property
 
@@ -9,6 +10,7 @@ from homeassistant.const import STATE_UNKNOWN
 
 from .. import LoxoneEntity
 from ..const import SENDDOMAIN
+from ..light_actions import LightControllerActionsMixin
 from ..helpers import (get_or_create_device, hass_to_lox, lox2hass_mapped,
                        lox_to_hass, parse_lox_json)
 
@@ -26,12 +28,102 @@ PLAIN_TURN_ON_COMMAND = "changeTo/99"
 # Dimmer/EIBDimmer circuits report "position" (0-100).
 CIRCUIT_STATE_KINDS = ("active", "position")
 
+def _colour_brightness(value) -> float:
+    """Brightness (0-100) of ``hsv(h,s,v)`` or ``temp(brightness,kelvin)``; 0 if unknown."""
+    match = re.fullmatch(r"hsv\(\d+,\d+,(\d+)\)|temp\((\d+),\d+\)", str(value or ""))
+    if not match:
+        return 0.0
+    return float(match.group(1) or match.group(2))
+
+
 # Subcontrol types that can carry the master brightness.
 DIMMER_TYPES = ("Dimmer", "EIBDimmer")
 
 
-class LoxoneLightControllerV2(LoxoneEntity, LightEntity):
+# Per-subcontrol states the card shows (switch, dimmer and colour circuits and
+# the master). Switch: active; dimmer: position/min/max; colour: color/sequence.
+VALUE_STATE_KINDS = ("active", "position", "min", "max", "color", "sequence")
+# Subcontrols that are not circuits but the master of the controller.
+MASTER_KEYS = ("masterValue", "masterColor")
+
+
+def circuit_state_kinds(uuid: str, control: dict) -> dict[str, str]:
+    """``{state uuid: kind}`` of the states that show whether a circuit is lit."""
+    if "masterValue" in uuid:
+        return {}
+    states = control.get("states") or {}
+    kinds = {states[kind]: kind for kind in CIRCUIT_STATE_KINDS if states.get(kind)}
+    # A colour circuit is lit when its colour has a brightness. The master
+    # colour keeps its colour while everything is off, so it does not count.
+    if control.get("type") == "ColorPickerV2" and "masterColor" not in uuid:
+        if states.get("color"):
+            kinds[states["color"]] = "color"
+    return kinds
+
+
+def master_dimmer(sub_controls: dict) -> dict | None:
+    """The subcontrol carrying the master brightness, if there is one.
+
+    The Miniserver only adds a masterValue subcontrol when the controller has
+    more than one circuit. With a single dimmer circuit that circuit takes the
+    master's place (same states and command format).
+    """
+    master = None
+    circuits = []
+    for uuid, control in sub_controls.items():
+        if "masterValue" in uuid and control.get("type") in DIMMER_TYPES:
+            master = control
+        elif "masterValue" not in uuid and "masterColor" not in uuid:
+            circuits.append(control)
+    if not master and len(circuits) == 1 and circuits[0].get("type") in DIMMER_TYPES:
+        master = circuits[0]
+    return master
+
+
+def any_circuit_on(states: dict, kinds: dict) -> bool:
+    """Whether any of the circuit ``states`` is lit."""
+    for state_uuid, value in states.items():
+        kind = kinds.get(state_uuid, "active")
+        if kind == "position":
+            try:
+                if float(value) > 0:
+                    return True
+            except (TypeError, ValueError):
+                continue
+        elif kind == "color":
+            if _colour_brightness(value) > 0:
+                return True
+        elif value:
+            return True
+    return False
+
+
+def manual_mode_is_on(states: dict, kinds: dict, master_uuid, master_position) -> bool:
+    """is_on for the manual mood: circuits first, then the master value."""
+    if states:
+        return any_circuit_on(states, kinds)
+    if master_uuid:
+        return (master_position or 0) > 0
+    return True
+
+
+class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEntity):
     """Representation of a Light Controller V2."""
+
+    # Large and fast changing: no use for the recorder.
+    _unrecorded_attributes = frozenset(
+        {"moods", "active_moods", "favorite_moods", "additional_moods", "circuits",
+         "master_color", "master_brightness", "daylight_config", "subcontrols"}
+    )
+    # Defaults, so that an entity built without ``__init__`` (tests) still works.
+    _favorite_moods = None
+    _circuit_names_state = None
+    _daylight_config = None
+    _presence = None
+    _circuits = ()
+    _pickers = None
+    _value_state_uuids = None
+    _values = None
 
     _attr_supported_features = LightEntityFeature.EFFECT
     _attr_color_mode = ColorMode.ONOFF
@@ -69,32 +161,53 @@ class LoxoneLightControllerV2(LoxoneEntity, LightEntity):
         self._uuid_dict = {}
 
         self._sub_controls = OrderedDict({})
-        circuits = []
+        self._circuits = []
+        # key ("AI14" or "masterColor") -> colour picker of the controller
+        self._pickers = {}
+        # state uuid -> (key, kind); key is "AI2", "masterValue", ...
+        self._value_state_uuids = {}
+        self._values = {}
         for uuid, control in kwargs.get("subControls", {}).items():
             self._sub_controls[uuid] = {
                 "name": control["name"],
                 "type": control["type"],
             }
-            if "masterValue" in uuid and control.get("type") in DIMMER_TYPES:
-                self._master_value = control
-            elif "masterValue" not in uuid:
-                if "masterColor" not in uuid:
-                    circuits.append(control)
-                for kind in CIRCUIT_STATE_KINDS:
-                    state_uuid = (control.get("states") or {}).get(kind)
-                    if state_uuid:
-                        self._circuit_state_uuids[state_uuid] = kind
+            key = uuid.rsplit("/", 1)[-1]
+            self._values[key] = {}
+            for kind in VALUE_STATE_KINDS:
+                state_uuid = (control.get("states") or {}).get(kind)
+                if state_uuid:
+                    self._value_state_uuids[state_uuid] = (key, kind)
+            details = control.get("details") or {}
+            if control["type"] == "ColorPickerV2":
+                self._pickers[key] = {
+                    "uuid": uuid,
+                    "name": control["name"],
+                    "picker": details.get("pickerType"),
+                    "tw_min": int(details.get("TWMin") or 2700),
+                    "tw_max": int(details.get("TWMax") or 6500),
+                }
+            if key not in MASTER_KEYS:
+                self._circuits.append(
+                    {
+                        "key": key,
+                        "uuid": uuid,
+                        "name": control["name"],
+                        "type": control["type"],
+                        **(
+                            {
+                                "picker": details.get("pickerType"),
+                                "tw_min": self._pickers[key]["tw_min"],
+                                "tw_max": self._pickers[key]["tw_max"],
+                            }
+                            if key in self._pickers
+                            else {"picker": None}
+                        ),
+                    }
+                )
+            self._circuit_state_uuids.update(circuit_state_kinds(uuid, control))
 
-        # The Miniserver only adds a masterValue subcontrol when the
-        # controller has more than one circuit. With a single dimmer
-        # circuit that circuit is the master brightness, so it takes the
-        # master's place (same states and command format).
-        if (
-            not self._master_value
-            and len(circuits) == 1
-            and circuits[0].get("type") in DIMMER_TYPES
-        ):
-            self._master_value = circuits[0]
+        self._master_value = master_dimmer(kwargs.get("subControls", {}))
 
         if self._master_value:
             self._master_value_uuid = self._master_value.get("uuidAction")
@@ -112,13 +225,14 @@ class LoxoneLightControllerV2(LoxoneEntity, LightEntity):
         )
 
     @property
-    def device_class(self):
-        """Return the class of this device, from component DEVICE_CLASSES."""
-        return self.type
-
-    @property
     def mood_list_uuid(self):
         return self.states.get("moodList")
+
+    def iter_moods(self):
+        """Yield each scene's own id and name, even when names repeat."""
+        for mood in self._moodlist:
+            if "id" in mood and "name" in mood:
+                yield mood["id"], mood["name"]
 
     def get_moodname_by_id(self, _id):
         for mood in self._moodlist:
@@ -151,35 +265,30 @@ class LoxoneLightControllerV2(LoxoneEntity, LightEntity):
         return None
 
     async def got_effect(self, **kwargs):
-        effects = kwargs["effect"].split(",")
-        if len(effects) == 1:
-            mood_id = self.get_id_by_moodname(kwargs["effect"])
-            if mood_id != kwargs["effect"]:
-                self.hass.bus.async_fire(
-                    SENDDOMAIN,
-                    dict(uuid=self.uuidAction, value="changeTo/{}".format(mood_id)),
-                )
-            else:
-                self.hass.bus.async_fire(
-                    SENDDOMAIN, dict(uuid=self.uuidAction, value="plus")
-                )
+        effect = kwargs[ATTR_EFFECT]
+        mood_id = self.get_id_by_moodname(effect)
+        if mood_id != effect:
+            # A single mood name can itself contain a comma.
+            effect_ids = [mood_id]
+        elif "," not in effect:
+            # Preserve the existing fallback for an unknown single effect.
+            self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="plus"))
+            return
         else:
             effect_ids = []
-            for _ in effects:
-                mood_id = self.get_id_by_moodname(_.strip())
-                if mood_id != _:
-                    effect_ids.append(mood_id)
+            for part in effect.split(","):
+                name = part.strip()
+                mood_id = self.get_id_by_moodname(name)
+                if mood_id == name:
+                    _LOGGER.warning("Unknown mood %r in effect list", name)
+                    return
+                effect_ids.append(mood_id)
 
+        for index, mood_id in enumerate(effect_ids):
+            command = "changeTo" if index == 0 else "addMood"
             self.hass.bus.async_fire(
-                SENDDOMAIN,
-                dict(uuid=self.uuidAction, value="changeTo/{}".format(effect_ids[0])),
+                SENDDOMAIN, dict(uuid=self.uuidAction, value=f"{command}/{mood_id}")
             )
-
-            for _ in effect_ids[1:]:
-                self.hass.bus.async_fire(
-                    SENDDOMAIN,
-                    dict(uuid=self.uuidAction, value="addMood/{}".format(_)),
-                )
 
     async def async_turn_on(self, **kwargs) -> None:
         if ATTR_EFFECT in kwargs:
@@ -254,25 +363,12 @@ class LoxoneLightControllerV2(LoxoneEntity, LightEntity):
         state, <= 0.9.24 reported on, which is the historically correct
         fallback (manual mood means the circuits were touched).
         """
-        if self._circuit_states:
-            return self._any_circuit_on()
-        if self._master_position_uuid:
-            return (self._master_position_loxone or 0) > 0
-        return True
-
-    def _any_circuit_on(self) -> bool:
-        """Return True if any tracked circuit state is lit."""
-        for state_uuid, value in self._circuit_states.items():
-            kind = self._circuit_state_uuids.get(state_uuid, "active")
-            if kind == "position":
-                try:
-                    if float(value) > 0:
-                        return True
-                except (TypeError, ValueError):
-                    continue
-            elif value:
-                return True
-        return False
+        return manual_mode_is_on(
+            self._circuit_states,
+            self._circuit_state_uuids,
+            self._master_position_uuid,
+            self._master_position_loxone,
+        )
 
     async def event_handler(self, event):
         request_update = False
@@ -343,6 +439,37 @@ class LoxoneLightControllerV2(LoxoneEntity, LightEntity):
                 self._additional_moodlist = additional
                 request_update = True
 
+        # More states for the card: the lists behind "next mood", the circuit
+        # names (newer than the structure file after a rename), the daylight
+        # settings and the presence bits.
+        for state, attr in (
+            ("favoriteMoods", "_favorite_moods"),
+            ("circuitNames", "_circuit_names_state"),
+            ("daylightConfig", "_daylight_config"),
+        ):
+            state_uuid = self.states.get(state)
+            if state_uuid and state_uuid in event.data:
+                parsed = self._parse_json_state(state, event.data)
+                if parsed is not None:
+                    setattr(self, attr, parsed)
+                    request_update = True
+        presence_uuid = self.states.get("presence")
+        if presence_uuid and presence_uuid in event.data:
+            self._presence = event.data[presence_uuid]
+            request_update = True
+
+        # Values of every circuit and of the master (switch, dimmer, colour).
+        for state_uuid, (key, kind) in (self._value_state_uuids or {}).items():
+            if state_uuid in event.data:
+                value = event.data[state_uuid]
+                if kind == "sequence":
+                    try:
+                        value = parse_lox_json(value) if value else None
+                    except (TypeError, ValueError):
+                        continue
+                self._values.setdefault(key, {})[kind] = value
+                request_update = True
+
         if self.uuidAction in event.data:
             # The spec lists no simple value state for this block - the
             # light state lives in the JSON mood states. Unexpected event
@@ -364,6 +491,28 @@ class LoxoneLightControllerV2(LoxoneEntity, LightEntity):
             self.async_schedule_update_ha_state()
 
 
+    def circuit_name(self, circuit: dict) -> str:
+        """Current name of a circuit: the ``circuitNames`` state wins over the
+        name in the structure file. The state's keys are the subcontrol ids,
+        with or without the uuid of the controller."""
+        names = self._circuit_names_state
+        if isinstance(names, dict):
+            for key in (circuit["uuid"], circuit["key"]):
+                if isinstance(names.get(key), str):
+                    return names[key]
+        return circuit["name"]
+
+    def _circuit_values(self, key: str) -> dict:
+        """The values of one subcontrol, ready for the attributes."""
+        values = (self._values or {}).get(key, {})
+        out = {}
+        if "active" in values:
+            out["on"] = str(values["active"]) in ("1", "1.0", "True", "true")
+        for kind in ("position", "min", "max", "color", "sequence"):
+            if kind in values:
+                out[kind] = values[kind]
+        return out
+
     @property
     def extra_state_attributes(self):
         """Return device specific state attributes.
@@ -378,6 +527,48 @@ class LoxoneLightControllerV2(LoxoneEntity, LightEntity):
             ],
             "device_type": self.type,
             "subcontrols": self._sub_controls,
+            # For the Lovelace card.
+            "moods": [
+                {
+                    "id": mood.get("id"),
+                    "name": mood.get("name"),
+                    "static": bool(mood.get("static")),
+                }
+                for mood in self._moodlist
+                if "id" in mood and "name" in mood
+            ],
+            "active_moods": list(self._active_moods),
+            "favorite_moods": self._favorite_moods,
+            "additional_moods": self._additional_moodlist,
+            "circuits": [
+                {
+                    "key": circuit["key"],
+                    "name": self.circuit_name(circuit),
+                    "type": circuit["type"],
+                    "picker": circuit["picker"],
+                    "tw_min": circuit.get("tw_min"),
+                    "tw_max": circuit.get("tw_max"),
+                    **self._circuit_values(circuit["key"]),
+                }
+                for circuit in self._circuits
+            ],
+            "master_color": (
+                {
+                    "picker": self._pickers["masterColor"]["picker"],
+                    "tw_min": self._pickers["masterColor"]["tw_min"],
+                    "tw_max": self._pickers["masterColor"]["tw_max"],
+                    **self._circuit_values("masterColor"),
+                }
+                if "masterColor" in (self._pickers or {})
+                else None
+            ),
+            "master_brightness": (
+                self._circuit_values(self._master_value_uuid.rsplit("/", 1)[-1])
+                if self._master_position_uuid and self._master_value_uuid
+                else None
+            ),
+            "daylight_config": self._daylight_config,
+            "presence": self._presence,
         }
 
     @cached_property

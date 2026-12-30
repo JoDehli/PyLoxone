@@ -33,6 +33,7 @@ The Integration calls `open(session, connect_websocket=False)` (`coordinator.py`
 
 - A short WebSocket session runs the normal login (Phase 3) in bootstrap mode.
 - After login, `data/LoxAPP3.json` is requested over the WebSocket (`STRUCTURE_FILE_TIMEOUT`, 60 s) and parsed into `structure_file`. The file is not fetched over HTTP, and login data is not sent in plain text.
+- **Structure file cache (#591)**: before the download, pyloxone-api asks for `jdev/sps/LoxAPPversion3` and reuses the last structure file if it equals `lastModified`. Reconnects use the copy in memory; for restarts and reloads the integration keeps the file in `.storage/loxone.structure.<entry_id>` (`structure_cache.py`). The file is downloaded and saved again if there is no usable copy or version reply (10 s), after a firmware update, or if the copy belongs to another Miniserver (serial number). It is deleted when the config entry is removed.
 - The session is closed without reporting "connected". The file is marked fresh (`_structure_fresh`), so the next listening session skips the download.
 - A rejected stored token ends the first session with `LoxoneTokenError` after the token is dropped; one more session then logs in with the password.
 
@@ -52,6 +53,8 @@ Branching:
 
 - **Token still valid** (> 100 s remaining lifetime): hash over the token → `authwithtoken/{token_hash}/{user}`.
 - **Token missing/expired**: password hash → `jdev/sys/gettoken/{hash}/...` (or `getjwt` from FW 10.2). The response provides `token`, `validUntil`, `key`.
+- **Two-step verification (TOTP)**: from firmware 17.3.11.18 `getjwt` carries `?method=totp`, and `&otp={hash}` once the user has a code, where `hash` is `HMAC-SHA256(getkey2 key, digits of the code)` (lowercase hex, a fresh key per request). Without a code a 2FA user gets LL code `460` (`{"otp": {"methods": ["totp"], "length": 6}}`) and the Miniserver closes the socket; `code_required` and the other two-step codes `461` to `473` raise `LoxoneTwoStepError`, a `LoxoneUnauthorisedError` that `run()` does not retry. Without `?method=` the Miniserver answers `468`. The token that comes back is valid for about 90 days; `authwithtoken`, `checktoken` and `refreshjwt` need no code.
+- **Integration, two-step**: the user step and every reauth log in once in the flow itself (bootstrap only), store the token and keep no password in the options. A login error stays on the form. An entry that meets `LoxoneTwoStepError` during setup raises `ConfigEntryAuthFailed`, which opens the reauth flow. If that login raises `LoxoneTwoStepError` with `otp_required`, a second step asks for the code and logs in again with `otp=`. The password is held only by the running flow, and the code is never stored. A failed login leaves the entry unchanged.
 - **Integration**: the password is only used for this login. The token store saves the token and removes the password from the config entry in the same update. Without token and password, setup raises `ConfigEntryAuthFailed` (reauth). With a token and no password, the library runs on the token alone (`authwithtoken`, empty password allowed). If the token is rejected, a token request without password is refused locally and the entry is reloaded into reauth.
 
 Completion: `_authenticated_event.set()`, token-change callback, `jdev/sps/enablebinstatusupdate`.

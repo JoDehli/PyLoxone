@@ -10,7 +10,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `LightControllerV2` | `controls/lights.py` → `light.py`, `switch.py` | partial | Moods as effects, master brightness (a single Dimmer/EIBDimmer circuit acts as master when there is no `masterValue`), on/off from moods and master value. `favoriteMoods` / `additionalMoods` unused; mood-maintenance commands missing |
+| `LightControllerV2` | `controls/lights.py` → `light.py`, `switch.py` | partial | Moods as effects, master brightness (a single Dimmer/EIBDimmer circuit acts as master when there is no `masterValue`), on/off from moods and master value. `favoriteMoods` / `additionalMoods` unused; mood-maintenance commands missing. Presence detection is switched with the action `loxone.set_presence_detection` (`presence/on`, `presence/off`) |
 | `Dimmer`, `EIBDimmer` | `controls/dimmers.py` → `light.py` (classes in `lights/dimmer.py`) | implemented | Cosmetic only: no min/max/step attributes |
 | `ColorPickerV2` (also `ColorPicker`) | `light.py` (sub-control) | partial | HSV and color temperature work. Sequences and favorites missing; V1 `ColorPicker` unsupported |
 | `LightController` | – | missing | |
@@ -19,9 +19,9 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `Jalousie` | `controls/covers.py` → `cover.py` | implemented | Commands `up`/`UpOff`, `down`/`DownOff`, `manualPosBlind`, `setAdjustingEndPos`, `endPosAdjustment` not used |
-| `Window` | `controls/covers.py` → `cover.py` | implemented | Commands `open/on`, `open/off`, `close/on`, `close/off` not used. `slightlyOpen/` is exposed as the service `loxone.window_slightly_open`; `lockedReason` and the window type are read as attributes |
-| `Gate` | `controls/covers.py` → `cover.py` | implemented | Commands `forceOpen`, `forceClose`, `PartiallyOpen`, `getState`, `stop` not used |
+| `Jalousie` | `controls/covers.py` → `cover.py` | implemented | `up/pulse`, `down/pulse`, `up`/`UpOff` and `down`/`DownOff` are used by the action `loxone.step_cover`. Commands `manualPosBlind`, `setAdjustingEndPos`, `endPosAdjustment` not used |
+| `Window` | `controls/covers.py` → `cover.py` | implemented | `open/on`, `open/off`, `close/on` and `close/off` are used by the action `loxone.step_cover`. `slightlyOpen/` is exposed as the service `loxone.window_slightly_open`; `lockedReason` and the window type are read as attributes |
+| `Gate` | `controls/covers.py` → `cover.py` | implemented | `preventOpen` / `preventClose` are the attributes `prevent_open` / `prevent_close`. `partiallyOpen` (spelled as in the Loxone web interface, `PartiallyOpen` in the structure file) is used by the action `loxone.gate_partially_open`; the command was checked on a Miniserver from a closed gate. Commands `forceOpen`, `forceClose`, `getState` not used |
 | `WindowMonitor` | `controls/window_monitor.py` → `binary_sensor.py`, `sensor.py` | implemented | |
 
 ## Switches and inputs
@@ -52,10 +52,10 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `IRoomControllerV2` | `controls/hvac.py` → `climate.py`, `switch.py`, `sensor.py` | partial | A single target in an automatic mode sends `setComfortModeTemp` (the offset) by default, or, with the option *Room controller: set temperature as* = manual override, `override/3/{until}/{temp}`; the service `loxone.set_temporary_temperature` sends the same command with a chosen duration. `until` is seconds since 2009-01-01 UTC and is required: without it no override starts. `setecoplus*` commands are undocumented but accepted by the Miniserver. The temperature settings are read-only attributes of the climate entity: `comfort_temperature`, `comfort_temperature_cool`, `absent_min_offset`, `absent_max_offset`, `frost_protect_temperature`, `heat_protect_temperature` |
+| `IRoomControllerV2` | `controls/hvac.py` → `climate.py`, `switch.py`, `sensor.py` | partial | A single target in an automatic mode sends `setComfortModeTemp` (the offset) by default, or, with the option *Room controller: set temperature as* = manual override, `override/3/{until}/{temp}`; the service `loxone.set_temporary_temperature` sends the same command with a chosen duration. `until` is seconds since 2009-01-01 UTC and is required: without it no override starts. `setecoplus*` commands are undocumented but accepted by the Miniserver. The temperature settings are read-only attributes of the climate entity: `comfort_temperature`, `comfort_temperature_cool`, `absent_min_offset`, `absent_max_offset`, `frost_protect_temperature`, `heat_protect_temperature`. The schedule (subcontrol `IRCV2Daytimer`) is the attribute `schedule`, changed with `loxone.set_schedule` (`set/`), see `irc_schedule.py`; the operating modes and their order with `loxone.set_schedule_modes` (`modeslist/`) |
 | `IRoomController` | `controls/hvac.py` → `climate.py` | partial | Timer commands, `stop` / `error` / `manualMode` missing; undocumented valve/prepare states to verify |
 | `AcControl` | `controls/hvac.py` → `climate.py` | partial | Direct state access, `minTemp` / `maxTemp` ignored, stray `setMode` on power-off; no real instance tested |
-| `ClimateController`, `ClimateControllerUS` | `controls/hvac.py` → `sensor.py` | partial | Only the request/demand relay. The mode numbering differs between the two types |
+| `ClimateController`, `ClimateControllerUS` | `controls/hvac.py` → `sensor.py`, `climate_controller.py` | partial | Linked-room demand relay. [Stage, status, demand percentages and switch-on threshold](../sensors.md#heating-diagnostics) are exposed on both types when reported. Attributes and actions (`setMode`, `setMinimumTempCooling`, `setMaximumTempHeating`) are in `climate_controller.py`. On firmware 17.3 both blocks report `ClimateControllerUS`; `details.ctype` is 510 for the HVAC Controller and 487 for the Heating and Cooling Controller. Both use the modes 0 off, 1 auto, 2 heating, 3 cooling (recorded in the web interface). The structure file specification and the web interface disagree on which bit of `connectedParameters` (6 or 7) belongs to which outdoor temperature limit; the specification is used, not checked on a Miniserver. The older states of `ClimateController` (`autoMode`, `heatingTempBoundary`, ...) are not read. Missing: `setServiceMode`, `ventilation`, `useEmergency` and the timer commands |
 | `Ventilation` | `controls/fans.py` → `fan.py` | partial | Speed and presets on the fan platform, plus presence (binary sensor) and humidity, air-quality and outdoor-temperature (sensors) as sub-entities, which older versions created on the fan platform. `setMode/2..6` is undocumented and the preset ids are hardcoded |
 
 ## Energy
@@ -74,11 +74,14 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Intercom` | `controls/intercoms.py` → `switch.py` | partial | V1 sub-controls as switches only. The doorbell (`bell` state) and `answer` are not visible; `securedDetails` unused |
 | `IntercomV2` (Gen 2) | `controls/intercom_v2.py` → `intercom/` → `binary_sensor.py`, `switch.py`, `button`, `sensor` | partial | No camera or two-way audio. Intercoms of a trust member and custom devices are skipped. Secured Intercoms and outputs get no entities. The output buttons send `pulse`, which is not documented for Intercom subcontrols, and are untested on hardware |
 
-## Timers
+## Timers, central objects and other blocks
+
+Central objects and other blocks registered in the `controls/` package.
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `Daytimer` | `controls/daytimer.py` → `sensor`, `button` | partial | Override services `loxone.daytimer_start_override` / `loxone.daytimer_stop_override` are registered in `sensor.py`. `entriesAndDefaultValue` (the schedule) and the commands `default` and `set` are not used. Commands not verified on hardware |
+| `CentralLightController` | `controls/central.py` → `light` | partial | One light entity. On and off send `selectedcontrols/{ids}/on` and `.../reset` for all members; no entity without member ids. No states of its own: on if any member light controller is on (`activeMoods`; in the manual mode the circuits decide, as for the light controller itself). Attribute `members`. `setMoods` not implemented |
+| `Daytimer` | `controls/daytimer.py` → `sensor` | partial | The actions `loxone.daytimer_start_override`, `loxone.daytimer_stop_override` and `loxone.daytimer_activate` (`pulse`) are registered in `sensor.py`. `entriesAndDefaultValue` (the schedule) and the commands `default`, `set` and `modeslist` are not used. Commands not verified on hardware |
 
 ## Not implemented
 

@@ -1,4 +1,4 @@
-"""Daytimer (Schedule block): output sensor, override services, activate button.
+"""Daytimer (Schedule block): output sensor, override and activate services.
 
 Uses the two Daytimers of the harness structure (one analog, one digital).
 """
@@ -10,9 +10,10 @@ import asyncio
 import pytest
 import voluptuous as vol
 from homeassistant.const import STATE_UNKNOWN
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 
-from custom_components.loxone.controls.daytimer import parse_mode_list
+from custom_components.loxone.controls.daytimer import LoxoneDaytimerSensor
 
 ANALOG = "Heating Schedule"
 DIGITAL = "Light Schedule"
@@ -42,10 +43,8 @@ async def _call(hass, domain, service, data):
         await asyncio.sleep(0)
 
 
-def test_parse_mode_list():
-    assert parse_mode_list(MODE_LIST) == {0: "Feiertag", 1: "Urlaub", 3: "Montag"}
-    assert parse_mode_list('0:mode=0;name="Holiday"') == {0: "Holiday"}
-    assert parse_mode_list(None) == {}
+def test_override_countdown_is_not_recorded():
+    assert "override_remaining" in LoxoneDaytimerSensor._unrecorded_attributes  # noqa: SLF001
 
 
 async def test_analog_daytimer(hass, setup, controls):
@@ -108,8 +107,32 @@ async def test_override_service_skips_other_sensors(hass, setup, controls):
     assert sorted(c["uuid"] for c in setup.sent) == sorted(c["uuidAction"] for c in controls.values())
 
 
-async def test_activate_button_only_with_needs_activation(hass, setup, controls):
-    analog = controls[ANALOG]["uuidAction"]
-    await _call(hass, "button", "press", {"entity_id": _entity_id(hass, "button", f"{analog}-cmd-pulse")})
+@pytest.mark.parametrize("value", ["nan", "inf", "-inf", 1e12])
+async def test_override_rejects_unusable_values(hass, setup, controls, value):
+    sensor = _entity_id(hass, "sensor", controls[ANALOG]["uuidAction"])
+    with pytest.raises(vol.Invalid):
+        await _call(hass, "loxone", "daytimer_start_override", {"entity_id": sensor, "value": value, "duration": 60})
+    assert setup.sent == []
+
+
+@pytest.mark.parametrize("value", [0.4, 2, -1])
+async def test_digital_override_accepts_only_0_and_1(hass, setup, controls, value):
+    sensor = _entity_id(hass, "sensor", controls[DIGITAL]["uuidAction"])
+    with pytest.raises(ServiceValidationError):
+        await _call(hass, "loxone", "daytimer_start_override", {"entity_id": sensor, "value": value, "duration": 60})
+    assert setup.sent == []
+
+
+async def test_activate_only_with_needs_activation(hass, setup, controls):
+    analog, digital = controls[ANALOG]["uuidAction"], controls[DIGITAL]["uuidAction"]
+    await _call(hass, "loxone", "daytimer_activate", {"entity_id": _entity_id(hass, "sensor", analog)})
     assert setup.sent == [{"uuid": analog, "value": "pulse", "code": None}]
-    assert _entity_id(hass, "button", f"{controls[DIGITAL]['uuidAction']}-cmd-pulse") is None
+    with pytest.raises(ServiceValidationError):
+        await _call(hass, "loxone", "daytimer_activate", {"entity_id": _entity_id(hass, "sensor", digital)})
+    assert len(setup.sent) == 1
+
+
+async def test_daytimer_has_only_one_entity(hass, setup, controls):
+    for control in controls.values():
+        entities = [e for e in er.async_get(hass).entities.values() if e.unique_id.startswith(control["uuidAction"])]
+        assert [e.domain for e in entities] == ["sensor"]

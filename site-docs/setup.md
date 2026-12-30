@@ -26,7 +26,7 @@ Example:
 
 Change 123456789ABC to your miniserver Serial Number.
 
-For Loxone Remote Connect use `connect.loxonecloud.com/123456789ABC` as the Miniserver Ip. If Loxone refuses to give out the address, the integration stops connecting and shows Loxone's message as a repair issue. Connect over the local network or a VPN instead, then reload the integration.
+For Loxone Remote Connect use `connect.loxonecloud.com/123456789ABC` as the Miniserver Ip. If Loxone refuses to give out the address, the form shows the reason. An integration that is already set up stops connecting and shows Loxone's message as a repair issue. Connect over the local network or a VPN instead, then reload the integration.
 
 ### HTTPS hints
 The integration shows a repair issue when:
@@ -73,6 +73,51 @@ data:
 
 The room controller must be in an automatic operating mode; in a manual mode or when it is off there is no schedule to return to, and the call fails. The duration must be between one minute and 24 hours.
 
+### Heating and cooling schedule
+
+The climate entity of an `IRoomControllerV2` has the schedule as the attribute `schedule`. It is not stored in the history. The attribute is missing if the Miniserver sends no schedule.
+
+```yaml
+schedule:
+  active_mode: 3        # operating mode that applies now
+  modes:                # operating modes, highest priority first
+    - {id: 0, name: Holiday}
+    - {id: 3, name: Monday}
+  other_modes:          # those of the Miniserver this room does not use yet
+    - {id: -5, name: Party}
+  default: {temperature_mode: eco}   # outside the entries
+  entries:              # from and to are minutes since midnight
+    - {mode: 3, from: 360, to: 1320, temperature_mode: comfort}
+    - {mode: 0, from: 480, to: 1380, temperature_mode: fixed, temperature: 22.5, heating: true, cooling: false}
+```
+
+`temperature_mode` is `eco`, `comfort`, `building_protection` or `fixed`. An entry with `need_activate: true` only applies once presence is detected.
+
+The action `loxone.set_schedule` changes it. It replaces all entries of the operating modes you give and leaves the others as they are. An empty list of entries clears an operating mode. An operating mode the room does not use yet (`other_modes` in the attribute) is added to the room, before those it has. If storing the entries then fails, the mode stays in the room without entries; run the action again, or remove the mode with `loxone.set_schedule_modes`.
+
+```yaml
+action: loxone.set_schedule
+target:
+  entity_id: climate.kitchen
+data:
+  days:
+    - mode: 3
+      entries:
+        - {from: 360, to: 1320, temperature_mode: comfort}
+```
+
+Entries of one operating mode must not overlap. An entry with the temperature mode that applies outside the entries anyway, usually eco, is left out, as the Miniserver does not store it. The action ends when the Miniserver reports the new schedule, and fails if the Miniserver refuses it or does not answer within 10 seconds. The Loxone user may need the right to change operating times.
+
+`loxone.set_schedule_modes` sets which operating modes beside the weekdays the room has a schedule for, and their priority: the first one that is active in Loxone applies. A mode you leave out is removed with its entries. The weekdays always come last and are not given.
+
+```yaml
+action: loxone.set_schedule_modes
+target:
+  entity_id: climate.kitchen
+data:
+  modes: [-8, 0]
+```
+
 ## Mood scenes
 
 With the integration option **"Generate scenes"** turned on, the integration creates a scene for every mood of every `LightControllerV2`, named `<controller>-<mood>` (for example `Kitchen-Evening`). Activating the scene switches the controller to that mood. The scenes are created after a short delay, set by **"Delay for the scene generation if enabled"**, so that the light entities exist first.
@@ -113,6 +158,7 @@ The Loxone communication lives in the [pyloxone-api](https://github.com/JoDehli/
 After a successful login the integration saves the Loxone token in its config entry (`.storage/core.config_entries` in your Home Assistant config folder). The token is bound to the host, port and user of the entry. It is used for later starts so that no password login is needed. A token for a different host, port or user is ignored.
 
 - The password is only needed for the first login. Once the token is stored, the password is removed from the config entry. On update from an older version, the password is removed only if the stored token is one the integration can use (it has the binding written by this version). Tokens from older versions are ignored, so the password is kept until the first login succeeds.
+- A user with two-step verification (TOTP) needs a one-time code for the first login: see [Two-step verification](#two-step-verification-totp).
 - Without a token, the integration asks for the password again (reauth). This happens after the token was rejected, or after a host, port or user change.
 - The token lifetime is set by the Miniserver; the integration does not store an expiry of its own. After a long downtime the token may have expired, and then the reauth prompt appears.
 - The password is kept in the config entry only until the first successful login. The `password` line in `configuration.yaml` (YAML import) is not affected by this and is still plain text.
@@ -121,3 +167,17 @@ After a successful login the integration saves the Loxone token in its config en
 - Treat the `.storage` folder as sensitive: the stored token logs in as your Loxone user.
 - Downgrading is not supported: once an entry has been migrated to version 5 by this version, older releases (0.10.2 and before) refuse it with `migration_error`. Take a Home Assistant backup before you update if you may need to go back.
 - Removing the integration tries to invalidate the token on the Miniserver. This only works while the connection is still open; otherwise the token expires on its own.
+
+## Two-step verification (TOTP)
+
+Loxone Config 17.3 can protect a Miniserver user with a one-time code from an authenticator app. The integration supports this for **TOTP** only (firmware 17.3.11.18 or later). E-mail codes and passkeys are not supported.
+
+1. Add the integration as usual, with that user's name and password.
+2. In the next step, enter the current 6-digit code from the authenticator app in **Two-step code**. Enter the code just before you submit it: it is only valid for about 30 seconds.
+3. The integration logs in with the code and saves the token. The password and the code are not kept.
+
+If Home Assistant needs a new code later, it shows **Re-authenticate Loxone**: enter the user and password, then the code.
+
+After that first login the integration reconnects and renews the token without a code. The token lasts about 90 days and is renewed while Home Assistant runs. You only enter a code again if the token is lost or the Miniserver revokes it (for example if you delete the token in Loxone Config).
+
+If the form says the code is wrong, check that the clocks of the Miniserver and the phone are right. After several wrong codes the Miniserver blocks the user for a while.
