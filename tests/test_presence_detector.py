@@ -1,6 +1,7 @@
 """The PresenceDetector: attributes from its states, and the presence actions.
 
-States and commands are those of the Structure File 17.0.
+States and commands are those of the Structure File 17.0; activeUntil and
+lockedUntil were seen on a Miniserver.
 """
 
 from __future__ import annotations
@@ -24,6 +25,8 @@ STATES = {
     "locked": "u-locked",
     "infoText": "u-info",
     "time": "u-time",
+    "activeUntil": "u-active-until",
+    "lockedUntil": "u-locked-until",
 }
 
 
@@ -56,9 +59,26 @@ def test_attributes():
     assert sensor.writes == 1
 
 
+def test_end_times():
+    sensor = _sensor()
+    _event(sensor, active=0.0, activeUntil=0, locked=1, lockedUntil=7200)
+    attributes = sensor.extra_state_attributes
+    assert attributes["active_until"] is None
+    assert attributes["locked_until"] == "2009-01-01T02:00:00+00:00"
+
+
+def test_no_reason_without_a_lock():
+    """An unlocked block reports the text "Off / Lock"."""
+    sensor = _sensor()
+    _event(sensor, active=0.0, locked=0, infoText="Off / Lock")
+    assert sensor.extra_state_attributes["locked_reason"] is None
+    _event(sensor, locked=1)
+    assert sensor.extra_state_attributes["locked_reason"] == "Off / Lock"
+
+
 def test_a_value_on_its_own_updates_the_state():
     sensor = _sensor()
-    _event(sensor, active=1.0, activeSince=3600, infoText="Alarm")
+    _event(sensor, active=1.0, activeSince=3600, locked=1, infoText="Alarm")
     _event(sensor, activeSince=0, infoText="")
     assert sensor.is_on is True
     assert sensor.extra_state_attributes["active_since"] is None
@@ -69,7 +89,7 @@ def test_a_value_on_its_own_updates_the_state():
 def test_only_the_states_the_control_has():
     attributes = _sensor({"active": "u-active", "time": "u-time"}).extra_state_attributes
     assert attributes["overrun_time"] is None
-    assert not {"active_since", "locked", "locked_reason"} & set(attributes)
+    assert not {"active_since", "active_until", "locked", "locked_until", "locked_reason"} & set(attributes)
 
 
 async def _call(hass, action, uuid, duration):

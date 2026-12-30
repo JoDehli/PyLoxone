@@ -217,26 +217,34 @@ class LoxonePresenceSensor(LoxoneDigitalSensor):
     """A ``PresenceDetector``: the presence, its other states and its commands.
 
     The Structure File (17.0) names no unit for the durations of ``time/``,
-    ``presence/`` and ``deactivate/``. They are taken to be seconds, as in
-    Loxone Config.
+    ``presence/`` and ``deactivate/``. ``time`` is in seconds on a Miniserver,
+    and the other two are taken to be, too. ``activeUntil`` and ``lockedUntil``
+    are not in the Structure File; they are read like ``activeSince``.
     """
+
+    _TIMES = {
+        "activeSince": "active_since",
+        "activeUntil": "active_until",
+        "lockedUntil": "locked_until",
+    }
 
     def __init__(self, control: dict):
         super().__init__(control)
-        self._active_since: str | None = None
+        self._times: dict[str, str | None] = {}
         self._locked: bool | None = None
         self._locked_reason: str | None = None
         self._overrun_time: float | None = None
 
     async def event_handler(self, e):
         changed = False
-        if (uuid := self.states.get("activeSince")) and uuid in e.data:
-            # Seconds since 2009; 0 when there is no presence to count from.
-            since = e.data[uuid]
-            self._active_since = (
-                get_datetime_from_loxone(since * 1000).isoformat() if since else None
-            )
-            changed = True
+        for state in self._TIMES:
+            if (uuid := self.states.get(state)) and uuid in e.data:
+                # Seconds since 2009; 0 when there is no such time.
+                value = e.data[uuid]
+                self._times[state] = (
+                    get_datetime_from_loxone(value * 1000).isoformat() if value else None
+                )
+                changed = True
         if (uuid := self.states.get("locked")) and uuid in e.data:
             self._locked = bool(e.data[uuid])
             changed = True
@@ -254,13 +262,19 @@ class LoxonePresenceSensor(LoxoneDigitalSensor):
 
     def _extra_attributes(self) -> dict[str, Any]:
         """Only what the control has: older Miniservers miss some states."""
-        attributes = {
-            "activeSince": ("active_since", self._active_since),
-            "locked": ("locked", self._locked),
-            "infoText": ("locked_reason", self._locked_reason),
-            "time": ("overrun_time", self._overrun_time),
+        attributes: dict[str, Any] = {
+            name: self._times.get(state)
+            for state, name in self._TIMES.items()
+            if state in self.states
         }
-        return dict(value for state, value in attributes.items() if state in self.states)
+        if "locked" in self.states:
+            attributes["locked"] = self._locked
+        if "infoText" in self.states:
+            # The Miniserver sends a text without a lock, too ("Off / Lock").
+            attributes["locked_reason"] = self._locked_reason if self._locked else None
+        if "time" in self.states:
+            attributes["overrun_time"] = self._overrun_time
+        return attributes
 
     def activate_presence(self, duration: timedelta) -> None:
         """Presence on for ``duration``."""
