@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
+# SPDX-License-Identifier: Apache-2.0
+
 """Central objects (structure file spec V17, "Central Objects", since 9.0).
 
 CentralLightController has no states. ``details.controls`` lists its members
