@@ -947,11 +947,7 @@
       "platform": "loxone",
       "preset_mode": null,
       "preset_modes": [
-        "Low",
-        "Medium",
-        "High",
-        "Auto",
-        "Away"
+        "Auto"
       ],
       "room": "Kitchen",
       "supported_features": 57,
