@@ -277,7 +277,11 @@ class LoxonePresenceSensor(LoxoneDigitalSensor):
         return attributes
 
     def activate_presence(self, duration: timedelta) -> None:
-        """Presence on for ``duration``."""
+        """Presence on for ``duration``, also when it is deactivated."""
+        # While deactivated, a Miniserver only lifts the deactivation on
+        # ``presence/`` and leaves the presence off.
+        if self._times.get("lockedUntil"):
+            self.send("deactivate/0")
         self.send(f"presence/{int(duration.total_seconds())}")
 
     def deactivate_presence(self, duration: timedelta) -> None:

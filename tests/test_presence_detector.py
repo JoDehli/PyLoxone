@@ -112,6 +112,19 @@ async def test_actions_send_seconds(hass, mock_connection, mock_entry, setup_lox
     assert mock_connection.sent == [{"uuid": PRESENCE, "value": command, "code": None}]
 
 
+def test_activating_lifts_a_deactivation_first():
+    sensor = _sensor()
+    sent: list[str] = []
+    sensor.send = sent.append
+    _event(sensor, active=0.0, lockedUntil=7200)
+    sensor.activate_presence(timedelta(seconds=30))
+    assert sent == ["deactivate/0", "presence/30"]
+    sent.clear()
+    _event(sensor, lockedUntil=0)
+    sensor.activate_presence(timedelta(seconds=30))
+    assert sent == ["presence/30"]
+
+
 async def test_actions_need_a_duration(hass, mock_connection, mock_entry, setup_loxone_entry):
     await setup_loxone_entry(mock_entry)
     with pytest.raises(vol.Invalid):

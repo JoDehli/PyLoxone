@@ -59,7 +59,7 @@ Use `start` and `stop` for a button that moves the cover only while it is held d
 
 ## Presence on or off for a time
 
-`loxone.activate_presence` turns the presence of a `PresenceDetector` on for a `duration`, and `loxone.deactivate_presence` turns it off, whatever the sensors detect. `loxone.set_presence_overrun_time` sets how long presence stays on after the last detection. It fails when that time is set by the logic in Loxone Config.
+`loxone.activate_presence` turns the presence of a `PresenceDetector` on for a `duration`, also while it is deactivated, and `loxone.deactivate_presence` turns it off, whatever the sensors detect. `loxone.set_presence_overrun_time` sets how long presence stays on after the last detection. It fails when that time is set by the logic in Loxone Config.
 
 ```yaml
 action: loxone.deactivate_presence
