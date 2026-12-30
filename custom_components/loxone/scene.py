@@ -97,7 +97,8 @@ async def async_setup_entry(
             _LOGGER.debug("No scenes generated")
 
     # Wait for platforms to be ready and then generate scenes
-    hass.loop.call_later(delay_scene, lambda: hass.async_create_task(gen_scenes()))
+    timer = hass.loop.call_later(delay_scene, lambda: hass.async_create_task(gen_scenes()))
+    config_entry.async_on_unload(timer.cancel)
 
     return True
 
