@@ -13,7 +13,9 @@ from typing import Any
 
 import homeassistant.helpers.config_validation as cv
 import voluptuous as vol
-from homeassistant.components.sensor import (CONF_STATE_CLASS, PLATFORM_SCHEMA,
+from homeassistant.components.sensor import (CONF_STATE_CLASS,
+                                             DEVICE_CLASS_STATE_CLASSES,
+                                             DEVICE_CLASS_UNITS, PLATFORM_SCHEMA,
                                              SensorDeviceClass, SensorEntity,
                                              SensorEntityDescription,
                                              SensorStateClass)
@@ -33,7 +35,9 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 from homeassistant.util import dt as dt_util
 
 from homeassistant.const import Platform
-from .const import CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID, DOMAIN, EVENT, SENDDOMAIN, SUPPORT_DAYTIMER_OVERRIDE, THROTTLE_KEEP_ALIVE_TIME
+from .const import (CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID,
+                    CONF_SENSOR_KEYWORDS, DOMAIN, EVENT, SENDDOMAIN,
+                    SUPPORT_DAYTIMER_OVERRIDE, THROTTLE_KEEP_ALIVE_TIME)
 from .climate_controller import (ACTIONS as CLIMATE_CONTROLLER_ACTIONS,
                                  ClimateControllerMixin, async_handle_action)
 from .controls import SetupContext, build_control_entities
@@ -41,7 +45,7 @@ from .controls.base import ControlEntity
 from .controls.daytimer import ACTIONS as DAYTIMER_ACTIONS
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
                       get_or_create_device, parse_loxone_state_code,
-                      temperature_unit_from_format)
+                      parse_sensor_keyword_rules, temperature_unit_from_format)
 from .issues import MESSAGE_CENTER_ISSUE_KEY, message_center_issue_ids
 from .miniserver import get_miniserver_from_hass
 from custom_components.loxone import LoxoneEntity, miniserver
@@ -193,28 +197,104 @@ UNAMBIGUOUS_UNITS: frozenset[str] = frozenset(
 )
 """Units that map to exactly one device class without needing keyword disambiguation."""
 
+def _state_class_for(device_class: SensorDeviceClass) -> SensorStateClass | None:
+    """Pick the state class HA allows for ``device_class``, measurement first."""
+    allowed = DEVICE_CLASS_STATE_CLASSES.get(device_class)
+    if allowed is None:
+        return SensorStateClass.MEASUREMENT
+    for state_class in (
+        SensorStateClass.MEASUREMENT,
+        SensorStateClass.TOTAL_INCREASING,
+        SensorStateClass.MEASUREMENT_ANGLE,
+    ):
+        if state_class in allowed:
+            return state_class
+    return None
+
+
+def build_custom_descriptions(
+    rules: list[tuple[str, str]],
+) -> tuple[LoxoneEntityDescription, ...]:
+    """Turn user keyword rules into sensor descriptions.
+
+    A rule only matches sensors whose unit HA accepts for its device class
+    (``humidity`` only for ``%``, ``pressure`` for hPa, bar, …), so a keyword
+    hit on a sensor with an unfitting unit falls through to the built-in rules.
+    """
+    descriptions = []
+    for keyword, device_class_str in rules:
+        device_class = SensorDeviceClass(device_class_str)
+        units = DEVICE_CLASS_UNITS.get(device_class)
+        if not units:
+            continue
+        descriptions.append(
+            LoxoneEntityDescription(
+                key=f"custom_{device_class.value}",
+                loxone_format_strings=tuple(units),
+                category_keywords=(keyword,),
+                name_keywords=(keyword,),
+                device_class=device_class,
+                state_class=_state_class_for(device_class),
+            )
+        )
+    return tuple(descriptions)
+
+
+def _wildcard(text: str) -> str:
+    """Regular expression for ``text``, where only ``*`` is special."""
+    return ".*".join(re.escape(part) for part in re.split(r"\*+", text))
+
+
+def _keyword_in(keyword: str, text: str) -> bool:
+    """Whether ``keyword`` is anywhere in ``text``."""
+    if "*" not in keyword:
+        return keyword in text
+    return re.search(_wildcard(keyword), text) is not None
+
+
+def _room_rule_matches(rule: str, room: str, name: str, category: str) -> bool:
+    """Whether ``room/keyword`` applies; the room must be the whole room name.
+
+    Every slash is tried, as a room or a sensor can have one in its name.
+    """
+    parts = rule.split("/")
+    for i in range(1, len(parts)):
+        keyword = "/".join(parts[i:]).strip()
+        if re.fullmatch(_wildcard("/".join(parts[:i]).strip()), room) and (
+            _keyword_in(keyword, name) or _keyword_in(keyword, category)
+        ):
+            return True
+    return False
+
+
 def match_sensor_description(
     unit: str,
     name: str = "",
     category: str = "",
+    room: str = "",
+    custom: tuple[LoxoneEntityDescription, ...] = (),
 ) -> LoxoneEntityDescription | None:
     """
     Find the first matching sensor description for a Loxone sensor.
 
-    Unambiguous units (°C, kWh, ppm, …) match immediately.
+    User rules (``custom``) are checked first, so they win over the built-in
+    ones. Unambiguous units (°C, kWh, ppm, …) match immediately.
     Ambiguous units (%) require a keyword hit in name or category.
     Returns None if no description matches.
     """
     name_lower = name.lower()
     cat_lower = category.lower()
-    for desc in SENSOR_TYPES:
+    room_lower = room.strip().lower()
+    for desc in (*custom, *SENSOR_TYPES):
         if unit not in desc.loxone_format_strings:
             continue
         if not desc.category_keywords and not desc.name_keywords:
             return desc
-        cat_match = any(kw in cat_lower for kw in desc.category_keywords)
-        name_match = any(kw in name_lower for kw in desc.name_keywords)
+        cat_match = any(_keyword_in(kw, cat_lower) for kw in desc.category_keywords)
+        name_match = any(_keyword_in(kw, name_lower) for kw in desc.name_keywords)
         if cat_match or name_match:
+            return desc
+        if any(_room_rule_matches(kw, room_lower, name_lower, cat_lower) for kw in desc.name_keywords):
             return desc
     return None
 
@@ -292,6 +372,19 @@ async def async_setup_entry(
             SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
         )
     )
+
+    # #402: user keyword rules from the options ("feuchte=humidity").
+    try:
+        rules = parse_sensor_keyword_rules(config_entry.options.get(CONF_SENSOR_KEYWORDS))
+    except ValueError as err:
+        _LOGGER.warning("Ignoring invalid sensor keyword rule: %s", err)
+        rules = []
+    custom = build_custom_descriptions(rules)
+    if custom:
+        for entity in entities:
+            if isinstance(entity, LoxoneSensor):
+                entity.classify(custom)
+
     async_add_entities(entities, update_before_add=True)
 
     platform = entity_platform.async_get_current_platform()
@@ -553,23 +646,14 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
             self._attr_suggested_display_precision = precision
 
         # Device class is detected automatically from unit/category/name.
-        # To override for a specific entity, use HA's customize in configuration.yaml:
+        # Users can add keyword rules in the options (see ``classify``), or
+        # override a single entity with HA's customize in configuration.yaml:
         #   homeassistant:
         #     customize:
         #       sensor.my_sensor:
         #         device_class: battery
-        desc = match_sensor_description(
-            unit=self._attr_native_unit_of_measurement,
-            name=self.name,
-            category=kwargs.get("cat", ""),
-        )
-        if desc:
-            self.entity_description = desc
-            if desc.device_class == SensorDeviceClass.ILLUMINANCE:
-                # Loxone also writes "Lx" or "lux"; Home Assistant only takes "lx".
-                self._attr_native_unit_of_measurement = LIGHT_LUX
-        else:
-            self._attr_state_class = SensorStateClass.MEASUREMENT
+        self._category = kwargs.get("cat", "")
+        self.classify()
 
         _uuid = self.unique_id
         if self._parent_id:
@@ -579,6 +663,28 @@ class LoxoneSensor(LoxoneEntity, SensorEntity):
         self._attr_device_info = get_or_create_device(
             _uuid, self.name, self.type, self.room
         )
+
+    def classify(self, custom: tuple[LoxoneEntityDescription, ...] = ()) -> None:
+        """Set device and state class from unit, name and category.
+
+        ``custom`` holds the user keyword rules from the options; they are
+        checked before the built-in rules. Must run before the entity is added.
+        """
+        desc = match_sensor_description(
+            unit=self._attr_native_unit_of_measurement,
+            name=self.name,
+            category=self._category,
+            room=self.room or "",
+            custom=custom,
+        )
+        if desc:
+            self.entity_description = desc
+            if desc.device_class == SensorDeviceClass.ILLUMINANCE:
+                # Loxone also writes "Lx" or "lux"; Home Assistant only takes "lx".
+                self._attr_native_unit_of_measurement = LIGHT_LUX
+            self._attr_state_class = desc.state_class
+        else:
+            self._attr_state_class = SensorStateClass.MEASUREMENT
 
     def _parse_digits_after_decimal(self, format_string):
         """Parse digits after the decimal point from the format string."""
