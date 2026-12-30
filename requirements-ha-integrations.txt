@@ -5,11 +5,11 @@
 # not loaded, so their packages are not listed here.
 #
 # Pins are copied from the `requirements` lists in
-# homeassistant/components/<domain>/manifest.json for homeassistant==2026.12.2
+# homeassistant/components/<domain>/manifest.json for homeassistant==2026.12.3
 # (see requirements-ha.txt). Update them together with that pin.
 
 # frontend
-home-assistant-frontend==20261125.5
+home-assistant-frontend==20261125.7
 # ffmpeg
 ha-ffmpeg==3.2.2
 # camera / stream

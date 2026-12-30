@@ -402,6 +402,7 @@
       "room": "Bedroom",
       "supported_features": 256,
       "target_temp_step": 0.5,
+      "temperature_unit": "\u00b0C",
       "uuid": "63746c3a-0126-9647-ffff-f6f6d20436f6000038"
     },
     "entity_id": "climate.bedroom_bedroom_controller",
@@ -456,6 +457,7 @@
       "swing_modes": null,
       "target_temp_step": 0.5,
       "temperature": null,
+      "temperature_unit": "\u00b0C",
       "uuid": "63746c3a-0145-9204-ffff-16c6c7761793000069"
     },
     "entity_id": "climate.hall_ac_hallway",
@@ -520,6 +522,7 @@
       "supported_features": 385,
       "target_temp_step": 0.5,
       "temperature": 1,
+      "temperature_unit": "\u00b0C",
       "uuid": "63746c3a-013e-9666-ffff-36520436f6e7000062"
     },
     "entity_id": "climate.office_office_climate",
@@ -777,6 +780,9 @@
       "auto_state": "off",
       "automatic_text": "",
       "category": "Doors",
+      "closed_tilt_positions": [
+        0
+      ],
       "current_position": -4900.0,
       "current_position_loxone_style": 5000.0,
       "current_shade_mode": " ",
@@ -786,6 +792,7 @@
       "friendly_name": "Terrace Jalousie",
       "is_closed": false,
       "is_sun_automation_enabled": "off",
+      "open_tilt_position": 100,
       "platform": "loxone",
       "room": "Parlour",
       "supported_features": 3263,
@@ -1098,15 +1105,71 @@
   },
   {
     "attributes": {
+      "active_moods": [],
+      "additional_moods": [],
       "category": "Comfort",
+      "circuits": [
+        {
+          "key": "7375623a-018c-9766-ffff-e67204c69676000140",
+          "max": 1,
+          "min": 1,
+          "name": "LCV2 Dimmer",
+          "picker": null,
+          "position": 50,
+          "tw_max": null,
+          "tw_min": null,
+          "type": "Dimmer"
+        },
+        {
+          "key": "7375623a-018f-9766-ffff-e67204c69676000143",
+          "name": "LCV2 Switch",
+          "on": true,
+          "picker": null,
+          "tw_max": null,
+          "tw_min": null,
+          "type": "Switch"
+        },
+        {
+          "color": "hsv(120,50,80)",
+          "key": "7375623a-0191-9766-ffff-e67204c69676000145",
+          "name": "Colour RGB",
+          "picker": "Rgb",
+          "tw_max": 6500,
+          "tw_min": 2700,
+          "type": "ColorPickerV2"
+        },
+        {
+          "color": "hsv(120,50,80)",
+          "key": "7375623a-0196-9766-ffff-e67204c69676000150",
+          "name": "Colour CT",
+          "picker": "Lumitech",
+          "tw_max": 6500,
+          "tw_min": 2700,
+          "type": "ColorPickerV2"
+        },
+        {
+          "color": "temp(80,3000)",
+          "key": "7375623a-019a-9766-ffff-e67204c69676000154",
+          "name": "Colour CT Full",
+          "picker": "TunableWhite",
+          "tw_max": 6500,
+          "tw_min": 2700,
+          "type": "ColorPickerV2"
+        }
+      ],
       "color_mode": "onoff",
-      "device_class": "LightControllerV2",
+      "daylight_config": null,
       "device_type": "LightControllerV2",
       "effect": null,
       "effect_list": [],
+      "favorite_moods": null,
       "friendly_name": "Living Light Controller",
       "icon": "mdi:hubspot",
+      "master_brightness": null,
+      "master_color": null,
+      "moods": [],
       "platform": "loxone",
+      "presence": null,
       "room": "Parlour",
       "selected_scene": null,
       "selected_scenes": [],
@@ -1971,7 +2034,15 @@
         "Load shedding",
         "Locked",
         "Device offline",
-        "Different mode than central"
+        "Different mode than central",
+        "Air device inactive",
+        "Mode differs from AC central",
+        "Mode differs from AC unit",
+        "Heating blocked by outdoor temperature limit",
+        "Cooling blocked by outdoor temperature limit",
+        "Heating mode disabled",
+        "Cooling mode disabled",
+        "AC silent mode"
       ]
     },
     "entity_id": "sensor.bedroom_bedroom_controller_override_reason",
@@ -2026,6 +2097,7 @@
   {
     "attributes": {
       "category": "Energy",
+      "connected_inputs": 1,
       "cool_demand": 0,
       "device_type": "ClimateController",
       "friendly_name": "Climate Controller",
@@ -2040,6 +2112,7 @@
   {
     "attributes": {
       "category": "Energy",
+      "connected_inputs": 1,
       "cool_demand": 0,
       "device_type": "ClimateController",
       "friendly_name": "Climate Controller US",

@@ -367,3 +367,21 @@ def test_master_color_is_not_counted_as_a_circuit():
     )
 
     assert controller._master_value_uuid == "lc-uuid/AI1"
+
+
+def test_exact_mood_name_takes_precedence_over_a_list():
+    controller, sent = _controller([
+        {"id": 7, "name": "Evening, warm"}, {"id": 1, "name": "Evening"}, {"id": 2, "name": "warm"},
+    ])
+    asyncio.run(controller.async_turn_on(effect="Evening, warm"))
+    assert sent == ["changeTo/7"]
+
+
+def test_multiple_moods_are_resolved_before_sending():
+    controller, sent = _controller([{"id": 0, "name": "Off"}, {"id": 2, "name": "Reading"}])
+    asyncio.run(controller.async_turn_on(effect="Off, Reading"))
+    assert sent == ["changeTo/0", "addMood/2"]
+    sent.clear()
+    asyncio.run(controller.async_turn_on(effect="Reading, Missing"))
+    asyncio.run(controller.async_turn_on(effect="Missing,Other"))
+    assert sent == []

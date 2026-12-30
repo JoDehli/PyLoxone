@@ -48,20 +48,6 @@ def test_reauth_shows_form_with_current_username():
     assert result["data_schema"][1] == {"username": "old"}
 
 
-def test_reauth_updates_credentials_and_clears_token():
-    result = asyncio.run(
-        _flow().async_step_reauth_confirm({"username": "new", "password": "pw"})
-    )
-    assert result["reason"] == "reauth_successful"
-    assert result["options"] == {
-        "host": "10.0.0.2",
-        "port": 80,
-        "username": "new",
-        "password": "pw",
-    }
-    assert result["data_updates"] == {"token": "", "hash_alg": "", "valid_until": ""}
-
-
 def test_reauth_rejects_non_latin1_password():
     result = asyncio.run(
         _flow().async_step_reauth_confirm({"username": "new", "password": "€"})

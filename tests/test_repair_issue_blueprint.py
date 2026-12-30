@@ -15,7 +15,7 @@ from homeassistant.core import callback
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.setup import async_setup_component
 from homeassistant.util import yaml as yaml_util
-from pytest_homeassistant_custom_component.common import async_mock_service
+from pytest_homeassistant.common import async_mock_service
 
 BLUEPRINT_PATH = "loxone_repair_issue.yaml"
 BLUEPRINT_FILE = (
@@ -136,3 +136,24 @@ async def test_blueprint_ignores_other_domains(hass):
     await hass.async_block_till_done()
 
     assert calls == []
+
+
+async def test_blueprint_skips_issues_without_details(hass, caplog):
+    """Templates get no title or severity of an issue that is not persistent."""
+    calls = async_mock_service(hass, "test", "notify")
+    await _setup_automation(hass)
+
+    ir.async_create_issue(
+        hass,
+        "loxone",
+        "https_available_abc",
+        is_fixable=False,
+        severity=ir.IssueSeverity.WARNING,
+        translation_key="https_available",
+        translation_placeholders={"title": "Miniserver", "hostname": "x"},
+    )
+    await hass.async_block_till_done()
+
+    assert calls == []
+    assert "translation_placeholders" not in caplog.text
+    assert "Error" not in caplog.text

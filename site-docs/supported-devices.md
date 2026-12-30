@@ -14,7 +14,7 @@ If your control is missing or only partly supported, please open a [feature requ
 
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
-| `LightControllerV2` | `light`, `switch` | 🟡 Partial | Moods are exposed as light effects, plus master brightness (also for a controller with a single dimmer circuit, where Loxone adds no master). Sub-controls (dimmers, color pickers, switches) are created but **disabled by default**. Favorite and additional moods are not used. |
+| `LightControllerV2` | `light`, `switch` | 🟡 Partial | Moods are exposed as light effects. An exact mood name takes precedence over a comma-separated list of moods. Supports master brightness (also for a controller with a single dimmer circuit, where Loxone adds no master). Sub-controls (dimmers, color pickers, switches) are created but **disabled by default**. Favorite and additional moods are not used. Presence detection can be switched with the `loxone.set_presence_detection` action; the attribute `presence` holds the current bits (value 2: switched on). |
 | `Dimmer`, `EIBDimmer` | `light` | ✅ Supported | |
 | `ColorPickerV2` | `light` | 🟡 Partial | HSV and color temperature work as a sub-control. Sequences and favorites are missing. The old `ColorPicker` is not supported. |
 | `LightController` (V1) | – | ❌ Not supported | |
@@ -23,9 +23,9 @@ If your control is missing or only partly supported, please open a [feature requ
 
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
-| `Jalousie` | `cover` | ✅ Supported | |
-| `Window` | `cover` | ✅ Supported | Includes the partially open (ventilation) position as the `loxone.window_slightly_open` service. |
-| `Gate` | `cover` | ✅ Supported | |
+| `Jalousie` | `cover` | ✅ Supported | Can also be moved step by step with the `loxone.step_cover` action. |
+| `Window` | `cover` | ✅ Supported | Includes the partially open (ventilation) position as the `loxone.window_slightly_open` service. Can also be moved step by step with the `loxone.step_cover` action. |
+| `Gate` | `cover` | ✅ Supported | The attributes `prevent_open` and `prevent_close` show whether opening or closing is blocked in Loxone. The action `loxone.gate_partially_open` moves the gate to its partially open position (Miniserver 14.2.6.12 or newer). |
 | `WindowMonitor` | `binary_sensor`, `sensor` | ✅ Supported | |
 
 ## Switches and inputs
@@ -38,7 +38,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | `Slider` | `number` | ✅ Supported | |
 | `ValueSelector` | `number` | ✅ Supported | |
 | `TextInput` | `text`, `sensor` | ✅ Supported | |
-| `Radio` | `select` | ✅ Supported | A locked radio block rejects selections. |
+| `Radio` | `select` | ✅ Supported | A locked radio block rejects selections. "All off" is only offered if it has a name in Loxone Config. |
 
 ## Sensors
 
@@ -59,8 +59,8 @@ If your control is missing or only partly supported, please open a [feature requ
 | `IRoomControllerV2` | `climate`, `switch`, `sensor` | 🟡 Partial | A fixed temperature for a chosen time is available as the `loxone.set_temporary_temperature` service. The comfort, economy offset and protection temperatures are read-only attributes. |
 | `IRoomController` | `climate` | 🟡 Partial | Timer commands are missing. |
 | `AcControl` | `climate` | 🟡 Partial | |
-| `ClimateController`, `ClimateControllerUS` | `sensor` | 🟡 Partial | Only the heating/cooling demand is exposed. |
-| `Ventilation` | `fan` | 🟡 Partial | Speed and presets, plus presence, humidity, air-quality and outdoor-temperature sensors. |
+| `ClimateController`, `ClimateControllerUS` | `sensor` | 🟡 Partial | Linked-room demand counts. [Stage, status, demand percentages and switch-on threshold](sensors.md#heating-diagnostics) are exposed on both types when reported, and so are operating mode, outdoor temperature limits and linked room controllers. The actions `loxone.set_climate_controller_mode` and `loxone.set_outdoor_temperature_limits` change them. Service mode, emergency heating and timers are read-only. |
+| `Ventilation` | `fan` | 🟡 Partial | Speed and presets. When the fan is stopped and the profile is known, a plain `fan.turn_on` sets 30% for one hour in that profile. Also provides presence, humidity, air-quality and outdoor-temperature sensors. |
 
 ## Security, audio and intercom
 
@@ -85,6 +85,12 @@ If your control is missing or only partly supported, please open a [feature requ
 |---|---|---|---|
 | `Wallbox2` (Wallbox Gen. 2) | `switch`, `select`, `number`, `binary_sensor` | ✅ Supported | Charging allow switch, charging mode, manual charging limit in kW, and connected / charging / load shedding / phase switching sensors. The kW range was verified on an 11 kW Wallbox Gen. 2 only. |
 | `LoadManager` (Load Manager) | `sensor`, `binary_sensor` | ✅ Supported | Read-only. Current (or average, in the peak modes), available, maximum and maximum technical power in kW, named after the configured mode like in the Loxone app, the number of locked loads (with their names as an attribute), maximum power exceeded, and per load: locked and active (loads with a status input). Undocumented states (available peak power, reduced analog loads) are disabled by default. |
+
+## Timers, central objects and other blocks
+
+| Loxone control | Home Assistant | Status | Notes |
+|---|---|---|---|
+| `CentralLightController` | `light` | 🟡 Partial | One light that switches all member controllers, on if any of them is on. The attribute `members` lists the members and their state. |
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import pytest
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
@@ -135,13 +136,14 @@ def _setup(options: dict) -> dict[str, LoxoneSensor]:
     original = sensor_module.get_miniserver_from_hass
     sensor_module.get_miniserver_from_hass = lambda hass, entry: miniserver
     try:
-        asyncio.run(
-            sensor_module.async_setup_entry(
-                hass=SimpleNamespace(data={}),
-                config_entry=SimpleNamespace(options=options, entry_id="e1"),
-                async_add_entities=lambda es, update_before_add=False: created.extend(es),
+        with patch.object(sensor_module.entity_platform, "async_get_current_platform"):
+            asyncio.run(
+                sensor_module.async_setup_entry(
+                    hass=SimpleNamespace(data={}),
+                    config_entry=SimpleNamespace(options=options, entry_id="e1"),
+                    async_add_entities=lambda es, update_before_add=False: created.extend(es),
+                )
             )
-        )
     finally:
         sensor_module.get_miniserver_from_hass = original
     return {e.unique_id: e for e in created if isinstance(e, LoxoneSensor)}

@@ -254,6 +254,9 @@ class LoxoneVentilation(LoxoneEntity, FanEntity):
         **kwargs: Any,
     ) -> None:
         """Turn the fan on."""
+        if percentage is None and preset_mode is None and self.percentage == 0:
+            # Use the normal speed timer and keep the current profile.
+            percentage = DEFAULT_FAN_SPEED_HOME
         if preset_mode:
             self.set_preset_mode(preset_mode)
         if percentage:

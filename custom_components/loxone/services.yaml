@@ -66,6 +66,22 @@ get_control_history:
         entity:
           integration: loxone
 
+get_control_notes:
+  fields:
+    uuid:
+      name: UUID
+      description: Uuid of the control whose note you want
+      example: 0f1e0b31-0178-7f77-ffff402fb0c34b9e
+      selector:
+        text:
+    device:
+      name: Entity
+      description: Entity whose note you want
+      example: light.living_room
+      selector:
+        entity:
+          integration: loxone
+
 sync_areas:
   description:
     Applies areas to the loxone entites based on the room from loxone. If area not exists entites will not be
@@ -118,6 +134,30 @@ quick_shade:
     entity:
       domain: cover
 
+step_cover:
+  description: Move a Loxone blind or window one short step, like tapping the button in Loxone.
+  target:
+    entity:
+      integration: loxone
+      domain: cover
+  fields:
+    direction:
+      required: true
+      example: open
+      selector:
+        select:
+          options:
+            - open
+            - close
+    action:
+      default: pulse
+      selector:
+        select:
+          options:
+            - pulse
+            - start
+            - stop
+
 window_slightly_open:
   description: Move a Loxone Window to its partially open (ventilation) position.
   target:
@@ -125,6 +165,17 @@ window_slightly_open:
       integration: loxone
       domain: cover
       device_class: window
+
+gate_partially_open:
+  description: Move a Loxone Gate to its partially open position.
+  target:
+    entity:
+      integration: loxone
+      domain: cover
+      device_class:
+        - garage
+        - gate
+        - door
 
 set_temporary_temperature:
   target:
@@ -147,3 +198,467 @@ set_temporary_temperature:
       example: "01:30:00"
       selector:
         duration:
+
+set_temperature_mode:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    mode:
+      required: true
+      example: comfort
+      selector:
+        select:
+          translation_key: irc_temperature_mode
+          options:
+            - comfort
+            - eco
+            - building_protection
+    until:
+      required: true
+      selector:
+        datetime:
+
+set_override_end:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    until:
+      required: true
+      selector:
+        datetime:
+
+set_fixed_setpoint:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    temperature:
+      required: true
+      example: 22
+      selector:
+        number:
+          min: 5
+          max: 40
+          step: 0.5
+          unit_of_measurement: "°"
+          mode: box
+    until:
+      required: false
+      selector:
+        datetime:
+
+return_to_schedule:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+
+step_temperature:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    step:
+      required: true
+      example: 0.5
+      selector:
+        number:
+          min: -5
+          max: 5
+          step: 0.5
+          unit_of_measurement: "°"
+          mode: box
+
+set_temperature_setting:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    setting:
+      required: true
+      example: comfort_heating
+      selector:
+        select:
+          translation_key: irc_temperature_setting
+          options:
+            - comfort_heating
+            - comfort_cooling
+            - eco_heating_offset
+            - eco_cooling_offset
+            - frost_protection
+            - heat_protection
+    value:
+      required: true
+      example: 22
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 0.5
+          mode: box
+
+set_schedule:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    days:
+      required: true
+      example: '[{"mode": 3, "entries": [{"from": 360, "to": 1320, "temperature_mode": "comfort"}]}]'
+      selector:
+        object:
+
+set_schedule_modes:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    modes:
+      required: true
+      example: "[-8, 0]"
+      selector:
+        object:
+
+select_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+
+add_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+
+remove_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+
+create_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    name:
+      required: true
+      selector:
+        text:
+
+save_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+
+rename_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+    name:
+      required: true
+      selector:
+        text:
+
+delete_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+
+move_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+    position:
+      required: true
+      selector:
+        number: {min: 0, max: 100, mode: box}
+
+set_next_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mood_id:
+      required: true
+      selector:
+        number: {min: 0, max: 100000, mode: box}
+    enabled:
+      required: true
+      selector:
+        boolean:
+
+set_presence_detection:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    enabled:
+      required: true
+      selector:
+        boolean:
+
+next_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+
+previous_mood:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+
+rename_circuit:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    name:
+      required: true
+      selector:
+        text:
+
+set_circuit:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    "on":
+      selector:
+        boolean:
+    brightness:
+      selector:
+        number: {min: 0, max: 100, step: 1, unit_of_measurement: "%", mode: slider}
+
+set_master_brightness:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    brightness:
+      required: true
+      selector:
+        number: {min: 0, max: 100, step: 1, unit_of_measurement: "%", mode: slider}
+
+set_color:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    hue:
+      selector:
+        number: {min: 0, max: 360, mode: box}
+    saturation:
+      selector:
+        number: {min: 0, max: 100, mode: box}
+    color_temp_kelvin:
+      selector:
+        number: {min: 1000, max: 20000, mode: box}
+    brightness:
+      selector:
+        number: {min: 0, max: 100, step: 1, unit_of_measurement: "%", mode: slider}
+
+start_daylight:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    brightness:
+      selector:
+        number: {min: 0, max: 100, step: 1, unit_of_measurement: "%", mode: slider}
+
+set_daylight_config:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    mode:
+      required: true
+      selector:
+        select: {options: [sun, custom]}
+    from_minutes:
+      selector:
+        number: {min: 0, max: 1439, mode: box}
+    until_minutes:
+      selector:
+        number: {min: 0, max: 1439, mode: box}
+
+set_color_sequence:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    interval:
+      required: true
+      selector:
+        number: {min: 1, max: 3600, unit_of_measurement: s, mode: box}
+    colors:
+      required: true
+      selector:
+        object:
+
+set_favorite_color:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    slot:
+      required: true
+      selector:
+        number: {min: 0, max: 99, mode: box}
+    color:
+      required: true
+      selector:
+        text:
+
+remove_favorite_color:
+  target:
+    entity:
+      integration: loxone
+      domain: light
+  fields:
+    circuit:
+      required: true
+      selector:
+        text:
+    slot:
+      required: true
+      selector:
+        number: {min: 0, max: 99, mode: box}
+
+set_operating_mode:
+  target:
+    entity:
+      integration: loxone
+      domain: climate
+  fields:
+    mode:
+      required: true
+      example: auto
+      selector:
+        select:
+          translation_key: irc_operating_mode
+          options:
+            - auto
+            - heating
+            - cooling
+            - "off"
+
+set_climate_controller_mode:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    mode:
+      required: true
+      example: auto
+      selector:
+        select:
+          translation_key: irc_operating_mode
+          options:
+            - auto
+            - heating
+            - cooling
+            - "off"
+
+set_outdoor_temperature_limits:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    minimum_cooling:
+      example: 15
+      selector:
+        number: {min: -60, max: 150, step: 0.5, unit_of_measurement: "°", mode: box}
+    maximum_heating:
+      example: 18
+      selector:
+        number: {min: -60, max: 150, step: 0.5, unit_of_measurement: "°", mode: box}
