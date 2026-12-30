@@ -33,9 +33,9 @@ def _presence(control: dict, ctx: SetupContext) -> list:
 
 
 def _smoke(control: dict, ctx: SetupContext) -> list:
-    from ..binary_sensor import LoxoneDigitalSensor
+    from ..binary_sensor import LoxoneSmokeAlarm
 
-    return [LoxoneDigitalSensor({**control, "type": "smoke"})]
+    return [LoxoneSmokeAlarm({**control, "type": "smoke"})]
 
 
 def _text_sensor(control: dict, ctx: SetupContext) -> list:
