@@ -448,3 +448,26 @@ def test_remote_connect_refusal_has_a_translated_reason(code, key):
     for language in ("en", "de"):
         texts = json.loads((translations / f"{language}.json").read_text("utf-8"))
         assert texts["config"]["error"][key]
+
+
+async def test_user_setup_rejects_an_existing_endpoint(hass, enable_custom_integrations):
+    flow_id = await _start_setup(hass)
+    _assert_token_only_entry(await _submit(hass, flow_id, _SETUP_INPUT))
+    FakeConnection.instances.clear()
+
+    flow_id = await _start_setup(hass)
+    result = await _submit(hass, flow_id, _SETUP_INPUT)
+    assert result["type"] == "abort"
+    assert result["reason"] == "already_configured"
+    assert not FakeConnection.instances
+    assert len(hass.config_entries.async_entries("loxone")) == 1
+
+
+async def test_user_setup_allows_another_endpoint(hass, enable_custom_integrations):
+    flow_id = await _start_setup(hass)
+    _assert_token_only_entry(await _submit(hass, flow_id, _SETUP_INPUT))
+
+    flow_id = await _start_setup(hass)
+    result = await _submit(hass, flow_id, {**_SETUP_INPUT, "host": "10.0.0.3"})
+    assert result["type"] == "create_entry"
+    assert len(hass.config_entries.async_entries("loxone")) == 2

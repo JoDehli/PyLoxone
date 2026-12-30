@@ -438,10 +438,22 @@ class LoxoneFlowHandler(SchemaConfigFlowHandler, domain=DOMAIN):
             errors=errors,
         )
 
+    def _endpoint_configured(self, options: Mapping[str, Any]) -> bool:
+        """Check for an existing entry with the same host and port."""
+        return any(
+            entry.options.get(CONF_HOST) == options.get(CONF_HOST)
+            and entry.options.get(CONF_PORT) == options.get(CONF_PORT)
+            for entry in self._async_current_entries()
+        )
+
     async def _async_finish_setup(self, otp: str | None = None) -> ConfigFlowResult:
         """Log in once and create the entry with the token."""
         options = dict(self._login_options)
+        if self._endpoint_configured(options):
+            return self.async_abort(reason="already_configured")
         token = await self._async_login({}, options, otp)
+        if self._endpoint_configured(options):
+            return self.async_abort(reason="already_configured")
         options.pop(CONF_PASSWORD, None)
         # Not the schema flow's ``async_create_entry``: it cannot set ``data``.
         return super(SchemaConfigFlowHandler, self).async_create_entry(
@@ -498,11 +510,8 @@ class LoxoneFlowHandler(SchemaConfigFlowHandler, domain=DOMAIN):
         for the same host and port is only created once. The values are
         stored as options, like the ones entered in the UI.
         """
-        for entry in self._async_current_entries():
-            if entry.options.get(CONF_HOST) == import_data.get(
-                CONF_HOST
-            ) and entry.options.get(CONF_PORT) == import_data.get(CONF_PORT):
-                return self.async_abort(reason="already_configured")
+        if self._endpoint_configured(import_data):
+            return self.async_abort(reason="already_configured")
         try:
             options = await validate_loxone_setup(
                 cast(SchemaCommonFlowHandler, None), dict(import_data)
