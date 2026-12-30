@@ -738,7 +738,7 @@ class LoxoneMeterSensor(LoxoneSensor, SensorEntity):
             model=model,
         )
 
-class LoxoneRoomControllerTemperatureSensor(SensorEntity):
+class LoxoneRoomControllerTemperatureSensor(LoxoneEntity, SensorEntity):
     """Sensor for IRoomControllerV2 comfort temperature states."""
 
     _attr_device_class = SensorDeviceClass.TEMPERATURE
@@ -758,16 +758,11 @@ class LoxoneRoomControllerTemperatureSensor(SensorEntity):
         self._ms_temp_unit = ms_temp_unit
         self._attr_name = name
         self._uuid = uuid
+        self.uuidAction = uuid
         self._attr_unique_id = uuid
         self._attr_device_info = device_info
         self._attr_native_value = None
         self._parent_uuid = parent_uuid
-
-    async def async_added_to_hass(self):
-        """Subscribe to Loxone events."""
-        self.async_on_remove(
-            self.hass.bus.async_listen(EVENT, self.event_handler)
-        )
 
     @property
     def native_unit_of_measurement(self) -> str:
@@ -781,7 +776,7 @@ class LoxoneRoomControllerTemperatureSensor(SensorEntity):
             self._attr_native_value = e.data[self._uuid]
             self.async_schedule_update_ha_state()
 
-class LoxoneRoomControllerOverrideSensor(SensorEntity):
+class LoxoneRoomControllerOverrideSensor(LoxoneEntity, SensorEntity):
     """Sensor for IRoomControllerV2 override reason."""
 
     _attr_device_class = SensorDeviceClass.ENUM
@@ -790,17 +785,12 @@ class LoxoneRoomControllerOverrideSensor(SensorEntity):
     def __init__(self, name: str, uuid: str, device_info: DeviceInfo, parent_uuid: str):
         self._attr_name = name
         self._uuid = uuid
+        self.uuidAction = uuid
         self._attr_unique_id = uuid
         self._attr_device_info = device_info
         self._attr_native_value = "None"
         self._attr_options = list(OVERRIDE_REASONS.values())
         self._parent_uuid = parent_uuid
-
-    async def async_added_to_hass(self):
-        """Subscribe to Loxone events."""
-        self.async_on_remove(
-            self.hass.bus.async_listen(EVENT, self.event_handler)
-        )
 
     async def event_handler(self, e):
         if self._uuid in e.data:
