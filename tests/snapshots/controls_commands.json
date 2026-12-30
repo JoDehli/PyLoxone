@@ -2146,6 +2146,7 @@
       "device_class": "power",
       "device_type": "EFM",
       "friendly_name": "Energy Flow",
+      "grid_power": null,
       "icon": "mdi:transmission-tower",
       "nodes": [
         {
@@ -2195,6 +2196,7 @@
         }
       ],
       "platform": "loxone",
+      "power_unit": "kW",
       "price_export": null,
       "price_import": null,
       "production_power": null,

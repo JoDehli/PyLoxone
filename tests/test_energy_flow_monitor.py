@@ -111,6 +111,7 @@ async def test_values_keep_the_sign_of_the_miniserver():
     )
     assert entity.native_value == -1.9
     attributes = entity.extra_state_attributes
+    assert attributes["grid_power"] == -1.9
     assert attributes["production_power"] == 6.4
     assert attributes["storage_power"] == -1.5
     assert attributes["price_import"] == 0.3
@@ -177,6 +178,7 @@ async def test_unreadable_value_is_unknown(value):
 def test_unit_follows_the_format(details, unit, device_class):
     entity = _build(details=details)
     assert entity.native_unit_of_measurement == unit
+    assert entity.extra_state_attributes["power_unit"] == unit
     assert entity.device_class is device_class
 
 
@@ -189,6 +191,22 @@ def test_rest_and_missing_states():
     assert entity.native_value is None
 
 
+async def test_attributes_keep_the_unit_when_the_user_picks_another(hass):
+    """Only the state is converted, so a card can calculate with the attributes."""
+    config = {"controls": {UUID: _control()}, "rooms": {}, "cats": {}}
+    entity = build_control_entities(Platform.SENSOR, SetupContext(None, None, None, config, None))[0]
+    entity.hass = hass
+    entity.entity_id = "sensor.energy_flow"
+    entity._sensor_option_unit_of_measurement = "W"
+    await entity.event_handler(SimpleNamespace(data={"s-grid": 1.5, "s-production": 2}))
+    state = hass.states.get("sensor.energy_flow")
+    assert float(state.state) == 1500
+    assert state.attributes["unit_of_measurement"] == "W"
+    assert state.attributes["grid_power"] == 1.5
+    assert state.attributes["production_power"] == 2
+    assert state.attributes["power_unit"] == "kW"
+
+
 def test_live_attributes_are_not_recorded():
     entity = _build()
-    assert {"nodes", "production_power", "storage_power"} <= entity._unrecorded_attributes
+    assert {"nodes", "grid_power", "production_power", "storage_power"} <= entity._unrecorded_attributes

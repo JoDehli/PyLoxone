@@ -11,8 +11,10 @@ exported.
 
 Everything else is an attribute, for the energy flow card of PyLoxone UI:
 
-* ``production_power`` (``Ppwr``) and ``storage_power`` (``Spwr``, positive
-  while the storage is discharged), in the unit of the state
+* ``grid_power``, ``production_power`` (``Ppwr``) and ``storage_power``
+  (``Spwr``, positive while the storage is discharged), in ``power_unit``.
+  ``grid_power`` repeats the state, because Home Assistant converts the state
+  when the user picks another unit, but not the attributes.
 * ``price_import`` (``Pri``), ``price_export`` (``Pre``) and ``co2_factor``
   (``CO2``), per kWh
 * ``nodes``: the tree of meters and groups. Only root nodes have a live
@@ -37,6 +39,7 @@ from .helpers import clean_unit
 
 # state key -> attribute
 VALUES = {
+    "Gpwr": "grid_power",
     "Ppwr": "production_power",
     "Spwr": "storage_power",
     "Pri": "price_import",
@@ -68,7 +71,7 @@ class LoxoneEnergyFlowMonitor(ControlEntity, SensorEntity):
         self._states: dict[str, str] = control.get("states") or {}
         # state uuid -> last value, for the states shown here
         self._values: dict[str, float | None] = {}
-        for key in (GRID_STATE, *VALUES):
+        for key in VALUES:
             if uuid := self._states.get(key):
                 self._values[uuid] = None
         self._nodes = self._parse_nodes(self.details.get("nodes"), root=True)
@@ -132,6 +135,7 @@ class LoxoneEnergyFlowMonitor(ControlEntity, SensorEntity):
     def _extra_attributes(self) -> dict[str, Any]:
         return {
             **{name: self._values.get(self._states.get(key)) for key, name in VALUES.items()},
+            "power_unit": self._attr_native_unit_of_measurement,
             "show_rest": bool(self.details.get("rest")),
             "rest_name": self.details.get("restName") or None,
             "nodes": self._node_attributes(self._nodes),
