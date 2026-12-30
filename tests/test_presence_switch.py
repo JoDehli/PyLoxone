@@ -13,6 +13,8 @@ from types import SimpleNamespace
 import pytest
 from homeassistant.const import EntityCategory
 
+from homeassistant.helpers.device_registry import DeviceInfo
+
 from custom_components.loxone import helpers
 from custom_components.loxone.const import DOMAIN, SENDDOMAIN
 from custom_components.loxone.switch import LoxoneLightPresenceSwitch
@@ -49,13 +51,13 @@ def test_identity_and_device(switch):
         "device_type": "Switch",
         "platform": "loxone",
     }
-    assert switch.device_info == {
-        "identifiers": {(DOMAIN, "light-uuid")},
-        "name": "Light",
-        "manufacturer": "Loxone",
-        "model": "LightControllerV2",
-        "suggested_area": "Hall",
-    }
+    assert switch.device_info == DeviceInfo(
+        identifiers={(DOMAIN, "light-uuid")},
+        name="Light",
+        manufacturer="Loxone",
+        model="LightControllerV2",
+        suggested_area="Hall",
+    )
 
 
 def test_commands(switch):
