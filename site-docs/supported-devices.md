@@ -33,7 +33,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
 | `Switch` | `switch` | ✅ Supported | |
-| `TimedSwitch` | `switch` | ✅ Supported | Turning on sends a pulse. |
+| `TimedSwitch` | `switch` | ✅ Supported | Turning on starts the countdown. If it is already on, a stairwell light switch restarts the countdown and a comfort switch stays as it is. |
 | `Pushbutton` | `button` | ✅ Supported | Buttons are stateless, see [Known limitations](known-limitations.md). |
 | `Slider` | `number` | ✅ Supported | |
 | `ValueSelector` | `number` | ✅ Supported | |
@@ -56,11 +56,11 @@ If your control is missing or only partly supported, please open a [feature requ
 
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
-| `IRoomControllerV2` | `climate`, `switch`, `sensor` | 🟡 Partial | A fixed temperature for a chosen time is available as the `loxone.set_temporary_temperature` service. The comfort, economy offset and protection temperatures are read-only attributes. |
+| `IRoomControllerV2` | `climate`, `switch`, `sensor` | 🟡 Partial | A fixed temperature for a chosen time is available as the `loxone.set_temporary_temperature` service. The comfort, economy offset and protection temperatures are read-only attributes, and so are the [effective target, temporary offsets, window state and active overrides](sensors.md#room-controller-diagnostics). |
 | `IRoomController` | `climate` | 🟡 Partial | Timer commands are missing. |
 | `AcControl` | `climate` | 🟡 Partial | |
 | `ClimateController`, `ClimateControllerUS` | `sensor` | 🟡 Partial | Linked-room demand counts. [Stage, status, demand percentages and switch-on threshold](sensors.md#heating-diagnostics) are exposed on both types when reported, and so are operating mode, outdoor temperature limits and linked room controllers. The actions `loxone.set_climate_controller_mode` and `loxone.set_outdoor_temperature_limits` change them. Service mode, emergency heating and timers are read-only. |
-| `Ventilation` | `fan` | 🟡 Partial | Speed and presets. When the fan is stopped and the profile is known, a plain `fan.turn_on` sets 30% for one hour in that profile. Also provides presence, humidity, air-quality and outdoor-temperature sensors. |
+| `Ventilation` | `fan` | 🟡 Partial | Speed and presets. The presets are the modes of the Loxone block; speed and preset apply for one hour. The additional preset `Auto` returns to automatic mode. When the fan is stopped and the mode is known, a plain `fan.turn_on` sets 30% for one hour in that mode. Also provides presence, humidity, air-quality and outdoor-temperature sensors. |
 
 ## Security, audio and intercom
 

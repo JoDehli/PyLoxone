@@ -1359,11 +1359,7 @@
       "platform": "loxone",
       "preset_mode": null,
       "preset_modes": [
-        "Low",
-        "Medium",
-        "High",
-        "Auto",
-        "Away"
+        "Auto"
       ],
       "room": "Kitchen",
       "supported_features": 57,
@@ -1393,11 +1389,7 @@
     "registry": {
       "capabilities": {
         "preset_modes": [
-          "Low",
-          "Medium",
-          "High",
-          "Auto",
-          "Away"
+          "Auto"
         ]
       },
       "entity_category": "None",
@@ -2895,7 +2887,6 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_class": "TextState",
       "device_type": "TextState",
       "friendly_name": "Status Text",
       "platform": "loxone",
@@ -2928,7 +2919,7 @@
       "capabilities": null,
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": "TextState",
+      "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
       "translation_key": null,
@@ -3072,7 +3063,6 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_class": "TextInput",
       "device_type": "TextInput",
       "friendly_name": "Status Input",
       "platform": "loxone",
@@ -3089,7 +3079,7 @@
       "capabilities": null,
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": "TextInput",
+      "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
       "translation_key": null,
@@ -3147,7 +3137,6 @@
   {
     "attributes": {
       "category": "Comfort",
-      "device_class": "InfoOnlyText",
       "device_type": "InfoOnlyText",
       "friendly_name": "Dev Status",
       "platform": "loxone",
@@ -3163,7 +3152,7 @@
       "capabilities": null,
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": "InfoOnlyText",
+      "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
       "translation_key": null,

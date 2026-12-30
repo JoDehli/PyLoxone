@@ -510,10 +510,8 @@ class LoxoneTextSensor(LoxoneEntity, SensorEntity):
             self._state = str(e.data[text_uuid])
             self.async_schedule_update_ha_state()
 
-    @property
-    def device_class(self):
-        """Return the class of this device, from component DEVICE_CLASSES."""
-        return self.type
+    # No device class: Home Assistant has none for text. The Loxone type is
+    # in the ``device_type`` attribute.
 
     @property
     def native_value(self):

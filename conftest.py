@@ -11,3 +11,5 @@ the wrapper, it creates the venv and installs everything:
 
 This allows tests to import from custom_components.loxone normally.
 """
+
+pytest_plugins = ("tests.ha_entity_check",)

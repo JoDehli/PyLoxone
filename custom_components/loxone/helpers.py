@@ -126,6 +126,15 @@ def hass_to_lox(level):
     return (level * 100.0) / 255.0
 
 
+def hass_to_lox_position(level):
+    """Convert a HASS light level (0-255) to a whole dimmer position (0-100).
+
+    Any level above 0 stays at least 1, because position 0 turns the dimmer off.
+    """
+    position = round(hass_to_lox(level))
+    return max(1, position) if level > 0 else position
+
+
 def lox_to_hass(lox_val):
     """Convert the given Loxone (0.0-100.0) light level to HASS (0-255)."""
     return (lox_val / 100.0) * 255.0
@@ -139,8 +148,12 @@ def lox2lox_mapped(x, min_v, max_v):
     return x
 
 
-def lox2hass_mapped(x, min_v, max_v):
-    if x <= min_v:
+def lox2hass_mapped(x, max_v):
+    """Convert a dimmer position to a HASS light level, capped at max_v.
+
+    Only position 0 is off; the dimmer's min is its lowest "on" position.
+    """
+    if x <= 0:
         return 0
     if x >= max_v:
         return lox_to_hass(max_v)
