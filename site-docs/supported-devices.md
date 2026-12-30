@@ -33,7 +33,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Loxone control | Home Assistant | Status | Notes |
 |---|---|---|---|
 | `Switch` | `switch` | ✅ Supported | |
-| `TimedSwitch` | `switch` | ✅ Supported | Turning on sends a pulse. |
+| `TimedSwitch` | `switch` | ✅ Supported | Turning on starts the countdown. If it is already on, a stairwell light switch restarts the countdown and a comfort switch stays as it is. |
 | `Pushbutton` | `button` | ✅ Supported | Buttons are stateless, see [Known limitations](known-limitations.md). |
 | `Slider` | `number` | ✅ Supported | |
 | `ValueSelector` | `number` | ✅ Supported | |

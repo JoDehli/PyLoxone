@@ -9,7 +9,7 @@ from homeassistant.const import STATE_UNKNOWN
 
 from ..const import SENDDOMAIN
 from ..controls.base import ControlEntity
-from ..helpers import (get_or_create_device, hass_to_lox, lox2hass_mapped,
+from ..helpers import (get_or_create_device, hass_to_lox_position, lox2hass_mapped,
                        lox_to_hass)
 
 
@@ -79,7 +79,7 @@ class LoxoneDimmer(ControlEntity, LightEntity):
                 SENDDOMAIN,
                 dict(
                     uuid=self.uuidAction,
-                    value=round(hass_to_lox(kwargs[ATTR_BRIGHTNESS])),
+                    value=hass_to_lox_position(kwargs[ATTR_BRIGHTNESS]),
                 ),
             )
         else:
@@ -112,7 +112,7 @@ class LoxoneDimmer(ControlEntity, LightEntity):
                 and self._max != STATE_UNKNOWN
             ):
                 self._attr_brightness = lox2hass_mapped(
-                    e.data[self._position_uuid], self._min, self._max
+                    e.data[self._position_uuid], self._max
                 )
             else:
                 self._attr_brightness = lox_to_hass(e.data[self._position_uuid])
