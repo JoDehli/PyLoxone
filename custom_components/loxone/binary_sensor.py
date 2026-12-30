@@ -217,9 +217,9 @@ class LoxonePresenceSensor(LoxoneDigitalSensor):
     """A ``PresenceDetector``: the presence, its other states and its commands.
 
     The Structure File (17.0) names no unit for the durations of ``time/``,
-    ``presence/`` and ``deactivate/``. ``time`` is in seconds on a Miniserver,
-    and the other two are taken to be, too. ``activeUntil`` and ``lockedUntil``
-    are not in the Structure File; they are read like ``activeSince``.
+    ``presence/`` and ``deactivate/``; a Miniserver takes them as seconds.
+    ``activeUntil`` and ``lockedUntil`` are not in the Structure File; they
+    are times like ``activeSince``.
     """
 
     _TIMES = {
