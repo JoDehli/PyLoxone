@@ -189,6 +189,61 @@
       "isFavorite": false,
       "isSecured": false
     },
+    "5e1ec705-0001-4a7b-9c3d-1a2b3c4d5f01": {
+      "name": "Energy Flow",
+      "type": "EFM",
+      "uuidAction": "5e1ec705-0001-4a7b-9c3d-1a2b3c4d5f01",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0169-96d6-ffff-f72746361743000105",
+      "details": {
+        "actualFormat": "%.3fkW",
+        "totalFormat": "%.1fkWh",
+        "storageFormat": "%.0f%%",
+        "nodes": [
+          {
+            "uuid": "5e1ec705-0020-4a7b-9c3d-1a2b3c4d5f20",
+            "title": "Grid",
+            "nodeType": "Grid",
+            "icon": "",
+            "actualEfmState": "5e1ec705-0008-4a7b-9c3d-1a2b3c4d5f08"
+          },
+          {
+            "uuid": "5e1ec705-0021-4a7b-9c3d-1a2b3c4d5f21",
+            "title": "Solar",
+            "nodeType": "Production",
+            "icon": "",
+            "actualEfmState": "5e1ec705-0009-4a7b-9c3d-1a2b3c4d5f09"
+          },
+          {
+            "uuid": "5e1ec705-0022-4a7b-9c3d-1a2b3c4d5f22",
+            "title": "Ground floor",
+            "nodeType": "Group",
+            "icon": "",
+            "actualEfmState": "5e1ec705-0010-4a7b-9c3d-1a2b3c4d5f10",
+            "nodes": [
+              {
+                "uuid": "5e1ec705-0023-4a7b-9c3d-1a2b3c4d5f23",
+                "title": "Kitchen",
+                "nodeType": "Load",
+                "icon": ""
+              }
+            ]
+          }
+        ]
+      },
+      "states": {
+        "Gpwr": "5e1ec705-0002-4a7b-9c3d-1a2b3c4d5f02",
+        "Ppwr": "5e1ec705-0003-4a7b-9c3d-1a2b3c4d5f03",
+        "Spwr": "5e1ec705-0004-4a7b-9c3d-1a2b3c4d5f04",
+        "Pri": "5e1ec705-0005-4a7b-9c3d-1a2b3c4d5f05",
+        "Pre": "5e1ec705-0006-4a7b-9c3d-1a2b3c4d5f06",
+        "CO2": "5e1ec705-0007-4a7b-9c3d-1a2b3c4d5f07",
+        "actual0": "5e1ec705-0008-4a7b-9c3d-1a2b3c4d5f08",
+        "actual1": "5e1ec705-0009-4a7b-9c3d-1a2b3c4d5f09",
+        "actual2": "5e1ec705-0010-4a7b-9c3d-1a2b3c4d5f10",
+        "jLocked": "5e1ec705-0011-4a7b-9c3d-1a2b3c4d5f11"
+      }
+    },
     "5e1ec703-0001-4a7b-9c3d-1a2b3c4d5e81": {
       "name": "Load Manager",
       "type": "LoadManager",
