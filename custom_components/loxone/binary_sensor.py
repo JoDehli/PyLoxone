@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import logging
+import re
 
 from homeassistant.components.binary_sensor import (BinarySensorDeviceClass,
                                                     BinarySensorEntity)
@@ -32,6 +33,24 @@ LOXONE_DEVICE_CLASS_MAP: dict[str, BinarySensorDeviceClass] = {
     "presence": BinarySensorDeviceClass.PRESENCE,
     "smoke": BinarySensorDeviceClass.SMOKE,
 }
+
+
+# InfoOnlyDigital has no device class. Match whole names or words, allowing
+# German compounds such as Haustür and Fensterkontakt.
+OPENING_CONTACT_NAME_PATTERNS = {
+    BinarySensorDeviceClass.GARAGE_DOOR: re.compile(r"\bgarage door\b"),
+    BinarySensorDeviceClass.OPENING: re.compile(r"\b(?:gate|opening) contact\b"),
+    BinarySensorDeviceClass.DOOR: re.compile(
+        r"\b(?:door|dveře|dvere|porte|\w*(?:tür|tuer)(?:kontakt)?)\b"
+    ),
+    BinarySensorDeviceClass.WINDOW: re.compile(
+        r"\b(?:window|okno|fenêtre|fenetre|\w*fenster(?:kontakt)?)\b"
+    ),
+}
+
+CLOSED_LABELS = frozenset(
+    {"closed", "zu", "geschlossen", "fermé", "ferme", "zavřeno", "zavreno"}
+)
 
 
 async def async_setup_platform(
@@ -126,10 +145,27 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
         self._on_state = STATE_ON
         self._off_state = STATE_OFF
         self._attr_available = True
-        if self.type in LOXONE_DEVICE_CLASS_MAP:
-            self._attr_device_class = LOXONE_DEVICE_CLASS_MAP[self.type]
-        else:
-            self._attr_device_class = None
+        self._attr_device_class = LOXONE_DEVICE_CLASS_MAP.get(self.type)
+        if self.type == "digital":
+            name = self.name.casefold().replace("_", " ")
+            self._attr_device_class = next(
+                (
+                    device_class
+                    for device_class, pattern in OPENING_CONTACT_NAME_PATTERNS.items()
+                    if pattern.search(name)
+                ),
+                None,
+            )
+
+        # Only opening contacts use HA's on = open convention. The configured
+        # on label tells us whether the Miniserver's polarity is reversed.
+        self._inverted = False
+        if self._attr_device_class in OPENING_CONTACT_NAME_PATTERNS:
+            text = self.details.get("text")
+            on_label = text.get("on") if isinstance(text, dict) else None
+            self._inverted = (
+                isinstance(on_label, str) and on_label.strip().casefold() in CLOSED_LABELS
+            )
 
         device_uuid = self._parent_id or self.unique_id
 
@@ -170,6 +206,8 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
                 on = value.strip().lower() != "off"
             else:
                 on = False
+            if self._inverted:
+                on = not on
             self._state = self._on_state if on else self._off_state
             if not self._attr_available:
                 self._attr_available = True

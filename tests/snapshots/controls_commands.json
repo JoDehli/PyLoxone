@@ -163,6 +163,7 @@
   {
     "attributes": {
       "category": "Doors",
+      "device_class": "door",
       "device_type": "digital",
       "friendly_name": "Main Door",
       "platform": "loxone",

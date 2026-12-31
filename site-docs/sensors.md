@@ -94,3 +94,21 @@ source or weather integration, so the room entity does not duplicate them.
 The diagnostics do not change the standard climate state, its commands
 or target/range semantics. See the [Loxone structure-file specification](https://www.loxone.com/enen/wp-content/uploads/sites/3/2026/04/1700_Structure-File.pdf)
 (pp. 73–76).
+
+## Opening contacts
+
+Loxone exposes some opening contacts as generic `InfoOnlyDigital` controls.
+PyLoxone recognizes door and window contacts by name, including German
+compounds such as `Haustür` and `Fensterkontakt`. It also recognizes `Garage
+Door` as a garage-door contact and `Gate Contact` and `Opening Contact` as
+generic opening contacts. Matching is case-insensitive.
+
+Home Assistant uses `on` for open and `off` for closed. For a recognized
+contact, PyLoxone reverses the value if the configured Loxone **On** text
+means closed, such as `Closed`, `Zu`, `Geschlossen`, `Fermé`, or `Zavřeno`.
+For example, the `Fenster Kontakt` in [issue #152](https://github.com/JoDehli/PyLoxone/issues/152)
+sends `1` for `Geschlossen`. Home Assistant reports that value as `off`
+(closed).
+
+After upgrading, review automations and template sensors that already
+compensate for the original polarity of these contacts.

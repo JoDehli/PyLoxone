@@ -788,6 +788,7 @@
   {
     "attributes": {
       "category": "Doors",
+      "device_class": "door",
       "device_type": "digital",
       "friendly_name": "Main Door",
       "platform": "loxone",
@@ -820,7 +821,7 @@
       "capabilities": null,
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": null,
+      "original_device_class": "door",
       "original_icon": null,
       "supported_features": 0,
       "translation_key": null,
