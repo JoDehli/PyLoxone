@@ -1,7 +1,8 @@
 """The ``loxone.get_energy_flow`` action.
 
-The replies follow the structure file 17.0, section "EnergyFlowMonitor"; they
-were not recorded on a Miniserver.
+The replies follow the structure file 17.0, section "EnergyFlowMonitor". Their
+field names were confirmed on a Miniserver (firmware 17.3.12.11), except for
+the storage level.
 """
 
 from __future__ import annotations
@@ -95,6 +96,15 @@ async def test_library_errors_are_reported_and_not_retried(ask, error):
     with pytest.raises(HomeAssistantError, match="Could not get the energy flow"):
         await ask(period="day")
     assert ask.command.await_count == 1
+
+
+@pytest.mark.parametrize("data", [{}, {"uuid": ""}])
+async def test_missing_target_is_a_clear_error(hass, ask, data):
+    with pytest.raises(ServiceValidationError, match="'device' or 'uuid'"):
+        await hass.services.async_call(
+            DOMAIN, "get_energy_flow", data, blocking=True, return_response=True
+        )
+    ask.command.assert_not_awaited()
 
 
 async def test_wrong_input_sends_nothing(ask):

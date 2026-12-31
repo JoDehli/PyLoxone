@@ -23,7 +23,8 @@ from homeassistant.const import (CONF_HOST, CONF_PASSWORD, CONF_PORT,
                                  EVENT_HOMEASSISTANT_STOP)
 from homeassistant.core import HomeAssistant, SupportsResponse
 from homeassistant.exceptions import (ConfigEntryAuthFailed, ConfigEntryError,
-                                      ConfigEntryNotReady, HomeAssistantError)
+                                      ConfigEntryNotReady, HomeAssistantError,
+                                      ServiceValidationError)
 from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_registry as er
@@ -284,6 +285,10 @@ async def _async_handle_get_energy_flow(hass: HomeAssistant, call) -> dict:
     # Imported here: the module needs LoxoneEntity from this package.
     from .energy_flow_monitor import async_get_energy_flow
 
+    if not (call.data.get("uuid") or call.data.get(ATTR_DEVICE)):
+        raise ServiceValidationError(
+            "Specify the energy flow monitor with 'device' or 'uuid'"
+        )
     coordinator, uuid = _resolve_control(hass, call)
     try:
         return await async_get_energy_flow(

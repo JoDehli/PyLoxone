@@ -46,6 +46,11 @@ response_variable: flow
 
 The answer has the `period`, the `unit`, the `values` of the whole monitor and the values per node UUID in `nodes`. Names and signs are those of the Miniserver, for example `Import` and `Export` in `values`, and `total`, `totalNeg` and `storage` (the storage level, not in `unit`) for a node.
 
+Two things seen on a real Miniserver (firmware 17.3.12.11):
+
+- The rest node has a live value in the sensor, but the Miniserver leaves it out of the answer, even if you ask only for that node.
+- Without a storage, `Discharge` is not 0 but the same as `Import`. Use `Charge` and `Discharge` only if the monitor has a storage.
+
 The request goes to the Miniserver over HTTP, separate from the normal connection. Ask only when you need the values. The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
 
 ## Note of a control
