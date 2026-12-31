@@ -821,6 +821,74 @@
           "description": "Liste der Betriebsmodi mit ihren Einträgen. Zeiten sind Minuten seit Mitternacht. Eine analoge Schaltuhr braucht pro Eintrag einen Wert, eine digitale hat keinen."
         }
       }
+    },
+    "alarm_clock_snooze": {
+      "name": "Wecker schlummern",
+      "description": "Den klingelnden Alarm eines Loxone Weckers schlummern lassen."
+    },
+    "alarm_clock_dismiss": {
+      "name": "Wecker ausschalten",
+      "description": "Den aktuellen Alarm eines Loxone Weckers beenden."
+    },
+    "alarm_clock_set_entry": {
+      "name": "Weckzeit ändern",
+      "description": "Eine vorhandene Weckzeit eines Loxone Weckers ändern. Was nicht angegeben ist, bleibt unverändert.",
+      "fields": {
+        "entry": {
+          "name": "Weckzeit",
+          "description": "ID der Weckzeit, siehe Attribut entries."
+        },
+        "active": {
+          "name": "Aktiv",
+          "description": "Ob die Weckzeit eingeschaltet ist."
+        },
+        "time": {
+          "name": "Uhrzeit",
+          "description": "Wann der Wecker klingelt."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name der Weckzeit."
+        },
+        "modes": {
+          "name": "Betriebsmodi",
+          "description": "Liste der IDs der Betriebsmodi, in denen er klingelt, z. B. 3 für Montag. Nicht für Weckzeiten eines Touch Nightlight."
+        },
+        "daily": {
+          "name": "Täglich",
+          "description": "Jeden Tag statt einmal klingeln. Nur für Weckzeiten eines Touch Nightlight."
+        }
+      }
+    },
+    "alarm_clock_set_options": {
+      "name": "Wecker einstellen",
+      "description": "Dauern und Weckton eines Loxone Weckers ändern.",
+      "fields": {
+        "ring_duration": {
+          "name": "Klingeldauer",
+          "description": "Wie lange er klingelt, bevor er schlummert."
+        },
+        "prepare_duration": {
+          "name": "Vorbereitungsdauer",
+          "description": "Wie lange vor der Weckzeit die Vorbereitung beginnt."
+        },
+        "snooze_duration": {
+          "name": "Schlummerdauer",
+          "description": "Wie lange er schlummert, mindestens eine Minute."
+        },
+        "wake_sound": {
+          "name": "Weckton",
+          "description": "Name des Tons, siehe Attribut wake_sounds."
+        },
+        "wake_volume": {
+          "name": "Lautstärke",
+          "description": "Lautstärke des Wecktons."
+        },
+        "wake_volume_rising": {
+          "name": "Ansteigende Lautstärke",
+          "description": "Leise beginnen und lauter werden."
+        }
+      }
     }
   },
   "issues": {
