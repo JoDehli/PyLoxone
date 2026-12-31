@@ -23,9 +23,11 @@ from homeassistant.const import (CONF_HOST, CONF_PASSWORD, CONF_PORT,
                                  EVENT_HOMEASSISTANT_STOP)
 from homeassistant.core import HomeAssistant, SupportsResponse
 from homeassistant.exceptions import (ConfigEntryAuthFailed, ConfigEntryError,
-                                      ConfigEntryNotReady, HomeAssistantError)
+                                      ConfigEntryNotReady, HomeAssistantError,
+                                      ServiceValidationError)
 from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceEntry
 from homeassistant.helpers.dispatcher import (async_dispatcher_connect,
@@ -54,7 +56,7 @@ from .structure_cache import async_remove_structure_cache
 from pyloxone_api.exceptions import (LoxoneAuthEscalatedError,
                                       LoxoneCommandError,
                                       LoxoneConnectionClosedOk,
-                                      LoxoneConnectionError,
+                                      LoxoneConnectionError, LoxoneException,
                                       LoxoneOutOfServiceException,
                                       LoxonePublicKeyMismatchError,
                                       LoxoneRemoteConnectDeniedError,
@@ -279,6 +281,26 @@ async def _async_handle_get_control_history(hass: HomeAssistant, call) -> dict:
     return {"entries": entries}
 
 
+async def _async_handle_get_energy_flow(hass: HomeAssistant, call) -> dict:
+    """Return the values of an energy flow monitor for a period."""
+    # Imported here: the module needs LoxoneEntity from this package.
+    from .energy_flow_monitor import async_get_energy_flow
+
+    if not (call.data.get("uuid") or call.data.get(ATTR_DEVICE)):
+        raise ServiceValidationError(
+            "Specify the energy flow monitor with 'device' or 'uuid'"
+        )
+    coordinator, uuid = _resolve_control(hass, call)
+    try:
+        return await async_get_energy_flow(
+            coordinator.api, uuid, call.data["period"], call.data.get("nodes")
+        )
+    except (LoxoneException, LoxoneConnectionError) as err:
+        raise HomeAssistantError(
+            f"Could not get the energy flow of '{uuid}': {err}"
+        ) from err
+
+
 async def _async_handle_get_control_notes(hass: HomeAssistant, call) -> dict:
     """Return the note ("help text") of a control, empty if it has none."""
     coordinator, uuid = _resolve_control(hass, call)
@@ -302,25 +324,28 @@ async def _async_sync_areas_with_loxone(hass: HomeAssistant, data={}) -> None:
     create_areas = data.get(ATTR_AREA_CREATE, DEFAULT)
     if create_areas not in [True, False]:
         create_areas = False
-    lox_items = []
     er_registry = er.async_get(hass)
+    dr_registry = dr.async_get(hass)
     ar_registry = ar.async_get(hass)
-    for id, entry in er_registry.entities.items():
-        if entry.platform == DOMAIN:
-            # Entities without an own name represent their device and location;
-            # HA does not support an entity-level area for them.
-            if entry.has_entity_name and not (entry.name or entry.original_name):
-                continue
-            state = hass.states.get(entry.entity_id)
-            if hasattr(state, "attributes") and "room" in state.attributes:
-                area = ar_registry.async_get_area_by_name(state.attributes["room"])
-                if area is None and create_areas:
-                    area = ar_registry.async_get_or_create(state.attributes["room"])
-                if area and entry.area_id is None:
-                    lox_items.append((entry.entity_id, area.id))
-
-    for _ in lox_items:
-        er_registry.async_update_entity(_[0], area_id=_[1])
+    for entry in list(er_registry.entities.values()):
+        if entry.platform != DOMAIN:
+            continue
+        state = hass.states.get(entry.entity_id)
+        if state is None or "room" not in state.attributes:
+            continue
+        area = ar_registry.async_get_area_by_name(state.attributes["room"])
+        if area is None and create_areas:
+            area = ar_registry.async_get_or_create(state.attributes["room"])
+        if area is None or entry.area_id is not None:
+            continue
+        # An entity without a name of its own, or named like its device, stands
+        # for the device: Home Assistant rejects an area on the entity. Older
+        # versions have no ``entity_name`` and accept it.
+        own_name = getattr(entry, "entity_name", entry.name or entry.original_name)
+        if own_name or entry.device_id is None:
+            er_registry.async_update_entity(entry.entity_id, area_id=area.id)
+        elif (device := dr_registry.async_get(entry.device_id)) and device.area_id is None:
+            dr_registry.async_update_device(device.id, area_id=area.id)
 
 
 async def _async_handle_sync_areas_with_loxone(hass: HomeAssistant, call) -> None:
@@ -468,6 +493,23 @@ async def async_setup(hass, config):
             DOMAIN,
             "get_control_history",
             partial(_async_handle_get_control_history, hass),
+            supports_response=SupportsResponse.ONLY,
+        )
+    if not hass.services.has_service(DOMAIN, "get_energy_flow"):
+        hass.services.async_register(
+            DOMAIN,
+            "get_energy_flow",
+            partial(_async_handle_get_energy_flow, hass),
+            schema=vol.Schema(
+                {
+                    vol.Exclusive("uuid", "control"): cv.string,
+                    vol.Exclusive(ATTR_DEVICE, "control"): cv.entity_id,
+                    vol.Optional("period", default="actual"): vol.In(
+                        ("actual", "day", "week", "month", "year", "lifetime")
+                    ),
+                    vol.Optional("nodes"): vol.All(cv.ensure_list, [cv.string]),
+                }
+            ),
             supports_response=SupportsResponse.ONLY,
         )
     if not hass.services.has_service(DOMAIN, "get_control_notes"):

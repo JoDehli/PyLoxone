@@ -66,6 +66,43 @@ get_control_history:
         entity:
           integration: loxone
 
+get_energy_flow:
+  fields:
+    device:
+      name: Entity
+      description: Energy flow monitor whose values you want
+      example: sensor.energy_flow
+      selector:
+        entity:
+          integration: loxone
+          domain: sensor
+    uuid:
+      name: UUID
+      description: Uuid of the energy flow monitor, instead of an entity
+      example: 0f1e0b31-0178-7f77-ffff402fb0c34b9e
+      selector:
+        text:
+    period:
+      name: Period
+      description: Power now, or the energy of the current day, week, month, year or in total
+      default: actual
+      example: day
+      selector:
+        select:
+          translation_key: energy_flow_period
+          options:
+            - actual
+            - day
+            - week
+            - month
+            - year
+            - lifetime
+    nodes:
+      name: Nodes
+      description: Uuids of the nodes you want, by default the top-level nodes
+      selector:
+        object:
+
 get_control_notes:
   fields:
     uuid:

@@ -46,7 +46,7 @@ If your control is missing or only partly supported, please open a [feature requ
 |---|---|---|---|
 | `InfoOnlyAnalog` | `sensor` | ✅ Supported | Device class is detected from the unit, or set with [your own keywords](sensor-device-classes.md#own-keywords). |
 | `InfoOnlyDigital` | `binary_sensor` | ✅ Supported | Shows `unknown` until the first value arrives. |
-| `InfoOnlyText` | `sensor` | ✅ Supported | Also text memory flags once "Use" is ticked in Loxone Config. |
+| `InfoOnlyText` | `sensor` | ✅ Supported | Also text memory flags once "Use" is ticked in Loxone Config. Texts without a real name (like "-") that belong to a system scheme are called "*scheme name* *position*"; this also applies to `TextState`. They are grouped under the scheme and disabled by default. |
 | `TextState` | `sensor` | ✅ Supported | Read-only. State is limited to 255 characters; the full text is in the `text` attribute. |
 | `Meter` | `sensor` | ✅ Supported | |
 | `PresenceDetector` | `binary_sensor` | ✅ Supported | |
@@ -85,6 +85,7 @@ If your control is missing or only partly supported, please open a [feature requ
 |---|---|---|---|
 | `Wallbox2` (Wallbox Gen. 2) | `switch`, `select`, `number`, `binary_sensor` | ✅ Supported | Charging allow switch, charging mode, manual charging limit in kW, and connected / charging / load shedding / phase switching sensors. The kW range was verified on an 11 kW Wallbox Gen. 2 only. |
 | `LoadManager` (Load Manager) | `sensor`, `binary_sensor` | ✅ Supported | Read-only. Current (or average, in the peak modes), available, maximum and maximum technical power in kW, named after the configured mode like in the Loxone app, the number of locked loads (with their names as an attribute), maximum power exceeded, and per load: locked and active (loads with a status input). Undocumented states (available peak power, reduced analog loads) are disabled by default. |
+| `EFM`, `EnergyFlowMonitor` (Energy Flow Monitor) | `sensor` | 🟡 Partial | Read-only. Grid power: positive while drawing from the grid, negative while exporting. Attributes: grid, production and storage power (storage positive while discharging) in the unit `power_unit`, prices, CO2 factor and `nodes`, the meters and groups with the live value of each top-level node. The attributes are not recorded in the history. The action [`loxone.get_energy_flow`](advanced.md#values-of-an-energy-flow-monitor) returns the values inside groups, the storage level and the totals per day, week, month and year. |
 
 ## Timers, central objects and other blocks
 
