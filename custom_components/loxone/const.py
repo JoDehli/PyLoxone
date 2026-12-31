@@ -116,6 +116,9 @@ DEFAULT_IRC_SETPOINT_MODE = IRC_SETPOINT_COMFORT_OFFSET
 # for the override to start, so the minimum is half an hour.
 CONF_IRC_OVERRIDE_HOURS = "irc_override_hours"
 DEFAULT_IRC_OVERRIDE_HOURS = 4
+CONF_AUTO_OPENING_CONTACTS = "automatic_opening_contacts"
+CONFIG_ENTRY_VERSION = 5
+OPENING_CONTACTS_MINOR_VERSION = 2
 OPENING_CONTACT_DEVICE_CLASSES = frozenset({
     BinarySensorDeviceClass.DOOR,
     BinarySensorDeviceClass.WINDOW,

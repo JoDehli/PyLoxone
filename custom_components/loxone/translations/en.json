@@ -80,6 +80,7 @@
         "title": "Set up Loxone",
         "description": "Configure your Loxone Miniserver connection",
         "data": {
+          "automatic_opening_contacts": "Automatically interpret Loxone Open/Closed labels",
           "username": "User",
           "port": "Port",
           "host": "Miniserver Ip",
@@ -92,6 +93,7 @@
           "irc_override_hours": "Room controller: manual override length in hours"
         },
         "data_description": {
+          "automatic_opening_contacts": "Recognize door and window contacts with a matching name and a complete Loxone Open/Closed label pair. After editing labels in Loxone, upload the configuration to the Miniserver and reload this integration entry.",
           "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect."
         }
       },
@@ -159,9 +161,11 @@
             "name": "Sensor device classes",
             "description": "Rules for sensors that are not recognized automatically, or not as you want.",
             "data": {
+              "automatic_opening_contacts": "Automatically interpret Loxone Open/Closed labels",
               "sensor_device_class_keywords": "Own keywords"
             },
             "data_description": {
+              "automatic_opening_contacts": "Before enabling this on an existing setup, review templates and automations that already invert contact states. Own keywords can opt in individual contacts while automatic detection is off.",
               "sensor_device_class_keywords": "One rule per line or comma separated: keyword=device_class, e.g. `feuchte=humidity` or `druck=pressure`. Rules match the name or category. Analog sensors need a compatible unit. For opening contacts, use door, window, garage_door or opening. For one room only: room/keyword, e.g. `keller/raumklima=humidity`. `*` stands for any text."
             }
           }

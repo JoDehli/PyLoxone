@@ -209,16 +209,23 @@ or target/range semantics. See the [Loxone structure-file specification](https:/
 ## Opening contacts
 
 Loxone exposes some opening contacts as generic `InfoOnlyDigital` controls.
-PyLoxone recognizes door and window contacts by name, including German
-compounds such as `Haustür` and `Fensterkontakt`. If the name does not
-identify the contact, PyLoxone checks its Loxone category. Automatic
-classification requires a configured Open/Closed label pair. Built-in
-keywords use word boundaries so that `Outdoor Light` does not match `door`.
+**Automatically interpret Loxone Open/Closed labels** is enabled by default
+for new PyLoxone entries and starts off for existing entries after upgrade.
+The setting applies to one Miniserver. Find it under **PyLoxone → Configure →
+Sensor device classes**.
 
-To override automatic matching, add an [Own keywords rule](sensor-device-classes.md#own-keywords),
-such as `keller/kontakt=window` to match a control name or category with
-`kontakt` in the room `Keller`. Rules can use wildcards and are tried in
-order. The first matching contact rule wins.
+Automatic classification requires a recognizable contact name and a complete
+Loxone Open/Closed label pair. It recognizes names such as `Fenster Kontakt`,
+`Haustür`, and `Garage Door`. A contact category alone is insufficient.
+An [Own keywords rule](sensor-device-classes.md#own-keywords) such as
+`keller/kontakt=window` can select an opening class using the Loxone name,
+category, or room, even while automatic detection is off. Rules can use
+wildcards and the first matching contact rule takes precedence.
+
+After editing the labels in Loxone Config, upload the configuration to the
+Miniserver and reload its PyLoxone entry. The existing entity uses the new
+labels and keeps its ID. Until a recognized pair is available, a contact
+without an explicit rule remains a generic binary sensor.
 
 Home Assistant uses `on` for open and `off` for closed. Loxone's configured
 **On** and **Off** labels describe the meanings of raw `1` and `0`. For a
@@ -231,5 +238,7 @@ uses `Geschlossen` for **On** and `Offen` for **Off**. A raw `1` becomes
 `off` (closed) and a raw `0` becomes `on` (open). Missing or unrecognized
 labels leave the raw polarity in use.
 
-After upgrading, review automations and template sensors that already
-compensate for the original polarity of these contacts.
+Before enabling automatic interpretation or adding a contact rule on an
+existing installation, review automations and templates that already
+compensate for the original polarity. For example, a template that flips
+the source state will flip it a second time after PyLoxone corrects it.

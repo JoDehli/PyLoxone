@@ -342,7 +342,8 @@ def keyword_in(keyword: str, text: str, *, whole_words: bool = False) -> bool:
 
 
 def room_keyword_matches(rule: str, room: str, name: str, category: str) -> bool:
-    """Whether ``room/keyword`` applies; the room must be the whole room name.
+    """
+    Whether ``room/keyword`` applies. The room must be the whole room name.
 
     Every slash is tried, as a room or a sensor can have one in its name.
     """

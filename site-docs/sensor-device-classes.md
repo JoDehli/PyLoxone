@@ -37,7 +37,7 @@ Sensors (InfoOnlyAnalog, Meter) are automatically classified based on their unit
 
 3. Save. The integration reloads and applies the rules.
 
-Each rule has the form `keyword=device_class` and matches the Loxone control name or category. Analog sensors must have a unit that fits the class. For `InfoOnlyDigital` opening contacts, the available classes are `door`, `window`, `garage_door`, and `opening`. [Opening contact polarity](sensors.md#opening-contacts) follows the configured On label.
+Each rule has the form `keyword=device_class` and matches the Loxone control name or category. Analog sensors must have a unit that fits the class. For `InfoOnlyDigital` opening contacts, the available classes are `door`, `window`, `garage_door`, and `opening`. A matching rule applies even when automatic contact detection is off. [Opening contact polarity](sensors.md#opening-contacts) follows the configured On and Off label pair.
 
 ### Examples
 

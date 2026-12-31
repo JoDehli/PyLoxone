@@ -24,7 +24,8 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from homeassistant.const import Platform
 from . import LoxoneEntity
-from .const import CONF_SENSOR_KEYWORDS, OPENING_CONTACT_DEVICE_CLASSES
+from .const import (CONF_AUTO_OPENING_CONTACTS, CONF_SENSOR_KEYWORDS,
+                    OPENING_CONTACT_DEVICE_CLASSES)
 from .controls import SetupContext, build_control_entities
 from .controls.base import ControlEntity
 from .helpers import (get_datetime_from_loxone, get_or_create_device, keyword_in,
@@ -88,7 +89,7 @@ def match_opening_contact(
     *,
     infer: bool,
 ) -> BinarySensorDeviceClass | None:
-    """Apply custom rules first, then infer a class from the name or category."""
+    """Apply custom rules first, then infer a class from the name."""
     name, category, room = name.lower(), category.lower(), room.strip().lower()
     for keyword, device_class in custom:
         if (
@@ -101,11 +102,10 @@ def match_opening_contact(
     if not infer:
         return None
 
-    for text in (name, category):
-        normalized_text = text.replace("_", " ")
-        for device_class, keywords in OPENING_CONTACT_KEYWORDS.items():
-            if any(keyword_in(keyword, normalized_text, whole_words=True) for keyword in keywords):
-                return device_class
+    name = name.replace("_", " ")
+    for device_class, keywords in OPENING_CONTACT_KEYWORDS.items():
+        if any(keyword_in(keyword, name, whole_words=True) for keyword in keywords):
+            return device_class
     return None
 
 
@@ -168,10 +168,11 @@ async def async_setup_entry(
         for keyword, device_class in rules
         if device_class in OPENING_CONTACT_DEVICE_CLASSES
     )
-    if custom:
+    automatic = config_entry.options.get(CONF_AUTO_OPENING_CONTACTS, False)
+    if automatic or custom:
         for entity in entities:
             if isinstance(entity, LoxoneDigitalSensor) and entity.type == "digital":
-                entity.classify_opening_contact(custom)
+                entity.classify_opening_contact(custom, automatic=automatic)
 
     async_add_entities(entities)
 
@@ -230,8 +231,6 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
         self._attr_available = True
         self._attr_device_class = LOXONE_DEVICE_CLASS_MAP.get(self.type)
         self._inverted = False
-        if self.type == "digital":
-            self.classify_opening_contact()
 
         device_uuid = self._parent_id or self.unique_id
 
@@ -259,7 +258,7 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
             )
 
     def classify_opening_contact(
-        self, custom: tuple[tuple[str, BinarySensorDeviceClass], ...] = ()
+        self, custom: tuple[tuple[str, BinarySensorDeviceClass], ...] = (), *, automatic: bool
     ) -> None:
         """Classify a generic digital input before registering it with HA."""
         # Loxone's labels define what 1 and 0 mean for this input. Require
@@ -274,7 +273,7 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
 
         self._attr_device_class = match_opening_contact(
             self.name or "", self.cat or "", self.room or "", custom,
-            infer=on_means_closed or on_means_open,
+            infer=automatic and (on_means_closed or on_means_open),
         )
         self._inverted = self._attr_device_class in OPENING_CONTACT_DEVICE_CLASSES and on_means_closed
 
