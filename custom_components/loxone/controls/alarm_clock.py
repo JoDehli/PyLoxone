@@ -10,7 +10,8 @@ in ``sensor.py``): ``snooze``, ``dismiss``, ``entryList/put/...``,
 ``setWakeAlarmSound/{id}``, ``setWakeAlarmVolume/{n}`` and
 ``setWakeAlarmSlopingOn/{0|1}``.
 
-Follows the specification, not checked on a Miniserver yet.
+Follows the specification and what the Loxone app 17.3 sends, not checked on a
+Miniserver yet.
 Based on the work of janvrska in PR #559.
 """
 
@@ -20,9 +21,9 @@ import asyncio
 import json
 import logging
 import math
+import re
 from datetime import datetime, time, timedelta
 from typing import Any
-from urllib.parse import quote
 
 import voluptuous as vol
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
@@ -63,6 +64,11 @@ _OPTIONS: dict[str, tuple[str, str | None, str]] = {
     "wake_volume_rising": ("wakeAlarmSoundSettings", "wakeAlarmSlopingConnected", "setWakeAlarmSlopingOn"),
 }
 
+# The characters the Loxone app allows in the name of an alarm.
+_NAME = re.compile(
+    r"""[ \w\u0400-\u04FF\u0600-\u06FF\u4e00-\u9eff\u00C4-\u02DF&':!@#$%^*_~";.\-\\+,()]+\Z""", re.ASCII
+)
+
 
 def _duration(minimum: int) -> vol.All:
     return vol.All(cv.time_period, vol.Range(min=timedelta(seconds=minimum)))
@@ -77,7 +83,7 @@ ACTIONS: dict[str, tuple[dict, str]] = {
             vol.Required("entry"): cv.string,
             vol.Optional("active"): cv.boolean,
             vol.Optional("time"): cv.time,
-            vol.Optional("name"): vol.All(cv.string, vol.Length(min=1)),
+            vol.Optional("name"): vol.All(cv.string, vol.Match(_NAME, msg="has a character Loxone does not allow")),
             vol.Optional("modes"): vol.All(cv.ensure_list, [vol.Coerce(int)], vol.Length(min=1)),
             vol.Optional("daily"): cv.boolean,
         },
@@ -89,7 +95,7 @@ ACTIONS: dict[str, tuple[dict, str]] = {
             vol.Optional("prepare_duration"): _duration(0),
             vol.Optional("snooze_duration"): _duration(60),
             vol.Optional("wake_sound"): cv.string,
-            vol.Optional("wake_volume"): vol.All(vol.Coerce(int), vol.Range(min=0, max=100)),
+            vol.Optional("wake_volume"): vol.All(vol.Coerce(int), vol.Range(min=5, max=100)),  # as in the Loxone app
             vol.Optional("wake_volume_rising"): cv.boolean,
         },
         "async_set_options",
@@ -141,13 +147,13 @@ def _parse_entries(raw: Any) -> dict[str, dict[str, Any]]:
 def put_command(entry: dict[str, Any]) -> str:
     """``entryList/put/...`` for an entry of the ``entries`` attribute.
 
-    It replaces the whole entry, so all of it is sent. The name is encoded,
-    as a slash in it would end the argument.
+    It replaces the whole entry, so all of it is sent. The Loxone app sends the
+    name as it is, too, without URL encoding.
     """
     at = time.fromisoformat(entry["time"])
     seconds = at.hour * 3600 + at.minute * 60 + at.second
     last = int(entry["daily"]) if "daily" in entry else ",".join(str(mode) for mode in entry["modes"])
-    return f"entryList/put/{entry['id']}/{quote(entry['name'], safe='')}/{seconds}/{int(entry['active'])}/{last}"
+    return f"entryList/put/{entry['id']}/{entry['name']}/{seconds}/{int(entry['active'])}/{last}"
 
 
 class LoxoneAlarmClockSensor(StoreScheduleMixin, ControlEntity, SensorEntity):
@@ -200,8 +206,7 @@ class LoxoneAlarmClockSensor(StoreScheduleMixin, ControlEntity, SensorEntity):
         seconds = self._values.get("nextEntryTime")
         if not seconds or seconds < 0 or self._values.get("nextEntry") == -1:
             return None
-        # Counted from 2009 in UTC, as the times of the room controller and the
-        # presence detector (checked on a Miniserver there, not for this one).
+        # Counted from 2009 in UTC, the Loxone app does the same.
         # ``alarmTime`` of an entry is the local time of day instead.
         return get_datetime_from_loxone(seconds * 1000)
 
@@ -235,7 +240,10 @@ class LoxoneAlarmClockSensor(StoreScheduleMixin, ControlEntity, SensorEntity):
         for state, name in _COUNTDOWNS.items():
             if state in self._states:
                 end = self._ends.get(state)
-                if state == "ringingTime" and not self._values.get("isAlarmActive"):
+                # While it snoozes, it does not ring.
+                if state == "ringingTime" and (
+                    not self._values.get("isAlarmActive") or self._ends.get("snoozeTime")
+                ):
                     end = None
                 attributes[name] = dt_util.as_local(end).isoformat(timespec="seconds") if end else None
         attributes["next_entry"] = self._entry_name("nextEntry")
@@ -277,6 +285,9 @@ class LoxoneAlarmClockSensor(StoreScheduleMixin, ControlEntity, SensorEntity):
                 if key in changes and key not in before:
                     raise ServiceValidationError(f"The entry {entry} of {self.entity_id} does not use {key}")
             wanted = {**before, **changes}
+            if "/" in wanted["name"]:
+                # It would end the argument, and the rest be read as time and state.
+                raise ServiceValidationError(f"The entry {entry} has a slash in its name, rename it first")
             if "time" in changes:
                 wanted["time"] = changes["time"].replace(microsecond=0).isoformat()
             if "modes" in changes:

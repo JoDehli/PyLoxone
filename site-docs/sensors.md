@@ -163,7 +163,8 @@ data:
 ```
 
 The action ends when the Miniserver reports the change, and fails if it refuses
-it or does not answer within 10 seconds. Alarms can't be added or deleted.
+it or does not answer within 10 seconds. Names can't contain `/` or `?`, as in
+the Loxone app. Alarms can't be added or deleted.
 
 `loxone.alarm_clock_set_options` changes the durations and the wake sound:
 

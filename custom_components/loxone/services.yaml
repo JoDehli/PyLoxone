@@ -854,7 +854,7 @@ alarm_clock_set_options:
       example: 40
       selector:
         number:
-          min: 0
+          min: 5
           max: 100
           unit_of_measurement: "%"
     wake_volume_rising:

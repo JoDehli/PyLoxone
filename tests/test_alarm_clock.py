@@ -21,7 +21,7 @@ from custom_components.loxone import irc_actions
 from custom_components.loxone.const import DOMAIN
 
 ENTRIES = {
-    "1": {"name": "Früh / Büro", "isActive": True, "alarmTime": 23400, "modes": [4, 3], "nightLight": False,
+    "1": {"name": "Früh & Büro", "isActive": True, "alarmTime": 23400, "modes": [4, 3], "nightLight": False,
           "daily": False},
     "2": {"name": "Nap", "isActive": False, "alarmTime": 50400, "nightLight": True, "daily": True},
 }
@@ -90,7 +90,7 @@ async def test_one_entity_with_the_next_alarm(hass, clock, control):
     )
     assert datetime.fromisoformat(clock.state.state) == NEXT
     attributes = clock.state.attributes
-    assert attributes["next_entry"] == "Früh / Büro"
+    assert attributes["next_entry"] == "Früh & Büro"
     assert attributes["current_entry"] is None
     assert (attributes["enabled"], attributes["ringing"]) == (True, False)
     assert attributes["confirmation_needed"] is None
@@ -99,7 +99,7 @@ async def test_one_entity_with_the_next_alarm(hass, clock, control):
     assert attributes["wake_volume_rising"] is False
     assert attributes["wake_sounds"] == ["Birds", "Bells"]
     assert attributes["entries"] == [
-        {"id": "1", "name": "Früh / Büro", "active": True, "time": "06:30:00", "modes": [3, 4]},
+        {"id": "1", "name": "Früh & Büro", "active": True, "time": "06:30:00", "modes": [3, 4]},
         {"id": "2", "name": "Nap", "active": False, "time": "14:00:00", "daily": True},
     ]
 
@@ -152,6 +152,12 @@ async def test_countdowns_show_their_end_and_do_not_write_every_second(hass, clo
     await clock.feed(ringingTime=299.0)
     assert clock.state is before
 
+    await clock.feed(snoozeTime=360.0)
+    assert clock.state.attributes["ringing_until"] is None
+    assert clock.state.attributes["snooze_until"] is not None
+
+    await clock.feed(snoozeTime=0.0)
+    assert clock.state.attributes["ringing_until"] is not None
     await clock.feed(isAlarmActive=0.0)
     assert clock.state.attributes["ringing_until"] is None
 
@@ -166,8 +172,8 @@ async def test_set_entry_keeps_the_rest(clock):
     await clock.feed(entryList=json.dumps(ENTRIES))
     stored = {**ENTRIES, "1": {**ENTRIES["1"], "isActive": False}}
     await clock.set_entry(stored, entry="1", active=False)
-    # The whole entry is sent; the slash in the name must not split the command.
-    assert clock.commands == ["entryList/put/1/Fr%C3%BCh%20%2F%20B%C3%BCro/23400/0/3,4"]
+    # The whole entry is sent, the name as it is, like the Loxone app does.
+    assert clock.commands == ["entryList/put/1/Früh & Büro/23400/0/3,4"]
     assert clock.state.attributes["entries"][0]["active"] is False
 
 
@@ -211,6 +217,23 @@ async def test_set_entry_refuses(clock, data):
     assert clock.commands == []
 
 
+@pytest.mark.parametrize("name", ["", "a/b", "a?b", "a\n"])
+async def test_set_entry_refuses_names_the_app_does_not_allow(clock, name):
+    await clock.feed(entryList=json.dumps(ENTRIES))
+    with pytest.raises(vol.Invalid):
+        await clock.call("set_entry", entry="1", name=name)
+    assert clock.commands == []
+
+
+async def test_a_slash_in_a_stored_name_is_not_sent(clock):
+    await clock.feed(entryList=json.dumps({"1": {**ENTRIES["1"], "name": "a/b"}}))
+    with pytest.raises(ServiceValidationError, match="slash"):
+        await clock.call("set_entry", entry="1", active=False)
+    assert clock.commands == []
+    await clock.set_entry({"1": {**ENTRIES["1"], "name": "Früh"}}, entry="1", name="Früh")
+    assert clock.commands == ["entryList/put/1/Früh/23400/1/3,4"]
+
+
 async def test_set_entry_before_the_entries_arrived(clock):
     with pytest.raises(ServiceValidationError):
         await clock.call("set_entry", entry="1", active=True)
@@ -249,6 +272,7 @@ async def test_set_options(clock):
         ({"wake_volume": 40, "wake_sound": "Nothing"}, ServiceValidationError),
         ({"snooze_duration": 59}, vol.Invalid),
         ({"wake_volume": 101}, vol.Invalid),
+        ({"wake_volume": 4}, vol.Invalid),
     ],
 )
 async def test_set_options_refuses_and_sends_nothing(clock, data, error):
