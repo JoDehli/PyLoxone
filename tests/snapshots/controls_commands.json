@@ -2092,6 +2092,18 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "InfoOnlyText",
+      "friendly_name": "Free Places",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6005"
+    },
+    "entity_id": "sensor.free_places",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
       "category": "Energy",
       "connected_inputs": 1,
       "cool_demand": 0,
