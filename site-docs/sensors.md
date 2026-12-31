@@ -159,20 +159,25 @@ or target/range semantics. See the [Loxone structure-file specification](https:/
 Loxone exposes some opening contacts as generic `InfoOnlyDigital` controls.
 PyLoxone recognizes door and window contacts by name, including German
 compounds such as `Haustür` and `Fensterkontakt`. If the name does not
-identify the contact, PyLoxone checks its Loxone category. Built-in keywords
-use word boundaries so that `Outdoor Light` does not match `door`.
+identify the contact, PyLoxone checks its Loxone category. Automatic
+classification requires a configured Open/Closed label pair. Built-in
+keywords use word boundaries so that `Outdoor Light` does not match `door`.
 
 To override automatic matching, add an [Own keywords rule](sensor-device-classes.md#own-keywords),
 such as `keller/kontakt=window` to match a control name or category with
 `kontakt` in the room `Keller`. Rules can use wildcards and are tried in
 order. The first matching contact rule wins.
 
-Home Assistant uses `on` for open and `off` for closed. For a recognized
-contact, PyLoxone reverses the value if the configured Loxone **On** text
-means closed, such as `Closed`, `Zu`, `Geschlossen`, `Fermé`, or `Zavřeno`.
+Home Assistant uses `on` for open and `off` for closed. Loxone's configured
+**On** and **Off** labels describe the meanings of raw `1` and `0`. For a
+recognized opening contact, PyLoxone reverses the value only when **On**
+means closed and **Off** means open. Labels are matched case-insensitively
+in Czech, English, French, and German.
+
 For example, the `Fenster Kontakt` in [issue #152](https://github.com/JoDehli/PyLoxone/issues/152)
-sends `1` for `Geschlossen`. Home Assistant reports that value as `off`
-(closed).
+uses `Geschlossen` for **On** and `Offen` for **Off**. A raw `1` becomes
+`off` (closed) and a raw `0` becomes `on` (open). Missing or unrecognized
+labels leave the raw polarity in use.
 
 After upgrading, review automations and template sensors that already
 compensate for the original polarity of these contacts.

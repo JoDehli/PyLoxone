@@ -52,7 +52,10 @@ OPENING_CONTACT_KEYWORDS = {
 }
 
 CLOSED_LABELS = frozenset(
-    {"closed", "zu", "geschlossen", "fermé", "ferme", "zavřeno", "zavreno"}
+    {"closed", "zu", "geschlossen", "fermé", "ferme", "fermée", "fermee", "zavřeno", "zavreno"}
+)
+OPEN_LABELS = frozenset(
+    {"open", "auf", "offen", "geöffnet", "geoeffnet", "ouvert", "ouverte", "otevřeno", "otevreno"}
 )
 
 
@@ -61,6 +64,8 @@ def match_opening_contact(
     category: str,
     room: str,
     custom: tuple[tuple[str, BinarySensorDeviceClass], ...],
+    *,
+    infer: bool,
 ) -> BinarySensorDeviceClass | None:
     """Apply custom rules first, then infer a class from the name or category."""
     name, category, room = name.lower(), category.lower(), room.strip().lower()
@@ -71,6 +76,9 @@ def match_opening_contact(
             or room_keyword_matches(keyword, room, name, category)
         ):
             return device_class
+
+    if not infer:
+        return None
 
     for text in (name, category):
         normalized_text = text.replace("_", " ")
@@ -221,18 +229,21 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
         self, custom: tuple[tuple[str, BinarySensorDeviceClass], ...] = ()
     ) -> None:
         """Classify a generic digital input before registering it with HA."""
-        self._attr_device_class = match_opening_contact(
-            self.name or "", self.cat or "", self.room or "", custom
-        )
-        # The configured On label tells us whether an opening contact's
-        # Miniserver polarity is the reverse of HA's on = open convention.
+        # Loxone's labels define what 1 and 0 mean for this input. Require
+        # a complementary pair before inferring an opening device class.
         text = self.details.get("text")
         on_label = text.get("on") if isinstance(text, dict) else None
-        self._inverted = (
-            self._attr_device_class in OPENING_CONTACT_DEVICE_CLASSES
-            and isinstance(on_label, str)
-            and on_label.strip().casefold() in CLOSED_LABELS
+        off_label = text.get("off") if isinstance(text, dict) else None
+        on = on_label.strip().casefold() if isinstance(on_label, str) else ""
+        off = off_label.strip().casefold() if isinstance(off_label, str) else ""
+        on_means_closed = on in CLOSED_LABELS and off in OPEN_LABELS
+        on_means_open = on in OPEN_LABELS and off in CLOSED_LABELS
+
+        self._attr_device_class = match_opening_contact(
+            self.name or "", self.cat or "", self.room or "", custom,
+            infer=on_means_closed or on_means_open,
         )
+        self._inverted = self._attr_device_class in OPENING_CONTACT_DEVICE_CLASSES and on_means_closed
 
     async def event_handler(self, e):
         if self._state_uuid in e.data:

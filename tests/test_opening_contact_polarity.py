@@ -56,6 +56,7 @@ async def test_issue_152_closed_label_maps_window_contact_states(hass, mock_conn
     "case",
     [
         ("Contact 1", "Windows", "", "Closed", "window", STATE_OFF),
+        ("Batterie schwach", "Fenster", "", "Low", None, STATE_ON),
         ("Garage Door", "Windows", "", "Closed", "garage_door", STATE_OFF),
         ("Contact 1", "Surveillance", "contact 1=door", "Closed", "door", STATE_OFF),
         ("Contact 1", "Surveillance", "veillance=window", "Closed", "window", STATE_OFF),
@@ -73,7 +74,7 @@ async def test_opening_contact_rules_at_setup(hass, loxapp3, mock_connection, mo
     name, category, rules, on_label, device_class, state_for_one = case
     control = loxapp3["controls"][CONTACT_UUID]
     control["name"] = name
-    control["details"]["text"]["on"] = on_label
+    control["details"]["text"] = {"on": on_label, "off": "Open"}
     loxapp3["rooms"] = {control["room"]: {"name": "Cellar North"}}
     loxapp3["cats"] = {control["cat"]: {"name": category}}
     mock_entry.add_to_hass(hass)
@@ -95,21 +96,35 @@ async def test_opening_contact_rules_at_setup(hass, loxapp3, mock_connection, mo
 @pytest.mark.parametrize(
     ("name", "control_type", "text", "device_class", "expected_on_for_one"),
     [
-        ("Front Door", "digital", {"on": " CLoseD "}, BinarySensorDeviceClass.DOOR, False),
-        ("Haustür", "digital", {"on": "Zu"}, BinarySensorDeviceClass.DOOR, False),
-        ("Gäste-Fensterkontakt", "digital", {"on": "Geschlossen"}, BinarySensorDeviceClass.WINDOW, False),
-        ("Pokoj Okno", "digital", {"on": "Zavřeno"}, BinarySensorDeviceClass.WINDOW, False),
-        ("Garage Door Contact", "digital", {"on": "Closed"}, BinarySensorDeviceClass.GARAGE_DOOR, False),
-        ("Gate Contact", "digital", {"on": "Closed"}, BinarySensorDeviceClass.OPENING, False),
-        ("Front Door", "digital", {"on": "Open"}, BinarySensorDeviceClass.DOOR, True),
-        ("Front Door", "digital", {}, BinarySensorDeviceClass.DOOR, True),
-        ("Front Door", "digital", "Closed", BinarySensorDeviceClass.DOOR, True),
-        ("Front Door", "digital", {"on": 1}, BinarySensorDeviceClass.DOOR, True),
-        ("Outdoor Light", "digital", {"on": "Closed"}, None, True),
-        ("Doorbell", "digital", {"on": "Closed"}, None, True),
-        ("Valve", "digital", {"on": "Closed"}, None, True),
-        ("Front Door", "presence", {"on": "Closed"}, BinarySensorDeviceClass.PRESENCE, True),
-        ("Front Door", "smoke", {"on": "Closed"}, BinarySensorDeviceClass.SMOKE, True),
+        ("Front Door", "digital", {"on": " CLoseD ", "off": "Open"}, BinarySensorDeviceClass.DOOR, False),
+        ("Haustür", "digital", {"on": "Zu", "off": "Auf"}, BinarySensorDeviceClass.DOOR, False),
+        (
+            "Gäste-Fensterkontakt",
+            "digital",
+            {"on": "Geschlossen", "off": "Offen"},
+            BinarySensorDeviceClass.WINDOW,
+            False,
+        ),
+        ("Pokoj Okno", "digital", {"on": "Zavřeno", "off": "Otevřeno"}, BinarySensorDeviceClass.WINDOW, False),
+        ("Garage Door Contact", "digital", {"on": "Closed", "off": "Open"}, BinarySensorDeviceClass.GARAGE_DOOR, False),
+        ("Gate Contact", "digital", {"on": "Closed", "off": "Open"}, BinarySensorDeviceClass.OPENING, False),
+        ("Porte", "digital", {"on": "Fermée", "off": "Ouverte"}, BinarySensorDeviceClass.DOOR, False),
+        ("Front Door", "digital", {"on": "Open", "off": "Closed"}, BinarySensorDeviceClass.DOOR, True),
+        ("Front Door", "digital", {"on": "Closed"}, None, True),
+        ("Front Door", "digital", {"off": "Open"}, None, True),
+        ("Front Door", "digital", {"on": "Closed", "off": "Closed"}, None, True),
+        ("Front Door", "digital", {"on": "Closed", "off": "Disabled"}, None, True),
+        ("Front Door", "digital", {"on": "Closed", "off": 0}, None, True),
+        ("Front Door", "digital", {}, None, True),
+        ("Front Door", "digital", "Closed", None, True),
+        ("Front Door", "digital", {"on": 1}, None, True),
+        ("Outdoor Light", "digital", {"on": "Closed", "off": "Open"}, None, True),
+        ("Alle Fenster zu", "digital", {"on": "Yes", "off": "No"}, None, True),
+        ("Haustür verriegelt", "digital", {"on": "Verriegelt", "off": "Entriegelt"}, None, True),
+        ("Doorbell", "digital", {"on": "Closed", "off": "Open"}, None, True),
+        ("Valve", "digital", {"on": "Closed", "off": "Open"}, None, True),
+        ("Front Door", "presence", {"on": "Closed", "off": "Open"}, BinarySensorDeviceClass.PRESENCE, True),
+        ("Front Door", "smoke", {"on": "Closed", "off": "Open"}, BinarySensorDeviceClass.SMOKE, True),
     ],
 )
 async def test_closed_label_requires_an_opening_contact(name, control_type, text, device_class, expected_on_for_one):
