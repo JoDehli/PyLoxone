@@ -73,7 +73,7 @@ class LoxoneTimedSwitch(ControlEntity, SwitchEntity):
         super().__init__(control, model="TimeSwitch")
         self.states = control.get("states") or {}
         self._attr_state = STATE_UNKNOWN
-        self._attr_is_on = STATE_UNKNOWN
+        self._attr_is_on = None
         self._icon = None
         self._delay_remain = 0.0
         self._delay_time_total = 0.0
@@ -124,17 +124,11 @@ class LoxoneTimedSwitch(ControlEntity, SwitchEntity):
         data = e.data
         should_update = False
 
-        # If we're currently unavailable but incoming data contains relevant keys,
-        # schedule an async update immediately (preserves original behavior).
-        if not self._attr_available and (
-            self._deactivation_delay in data or self._deactivation_delay_total in data
-        ):
-            self.async_schedule_update_ha_state()
-
         if self._deactivation_delay in data:
             # Preserve original comparison to 0.0
             self._attr_is_on = False if data[self._deactivation_delay] == 0.0 else True
             self._delay_remain = int(data[self._deactivation_delay])
+            self._attr_available = True
             should_update = True
 
         if self._deactivation_delay_total in data:
@@ -142,9 +136,6 @@ class LoxoneTimedSwitch(ControlEntity, SwitchEntity):
             should_update = True
 
         if should_update:
-            # Make entity available if it wasn't and schedule a final update
-            if not self._attr_available:
-                self._attr_available = True
             self.async_schedule_update_ha_state()
 
     @property

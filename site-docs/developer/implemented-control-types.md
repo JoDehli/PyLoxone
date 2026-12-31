@@ -2,7 +2,7 @@
 
 Current state of the Loxone control types from the [Loxone Structure File](https://www.loxone.com/wp-content/uploads/datasheets/StructureFile.pdf) in the integration: which file handles them and what is still missing. The user-facing summary is on [Supported devices](../supported-devices.md). All files are in `custom_components/loxone/`.
 
-Status: **implemented** = covers the Structure File spec, **partial** = works, with the gaps listed, **missing** = no entity.
+Status, the same as on the user page: **implemented** (✅) = everyday use works completely, at most minor functions are missing; **partial** (🟡) = works, but something users expect in everyday use is missing; **missing** (❌) = no entity. Known gaps are listed in both cases. The list covers every type in structure file 17.3.
 
 Types marked `controls/…` are registered in the `controls/` package (see [Adding a control type](adding-a-control-type.md)). The File column names the registry module first, then the platform module that holds the entity class.
 
@@ -10,19 +10,23 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `LightControllerV2` | `controls/lights.py` → `light.py`, `switch.py` | partial | Moods as effects, master brightness (a single Dimmer/EIBDimmer circuit acts as master when there is no `masterValue`), on/off from moods and master value. `favoriteMoods` / `additionalMoods` unused; mood-maintenance commands missing. Presence detection is switched with the action `loxone.set_presence_detection` (`presence/on`, `presence/off`) |
+| `LightControllerV2` | `controls/lights.py` → `light.py`, `switch.py` | partial | Moods as effects, master brightness (a single Dimmer/EIBDimmer circuit acts as master when there is no `masterValue`), on/off from moods and master value. `favoriteMoods` / `additionalMoods` are the attributes `favorite_moods` / `additional_moods`; the mood, circuit and color commands are actions, see `light_actions.py`. The favorite colors can be set but not read. Presence detection is switched with the action `loxone.set_presence_detection` (`presence/on`, `presence/off`) |
+| `ColorPickerV2` | `controls/lights.py` → `light.py` (sub-control, classes in `lights/colorpickers.py`) | partial | HSV and color temperature work. Sequences, daylight and favorite colors are set with actions on the light controller (`light_actions.py`); the favorite colors are not read |
 | `Dimmer`, `EIBDimmer` | `controls/dimmers.py` → `light.py` (classes in `lights/dimmer.py`) | implemented | Cosmetic only: no min/max/step attributes |
-| `ColorPickerV2` (also `ColorPicker`) | `light.py` (sub-control) | partial | HSV and color temperature work. Sequences and favorites missing; V1 `ColorPicker` unsupported |
+| `CentralLightController` | `controls/central.py` → `light` | partial | One light entity. On and off send `selectedcontrols/{ids}/on` and `.../reset` for all members; no entity without member ids. No states of its own: on if any member light controller is on (`activeMoods`; in the manual mode the circuits decide, as for the light controller itself). Attribute `members`. `setMoods` not implemented |
 | `LightController` | – | missing | |
+| `ColorPicker` | – | missing | Only a subcontrol of `LightController` |
+| `LightsceneRGB` | – | missing | |
 
-## Blinds, windows, gates
+## Blinds, windows and gates
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `Jalousie` | `controls/covers.py` → `cover.py` | implemented | `up/pulse`, `down/pulse`, `up`/`UpOff` and `down`/`DownOff` are used by the action `loxone.step_cover`. Commands `manualPosBlind`, `setAdjustingEndPos`, `endPosAdjustment` not used |
+| `Jalousie` | `controls/covers.py` → `cover.py` | implemented | `up/pulse`, `down/pulse`, `up`/`UpOff` and `down`/`DownOff` are used by the action `loxone.step_cover`. Commands `manualPosBlind`, `setAdjustingEndPos`, `endPosAdjustment` not used. States `locked` and `safetyActive` are not exposed |
 | `Window` | `controls/covers.py` → `cover.py` | implemented | `open/on`, `open/off`, `close/on` and `close/off` are used by the action `loxone.step_cover`. `slightlyOpen/` is exposed as the service `loxone.window_slightly_open`; `lockedReason` and the window type are read as attributes |
 | `Gate` | `controls/covers.py` → `cover.py` | implemented | `preventOpen` / `preventClose` are the attributes `prevent_open` / `prevent_close`. `partiallyOpen` (spelled as in the Loxone web interface, `PartiallyOpen` in the structure file) is used by the action `loxone.gate_partially_open`; the command was checked on a Miniserver from a closed gate. Commands `forceOpen`, `forceClose`, `getState` not used |
 | `WindowMonitor` | `controls/window_monitor.py` → `binary_sensor.py`, `sensor.py` | implemented | |
+| `CentralJalousie`, `CentralWindow`, `CentralGate` | – | missing | Same `selectedcontrols/{ids}/{command}` scheme as `CentralLightController` |
 
 ## Switches and inputs
 
@@ -35,6 +39,9 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `ValueSelector` | `controls/basic.py` → `number.py` | implemented | States `increaseOnly`, `jLocked` not used |
 | `TextInput` | `controls/basic.py` → `sensor.py`, `text.py` | implemented | `jLocked` and limits not used |
 | `Radio` | `controls/radio.py` → `select.py` | implemented | `jLocked` is decoded and a locked block rejects selections. Commands `next` / `prev` missing |
+| `UpDownDigital`, `LeftRightDigital` | – | missing | "UpDownLeftRight digital" in the structure file |
+| `UpDownAnalog`, `LeftRightAnalog` | – | missing | "UpDownLeftRight analog" in the structure file |
+| `Sequential` | – | missing | |
 
 ## Sensors
 
@@ -42,49 +49,95 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 |---|---|---|---|
 | `InfoOnlyAnalog` | `controls/basic.py` → `sensor.py` | implemented | State `error` not used. The JSON sometimes uses the type name `analog` |
 | `InfoOnlyDigital` | `controls/basic.py` → `binary_sensor.py` | implemented | `text` / `image` / `color` not used. The JSON sometimes uses the type name `digital`. Reports `unknown` until the first event |
-| `InfoOnlyText` | `controls/basic.py` → `sensor.py` | implemented | `details.format` ignored; no 255-character cap |
+| `InfoOnlyText` | `controls/basic.py` → `sensor.py` | implemented | `details.format` ignored; no 255-character cap. `InfoOnlyText` and `TextState` controls without a letter or digit in their name are named after the `SystemScheme` that references them (`controls/scheme_cells.py`) and start disabled |
 | `TextState` | `controls/basic.py` → `sensor.py` | implemented | Read-only. State capped at 255 characters, full text in the `text` attribute. `textAndIcon` is treated as plain text and not yet verified against a live event |
 | `Meter` | `controls/meters.py` → `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |
-| `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | Commands `{value}`, `time/{value}`, `presence/{value}`, `deactivate/{value}` missing |
-| `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | implemented | Alarm state from `level`. `level` and `alarmCause` are the attributes `alarm_level` and `alarm_causes`. States `nextLevel`, `nextLevelDelay`, `nextLevelDelayTotal`, `acousticAlarm`, `testAlarm`, `startTime`, `timeServiceMode` and `areAlarmSignalsOff` not used. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
+| `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | `activeSince`, `locked`, `infoText` and `time` are the attributes `active_since`, `locked`, `locked_reason` and `overrun_time`; `activeUntil` and `lockedUntil`, which the spec does not name, are `active_until` and `locked_until`. `presence/{value}`, `deactivate/{value}` and `time/{value}` are the actions `loxone.activate_presence`, `loxone.deactivate_presence` and `loxone.set_presence_overrun_time`; the spec names no unit, they send seconds. Command `{value}` and the tracker sub-control are not used |
+| `CentralPresence` | – | missing | The structure file lists the type, but no commands |
+| `StatusMonitor` | – | missing | |
+| `Tracker` | – | missing | Also a subcontrol of other types |
 
 ## Climate and ventilation
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `IRoomControllerV2` | `controls/hvac.py` → `climate.py`, `switch.py`, `sensor.py` | partial | A single target in an automatic mode sends `setComfortModeTemp` (the offset) by default, or, with the option *Room controller: set temperature as* = manual override, `override/3/{until}/{temp}`; the service `loxone.set_temporary_temperature` sends the same command with a chosen duration. `until` is seconds since 2009-01-01 UTC and is required: without it no override starts. `setecoplus*` commands are undocumented but accepted by the Miniserver. The temperature settings are read-only attributes of the climate entity: `comfort_temperature`, `comfort_temperature_cool`, `absent_min_offset`, `absent_max_offset`, `frost_protect_temperature`, `heat_protect_temperature`. The schedule (subcontrol `IRCV2Daytimer`) is the attribute `schedule`, changed with `loxone.set_schedule` (`set/`), see `irc_schedule.py`; the operating modes and their order with `loxone.set_schedule_modes` (`modeslist/`). The current native target, the temporary comfort and excess energy offsets, the window state and the parsed override entries are exposed as read-only attributes when available. |
+| `IRoomControllerV2` | `controls/hvac.py` → `climate.py`, `switch.py`, `sensor.py` | partial | A single target in an automatic mode sends `setComfortModeTemp` (the offset) by default, or, with the option *Room controller: set temperature as* = manual override, `override/3/{until}/{temp}`; the service `loxone.set_temporary_temperature` sends the same command with a chosen duration. `until` is seconds since 2009-01-01 UTC and is required: without it no override starts. `setecoplus*` commands are undocumented but accepted by the Miniserver. The temperature settings are read-only attributes of the climate entity: `comfort_temperature`, `comfort_temperature_cool`, `absent_min_offset`, `absent_max_offset`, `frost_protect_temperature`, `heat_protect_temperature`. The schedule (subcontrol `IRCV2Daytimer`) is the attribute `schedule`, changed with `loxone.set_schedule` (`set/`), see `irc_schedule.py`; the operating modes and their order with `loxone.set_schedule_modes` (`modeslist/`). The current native target, the temporary comfort and excess energy offsets, the window state and the parsed override entries are exposed as read-only attributes when available. Further commands are actions, see `irc_actions.py`. Missing: `setshadingtemperaturecool` / `setshadingtemperatureheat`, `setComfortTolerance`, `setCoolingBoundary` / `setHeatingBoundary`, `activatePresenceSchedule`, `setFan` / `setAirDir` |
 | `IRoomController` | `controls/hvac.py` → `climate.py` | partial | Timer commands, `stop` / `error` / `manualMode` missing; undocumented valve/prepare states to verify |
-| `AcControl` | `controls/hvac.py` → `climate.py` | partial | Direct state access, `minTemp` / `maxTemp` ignored, stray `setMode` on power-off; no real instance tested |
+| `AcControl` | `controls/hvac.py` → `climate.py` | partial | `minTemp` / `maxTemp` ignored, stray `setMode` on power-off; `pauseUntil` / `pauseReason`, timed override and silent mode missing; no real instance tested |
 | `ClimateController`, `ClimateControllerUS` | `controls/hvac.py` → `sensor.py`, `climate_controller.py` | partial | Linked-room demand relay. [Stage, status, demand percentages and switch-on threshold](../sensors.md#heating-diagnostics) are exposed on both types when reported. Attributes and actions (`setMode`, `setMinimumTempCooling`, `setMaximumTempHeating`) are in `climate_controller.py`. On firmware 17.3 both blocks report `ClimateControllerUS`; `details.ctype` is 510 for the HVAC Controller and 487 for the Heating and Cooling Controller. Both use the modes 0 off, 1 auto, 2 heating, 3 cooling (recorded in the web interface). The structure file specification and the web interface disagree on which bit of `connectedParameters` (6 or 7) belongs to which outdoor temperature limit; the specification is used, not checked on a Miniserver. The older states of `ClimateController` (`autoMode`, `heatingTempBoundary`, ...) are not read. Missing: `setServiceMode`, `ventilation`, `useEmergency` and the timer commands |
-| `Ventilation` | `controls/fans.py` → `fan.py` | partial | Speed and presets on the fan platform, plus presence (binary sensor) and humidity, air-quality and outdoor-temperature (sensors) as sub-entities, which older versions created on the fan platform. Presets come from `details.modes` and are sent with `setTimer`; the preset `Auto` sends `setTimer/0`. Timer profiles and the `setPresence…` / `setAbsence…` commands missing |
+| `Ventilation` | `controls/fans.py` → `fan.py` | partial | Speed and presets on the fan platform, plus presence (binary sensor) and humidity, air-quality and outdoor-temperature (sensors) as sub-entities, which older versions created on the fan platform. Presets come from `details.modes` and are sent with `setTimer`; the preset `Auto` sends `setTimer/0`. State `ventReason` is not exposed. Timer profiles, `ackFilterChange` and the `setPresence…` / `setAbsence…` commands missing |
+| `Heatmixer` | – | missing | |
+| `SolarPumpController` | – | missing | |
+
+## Water and wellness
+
+| Control type | File | Status | Open gaps |
+|---|---|---|---|
+| `PoolController` | – | missing | |
+| `Sauna` | – | missing | |
+| `Irrigation` | – | missing | |
 
 ## Energy
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `Wallbox2` (Wallbox Gen. 2) | `controls/wallbox2.py` → `wallbox2.py` → `switch.py`, `select.py`, `number.py`, `binary_sensor.py` | implemented | Commands `allow/on`, `allow/off`, `setmode/<id>`, `manualLimit/<kW>`. `min`/`max` are assumed to be kW and verified only on an 11 kW Wallbox Gen. 2 |
+| `Wallbox2` (Wallbox Gen. 2) | `controls/wallbox2.py` → `wallbox2.py` → `switch.py`, `select.py`, `number.py`, `binary_sensor.py` | partial | Commands `allow/on`, `allow/off`, `setmode/<id>`, `manualLimit/<kW>`. `min`/`max` are assumed to be kW and verified only on an 11 kW Wallbox Gen. 2. States `actual`, `total`, `session`, `modeUnplug`, `priority`, `pricePerHour`, `pricePerkWh` and `limitedBy` not used |
+| `EFM`, `EnergyFlowMonitor` (Energy Flow Monitor) | `controls/energy_flow_monitor.py` → `energy_flow_monitor.py` | partial | Read-only. One sensor (`Gpwr`); all other values and the node tree are attributes. Miniservers send the type `EFM` and the uuid of a state in `actualEfmState`; the spec documents `EnergyFlowMonitor` and the name of the state. `get/{period}` and `getNodeValue/{period}/{uuids}` are sent over HTTP by the action `loxone.get_energy_flow`; node uuids are separated by a comma as in the Loxone app, the spec documents a semicolon. Missing: statistics over time (StatisticV2), totals of the rest node (the Miniserver leaves it out of the reply). Sensor and action verified on a Miniserver Gen. 2 (firmware 17.3.12.11) with grid, loads and groups; production, export and storage are not verified |
 | `LoadManager` | `controls/load_manager.py` → `load_manager.py` (sensor and binary_sensor platforms) | implemented | Read-only; the spec lists no commands. Power names follow `mode` (`currentPower` is "Average power" in Peak and Peak Overload mode, `peakOverloadPower` is "Current power" in Peak Overload mode). `lockedLoads` / `statusLoads` are bitmasks ("First Bit -> First Load"), also verified on firmware 17.3 with twelve loads. `availablePowerPeak`, `reducedLoads` and `isAnalog` are not in the structure file (16.0); their entities are disabled by default. `jLocked` is not exposed |
+| `CarCharger` | – | missing | |
+| `Wallbox` | – | missing | Not described in structure file 17.3 |
+| `WallboxManager` | – | missing | |
+| `EnergyManager` | – | missing | |
+| `EnergyManager2` | – | missing | |
+| `Fronius` | – | missing | |
+| `PowerUnit` | – | missing | |
+| `PVProductionForecast` | – | missing | |
+| `SpotPriceOptimizer` | – | missing | |
 
-## Security, audio, intercom
+## Security and access
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `Alarm` | `controls/alarm_media.py` → `alarm_control_panel.py` | implemented | Arm home/night → `delayedon/0`, arm away/vacation → `delayedon/1` (Loxone has no separate night or vacation mode, so the state shows as armed home/away) |
+| `Alarm` | `controls/alarm_media.py` → `alarm_control_panel.py` | partial | Arm home/night → `delayedon/0`, arm away/vacation → `delayedon/1` (Loxone has no separate night or vacation mode, so the state shows as armed home/away). Commands `on/{number}` (without delay), `quit` and `dismv/{number}` missing; the triggered sensors (subcontrol `Tracker`) are not read |
+| `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | partial | Alarm state from `level`, always with the device class smoke. `level` and `alarmCause` are the attributes `alarm_level` and `alarm_causes`. States `nextLevel`, `nextLevelDelay`, `nextLevelDelayTotal`, `acousticAlarm`, `testAlarm`, `startTime`, `timeServiceMode` and `areAlarmSignalsOff` not used. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
+| `AlarmChain` | – | missing | |
+| `AalEmergency` | – | missing | |
+| `AalSmartAlarm` | – | missing | |
+| `CentralAlarm` | – | missing | Same `selectedcontrols/{ids}/{command}` scheme as `CentralLightController` |
+| `NfcCodeTouch` | – | missing | |
+| `MailBox` | – | missing | |
+
+## Audio and intercom
+
+| Control type | File | Status | Open gaps |
+|---|---|---|---|
 | `AudioZoneV2` | `controls/alarm_media.py` → `media_player.py` | partial | Transport only (play, pause, next, previous, volume, step; stop maps to pause). Missing: `tts`, favorites, presence/bluetooth, availability from `serverState`. Zones with `volumeModes: 2` get wrong absolute-volume commands |
-| `Intercom` | `controls/intercoms.py` → `switch.py` | partial | V1 sub-controls as switches only. The doorbell (`bell` state) and `answer` are not visible; `securedDetails` unused |
+| `Intercom` | `controls/intercoms.py` → `switch.py` | partial | V1 sub-controls as switches only. The doorbell (`bell` state) and `answer` are not visible; `lastBellEvents` and `securedDetails` unused |
 | `IntercomV2` (Gen 2) | `controls/intercom_v2.py` → `intercom/` → `binary_sensor.py`, `switch.py`, `button`, `sensor` | partial | No camera or two-way audio. Intercoms of a trust member and custom devices are skipped. Secured Intercoms and outputs get no entities. The output buttons send `pulse`, which is not documented for Intercom subcontrols, and are untested on hardware |
+| `AudioZone` | – | missing | |
+| `CentralAudioZone` | – | missing | Same `selectedcontrols/{ids}/{command}` scheme as `CentralLightController` |
 
-## Timers, central objects and other blocks
-
-Central objects and other blocks registered in the `controls/` package.
+## Timers and schedules
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `CentralLightController` | `controls/central.py` → `light` | partial | One light entity. On and off send `selectedcontrols/{ids}/on` and `.../reset` for all members; no entity without member ids. No states of its own: on if any member light controller is on (`activeMoods`; in the manual mode the circuits decide, as for the light controller itself). Attribute `members`. `setMoods` not implemented |
+| `Daytimer` | `controls/daytimer.py` → `sensor` | partial | The actions `loxone.daytimer_start_override`, `loxone.daytimer_stop_override`, `loxone.daytimer_activate` (`pulse`) and `loxone.daytimer_set_schedule` (`set/`, see `daytimer_schedule.py`) are registered in `sensor.py`. `entriesAndDefaultValue` is the attribute `schedule`. The commands `default` and `modeslist` are not used. `override` is the remaining time in seconds, sent every second; the sensor shows the end instead (`override_until`). Commands verified on 17.3 with a digital and an analog Daytimer |
+| `AlarmClock` | – | missing | |
+| `PulseAt` | – | missing | |
+| `Hourcounter` | – | missing | |
 
-## Not implemented
+## Other devices
 
-`AlarmChain`, `AlarmClock`, `LightController`.
+| Control type | File | Status | Open gaps |
+|---|---|---|---|
+| `Remote` | – | missing | |
+| `SteakThermo` | – | missing | |
+| `TouchDisplayController` | – | missing | |
+| `WallDisplayController` | – | missing | |
+
+## App links and views
+
+`Application`, `MsShortcut`, `SystemScheme` and `Webpage` are links and views for the Loxone app and get no entity of their own.
 
 ## Sources
 

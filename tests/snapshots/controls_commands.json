@@ -157,6 +157,7 @@
       "device_class": "presence",
       "device_type": "presence",
       "friendly_name": "Hallway Presence",
+      "overrun_time": null,
       "platform": "loxone",
       "room": "Hall",
       "state_uuid": "36333734-014d-9336-ffff-d303134632d3000077",
@@ -2097,6 +2098,18 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "InfoOnlyText",
+      "friendly_name": "Free Places",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6005"
+    },
+    "entity_id": "sensor.free_places",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
       "category": "Energy",
       "connected_inputs": 1,
       "cool_demand": 0,
@@ -2143,6 +2156,129 @@
   {
     "entity_id": "sensor.kitchen_kitchen_ventilation_humidity",
     "skipped": "unavailable after feeding"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "co2_factor": null,
+      "device_class": "power",
+      "device_type": "EFM",
+      "friendly_name": "Energy Flow",
+      "grid_power": null,
+      "icon": "mdi:transmission-tower",
+      "nodes": [
+        {
+          "control_uuid": null,
+          "icon": null,
+          "nodes": [],
+          "rest_name": null,
+          "show_rest": false,
+          "title": "Grid",
+          "type": "Grid",
+          "uuid": "5e1ec705-0020-4a7b-9c3d-1a2b3c4d5f20",
+          "value": null
+        },
+        {
+          "control_uuid": null,
+          "icon": null,
+          "nodes": [],
+          "rest_name": null,
+          "show_rest": false,
+          "title": "Solar",
+          "type": "Production",
+          "uuid": "5e1ec705-0021-4a7b-9c3d-1a2b3c4d5f21",
+          "value": null
+        },
+        {
+          "control_uuid": null,
+          "icon": null,
+          "nodes": [
+            {
+              "control_uuid": null,
+              "icon": null,
+              "nodes": [],
+              "rest_name": null,
+              "show_rest": false,
+              "title": "Kitchen",
+              "type": "Load",
+              "uuid": "5e1ec705-0023-4a7b-9c3d-1a2b3c4d5f23",
+              "value": null
+            }
+          ],
+          "rest_name": null,
+          "show_rest": false,
+          "title": "Ground floor",
+          "type": "Group",
+          "uuid": "5e1ec705-0022-4a7b-9c3d-1a2b3c4d5f22",
+          "value": null
+        }
+      ],
+      "platform": "loxone",
+      "power_unit": "kW",
+      "price_export": null,
+      "price_import": null,
+      "production_power": null,
+      "rest_name": null,
+      "room": "Parlour",
+      "show_rest": false,
+      "state_class": "measurement",
+      "storage_power": null,
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec705-0001-4a7b-9c3d-1a2b3c4d5f01"
+    },
+    "entity_id": "sensor.parlour_energy_flow",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
+      "analog": true,
+      "category": "Comfort",
+      "device_type": "Daytimer",
+      "friendly_name": "Heating Schedule",
+      "icon": "mdi:calendar-clock",
+      "mode": "Monday",
+      "mode_id": 3,
+      "needs_activation": null,
+      "override_active": false,
+      "override_until": null,
+      "platform": "loxone",
+      "reset_active": null,
+      "room": "Parlour",
+      "supported_features": 1,
+      "unit_of_measurement": "\u00b0C",
+      "uuid": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f01"
+    },
+    "entity_id": "sensor.parlour_heating_schedule",
+    "state": "1.0"
+  },
+  {
+    "attributes": {
+      "analog": false,
+      "category": "Comfort",
+      "device_class": "enum",
+      "device_type": "Daytimer",
+      "friendly_name": "Light Schedule",
+      "icon": "mdi:calendar-clock",
+      "mode": "Monday",
+      "mode_id": 3,
+      "needs_activation": null,
+      "options": [
+        "off",
+        "on"
+      ],
+      "override_active": false,
+      "override_until": null,
+      "platform": "loxone",
+      "reset_active": null,
+      "room": "Parlour",
+      "supported_features": 1,
+      "text_off": "Lights off",
+      "text_on": "Lights on",
+      "uuid": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f09",
+      "value_text": "Lights on"
+    },
+    "entity_id": "sensor.parlour_light_schedule",
+    "state": "on"
   },
   {
     "attributes": {

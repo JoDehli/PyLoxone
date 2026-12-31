@@ -203,6 +203,16 @@
         "cooling": "Kühlen",
         "off": "Aus"
       }
+    },
+    "energy_flow_period": {
+      "options": {
+        "actual": "Jetzt",
+        "day": "Tag",
+        "week": "Woche",
+        "month": "Monat",
+        "year": "Jahr",
+        "lifetime": "Gesamt"
+      }
     }
   },
   "services": {
@@ -245,6 +255,28 @@
         "device": {
           "name": "Entität",
           "description": "Entität des Bausteins. Hat Vorrang vor der UUID."
+        }
+      }
+    },
+    "get_energy_flow": {
+      "name": "Energiefluss abrufen",
+      "description": "Fragt den Miniserver nach den Werten eines Energieflussmonitors: die Leistung jetzt oder die Energie des laufenden Tages, der Woche, des Monats, des Jahres oder insgesamt. Gib eine Entität oder eine UUID an.",
+      "fields": {
+        "device": {
+          "name": "Entität",
+          "description": "Entität des Energieflussmonitors."
+        },
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID des Energieflussmonitors, statt einer Entität."
+        },
+        "period": {
+          "name": "Zeitraum",
+          "description": "Der gewünschte Zeitraum."
+        },
+        "nodes": {
+          "name": "Knoten",
+          "description": "UUIDs der gewünschten Knoten aus dem Attribut „nodes“. Standard sind die obersten Knoten."
         }
       }
     },
@@ -321,6 +353,36 @@
     "gate_partially_open": {
       "name": "Tor teilweise öffnen",
       "description": "Loxone Tor in die teilweise geöffnete Position bringen. Benötigt Miniserver 14.2.6.12 oder neuer."
+    },
+    "activate_presence": {
+      "name": "Anwesenheit aktivieren",
+      "description": "Schaltet die Anwesenheit eines Loxone Präsenzmelders für eine bestimmte Zeit ein.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Anwesenheit eingeschaltet bleibt."
+        }
+      }
+    },
+    "deactivate_presence": {
+      "name": "Anwesenheit deaktivieren",
+      "description": "Schaltet die Anwesenheit eines Loxone Präsenzmelders für eine bestimmte Zeit aus.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Anwesenheit ausgeschaltet bleibt."
+        }
+      }
+    },
+    "set_presence_overrun_time": {
+      "name": "Nachlaufzeit der Anwesenheit festlegen",
+      "description": "Legt fest, wie lange ein Loxone Präsenzmelder nach der letzten Erkennung eingeschaltet bleibt. Wird abgelehnt, wenn die Zeit in Loxone Config durch die Logik vorgegeben ist.",
+      "fields": {
+        "duration": {
+          "name": "Nachlaufzeit",
+          "description": "Wie lange die Anwesenheit nach der letzten Erkennung eingeschaltet bleibt."
+        }
+      }
     },
     "set_temporary_temperature": {
       "name": "Temperatur vorübergehend festlegen",
@@ -725,6 +787,38 @@
         "maximum_heating": {
           "name": "Maximum für Heizen",
           "description": "Über dieser Außentemperatur wird nicht geheizt."
+        }
+      }
+    },
+    "daytimer_start_override": {
+      "name": "Schaltuhr übersteuern",
+      "description": "Den Ausgang einer Loxone Schaltuhr für eine bestimmte Zeit übersteuern.",
+      "fields": {
+        "value": {
+          "name": "Wert",
+          "description": "Ausgangswert während der Übersteuerung (0 oder 1 bei einer digitalen Schaltuhr)."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Übersteuerung dauert."
+        }
+      }
+    },
+    "daytimer_stop_override": {
+      "name": "Übersteuerung der Schaltuhr beenden",
+      "description": "Eine laufende Übersteuerung einer Loxone Schaltuhr beenden."
+    },
+    "daytimer_activate": {
+      "name": "Schaltuhr aktivieren",
+      "description": "Den aktuellen Eintrag einer Loxone Schaltuhr bestätigen, der eine Aktivierung braucht. Erst danach gilt sein Wert."
+    },
+    "daytimer_set_schedule": {
+      "name": "Schaltzeiten der Schaltuhr setzen",
+      "description": "Die Einträge einzelner Betriebsmodi (Tage) einer Loxone Schaltuhr ersetzen. Die übrigen bleiben unverändert.",
+      "fields": {
+        "days": {
+          "name": "Tage",
+          "description": "Liste der Betriebsmodi mit ihren Einträgen. Zeiten sind Minuten seit Mitternacht. Eine analoge Schaltuhr braucht pro Eintrag einen Wert, eine digitale hat keinen."
         }
       }
     }

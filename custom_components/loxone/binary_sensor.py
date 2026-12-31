@@ -6,14 +6,18 @@
 from __future__ import annotations
 
 import logging
+from datetime import timedelta
 from typing import Any
 
+import voluptuous as vol
 from homeassistant.components.binary_sensor import (BinarySensorDeviceClass,
                                                     BinarySensorEntity)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (CONF_VALUE_TEMPLATE,
                                  STATE_OFF, STATE_ON, STATE_UNKNOWN)
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import config_validation as cv, entity_platform
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
@@ -22,7 +26,7 @@ from homeassistant.const import Platform
 from . import LoxoneEntity
 from .controls import SetupContext, build_control_entities
 from .controls.base import ControlEntity
-from .helpers import (get_or_create_device)
+from .helpers import get_datetime_from_loxone, get_or_create_device
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -33,6 +37,17 @@ LOXONE_DEVICE_CLASS_MAP: dict[str, BinarySensorDeviceClass] = {
     "presence": BinarySensorDeviceClass.PRESENCE,
     "smoke": BinarySensorDeviceClass.SMOKE,
 }
+
+MIN_PRESENCE_DURATION = timedelta(seconds=1)
+
+
+async def _async_presence_action(entity: Any, call) -> None:
+    """Handler of the presence actions. They are registered for the whole
+    binary sensor platform, so other sensors get a clear error."""
+    if not isinstance(entity, LoxonePresenceSensor):
+        raise ServiceValidationError(f"{entity.entity_id} is not a Loxone presence detector")
+    getattr(entity, call.service)(call.data["duration"])
+
 
 # SmokeAlarm control ("Fire/water alarm"), structure file V17.0, p. 120.
 SMOKE_ALARM_LEVELS = {0: "none", 1: "pre_alarm", 2: "main_alarm"}
@@ -90,6 +105,18 @@ async def async_setup_entry(
         )
     )
     async_add_entities(entities)
+
+    platform = entity_platform.async_get_current_platform()
+    for action in ("activate_presence", "deactivate_presence", "set_presence_overrun_time"):
+        platform.async_register_entity_service(
+            action,
+            {
+                vol.Required("duration"): vol.All(
+                    cv.time_period, vol.Range(min=MIN_PRESENCE_DURATION)
+                )
+            },
+            _async_presence_action,
+        )
 
 
 class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
@@ -190,6 +217,91 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
         if self._state == STATE_UNKNOWN:
             return None
         return self._state == self._on_state
+
+
+class LoxonePresenceSensor(LoxoneDigitalSensor):
+    """A ``PresenceDetector``: the presence, its other states and its commands.
+
+    The Structure File (17.0) names no unit for the durations of ``time/``,
+    ``presence/`` and ``deactivate/``; a Miniserver takes them as seconds.
+    ``activeUntil`` and ``lockedUntil`` are not in the Structure File; they
+    are times like ``activeSince``.
+    """
+
+    _TIMES = {
+        "activeSince": "active_since",
+        "activeUntil": "active_until",
+        "lockedUntil": "locked_until",
+    }
+
+    def __init__(self, control: dict):
+        super().__init__(control)
+        self._times: dict[str, str | None] = {}
+        self._locked: bool | None = None
+        self._locked_reason: str | None = None
+        self._overrun_time: float | None = None
+
+    async def event_handler(self, e):
+        changed = False
+        for state in self._TIMES:
+            if (uuid := self.states.get(state)) and uuid in e.data:
+                # Seconds since 2009; 0 when there is no such time.
+                value = e.data[uuid]
+                self._times[state] = (
+                    get_datetime_from_loxone(value * 1000).isoformat() if value else None
+                )
+                changed = True
+        if (uuid := self.states.get("locked")) and uuid in e.data:
+            self._locked = bool(e.data[uuid])
+            changed = True
+        if (uuid := self.states.get("infoText")) and uuid in e.data:
+            reason = e.data[uuid]
+            self._locked_reason = str(reason) if reason else None
+            changed = True
+        if (uuid := self.states.get("time")) and uuid in e.data:
+            self._overrun_time = e.data[uuid]
+            changed = True
+        # Last, so that one message gives one state with all its values.
+        await super().event_handler(e)
+        if changed and self._state_uuid not in e.data:
+            self.async_schedule_update_ha_state()
+
+    def _extra_attributes(self) -> dict[str, Any]:
+        """Only what the control has: older Miniservers miss some states."""
+        attributes: dict[str, Any] = {
+            name: self._times.get(state)
+            for state, name in self._TIMES.items()
+            if state in self.states
+        }
+        if "locked" in self.states:
+            attributes["locked"] = self._locked
+        if "infoText" in self.states:
+            # The Miniserver sends a text without a lock, too ("Off / Lock").
+            attributes["locked_reason"] = self._locked_reason if self._locked else None
+        if "time" in self.states:
+            attributes["overrun_time"] = self._overrun_time
+        return attributes
+
+    def activate_presence(self, duration: timedelta) -> None:
+        """Presence on for ``duration``, also when it is deactivated."""
+        # While deactivated, a Miniserver only lifts the deactivation on
+        # ``presence/`` and leaves the presence off.
+        if self._times.get("lockedUntil"):
+            self.send("deactivate/0")
+        self.send(f"presence/{int(duration.total_seconds())}")
+
+    def deactivate_presence(self, duration: timedelta) -> None:
+        """Presence off for ``duration``, whatever the sensors detect."""
+        self.send(f"deactivate/{int(duration.total_seconds())}")
+
+    def set_presence_overrun_time(self, duration: timedelta) -> None:
+        """How long presence stays on after the last detection."""
+        # Bit 0: the parameter is wired in Loxone Config, which wins.
+        if int(self.details.get("parameterConnections") or 0) & 1:
+            raise ServiceValidationError(
+                f"The overrun time of {self.entity_id} is set by the logic in Loxone Config"
+            )
+        self.send(f"time/{int(duration.total_seconds())}")
 
 
 def _whole_number(value: Any) -> int | None:
