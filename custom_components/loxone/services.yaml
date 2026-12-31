@@ -699,3 +699,48 @@ set_outdoor_temperature_limits:
       example: 18
       selector:
         number: {min: -60, max: 150, step: 0.5, unit_of_measurement: "°", mode: box}
+
+daytimer_start_override:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    value:
+      required: true
+      example: 21.5
+      selector:
+        number:
+          min: -100000
+          max: 100000
+          step: any
+          mode: box
+    duration:
+      required: true
+      example: "01:30:00"
+      selector:
+        duration:
+
+daytimer_stop_override:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+
+daytimer_activate:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+
+daytimer_set_schedule:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    days:
+      required: true
+      example: '[{"mode": 3, "entries": [{"from": 360, "to": 1320, "value": 21.5}]}]'
+      selector:
+        object:

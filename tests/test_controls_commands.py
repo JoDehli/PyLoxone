@@ -60,6 +60,7 @@ TYPE_VALUES = {
         "maxTp": 22.5, "maxPowerExceeded": 1, "lockedLoads": 1, "statusLoads": 2, "reducedLoads": 1,
     },
     "WindowMonitor": {"windowStates": "2", "numOpen": 1},
+    "Daytimer": {"modeList": '0:mode=0;name="Holiday",3:mode=3;name="Monday"', "mode": 3, "override": 0},
 }
 OWN_UUID_TYPES = {"IntercomSubControl", "InfoOnlyDigital", "InfoOnlyAnalog"}
 POSITION_STATES = {"position", "targetPosition", "shadePosition", "level"}

@@ -119,7 +119,52 @@ ACTIONS: dict[str, tuple[dict, str]] = {
 }
 
 
-class RoomControllerActionsMixin:
+class StoreScheduleMixin:
+    """Stores a schedule; the host class provides ``hass`` and ``uuidAction``
+    and calls ``_schedule_check`` when the Miniserver reports a new schedule."""
+
+    _schedule_lock: asyncio.Lock | None = None
+    _schedule_check: Callable[[], None] | None = None
+
+    async def _store_schedule(self, command: str, stored: Callable[[], bool]) -> None:
+        """Send a command and wait until the reported schedule is ``stored``."""
+        done = asyncio.get_running_loop().create_future()
+
+        def _check() -> None:
+            if not done.done() and stored():
+                done.set_result(None)
+
+        @callback
+        def _refused(event: Event) -> None:
+            """The reply to the command, which has a code."""
+            control = str(event.data.get("control", ""))
+            code = event.data.get("Code", 200)
+            name = command.split("/")[0]
+            if code != 200 and f"/{self.uuidAction}/{name}/" in control and not done.done():
+                done.set_exception(
+                    HomeAssistantError(
+                        f"The Miniserver refused the new schedule (code {code}). The Loxone "
+                        "user may lack the right to change operating times"
+                    )
+                )
+
+        self._schedule_check = _check
+        stop_listening = self.hass.bus.async_listen(EVENT, _refused)
+        try:
+            self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=command))
+            async with asyncio.timeout(SCHEDULE_TIMEOUT):
+                await done
+        except TimeoutError as err:
+            raise HomeAssistantError(
+                "The Miniserver did not confirm the new schedule. The Loxone "
+                "user may lack the right to change operating times"
+            ) from err
+        finally:
+            stop_listening()
+            self._schedule_check = None
+
+
+class RoomControllerActionsMixin(StoreScheduleMixin):
     """The actions; the host class provides ``hass``, ``uuidAction``,
     ``operating_mode``, ``get_state_value`` and the temperature limits."""
 
@@ -322,43 +367,6 @@ class RoomControllerActionsMixin:
     def _schedule_table(self) -> dict[str, Any]:
         """The entries as the Miniserver sent them."""
         return self._schedule_values[self._schedule_states["entriesAndDefaultValue"]]
-
-    async def _store_schedule(self, command: str, stored: Callable[[], bool]) -> None:
-        """Send a command and wait until the reported schedule is ``stored``."""
-        done = asyncio.get_running_loop().create_future()
-
-        def _check() -> None:
-            if not done.done() and stored():
-                done.set_result(None)
-
-        @callback
-        def _refused(event: Event) -> None:
-            """The reply to the command, which has a code."""
-            control = str(event.data.get("control", ""))
-            code = event.data.get("Code", 200)
-            name = command.split("/")[0]
-            if code != 200 and f"/{self.uuidAction}/{name}/" in control and not done.done():
-                done.set_exception(
-                    HomeAssistantError(
-                        f"The Miniserver refused the new schedule (code {code}). The Loxone "
-                        "user may lack the right to change operating times"
-                    )
-                )
-
-        self._schedule_check = _check
-        stop_listening = self.hass.bus.async_listen(EVENT, _refused)
-        try:
-            self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=command))
-            async with asyncio.timeout(SCHEDULE_TIMEOUT):
-                await done
-        except TimeoutError as err:
-            raise HomeAssistantError(
-                "The Miniserver did not confirm the new schedule. The Loxone "
-                "user may lack the right to change operating times"
-            ) from err
-        finally:
-            stop_listening()
-            self._schedule_check = None
 
 
 async def async_handle_action(entity: Any, call, method: str, fields: list[str]) -> None:
