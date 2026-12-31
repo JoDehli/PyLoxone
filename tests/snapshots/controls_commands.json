@@ -2160,6 +2160,50 @@
   {
     "attributes": {
       "category": "Comfort",
+      "confirmation_needed": false,
+      "current_entry": null,
+      "device_class": "timestamp",
+      "device_type": "AlarmClock",
+      "enabled": true,
+      "entries": [
+        {
+          "active": true,
+          "id": "1",
+          "modes": [
+            3,
+            4
+          ],
+          "name": "Workday",
+          "time": "06:30:00"
+        }
+      ],
+      "friendly_name": "Bedroom Alarm",
+      "icon": "mdi:alarm",
+      "next_entry": "Workday",
+      "platform": "loxone",
+      "prepare_duration": 600.0,
+      "ring_duration": 300.0,
+      "ringing": false,
+      "ringing_until": null,
+      "room": "Parlour",
+      "snooze_duration": 360.0,
+      "snooze_until": null,
+      "supported_features": 2,
+      "uuid": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7001",
+      "wake_sound": "Bells",
+      "wake_sounds": [
+        "Birds",
+        "Bells"
+      ],
+      "wake_volume": 40,
+      "wake_volume_rising": true
+    },
+    "entity_id": "sensor.parlour_bedroom_alarm",
+    "state": "2026-12-24T06:00:00+00:00"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "co2_factor": null,
       "device_class": "power",
       "device_type": "EFM",
