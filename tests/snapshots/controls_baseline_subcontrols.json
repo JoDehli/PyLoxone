@@ -1302,6 +1302,9 @@
       "auto_state": "off",
       "automatic_text": "",
       "category": "Doors",
+      "closed_tilt_positions": [
+        0
+      ],
       "current_position": null,
       "current_position_loxone_style": -1,
       "current_shade_mode": " ",
@@ -1310,9 +1313,10 @@
       "friendly_name": "Terrace Jalousie",
       "is_closed": null,
       "is_sun_automation_enabled": "off",
+      "open_tilt_position": 100,
       "platform": "loxone",
       "room": "Parlour",
-      "supported_features": 1039,
+      "supported_features": 3263,
       "target_position": null,
       "uuid": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0"
     },
@@ -1338,12 +1342,17 @@
     "entity_id": "cover.parlour_terrace_jalousie",
     "original_name": "Terrace Jalousie",
     "registry": {
-      "capabilities": null,
+      "capabilities": {
+        "closed_tilt_positions": [
+          0
+        ],
+        "open_tilt_position": 100
+      },
       "entity_category": "None",
       "has_entity_name": false,
       "original_device_class": "blind",
       "original_icon": null,
-      "supported_features": 1039,
+      "supported_features": 3263,
       "translation_key": null,
       "unit_of_measurement": null
     },
