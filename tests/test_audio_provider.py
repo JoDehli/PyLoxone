@@ -128,6 +128,24 @@ async def test_active_provider_changes_with_the_reload(hass, mock_connection, mo
     assert ("external", True) not in seen
 
 
+async def test_no_active_provider_if_the_media_player_setup_fails(
+    hass, mock_connection, mock_entry, setup_loxone_entry, monkeypatch
+):
+    entry = await setup_loxone_entry(mock_entry)
+
+    def _fail(*args):
+        raise RuntimeError("setup failed on purpose")
+
+    with monkeypatch.context() as patch:
+        patch.setattr("custom_components.loxone.media_player.build_control_entities", _fail)
+        await _set_option(hass, entry, "external")  # also checks that the entry is LOADED
+        assert async_get_active_audio_provider(hass, entry.entry_id) is None
+
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert async_get_active_audio_provider(hass, entry.entry_id) == "external"
+
+
 async def test_active_provider_needs_a_loaded_loxone_entry(hass, mock_connection, mock_entry, setup_loxone_entry):
     entry = await setup_loxone_entry(_external_entry(mock_entry))
     assert async_get_active_audio_provider(hass, entry.entry_id) == "external"

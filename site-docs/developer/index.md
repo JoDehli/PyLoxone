@@ -49,7 +49,7 @@ from custom_components.loxone.audio_provider import async_get_active_audio_provi
 async_get_active_audio_provider(hass, entry_id)  # "builtin", "external" or None
 ```
 
-`None` means that the entry is not completely set up, for example during the reload. To wait for a change, listen to Home Assistant's `SIGNAL_CONFIG_ENTRY_CHANGED` and ask again. Move the registry entries only when the result is `external`.
+`None` means that the entry is not completely set up, for example during the reload, or that the setup of its `media_player` platform failed. Home Assistant marks the entry as loaded in that case too. To wait for a change, listen to Home Assistant's `SIGNAL_CONFIG_ENTRY_CHANGED` and ask again. Move the registry entries only when the result is `external`.
 
 ## Working on the documentation
 

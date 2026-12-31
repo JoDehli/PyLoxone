@@ -752,10 +752,6 @@ async def async_setup_entry(hass, config_entry):
     migrate_config_entry(hass, config_entry, [d.key for d in intercom_devices(coordinator, config_entry)])
     move_ventilation_sensors(hass, config_entry, coordinator.miniserver.lox_config.json)
 
-    coordinator.audio_provider = config_entry.options.get(
-        CONF_AUDIO_PROVIDER, DEFAULT_AUDIO_PROVIDER
-    )
-
     # Config-entry platforms only. The extra ``async_load_platform``
     # per platform (with the ConfigEntry passed as ``hass_config``) ran
     # every ``async_setup_platform`` a second time with an empty config,

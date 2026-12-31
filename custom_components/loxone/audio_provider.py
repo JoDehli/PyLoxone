@@ -52,14 +52,23 @@ def uses_external_audio(entry: ConfigEntry) -> bool:
 def async_get_active_audio_provider(hass: HomeAssistant, entry_id: str) -> str | None:
     """Return the provider the Loxone entry was set up with, for other integrations.
 
-    ``None`` while the entry is not completely set up. A changed option counts
-    only after the reload it causes. Every change of the result comes with
-    Home Assistant's ``SIGNAL_CONFIG_ENTRY_CHANGED`` for the entry.
+    ``None`` while the entry is not completely set up, and also if the setup of
+    ``media_player`` failed: Home Assistant still marks the entry as loaded then.
+    A changed option counts only after the reload it causes. Every change of the
+    result comes with Home Assistant's ``SIGNAL_CONFIG_ENTRY_CHANGED`` for the entry.
     """
     entry = hass.config_entries.async_get_entry(entry_id)
     if entry is None or entry.domain != DOMAIN or entry.state is not ConfigEntryState.LOADED:
         return None
     return hass.data[DOMAIN][entry_id].audio_provider
+
+
+@callback
+def async_set_active_audio_provider(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Remember the option the ``media_player`` platform was just set up with."""
+    hass.data[DOMAIN][entry.entry_id].audio_provider = entry.options.get(
+        CONF_AUDIO_PROVIDER, DEFAULT_AUDIO_PROVIDER
+    )
 
 
 @callback
