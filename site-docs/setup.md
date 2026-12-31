@@ -2,6 +2,8 @@
 
 Add the recorder exclusion before you use the integration, then choose a local or cloud connection.
 
+Each configured host and port can be added only once. To add a different Miniserver, use its own connection address and port.
+
 ## Recorder configuration (important)
 
 !!! warning "Add this before you use the integration"

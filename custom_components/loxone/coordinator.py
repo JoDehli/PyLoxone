@@ -338,10 +338,14 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         for good invalidates it on the Miniserver (see
         ``async_remove_entry`` in ``__init__.py``).
         """
-        if hasattr(self, "listeners"):
-            # Clean up all event listeners. One bad unsubscribe must
-            # not prevent the rest (or api.close() below) from running.
-            for listener in self.listeners:
+        # Platforms also register dispatcher callbacks on the MiniServer.
+        # Release both collections, including on reload.
+        for owner in (self, getattr(self, "miniserver", None)):
+            listeners = getattr(owner, "listeners", None)
+            if listeners is None:
+                continue
+            # One bad unsubscribe must not prevent the rest (or api.close below).
+            for listener in listeners:
                 if listener is not None:
                     try:
                         listener()
@@ -352,7 +356,7 @@ class LoxoneCoordinator(DataUpdateCoordinator):
                             err,
                             exc_info=True,
                         )
-            self.listeners = []
+            owner.listeners = []
 
         # Close API connection.
         if hasattr(self, "api") and self.api is not None:

@@ -24,7 +24,7 @@ class LoxoneDimmer(ControlEntity, LightEntity):
         # The model is fixed: an EIB dimmer has always been a "Dimmer" device.
         super().__init__(control, model="Dimmer")
         self.states = control.get("states") or {}
-        self._attr_is_on = STATE_UNKNOWN
+        self._attr_is_on = None
         self._position = 0.0
         self._step = 1
         self._min_uuid = self.states.get("min", None)
@@ -116,17 +116,11 @@ class LoxoneDimmer(ControlEntity, LightEntity):
                 )
             else:
                 self._attr_brightness = lox_to_hass(e.data[self._position_uuid])
+            self._attr_is_on = bool(self._attr_brightness and self._attr_brightness > 0)
+            self._attr_available = True
             request_update = True
 
-        self._attr_is_on = (
-            True if self._attr_brightness and self._attr_brightness > 0 else False
-        )
-
         if request_update:
-            if not self._attr_available:
-                min_max_values_are_not_unknown = self._min != STATE_UNKNOWN and self._max != STATE_UNKNOWN
-                if min_max_values_are_not_unknown or self._attr_is_on != STATE_UNKNOWN:
-                    self._attr_available = True
             self.async_schedule_update_ha_state()
 
     @cached_property

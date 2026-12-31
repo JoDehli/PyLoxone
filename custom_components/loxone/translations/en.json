@@ -204,6 +204,16 @@
         "cooling": "Cooling",
         "off": "Off"
       }
+    },
+    "energy_flow_period": {
+      "options": {
+        "actual": "Now",
+        "day": "Day",
+        "week": "Week",
+        "month": "Month",
+        "year": "Year",
+        "lifetime": "Total"
+      }
     }
   },
   "services": {
@@ -246,6 +256,28 @@
         "device": {
           "name": "Entity",
           "description": "Entity of the control. Takes precedence over the UUID."
+        }
+      }
+    },
+    "get_energy_flow": {
+      "name": "Get energy flow",
+      "description": "Asks the Miniserver for the values of an energy flow monitor: the power now, or the energy of the current day, week, month or year or in total. Specify an entity or a UUID.",
+      "fields": {
+        "device": {
+          "name": "Entity",
+          "description": "Entity of the energy flow monitor."
+        },
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID of the energy flow monitor, instead of an entity."
+        },
+        "period": {
+          "name": "Period",
+          "description": "The period you want."
+        },
+        "nodes": {
+          "name": "Nodes",
+          "description": "UUIDs of the nodes you want, from the \"nodes\" attribute. By default the top-level nodes."
         }
       }
     },
@@ -332,6 +364,36 @@
     "gate_partially_open": {
       "name": "Gate partially open",
       "description": "Move a Loxone Gate to its partially open position. Needs Miniserver 14.2.6.12 or newer."
+    },
+    "activate_presence": {
+      "name": "Activate presence",
+      "description": "Turns the presence of a Loxone presence detector on for a period.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "How long presence stays on."
+        }
+      }
+    },
+    "deactivate_presence": {
+      "name": "Deactivate presence",
+      "description": "Turns the presence of a Loxone presence detector off for a period.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "How long presence stays off."
+        }
+      }
+    },
+    "set_presence_overrun_time": {
+      "name": "Set presence overrun time",
+      "description": "Sets how long a Loxone presence detector stays on after the last detection. Rejected when the time is set by the logic in Loxone Config.",
+      "fields": {
+        "duration": {
+          "name": "Overrun time",
+          "description": "How long presence stays on after the last detection."
+        }
+      }
     },
     "set_temporary_temperature": {
       "name": "Set temporary temperature",
@@ -736,6 +798,106 @@
         "maximum_heating": {
           "name": "Maximum for heating",
           "description": "No heating above this outdoor temperature."
+        }
+      }
+    },
+    "daytimer_start_override": {
+      "name": "Daytimer start override",
+      "description": "Override the output of a Loxone Daytimer for a while.",
+      "fields": {
+        "value": {
+          "name": "Value",
+          "description": "Output value during the override (0 or 1 for a digital Daytimer)."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "How long the override lasts."
+        }
+      }
+    },
+    "daytimer_stop_override": {
+      "name": "Daytimer stop override",
+      "description": "Stop a running override of a Loxone Daytimer."
+    },
+    "daytimer_activate": {
+      "name": "Daytimer activate",
+      "description": "Confirm the current entry of a Loxone Daytimer that needs activation. Its value only applies after that."
+    },
+    "daytimer_set_schedule": {
+      "name": "Daytimer set schedule",
+      "description": "Replace the entries of single operating modes (days) of a Loxone Daytimer. The others stay as they are.",
+      "fields": {
+        "days": {
+          "name": "Days",
+          "description": "List of operating modes with their entries. Times are minutes since midnight. An analog Daytimer needs a value for each entry, a digital one has none."
+        }
+      }
+    },
+    "alarm_clock_snooze": {
+      "name": "Alarm clock snooze",
+      "description": "Snooze the ringing alarm of a Loxone alarm clock."
+    },
+    "alarm_clock_dismiss": {
+      "name": "Alarm clock dismiss",
+      "description": "Dismiss the current alarm of a Loxone alarm clock."
+    },
+    "alarm_clock_set_entry": {
+      "name": "Alarm clock set entry",
+      "description": "Change an existing alarm of a Loxone alarm clock. What you leave out stays as it is.",
+      "fields": {
+        "entry": {
+          "name": "Entry",
+          "description": "ID of the alarm, see the entries attribute."
+        },
+        "active": {
+          "name": "Active",
+          "description": "Whether the alarm is on."
+        },
+        "time": {
+          "name": "Time",
+          "description": "When it rings."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name of the alarm."
+        },
+        "modes": {
+          "name": "Operating modes",
+          "description": "List of operating mode IDs on which it rings, e.g. 3 for Monday. Not for alarms of a Touch Nightlight."
+        },
+        "daily": {
+          "name": "Daily",
+          "description": "Ring every day instead of once. Only for alarms of a Touch Nightlight."
+        }
+      }
+    },
+    "alarm_clock_set_options": {
+      "name": "Alarm clock set options",
+      "description": "Change the durations and the wake sound of a Loxone alarm clock.",
+      "fields": {
+        "ring_duration": {
+          "name": "Ring duration",
+          "description": "How long it rings before it snoozes."
+        },
+        "prepare_duration": {
+          "name": "Prepare duration",
+          "description": "How long before the alarm the preparation starts."
+        },
+        "snooze_duration": {
+          "name": "Snooze duration",
+          "description": "How long it snoozes, at least one minute."
+        },
+        "wake_sound": {
+          "name": "Wake sound",
+          "description": "Name of the sound, see the wake_sounds attribute."
+        },
+        "wake_volume": {
+          "name": "Wake volume",
+          "description": "Volume of the wake sound."
+        },
+        "wake_volume_rising": {
+          "name": "Rising volume",
+          "description": "Start quietly and get louder."
         }
       }
     }

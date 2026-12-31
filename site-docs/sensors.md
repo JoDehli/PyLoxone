@@ -69,6 +69,117 @@ down, 0 idle, 1 heating up). Diagnostic attributes appear when their native
 values are available. See the [Loxone structure file specification](https://www.loxone.com/enen/wp-content/uploads/sites/3/2026/04/1700_Structure-File.pdf)
 for the status flags and controller state definitions.
 
+## Schedule (Daytimer)
+
+A Loxone Schedule block (`Daytimer`) is one sensor with its current output:
+a number, or `on` / `off` for a digital one. The attributes show the operating
+mode (`mode`, `mode_id`), a running override and its end (`override_active`,
+`override_until`) and whether an entry waits for its activation
+(`needs_activation`). A digital schedule also has the texts from Loxone Config
+(`text_on`, `text_off`) and the one that applies now (`value_text`).
+
+```yaml
+action: loxone.daytimer_start_override
+target:
+  entity_id: sensor.heating_schedule
+data:
+  value: 21.5            # 0 or 1 for a digital schedule
+  duration: "01:30:00"
+```
+
+A new override replaces the running one. `loxone.daytimer_stop_override` ends it early.
+`loxone.daytimer_activate` confirms an entry that needs activation: its value
+only applies after that.
+
+The attribute `schedule` has the operating modes and their entries, as for a
+[room controller](setup.md). It is not stored in the history. A digital
+schedule is on during its entries, so they have no `value`:
+
+```yaml
+schedule:
+  active_mode: 5
+  modes: [{id: 3, name: Monday}, {id: 4, name: Tuesday}]   # and so on
+  other_modes: [{id: 0, name: Holiday}]   # not used by this schedule
+  default: {value: 0.0}   # outside the entries; empty for a digital schedule
+  entries:                # from and to are minutes since midnight
+    - {mode: 3, from: 360, to: 1320, value: 21.5}
+    - {mode: 4, from: 360, to: 1320, value: 21.5, need_activate: true}
+```
+
+`loxone.daytimer_set_schedule` replaces all entries of the operating modes you
+give and leaves the others as they are. An empty list of entries clears an
+operating mode:
+
+```yaml
+action: loxone.daytimer_set_schedule
+target:
+  entity_id: sensor.heating_schedule
+data:
+  days:
+    - mode: 3
+      entries:
+        - {from: 360, to: 1320, value: 21.5}   # no value for a digital schedule
+```
+
+Entries of one operating mode must not overlap. If the current entry needs
+activation, the Miniserver may ask for it again after a change. The action ends
+when the Miniserver reports the new schedule, and fails if it refuses it or does not
+answer within 10 seconds. The Loxone user may need the right to change
+operating times. Operating modes can't be added or removed, and the value
+outside the entries can't be changed.
+
+## Alarm clock
+
+A Loxone alarm clock (`AlarmClock`) is one sensor with the time of the next
+alarm, or `unknown` if there is none. It follows Loxone's documentation and is
+not tested on a Miniserver yet. The attributes show:
+
+- `enabled`, `ringing` and `confirmation_needed`
+- `next_entry` and `current_entry`: name of the next and the current alarm
+- `ringing_until` and `snooze_until`: when the ringing or the snoozing ends
+- `ring_duration`, `prepare_duration` and `snooze_duration` in seconds
+- `wake_sound`, `wake_volume`, `wake_volume_rising` and the available `wake_sounds`
+- `entries`: all alarms. An alarm rings on its operating modes (`modes`, 3 is
+  Monday), an alarm of a Touch Nightlight has `daily` instead. `entries` and
+  `wake_sounds` are not stored in the history.
+
+```yaml
+entries:
+  - {id: "1", name: Workday, active: true, time: "06:30:00", modes: [3, 4, 5, 6, 7]}
+```
+
+`loxone.alarm_clock_snooze` and `loxone.alarm_clock_dismiss` act on the current
+alarm. `loxone.alarm_clock_set_entry` changes an existing alarm; what you leave
+out stays as it is:
+
+```yaml
+action: loxone.alarm_clock_set_entry
+target:
+  entity_id: sensor.bedroom_alarm
+data:
+  entry: "1"
+  active: true
+  time: "07:00:00"   # also: name, modes, daily
+```
+
+The action ends when the Miniserver reports the change, and fails if it refuses
+it or does not answer within 10 seconds. Names can't contain `/` or `?`, as in
+the Loxone app. Alarms can't be added or deleted.
+
+`loxone.alarm_clock_set_options` changes the durations and the wake sound:
+
+```yaml
+action: loxone.alarm_clock_set_options
+target:
+  entity_id: sensor.bedroom_alarm
+data:
+  snooze_duration: "00:05:00"   # at least one minute
+  wake_sound: Birds             # one of wake_sounds
+  wake_volume: 40
+```
+
+It fails for a setting that is set by the logic in Loxone Config.
+
 ## Room controller diagnostics
 
 The `IRoomControllerV2` climate entity includes additional read-only

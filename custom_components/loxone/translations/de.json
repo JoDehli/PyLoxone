@@ -204,6 +204,16 @@
         "cooling": "Kühlen",
         "off": "Aus"
       }
+    },
+    "energy_flow_period": {
+      "options": {
+        "actual": "Jetzt",
+        "day": "Tag",
+        "week": "Woche",
+        "month": "Monat",
+        "year": "Jahr",
+        "lifetime": "Gesamt"
+      }
     }
   },
   "services": {
@@ -246,6 +256,28 @@
         "device": {
           "name": "Entität",
           "description": "Entität des Bausteins. Hat Vorrang vor der UUID."
+        }
+      }
+    },
+    "get_energy_flow": {
+      "name": "Energiefluss abrufen",
+      "description": "Fragt den Miniserver nach den Werten eines Energieflussmonitors: die Leistung jetzt oder die Energie des laufenden Tages, der Woche, des Monats, des Jahres oder insgesamt. Gib eine Entität oder eine UUID an.",
+      "fields": {
+        "device": {
+          "name": "Entität",
+          "description": "Entität des Energieflussmonitors."
+        },
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID des Energieflussmonitors, statt einer Entität."
+        },
+        "period": {
+          "name": "Zeitraum",
+          "description": "Der gewünschte Zeitraum."
+        },
+        "nodes": {
+          "name": "Knoten",
+          "description": "UUIDs der gewünschten Knoten aus dem Attribut „nodes“. Standard sind die obersten Knoten."
         }
       }
     },
@@ -322,6 +354,36 @@
     "gate_partially_open": {
       "name": "Tor teilweise öffnen",
       "description": "Loxone Tor in die teilweise geöffnete Position bringen. Benötigt Miniserver 14.2.6.12 oder neuer."
+    },
+    "activate_presence": {
+      "name": "Anwesenheit aktivieren",
+      "description": "Schaltet die Anwesenheit eines Loxone Präsenzmelders für eine bestimmte Zeit ein.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Anwesenheit eingeschaltet bleibt."
+        }
+      }
+    },
+    "deactivate_presence": {
+      "name": "Anwesenheit deaktivieren",
+      "description": "Schaltet die Anwesenheit eines Loxone Präsenzmelders für eine bestimmte Zeit aus.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Anwesenheit ausgeschaltet bleibt."
+        }
+      }
+    },
+    "set_presence_overrun_time": {
+      "name": "Nachlaufzeit der Anwesenheit festlegen",
+      "description": "Legt fest, wie lange ein Loxone Präsenzmelder nach der letzten Erkennung eingeschaltet bleibt. Wird abgelehnt, wenn die Zeit in Loxone Config durch die Logik vorgegeben ist.",
+      "fields": {
+        "duration": {
+          "name": "Nachlaufzeit",
+          "description": "Wie lange die Anwesenheit nach der letzten Erkennung eingeschaltet bleibt."
+        }
+      }
     },
     "set_temporary_temperature": {
       "name": "Temperatur vorübergehend festlegen",
@@ -726,6 +788,106 @@
         "maximum_heating": {
           "name": "Maximum für Heizen",
           "description": "Über dieser Außentemperatur wird nicht geheizt."
+        }
+      }
+    },
+    "daytimer_start_override": {
+      "name": "Schaltuhr übersteuern",
+      "description": "Den Ausgang einer Loxone Schaltuhr für eine bestimmte Zeit übersteuern.",
+      "fields": {
+        "value": {
+          "name": "Wert",
+          "description": "Ausgangswert während der Übersteuerung (0 oder 1 bei einer digitalen Schaltuhr)."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Übersteuerung dauert."
+        }
+      }
+    },
+    "daytimer_stop_override": {
+      "name": "Übersteuerung der Schaltuhr beenden",
+      "description": "Eine laufende Übersteuerung einer Loxone Schaltuhr beenden."
+    },
+    "daytimer_activate": {
+      "name": "Schaltuhr aktivieren",
+      "description": "Den aktuellen Eintrag einer Loxone Schaltuhr bestätigen, der eine Aktivierung braucht. Erst danach gilt sein Wert."
+    },
+    "daytimer_set_schedule": {
+      "name": "Schaltzeiten der Schaltuhr setzen",
+      "description": "Die Einträge einzelner Betriebsmodi (Tage) einer Loxone Schaltuhr ersetzen. Die übrigen bleiben unverändert.",
+      "fields": {
+        "days": {
+          "name": "Tage",
+          "description": "Liste der Betriebsmodi mit ihren Einträgen. Zeiten sind Minuten seit Mitternacht. Eine analoge Schaltuhr braucht pro Eintrag einen Wert, eine digitale hat keinen."
+        }
+      }
+    },
+    "alarm_clock_snooze": {
+      "name": "Wecker schlummern",
+      "description": "Den klingelnden Alarm eines Loxone Weckers schlummern lassen."
+    },
+    "alarm_clock_dismiss": {
+      "name": "Wecker ausschalten",
+      "description": "Den aktuellen Alarm eines Loxone Weckers beenden."
+    },
+    "alarm_clock_set_entry": {
+      "name": "Weckzeit ändern",
+      "description": "Eine vorhandene Weckzeit eines Loxone Weckers ändern. Was nicht angegeben ist, bleibt unverändert.",
+      "fields": {
+        "entry": {
+          "name": "Weckzeit",
+          "description": "ID der Weckzeit, siehe Attribut entries."
+        },
+        "active": {
+          "name": "Aktiv",
+          "description": "Ob die Weckzeit eingeschaltet ist."
+        },
+        "time": {
+          "name": "Uhrzeit",
+          "description": "Wann der Wecker klingelt."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name der Weckzeit."
+        },
+        "modes": {
+          "name": "Betriebsmodi",
+          "description": "Liste der IDs der Betriebsmodi, in denen er klingelt, z. B. 3 für Montag. Nicht für Weckzeiten eines Touch Nightlight."
+        },
+        "daily": {
+          "name": "Täglich",
+          "description": "Jeden Tag statt einmal klingeln. Nur für Weckzeiten eines Touch Nightlight."
+        }
+      }
+    },
+    "alarm_clock_set_options": {
+      "name": "Wecker einstellen",
+      "description": "Dauern und Weckton eines Loxone Weckers ändern.",
+      "fields": {
+        "ring_duration": {
+          "name": "Klingeldauer",
+          "description": "Wie lange er klingelt, bevor er schlummert."
+        },
+        "prepare_duration": {
+          "name": "Vorbereitungsdauer",
+          "description": "Wie lange vor der Weckzeit die Vorbereitung beginnt."
+        },
+        "snooze_duration": {
+          "name": "Schlummerdauer",
+          "description": "Wie lange er schlummert, mindestens eine Minute."
+        },
+        "wake_sound": {
+          "name": "Weckton",
+          "description": "Name des Tons, siehe Attribut wake_sounds."
+        },
+        "wake_volume": {
+          "name": "Lautstärke",
+          "description": "Lautstärke des Wecktons."
+        },
+        "wake_volume_rising": {
+          "name": "Ansteigende Lautstärke",
+          "description": "Leise beginnen und lauter werden."
         }
       }
     }
