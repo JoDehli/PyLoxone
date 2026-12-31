@@ -15,7 +15,7 @@ from .. import LoxoneEntity
 from ..const import SENDDOMAIN
 from ..light_actions import LightControllerActionsMixin
 from ..helpers import (get_or_create_device, hass_to_lox_position, lox2hass_mapped,
-                       lox_to_hass, parse_lox_json)
+                       parse_lox_json)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -301,7 +301,9 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
                 SENDDOMAIN,
                 dict(
                     uuid=self._master_value_uuid,
-                    value=hass_to_lox_position(kwargs[ATTR_BRIGHTNESS]),
+                    value=hass_to_lox_position(
+                        kwargs[ATTR_BRIGHTNESS], self._master_min, self._master_max
+                    ),
                 ),
             )
         elif kwargs == {}:
@@ -390,21 +392,20 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
 
         if self._master_position_uuid and self._master_position_uuid in event.data:
             self._master_position_loxone = event.data[self._master_position_uuid]
-            if (
-                self._master_min is not None
-                and self._master_max is not None
-                and self._master_min != "unknown"
-                and self._master_max != "unknown"
-            ):
-                self._attr_brightness = lox2hass_mapped(
-                    event.data[self._master_position_uuid],
-                    self._master_max,
-                )
-            else:
-                self._attr_brightness = lox_to_hass(
-                    event.data[self._master_position_uuid]
-                )
             request_update = True
+
+        if (
+            self._master_position_loxone is not None
+            and {
+                self._master_position_uuid,
+                self._master_min_uuid,
+                self._master_max_uuid,
+            }
+            & event.data.keys()
+        ):
+            self._attr_brightness = lox2hass_mapped(
+                self._master_position_loxone, self._master_min, self._master_max
+            )
 
         # Per-circuit subcontrol states (Switch "active", Dimmer
         # "position") - they decide is_on in manual mode (#536). The
