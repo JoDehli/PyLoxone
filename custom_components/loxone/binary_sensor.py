@@ -6,7 +6,6 @@
 from __future__ import annotations
 
 import logging
-import re
 
 from homeassistant.components.binary_sensor import (BinarySensorDeviceClass,
                                                     BinarySensorEntity)
@@ -22,7 +21,7 @@ from homeassistant.const import Platform
 from . import LoxoneEntity
 from .controls import SetupContext, build_control_entities
 from .controls.base import ControlEntity
-from .helpers import (get_or_create_device)
+from .helpers import get_or_create_device, keyword_in
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -35,17 +34,15 @@ LOXONE_DEVICE_CLASS_MAP: dict[str, BinarySensorDeviceClass] = {
 }
 
 
-# InfoOnlyDigital has no device class. Match whole names or words, allowing
-# German compounds such as Haustür and Fensterkontakt.
-OPENING_CONTACT_NAME_PATTERNS = {
-    BinarySensorDeviceClass.GARAGE_DOOR: re.compile(r"\bgarage door\b"),
-    BinarySensorDeviceClass.OPENING: re.compile(r"\b(?:gate|opening) contact\b"),
-    BinarySensorDeviceClass.DOOR: re.compile(
-        r"\b(?:door|dveře|dvere|porte|\w*(?:tür|tuer)(?:kontakt)?)\b"
+# InfoOnlyDigital uses the same keyword matching as analog sensors. Require
+# word boundaries for contacts and use wildcards for German compound names.
+OPENING_CONTACT_KEYWORDS = {
+    BinarySensorDeviceClass.GARAGE_DOOR: ("garage door",),
+    BinarySensorDeviceClass.OPENING: ("gate contact", "opening contact"),
+    BinarySensorDeviceClass.DOOR: (
+        "door", "dveře", "dvere", "porte", "*tür", "*tuer", "*türkontakt", "*tuerkontakt"
     ),
-    BinarySensorDeviceClass.WINDOW: re.compile(
-        r"\b(?:window|okno|fenêtre|fenetre|\w*fenster(?:kontakt)?)\b"
-    ),
+    BinarySensorDeviceClass.WINDOW: ("window", "okno", "fenêtre", "fenetre", "*fenster", "*fensterkontakt"),
 }
 
 CLOSED_LABELS = frozenset(
@@ -151,8 +148,8 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
             self._attr_device_class = next(
                 (
                     device_class
-                    for device_class, pattern in OPENING_CONTACT_NAME_PATTERNS.items()
-                    if pattern.search(name)
+                    for device_class, keywords in OPENING_CONTACT_KEYWORDS.items()
+                    if any(keyword_in(keyword, name, whole_words=True) for keyword in keywords)
                 ),
                 None,
             )
@@ -160,7 +157,7 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
         # Only opening contacts use HA's on = open convention. The configured
         # on label tells us whether the Miniserver's polarity is reversed.
         self._inverted = False
-        if self._attr_device_class in OPENING_CONTACT_NAME_PATTERNS:
+        if self._attr_device_class in OPENING_CONTACT_KEYWORDS:
             text = self.details.get("text")
             on_label = text.get("on") if isinstance(text, dict) else None
             self._inverted = (

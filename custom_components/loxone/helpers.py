@@ -306,6 +306,21 @@ def get_datetime_from_loxone(timestamp: float):
     return dt_util.utc_from_timestamp(timestamp)
 
 
+def keyword_pattern(keyword: str) -> str:
+    """Convert a sensor keyword to a pattern where only asterisk is special."""
+    return ".*".join(re.escape(part) for part in re.split(r"\*+", keyword))
+
+
+def keyword_in(keyword: str, text: str, *, whole_words: bool = False) -> bool:
+    """Match a keyword against already normalized sensor text."""
+    if not whole_words and "*" not in keyword:
+        return keyword in text
+    pattern = keyword_pattern(keyword)
+    if whole_words:
+        pattern = rf"\b{pattern}\b"
+    return re.search(pattern, text) is not None
+
+
 # Device classes a keyword rule must not set: their state is not a number
 # with a unit, so a Loxone analog value can never fit them.
 _NON_NUMERIC_DEVICE_CLASSES = frozenset({"date", "enum", "timestamp"})

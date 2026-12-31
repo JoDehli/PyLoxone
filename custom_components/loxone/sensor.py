@@ -46,8 +46,9 @@ from .climate_controller import (ACTIONS as CLIMATE_CONTROLLER_ACTIONS,
 from .controls import SetupContext, build_control_entities
 from .controls.base import ControlEntity
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
-                      get_or_create_device, parse_loxone_state_code,
-                      parse_sensor_keyword_rules, temperature_unit_from_format)
+                      get_or_create_device, keyword_in, keyword_pattern,
+                      parse_loxone_state_code, parse_sensor_keyword_rules,
+                      temperature_unit_from_format)
 from .issues import MESSAGE_CENTER_ISSUE_KEY, message_center_issue_ids
 from .miniserver import get_miniserver_from_hass
 from custom_components.loxone import LoxoneEntity, miniserver
@@ -242,18 +243,6 @@ def build_custom_descriptions(
     return tuple(descriptions)
 
 
-def _wildcard(text: str) -> str:
-    """Regular expression for ``text``, where only ``*`` is special."""
-    return ".*".join(re.escape(part) for part in re.split(r"\*+", text))
-
-
-def _keyword_in(keyword: str, text: str) -> bool:
-    """Whether ``keyword`` is anywhere in ``text``."""
-    if "*" not in keyword:
-        return keyword in text
-    return re.search(_wildcard(keyword), text) is not None
-
-
 def _room_rule_matches(rule: str, room: str, name: str, category: str) -> bool:
     """Whether ``room/keyword`` applies; the room must be the whole room name.
 
@@ -262,8 +251,8 @@ def _room_rule_matches(rule: str, room: str, name: str, category: str) -> bool:
     parts = rule.split("/")
     for i in range(1, len(parts)):
         keyword = "/".join(parts[i:]).strip()
-        if re.fullmatch(_wildcard("/".join(parts[:i]).strip()), room) and (
-            _keyword_in(keyword, name) or _keyword_in(keyword, category)
+        if re.fullmatch(keyword_pattern("/".join(parts[:i]).strip()), room) and (
+            keyword_in(keyword, name) or keyword_in(keyword, category)
         ):
             return True
     return False
@@ -292,8 +281,8 @@ def match_sensor_description(
             continue
         if not desc.category_keywords and not desc.name_keywords:
             return desc
-        cat_match = any(_keyword_in(kw, cat_lower) for kw in desc.category_keywords)
-        name_match = any(_keyword_in(kw, name_lower) for kw in desc.name_keywords)
+        cat_match = any(keyword_in(kw, cat_lower) for kw in desc.category_keywords)
+        name_match = any(keyword_in(kw, name_lower) for kw in desc.name_keywords)
         if cat_match or name_match:
             return desc
         if any(_room_rule_matches(kw, room_lower, name_lower, cat_lower) for kw in desc.name_keywords):

@@ -56,6 +56,7 @@ async def test_issue_152_closed_label_maps_window_contact_states(hass, mock_conn
     [
         ("Front Door", "digital", {"on": " CLoseD "}, BinarySensorDeviceClass.DOOR, False),
         ("Haustür", "digital", {"on": "Zu"}, BinarySensorDeviceClass.DOOR, False),
+        ("Gäste-Fensterkontakt", "digital", {"on": "Geschlossen"}, BinarySensorDeviceClass.WINDOW, False),
         ("Pokoj Okno", "digital", {"on": "Zavřeno"}, BinarySensorDeviceClass.WINDOW, False),
         ("Garage Door Contact", "digital", {"on": "Closed"}, BinarySensorDeviceClass.GARAGE_DOOR, False),
         ("Gate Contact", "digital", {"on": "Closed"}, BinarySensorDeviceClass.OPENING, False),
