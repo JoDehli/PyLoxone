@@ -121,6 +121,11 @@
   },
   {
     "attributes": {
+      "alarm_causes": [
+        "smoke",
+        "water"
+      ],
+      "alarm_level": null,
       "category": "Security",
       "device_class": "smoke",
       "device_type": "smoke",
@@ -152,6 +157,7 @@
       "device_class": "presence",
       "device_type": "presence",
       "friendly_name": "Hallway Presence",
+      "overrun_time": null,
       "platform": "loxone",
       "room": "Hall",
       "state_uuid": "36333734-014d-9336-ffff-d303134632d3000077",
@@ -1042,7 +1048,7 @@
   },
   {
     "attributes": {
-      "brightness": 127.5,
+      "brightness": 126.21212121212122,
       "category": "Comfort",
       "color_mode": "brightness",
       "device_type": "Dimmer",
@@ -1094,7 +1100,7 @@
     "sent": [
       [
         "63746c3a-019f-9616-ffff-4616c6f6e652000159",
-        50,
+        50.5,
         null
       ]
     ],
@@ -1534,7 +1540,7 @@
   },
   {
     "attributes": {
-      "brightness": 127.5,
+      "brightness": 126.21212121212122,
       "color_mode": "brightness",
       "device_type": "LightControllerV2",
       "friendly_name": "Living Light Controller LCV2 Dimmer",
@@ -1585,7 +1591,7 @@
     "sent": [
       [
         "7375623a-018c-9766-ffff-e67204c69676000140",
-        50,
+        50.5,
         null
       ]
     ],
@@ -2150,6 +2156,50 @@
   {
     "entity_id": "sensor.kitchen_kitchen_ventilation_humidity",
     "skipped": "unavailable after feeding"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "confirmation_needed": false,
+      "current_entry": null,
+      "device_class": "timestamp",
+      "device_type": "AlarmClock",
+      "enabled": true,
+      "entries": [
+        {
+          "active": true,
+          "id": "1",
+          "modes": [
+            3,
+            4
+          ],
+          "name": "Workday",
+          "time": "06:30:00"
+        }
+      ],
+      "friendly_name": "Bedroom Alarm",
+      "icon": "mdi:alarm",
+      "next_entry": "Workday",
+      "platform": "loxone",
+      "prepare_duration": 600.0,
+      "ring_duration": 300.0,
+      "ringing": false,
+      "ringing_until": null,
+      "room": "Parlour",
+      "snooze_duration": 360.0,
+      "snooze_until": null,
+      "supported_features": 2,
+      "uuid": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7001",
+      "wake_sound": "Bells",
+      "wake_sounds": [
+        "Birds",
+        "Bells"
+      ],
+      "wake_volume": 40,
+      "wake_volume_rising": true
+    },
+    "entity_id": "sensor.parlour_bedroom_alarm",
+    "state": "2026-12-24T06:00:00+00:00"
   },
   {
     "attributes": {

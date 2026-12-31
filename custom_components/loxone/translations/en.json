@@ -364,6 +364,36 @@
       "name": "Gate partially open",
       "description": "Move a Loxone Gate to its partially open position. Needs Miniserver 14.2.6.12 or newer."
     },
+    "activate_presence": {
+      "name": "Activate presence",
+      "description": "Turns the presence of a Loxone presence detector on for a period.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "How long presence stays on."
+        }
+      }
+    },
+    "deactivate_presence": {
+      "name": "Deactivate presence",
+      "description": "Turns the presence of a Loxone presence detector off for a period.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "How long presence stays off."
+        }
+      }
+    },
+    "set_presence_overrun_time": {
+      "name": "Set presence overrun time",
+      "description": "Sets how long a Loxone presence detector stays on after the last detection. Rejected when the time is set by the logic in Loxone Config.",
+      "fields": {
+        "duration": {
+          "name": "Overrun time",
+          "description": "How long presence stays on after the last detection."
+        }
+      }
+    },
     "set_temporary_temperature": {
       "name": "Set temporary temperature",
       "description": "Holds an Intelligent Room Controller V2 at a fixed temperature for a period using the Loxone manual override timer. When the time is up, the Miniserver returns the room controller to its schedule. Only works in an automatic operating mode.",
@@ -799,6 +829,74 @@
         "days": {
           "name": "Days",
           "description": "List of operating modes with their entries. Times are minutes since midnight. An analog Daytimer needs a value for each entry, a digital one has none."
+        }
+      }
+    },
+    "alarm_clock_snooze": {
+      "name": "Alarm clock snooze",
+      "description": "Snooze the ringing alarm of a Loxone alarm clock."
+    },
+    "alarm_clock_dismiss": {
+      "name": "Alarm clock dismiss",
+      "description": "Dismiss the current alarm of a Loxone alarm clock."
+    },
+    "alarm_clock_set_entry": {
+      "name": "Alarm clock set entry",
+      "description": "Change an existing alarm of a Loxone alarm clock. What you leave out stays as it is.",
+      "fields": {
+        "entry": {
+          "name": "Entry",
+          "description": "ID of the alarm, see the entries attribute."
+        },
+        "active": {
+          "name": "Active",
+          "description": "Whether the alarm is on."
+        },
+        "time": {
+          "name": "Time",
+          "description": "When it rings."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name of the alarm."
+        },
+        "modes": {
+          "name": "Operating modes",
+          "description": "List of operating mode IDs on which it rings, e.g. 3 for Monday. Not for alarms of a Touch Nightlight."
+        },
+        "daily": {
+          "name": "Daily",
+          "description": "Ring every day instead of once. Only for alarms of a Touch Nightlight."
+        }
+      }
+    },
+    "alarm_clock_set_options": {
+      "name": "Alarm clock set options",
+      "description": "Change the durations and the wake sound of a Loxone alarm clock.",
+      "fields": {
+        "ring_duration": {
+          "name": "Ring duration",
+          "description": "How long it rings before it snoozes."
+        },
+        "prepare_duration": {
+          "name": "Prepare duration",
+          "description": "How long before the alarm the preparation starts."
+        },
+        "snooze_duration": {
+          "name": "Snooze duration",
+          "description": "How long it snoozes, at least one minute."
+        },
+        "wake_sound": {
+          "name": "Wake sound",
+          "description": "Name of the sound, see the wake_sounds attribute."
+        },
+        "wake_volume": {
+          "name": "Wake volume",
+          "description": "Volume of the wake sound."
+        },
+        "wake_volume_rising": {
+          "name": "Rising volume",
+          "description": "Start quietly and get louder."
         }
       }
     }

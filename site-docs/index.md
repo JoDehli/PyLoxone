@@ -16,14 +16,19 @@
 | Room controller | `IRoomControllerV2`: operating and temperature mode, setpoint, temperatures, history |
 | Light controller | `LightControllerV2`: moods, brightness and colour, light circuits, daylight, presence detection |
 | Central light | `CentralLightController`: all on and off, each light controller on or off |
-| Blind and window | `Jalousie` and `Window`: move, position, slats, shade, sun position automation |
+| Blind, window and gate | `Jalousie`, `Window` and `Gate`: move, position, slats, shade, sun position automation, partial opening of a gate |
+| HVAC controller | `ClimateControllerUS`: mode, outdoor temperature limits, heating and cooling demand of the rooms |
+| Schedule | `Daytimer`: current entry, timer, weekly schedule |
+| Energy flow | `EFM`: power now and energy per day, week, month and year, prices |
 
 <p>
   <a class="md-button md-button--primary" href="https://github.com/JoDehli/PyLoxone-Ui">Get PyLoxone UI</a>
   <a class="md-button" href="https://github.com/JoDehli/PyLoxone-Ui#installation">Installation</a>
 </p>
 
-PyLoxone UI is installed separately from the marketplace (HACS), type **Dashboard**. Some features of the cards need PyLoxone 0.16.0 or newer, see the [requirements](https://github.com/JoDehli/PyLoxone-Ui#requirements).
+PyLoxone UI is installed separately from the marketplace (HACS), type **Dashboard**. The newest cards need PyLoxone 0.18.0, see the [requirements](https://github.com/JoDehli/PyLoxone-Ui#requirements).
+
+**What comes next:** [Loxone Cards](https://kristoffer-tungland.github.io/loxone-cards/) by [@kristoffer-tungland](https://github.com/kristoffer-tungland) will replace PyLoxone UI over time. PyLoxone UI keeps working, and its features will move to Loxone Cards step by step. See the [discussion](https://github.com/JoDehli/PyLoxone/discussions/645).
 
 ## About PyLoxone
 

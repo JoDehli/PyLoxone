@@ -19,7 +19,7 @@ If your control is missing or only partly supported, please open a [feature requ
 |---|---|---|---|---|
 | Lighting Controller | `LightControllerV2` | `light`, `switch` | 🟡 Partial | Moods are exposed as light effects. An exact mood name takes precedence over a comma-separated list of moods. Supports master brightness (also for a controller with a single dimmer circuit, where Loxone adds no master). Moods can also be created, renamed, sorted and deleted with actions such as `loxone.create_mood`. Sub-controls (dimmers, color pickers, switches) are created but **disabled by default**. Presence detection can be switched with the `loxone.set_presence_detection` action; the attribute `presence` holds the current bits (value 2: switched on). Missing: reading the favorite colors. |
 | Color circuit of a Lighting Controller | `ColorPickerV2` | `light` | 🟡 Partial | HSV and color temperature work as a sub-control. Color sequences, daylight and favorite colors can be set with actions on the light controller (`loxone.set_color_sequence`, `loxone.start_daylight`, `loxone.set_favorite_color`). Missing: reading the favorite colors. |
-| Dimmer | `Dimmer`, `EIBDimmer` | `light` | ✅ Supported | |
+| Dimmer | `Dimmer`, `EIBDimmer` | `light` | ✅ Supported | Brightness follows the dimmer's min/max range, as in the Loxone app (position 7 of 0–10 is 70 %). The same applies to the master brightness of a light controller. |
 | Central object for lighting | `CentralLightController` | `light` | 🟡 Partial | One light that switches all member controllers, on if any of them is on. The attribute `members` lists the members and their state. Missing: setting moods for all members. |
 | Lighting controller, Hotel lighting controller (older generation) | `LightController` | – | ❌ Not supported | |
 | Part of the older lighting controller | `ColorPicker` | – | ❌ Not supported | |
@@ -59,7 +59,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Virtual state (text) | `InfoOnlyText` | `sensor` | ✅ Supported | Also text memory flags once "Use" is ticked in Loxone Config. Texts without a real name (like "-") that belong to a system scheme are called "*scheme name* *position*"; this also applies to `TextState`. They are grouped under the scheme and disabled by default. |
 | Status | `TextState` | `sensor` | ✅ Supported | Read-only. State is limited to 255 characters; the full text is in the `text` attribute. |
 | Utility meter | `Meter` | `sensor` | ✅ Supported | Current value, total, returned total and storage level, as far as the meter has them. Missing: Loxone's own values per day, week, month and year, and resetting the meter. |
-| Presence detector | `PresenceDetector` | `binary_sensor` | ✅ Supported | Read-only. Missing: start and end time, overrun time, lock state, and setting presence from Home Assistant. |
+| Presence detector | `PresenceDetector` | `binary_sensor` | ✅ Supported | The attributes show since and until when presence is active, whether the detector is locked, why and until when, and the overrun time in seconds. Can be [turned on or off for a time](advanced.md#presence-on-or-off-for-a-time). |
 | Central object for presence | `CentralPresence` | – | ❌ Not supported | |
 | Status Monitor | `StatusMonitor` | – | ❌ Not supported | |
 | Tracker | `Tracker` | – | ❌ Not supported | |
@@ -106,7 +106,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Block in Loxone Config | Control type | Home Assistant | Status | Notes |
 |---|---|---|---|---|
 | Burglar alarm | `Alarm` | `alarm_control_panel` | 🟡 Partial | Arm night works like arm home, arm vacation like arm away; the state then shows as armed home or armed away (see [Known limitations](known-limitations.md)). Arming always uses the delay set in Loxone. Missing: acknowledging an alarm, arming without delay, switching motion detection on its own, and the sensors that triggered. |
-| Fire/water alarm | `SmokeAlarm` | `binary_sensor` | 🟡 Partial | Read-only: on while an alarm is active. Every cause (smoke, water, temperature, arc fault) is shown as smoke. Missing: the cause, muting, acknowledging, service mode and test alarm. |
+| Fire/water alarm | `SmokeAlarm` | `binary_sensor` | 🟡 Partial | Read-only: on while an alarm is active, always shown as smoke. The `alarm_level` attribute is `none`, `pre_alarm` or `main_alarm`; `alarm_causes` lists what triggered the alarm: `smoke`, `water`, `temperature`, `arc_fault`. Missing: muting, acknowledging, service mode and test alarm. |
 | Alarm Sequence | `AlarmChain` | – | ❌ Not supported | |
 | Emergency Alarm | `AalEmergency` | – | ❌ Not supported | |
 | AAL Smart Alarm | `AalSmartAlarm` | – | ❌ Not supported | |
@@ -129,7 +129,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Block in Loxone Config | Control type | Home Assistant | Status | Notes |
 |---|---|---|---|---|
 | Schedule | `Daytimer` | `sensor` | 🟡 Partial | The sensor shows the output, with the mode and the end of a running override as attributes. [Actions](sensors.md#schedule-daytimer) override the output, confirm an entry that needs activation or change the schedule. Operating modes cannot be added or removed. |
-| Alarm clock | `AlarmClock` | – | ❌ Not supported | |
+| Alarm clock | `AlarmClock` | `sensor` | 🟡 Partial | The sensor shows the next alarm, with all alarms and settings as attributes. [Actions](sensors.md#alarm-clock) snooze, dismiss, change an alarm or the settings. Missing: adding and deleting alarms, and the display and buzzer of a Touch Nightlight. Not tested on a Miniserver yet. |
 | Pulse At | `PulseAt` | – | ❌ Not supported | |
 | Maintenance counter | `Hourcounter` | – | ❌ Not supported | |
 

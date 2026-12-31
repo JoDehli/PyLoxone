@@ -6,7 +6,7 @@ Thanks for helping! Please read this page before you open a pull request. The ba
 
 - **One Loxone control should be one main entity in Home Assistant**, wherever that is possible.
 - **Further values** become attributes of that entity. **Further functions** become actions (`loxone.…`).
-- **The full controls**, the way you know them from Loxone, are cards in [PyLoxone UI](https://github.com/JoDehli/PyLoxone-Ui).
+- **The full controls**, the way you know them from Loxone, are cards in [PyLoxone UI](https://github.com/JoDehli/PyLoxone-Ui). New cards go into [Loxone Cards](https://kristoffer-tungland.github.io/loxone-cards/), which will replace it over time.
 - **Extra entities are the exception.** They can make sense for a value that needs its own history or statistics, disabled by default. Please ask first.
 
 Audio (Audioserver, now playing, browsing) is moving to a separate integration, see [#589](https://github.com/JoDehli/PyLoxone/pull/589).

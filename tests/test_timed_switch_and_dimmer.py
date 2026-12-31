@@ -76,9 +76,87 @@ def test_hass_to_lox_position(level, position) -> None:
     assert hass_to_lox_position(level) == position
 
 
-@pytest.mark.parametrize(("position", "level"), [(0, 0), (10, 25.5), (50, 127.5), (80, 204), (100, 204)])
-def test_lox2hass_mapped_caps_at_max(position, level) -> None:
-    assert lox2hass_mapped(position, 80) == pytest.approx(level)
+@pytest.mark.parametrize(
+    ("level", "min_v", "max_v", "position"),
+    [
+        (0, 0, 10, 0),
+        (1, 0, 10, 0.1),
+        (18, 0, 10, 0.7),
+        (178.5, 0, 10, 7),
+        (255, 0, 10, 10),
+        (128, 20, 80, 50),
+        # Unknown or empty range: 0-100.
+        (128, "unknown", "unknown", 50),
+        (128, 0, 0, 50),
+    ],
+)
+def test_hass_to_lox_position_in_range(level, min_v, max_v, position) -> None:
+    assert hass_to_lox_position(level, min_v, max_v) == position
+
+
+@pytest.mark.parametrize(
+    ("position", "min_v", "max_v", "level"),
+    [
+        (0, 0, 10, 0),
+        (0.0005, 0, 10, 1),
+        (7, 0, 10, 178.5),
+        (12, 0, 10, 255),
+        (20, 20, 80, 1),
+        (50, 20, 80, 127.5),
+        (80, 0, 80, 255),
+    ],
+)
+def test_lox2hass_mapped(position, min_v, max_v, level) -> None:
+    assert lox2hass_mapped(position, min_v, max_v) == pytest.approx(level)
+
+
+async def test_dimmer_with_range_0_to_10() -> None:
+    dimmer = LoxoneDimmer(
+        {
+            "name": "Dimmer",
+            "uuidAction": "dimmer",
+            "type": "Dimmer",
+            "room": "",
+            "cat": "",
+            "details": {},
+            "states": {"position": "pos", "min": "min", "max": "max", "step": "step"},
+            "async_add_devices": None,
+        }
+    )
+    sent = _record(dimmer)
+    # The position may arrive before the range.
+    await dimmer.event_handler(SimpleNamespace(data={"pos": 7.0}))
+    await dimmer.event_handler(SimpleNamespace(data={"min": 0.0, "max": 10.0}))
+    assert dimmer.brightness == pytest.approx(178.5)
+    await dimmer.async_turn_on(brightness=178)
+    assert sent == [7]
+
+
+async def test_light_controller_master_with_range_0_to_10() -> None:
+    controller = LoxoneLightControllerV2(
+        name="Controller",
+        uuidAction="controller",
+        type="LightControllerV2",
+        room="",
+        cat="",
+        details={},
+        states={},
+        subControls={
+            "controller/masterValue": {
+                "name": "Master",
+                "type": "Dimmer",
+                "uuidAction": "controller/masterValue",
+                "states": {"position": "pos", "min": "min", "max": "max"},
+            }
+        },
+        async_add_devices=None,
+    )
+    sent = _record(controller)
+    await controller.event_handler(SimpleNamespace(data={"pos": 7.0}))
+    await controller.event_handler(SimpleNamespace(data={"min": 0.0, "max": 10.0}))
+    assert controller.brightness == pytest.approx(178.5)
+    await controller.async_turn_on(brightness=178)
+    assert sent == [7]
 
 
 async def test_dimmer_lowest_level() -> None:
@@ -100,7 +178,7 @@ async def test_dimmer_lowest_level() -> None:
 
     await dimmer.event_handler(SimpleNamespace(data={"min": 10.0, "max": 100.0, "pos": 10.0}))
     assert dimmer.is_on is True
-    assert dimmer.brightness == pytest.approx(25.5)
+    assert dimmer.brightness == 1
     await dimmer.event_handler(SimpleNamespace(data={"pos": 0.0}))
     assert dimmer.is_on is False
 
@@ -108,6 +186,8 @@ async def test_dimmer_lowest_level() -> None:
 async def test_light_controller_master_lowest_level() -> None:
     controller = object.__new__(LoxoneLightControllerV2)
     controller._master_value_uuid = "master"
+    controller._master_min = 0.0
+    controller._master_max = 100.0
     sent = _record(controller)
     await controller.async_turn_on(brightness=1)
     assert sent == [1]

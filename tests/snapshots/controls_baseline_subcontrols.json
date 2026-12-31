@@ -701,6 +701,7 @@
       "device_class": "presence",
       "device_type": "presence",
       "friendly_name": "Hallway Presence",
+      "overrun_time": null,
       "platform": "loxone",
       "room": "Hall",
       "state_uuid": "36333734-014d-9336-ffff-d303134632d3000077",
@@ -742,6 +743,8 @@
   },
   {
     "attributes": {
+      "alarm_causes": null,
+      "alarm_level": null,
       "category": "Security",
       "device_class": "smoke",
       "device_type": "smoke",
@@ -1299,6 +1302,9 @@
       "auto_state": "off",
       "automatic_text": "",
       "category": "Doors",
+      "closed_tilt_positions": [
+        0
+      ],
       "current_position": null,
       "current_position_loxone_style": -1,
       "current_shade_mode": " ",
@@ -1307,9 +1313,10 @@
       "friendly_name": "Terrace Jalousie",
       "is_closed": null,
       "is_sun_automation_enabled": "off",
+      "open_tilt_position": 100,
       "platform": "loxone",
       "room": "Parlour",
-      "supported_features": 1039,
+      "supported_features": 3263,
       "target_position": null,
       "uuid": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0"
     },
@@ -1335,12 +1342,17 @@
     "entity_id": "cover.parlour_terrace_jalousie",
     "original_name": "Terrace Jalousie",
     "registry": {
-      "capabilities": null,
+      "capabilities": {
+        "closed_tilt_positions": [
+          0
+        ],
+        "open_tilt_position": 100
+      },
       "entity_category": "None",
       "has_entity_name": false,
       "original_device_class": "blind",
       "original_icon": null,
-      "supported_features": 1039,
+      "supported_features": 3263,
       "translation_key": null,
       "unit_of_measurement": null
     },
@@ -3162,6 +3174,70 @@
     },
     "state": null,
     "unique_id": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6008"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "confirmation_needed": null,
+      "current_entry": null,
+      "device_class": "timestamp",
+      "device_type": "AlarmClock",
+      "enabled": null,
+      "entries": null,
+      "friendly_name": "Bedroom Alarm",
+      "icon": "mdi:alarm",
+      "next_entry": null,
+      "platform": "loxone",
+      "prepare_duration": null,
+      "ring_duration": null,
+      "ringing": null,
+      "ringing_until": null,
+      "room": "Parlour",
+      "snooze_duration": null,
+      "snooze_until": null,
+      "supported_features": 2,
+      "uuid": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7001",
+      "wake_sound": null,
+      "wake_sounds": [
+        "Birds",
+        "Bells"
+      ],
+      "wake_volume": null,
+      "wake_volume_rising": null
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AlarmClock",
+      "model_id": null,
+      "name": "Bedroom Alarm",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_bedroom_alarm",
+    "original_name": "Bedroom Alarm",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": "mdi:alarm",
+      "supported_features": 2,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7001"
   },
   {
     "attributes": {

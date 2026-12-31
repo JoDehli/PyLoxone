@@ -52,7 +52,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `InfoOnlyText` | `controls/basic.py` → `sensor.py` | implemented | `details.format` ignored; no 255-character cap. `InfoOnlyText` and `TextState` controls without a letter or digit in their name are named after the `SystemScheme` that references them (`controls/scheme_cells.py`) and start disabled |
 | `TextState` | `controls/basic.py` → `sensor.py` | implemented | Read-only. State capped at 255 characters, full text in the `text` attribute. `textAndIcon` is treated as plain text and not yet verified against a live event |
 | `Meter` | `controls/meters.py` → `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |
-| `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | States `locked`, `infoText`, `time` and `activeSince` not used. Commands `{value}`, `time/{value}`, `presence/{value}`, `deactivate/{value}` missing |
+| `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | `activeSince`, `locked`, `infoText` and `time` are the attributes `active_since`, `locked`, `locked_reason` and `overrun_time`; `activeUntil` and `lockedUntil`, which the spec does not name, are `active_until` and `locked_until`. `presence/{value}`, `deactivate/{value}` and `time/{value}` are the actions `loxone.activate_presence`, `loxone.deactivate_presence` and `loxone.set_presence_overrun_time`; the spec names no unit, they send seconds. Command `{value}` and the tracker sub-control are not used |
 | `CentralPresence` | – | missing | The structure file lists the type, but no commands |
 | `StatusMonitor` | – | missing | |
 | `Tracker` | – | missing | Also a subcontrol of other types |
@@ -99,7 +99,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
 | `Alarm` | `controls/alarm_media.py` → `alarm_control_panel.py` | partial | Arm home/night → `delayedon/0`, arm away/vacation → `delayedon/1` (Loxone has no separate night or vacation mode, so the state shows as armed home/away). Commands `on/{number}` (without delay), `quit` and `dismv/{number}` missing; the triggered sensors (subcontrol `Tracker`) are not read |
-| `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | partial | Alarm state from `level`, always with the device class smoke. `alarmCause`, `acousticAlarm`, `testAlarm`, `timeServiceMode` and `areAlarmSignalsOff` not used. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
+| `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | partial | Alarm state from `level`, always with the device class smoke. `level` and `alarmCause` are the attributes `alarm_level` and `alarm_causes`. States `nextLevel`, `nextLevelDelay`, `nextLevelDelayTotal`, `acousticAlarm`, `testAlarm`, `startTime`, `timeServiceMode` and `areAlarmSignalsOff` not used. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
 | `AlarmChain` | – | missing | |
 | `AalEmergency` | – | missing | |
 | `AalSmartAlarm` | – | missing | |
@@ -122,7 +122,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
 | `Daytimer` | `controls/daytimer.py` → `sensor` | partial | The actions `loxone.daytimer_start_override`, `loxone.daytimer_stop_override`, `loxone.daytimer_activate` (`pulse`) and `loxone.daytimer_set_schedule` (`set/`, see `daytimer_schedule.py`) are registered in `sensor.py`. `entriesAndDefaultValue` is the attribute `schedule`. The commands `default` and `modeslist` are not used. `override` is the remaining time in seconds, sent every second; the sensor shows the end instead (`override_until`). Commands verified on 17.3 with a digital and an analog Daytimer |
-| `AlarmClock` | – | missing | |
+| `AlarmClock` | `controls/alarm_clock.py` → `sensor` | partial | One timestamp sensor (`nextEntryTime`); the other states are attributes. The actions `loxone.alarm_clock_snooze`, `loxone.alarm_clock_dismiss`, `loxone.alarm_clock_set_entry` (`entryList/put`, existing entries only) and `loxone.alarm_clock_set_options` are registered in `sensor.py`. `ringingTime` and `snoozeTime` are remaining seconds; the sensor shows the end instead. Missing: `entryList/delete`, `setBeepOn`, `setBrightnessInactive`, `setBrightnessActive` and the states `nextEntryMode`, `deviceState` and `deviceSettings`. Follows the structure file, not verified on a Miniserver |
 | `PulseAt` | – | missing | |
 | `Hourcounter` | – | missing | |
 

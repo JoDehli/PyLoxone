@@ -93,6 +93,12 @@ SERVICE_DAYTIMER_ACTIVATE = "daytimer_activate"
 SERVICE_DAYTIMER_SET_SCHEDULE = "daytimer_set_schedule"
 # Sensor feature bit: only daytimers get these services.
 SUPPORT_DAYTIMER_OVERRIDE = 1
+SERVICE_ALARM_CLOCK_SNOOZE = "alarm_clock_snooze"
+SERVICE_ALARM_CLOCK_DISMISS = "alarm_clock_dismiss"
+SERVICE_ALARM_CLOCK_SET_ENTRY = "alarm_clock_set_entry"
+SERVICE_ALARM_CLOCK_SET_OPTIONS = "alarm_clock_set_options"
+# Sensor feature bit: only alarm clocks get these services.
+SUPPORT_ALARM_CLOCK = 2
 
 CONF_HVAC_AUTO_MODE = "hvac_auto_mode"
 

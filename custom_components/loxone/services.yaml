@@ -214,6 +214,45 @@ gate_partially_open:
         - gate
         - door
 
+activate_presence:
+  target:
+    entity:
+      integration: loxone
+      domain: binary_sensor
+      device_class: presence
+  fields:
+    duration:
+      required: true
+      example: "01:30:00"
+      selector:
+        duration:
+
+deactivate_presence:
+  target:
+    entity:
+      integration: loxone
+      domain: binary_sensor
+      device_class: presence
+  fields:
+    duration:
+      required: true
+      example: "01:30:00"
+      selector:
+        duration:
+
+set_presence_overrun_time:
+  target:
+    entity:
+      integration: loxone
+      domain: binary_sensor
+      device_class: presence
+  fields:
+    duration:
+      required: true
+      example: "00:15:00"
+      selector:
+        duration:
+
 set_temporary_temperature:
   target:
     entity:
@@ -744,3 +783,81 @@ daytimer_set_schedule:
       example: '[{"mode": 3, "entries": [{"from": 360, "to": 1320, "value": 21.5}]}]'
       selector:
         object:
+
+alarm_clock_snooze:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+
+alarm_clock_dismiss:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+
+alarm_clock_set_entry:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    entry:
+      required: true
+      example: "1"
+      selector:
+        text:
+    active:
+      example: true
+      selector:
+        boolean:
+    time:
+      example: "06:30:00"
+      selector:
+        time:
+    name:
+      example: "Workday"
+      selector:
+        text:
+    modes:
+      example: "[3, 4, 5, 6, 7]"
+      selector:
+        object:
+    daily:
+      example: true
+      selector:
+        boolean:
+
+alarm_clock_set_options:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    ring_duration:
+      example: "00:05:00"
+      selector:
+        duration:
+    prepare_duration:
+      example: "00:10:00"
+      selector:
+        duration:
+    snooze_duration:
+      example: "00:05:00"
+      selector:
+        duration:
+    wake_sound:
+      example: "Birds"
+      selector:
+        text:
+    wake_volume:
+      example: 40
+      selector:
+        number:
+          min: 5
+          max: 100
+          unit_of_measurement: "%"
+    wake_volume_rising:
+      example: true
+      selector:
+        boolean:

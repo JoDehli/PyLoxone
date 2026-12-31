@@ -768,7 +768,8 @@
       "states": {
         "active": "36333734-0153-9336-ffff-d303135322d3000083",
         "level": "36333734-0154-9336-ffff-d303135322d3000084",
-        "areAlarmSignalsOff": "36333734-0155-9336-ffff-d303135322d3000085"
+        "areAlarmSignalsOff": "36333734-0155-9336-ffff-d303135322d3000085",
+        "alarmCause": "36333734-0155-9336-ffff-d303135322d3009085"
       },
       "defaultRating": 2,
       "isFavorite": false,
@@ -1274,8 +1275,15 @@
         "devices": {
           "1": "Living Room Speaker"
         },
-        "sources": ["Radio", "Library", "AirPlay"],
-        "favourites": ["Classical Mix", "Jazz Station"]
+        "sources": [
+          "Radio",
+          "Library",
+          "AirPlay"
+        ],
+        "favourites": [
+          "Classical Mix",
+          "Jazz Station"
+        ]
       },
       "states": {
         "active": "36333734-01b7-9336-ffff-d303162362d3000183",
@@ -1521,7 +1529,7 @@
       "isSecured": false,
       "details": {
         "analog": true,
-        "format": "%.1f°C"
+        "format": "%.1f\u00b0C"
       },
       "states": {
         "modeList": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f02",
@@ -1556,6 +1564,48 @@
         "value": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f0d",
         "entriesAndDefaultValue": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f0e",
         "resetActive": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f0f"
+      }
+    },
+    "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7001": {
+      "name": "Bedroom Alarm",
+      "type": "AlarmClock",
+      "uuidAction": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7001",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {
+        "hasNightLight": true,
+        "snoozeDurationConnected": false,
+        "wakeAlarmSounds": [
+          {
+            "id": 0,
+            "name": "Birds"
+          },
+          {
+            "id": 1,
+            "name": "Bells"
+          }
+        ],
+        "wakeAlarmSoundConnected": false,
+        "wakeAlarmVolumeConnected": false,
+        "wakeAlarmSlopingConnected": false
+      },
+      "states": {
+        "isEnabled": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7002",
+        "isAlarmActive": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7003",
+        "confirmationNeeded": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7004",
+        "entryList": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7005",
+        "wakeAlarmSoundSettings": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7006",
+        "currentEntry": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7007",
+        "nextEntry": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7008",
+        "nextEntryTime": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7009",
+        "ringingTime": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7010",
+        "ringDuration": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7011",
+        "prepareDuration": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7012",
+        "snoozeTime": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7013",
+        "snoozeDuration": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7014"
       }
     }
   }

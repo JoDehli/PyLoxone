@@ -128,6 +128,58 @@ answer within 10 seconds. The Loxone user may need the right to change
 operating times. Operating modes can't be added or removed, and the value
 outside the entries can't be changed.
 
+## Alarm clock
+
+A Loxone alarm clock (`AlarmClock`) is one sensor with the time of the next
+alarm, or `unknown` if there is none. It follows Loxone's documentation and is
+not tested on a Miniserver yet. The attributes show:
+
+- `enabled`, `ringing` and `confirmation_needed`
+- `next_entry` and `current_entry`: name of the next and the current alarm
+- `ringing_until` and `snooze_until`: when the ringing or the snoozing ends
+- `ring_duration`, `prepare_duration` and `snooze_duration` in seconds
+- `wake_sound`, `wake_volume`, `wake_volume_rising` and the available `wake_sounds`
+- `entries`: all alarms. An alarm rings on its operating modes (`modes`, 3 is
+  Monday), an alarm of a Touch Nightlight has `daily` instead. `entries` and
+  `wake_sounds` are not stored in the history.
+
+```yaml
+entries:
+  - {id: "1", name: Workday, active: true, time: "06:30:00", modes: [3, 4, 5, 6, 7]}
+```
+
+`loxone.alarm_clock_snooze` and `loxone.alarm_clock_dismiss` act on the current
+alarm. `loxone.alarm_clock_set_entry` changes an existing alarm; what you leave
+out stays as it is:
+
+```yaml
+action: loxone.alarm_clock_set_entry
+target:
+  entity_id: sensor.bedroom_alarm
+data:
+  entry: "1"
+  active: true
+  time: "07:00:00"   # also: name, modes, daily
+```
+
+The action ends when the Miniserver reports the change, and fails if it refuses
+it or does not answer within 10 seconds. Names can't contain `/` or `?`, as in
+the Loxone app. Alarms can't be added or deleted.
+
+`loxone.alarm_clock_set_options` changes the durations and the wake sound:
+
+```yaml
+action: loxone.alarm_clock_set_options
+target:
+  entity_id: sensor.bedroom_alarm
+data:
+  snooze_duration: "00:05:00"   # at least one minute
+  wake_sound: Birds             # one of wake_sounds
+  wake_volume: 40
+```
+
+It fails for a setting that is set by the logic in Loxone Config.
+
 ## Room controller diagnostics
 
 The `IRoomControllerV2` climate entity includes additional read-only
