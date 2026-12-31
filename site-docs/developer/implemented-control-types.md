@@ -99,7 +99,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
 | `Alarm` | `controls/alarm_media.py` → `alarm_control_panel.py` | partial | Arm home/night → `delayedon/0`, arm away/vacation → `delayedon/1` (Loxone has no separate night or vacation mode, so the state shows as armed home/away). Commands `on/{number}` (without delay), `quit` and `dismv/{number}` missing; the triggered sensors (subcontrol `Tracker`) are not read |
-| `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | partial | Alarm state from `level`, always with the device class smoke. `alarmCause`, `acousticAlarm`, `testAlarm`, `timeServiceMode` and `areAlarmSignalsOff` not used. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
+| `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | partial | Alarm state from `level`, always with the device class smoke. `level` and `alarmCause` are the attributes `alarm_level` and `alarm_causes`. States `nextLevel`, `nextLevelDelay`, `nextLevelDelayTotal`, `acousticAlarm`, `testAlarm`, `startTime`, `timeServiceMode` and `areAlarmSignalsOff` not used. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
 | `AlarmChain` | – | missing | |
 | `AalEmergency` | – | missing | |
 | `AalSmartAlarm` | – | missing | |

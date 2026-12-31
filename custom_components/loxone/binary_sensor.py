@@ -49,6 +49,12 @@ async def _async_presence_action(entity: Any, call) -> None:
     getattr(entity, call.service)(call.data["duration"])
 
 
+# SmokeAlarm control ("Fire/water alarm"), structure file V17.0, p. 120.
+SMOKE_ALARM_LEVELS = {0: "none", 1: "pre_alarm", 2: "main_alarm"}
+# Bits of ``alarmCause``; several can be set at once.
+SMOKE_ALARM_CAUSES = {0x01: "smoke", 0x02: "water", 0x04: "temperature", 0x08: "arc_fault"}
+
+
 async def async_setup_platform(
     hass: HomeAssistant,
     config: ConfigType,
@@ -296,6 +302,45 @@ class LoxonePresenceSensor(LoxoneDigitalSensor):
                 f"The overrun time of {self.entity_id} is set by the logic in Loxone Config"
             )
         self.send(f"time/{int(duration.total_seconds())}")
+
+
+def _whole_number(value: Any) -> int | None:
+    """Read a level or bitmask state (sent as a number, sometimes as a string)."""
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return int(number) if number.is_integer() else None
+
+
+class LoxoneSmokeAlarm(LoxoneDigitalSensor):
+    """Fire/water alarm with its level and causes as attributes.
+
+    An attribute is left out when the control does not have the state, and is
+    ``None`` until the first value arrives or when the value is not known.
+    """
+
+    def __init__(self, control: dict) -> None:
+        super().__init__(control)
+        self._level_uuid = self.states.get("level")
+        self._cause_uuid = self.states.get("alarmCause")
+        if self._level_uuid:
+            self._attr_extra_state_attributes["alarm_level"] = None
+        if self._cause_uuid:
+            self._attr_extra_state_attributes["alarm_causes"] = None
+
+    async def event_handler(self, e: Any) -> None:
+        """Update the attributes first, so they are written with the state."""
+        if self._level_uuid and self._level_uuid in e.data:
+            level = _whole_number(e.data[self._level_uuid])
+            self._attr_extra_state_attributes["alarm_level"] = SMOKE_ALARM_LEVELS.get(level)
+        if self._cause_uuid and self._cause_uuid in e.data:
+            mask = _whole_number(e.data[self._cause_uuid])
+            self._attr_extra_state_attributes["alarm_causes"] = (
+                None if mask is None else [name for bit, name in SMOKE_ALARM_CAUSES.items() if mask & bit]
+            )
+            self.async_schedule_update_ha_state()
+        await super().event_handler(e)
 
 
 class LoxoneCustomBinarySensor(LoxoneEntity, BinarySensorEntity):

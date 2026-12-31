@@ -768,7 +768,8 @@
       "states": {
         "active": "36333734-0153-9336-ffff-d303135322d3000083",
         "level": "36333734-0154-9336-ffff-d303135322d3000084",
-        "areAlarmSignalsOff": "36333734-0155-9336-ffff-d303135322d3000085"
+        "areAlarmSignalsOff": "36333734-0155-9336-ffff-d303135322d3000085",
+        "alarmCause": "36333734-0155-9336-ffff-d303135322d3009085"
       },
       "defaultRating": 2,
       "isFavorite": false,
