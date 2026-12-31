@@ -12,6 +12,7 @@ from homeassistant.const import STATE_OFF, STATE_ON
 from homeassistant.helpers import entity_registry as er
 
 from custom_components.loxone.binary_sensor import LoxoneDigitalSensor
+from custom_components.loxone.const import CONF_SENSOR_KEYWORDS
 
 CONTACT_UUID = "11111111-2222-3333-ffff555555555555"
 
@@ -49,6 +50,46 @@ async def test_issue_152_closed_label_maps_window_contact_states(hass, mock_conn
         state = hass.states.get(entity_id)
         assert state.state == expected_state
         assert state.attributes["device_class"] == BinarySensorDeviceClass.WINDOW
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        ("Contact 1", "Windows", "", "Closed", "window", STATE_OFF),
+        ("Garage Door", "Windows", "", "Closed", "garage_door", STATE_OFF),
+        ("Contact 1", "Surveillance", "contact 1=door", "Closed", "door", STATE_OFF),
+        ("Contact 1", "Surveillance", "veillance=window", "Closed", "window", STATE_OFF),
+        ("Contact 1", "Surveillance", "cellar*/surv*ce=window", "Closed", "window", STATE_OFF),
+        ("Contact 1", "Surveillance", "cellar*/contact=opening", "Closed", "opening", STATE_OFF),
+        ("Contact 1", "Surveillance", "cellar/contact=window", "Closed", None, STATE_ON),
+        ("Contact 1", "Surveillance", "cellar*/*=window", "Closed", "window", STATE_OFF),
+        ("Front Door", "Surveillance", "front=opening, front=window", "Closed", "opening", STATE_OFF),
+        ("Front Door", "Surveillance", "front=humidity", "Closed", "door", STATE_OFF),
+        ("Contact 1", "Surveillance", "surveillance=window", "Open", "window", STATE_ON),
+        ("Contact 1", "Surveillance", "surveillance=window", "", "window", STATE_ON),
+    ],
+)
+async def test_opening_contact_rules_at_setup(hass, loxapp3, mock_connection, mock_entry, case):
+    name, category, rules, on_label, device_class, state_for_one = case
+    control = loxapp3["controls"][CONTACT_UUID]
+    control["name"] = name
+    control["details"]["text"]["on"] = on_label
+    loxapp3["rooms"] = {control["room"]: {"name": "Cellar North"}}
+    loxapp3["cats"] = {control["cat"]: {"name": category}}
+    mock_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(mock_entry, options={**mock_entry.options, CONF_SENSOR_KEYWORDS: rules})
+    assert await hass.config_entries.async_setup(mock_entry.entry_id)
+    await hass.async_block_till_done()
+
+    registry = er.async_get(hass)
+    entity_id = registry.async_get_entity_id("binary_sensor", "loxone", CONTACT_UUID)
+    assert entity_id is not None
+    for value, expected in [(1.0, state_for_one), (0.0, STATE_OFF if state_for_one == STATE_ON else STATE_ON)]:
+        mock_connection.feed(CONTACT_UUID, value)
+        await hass.async_block_till_done()
+        state = hass.states.get(entity_id)
+        assert state.attributes.get("device_class") == device_class
+        assert state.state == expected
 
 
 @pytest.mark.parametrize(

@@ -40,14 +40,14 @@ from homeassistant.util import dt as dt_util
 from homeassistant.const import Platform
 from .const import (CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID,
                     CONF_SENSOR_KEYWORDS, DOMAIN, EVENT, SENDDOMAIN,
-                    THROTTLE_KEEP_ALIVE_TIME)
+                    OPENING_CONTACT_DEVICE_CLASSES, THROTTLE_KEEP_ALIVE_TIME)
 from .climate_controller import (ACTIONS as CLIMATE_CONTROLLER_ACTIONS,
                                  ClimateControllerMixin, async_handle_action)
 from .controls import SetupContext, build_control_entities
 from .controls.base import ControlEntity
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
-                      get_or_create_device, keyword_in, keyword_pattern,
-                      parse_loxone_state_code, parse_sensor_keyword_rules,
+                      get_or_create_device, keyword_in, parse_loxone_state_code,
+                      parse_sensor_keyword_rules, room_keyword_matches,
                       temperature_unit_from_format)
 from .issues import MESSAGE_CENTER_ISSUE_KEY, message_center_issue_ids
 from .miniserver import get_miniserver_from_hass
@@ -226,6 +226,8 @@ def build_custom_descriptions(
     """
     descriptions = []
     for keyword, device_class_str in rules:
+        if device_class_str in OPENING_CONTACT_DEVICE_CLASSES:
+            continue
         device_class = SensorDeviceClass(device_class_str)
         units = DEVICE_CLASS_UNITS.get(device_class)
         if not units:
@@ -241,21 +243,6 @@ def build_custom_descriptions(
             )
         )
     return tuple(descriptions)
-
-
-def _room_rule_matches(rule: str, room: str, name: str, category: str) -> bool:
-    """Whether ``room/keyword`` applies; the room must be the whole room name.
-
-    Every slash is tried, as a room or a sensor can have one in its name.
-    """
-    parts = rule.split("/")
-    for i in range(1, len(parts)):
-        keyword = "/".join(parts[i:]).strip()
-        if re.fullmatch(keyword_pattern("/".join(parts[:i]).strip()), room) and (
-            keyword_in(keyword, name) or keyword_in(keyword, category)
-        ):
-            return True
-    return False
 
 
 def match_sensor_description(
@@ -285,7 +272,7 @@ def match_sensor_description(
         name_match = any(keyword_in(kw, name_lower) for kw in desc.name_keywords)
         if cat_match or name_match:
             return desc
-        if any(_room_rule_matches(kw, room_lower, name_lower, cat_lower) for kw in desc.name_keywords):
+        if any(room_keyword_matches(kw, room_lower, name_lower, cat_lower) for kw in desc.name_keywords):
             return desc
     return None
 

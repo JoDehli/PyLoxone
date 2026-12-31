@@ -19,9 +19,11 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from homeassistant.const import Platform
 from . import LoxoneEntity
+from .const import CONF_SENSOR_KEYWORDS, OPENING_CONTACT_DEVICE_CLASSES
 from .controls import SetupContext, build_control_entities
 from .controls.base import ControlEntity
-from .helpers import get_or_create_device, keyword_in
+from .helpers import (get_or_create_device, keyword_in, parse_sensor_keyword_rules,
+                      room_keyword_matches)
 from .miniserver import get_miniserver_from_hass
 
 _LOGGER = logging.getLogger(__name__)
@@ -37,17 +39,45 @@ LOXONE_DEVICE_CLASS_MAP: dict[str, BinarySensorDeviceClass] = {
 # InfoOnlyDigital uses the same keyword matching as analog sensors. Require
 # word boundaries for contacts and use wildcards for German compound names.
 OPENING_CONTACT_KEYWORDS = {
-    BinarySensorDeviceClass.GARAGE_DOOR: ("garage door",),
+    BinarySensorDeviceClass.GARAGE_DOOR: ("garage door", "garage doors"),
     BinarySensorDeviceClass.OPENING: ("gate contact", "opening contact"),
     BinarySensorDeviceClass.DOOR: (
-        "door", "dveře", "dvere", "porte", "*tür", "*tuer", "*türkontakt", "*tuerkontakt"
+        "door", "doors", "dveře", "dvere", "porte", "portes",
+        "*tür", "*tuer", "*türkontakt", "*tuerkontakt",
     ),
-    BinarySensorDeviceClass.WINDOW: ("window", "okno", "fenêtre", "fenetre", "*fenster", "*fensterkontakt"),
+    BinarySensorDeviceClass.WINDOW: (
+        "window", "windows", "okno", "okna", "fenêtre", "fenetre", "fenêtres", "fenetres",
+        "*fenster", "*fensterkontakt",
+    ),
 }
 
 CLOSED_LABELS = frozenset(
     {"closed", "zu", "geschlossen", "fermé", "ferme", "zavřeno", "zavreno"}
 )
+
+
+def match_opening_contact(
+    name: str,
+    category: str,
+    room: str,
+    custom: tuple[tuple[str, BinarySensorDeviceClass], ...],
+) -> BinarySensorDeviceClass | None:
+    """Apply custom rules first, then infer a class from the name or category."""
+    name, category, room = name.lower(), category.lower(), room.strip().lower()
+    for keyword, device_class in custom:
+        if (
+            keyword_in(keyword, name)
+            or keyword_in(keyword, category)
+            or room_keyword_matches(keyword, room, name, category)
+        ):
+            return device_class
+
+    for text in (name, category):
+        text = text.replace("_", " ")
+        for device_class, keywords in OPENING_CONTACT_KEYWORDS.items():
+            if any(keyword_in(keyword, text, whole_words=True) for keyword in keywords):
+                return device_class
+    return None
 
 
 async def async_setup_platform(
@@ -99,6 +129,21 @@ async def async_setup_entry(
             SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
         )
     )
+    try:
+        rules = parse_sensor_keyword_rules(config_entry.options.get(CONF_SENSOR_KEYWORDS))
+    except ValueError as err:
+        _LOGGER.warning("Ignoring invalid sensor keyword rule: %s", err)
+        rules = []
+    custom = tuple(
+        (keyword, BinarySensorDeviceClass(device_class))
+        for keyword, device_class in rules
+        if device_class in OPENING_CONTACT_DEVICE_CLASSES
+    )
+    if custom:
+        for entity in entities:
+            if isinstance(entity, LoxoneDigitalSensor) and entity.type == "digital":
+                entity.classify_opening_contact(custom)
+
     async_add_entities(entities)
 
 
@@ -143,26 +188,9 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
         self._off_state = STATE_OFF
         self._attr_available = True
         self._attr_device_class = LOXONE_DEVICE_CLASS_MAP.get(self.type)
-        if self.type == "digital":
-            name = self.name.casefold().replace("_", " ")
-            self._attr_device_class = next(
-                (
-                    device_class
-                    for device_class, keywords in OPENING_CONTACT_KEYWORDS.items()
-                    if any(keyword_in(keyword, name, whole_words=True) for keyword in keywords)
-                ),
-                None,
-            )
-
-        # Only opening contacts use HA's on = open convention. The configured
-        # on label tells us whether the Miniserver's polarity is reversed.
         self._inverted = False
-        if self._attr_device_class in OPENING_CONTACT_KEYWORDS:
-            text = self.details.get("text")
-            on_label = text.get("on") if isinstance(text, dict) else None
-            self._inverted = (
-                isinstance(on_label, str) and on_label.strip().casefold() in CLOSED_LABELS
-            )
+        if self.type == "digital":
+            self.classify_opening_contact()
 
         device_uuid = self._parent_id or self.unique_id
 
@@ -188,6 +216,23 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
                     "device_type": self._attr_device_class,
                 }
             )
+
+    def classify_opening_contact(
+        self, custom: tuple[tuple[str, BinarySensorDeviceClass], ...] = ()
+    ) -> None:
+        """Classify a generic digital input before registering it with HA."""
+        self._attr_device_class = match_opening_contact(
+            self.name or "", self.cat or "", self.room or "", custom
+        )
+        # The configured On label tells us whether an opening contact's
+        # Miniserver polarity is the reverse of HA's on = open convention.
+        text = self.details.get("text")
+        on_label = text.get("on") if isinstance(text, dict) else None
+        self._inverted = (
+            self._attr_device_class in OPENING_CONTACT_DEVICE_CLASSES
+            and isinstance(on_label, str)
+            and on_label.strip().casefold() in CLOSED_LABELS
+        )
 
     async def event_handler(self, e):
         if self._state_uuid in e.data:

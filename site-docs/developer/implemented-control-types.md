@@ -41,7 +41,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
 | `InfoOnlyAnalog` | `controls/basic.py` → `sensor.py` | implemented | State `error` not used. The JSON sometimes uses the type name `analog` |
-| `InfoOnlyDigital` | `controls/basic.py` → `binary_sensor.py` | implemented | `image` / `color` not used. Reports `unknown` until the first event. Opening contacts are identified by name and inverted when `details.text.on` means closed |
+| `InfoOnlyDigital` | `controls/basic.py` → `binary_sensor.py` | implemented | `image` / `color` not used. Reports `unknown` until the first event. Opening contacts use custom keyword rules, then name or category, and are inverted when `details.text.on` means closed |
 | `InfoOnlyText` | `controls/basic.py` → `sensor.py` | implemented | `details.format` ignored; no 255-character cap |
 | `TextState` | `controls/basic.py` → `sensor.py` | implemented | Read-only. State capped at 255 characters, full text in the `text` attribute. `textAndIcon` is treated as plain text and not yet verified against a live event |
 | `Meter` | `controls/meters.py` → `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |

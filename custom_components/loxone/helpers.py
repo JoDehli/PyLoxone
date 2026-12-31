@@ -12,7 +12,7 @@ import datetime
 import json
 import re
 
-from .const import DOMAIN, cfmt
+from .const import DOMAIN, OPENING_CONTACT_DEVICE_CLASSES, cfmt
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.const import UnitOfTemperature
 from homeassistant.util import dt as dt_util
@@ -321,6 +321,21 @@ def keyword_in(keyword: str, text: str, *, whole_words: bool = False) -> bool:
     return re.search(pattern, text) is not None
 
 
+def room_keyword_matches(rule: str, room: str, name: str, category: str) -> bool:
+    """Whether ``room/keyword`` applies; the room must be the whole room name.
+
+    Every slash is tried, as a room or a sensor can have one in its name.
+    """
+    parts = rule.split("/")
+    for i in range(1, len(parts)):
+        keyword = "/".join(parts[i:]).strip()
+        if re.fullmatch(keyword_pattern("/".join(parts[:i]).strip()), room) and (
+            keyword_in(keyword, name) or keyword_in(keyword, category)
+        ):
+            return True
+    return False
+
+
 # Device classes a keyword rule must not set: their state is not a number
 # with a unit, so a Loxone analog value can never fit them.
 _NON_NUMERIC_DEVICE_CLASSES = frozenset({"date", "enum", "timestamp"})
@@ -337,7 +352,7 @@ def parse_sensor_keyword_rules(text: str | None) -> list[tuple[str, str]]:
     """
     from homeassistant.components.sensor import SensorDeviceClass
 
-    valid = {dc.value for dc in SensorDeviceClass} - _NON_NUMERIC_DEVICE_CLASSES
+    valid = ({dc.value for dc in SensorDeviceClass} - _NON_NUMERIC_DEVICE_CLASSES) | OPENING_CONTACT_DEVICE_CLASSES
     rules: list[tuple[str, str]] = []
     for raw in re.split(r"[,\n;]", text or ""):
         entry = raw.strip()

@@ -11,6 +11,7 @@ https://github.com/JoDehli/PyLoxone
 # Loxone constants
 from typing import Final
 
+from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.const import Platform
 
 LOXONE_PLATFORMS: Final[list[Platform]] = [
@@ -103,6 +104,12 @@ DEFAULT_IRC_SETPOINT_MODE = IRC_SETPOINT_COMFORT_OFFSET
 # for the override to start, so the minimum is half an hour.
 CONF_IRC_OVERRIDE_HOURS = "irc_override_hours"
 DEFAULT_IRC_OVERRIDE_HOURS = 4
+OPENING_CONTACT_DEVICE_CLASSES = frozenset({
+    BinarySensorDeviceClass.DOOR,
+    BinarySensorDeviceClass.WINDOW,
+    BinarySensorDeviceClass.GARAGE_DOOR,
+    BinarySensorDeviceClass.OPENING,
+})
 # User keyword rules for sensor device classes, e.g. "feuchte=humidity".
 CONF_SENSOR_KEYWORDS = "sensor_device_class_keywords"
 # Section of the options form around it; not part of the stored options.

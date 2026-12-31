@@ -99,11 +99,14 @@ or target/range semantics. See the [Loxone structure-file specification](https:/
 
 Loxone exposes some opening contacts as generic `InfoOnlyDigital` controls.
 PyLoxone recognizes door and window contacts by name, including German
-compounds such as `Haustür` and `Fensterkontakt`. It also recognizes `Garage
-Door` as a garage-door contact and `Gate Contact` and `Opening Contact` as
-generic opening contacts. Matching uses the same case-insensitive keyword
-and wildcard rules as [analog sensors](sensor-device-classes.md), with word
-boundaries so that names such as `Outdoor Light` stay unclassified.
+compounds such as `Haustür` and `Fensterkontakt`. If the name does not
+identify the contact, PyLoxone checks its Loxone category. Built-in keywords
+use word boundaries so that `Outdoor Light` does not match `door`.
+
+To override automatic matching, add an [Own keywords rule](sensor-device-classes.md#own-keywords),
+such as `keller/kontakt=window` to match a control name or category with
+`kontakt` in the room `Keller`. Rules can use wildcards and are tried in
+order. The first matching contact rule wins.
 
 Home Assistant uses `on` for open and `off` for closed. For a recognized
 contact, PyLoxone reverses the value if the configured Loxone **On** text

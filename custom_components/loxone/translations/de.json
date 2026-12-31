@@ -162,14 +162,14 @@
               "sensor_device_class_keywords": "Eigene Schlüsselwörter"
             },
             "data_description": {
-              "sensor_device_class_keywords": "Eine Regel pro Zeile oder durch Komma getrennt: Schlüsselwort=Geräteklasse, z. B. `feuchte=humidity` oder `druck=pressure`. Ein Sensor, dessen Name oder Kategorie das Schlüsselwort enthält, bekommt diese Geräteklasse, wenn seine Einheit passt. Nur für einen Raum: Raum/Schlüsselwort, z. B. `keller/raumklima=humidity`. `*` steht für beliebigen Text."
+              "sensor_device_class_keywords": "Eine Regel pro Zeile oder durch Komma getrennt: Schlüsselwort=Geräteklasse, z. B. `feuchte=humidity` oder `druck=pressure`. Regeln prüfen Name oder Kategorie. Analoge Sensoren benötigen eine passende Einheit. Für Öffnungskontakte sind door, window, garage_door und opening verfügbar. Nur für einen Raum: Raum/Schlüsselwort, z. B. `keller/raumklima=humidity`. `*` steht für beliebigen Text."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_sensor_keywords": "Ungültige Sensor-Regel. Format: Schlüsselwort=Geräteklasse mit einer Home-Assistant-Sensor-Geräteklasse, z. B. feuchte=humidity."
+      "invalid_sensor_keywords": "Ungültige Sensor-Regel. Format: Schlüsselwort=Geräteklasse, z. B. feuchte=humidity für einen analogen Sensor oder kontakt=window für einen Öffnungskontakt."
     }
   },
   "selector": {

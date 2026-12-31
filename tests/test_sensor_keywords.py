@@ -64,7 +64,7 @@ def _custom(text: str):
 
 
 def test_custom_rule_matches_name():
-    desc = match_sensor_description("%", name="Bad Luftfeuchte", custom=_custom("luftfeuchte=humidity"))
+    desc = match_sensor_description("%", name="Bad Luftfeuchte", custom=_custom("luftfeuchte=humidity, keller/kontakt=window"))
     assert desc.device_class == SensorDeviceClass.HUMIDITY
     assert desc.state_class == SensorStateClass.MEASUREMENT
 
@@ -258,17 +258,18 @@ async def test_options_form(hass, mock_entry):
 
     form = await flow.async_init(mock_entry.entry_id)
     assert _shown_keywords(form) == ""
-    await flow.async_configure(form["flow_id"], _options_input("raumklima=humidity"))
+    rules = "raumklima=humidity, keller/kontakt=window"
+    await flow.async_configure(form["flow_id"], _options_input(rules))
     # Stored flat, the section only exists in the form.
-    assert mock_entry.options[CONF_SENSOR_KEYWORDS] == "raumklima=humidity"
+    assert mock_entry.options[CONF_SENSOR_KEYWORDS] == rules
     assert SECTION_SENSOR_KEYWORDS not in mock_entry.options
 
     form = await flow.async_init(mock_entry.entry_id)
-    assert _shown_keywords(form) == "raumklima=humidity"
+    assert _shown_keywords(form) == rules
     form = await flow.async_configure(form["flow_id"], _options_input("feuchte=bogus"))
     assert form["errors"] == {"base": "invalid_sensor_keywords"}
     assert _shown_keywords(form) == "feuchte=bogus"
-    assert mock_entry.options[CONF_SENSOR_KEYWORDS] == "raumklima=humidity"
+    assert mock_entry.options[CONF_SENSOR_KEYWORDS] == rules
 
     # The frontend leaves out an emptied field.
     await flow.async_configure(form["flow_id"], _options_input(None))

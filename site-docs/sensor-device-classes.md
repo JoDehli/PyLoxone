@@ -32,11 +32,12 @@ Sensors (InfoOnlyAnalog, Meter) are automatically classified based on their unit
     raumklima=humidity
     druck=pressure
     gaszähler=gas
+    keller/kontakt=window
     ```
 
 3. Save. The integration reloads and applies the rules.
 
-Each rule has the form `keyword=device_class`. Every sensor whose name or Loxone category contains the keyword gets the device class, if its unit fits.
+Each rule has the form `keyword=device_class` and matches the Loxone control name or category. Analog sensors must have a unit that fits the class. For `InfoOnlyDigital` opening contacts, the available classes are `door`, `window`, `garage_door`, and `opening`. [Opening contact polarity](sensors.md#opening-contacts) follows the configured On label.
 
 ### Examples
 
@@ -50,23 +51,25 @@ Each rule has the form `keyword=device_class`. Every sensor whose name or Loxone
 | `druck=pressure` | "Luftdruck Garten" in hPa | Pressure |
 | `gaszähler=gas` | "Gaszähler" in m³ | Gas, as a rising meter reading |
 | `windrichtung=wind_direction` | "Windrichtung" in ° | Wind direction |
+| `keller/kontakt=window` | Digital inputs with "Kontakt" in their name or category, only in "Keller" | Window contact |
+| `tor*kontakt=opening` | Digital inputs such as "Tor Süd Kontakt" | Generic opening contact |
 
 ### How the rules work
 
 - **Keyword:** upper and lower case do not matter, and it only needs to be part of the name or category. Short keywords can match more sensors than you want.
 - **Room:** `room/keyword` limits a rule to one room. Write the full room name as in Loxone, upper and lower case do not matter. A room with a comma in its name can't be used.
 - **Wildcard:** `*` stands for any text, also none: `luft*garten` matches "Luftfeuchte Garten". Before and after a keyword it is not needed. Regular expressions are not supported.
-- **Device class:** one of [Home Assistant's sensor device classes](https://www.home-assistant.io/integrations/sensor/#device-class), written in lowercase. `date`, `enum` and `timestamp` are not allowed.
+- **Device class:** for analog sensors, use a lowercase [Home Assistant sensor device class](https://www.home-assistant.io/integrations/sensor/#device-class) with a unit. For opening contacts, use one of the four binary sensor classes listed above.
 - **Unit:** a rule only applies if Home Assistant accepts the sensor's unit for that device class. With `feuchte=humidity`, a sensor "Feuchte Fühler" in °C keeps `temperature`.
 - **Order:** your rules are checked before the automatic detection, from top to bottom. The first one that fits wins.
-- **State class:** `measurement`, or `total_increasing` for device classes that don't allow it (like `energy`, `gas` or `water`). `wind_direction` gets `measurement_angle`.
+- **Analog state class:** `measurement`, or `total_increasing` for device classes that don't allow it (like `energy`, `gas` or `water`). `wind_direction` gets `measurement_angle`.
 - **Undo:** remove the rule and save. The sensors get their automatic device class back.
 
 ### A rule does not work
 
 - **The form reports an invalid rule:** check the spelling of the device class and that the rule has an `=`.
 - **A rule with a room does not apply:** the room name has to be complete, `keller` does not match "Keller Nord", but `keller*` does.
-- **The sensor does not change:** compare its unit with the units Home Assistant lists for the device class, and check whether an earlier rule already applies.
+- **The sensor does not change:** check whether an earlier rule applies and whether the rule targets the correct control type. For analog sensors, check the unit Home Assistant expects.
 
 ## A single sensor
 

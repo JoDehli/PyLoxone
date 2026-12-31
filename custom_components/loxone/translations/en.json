@@ -162,14 +162,14 @@
               "sensor_device_class_keywords": "Own keywords"
             },
             "data_description": {
-              "sensor_device_class_keywords": "One rule per line or comma separated: keyword=device_class, e.g. `feuchte=humidity` or `druck=pressure`. A sensor whose name or category contains the keyword gets that device class if its unit fits. For one room only: room/keyword, e.g. `keller/raumklima=humidity`. `*` stands for any text."
+              "sensor_device_class_keywords": "One rule per line or comma separated: keyword=device_class, e.g. `feuchte=humidity` or `druck=pressure`. Rules match the name or category. Analog sensors need a compatible unit. For opening contacts, use door, window, garage_door or opening. For one room only: room/keyword, e.g. `keller/raumklima=humidity`. `*` stands for any text."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_sensor_keywords": "Invalid sensor keyword rule. Use keyword=device_class with a Home Assistant sensor device class, e.g. feuchte=humidity."
+      "invalid_sensor_keywords": "Invalid sensor keyword rule. Use keyword=device_class, e.g. feuchte=humidity for an analog sensor or kontakt=window for an opening contact."
     }
   },
   "selector": {
