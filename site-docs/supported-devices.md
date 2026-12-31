@@ -56,7 +56,7 @@ If your control is missing or only partly supported, please open a [feature requ
 |---|---|---|---|---|
 | Virtual state (analog) | `InfoOnlyAnalog` | `sensor` | ✅ Supported | Device class is detected from the unit, or set with [your own keywords](sensor-device-classes.md#own-keywords). |
 | Virtual state (digital) | `InfoOnlyDigital` | `binary_sensor` | ✅ Supported | Shows `unknown` until the first value arrives. |
-| Virtual state (text) | `InfoOnlyText` | `sensor` | ✅ Supported | Also text memory flags once "Use" is ticked in Loxone Config. |
+| Virtual state (text) | `InfoOnlyText` | `sensor` | ✅ Supported | Also text memory flags once "Use" is ticked in Loxone Config. Texts without a real name (like "-") that belong to a system scheme are called "*scheme name* *position*"; this also applies to `TextState`. They are grouped under the scheme and disabled by default. |
 | Status | `TextState` | `sensor` | ✅ Supported | Read-only. State is limited to 255 characters; the full text is in the `text` attribute. |
 | Utility meter | `Meter` | `sensor` | ✅ Supported | Current value, total, returned total and storage level, as far as the meter has them. Missing: Loxone's own values per day, week, month and year, and resetting the meter. |
 | Presence detector | `PresenceDetector` | `binary_sensor` | ✅ Supported | Read-only. Missing: start and end time, overrun time, lock state, and setting presence from Home Assistant. |
@@ -128,7 +128,7 @@ If your control is missing or only partly supported, please open a [feature requ
 
 | Block in Loxone Config | Control type | Home Assistant | Status | Notes |
 |---|---|---|---|---|
-| Schedule | `Daytimer` | – | ❌ Not supported | |
+| Schedule | `Daytimer` | `sensor` | 🟡 Partial | The sensor shows the output, with the mode and the end of a running override as attributes. [Actions](sensors.md#schedule-daytimer) override the output, confirm an entry that needs activation or change the schedule. Operating modes cannot be added or removed. |
 | Alarm clock | `AlarmClock` | – | ❌ Not supported | |
 | Pulse At | `PulseAt` | – | ❌ Not supported | |
 | Maintenance counter | `Hourcounter` | – | ❌ Not supported | |

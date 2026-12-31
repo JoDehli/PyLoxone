@@ -2885,6 +2885,244 @@
   },
   {
     "attributes": {
+      "analog": true,
+      "category": "Comfort",
+      "device_type": "Daytimer",
+      "friendly_name": "Heating Schedule",
+      "icon": "mdi:calendar-clock",
+      "mode": null,
+      "mode_id": null,
+      "needs_activation": null,
+      "override_active": null,
+      "override_until": null,
+      "platform": "loxone",
+      "reset_active": null,
+      "room": "Parlour",
+      "supported_features": 1,
+      "unit_of_measurement": "\u00b0C",
+      "uuid": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f01"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Daytimer",
+      "model_id": null,
+      "name": "Heating Schedule",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f01",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_heating_schedule",
+    "original_name": "Heating Schedule",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:calendar-clock",
+      "supported_features": 1,
+      "translation_key": null,
+      "unit_of_measurement": "\u00b0C"
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f01"
+  },
+  {
+    "attributes": {
+      "analog": false,
+      "category": "Comfort",
+      "device_class": "enum",
+      "device_type": "Daytimer",
+      "friendly_name": "Light Schedule",
+      "icon": "mdi:calendar-clock",
+      "mode": null,
+      "mode_id": null,
+      "needs_activation": null,
+      "options": [
+        "off",
+        "on"
+      ],
+      "override_active": null,
+      "override_until": null,
+      "platform": "loxone",
+      "reset_active": null,
+      "room": "Parlour",
+      "supported_features": 1,
+      "text_off": "Lights off",
+      "text_on": "Lights on",
+      "uuid": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f09"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Daytimer",
+      "model_id": null,
+      "name": "Light Schedule",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f09",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_light_schedule",
+    "original_name": "Light Schedule",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "off",
+          "on"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:calendar-clock",
+      "supported_features": 1,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f09"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "InfoOnlyText",
+      "friendly_name": "Free Places",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6005"
+    },
+    "device": {},
+    "device_identifiers": [],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.free_places",
+    "original_name": "Free Places",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6005"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SystemScheme",
+      "model_id": null,
+      "name": "Parking Reservations",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6004",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_parking_reservations_3",
+    "original_name": "Parking Reservations 3",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6006"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SystemScheme",
+      "model_id": null,
+      "name": "Parking Reservations",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6004",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_parking_reservations_4",
+    "original_name": "Parking Reservations 4",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6007"
+  },
+  {
+    "attributes": {},
+    "device": {},
+    "device_identifiers": [],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.infoonlytext_5e1ec704",
+    "original_name": "InfoOnlyText 5e1ec704",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": null,
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6008"
+  },
+  {
+    "attributes": {
       "category": "Comfort",
       "device_type": "TextState",
       "friendly_name": "Status Text",

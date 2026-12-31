@@ -49,7 +49,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 |---|---|---|---|
 | `InfoOnlyAnalog` | `controls/basic.py` → `sensor.py` | implemented | State `error` not used. The JSON sometimes uses the type name `analog` |
 | `InfoOnlyDigital` | `controls/basic.py` → `binary_sensor.py` | implemented | `text` / `image` / `color` not used. The JSON sometimes uses the type name `digital`. Reports `unknown` until the first event |
-| `InfoOnlyText` | `controls/basic.py` → `sensor.py` | implemented | `details.format` ignored; no 255-character cap |
+| `InfoOnlyText` | `controls/basic.py` → `sensor.py` | implemented | `details.format` ignored; no 255-character cap. `InfoOnlyText` and `TextState` controls without a letter or digit in their name are named after the `SystemScheme` that references them (`controls/scheme_cells.py`) and start disabled |
 | `TextState` | `controls/basic.py` → `sensor.py` | implemented | Read-only. State capped at 255 characters, full text in the `text` attribute. `textAndIcon` is treated as plain text and not yet verified against a live event |
 | `Meter` | `controls/meters.py` → `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |
 | `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | States `locked`, `infoText`, `time` and `activeSince` not used. Commands `{value}`, `time/{value}`, `presence/{value}`, `deactivate/{value}` missing |
@@ -121,7 +121,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `Daytimer` | – | missing | The schedule of an `IRoomControllerV2` (`IRCV2Daytimer`) is supported, see there |
+| `Daytimer` | `controls/daytimer.py` → `sensor` | partial | The actions `loxone.daytimer_start_override`, `loxone.daytimer_stop_override`, `loxone.daytimer_activate` (`pulse`) and `loxone.daytimer_set_schedule` (`set/`, see `daytimer_schedule.py`) are registered in `sensor.py`. `entriesAndDefaultValue` is the attribute `schedule`. The commands `default` and `modeslist` are not used. `override` is the remaining time in seconds, sent every second; the sensor shows the end instead (`override_until`). Commands verified on 17.3 with a digital and an analog Daytimer |
 | `AlarmClock` | – | missing | |
 | `PulseAt` | – | missing | |
 | `Hourcounter` | – | missing | |

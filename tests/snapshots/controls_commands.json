@@ -2092,6 +2092,18 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "InfoOnlyText",
+      "friendly_name": "Free Places",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6005"
+    },
+    "entity_id": "sensor.free_places",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
       "category": "Energy",
       "connected_inputs": 1,
       "cool_demand": 0,
@@ -2210,6 +2222,57 @@
     },
     "entity_id": "sensor.parlour_energy_flow",
     "state": "unknown"
+  },
+  {
+    "attributes": {
+      "analog": true,
+      "category": "Comfort",
+      "device_type": "Daytimer",
+      "friendly_name": "Heating Schedule",
+      "icon": "mdi:calendar-clock",
+      "mode": "Monday",
+      "mode_id": 3,
+      "needs_activation": null,
+      "override_active": false,
+      "override_until": null,
+      "platform": "loxone",
+      "reset_active": null,
+      "room": "Parlour",
+      "supported_features": 1,
+      "unit_of_measurement": "\u00b0C",
+      "uuid": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f01"
+    },
+    "entity_id": "sensor.parlour_heating_schedule",
+    "state": "1.0"
+  },
+  {
+    "attributes": {
+      "analog": false,
+      "category": "Comfort",
+      "device_class": "enum",
+      "device_type": "Daytimer",
+      "friendly_name": "Light Schedule",
+      "icon": "mdi:calendar-clock",
+      "mode": "Monday",
+      "mode_id": 3,
+      "needs_activation": null,
+      "options": [
+        "off",
+        "on"
+      ],
+      "override_active": false,
+      "override_until": null,
+      "platform": "loxone",
+      "reset_active": null,
+      "room": "Parlour",
+      "supported_features": 1,
+      "text_off": "Lights off",
+      "text_on": "Lights on",
+      "uuid": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f09",
+      "value_text": "Lights on"
+    },
+    "entity_id": "sensor.parlour_light_schedule",
+    "state": "on"
   },
   {
     "attributes": {
