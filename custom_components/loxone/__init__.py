@@ -411,6 +411,9 @@ async def async_remove_entry(hass, config_entry) -> None:
 
 async def async_unload_entry(hass, config_entry):
     """Completely unloads the Loxone integration and closes all connections."""
+    if not await hass.config_entries.async_unload_platforms(config_entry, LOXONE_PLATFORMS):
+        return False
+
     # Get the Miniserver instance from hass.data
     coordinator = None
     for co in getattr(hass.data.get(DOMAIN, {}), "values", lambda: [])():
@@ -453,11 +456,7 @@ async def async_unload_entry(hass, config_entry):
     # cover entity services belong to the platform (HA manages them).
     # Removing them would break every other loaded Miniserver.
 
-    # Unload
-    unload_ok = await hass.config_entries.async_unload_platforms(
-        config_entry, LOXONE_PLATFORMS
-    )
-    return unload_ok
+    return True
 
 
 async def async_setup(hass, config):
