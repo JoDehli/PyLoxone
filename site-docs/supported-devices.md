@@ -59,7 +59,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Virtual state (text) | `InfoOnlyText` | `sensor` | ✅ Supported | Also text memory flags once "Use" is ticked in Loxone Config. Texts without a real name (like "-") that belong to a system scheme are called "*scheme name* *position*"; this also applies to `TextState`. They are grouped under the scheme and disabled by default. |
 | Status | `TextState` | `sensor` | ✅ Supported | Read-only. State is limited to 255 characters; the full text is in the `text` attribute. |
 | Utility meter | `Meter` | `sensor` | ✅ Supported | Current value, total, returned total and storage level, as far as the meter has them. Missing: Loxone's own values per day, week, month and year, and resetting the meter. |
-| Presence detector | `PresenceDetector` | `binary_sensor` | ✅ Supported | Read-only. Missing: start and end time, overrun time, lock state, and setting presence from Home Assistant. |
+| Presence detector | `PresenceDetector` | `binary_sensor` | ✅ Supported | The attributes show since and until when presence is active, whether the detector is locked, why and until when, and the overrun time in seconds. Can be [turned on or off for a time](advanced.md#presence-on-or-off-for-a-time). |
 | Central object for presence | `CentralPresence` | – | ❌ Not supported | |
 | Status Monitor | `StatusMonitor` | – | ❌ Not supported | |
 | Tracker | `Tracker` | – | ❌ Not supported | |
