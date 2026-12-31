@@ -99,7 +99,8 @@ class LoxoneButton(ControlEntity, ButtonEntity):
                 if new_state != self._attr_state:
                     self._attr_state = new_state
                     self._state_value = active
-                    self.__set_state(dt_util.utcnow().isoformat())
+                    if new_state:
+                        self.__set_state(dt_util.utcnow().isoformat())
                     request_update = True
         if request_update:
             self.async_schedule_update_ha_state()
