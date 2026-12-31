@@ -126,13 +126,33 @@ def hass_to_lox(level):
     return (level * 100.0) / 255.0
 
 
-def hass_to_lox_position(level):
-    """Convert a HASS light level (0-255) to a whole dimmer position (0-100).
+def dimmer_range(min_v, max_v) -> tuple[float, float]:
+    """The range of a dimmer's position, the way the Loxone app reads it.
 
-    Any level above 0 stays at least 1, because position 0 turns the dimmer off.
+    ``min`` and ``max`` are states of the control and default to 0 and 100
+    while unknown (an EIBDimmer has neither).
     """
-    position = round(hass_to_lox(level))
-    return max(1, position) if level > 0 else position
+    if not isinstance(min_v, (int, float)):
+        min_v = 0.0
+    if not isinstance(max_v, (int, float)) or max_v <= min_v:
+        max_v = 100.0
+    if max_v <= min_v:
+        min_v = 0.0
+    return min_v, max_v
+
+
+def hass_to_lox_position(level, min_v=0.0, max_v=100.0):
+    """Convert a HASS light level (0-255) to a dimmer position.
+
+    The level is taken as a whole percentage of the dimmer's range. Any level
+    above 0 stays at least 1 %, because position 0 turns the dimmer off.
+    """
+    if level <= 0:
+        return 0
+    min_v, max_v = dimmer_range(min_v, max_v)
+    percent = max(1, round(hass_to_lox(level)))
+    position = round(min_v + percent * (max_v - min_v) / 100, 3)
+    return int(position) if position == int(position) else position
 
 
 def lox_to_hass(lox_val):
@@ -148,16 +168,16 @@ def lox2lox_mapped(x, min_v, max_v):
     return x
 
 
-def lox2hass_mapped(x, max_v):
-    """Convert a dimmer position to a HASS light level, capped at max_v.
+def lox2hass_mapped(x, min_v=0.0, max_v=100.0):
+    """Convert a dimmer position to a HASS light level (0-255).
 
-    Only position 0 is off; the dimmer's min is its lowest "on" position.
+    ``min_v``..``max_v`` is 0-100 %, e.g. position 7 of 0-10 is 70 %. Only
+    position 0 is off; any other position is at least level 1.
     """
     if x <= 0:
         return 0
-    if x >= max_v:
-        return lox_to_hass(max_v)
-    return lox_to_hass(x)
+    min_v, max_v = dimmer_range(min_v, max_v)
+    return min(255.0, max(1.0, map_range(x, min_v, max_v, 0.0, 255.0)))
 
 
 # def to_hass_color_temp(temp: float):
