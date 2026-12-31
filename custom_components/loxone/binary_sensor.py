@@ -73,9 +73,9 @@ def match_opening_contact(
             return device_class
 
     for text in (name, category):
-        text = text.replace("_", " ")
+        normalized_text = text.replace("_", " ")
         for device_class, keywords in OPENING_CONTACT_KEYWORDS.items():
-            if any(keyword_in(keyword, text, whole_words=True) for keyword in keywords):
+            if any(keyword_in(keyword, normalized_text, whole_words=True) for keyword in keywords):
                 return device_class
     return None
 

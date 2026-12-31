@@ -64,7 +64,9 @@ def _custom(text: str):
 
 
 def test_custom_rule_matches_name():
-    desc = match_sensor_description("%", name="Bad Luftfeuchte", custom=_custom("luftfeuchte=humidity, keller/kontakt=window"))
+    desc = match_sensor_description(
+        "%", name="Bad Luftfeuchte", custom=_custom("luftfeuchte=humidity, keller/kontakt=window")
+    )
     assert desc.device_class == SensorDeviceClass.HUMIDITY
     assert desc.state_class == SensorStateClass.MEASUREMENT
 
