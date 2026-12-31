@@ -23,7 +23,8 @@ from homeassistant.const import (CONF_HOST, CONF_PASSWORD, CONF_PORT,
                                  EVENT_HOMEASSISTANT_STOP)
 from homeassistant.core import HomeAssistant, SupportsResponse
 from homeassistant.exceptions import (ConfigEntryAuthFailed, ConfigEntryError,
-                                      ConfigEntryNotReady, HomeAssistantError)
+                                      ConfigEntryNotReady, HomeAssistantError,
+                                      ServiceValidationError)
 from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import device_registry as dr
@@ -55,7 +56,7 @@ from .structure_cache import async_remove_structure_cache
 from pyloxone_api.exceptions import (LoxoneAuthEscalatedError,
                                       LoxoneCommandError,
                                       LoxoneConnectionClosedOk,
-                                      LoxoneConnectionError,
+                                      LoxoneConnectionError, LoxoneException,
                                       LoxoneOutOfServiceException,
                                       LoxonePublicKeyMismatchError,
                                       LoxoneRemoteConnectDeniedError,
@@ -280,6 +281,26 @@ async def _async_handle_get_control_history(hass: HomeAssistant, call) -> dict:
     return {"entries": entries}
 
 
+async def _async_handle_get_energy_flow(hass: HomeAssistant, call) -> dict:
+    """Return the values of an energy flow monitor for a period."""
+    # Imported here: the module needs LoxoneEntity from this package.
+    from .energy_flow_monitor import async_get_energy_flow
+
+    if not (call.data.get("uuid") or call.data.get(ATTR_DEVICE)):
+        raise ServiceValidationError(
+            "Specify the energy flow monitor with 'device' or 'uuid'"
+        )
+    coordinator, uuid = _resolve_control(hass, call)
+    try:
+        return await async_get_energy_flow(
+            coordinator.api, uuid, call.data["period"], call.data.get("nodes")
+        )
+    except (LoxoneException, LoxoneConnectionError) as err:
+        raise HomeAssistantError(
+            f"Could not get the energy flow of '{uuid}': {err}"
+        ) from err
+
+
 async def _async_handle_get_control_notes(hass: HomeAssistant, call) -> dict:
     """Return the note ("help text") of a control, empty if it has none."""
     coordinator, uuid = _resolve_control(hass, call)
@@ -472,6 +493,23 @@ async def async_setup(hass, config):
             DOMAIN,
             "get_control_history",
             partial(_async_handle_get_control_history, hass),
+            supports_response=SupportsResponse.ONLY,
+        )
+    if not hass.services.has_service(DOMAIN, "get_energy_flow"):
+        hass.services.async_register(
+            DOMAIN,
+            "get_energy_flow",
+            partial(_async_handle_get_energy_flow, hass),
+            schema=vol.Schema(
+                {
+                    vol.Exclusive("uuid", "control"): cv.string,
+                    vol.Exclusive(ATTR_DEVICE, "control"): cv.entity_id,
+                    vol.Optional("period", default="actual"): vol.In(
+                        ("actual", "day", "week", "month", "year", "lifetime")
+                    ),
+                    vol.Optional("nodes"): vol.All(cv.ensure_list, [cv.string]),
+                }
+            ),
             supports_response=SupportsResponse.ONLY,
         )
     if not hass.services.has_service(DOMAIN, "get_control_notes"):
