@@ -185,13 +185,19 @@ class LoxoneDaytimerSensor(StoreScheduleMixin, ControlEntity, SensorEntity):
         value = self._values.get(name)
         return None if value is None else bool(value)
 
+    def _mode_name(self, mode_id: int | None) -> str | None:
+        """The block's own name for a mode, else the Miniserver's."""
+        if mode_id in self._modes:
+            return self._modes[mode_id]
+        return next((mode["name"] for mode in self._every_mode if mode["id"] == mode_id), None)
+
     def _extra_attributes(self) -> dict[str, Any]:
         mode = self._values.get("mode")
         mode_id = None if mode is None else int(mode)
         attributes: dict[str, Any] = {
             "analog": self.analog,
             "mode_id": mode_id,
-            "mode": self._modes.get(mode_id),
+            "mode": self._mode_name(mode_id),
             "override_active": self._flag("override"),
             "override_until": (
                 dt_util.as_local(self._override_until).isoformat(timespec="seconds") if self._override_until else None

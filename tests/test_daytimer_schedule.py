@@ -102,6 +102,19 @@ async def test_digital_attribute_has_no_values(daytimers):
     ]
 
 
+async def test_name_of_a_mode_the_block_does_not_use(hass, loxapp3, mock_connection, mock_entry, setup_loxone_entry):
+    loxapp3["operatingModes"] = {"3": "Mon", "8": "Holiday"}
+    await setup_loxone_entry(mock_entry)
+    control = next(c for c in loxapp3["controls"].values() if c["type"] == "Daytimer")
+    daytimer = Daytimer(hass, mock_connection, mock_entry, control)
+    await daytimer.push("modeList", MODES)
+    # The block's own name first, then the Miniserver's, else none.
+    for mode, name in ((3.0, "Monday"), (8.0, "Holiday"), (99.0, None)):
+        await daytimer.push("mode", mode)
+        attributes = hass.states.get(daytimer.entity_id).attributes
+        assert (attributes["mode_id"], attributes["mode"]) == (int(mode), name)
+
+
 def test_schedule_is_not_recorded():
     assert "schedule" in LoxoneDaytimerSensor._unrecorded_attributes  # noqa: SLF001
 
