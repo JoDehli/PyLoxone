@@ -40,11 +40,12 @@ from homeassistant.util import dt as dt_util
 from homeassistant.const import Platform
 from .const import (CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID,
                     CONF_SENSOR_KEYWORDS, DOMAIN, EVENT, SENDDOMAIN,
-                    THROTTLE_KEEP_ALIVE_TIME)
+                    SUPPORT_DAYTIMER_OVERRIDE, THROTTLE_KEEP_ALIVE_TIME)
 from .climate_controller import (ACTIONS as CLIMATE_CONTROLLER_ACTIONS,
                                  ClimateControllerMixin, async_handle_action)
 from .controls import SetupContext, build_control_entities
 from .controls.base import ControlEntity
+from .controls.daytimer import ACTIONS as DAYTIMER_ACTIONS
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
                       get_or_create_device, parse_loxone_state_code,
                       parse_sensor_keyword_rules, temperature_unit_from_format)
@@ -394,6 +395,9 @@ async def async_setup_entry(
         platform.async_register_entity_service(
             name, schema, partial(async_handle_action, method=method)
         )
+    # Only Daytimer sensors have the feature, so other sensors are left out.
+    for name, (schema, method) in DAYTIMER_ACTIONS.items():
+        platform.async_register_entity_service(name, schema, method, [SUPPORT_DAYTIMER_OVERRIDE])
 
 
 class LoxoneCustomSensor(LoxoneEntity, SensorEntity):
@@ -738,7 +742,7 @@ class LoxoneMeterSensor(LoxoneSensor, SensorEntity):
             model=model,
         )
 
-class LoxoneRoomControllerTemperatureSensor(SensorEntity):
+class LoxoneRoomControllerTemperatureSensor(LoxoneEntity, SensorEntity):
     """Sensor for IRoomControllerV2 comfort temperature states."""
 
     _attr_device_class = SensorDeviceClass.TEMPERATURE
@@ -758,16 +762,11 @@ class LoxoneRoomControllerTemperatureSensor(SensorEntity):
         self._ms_temp_unit = ms_temp_unit
         self._attr_name = name
         self._uuid = uuid
+        self.uuidAction = uuid
         self._attr_unique_id = uuid
         self._attr_device_info = device_info
         self._attr_native_value = None
         self._parent_uuid = parent_uuid
-
-    async def async_added_to_hass(self):
-        """Subscribe to Loxone events."""
-        self.async_on_remove(
-            self.hass.bus.async_listen(EVENT, self.event_handler)
-        )
 
     @property
     def native_unit_of_measurement(self) -> str:
@@ -781,7 +780,7 @@ class LoxoneRoomControllerTemperatureSensor(SensorEntity):
             self._attr_native_value = e.data[self._uuid]
             self.async_schedule_update_ha_state()
 
-class LoxoneRoomControllerOverrideSensor(SensorEntity):
+class LoxoneRoomControllerOverrideSensor(LoxoneEntity, SensorEntity):
     """Sensor for IRoomControllerV2 override reason."""
 
     _attr_device_class = SensorDeviceClass.ENUM
@@ -790,17 +789,12 @@ class LoxoneRoomControllerOverrideSensor(SensorEntity):
     def __init__(self, name: str, uuid: str, device_info: DeviceInfo, parent_uuid: str):
         self._attr_name = name
         self._uuid = uuid
+        self.uuidAction = uuid
         self._attr_unique_id = uuid
         self._attr_device_info = device_info
         self._attr_native_value = "None"
         self._attr_options = list(OVERRIDE_REASONS.values())
         self._parent_uuid = parent_uuid
-
-    async def async_added_to_hass(self):
-        """Subscribe to Loxone events."""
-        self.async_on_remove(
-            self.hass.bus.async_listen(EVENT, self.event_handler)
-        )
 
     async def event_handler(self, e):
         if self._uuid in e.data:

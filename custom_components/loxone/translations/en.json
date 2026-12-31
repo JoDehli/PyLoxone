@@ -203,6 +203,16 @@
         "cooling": "Cooling",
         "off": "Off"
       }
+    },
+    "energy_flow_period": {
+      "options": {
+        "actual": "Now",
+        "day": "Day",
+        "week": "Week",
+        "month": "Month",
+        "year": "Year",
+        "lifetime": "Total"
+      }
     }
   },
   "services": {
@@ -245,6 +255,28 @@
         "device": {
           "name": "Entity",
           "description": "Entity of the control. Takes precedence over the UUID."
+        }
+      }
+    },
+    "get_energy_flow": {
+      "name": "Get energy flow",
+      "description": "Asks the Miniserver for the values of an energy flow monitor: the power now, or the energy of the current day, week, month or year or in total. Specify an entity or a UUID.",
+      "fields": {
+        "device": {
+          "name": "Entity",
+          "description": "Entity of the energy flow monitor."
+        },
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID of the energy flow monitor, instead of an entity."
+        },
+        "period": {
+          "name": "Period",
+          "description": "The period you want."
+        },
+        "nodes": {
+          "name": "Nodes",
+          "description": "UUIDs of the nodes you want, from the \"nodes\" attribute. By default the top-level nodes."
         }
       }
     },
@@ -765,6 +797,38 @@
         "maximum_heating": {
           "name": "Maximum for heating",
           "description": "No heating above this outdoor temperature."
+        }
+      }
+    },
+    "daytimer_start_override": {
+      "name": "Daytimer start override",
+      "description": "Override the output of a Loxone Daytimer for a while.",
+      "fields": {
+        "value": {
+          "name": "Value",
+          "description": "Output value during the override (0 or 1 for a digital Daytimer)."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "How long the override lasts."
+        }
+      }
+    },
+    "daytimer_stop_override": {
+      "name": "Daytimer stop override",
+      "description": "Stop a running override of a Loxone Daytimer."
+    },
+    "daytimer_activate": {
+      "name": "Daytimer activate",
+      "description": "Confirm the current entry of a Loxone Daytimer that needs activation. Its value only applies after that."
+    },
+    "daytimer_set_schedule": {
+      "name": "Daytimer set schedule",
+      "description": "Replace the entries of single operating modes (days) of a Loxone Daytimer. The others stay as they are.",
+      "fields": {
+        "days": {
+          "name": "Days",
+          "description": "List of operating modes with their entries. Times are minutes since midnight. An analog Daytimer needs a value for each entry, a digital one has none."
         }
       }
     }

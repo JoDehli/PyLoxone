@@ -29,6 +29,30 @@ response_variable: log
 
 The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
 
+## Values of an energy flow monitor
+
+The service `loxone.get_energy_flow` asks the Miniserver for values that the sensor of an energy flow monitor (`EFM`) does not have: totals per period, the storage level and the values of nodes inside groups. Specify the monitor with `device` or `uuid`.
+
+- `period`: `actual` (default, the power now), `day`, `week`, `month`, `year` or `lifetime`.
+- `nodes`: the UUIDs of the nodes you want, from the `nodes` attribute of the sensor. By default the top-level nodes.
+
+```yaml
+action: loxone.get_energy_flow
+data:
+  device: sensor.energy_flow
+  period: day
+response_variable: flow
+```
+
+The answer has the `period`, the `unit`, the `values` of the whole monitor and the values per node UUID in `nodes`. Names and signs are those of the Miniserver, for example `Import` and `Export` in `values`, and `total`, `totalNeg` and `storage` (the storage level, not in `unit`) for a node.
+
+Two things seen on a real Miniserver (firmware 17.3.12.11):
+
+- The rest node has a live value in the sensor, but the Miniserver leaves it out of the answer, even if you ask only for that node.
+- Without a storage, `Discharge` is not 0 but the same as `Import`. Use `Charge` and `Discharge` only if the monitor has a storage.
+
+The request goes to the Miniserver over HTTP, separate from the normal connection. Ask only when you need the values. The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
+
 ## Note of a control
 
 The service `loxone.get_control_notes` returns the note (help text) entered for a control in Loxone. Specify the control with `device` or `uuid`, as for the activity log. The answer is `notes`, which is empty if the control has none.
