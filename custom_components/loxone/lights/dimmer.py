@@ -9,8 +9,7 @@ from homeassistant.const import STATE_UNKNOWN
 
 from ..const import SENDDOMAIN
 from ..controls.base import ControlEntity
-from ..helpers import (get_or_create_device, hass_to_lox_position, lox2hass_mapped,
-                       lox_to_hass)
+from ..helpers import get_or_create_device, hass_to_lox_position, lox2hass_mapped
 
 
 class LoxoneDimmer(ControlEntity, LightEntity):
@@ -25,7 +24,7 @@ class LoxoneDimmer(ControlEntity, LightEntity):
         super().__init__(control, model="Dimmer")
         self.states = control.get("states") or {}
         self._attr_is_on = None
-        self._position = 0.0
+        self._position = None
         self._step = 1
         self._min_uuid = self.states.get("min", None)
         self._max_uuid = self.states.get("max", None)
@@ -79,7 +78,9 @@ class LoxoneDimmer(ControlEntity, LightEntity):
                 SENDDOMAIN,
                 dict(
                     uuid=self.uuidAction,
-                    value=hass_to_lox_position(kwargs[ATTR_BRIGHTNESS]),
+                    value=hass_to_lox_position(
+                        kwargs[ATTR_BRIGHTNESS], self._min, self._max
+                    ),
                 ),
             )
         else:
@@ -105,20 +106,16 @@ class LoxoneDimmer(ControlEntity, LightEntity):
             request_update = True
 
         if self._position_uuid in e.data:
-            if (
-                self._min is not None
-                and self._max is not None
-                and self._min != STATE_UNKNOWN
-                and self._max != STATE_UNKNOWN
-            ):
-                self._attr_brightness = lox2hass_mapped(
-                    e.data[self._position_uuid], self._max
-                )
-            else:
-                self._attr_brightness = lox_to_hass(e.data[self._position_uuid])
-            self._attr_is_on = bool(self._attr_brightness and self._attr_brightness > 0)
+            self._position = e.data[self._position_uuid]
             self._attr_available = True
             request_update = True
+
+        # Also after a changed min/max: the same position is another brightness.
+        if request_update and self._position is not None:
+            self._attr_brightness = lox2hass_mapped(
+                self._position, self._min, self._max
+            )
+            self._attr_is_on = self._attr_brightness > 0
 
         if request_update:
             self.async_schedule_update_ha_state()
