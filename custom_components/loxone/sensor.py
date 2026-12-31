@@ -40,11 +40,12 @@ from homeassistant.util import dt as dt_util
 from homeassistant.const import Platform
 from .const import (CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID,
                     CONF_SENSOR_KEYWORDS, DOMAIN, EVENT, SENDDOMAIN,
-                    THROTTLE_KEEP_ALIVE_TIME)
+                    SUPPORT_DAYTIMER_OVERRIDE, THROTTLE_KEEP_ALIVE_TIME)
 from .climate_controller import (ACTIONS as CLIMATE_CONTROLLER_ACTIONS,
                                  ClimateControllerMixin, async_handle_action)
 from .controls import SetupContext, build_control_entities
 from .controls.base import ControlEntity
+from .controls.daytimer import ACTIONS as DAYTIMER_ACTIONS
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
                       get_or_create_device, parse_loxone_state_code,
                       parse_sensor_keyword_rules, temperature_unit_from_format)
@@ -394,6 +395,9 @@ async def async_setup_entry(
         platform.async_register_entity_service(
             name, schema, partial(async_handle_action, method=method)
         )
+    # Only Daytimer sensors have the feature, so other sensors are left out.
+    for name, (schema, method) in DAYTIMER_ACTIONS.items():
+        platform.async_register_entity_service(name, schema, method, [SUPPORT_DAYTIMER_OVERRIDE])
 
 
 class LoxoneCustomSensor(LoxoneEntity, SensorEntity):

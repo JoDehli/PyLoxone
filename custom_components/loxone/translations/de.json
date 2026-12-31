@@ -759,6 +759,38 @@
           "description": "Über dieser Außentemperatur wird nicht geheizt."
         }
       }
+    },
+    "daytimer_start_override": {
+      "name": "Schaltuhr übersteuern",
+      "description": "Den Ausgang einer Loxone Schaltuhr für eine bestimmte Zeit übersteuern.",
+      "fields": {
+        "value": {
+          "name": "Wert",
+          "description": "Ausgangswert während der Übersteuerung (0 oder 1 bei einer digitalen Schaltuhr)."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Übersteuerung dauert."
+        }
+      }
+    },
+    "daytimer_stop_override": {
+      "name": "Übersteuerung der Schaltuhr beenden",
+      "description": "Eine laufende Übersteuerung einer Loxone Schaltuhr beenden."
+    },
+    "daytimer_activate": {
+      "name": "Schaltuhr aktivieren",
+      "description": "Den aktuellen Eintrag einer Loxone Schaltuhr bestätigen, der eine Aktivierung braucht. Erst danach gilt sein Wert."
+    },
+    "daytimer_set_schedule": {
+      "name": "Schaltzeiten der Schaltuhr setzen",
+      "description": "Die Einträge einzelner Betriebsmodi (Tage) einer Loxone Schaltuhr ersetzen. Die übrigen bleiben unverändert.",
+      "fields": {
+        "days": {
+          "name": "Tage",
+          "description": "Liste der Betriebsmodi mit ihren Einträgen. Zeiten sind Minuten seit Mitternacht. Eine analoge Schaltuhr braucht pro Eintrag einen Wert, eine digitale hat keinen."
+        }
+      }
     }
   },
   "issues": {
