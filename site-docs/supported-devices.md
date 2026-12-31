@@ -8,7 +8,7 @@ This page lists every Loxone control type and the Home Assistant entities it bec
 | 🟡 Partial | Works, but something you would expect in everyday use is missing (see Notes) |
 | ❌ Not supported | No entity is created |
 
-If your control is missing or only partly supported, please open a [feature request](https://github.com/JoDehli/PyLoxone/issues). What is being worked on is collected in [issue #675](https://github.com/JoDehli/PyLoxone/issues/675).
+If your control is missing or only partly supported, please open a [feature request](https://github.com/JoDehli/PyLoxone/issues). The open [pull requests](https://github.com/JoDehli/PyLoxone/pulls) show what is being worked on.
 
 !!! tip "Unsupported control?"
     You can still send commands to any control with the websocket direct command service. See [Advanced usage](advanced.md).
@@ -29,7 +29,7 @@ If your control is missing or only partly supported, please open a [feature requ
 
 | Block in Loxone Config | Control type | Home Assistant | Status | Notes |
 |---|---|---|---|---|
-| Blinds, Automatic blinds, Roof Window Shading | `Jalousie` | `cover` | ✅ Supported | Can also be moved step by step with the `loxone.step_cover` action. Sun automation and shading are available as actions. Missing: position and slats in one command. |
+| Blinds, Automatic blinds, Roof Window Shading | `Jalousie` | `cover` | ✅ Supported | Can also be moved step by step with the `loxone.step_cover` action. Sun automation and shading are available as actions. Missing: position and slats in one command, and whether the blind is locked or in its safety position. |
 | Window | `Window` | `cover` | ✅ Supported | Includes the partially open (ventilation) position as the `loxone.window_slightly_open` service. Can also be moved step by step with the `loxone.step_cover` action. |
 | Gate | `Gate` | `cover` | ✅ Supported | The attributes `prevent_open` and `prevent_close` show whether opening or closing is blocked in Loxone. The action `loxone.gate_partially_open` moves the gate to its partially open position (Miniserver 14.2.6.12 or newer). |
 | Window and Door Monitor | `WindowMonitor` | `binary_sensor`, `sensor` | ✅ Supported | |
@@ -59,7 +59,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Virtual state (text) | `InfoOnlyText` | `sensor` | ✅ Supported | Also text memory flags once "Use" is ticked in Loxone Config. |
 | Status | `TextState` | `sensor` | ✅ Supported | Read-only. State is limited to 255 characters; the full text is in the `text` attribute. |
 | Utility meter | `Meter` | `sensor` | ✅ Supported | Current value, total, returned total and storage level, as far as the meter has them. Missing: Loxone's own values per day, week, month and year, and resetting the meter. |
-| Presence detector | `PresenceDetector` | `binary_sensor` | ✅ Supported | Read-only. Missing: overrun time, lock state, and setting presence from Home Assistant. |
+| Presence detector | `PresenceDetector` | `binary_sensor` | ✅ Supported | Read-only. Missing: start and end time, overrun time, lock state, and setting presence from Home Assistant. |
 | Central object for presence | `CentralPresence` | – | ❌ Not supported | |
 | Status Monitor | `StatusMonitor` | – | ❌ Not supported | |
 | Tracker | `Tracker` | – | ❌ Not supported | |
@@ -72,7 +72,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Intelligent room controller (older generation) | `IRoomController` | `climate` | 🟡 Partial | Missing: timer, error and stop state. |
 | AC Control | `AcControl` | `climate` | 🟡 Partial | Mode, target temperature, fan speed and airflow direction. Not tested on a real unit. Missing: pause and its reason, timed override, silent mode and the temperature limits of the unit. |
 | ClimateController, HVAC Controller | `ClimateController`, `ClimateControllerUS` | `sensor` | 🟡 Partial | Linked-room demand counts. [Stage, status, demand percentages and switch-on threshold](sensors.md#heating-diagnostics) are exposed on both types when reported, and so are operating mode, outdoor temperature limits and linked room controllers. The actions `loxone.set_climate_controller_mode` and `loxone.set_outdoor_temperature_limits` change them. Service mode, emergency heating and timers are read-only. |
-| Ventilation | `Ventilation` | `fan`, `binary_sensor`, `sensor` | 🟡 Partial | Speed and presets. The presets are the modes of the Loxone block; speed and preset apply for one hour. The additional preset `Auto` returns to automatic mode. When the fan is stopped and the mode is known, a plain `fan.turn_on` sets 30% for one hour in that mode. Also provides presence, humidity, air-quality and outdoor-temperature sensors. Missing: timer profiles, minimum and maximum intensity, and the filter change message. |
+| Ventilation | `Ventilation` | `fan`, `binary_sensor`, `sensor` | 🟡 Partial | Speed and presets. The presets are the modes of the Loxone block; speed and preset apply for one hour. The additional preset `Auto` returns to automatic mode. When the fan is stopped and the mode is known, a plain `fan.turn_on` sets 30% for one hour in that mode. Also provides presence, humidity, air-quality and outdoor-temperature sensors. Missing: the reason for the ventilation (such as an open window or frost protection), timer profiles, minimum and maximum intensity, and the filter change message. |
 | Mixing Valve Controller | `Heatmixer` | – | ❌ Not supported | |
 | Thermal Solar Controller | `SolarPumpController` | – | ❌ Not supported | |
 
@@ -119,7 +119,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Block in Loxone Config | Control type | Home Assistant | Status | Notes |
 |---|---|---|---|---|
 | Music Server Zone Gen. 2 | `AudioZoneV2` | `media_player` | 🟡 Partial | Play, pause, next, previous and volume. Text-to-speech, favorites and presence are missing. |
-| Door Controller | `Intercom` | `switch` | 🟡 Partial | Sub-controls appear as switches. Missing: the doorbell, answering and the camera. |
+| Door Controller | `Intercom` | `switch` | 🟡 Partial | Sub-controls appear as switches. Missing: the doorbell, answering, the camera and the last visitors. |
 | Intercom (Gen. 2) | `IntercomV2` | `binary_sensor`, `switch`, `button`, `sensor` | 🟡 Partial | Experimental. Ringing, bell mute, dismiss, outputs, voice replies and diagnostics. No camera or two-way audio yet. Secured Intercoms and outputs get no entities. Output buttons are untested on hardware. See [Intercom Gen 2](intercom-gen2.md). |
 | Music Server Zone | `AudioZone` | – | ❌ Not supported | |
 | Central object for audio zones | `CentralAudioZone` | – | ❌ Not supported | |
@@ -155,6 +155,6 @@ If your control is missing or only partly supported, please open a [feature requ
 | Notifications | `sensor` | 🟡 Partial | One sensor with the unprocessed data of the last notification. |
 | Lock state of a control | attributes | 🟡 Partial | Only used for a few controls, such as `Radio`, `Window` and `IntercomV2`. |
 | Changes in Loxone Config | – | 🟡 Partial | New, removed or renamed controls appear after a reload of the integration or a restart of Home Assistant. |
-| Locking and unlocking controls | – | ❌ Not supported | |
-| Weather | – | ❌ Not supported | |
+| Locking and unlocking controls | – | ❌ Not supported | Loxone requires a user with admin rights for this. |
+| Weather, now and forecast | – | ❌ Not supported | Needs Loxone's weather service. |
 | Statistics stored on the Miniserver | – | ❌ Not supported | Home Assistant records its own statistics from the sensors. |
