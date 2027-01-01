@@ -50,7 +50,7 @@ from .coordinator import (LoxoneCoordinator, clear_stored_token,
 from .issues import (create_public_key_issue, create_remote_connect_issue,
                      delete_all_issues, delete_public_key_issue,
                      delete_remote_connect_issue, update_https_issues)
-from .helpers import is_placeholder_value_table
+from .helpers import is_placeholder_value_table, parse_control_lock
 from .miniserver import get_miniserver_from_hass
 from .structure_cache import async_remove_structure_cache
 from pyloxone_api.exceptions import (LoxoneAuthEscalatedError,
@@ -1271,6 +1271,13 @@ class LoxoneEntity(Entity):
     @DynamicAttrs
     """
 
+    # The ``jLocked`` state of the control ("Locking controls" in the
+    # structure file). The Miniserver itself ignores commands to a locked
+    # control, but answers them like any other.
+    _lock_uuid: str | None = None
+    _control_locked: bool | None = None
+    _control_lock_reason: str | None = None
+
     def __init__(self, **kwargs):
         for key in kwargs:
             if not hasattr(self, key):
@@ -1314,7 +1321,11 @@ class LoxoneEntity(Entity):
         # ``async_on_remove`` unsubscribes when the entity is removed
         # (unload / reload); otherwise every reload would leave one
         # stale ``event_handler`` per entity on the bus.
-        self.listener = self.hass.bus.async_listen(EVENT, self.event_handler)
+        self._lock_uuid = self._find_lock_uuid()
+        if self._lock_uuid:
+            # Unknown until the first value arrives.
+            self._set_lock_attributes(None, None)
+        self.listener = self.hass.bus.async_listen(EVENT, self._handle_event)
         self.async_on_remove(self.listener)
         # Rewrite the state when the connection goes up or down, so
         # ``available`` follows it without waiting for the next value.
@@ -1334,6 +1345,39 @@ class LoxoneEntity(Entity):
 
     async def event_handler(self, e):
         pass
+
+    async def _handle_event(self, e) -> None:
+        """Read the lock state, then let the entity handle its own states.
+
+        Here and not in ``event_handler``, which most entities override
+        without calling the base method.
+        """
+        lock_changed = bool(self._lock_uuid) and self._lock_uuid in e.data
+        if lock_changed:
+            locked, reason = parse_control_lock(e.data[self._lock_uuid])
+            self._set_lock_attributes(bool(locked), (reason or None) if locked else None)
+        await self.event_handler(e)
+        if lock_changed:
+            self.async_write_ha_state()
+
+    def _find_lock_uuid(self) -> str | None:
+        """The ``jLocked`` state, for the main entity of a control only."""
+        uuid = getattr(self, "uuidAction", None)
+        if not uuid or self.unique_id != uuid:
+            return None
+        states = getattr(self, "states", None)
+        if not isinstance(states, dict):
+            states = (getattr(self, "control", None) or {}).get("states")
+        return states.get("jLocked") if isinstance(states, dict) else None
+
+    def _set_lock_attributes(self, locked: bool | None, reason: str | None) -> None:
+        self._control_locked = locked
+        self._control_lock_reason = reason
+        self._attr_extra_state_attributes = {
+            **self._attr_extra_state_attributes,
+            "locked": locked,
+            "locked_reason": reason,
+        }
 
     def _connection_available(self) -> bool:
         """Return False while the Loxone connection is down.

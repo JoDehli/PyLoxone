@@ -67,7 +67,8 @@ def parse_control_lock(value) -> tuple[int, str]:
     Structure file v16, "Locking controls": a text state holding JSON
     ``{"locked": 0|1|2, "reason": "..."}`` (0 = not locked, 1 = by the
     visualisation, 2 = by logic); an empty string means not locked. A
-    plain number is accepted as the ``locked`` value. Anything unreadable
+    plain number is accepted as the ``locked`` value. ``locked`` 0 with a
+    reason counts as locked by logic, as in the Loxone app. Anything unreadable
     reads as not locked, so a parse problem never blocks a control.
     """
     if value is None or value == "":
@@ -85,7 +86,10 @@ def parse_control_lock(value) -> tuple[int, str]:
             except (TypeError, ValueError):
                 locked = 0
             reason = data.get("reason")
-            return (locked if locked in (0, 1, 2) else 0), (reason if isinstance(reason, str) else "")
+            reason = reason if isinstance(reason, str) else ""
+            if reason and data.get("locked") == 0:
+                locked = 2
+            return (locked if locked in (0, 1, 2) else 0), reason
         if isinstance(data, (int, float)):
             return parse_control_lock(data)
     return 0, ""

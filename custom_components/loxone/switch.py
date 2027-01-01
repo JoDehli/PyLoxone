@@ -225,6 +225,7 @@ class LoxoneSwitch(ControlEntity, SwitchEntity):
         Implemented by platform classes.
         """
         return {
+            **self._attr_extra_state_attributes,
             "uuid": self.uuidAction,
             "state_uuid": self.states.get("active", None),
             "room": self.room,
@@ -254,6 +255,7 @@ class LoxoneIntercomSubControl(LoxoneSwitch):
         Implemented by platform classes.
         """
         return {
+            **self._attr_extra_state_attributes,
             "uuid": self.uuidAction,
             "state_uuid": self.states.get("active"),
             "room": self.room,
