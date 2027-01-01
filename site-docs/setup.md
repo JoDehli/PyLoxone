@@ -23,12 +23,12 @@ If you have the gen2 miniserver you should connect via local access. It is more 
 Please use this only in case local access is not possible.
 
 Example:
-- Miniserver Ip: https://dns.loxonecloud.com/123456789ABC
+- Miniserver IP address: https://dns.loxonecloud.com/123456789ABC
 - Port: 443
 
 Change 123456789ABC to your miniserver Serial Number.
 
-For Loxone Remote Connect use `connect.loxonecloud.com/123456789ABC` as the Miniserver Ip. If Loxone refuses to give out the address, the form shows the reason. An integration that is already set up stops connecting and shows Loxone's message as a repair issue. Connect over the local network or a VPN instead, then reload the integration.
+For Loxone Remote Connect use `connect.loxonecloud.com/123456789ABC` as the Miniserver IP address. If Loxone refuses to give out the address, the form shows the reason. An integration that is already set up stops connecting and shows Loxone's message as a repair issue. Connect over the local network or a VPN instead, then reload the integration.
 
 ### HTTPS hints
 The integration shows a repair issue when:
