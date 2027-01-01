@@ -120,7 +120,7 @@ If your control is missing or only partly supported, please open a [feature requ
 |---|---|---|---|---|
 | Music Server Zone Gen. 2 | `AudioZoneV2` | `media_player` | 🟡 Partial | Play, pause, next, previous and volume. Text-to-speech, favorites and presence are missing. The players can be left to a separate integration with the option [Audio players](setup.md#audio-players). |
 | Door Controller | `Intercom` | `switch` | 🟡 Partial | Sub-controls appear as switches. Missing: the doorbell, answering, the camera and the last visitors. |
-| Intercom (Gen. 2) | `IntercomV2` | `binary_sensor`, `switch`, `button`, `sensor` | 🟡 Partial | Experimental. Ringing, bell mute, dismiss, outputs, voice replies and diagnostics. No camera or two-way audio yet. Secured Intercoms and outputs get no entities. Output buttons are untested on hardware. See [Intercom Gen 2](intercom-gen2.md). |
+| Intercom (Gen. 2) | `IntercomV2` | `binary_sensor`, `switch`, `button`, `sensor` | 🟡 Partial | Experimental. Ringing, bell mute, dismiss, outputs, voice replies and diagnostics. No camera or two-way audio. Secured Intercoms and outputs get no switch or button. See [Intercom Gen 2](intercom-gen2.md). |
 | Music Server Zone | `AudioZone` | – | ❌ Not supported | |
 | Central object for audio zones | `CentralAudioZone` | – | ❌ Not supported | |
 
