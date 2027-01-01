@@ -9,8 +9,13 @@ import asyncio
 import re
 from typing import Any
 
-# A byte order mark, XML declaration, comments and doctype may come first.
-_SVG = re.compile(rb"(?:\xef\xbb\xbf)?\s*(?:<\?xml.*?\?>\s*|<!--.*?-->\s*|<!DOCTYPE[^>]*>\s*)*<svg[\s>]", re.DOTALL)
+# A byte order mark, XML declaration, comments and doctype (with entities, as
+# Adobe Illustrator writes them) may come first. ``(?>…)*+`` never goes back:
+# otherwise many comments in a file that is no SVG would take exponential time.
+_SVG = re.compile(
+    rb"(?:\xef\xbb\xbf)?(?>\s+|<\?.*?\?>|<!--.*?-->|<!DOCTYPE[^>\[]*(?:\[[^\]]*\]\s*)?>)*+<svg[\s>]",
+    re.DOTALL,
+)
 
 
 def icon_content_type(data: bytes) -> str | None:

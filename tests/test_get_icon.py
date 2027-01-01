@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import time
 from unittest.mock import AsyncMock
 
 import pytest
@@ -26,6 +27,11 @@ PNG = b"\x89PNG\r\n\x1a\n\x00\xff"
     [
         (SVG, "image/svg+xml"),
         (b'\xef\xbb\xbf<?xml version="1.0"?>\n<!-- x -->\n<!DOCTYPE svg>\n' + SVG, "image/svg+xml"),
+        (
+            b'<?xml version="1.0"?>\n<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "svg11.dtd" [\n'
+            b'  <!ENTITY ns_svg "http://www.w3.org/2000/svg">\n]>\n' + SVG,
+            "image/svg+xml",
+        ),
         (PNG, "image/png"),
         (b"\xff\xd8\xff\xe0", "image/jpeg"),
         (b"<html><body><svg></svg></body></html>", None),
@@ -34,6 +40,15 @@ PNG = b"\x89PNG\r\n\x1a\n\x00\xff"
 )
 def test_content_type(data, expected):
     assert icon_content_type(data) == expected
+
+
+def test_many_comments_do_not_block():
+    """Each comment used to double the time for a file that is not an SVG."""
+    comments = b"<!-- x -->\n" * 25
+    start = time.perf_counter()
+    assert icon_content_type(comments + b"<html></html>") is None
+    assert icon_content_type(comments + SVG) == "image/svg+xml"
+    assert time.perf_counter() - start < 1
 
 
 async def test_an_icon_is_loaded_once():
