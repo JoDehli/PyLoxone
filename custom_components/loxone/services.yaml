@@ -625,7 +625,6 @@ set_daylight_config:
       domain: light
   fields:
     mode:
-      required: true
       selector:
         select: {options: [sun, custom]}
     from_minutes:
@@ -634,6 +633,12 @@ set_daylight_config:
     until_minutes:
       selector:
         number: {min: 0, max: 1439, mode: box}
+    min_temp:
+      selector:
+        number: {min: 1000, max: 4000, step: 50, unit_of_measurement: K, mode: box}
+    max_temp:
+      selector:
+        number: {min: 4000, max: 12000, step: 50, unit_of_measurement: K, mode: box}
 
 set_color_sequence:
   target:

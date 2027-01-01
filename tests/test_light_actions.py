@@ -317,6 +317,101 @@ def test_daylight_config_without_known_times_is_refused():
     assert sent == []
 
 
+def test_daylight_config_keeps_the_mode_left_out():
+    controller, sent, _ = _lc()
+    controller._daylight_config = {"mode": 1, "from": 434, "until": 1013}
+    controller.set_daylight_config(until_minutes=1200)
+    assert sent == ['setdaylightconfig/{"mode":1,"from":434,"until":1200}']
+
+
+def test_daylight_config_needs_a_field():
+    controller, sent, _ = _lc()
+    controller._daylight_config = dict(DAYLIGHT)
+    with pytest.raises(ServiceValidationError):
+        controller.set_daylight_config()
+    assert sent == []
+
+
+DAYLIGHT = {"mode": 0, "from": 434, "until": 1013, "minTemp": 2700, "maxTemp": 6500}
+
+
+@pytest.mark.parametrize(
+    ("fields", "command"),
+    [
+        ({"min_temp": 2200, "max_temp": 5000}, '{"minTemp":2200,"maxTemp":5000}'),
+        ({"min_temp": 2200}, '{"minTemp":2200,"maxTemp":6500}'),
+        ({"max_temp": 5000}, '{"minTemp":2700,"maxTemp":5000}'),
+        ({"min_temp": 3900, "max_temp": 4000}, '{"minTemp":3900,"maxTemp":4000}'),
+    ],
+)
+def test_daylight_temperatures_do_not_send_the_mode_and_times(fields, command):
+    controller, sent, sent_to = _lc()
+    controller._daylight_config = dict(DAYLIGHT)
+    controller.set_daylight_config(**fields)
+    assert sent == [f"setdaylightconfig/{command}"] and sent_to == [UUID]
+
+
+def test_daylight_times_and_temperatures_are_two_commands():
+    controller, sent, _ = _lc()
+    controller._daylight_config = dict(DAYLIGHT)
+    controller.set_daylight_config("custom", 480, 1200, 2200, 5000)
+    assert sent == [
+        'setdaylightconfig/{"mode":1,"from":480,"until":1200}',
+        'setdaylightconfig/{"minTemp":2200,"maxTemp":5000}',
+    ]
+
+
+@pytest.mark.parametrize(
+    "config",
+    [
+        None,
+        {"mode": 0, "from": 434, "until": 1013},
+        {"mode": 0, "from": 434, "until": 1013, "minTemp": 2700},
+        {"mode": 0, "from": 434, "until": 1013, "maxTemp": 6500},
+    ],
+)
+def test_daylight_temperatures_need_a_miniserver_that_has_them(config):
+    controller, sent, _ = _lc()
+    controller._daylight_config = config
+    with pytest.raises(ServiceValidationError):
+        controller.set_daylight_config("sun", 434, 1013, min_temp=2200, max_temp=5000)
+    # Nothing is sent, not even the times, when a part is refused.
+    assert sent == []
+
+
+def test_daylight_temperatures_need_a_distance():
+    controller, sent, _ = _lc()
+    controller._daylight_config = {**DAYLIGHT, "maxTemp": 4000}
+    for fields in ({"min_temp": 4000}, {"min_temp": 3950}, {"min_temp": 4000, "max_temp": 4050}):
+        with pytest.raises(ServiceValidationError):
+            controller.set_daylight_config(**fields)
+    assert sent == []
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        {"min_temp": 950},
+        {"min_temp": 4050},
+        {"min_temp": 2710},
+        {"max_temp": 3950},
+        {"max_temp": 12050},
+        {"max_temp": 6525},
+        {"mode": "off"},
+    ],
+)
+def test_daylight_config_is_validated(data):
+    with pytest.raises(vol.Invalid):
+        vol.Schema(ACTIONS["set_daylight_config"][0])(data)
+
+
+@pytest.mark.parametrize(
+    "data", [{"min_temp": 1000, "max_temp": 12000}, {"min_temp": 4000}, {"max_temp": 4000}, {"mode": "sun"}]
+)
+def test_daylight_config_accepts_the_limits(data):
+    assert vol.Schema(ACTIONS["set_daylight_config"][0])(data) == data
+
+
 def test_colour_sequence_puts_the_interval_first():
     controller, sent, sent_to = _lc()
     controller.set_color_sequence(
