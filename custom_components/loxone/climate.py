@@ -309,6 +309,7 @@ def _irc_int(value) -> int | None:
 class LoxoneRoomController(LoxoneEntity, ClimateEntity, ABC):
     """Loxone room controller (legacy, non-V2)"""
 
+    _attr_translation_key = "room_controller"
     # msInfo.tempUnit, used when the format string has no unit.
     ms_temp_unit: int | None = None
 

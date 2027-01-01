@@ -1,13 +1,510 @@
 {
   "entity": {
+    "alarm_control_panel": {
+      "alarm": {
+        "state_attributes": {
+          "armed_at": {
+            "name": "Scharf ab"
+          },
+          "armed_delay": {
+            "name": "Verbleibende Scharfschaltverzögerung"
+          },
+          "armed_delay_total_delay": {
+            "name": "Gesamte Scharfschaltverzögerung"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "level": {
+            "name": "Alarmstufe"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "next_level_at": {
+            "name": "Nächste Stufe um"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_online": {
+        "name": "Online",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_ringing": {
+        "name": "Klingelt",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "load_manager": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "load_analog": {
+            "name": "Analoger Verbraucher"
+          },
+          "load_id": {
+            "name": "Verbraucher-ID"
+          },
+          "load_name": {
+            "name": "Verbraucher"
+          },
+          "load_power": {
+            "name": "Leistung des Verbrauchers"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_key": {
+            "name": "Loxone-Zustand"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "presence_detector": {
+        "state_attributes": {
+          "active_since": {
+            "name": "Aktiv seit"
+          },
+          "active_until": {
+            "name": "Aktiv bis"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "locked_until": {
+            "name": "Gesperrt bis"
+          },
+          "overrun_time": {
+            "name": "Nachlaufzeit"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "smoke_alarm": {
+        "state_attributes": {
+          "alarm_causes": {
+            "name": "Alarmursachen",
+            "state": {
+              "smoke": "Rauch",
+              "water": "Wasser",
+              "temperature": "Temperatur",
+              "arc_fault": "Störlichtbogen"
+            }
+          },
+          "alarm_level": {
+            "name": "Alarmstufe",
+            "state": {
+              "none": "Kein Alarm",
+              "pre_alarm": "Voralarm",
+              "main_alarm": "Hauptalarm"
+            }
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_contact": {
+        "name": "Kontakt",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "install_place": {
+            "name": "Einbauort"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "monitor": {
+            "name": "Fensterüberwachung"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "position": {
+            "name": "Stellung",
+            "state": {
+              "closed": "Geschlossen",
+              "tilted": "Gekippt",
+              "open": "Offen",
+              "locked": "Abgeschlossen",
+              "unlocked": "Aufgeschlossen"
+            }
+          },
+          "raw_state": {
+            "name": "Rohwert"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "button": {
+      "button": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "new_state": {
+            "name": "Neuer Zustand"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "state_value": {
+            "name": "Zustandswert"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_dismiss": {
+        "name": "Klingeln beenden",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_output": {
+        "name": "Ausgang",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_reply": {
+        "name": "Antwort {number} abspielen",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "message": {
+            "name": "Nachricht"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
     "climate": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "room_controller": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "curr_cool_temp_ix": {
+            "name": "Aktueller Kühltemperatur-Index"
+          },
+          "curr_heat_temp_ix": {
+            "name": "Aktueller Heiztemperatur-Index"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "mode": {
+            "name": "Modus"
+          },
+          "open_window": {
+            "name": "Fenster offen"
+          },
+          "override": {
+            "name": "Übersteuerung"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
       "room_controller_v2": {
         "state_attributes": {
+          "absent_max_offset": {
+            "name": "Abweichung Eco Kühlen"
+          },
+          "absent_min_offset": {
+            "name": "Abweichung Eco Heizen"
+          },
           "active_mode": {
             "name": "Aktiver Modus (Loxone)"
           },
           "active_state": {
             "name": "Aktiver Zustand"
+          },
+          "category": {
+            "name": "Kategorie"
           },
           "co2": {
             "name": "CO2"
@@ -15,34 +512,1100 @@
           "co2_target": {
             "name": "CO2-Ziel"
           },
+          "comfort_temperature": {
+            "name": "Komforttemperatur Heizen"
+          },
+          "comfort_temperature_cool": {
+            "name": "Komforttemperatur Kühlen"
+          },
+          "comfort_temperature_offset": {
+            "name": "Komfortanpassung"
+          },
           "current_mode": {
             "name": "Aktueller Modus"
           },
           "demand": {
             "name": "Bedarf"
           },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "effective_target_temperature": {
+            "name": "Wirksame Solltemperatur"
+          },
+          "excess_energy_temp_offset": {
+            "name": "Anpassung bei Überschussenergie"
+          },
+          "frost_protect_temperature": {
+            "name": "Frostschutztemperatur"
+          },
+          "heat_protect_temperature": {
+            "name": "Hitzeschutztemperatur"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
           "is_overridden": {
             "name": "Übersteuert"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
           },
           "op_mode": {
             "name": "Betriebsart"
           },
+          "open_window": {
+            "name": "Fenster offen"
+          },
           "operating_mode": {
             "name": "Betriebsart (Loxone)"
           },
+          "override_entries": {
+            "name": "Übersteuerungen"
+          },
           "override_until": {
             "name": "Übersteuert bis"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "prepare_state": {
+            "name": "Vorbereitung (Heizen/Kühlen)"
           },
           "preset_mode": {
             "state": {
               "schedule": "Zeitplan",
               "paused_door_window": "Pausiert (Tür/Fenster)"
             }
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "schedule": {
+            "name": "Zeitplan"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "cover": {
+      "gate": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "prevent_close": {
+            "name": "Schließen verhindert"
+          },
+          "prevent_open": {
+            "name": "Öffnen verhindert"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "jalousie": {
+        "state_attributes": {
+          "auto_state": {
+            "name": "Automatik",
+            "state": {
+              "off": "Aus",
+              "on": "Ein"
+            }
+          },
+          "automatic_allowed": {
+            "name": "Automatik erlaubt"
+          },
+          "automatic_text": {
+            "name": "Automatik-Information"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "current_position": {
+            "name": "Aktuelle Position"
+          },
+          "current_position_loxone_style": {
+            "name": "Aktuelle Position (Loxone)"
+          },
+          "current_shade_mode": {
+            "name": "Beschattungsmodus"
+          },
+          "device_online": {
+            "name": "Gerät online"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "is_sun_automation_enabled": {
+            "name": "Sonnenautomatisierung aktiviert",
+            "state": {
+              "off": "Aus",
+              "on": "Ein"
+            }
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "safety_active": {
+            "name": "Sicherheitsabschaltung aktiv"
+          },
+          "safety_reason": {
+            "name": "Grund der Sicherheitsabschaltung",
+            "state": {
+              "wind": "Windalarm",
+              "door_window": "Tür oder Fenster offen"
+            }
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "target_position": {
+            "name": "Zielposition"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "target_position": {
+            "name": "Zielposition"
+          },
+          "uuid": {
+            "name": "UUID"
+          },
+          "window_type": {
+            "name": "Fenstertyp",
+            "state": {
+              "tilt_top": "Kippt oben",
+              "tilt_bottom": "Kippt unten",
+              "tilt_left": "Öffnet links",
+              "tilt_right": "Öffnet rechts",
+              "sliding_left": "Schiebt nach links",
+              "sliding_right": "Schiebt nach rechts"
+            }
+          }
+        }
+      }
+    },
+    "fan": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "light": {
+      "central_light": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "members": {
+            "name": "Mitglieder"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "light_circuit": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "light_controller": {
+            "name": "Lichtsteuerung"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "light_controller_v2": {
+        "state_attributes": {
+          "active_moods": {
+            "name": "Aktive Stimmungen"
+          },
+          "additional_moods": {
+            "name": "Weitere Stimmungen"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "circuits": {
+            "name": "Lichtkreise"
+          },
+          "daylight_config": {
+            "name": "Tageslichtzeiten"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "favorite_moods": {
+            "name": "Favorisierte Stimmungen"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "master_brightness": {
+            "name": "Master-Helligkeit"
+          },
+          "master_color": {
+            "name": "Master-Farbe"
+          },
+          "moods": {
+            "name": "Stimmungen"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "presence": {
+            "name": "Präsenz"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "selected_scene": {
+            "name": "Gewählte Stimmung"
+          },
+          "selected_scenes": {
+            "name": "Gewählte Stimmungen"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "subcontrols": {
+            "name": "Unterbausteine"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "media_player": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "number": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "select": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "wallbox_mode": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "mode_id": {
+            "name": "Modus-ID"
+          },
+          "modes": {
+            "name": "Modi"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
           }
         }
       }
     },
     "sensor": {
+      "alarm_clock": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "confirmation_needed": {
+            "name": "Bestätigung erforderlich"
+          },
+          "current_entry": {
+            "name": "Aktuelle Weckzeit"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "enabled": {
+            "name": "Aktiviert"
+          },
+          "entries": {
+            "name": "Weckzeiten"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "next_entry": {
+            "name": "Nächste Weckzeit"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "prepare_duration": {
+            "name": "Vorbereitungsdauer"
+          },
+          "ring_duration": {
+            "name": "Klingeldauer"
+          },
+          "ringing": {
+            "name": "Klingelt"
+          },
+          "ringing_until": {
+            "name": "Klingelt bis"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "snooze_duration": {
+            "name": "Schlummerdauer"
+          },
+          "snooze_until": {
+            "name": "Schlummert bis"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          },
+          "wake_sound": {
+            "name": "Weckton"
+          },
+          "wake_sounds": {
+            "name": "Verfügbare Wecktöne"
+          },
+          "wake_volume": {
+            "name": "Wecklautstärke"
+          },
+          "wake_volume_rising": {
+            "name": "Ansteigende Lautstärke"
+          }
+        }
+      },
+      "climate_controller": {
+        "state_attributes": {
+          "capabilities": {
+            "name": "Fähigkeiten"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "connected_inputs": {
+            "name": "Verbundene Eingänge"
+          },
+          "connected_parameters": {
+            "name": "Verbundene Parameter"
+          },
+          "controlled_by_logic": {
+            "name": "Durch Logik gesteuert",
+            "state": {
+              "operating_mode": "Betriebsart",
+              "threshold": "Schwellwert",
+              "minimum_outdoor_temperature_cooling": "Mindest-Außentemperatur Kühlen",
+              "maximum_outdoor_temperature_heating": "Höchst-Außentemperatur Heizen"
+            }
+          },
+          "cool_demand": {
+            "name": "Räume mit Kühlbedarf"
+          },
+          "cool_demand_percent": {
+            "name": "Kühlbedarf (%)"
+          },
+          "current_status": {
+            "name": "Aktueller Status (Code)"
+          },
+          "current_status_flags": {
+            "name": "Aktueller Status",
+            "state": {
+              "heating_stage_1": "Heizstufe 1",
+              "heating_stage_2": "Heizstufe 2",
+              "emergency_heating": "Notheizung",
+              "cooling_stage_1": "Kühlstufe 1",
+              "cooling_stage_2": "Kühlstufe 2",
+              "switching_to_cooling": "Wechsel zu Kühlen",
+              "switching_to_heating": "Wechsel zu Heizen",
+              "reversing_valve_delay": "Verzögerung des Umschaltventils",
+              "fan_overrun_delay": "Lüfternachlauf",
+              "minimum_off_time_delay": "Mindest-Ausschaltzeit",
+              "heating_outdoor_temperature_limit": "Außentemperaturgrenze Heizen",
+              "cooling_outdoor_temperature_limit": "Außentemperaturgrenze Kühlen",
+              "insufficient_cooling_demand": "Zu geringer Kühlbedarf",
+              "insufficient_heating_demand": "Zu geringer Heizbedarf"
+            }
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "emergency_heating": {
+            "name": "Notheizung"
+          },
+          "emergency_heating_timer_until": {
+            "name": "Notheizung bis",
+            "state": {
+              "unlimited": "Unbegrenzt"
+            }
+          },
+          "fan": {
+            "name": "Lüfter"
+          },
+          "fan_timer_until": {
+            "name": "Lüfter-Timer bis",
+            "state": {
+              "unlimited": "Unbegrenzt"
+            }
+          },
+          "heat_demand": {
+            "name": "Räume mit Heizbedarf"
+          },
+          "heat_demand_percent": {
+            "name": "Heizbedarf (%)"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "maximum_outdoor_temperature_heating": {
+            "name": "Höchst-Außentemperatur Heizen"
+          },
+          "minimum_outdoor_temperature_cooling": {
+            "name": "Mindest-Außentemperatur Kühlen"
+          },
+          "mode": {
+            "name": "Modus"
+          },
+          "mode_timer_until": {
+            "name": "Modus-Timer bis",
+            "state": {
+              "unlimited": "Unbegrenzt"
+            }
+          },
+          "operating_mode": {
+            "name": "Betriebsart",
+            "state": {
+              "off": "Aus",
+              "auto": "Automatik",
+              "heating": "Heizen",
+              "cooling": "Kühlen"
+            }
+          },
+          "outdoor_temperature": {
+            "name": "Außentemperatur"
+          },
+          "outdoor_temperature_mode": {
+            "name": "Art der Außentemperatur",
+            "state": {
+              "not_used": "Nicht verwendet",
+              "average_past_48h": "Durchschnitt der letzten 48 Stunden",
+              "expected_average_48h": "Erwarteter Durchschnitt der nächsten 48 Stunden",
+              "current": "Aktuell"
+            }
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "protection_temperature": {
+            "name": "Schutztemperatur"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "room_controllers": {
+            "name": "Raumregler"
+          },
+          "service_mode": {
+            "name": "Servicemodus",
+            "state": {
+              "off": "Aus",
+              "standby": "Standby",
+              "heating": "Heizen",
+              "cooling": "Kühlen",
+              "fan": "Lüfter"
+            }
+          },
+          "stage": {
+            "name": "Stufe"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "threshold": {
+            "name": "Schwellwert"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "daytimer": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        },
+        "state_attributes": {
+          "analog": {
+            "name": "Analog"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "mode": {
+            "name": "Modus"
+          },
+          "mode_id": {
+            "name": "Modus-ID"
+          },
+          "needs_activation": {
+            "name": "Aktivierung benötigt"
+          },
+          "override_active": {
+            "name": "Timer aktiv"
+          },
+          "override_until": {
+            "name": "Timer bis"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "reset_active": {
+            "name": "Reset aktiv"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "schedule": {
+            "name": "Zeitplan"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "text_off": {
+            "name": "Text für Aus"
+          },
+          "text_on": {
+            "name": "Text für Ein"
+          },
+          "uuid": {
+            "name": "UUID"
+          },
+          "value_text": {
+            "name": "Wert als Text"
+          }
+        }
+      },
+      "energy_flow_monitor": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "co2_factor": {
+            "name": "CO2-Faktor"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "grid_power": {
+            "name": "Netzleistung"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "nodes": {
+            "name": "Knoten"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "power_unit": {
+            "name": "Leistungseinheit"
+          },
+          "price_export": {
+            "name": "Einspeisepreis"
+          },
+          "price_import": {
+            "name": "Bezugspreis"
+          },
+          "production_power": {
+            "name": "Erzeugungsleistung"
+          },
+          "rest_name": {
+            "name": "Name des Rests"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "show_rest": {
+            "name": "Rest anzeigen"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "storage_power": {
+            "name": "Speicherleistung"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_device_status": {
+        "name": "Gerätestatus",
+        "state": {
+          "unknown": "Unbekannt",
+          "online": "Online",
+          "rebooting": "Startet neu",
+          "initializing": "Wird initialisiert"
+        },
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_firmware": {
+        "name": "Firmware",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "load_manager": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_loads": {
+            "name": "Gesperrte Verbraucher"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_key": {
+            "name": "Loxone-Zustand"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "message_center": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "status": {
+            "name": "Status"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
       "override_reason": {
         "state": {
           "none": "Keine",
@@ -55,15 +1618,456 @@
           "prepare_cool_down": "Abkühlen vorbereiten",
           "overridden_by_source": "Von Quelle übersteuert",
           "fixed": "Fester Sollwert"
+        },
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "text": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "color": {
+            "name": "Farbe"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "original_name": {
+            "name": "Ursprünglicher Name"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "scheme_position": {
+            "name": "Position im Schema"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "system_scheme": {
+            "name": "Anlagenschema"
+          },
+          "text": {
+            "name": "Vollständiger Text"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_closed": {
+        "name": "Geschlossen",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_locked": {
+        "name": "Abgeschlossen",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_offline": {
+        "name": "Offline",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_open": {
+        "name": "Offen",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_tilted": {
+        "name": "Gekippt",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_unlocked": {
+        "name": "Aufgeschlossen",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
         }
       },
       "window_state": {
+        "name": "Zustand",
         "state": {
           "closed": "Geschlossen",
           "tilted": "Gekippt",
           "open": "Offen",
           "locked": "Abgeschlossen",
           "unlocked": "Aufgeschlossen"
+        },
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "install_place": {
+            "name": "Einbauort"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "monitor": {
+            "name": "Fensterüberwachung"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "raw_state": {
+            "name": "Rohwert"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "switch": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_mute": {
+        "name": "Türklingel stummschalten",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "timed_switch": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "delay": {
+            "name": "Restlaufzeit"
+          },
+          "delay_time_total": {
+            "name": "Gesamtlaufzeit"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "text": {
+      "text": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "original_name": {
+            "name": "Ursprünglicher Name"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "scheme_position": {
+            "name": "Position im Schema"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "system_scheme": {
+            "name": "Anlagenschema"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
         }
       }
     }

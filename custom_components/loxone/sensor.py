@@ -509,6 +509,8 @@ class LoxoneVersionSensor(LoxoneEntity, SensorEntity):
 class LoxoneTextSensor(LoxoneEntity, SensorEntity):
     """Representation of a Text Sensor."""
 
+    _attr_translation_key = "text"
+
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self._state = STATE_UNKNOWN
@@ -788,6 +790,7 @@ class LoxoneRoomControllerTemperatureSensor(LoxoneEntity, SensorEntity):
 class LoxoneRoomControllerOverrideSensor(LoxoneEntity, SensorEntity):
     """Sensor for IRoomControllerV2 override reason."""
 
+    _attr_translation_key = "override_reason"
     _attr_device_class = SensorDeviceClass.ENUM
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
@@ -844,6 +847,8 @@ class LoxoneClimateController(ClimateControllerMixin, LoxoneEntity, SensorEntity
     CLIMATE_EVENT for each linked room controller with the current demand
     (1 = heating, -1 = cooling, 0 = idle).
     """
+
+    _attr_translation_key = "climate_controller"
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
@@ -1004,6 +1009,7 @@ class LoxoneNotificationsSensor(LoxoneEntity, SensorEntity):
             self.async_schedule_update_ha_state()
 
 class LoxoneMessageCenterSensor(LoxoneEntity, SensorEntity):
+    _attr_translation_key = "message_center"
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     def __init__(self, miniserver: miniserver.MiniServer, **kwargs):

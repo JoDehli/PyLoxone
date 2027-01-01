@@ -229,6 +229,7 @@ class LoxonePresenceSensor(LoxoneDigitalSensor):
     are times like ``activeSince``.
     """
 
+    _attr_translation_key = "presence_detector"
     _TIMES = {
         "activeSince": "active_since",
         "activeUntil": "active_until",
@@ -324,6 +325,8 @@ class LoxoneSmokeAlarm(LoxoneDigitalSensor):
     An attribute is left out when the control does not have the state, and is
     ``None`` until the first value arrives or when the value is not known.
     """
+
+    _attr_translation_key = "smoke_alarm"
 
     def __init__(self, control: dict) -> None:
         super().__init__(control)
