@@ -86,7 +86,6 @@ def test_manifest_version_is_semver():
     assert re.fullmatch(r"\d+\.\d+\.\d+", _manifest()["version"])
 
 
-@pytest.mark.xfail(strict=True, reason="de.json lacks services.sync_areas")
 def test_de_translations_cover_en():
     assert _missing_keys(_translation("en"), _translation("de")) == []
 
