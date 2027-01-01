@@ -1341,6 +1341,10 @@ class LoxoneEntity(Entity):
             self._attr_extra_state_attributes["room"] = kwargs["room"]
         if "cat" in kwargs and kwargs["cat"]:
             self._attr_extra_state_attributes["category"] = kwargs["cat"]
+        # Only if the control has been given an icon of its own.
+        loxone_icon = kwargs.get("defaultIcon")
+        if loxone_icon and isinstance(loxone_icon, str):
+            self._attr_extra_state_attributes["loxone_icon"] = loxone_icon
         self._set_history_max_entries(kwargs.get("details"))
 
     def _set_history_max_entries(self, details: dict | None) -> None:

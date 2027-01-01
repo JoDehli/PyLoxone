@@ -57,3 +57,17 @@ async def test_names_follow_the_language(
         if entry.platform == "loxone" and entry.translation_key in names
     }
     assert found == names
+
+
+def test_every_key_names_the_optional_common_attributes():
+    """``LoxoneEntity`` only adds these if the control has them, so the test
+    structure does not show them on every entity."""
+    optional = {"loxone_icon", "locked", "locked_reason", "history_max_entries"}
+    missing = {
+        (domain, key): absent
+        for domain, keys in ENTITY_TEXTS.items()
+        for key, texts in keys.items()
+        if not key.startswith("intercom_")  # not a LoxoneEntity
+        and (absent := optional - texts["state_attributes"].keys())
+    }
+    assert missing == {}

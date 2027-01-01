@@ -30,6 +30,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "next_level_at": {
             "name": "Další stupeň v"
           },
@@ -65,6 +68,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "platform": {
             "name": "Platforma"
@@ -149,6 +155,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "platform": {
             "name": "Platforma"
           },
@@ -191,6 +200,9 @@
           },
           "locked_until": {
             "name": "Zamčeno do"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "overrun_time": {
             "name": "Doba doběhu"
@@ -243,6 +255,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "platform": {
             "name": "Platforma"
           },
@@ -277,6 +292,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "monitor": {
             "name": "Monitor oken"
@@ -326,6 +344,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "new_state": {
             "name": "Nový stav"
@@ -429,6 +450,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "platform": {
             "name": "Platforma"
           },
@@ -465,6 +489,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "mode": {
             "name": "Režim"
@@ -554,6 +581,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "op_mode": {
             "name": "Provozní režim"
           },
@@ -613,6 +643,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "platform": {
             "name": "Platforma"
@@ -683,6 +716,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "platform": {
             "name": "Platforma"
           },
@@ -726,6 +762,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "platform": {
             "name": "Platforma"
@@ -774,6 +813,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "platform": {
             "name": "Platforma"
           },
@@ -806,6 +848,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "members": {
             "name": "Členové"
@@ -841,6 +886,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "platform": {
             "name": "Platforma"
           },
@@ -875,6 +923,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "platform": {
             "name": "Platforma"
           },
@@ -904,7 +955,7 @@
             "name": "Světelné okruhy"
           },
           "daylight_config": {
-            "name": "Časy denního světla"
+            "name": "Nastavení denního světla"
           },
           "device_type": {
             "name": "Typ zařízení"
@@ -920,6 +971,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "master_brightness": {
             "name": "Celkový jas"
@@ -975,6 +1029,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "platform": {
             "name": "Platforma"
           },
@@ -1007,6 +1064,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "platform": {
             "name": "Platforma"
@@ -1041,6 +1101,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "platform": {
             "name": "Platforma"
           },
@@ -1071,6 +1134,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "mode_id": {
             "name": "ID režimu"
@@ -1122,6 +1188,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "next_entry": {
             "name": "Další budík"
@@ -1257,6 +1326,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "maximum_outdoor_temperature_heating": {
             "name": "Maximální venkovní teplota pro vytápění"
           },
@@ -1346,6 +1418,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "platform": {
             "name": "Platforma"
           },
@@ -1383,6 +1458,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "mode": {
             "name": "Režim"
@@ -1450,6 +1528,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "nodes": {
             "name": "Uzly"
@@ -1555,6 +1636,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "platform": {
             "name": "Platforma"
           },
@@ -1588,6 +1672,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "platform": {
             "name": "Platforma"
@@ -1634,6 +1721,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "platform": {
             "name": "Platforma"
@@ -1716,6 +1806,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "platform": {
             "name": "Platforma"
           },
@@ -1747,6 +1840,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "platform": {
             "name": "Platforma"
@@ -1780,6 +1876,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "platform": {
             "name": "Platforma"
           },
@@ -1811,6 +1910,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "platform": {
             "name": "Platforma"
@@ -1844,6 +1946,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "platform": {
             "name": "Platforma"
           },
@@ -1875,6 +1980,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "platform": {
             "name": "Platforma"
@@ -1918,6 +2026,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "monitor": {
             "name": "Monitor oken"
           },
@@ -1956,6 +2067,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "platform": {
             "name": "Platforma"
@@ -2014,6 +2128,9 @@
           "locked_reason": {
             "name": "Důvod uzamčení"
           },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
           "platform": {
             "name": "Platforma"
           },
@@ -2046,6 +2163,9 @@
           },
           "locked_reason": {
             "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "original_name": {
             "name": "Původní název"
@@ -2703,12 +2823,12 @@
       }
     },
     "set_daylight_config": {
-      "name": "Nastavit časy denního světla",
-      "description": "Nastaví, kdy běží řízení denního světla: od východu do západu slunce, nebo mezi dvěma časy.",
+      "name": "Nastavit denní světlo",
+      "description": "Nastaví, kdy běží řízení denního světla, od východu do západu slunce nebo mezi dvěma časy, a jeho barevné teploty. Je nutný alespoň jeden údaj.",
       "fields": {
         "mode": {
           "name": "Režim",
-          "description": "Od východu do západu slunce, nebo vlastní časy."
+          "description": "Od východu do západu slunce, nebo vlastní časy. Při vynechání zůstane hodnota zachována."
         },
         "from_minutes": {
           "name": "Od",
@@ -2717,6 +2837,14 @@
         "until_minutes": {
           "name": "Do",
           "description": "Konec v minutách od půlnoci. Při vynechání zůstane hodnota zachována."
+        },
+        "min_temp": {
+          "name": "Barevná teplota při východu a západu slunce",
+          "description": "1000 až 4000 K v krocích po 50. Při vynechání zůstane hodnota zachována. Pouze pokud atribut daylight_config obsahuje minTemp a maxTemp."
+        },
+        "max_temp": {
+          "name": "Barevná teplota v nejvyšším bodě",
+          "description": "4000 až 12000 K v krocích po 50, nejméně o 100 více než druhá hodnota. Při vynechání zůstane hodnota zachována."
         }
       }
     },
