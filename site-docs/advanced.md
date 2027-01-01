@@ -27,6 +27,8 @@ data:
 response_variable: log
 ```
 
+The log of a presence detector has only `ts` and `what`. The Miniserver sends its times as local time, without a time zone. If Home Assistant and the Miniserver are in different time zones, entries from before the last change to or from daylight saving time can be an hour off.
+
 If the control has no log, `entries` is empty. The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
 
 ## Values of an energy flow monitor
