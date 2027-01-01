@@ -699,12 +699,12 @@
       }
     },
     "set_daylight_config": {
-      "name": "Tageslicht-Zeiten setzen",
-      "description": "Legt fest, wann die Tageslichtsteuerung läuft: von Sonnenaufgang bis Sonnenuntergang oder zwischen zwei Uhrzeiten.",
+      "name": "Tageslicht einstellen",
+      "description": "Legt fest, wann die Tageslichtsteuerung läuft, von Sonnenaufgang bis Sonnenuntergang oder zwischen zwei Uhrzeiten, und ihre Farbtemperaturen. Mindestens eine Angabe ist nötig.",
       "fields": {
         "mode": {
           "name": "Modus",
-          "description": "Sonnenauf- bis Sonnenuntergang oder eigene Zeiten."
+          "description": "Sonnenauf- bis Sonnenuntergang oder eigene Zeiten. Weggelassen bleibt der Wert."
         },
         "from_minutes": {
           "name": "Von",
@@ -713,6 +713,14 @@
         "until_minutes": {
           "name": "Bis",
           "description": "Ende in Minuten seit Mitternacht. Weggelassen bleibt der Wert."
+        },
+        "min_temp": {
+          "name": "Farbtemperatur bei Sonnenauf- und -untergang",
+          "description": "1000 bis 4000 K in Schritten von 50. Weggelassen bleibt der Wert. Nur wenn das Attribut daylight_config minTemp und maxTemp enthält."
+        },
+        "max_temp": {
+          "name": "Farbtemperatur am Höchststand",
+          "description": "4000 bis 12000 K in Schritten von 50, mindestens 100 über dem anderen Wert. Weggelassen bleibt der Wert."
         }
       }
     },

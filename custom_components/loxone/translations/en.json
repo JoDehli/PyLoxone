@@ -699,12 +699,12 @@
       }
     },
     "set_daylight_config": {
-      "name": "Set daylight times",
-      "description": "Sets when the daylight control runs: from sunrise to sunset, or between two times.",
+      "name": "Set daylight",
+      "description": "Sets when the daylight control runs, from sunrise to sunset or between two times, and its colour temperatures. Give at least one setting.",
       "fields": {
         "mode": {
           "name": "Mode",
-          "description": "Sunrise to sunset, or custom times."
+          "description": "Sunrise to sunset, or custom times. Left out, it keeps its value."
         },
         "from_minutes": {
           "name": "From",
@@ -713,6 +713,14 @@
         "until_minutes": {
           "name": "Until",
           "description": "End in minutes since midnight. Left out, it keeps its value."
+        },
+        "min_temp": {
+          "name": "Colour temperature at sunrise and sunset",
+          "description": "1000 to 4000 K in steps of 50. Left out, it keeps its value. Needs a Miniserver whose attribute daylight_config has minTemp and maxTemp."
+        },
+        "max_temp": {
+          "name": "Colour temperature at the peak",
+          "description": "4000 to 12000 K in steps of 50, at least 100 above the other one. Left out, it keeps its value."
         }
       }
     },
