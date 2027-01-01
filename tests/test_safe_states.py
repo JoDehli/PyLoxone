@@ -255,6 +255,7 @@ def _jalousie():
         "down": "uuid-down",
     }
     jalousie.uuidAction = "uuid-action"
+    jalousie._lock_states = {}
     jalousie._position_loxone = None
     jalousie._position = None
     jalousie._closed = True
