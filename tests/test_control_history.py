@@ -16,10 +16,22 @@ from custom_components.loxone.coordinator import LoxoneCoordinator
 
 ENTRIES = [{"ts": 1, "what": "Mode changed", "impacts": []}]
 
+STRUCTURE = {
+    "controls": {
+        "ctrl-a": {
+            "details": {"hasHistory": 20},
+            "subControls": {"ctrl-a/AI1": {"details": {"hasHistory": True}}, "ctrl-a/AI2": {}},
+        },
+        "ctrl-b": {"details": {"hasHistory": 0}},
+        "ctrl-c": {"details": {}},
+    }
+}
+
 
 def _setup(history: AsyncMock):
     coordinator = LoxoneCoordinator.__new__(LoxoneCoordinator)
-    coordinator.api = SimpleNamespace(get_control_history=history)
+    coordinator.api = SimpleNamespace(get_control_history=history, structure_file=STRUCTURE)
+    coordinator._control_uuids = frozenset({"ctrl-a", "ctrl-a/AI1", "ctrl-a/AI2", "ctrl-b", "ctrl-c"})
     return SimpleNamespace(data={DOMAIN: {"a": coordinator}})
 
 
@@ -27,13 +39,24 @@ def _call(**data):
     return SimpleNamespace(data=data)
 
 
-async def test_returns_the_entries():
+@pytest.mark.parametrize("uuid", ["ctrl-a", "ctrl-a/AI1"])
+async def test_returns_the_entries(uuid):
     history = AsyncMock(return_value=ENTRIES)
     response = await _async_handle_get_control_history(
-        _setup(history), _call(uuid="ctrl-a")
+        _setup(history), _call(uuid=uuid)
     )
     assert response == {"entries": ENTRIES}
-    history.assert_awaited_once_with("ctrl-a")
+    history.assert_awaited_once_with(uuid)
+
+
+@pytest.mark.parametrize("uuid", ["ctrl-a/AI2", "ctrl-b", "ctrl-c"])
+async def test_a_control_without_log_is_not_asked_for(uuid):
+    history = AsyncMock()
+    response = await _async_handle_get_control_history(
+        _setup(history), _call(uuid=uuid)
+    )
+    assert response == {"entries": []}
+    history.assert_not_awaited()
 
 
 @pytest.mark.parametrize(
@@ -51,13 +74,21 @@ async def test_library_errors_become_home_assistant_errors(error):
         await _async_handle_get_control_history(hass, _call(uuid="ctrl-a"))
 
 
+def _give_log(api, uuid: str) -> None:
+    """The controls of the fixture have no ``hasHistory``."""
+    api.structure_file["controls"][uuid].setdefault("details", {})["hasHistory"] = 20
+
+
 async def test_an_entity_with_several_aspects_asks_for_the_control(
     hass, mock_connection, mock_entry, setup_loxone_entry
 ):
     """The wallbox select has the unique ID "<uuid>-mode"; the action needs "<uuid>"."""
     await setup_loxone_entry(mock_entry)
     history = AsyncMock(return_value=ENTRIES)
-    hass.data[DOMAIN][mock_entry.entry_id].api.get_control_history = history
+    api = hass.data[DOMAIN][mock_entry.entry_id].api
+    api.get_control_history = history
+    uuid = hass.states.get("select.parlour_wallbox_charging_mode").attributes["uuid"]
+    _give_log(api, uuid)
 
     response = await hass.services.async_call(
         DOMAIN,
@@ -68,7 +99,6 @@ async def test_an_entity_with_several_aspects_asks_for_the_control(
     )
 
     assert response == {"entries": ENTRIES}
-    uuid = hass.states.get("select.parlour_wallbox_charging_mode").attributes["uuid"]
     history.assert_awaited_once_with(uuid)
     assert not uuid.endswith("-mode")
 
@@ -81,12 +111,15 @@ async def test_an_entity_without_state_attributes_keeps_its_unique_id(
 
     await setup_loxone_entry(mock_entry)
     history = AsyncMock(return_value=ENTRIES)
-    hass.data[DOMAIN][mock_entry.entry_id].api.get_control_history = history
+    api = hass.data[DOMAIN][mock_entry.entry_id].api
+    api.get_control_history = history
     entity_id = "light.bedroom_standalone_dimmer"
+    uuid = er.async_get(hass).async_get(entity_id).unique_id
+    _give_log(api, uuid)
     assert "uuid" not in hass.states.get(entity_id).attributes
 
     await hass.services.async_call(
         DOMAIN, "get_control_history", {"device": entity_id}, blocking=True, return_response=True
     )
 
-    history.assert_awaited_once_with(er.async_get(hass).async_get(entity_id).unique_id)
+    history.assert_awaited_once_with(uuid)

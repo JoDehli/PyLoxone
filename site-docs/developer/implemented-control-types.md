@@ -22,7 +22,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `Jalousie` | `controls/covers.py` → `cover.py` | implemented | `up/pulse`, `down/pulse`, `up`/`UpOff` and `down`/`DownOff` are used by the action `loxone.step_cover`. Commands `manualPosBlind`, `setAdjustingEndPos`, `endPosAdjustment` not used. States `locked` and `safetyActive` are not exposed |
+| `Jalousie` | `controls/covers.py` → `cover.py` | implemented | `up/pulse`, `down/pulse`, `up`/`UpOff` and `down`/`DownOff` are used by the action `loxone.step_cover`. Commands `manualPosBlind`, `setAdjustingEndPos`, `endPosAdjustment` not used. States `locked`, `safetyActive` (bit 0 wind alarm, bit 1 open door or window, as in the Loxone app), `autoAllowed`, `infoText` and `deviceState` are read as attributes |
 | `Window` | `controls/covers.py` → `cover.py` | implemented | `open/on`, `open/off`, `close/on` and `close/off` are used by the action `loxone.step_cover`. `slightlyOpen/` is exposed as the service `loxone.window_slightly_open`; `lockedReason` and the window type are read as attributes |
 | `Gate` | `controls/covers.py` → `cover.py` | implemented | `preventOpen` / `preventClose` are the attributes `prevent_open` / `prevent_close`. `partiallyOpen` (spelled as in the Loxone web interface, `PartiallyOpen` in the structure file) is used by the action `loxone.gate_partially_open`; the command was checked on a Miniserver from a closed gate. Commands `forceOpen`, `forceClose`, `getState` not used |
 | `WindowMonitor` | `controls/window_monitor.py` → `binary_sensor.py`, `sensor.py` | implemented | |
@@ -32,12 +32,12 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `Switch` | `controls/basic.py` → `switch.py` | implemented | States `lockedOn`, `jLocked` not used |
+| `Switch` | `controls/basic.py` → `switch.py` | implemented | State `lockedOn` not used |
 | `TimedSwitch` | `controls/basic.py` → `switch.py` | implemented | `turn_on` sends `pulse`, but nothing when a comfort switch (`isStairwayLs` false) is already on, because `pulse` would turn it off; the permanent `on` command is missing |
 | `Pushbutton` | `controls/basic.py` → `button.py` | implemented | Only `pulse`; `on` / `off` missing |
-| `Slider` | `controls/basic.py` → `number.py` | implemented | States `error`, `jLocked` not used |
-| `ValueSelector` | `controls/basic.py` → `number.py` | implemented | States `increaseOnly`, `jLocked` not used |
-| `TextInput` | `controls/basic.py` → `sensor.py`, `text.py` | implemented | `jLocked` and limits not used |
+| `Slider` | `controls/basic.py` → `number.py` | implemented | State `error` not used |
+| `ValueSelector` | `controls/basic.py` → `number.py` | implemented | State `increaseOnly` not used |
+| `TextInput` | `controls/basic.py` → `sensor.py`, `text.py` | implemented | Limits not used |
 | `Radio` | `controls/radio.py` → `select.py` | implemented | `jLocked` is decoded and a locked block rejects selections. Commands `next` / `prev` missing |
 | `UpDownDigital`, `LeftRightDigital` | – | missing | "UpDownLeftRight digital" in the structure file |
 | `UpDownAnalog`, `LeftRightAnalog` | – | missing | "UpDownLeftRight analog" in the structure file |
@@ -52,10 +52,10 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `InfoOnlyText` | `controls/basic.py` → `sensor.py` | implemented | `details.format` ignored; no 255-character cap. `InfoOnlyText` and `TextState` controls without a letter or digit in their name are named after the `SystemScheme` that references them (`controls/scheme_cells.py`) and start disabled |
 | `TextState` | `controls/basic.py` → `sensor.py` | implemented | Read-only. State capped at 255 characters, full text in the `text` attribute. `textAndIcon` is treated as plain text and not yet verified against a live event |
 | `Meter` | `controls/meters.py` → `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |
-| `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | `activeSince`, `locked`, `infoText` and `time` are the attributes `active_since`, `locked`, `locked_reason` and `overrun_time`; `activeUntil` and `lockedUntil`, which the spec does not name, are `active_until` and `locked_until`. `presence/{value}`, `deactivate/{value}` and `time/{value}` are the actions `loxone.activate_presence`, `loxone.deactivate_presence` and `loxone.set_presence_overrun_time`; the spec names no unit, they send seconds. Command `{value}` and the tracker sub-control are not used |
+| `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | `activeSince`, `locked`, `infoText` and `time` are the attributes `active_since`, `locked`, `locked_reason` and `overrun_time`; `activeUntil` and `lockedUntil`, which the spec does not name, are `active_until` and `locked_until`. `presence/{value}`, `deactivate/{value}` and `time/{value}` are the actions `loxone.activate_presence`, `loxone.deactivate_presence` and `loxone.set_presence_overrun_time`; the spec names no unit, they send seconds. The state `entries` of the `Tracker` sub-control is the activity log, which `loxone.get_control_history` returns (`tracker.py`). Command `{value}` is not used |
 | `CentralPresence` | – | missing | The structure file lists the type, but no commands |
 | `StatusMonitor` | – | missing | |
-| `Tracker` | – | missing | Also a subcontrol of other types |
+| `Tracker` | – | missing | Also a subcontrol of other types. Only that of a `PresenceDetector` is read, for its activity log |
 
 ## Climate and ventilation
 
