@@ -53,6 +53,8 @@ from .issues import (create_public_key_issue, create_remote_connect_issue,
 from .helpers import is_placeholder_value_table, parse_control_lock
 from .miniserver import get_miniserver_from_hass
 from .structure_cache import async_remove_structure_cache
+from .tracker import (miniserver_time_uuid, miniserver_time_zone,
+                      parse_tracker_entries, tracker_state_uuid)
 from pyloxone_api.exceptions import (LoxoneAuthEscalatedError,
                                       LoxoneCommandError,
                                       LoxoneConnectionClosedOk,
@@ -268,9 +270,19 @@ def _find_control(structure_file: dict | None, uuid: str) -> dict:
 async def _async_handle_get_control_history(hass: HomeAssistant, call) -> dict:
     """Return the activity log of a control, empty if it has none."""
     coordinator, uuid = _resolve_control(hass, call)
+    control = _find_control(coordinator.api.structure_file, uuid)
+    if tracker_uuid := tracker_state_uuid(control):
+        states = coordinator.presence_log_states
+        if tracker_uuid not in states:
+            raise HomeAssistantError(
+                f"The Miniserver has not sent the activity log of '{uuid}' yet"
+            )
+        time_zone = miniserver_time_zone(
+            states.get(miniserver_time_uuid(coordinator.api.structure_file))
+        )
+        return {"entries": parse_tracker_entries(states[tracker_uuid], time_zone)}
     # Without ``hasHistory``, some controls answer with something else than a
     # list and the request ends in a timeout.
-    control = _find_control(coordinator.api.structure_file, uuid)
     if not (control.get("details") or {}).get("hasHistory"):
         return {"entries": []}
     try:
@@ -976,6 +988,7 @@ async def async_setup_entry(hass, config_entry):
             async_dispatcher_send(
                 hass, intercom_state_signal(config_entry.entry_id), intercom_states
             )
+        coordinator.update_presence_log_states(message)
         hass.bus.async_fire(EVENT, message)
 
     async def loxone_discovered(event):
@@ -1156,6 +1169,7 @@ async def async_setup_entry(hass, config_entry):
         if not coordinator.connection_available:
             # Never show Intercom values of a session that is gone.
             coordinator.intercom_state_values.clear()
+            coordinator.presence_log_states.clear()
         _LOGGER.debug("Loxone connection state: %s", state)
         # A reconnect re-reads the structure file, e.g. after the Miniserver
         # rebooted into a new firmware: let the device follow.
