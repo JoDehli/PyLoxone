@@ -3131,6 +3131,10 @@
     "audio_provider_missing": {
       "title": "PyLoxone Audio neběží ({title})",
       "description": "Volba „Audio přehrávače (AudioZoneV2)“ předává audio přehrávače samostatné integraci PyLoxone Audio (`loxone_audio`), ta ale není nastavená nebo se ji nepodařilo načíst. Do té doby nejsou k dispozici žádné funkční audio přehrávače.\n\nNastavte nebo opravte PyLoxone Audio, nebo vraťte volbu na „Vestavěné (PyLoxone)“."
+    },
+    "removed_controls": {
+      "title": "Zařízení už v Loxone nejsou ({title})",
+      "description": "Bloky těchto zařízení už nejsou v konfiguraci Miniserveru:\n\n{devices}\n\nPokud jsi je v Loxone smazal(a), smaž zařízení i v Home Assistantu: otevři zařízení a v nabídce zvol **Smazat**. Pokud v Loxone stále jsou, zkontroluj, zda je u bloku zaškrtnuto „Použít“ a zda ho uživatel Loxone této integrace smí vidět. Pak není třeba nic mazat, zařízení začnou zase sama fungovat."
     }
   }
 }

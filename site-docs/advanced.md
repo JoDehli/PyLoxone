@@ -114,6 +114,20 @@ data:
   duration: "01:30:00"
 ```
 
+## Changes in Loxone
+
+When you save in Loxone Config or change something with the Loxone app, the Miniserver closes the connection. The integration connects again, notices the change and reloads itself. The entities of this Miniserver are `unavailable` until that is done. Changes that do not matter here, such as favourites, do not cause a reload. Blinds are `unknown` for a moment after a reload, see also [the note on closed covers](#automations-for-closed-covers-after-a-restart).
+
+| Change in Loxone | In Home Assistant |
+|---|---|
+| New control | Appears with its device. |
+| Control renamed | The device and its entities get the new name. Names you gave yourself and the entity IDs stay. |
+| Control moved to another room | The device moves to the area of the new room, if it was still in the area of the old one. An area you chose yourself stays. |
+| Room renamed | The attribute `room` changes, the area keeps its name. |
+| Control removed | Its entities are `unavailable`. A repair issue under **Settings → System → Repairs** lists the devices, so you can delete them. Nothing is deleted automatically: a control is also missing if the Loxone user may no longer see it. |
+
+A move to another room is only noticed while Home Assistant is running.
+
 ## Automations for closed covers after a restart
 
 After a start of Home Assistant or a reload of the integration, blinds, gates and windows are `unknown` until the Miniserver sends the first position. A cover that is closed then changes from `unknown` to `closed`, which also fires a trigger with only `to: closed`. Exclude `unknown` and `unavailable` if the automation should only run when the cover really closes:

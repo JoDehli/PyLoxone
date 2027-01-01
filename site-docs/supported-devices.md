@@ -154,7 +154,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Rooms | areas | 🟡 Partial | Rooms can be taken over as areas. Room groups are not used. |
 | Notifications | `sensor` | 🟡 Partial | One sensor with the unprocessed data of the last notification. |
 | Lock state of a control | attributes | ✅ Supported | `locked` and `locked_reason` on the main entity of every control that can be locked. The Miniserver ignores commands to a locked control without an error, so check `locked` in an automation. Locking and unlocking is not supported. |
-| Changes in Loxone Config | – | 🟡 Partial | New, removed or renamed controls appear after a reload of the integration or a restart of Home Assistant. |
+| Changes in Loxone Config or the Loxone app | – | ✅ Supported | New, renamed and moved controls are taken over automatically. Devices of removed controls are listed as a repair issue. See [Changes in Loxone](advanced.md#changes-in-loxone). |
 | Locking and unlocking controls | – | ❌ Not supported | Loxone requires a user with admin rights for this. |
 | Weather, now and forecast | – | ❌ Not supported | Needs Loxone's weather service. |
 | Statistics stored on the Miniserver | – | ❌ Not supported | Home Assistant records its own statistics from the sensors. |

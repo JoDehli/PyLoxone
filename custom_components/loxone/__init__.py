@@ -54,10 +54,12 @@ from .coordinator import (LoxoneCoordinator, clear_stored_token,
 from .issues import (create_public_key_issue, create_remote_connect_issue,
                      delete_all_issues, delete_public_key_issue,
                      delete_remote_connect_issue, update_https_issues)
-from .helpers import (history_max_entries, is_placeholder_value_table,
+from .helpers import (forget_devices, history_max_entries, is_placeholder_value_table,
                       parse_control_lock)
 from .miniserver import get_miniserver_from_hass
 from .structure_cache import async_remove_structure_cache
+from .structure_changes import (StructureWatcher, apply_structure, device_keys,
+                                forget_structure, take_snapshot)
 from .tracker import (miniserver_time_uuid, miniserver_time_zone,
                       parse_tracker_entries, tracker_state_uuid)
 from pyloxone_api.exceptions import (LoxoneAuthEscalatedError,
@@ -430,6 +432,7 @@ async def async_remove_entry(hass, config_entry) -> None:
         await async_remove_structure_cache(hass, config_entry.entry_id)
     except Exception as err:  # noqa: BLE001 - cleanup must not block the removal
         _LOGGER.warning("Removing the cached structure file failed: %s", err)
+    forget_structure(hass, config_entry.entry_id)
     coordinator = None
     for co in getattr(hass.data.get(DOMAIN, {}), "values", lambda: [])():
         if (
@@ -843,12 +846,34 @@ async def async_setup_entry(hass, config_entry):
     migrate_config_entry(hass, config_entry, [d.key for d in intercom_devices(coordinator, config_entry)])
     move_ventilation_sensors(hass, config_entry, coordinator.miniserver.lox_config.json)
 
+    # Before the platforms: they change the structure file while reading it.
+    structure = coordinator.miniserver.lox_config.json
+    snapshot = await hass.async_add_executor_job(take_snapshot, structure)
+    # The names may have changed since the last setup.
+    forget_devices(
+        {
+            key
+            for device in dr.async_entries_for_config_entry(dr.async_get(hass), config_entry.entry_id)
+            for key in device_keys(device)
+        }
+    )
+
     # Config-entry platforms only. The extra ``async_load_platform``
     # per platform (with the ConfigEntry passed as ``hass_config``) ran
     # every ``async_setup_platform`` a second time with an empty config,
     # where they do nothing; YAML-defined custom sensors are loaded by
     # HA from YAML independently of this.
     await hass.config_entries.async_forward_entry_setups(config_entry, LOXONE_PLATFORMS)
+    apply_structure(hass, config_entry, snapshot)
+
+    def _structure_unchanged() -> None:
+        """The new structure file needs no reload: the entities are back."""
+        coordinator.connection_available = True
+        async_dispatcher_send(hass, connection_state_signal(config_entry.entry_id))
+
+    structure_watcher = StructureWatcher(
+        hass, config_entry, structure, snapshot, on_unchanged=_structure_unchanged
+    )
 
     async def _reload_after_delay(delay: float) -> None:
         await coordinator.api.close()
@@ -1027,6 +1052,7 @@ async def async_setup_entry(hass, config_entry):
                 hass, intercom_state_signal(config_entry.entry_id), intercom_states
             )
         coordinator.update_presence_log_states(message)
+        structure_watcher.message(message)
         hass.bus.async_fire(EVENT, message)
 
     async def loxone_discovered(event):
@@ -1214,7 +1240,14 @@ async def async_setup_entry(hass, config_entry):
         if state == "connected" and coordinator.refresh_miniserver():
             _update_miniserver_device()
         if state == "connected":
+            if structure_watcher.connected(coordinator.api.structure_file):
+                # Either the entry is reloaded at once, or
+                # ``_structure_unchanged`` follows. Showing the entities in
+                # between would make them unavailable twice.
+                coordinator.connection_available = False
             update_https_issues(hass, config_entry, coordinator.api)
+        else:
+            structure_watcher.disconnected()
         # Every loaded LoxoneEntity of this entry rewrites its state (see
         # ``LoxoneEntity.async_added_to_hass``). Previously one
         # ``async_update_entity`` task was created per registry entry -

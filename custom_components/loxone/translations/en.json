@@ -3131,6 +3131,10 @@
     "audio_provider_missing": {
       "title": "PyLoxone Audio is not running ({title})",
       "description": "The option \"Audio players (AudioZoneV2)\" hands the audio players to the separate integration PyLoxone Audio (`loxone_audio`), but that integration is not set up or could not be loaded. Until then there are no working audio players.\n\nSet up or repair PyLoxone Audio, or set the option back to \"Built in (PyLoxone)\"."
+    },
+    "removed_controls": {
+      "title": "Devices no longer in Loxone ({title})",
+      "description": "The controls of these devices are no longer in the configuration of the Miniserver:\n\n{devices}\n\nIf you removed them in Loxone, delete the devices in Home Assistant as well: open the device and choose **Delete** in the menu. If they are still in Loxone, check whether \"Use\" is ticked for the control and whether the Loxone user of the integration may see it. Then nothing has to be deleted, the devices work again by themselves."
     }
   }
 }
