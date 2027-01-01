@@ -63,6 +63,7 @@ async def async_setup_entry(
 class LoxoneTimedSwitch(ControlEntity, SwitchEntity):
     """Representation of a loxone switch"""
 
+    _attr_translation_key = "timed_switch"
     _attr_available = False
     _attr_is_on: bool | None = None
     _attr_state: None = None

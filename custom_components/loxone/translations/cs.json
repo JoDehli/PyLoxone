@@ -1,13 +1,528 @@
 {
   "entity": {
+    "alarm_control_panel": {
+      "alarm": {
+        "state_attributes": {
+          "armed_at": {
+            "name": "Zajištěno od"
+          },
+          "armed_delay": {
+            "name": "Zbývající zpoždění zajištění"
+          },
+          "armed_delay_total_delay": {
+            "name": "Celkové zpoždění zajištění"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "level": {
+            "name": "Stupeň alarmu"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "next_level_at": {
+            "name": "Další stupeň v"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_online": {
+        "name": "Online",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_ringing": {
+        "name": "Zvoní",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "load_manager": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "load_analog": {
+            "name": "Analogový spotřebič"
+          },
+          "load_id": {
+            "name": "ID spotřebiče"
+          },
+          "load_name": {
+            "name": "Spotřebič"
+          },
+          "load_power": {
+            "name": "Výkon spotřebiče"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_key": {
+            "name": "Stav Loxone"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "presence_detector": {
+        "state_attributes": {
+          "active_since": {
+            "name": "Aktivní od"
+          },
+          "active_until": {
+            "name": "Aktivní do"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "locked_until": {
+            "name": "Zamčeno do"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "overrun_time": {
+            "name": "Doba doběhu"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "smoke_alarm": {
+        "state_attributes": {
+          "alarm_causes": {
+            "name": "Příčiny alarmu",
+            "state": {
+              "smoke": "Kouř",
+              "water": "Voda",
+              "temperature": "Teplota",
+              "arc_fault": "Elektrický oblouk"
+            }
+          },
+          "alarm_level": {
+            "name": "Stupeň alarmu",
+            "state": {
+              "none": "Žádný alarm",
+              "pre_alarm": "Předběžný alarm",
+              "main_alarm": "Hlavní alarm"
+            }
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_contact": {
+        "name": "Kontakt",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "install_place": {
+            "name": "Místo instalace"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "monitor": {
+            "name": "Monitor oken"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "position": {
+            "name": "Poloha",
+            "state": {
+              "closed": "Zavřeno",
+              "tilted": "Vyklopeno",
+              "open": "Otevřeno",
+              "locked": "Zamčeno",
+              "unlocked": "Odemčeno"
+            }
+          },
+          "raw_state": {
+            "name": "Surová hodnota"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "button": {
+      "button": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "new_state": {
+            "name": "Nový stav"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "state_value": {
+            "name": "Hodnota stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_dismiss": {
+        "name": "Ukončit zvonění",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_output": {
+        "name": "Výstup",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_reply": {
+        "name": "Přehrát odpověď {number}",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "message": {
+            "name": "Zpráva"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
     "climate": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "room_controller": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "curr_cool_temp_ix": {
+            "name": "Aktuální index teploty chlazení"
+          },
+          "curr_heat_temp_ix": {
+            "name": "Aktuální index teploty vytápění"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "mode": {
+            "name": "Režim"
+          },
+          "open_window": {
+            "name": "Otevřené okno"
+          },
+          "override": {
+            "name": "Přepsání"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
       "room_controller_v2": {
         "state_attributes": {
-          "preset_mode": {
-            "state": {
-              "schedule": "Časový plán",
-              "paused_door_window": "Pozastaveno (Dveře/Okno)"
-            }
+          "absent_max_offset": {
+            "name": "Odchylka Eco chlazení"
+          },
+          "absent_min_offset": {
+            "name": "Odchylka Eco vytápění"
           },
           "active_mode": {
             "name": "Aktivní režim (Loxone)"
@@ -15,11 +530,23 @@
           "active_state": {
             "name": "Aktivní stav"
           },
+          "category": {
+            "name": "Kategorie"
+          },
           "co2": {
             "name": "CO2"
           },
           "co2_target": {
             "name": "Cílová hodnota CO2"
+          },
+          "comfort_temperature": {
+            "name": "Komfortní teplota vytápění"
+          },
+          "comfort_temperature_cool": {
+            "name": "Komfortní teplota chlazení"
+          },
+          "comfort_temperature_offset": {
+            "name": "Úprava komfortní teploty"
           },
           "current_mode": {
             "name": "Aktuální režim"
@@ -27,22 +554,1145 @@
           "demand": {
             "name": "Požadavek"
           },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "effective_target_temperature": {
+            "name": "Skutečná cílová teplota"
+          },
+          "excess_energy_temp_offset": {
+            "name": "Úprava teploty při přebytku energie"
+          },
+          "frost_protect_temperature": {
+            "name": "Teplota ochrany před mrazem"
+          },
+          "heat_protect_temperature": {
+            "name": "Teplota ochrany před horkem"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
           "is_overridden": {
             "name": "Přepsáno"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
           },
           "op_mode": {
             "name": "Provozní režim"
           },
+          "open_window": {
+            "name": "Otevřené okno"
+          },
           "operating_mode": {
             "name": "Provozní režim (Loxone)"
           },
+          "override_entries": {
+            "name": "Přepsání"
+          },
           "override_until": {
             "name": "Přepsáno do"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "prepare_state": {
+            "name": "Příprava (vytápění/chlazení)"
+          },
+          "preset_mode": {
+            "state": {
+              "schedule": "Časový plán",
+              "paused_door_window": "Pozastaveno (Dveře/Okno)"
+            }
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "schedule": {
+            "name": "Časový plán"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "cover": {
+      "gate": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "prevent_close": {
+            "name": "Zavření blokováno"
+          },
+          "prevent_open": {
+            "name": "Otevření blokováno"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "jalousie": {
+        "state_attributes": {
+          "auto_state": {
+            "name": "Automatika",
+            "state": {
+              "off": "Vypnuto",
+              "on": "Zapnuto"
+            }
+          },
+          "automatic_allowed": {
+            "name": "Automatika povolena"
+          },
+          "automatic_text": {
+            "name": "Informace o automatice"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "current_position": {
+            "name": "Aktuální poloha"
+          },
+          "current_position_loxone_style": {
+            "name": "Aktuální poloha (Loxone)"
+          },
+          "current_shade_mode": {
+            "name": "Režim stínění"
+          },
+          "device_online": {
+            "name": "Zařízení online"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "is_sun_automation_enabled": {
+            "name": "Sluneční automatika zapnuta",
+            "state": {
+              "off": "Vypnuto",
+              "on": "Zapnuto"
+            }
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "safety_active": {
+            "name": "Bezpečnostní vypnutí aktivní"
+          },
+          "safety_reason": {
+            "name": "Důvod bezpečnostního vypnutí",
+            "state": {
+              "wind": "Větrný alarm",
+              "door_window": "Otevřené dveře nebo okno"
+            }
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "target_position": {
+            "name": "Cílová poloha"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "target_position": {
+            "name": "Cílová poloha"
+          },
+          "uuid": {
+            "name": "UUID"
+          },
+          "window_type": {
+            "name": "Typ okna",
+            "state": {
+              "tilt_top": "Vyklápí se nahoře",
+              "tilt_bottom": "Vyklápí se dole",
+              "tilt_left": "Otevírá se vlevo",
+              "tilt_right": "Otevírá se vpravo",
+              "sliding_left": "Posuvné doleva",
+              "sliding_right": "Posuvné doprava"
+            }
+          }
+        }
+      }
+    },
+    "fan": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "light": {
+      "central_light": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "members": {
+            "name": "Členové"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "light_circuit": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "light_controller": {
+            "name": "Ovladač osvětlení"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "light_controller_v2": {
+        "state_attributes": {
+          "active_moods": {
+            "name": "Aktivní nálady"
+          },
+          "additional_moods": {
+            "name": "Další nálady"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "circuits": {
+            "name": "Světelné okruhy"
+          },
+          "daylight_config": {
+            "name": "Nastavení denního světla"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "favorite_moods": {
+            "name": "Oblíbené nálady"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "master_brightness": {
+            "name": "Celkový jas"
+          },
+          "master_color": {
+            "name": "Celková barva"
+          },
+          "moods": {
+            "name": "Nálady"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "presence": {
+            "name": "Přítomnost"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "selected_scene": {
+            "name": "Vybraná nálada"
+          },
+          "selected_scenes": {
+            "name": "Vybrané nálady"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "subcontrols": {
+            "name": "Podřízené prvky"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "media_player": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "number": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "select": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "wallbox_mode": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "mode_id": {
+            "name": "ID režimu"
+          },
+          "modes": {
+            "name": "Režimy"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
           }
         }
       }
     },
     "sensor": {
+      "alarm_clock": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "confirmation_needed": {
+            "name": "Vyžadováno potvrzení"
+          },
+          "current_entry": {
+            "name": "Aktuální budík"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "enabled": {
+            "name": "Aktivováno"
+          },
+          "entries": {
+            "name": "Časy buzení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "next_entry": {
+            "name": "Další budík"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "prepare_duration": {
+            "name": "Doba přípravy"
+          },
+          "ring_duration": {
+            "name": "Doba zvonění"
+          },
+          "ringing": {
+            "name": "Zvoní"
+          },
+          "ringing_until": {
+            "name": "Zvoní do"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "snooze_duration": {
+            "name": "Doba odložení"
+          },
+          "snooze_until": {
+            "name": "Odloženo do"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          },
+          "wake_sound": {
+            "name": "Zvuk buzení"
+          },
+          "wake_sounds": {
+            "name": "Dostupné zvuky buzení"
+          },
+          "wake_volume": {
+            "name": "Hlasitost buzení"
+          },
+          "wake_volume_rising": {
+            "name": "Stoupající hlasitost"
+          }
+        }
+      },
+      "climate_controller": {
+        "state_attributes": {
+          "capabilities": {
+            "name": "Možnosti"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "connected_inputs": {
+            "name": "Připojené vstupy"
+          },
+          "connected_parameters": {
+            "name": "Připojené parametry"
+          },
+          "controlled_by_logic": {
+            "name": "Řízeno logikou",
+            "state": {
+              "operating_mode": "Provozní režim",
+              "threshold": "Prahová hodnota",
+              "minimum_outdoor_temperature_cooling": "Minimální venkovní teplota pro chlazení",
+              "maximum_outdoor_temperature_heating": "Maximální venkovní teplota pro vytápění"
+            }
+          },
+          "cool_demand": {
+            "name": "Místnosti s požadavkem na chlazení"
+          },
+          "cool_demand_percent": {
+            "name": "Požadavek na chlazení (%)"
+          },
+          "current_status": {
+            "name": "Aktuální stav (kód)"
+          },
+          "current_status_flags": {
+            "name": "Aktuální stav",
+            "state": {
+              "heating_stage_1": "Stupeň vytápění 1",
+              "heating_stage_2": "Stupeň vytápění 2",
+              "emergency_heating": "Nouzové vytápění",
+              "cooling_stage_1": "Stupeň chlazení 1",
+              "cooling_stage_2": "Stupeň chlazení 2",
+              "switching_to_cooling": "Přepínání na chlazení",
+              "switching_to_heating": "Přepínání na vytápění",
+              "reversing_valve_delay": "Zpoždění přepínacího ventilu",
+              "fan_overrun_delay": "Doběh ventilátoru",
+              "minimum_off_time_delay": "Minimální doba vypnutí",
+              "heating_outdoor_temperature_limit": "Limit venkovní teploty pro vytápění",
+              "cooling_outdoor_temperature_limit": "Limit venkovní teploty pro chlazení",
+              "insufficient_cooling_demand": "Nedostatečný požadavek na chlazení",
+              "insufficient_heating_demand": "Nedostatečný požadavek na vytápění"
+            }
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "emergency_heating": {
+            "name": "Nouzové vytápění"
+          },
+          "emergency_heating_timer_until": {
+            "name": "Nouzové vytápění do",
+            "state": {
+              "unlimited": "Neomezeně"
+            }
+          },
+          "fan": {
+            "name": "Ventilátor"
+          },
+          "fan_timer_until": {
+            "name": "Časovač ventilátoru do",
+            "state": {
+              "unlimited": "Neomezeně"
+            }
+          },
+          "heat_demand": {
+            "name": "Místnosti s požadavkem na vytápění"
+          },
+          "heat_demand_percent": {
+            "name": "Požadavek na vytápění (%)"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "maximum_outdoor_temperature_heating": {
+            "name": "Maximální venkovní teplota pro vytápění"
+          },
+          "minimum_outdoor_temperature_cooling": {
+            "name": "Minimální venkovní teplota pro chlazení"
+          },
+          "mode": {
+            "name": "Režim"
+          },
+          "mode_timer_until": {
+            "name": "Časovač režimu do",
+            "state": {
+              "unlimited": "Neomezeně"
+            }
+          },
+          "operating_mode": {
+            "name": "Provozní režim",
+            "state": {
+              "off": "Vypnuto",
+              "auto": "Automaticky",
+              "heating": "Vytápění",
+              "cooling": "Chlazení"
+            }
+          },
+          "outdoor_temperature": {
+            "name": "Venkovní teplota"
+          },
+          "outdoor_temperature_mode": {
+            "name": "Druh venkovní teploty",
+            "state": {
+              "not_used": "Nepoužito",
+              "average_past_48h": "Průměr za posledních 48 hodin",
+              "expected_average_48h": "Očekávaný průměr na dalších 48 hodin",
+              "current": "Aktuální"
+            }
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "protection_temperature": {
+            "name": "Ochranná teplota"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "room_controllers": {
+            "name": "Regulátory místností"
+          },
+          "service_mode": {
+            "name": "Servisní režim",
+            "state": {
+              "off": "Vypnuto",
+              "standby": "Pohotovost",
+              "heating": "Vytápění",
+              "cooling": "Chlazení",
+              "fan": "Ventilátor"
+            }
+          },
+          "stage": {
+            "name": "Stupeň"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "threshold": {
+            "name": "Prahová hodnota"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "daytimer": {
+        "state": {
+          "off": "Vypnuto",
+          "on": "Zapnuto"
+        },
+        "state_attributes": {
+          "analog": {
+            "name": "Analogový"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "mode": {
+            "name": "Režim"
+          },
+          "mode_id": {
+            "name": "ID režimu"
+          },
+          "needs_activation": {
+            "name": "Vyžadována aktivace"
+          },
+          "override_active": {
+            "name": "Dočasné nastavení aktivní"
+          },
+          "override_until": {
+            "name": "Dočasné nastavení do"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "reset_active": {
+            "name": "Reset aktivní"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "schedule": {
+            "name": "Časový plán"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "text_off": {
+            "name": "Text pro vypnuto"
+          },
+          "text_on": {
+            "name": "Text pro zapnuto"
+          },
+          "uuid": {
+            "name": "UUID"
+          },
+          "value_text": {
+            "name": "Hodnota jako text"
+          }
+        }
+      },
+      "energy_flow_monitor": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "co2_factor": {
+            "name": "Faktor CO2"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "grid_power": {
+            "name": "Výkon sítě"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "nodes": {
+            "name": "Uzly"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "power_unit": {
+            "name": "Jednotka výkonu"
+          },
+          "price_export": {
+            "name": "Cena dodávky"
+          },
+          "price_import": {
+            "name": "Cena odběru"
+          },
+          "production_power": {
+            "name": "Výkon výroby"
+          },
+          "rest_name": {
+            "name": "Název zbytku"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "show_rest": {
+            "name": "Zobrazit zbytek"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "storage_power": {
+            "name": "Výkon úložiště"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_device_status": {
+        "name": "Stav zařízení",
+        "state": {
+          "unknown": "Neznámý",
+          "online": "Online",
+          "rebooting": "Restartuje se",
+          "initializing": "Inicializuje se"
+        },
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_firmware": {
+        "name": "Firmware",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "load_manager": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_loads": {
+            "name": "Uzamčené spotřebiče"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_key": {
+            "name": "Stav Loxone"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "message_center": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "status": {
+            "name": "Stav"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
       "override_reason": {
         "state": {
           "none": "Žádný",
@@ -55,15 +1705,1340 @@
           "prepare_cool_down": "Příprava chlazení",
           "overridden_by_source": "Řízeno nadřazeným zdrojem",
           "fixed": "Pevná žádaná hodnota"
+        },
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "text": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "color": {
+            "name": "Barva"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "original_name": {
+            "name": "Původní název"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "scheme_position": {
+            "name": "Pozice ve schématu"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "system_scheme": {
+            "name": "Schéma systému"
+          },
+          "text": {
+            "name": "Celý text"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_closed": {
+        "name": "Zavřeno",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_locked": {
+        "name": "Zamčeno",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_offline": {
+        "name": "Offline",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_open": {
+        "name": "Otevřeno",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_tilted": {
+        "name": "Vyklopeno",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_unlocked": {
+        "name": "Odemčeno",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
         }
       },
       "window_state": {
+        "name": "Stav",
         "state": {
           "closed": "Zavřeno",
           "tilted": "Vyklopeno",
           "open": "Otevřeno",
           "locked": "Zamčeno",
           "unlocked": "Odemčeno"
+        },
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "install_place": {
+            "name": "Místo instalace"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "monitor": {
+            "name": "Monitor oken"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "raw_state": {
+            "name": "Surová hodnota"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "switch": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_mute": {
+        "name": "Ztlumit zvonek",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "timed_switch": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "delay": {
+            "name": "Zbývající čas"
+          },
+          "delay_time_total": {
+            "name": "Celkový čas"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "text": {
+      "text": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "original_name": {
+            "name": "Původní název"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "scheme_position": {
+            "name": "Pozice ve schématu"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "system_scheme": {
+            "name": "Schéma systému"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    }
+  },
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Již nastaveno. Je možná pouze jedna konfigurace.",
+      "already_configured": "Tento Miniserver je již nastaven.",
+      "invalid_import": "Konfiguraci loxone: ze souboru configuration.yaml se nepodařilo importovat: uživatelské jméno a heslo musí být kompatibilní s latin-1.",
+      "reauth_successful": "Přihlašovací údaje byly aktualizovány."
+    },
+    "step": {
+      "user": {
+        "title": "Nastavení Loxone",
+        "description": "Nastavte připojení k Loxone Miniserveru",
+        "data": {
+          "username": "Uživatel",
+          "port": "Port",
+          "host": "IP adresa Miniserveru",
+          "password": "Heslo",
+          "verify_ssl": "Ověřit TLS certifikát Miniserveru",
+          "generate_scenes": "Vytvářet scény",
+          "generate_lightcontroller_subcontrols": "Ve výchozím stavu povolit podřízené prvky LightControllerV2",
+          "generate_scenes_delay": "Prodleva vytváření scén, je-li povoleno",
+          "irc_setpoint_mode": "Regulátor místnosti: nastavit teplotu jako",
+          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách"
+        },
+        "data_description": {
+          "host": "Místní IP adresa nebo název hostitele Miniserveru, `https://…` pro TLS, nebo `connect.loxonecloud.com/` následované sériovým číslem pro Loxone Remote Connect."
+        }
+      },
+      "user_otp": {
+        "title": "Dvoufázové ověření",
+        "description": "Zadejte aktuální 6místný kód z ověřovací aplikace. Kód se použije jednou pro přihlášení a neukládá se.",
+        "data": {
+          "otp": "Dvoufázový kód"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nové přihlášení k Loxone",
+        "description": "Miniserver odmítl přihlášení nebo ho vyžaduje znovu. Zadejte aktuální přihlašovací údaje. Uživatel s dvoufázovým ověřením bude poté požádán o kód.",
+        "data": {
+          "username": "Uživatel",
+          "password": "Heslo"
+        }
+      },
+      "reauth_otp": {
+        "title": "Dvoufázové ověření",
+        "description": "Zadejte aktuální 6místný kód z ověřovací aplikace. Kód se použije jednou pro přihlášení a neukládá se.",
+        "data": {
+          "otp": "Dvoufázový kód"
+        }
+      }
+    },
+    "error": {
+      "invalid_credentials_encoding": "Uživatelské jméno a heslo musí být kompatibilní s latin-1.",
+      "invalid_auth": "Miniserver odmítl uživatelské jméno nebo heslo.",
+      "user_blocked": "Příliš mnoho neúspěšných přihlášení: Miniserver tohoto uživatele na určitou dobu zablokoval. Před dalším pokusem počkejte; další pokusy mohou blokování prodloužit.",
+      "cannot_connect": "K Miniserveru se nepodařilo přihlásit. Zkontrolujte adresu a připojení.",
+      "remote_connect_invalid_serial": "Loxone Remote Connect toto sériové číslo nezná. Zkontrolujte sériové číslo v adrese.",
+      "remote_connect_not_permitted": "Loxone Remote Connect tento přístup nepovoluje, například proto, že vzdálený přístup je povolen pouze pro aplikaci Loxone a Loxone Config. Použijte místní IP adresu Miniserveru nebo VPN do jeho sítě.",
+      "remote_connect_not_reporting": "Miniserver se nehlásí do cloudu Loxone. Zkontrolujte jeho připojení k internetu a nastavení Remote Connect, nebo použijte jeho místní IP adresu.",
+      "remote_connect_unsecure_password": "Loxone blokuje vzdálený přístup, protože některé heslo v Miniserveru není bezpečné. Změňte heslo, nebo použijte místní IP adresu Miniserveru.",
+      "remote_connect_port_closed": "Port Miniserveru není otevřen pro vzdálený přístup. Zkontrolujte přesměrování portů, nebo použijte místní IP adresu Miniserveru.",
+      "remote_connect_denied": "Loxone Remote Connect spojení odmítl. Důvod najdete v protokolu Home Assistanta. Použijte místní IP adresu Miniserveru nebo VPN do jeho sítě.",
+      "otp_required": "Tento uživatel potřebuje dvoufázový kód. Zadejte aktuální kód z ověřovací aplikace.",
+      "otp_invalid": "Kód je chybný nebo vypršel. Zadejte aktuální kód z ověřovací aplikace.",
+      "otp_blocked": "Příliš mnoho chybných kódů: uživatel je na určitou dobu zablokován. Počkejte a zkuste to znovu.",
+      "otp_failed": "Miniserver odmítl dvoufázové přihlášení. Podporovány jsou pouze kódy z ověřovací aplikace (TOTP); zkontrolujte dvoufázové nastavení uživatele a správný čas Miniserveru."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "username": "Uživatel",
+          "port": "Port",
+          "host": "IP adresa Miniserveru",
+          "verify_ssl": "Ověřit TLS certifikát Miniserveru",
+          "generate_scenes": "Vytvářet scény",
+          "generate_lightcontroller_subcontrols": "Ve výchozím stavu povolit podřízené prvky LightControllerV2",
+          "generate_scenes_delay": "Prodleva vytváření scén, je-li povoleno",
+          "irc_setpoint_mode": "Regulátor místnosti: nastavit teplotu jako",
+          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách"
+        },
+        "description": "Úprava nastavení PyLoxone:",
+        "title": "Nastavení PyLoxone",
+        "data_description": {
+          "host": "Místní IP adresa nebo název hostitele Miniserveru, `https://…` pro TLS, nebo `connect.loxonecloud.com/` následované sériovým číslem pro Loxone Remote Connect."
+        },
+        "sections": {
+          "sensor_device_classes": {
+            "name": "Třídy zařízení pro senzory",
+            "description": "Pravidla pro senzory, které nejsou rozpoznány automaticky nebo podle vašich představ.",
+            "data": {
+              "sensor_device_class_keywords": "Vlastní klíčová slova"
+            },
+            "data_description": {
+              "sensor_device_class_keywords": "Jedno pravidlo na řádek nebo oddělené čárkou: klíčové_slovo=třída_zařízení, např. `vlhkost=humidity` nebo `tlak=pressure`. Senzor, jehož název nebo kategorie obsahuje klíčové slovo, dostane tuto třídu zařízení, pokud odpovídá jeho jednotka. Pouze pro jednu místnost: místnost/klíčové_slovo, např. `sklep/klima=humidity`. `*` zastupuje libovolný text."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "invalid_sensor_keywords": "Neplatné pravidlo pro senzor. Použijte klíčové_slovo=třída_zařízení s třídou senzoru Home Assistant, např. vlhkost=humidity."
+    }
+  },
+  "selector": {
+    "irc_setpoint_mode": {
+      "options": {
+        "comfort_offset": "Úprava komfortní teploty (do konce komfortního období)",
+        "manual_override": "Ruční přepsání (pevná žádaná hodnota)"
+      }
+    },
+    "irc_temperature_mode": {
+      "options": {
+        "comfort": "Komfort",
+        "eco": "Eco",
+        "building_protection": "Ochrana budovy"
+      }
+    },
+    "irc_temperature_setting": {
+      "options": {
+        "comfort_heating": "Komfortní vytápění",
+        "comfort_cooling": "Komfortní chlazení",
+        "eco_heating_offset": "Odchylka Eco vytápění",
+        "eco_cooling_offset": "Odchylka Eco chlazení",
+        "frost_protection": "Ochrana před mrazem",
+        "heat_protection": "Ochrana před horkem"
+      }
+    },
+    "irc_operating_mode": {
+      "options": {
+        "auto": "Automaticky",
+        "heating": "Vytápění",
+        "cooling": "Chlazení",
+        "off": "Vypnuto"
+      }
+    },
+    "energy_flow_period": {
+      "options": {
+        "actual": "Nyní",
+        "day": "Den",
+        "week": "Týden",
+        "month": "Měsíc",
+        "year": "Rok",
+        "lifetime": "Celkem"
+      }
+    }
+  },
+  "services": {
+    "step_cover": {
+      "name": "Posunout o krok",
+      "description": "Posune žaluzii nebo okno Loxone o krátký krok, jako klepnutí na tlačítko v Loxone. Během pohybu se tím pohyb zastaví.",
+      "fields": {
+        "direction": {
+          "name": "Směr",
+          "description": "open (otevřít) nebo close (zavřít)."
+        },
+        "action": {
+          "name": "Akce",
+          "description": "pulse je klepnutí; start pohybuje, dokud není odesláno stop."
+        }
+      }
+    },
+    "get_control_notes": {
+      "name": "Načíst poznámku",
+      "description": "Vrátí poznámku (text nápovědy) zadanou k prvku v Loxone. Pokud žádná není, je prázdná. Zadejte entitu nebo UUID.",
+      "fields": {
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID prvku."
+        },
+        "device": {
+          "name": "Entita",
+          "description": "Entita prvku. Má přednost před UUID."
+        }
+      }
+    },
+    "get_icon": {
+      "name": "Načíst ikonu",
+      "description": "Vrátí obrázek ikony, kterou má prvek nastavenou v Loxone Config. Jen pro entity s atributem loxone_icon.",
+      "fields": {
+        "device": {
+          "name": "Entita",
+          "description": "Entita prvku."
+        }
+      }
+    },
+    "get_control_history": {
+      "name": "Načíst protokol aktivit",
+      "description": "Vrátí protokol aktivit, který Miniserver vede k prvku: co se stalo, kdy a kdo to způsobil. Záznamy mohou obsahovat jména uživatelů. Zadejte entitu nebo UUID.",
+      "fields": {
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID prvku."
+        },
+        "device": {
+          "name": "Entita",
+          "description": "Entita prvku. Má přednost před UUID."
+        }
+      }
+    },
+    "get_energy_flow": {
+      "name": "Načíst tok energie",
+      "description": "Vyžádá od Miniserveru hodnoty monitoru toku energie: aktuální výkon nebo energii za aktuální den, týden, měsíc či rok nebo celkem. Zadejte entitu nebo UUID.",
+      "fields": {
+        "device": {
+          "name": "Entita",
+          "description": "Entita monitoru toku energie."
+        },
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID monitoru toku energie místo entity."
+        },
+        "period": {
+          "name": "Období",
+          "description": "Požadované období."
+        },
+        "nodes": {
+          "name": "Uzly",
+          "description": "UUID požadovaných uzlů z atributu „nodes“. Ve výchozím stavu uzly nejvyšší úrovně."
+        }
+      }
+    },
+    "reload": {
+      "name": "Znovu načíst PyLoxone",
+      "description": "Znovu načte integraci Loxone: obnoví připojení k Miniserveru a aktualizuje všechny entity. Hodí se po změnách konfigurace v Loxone Config nebo při problémech s připojením. Všechny stavy entit se znovu synchronizují z Miniserveru."
+    },
+    "refresh_token": {
+      "name": "Obnovit token Miniserveru",
+      "description": "Okamžitě obnoví ověřovací token vybrané položky konfigurace Loxone a počká, až Miniserver nový token potvrdí.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Položka konfigurace Loxone",
+          "description": "Vyberte nastavený Miniserver, jehož token se má obnovit."
+        }
+      }
+    },
+    "event_websocket_command": {
+      "name": "Odeslat příkaz přes WebSocket",
+      "description": "Odešle Miniserveru příkaz přes WebSocket. Příkaz lze odeslat pomocí entity nebo UUID. Pokud zadáte obojí, odešle se entitě. Další informace a příkazy najdete na webu Loxone.",
+      "fields": {
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID prvku, kterému chcete odeslat příkaz."
+        },
+        "device": {
+          "name": "Entita",
+          "description": "Entita, které chcete odeslat příkaz."
+        },
+        "value": {
+          "name": "Příkaz",
+          "description": "Příkaz, který chcete odeslat."
+        }
+      }
+    },
+    "event_secured_websocket_command": {
+      "name": "Odeslat zabezpečený příkaz přes WebSocket",
+      "description": "Odešle Miniserveru zabezpečený příkaz přes WebSocket. Příkaz lze odeslat pomocí entity nebo UUID. Pokud zadáte obojí, odešle se entitě. Další informace a příkazy najdete na webu Loxone.",
+      "fields": {
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID prvku, kterému chcete odeslat příkaz."
+        },
+        "device": {
+          "name": "Entita",
+          "description": "Entita, které chcete odeslat příkaz."
+        },
+        "value": {
+          "name": "Příkaz",
+          "description": "Příkaz, který chcete odeslat."
+        },
+        "code": {
+          "name": "Heslo",
+          "description": "Vizualizační heslo této entity."
+        }
+      }
+    },
+    "sync_areas": {
+      "name": "Synchronizovat oblasti",
+      "description": "Přiřadí entitám Loxone oblasti podle jejich místnosti v Loxone. Pokud oblast neexistuje, entity se nezmění.",
+      "fields": {
+        "create_areas": {
+          "name": "Vytvořit oblasti",
+          "description": "Vytvoří oblasti, které v Home Assistantu ještě neexistují."
+        }
+      }
+    },
+    "enable_sun_automation": {
+      "name": "Zapnout sluneční automatiku",
+      "description": "Zapne sluneční automatiku žaluzie Loxone."
+    },
+    "disable_sun_automation": {
+      "name": "Vypnout sluneční automatiku",
+      "description": "Vypne sluneční automatiku žaluzie Loxone."
+    },
+    "quick_shade": {
+      "name": "Rychlé zastínění",
+      "description": "Přesune žaluzii Loxone do polohy stínění. Polohu určuje Loxone podle více hodnot."
+    },
+    "window_slightly_open": {
+      "name": "Pootevřít okno",
+      "description": "Přesune okno Loxone do částečně otevřené (větrací) polohy."
+    },
+    "gate_partially_open": {
+      "name": "Částečně otevřít bránu",
+      "description": "Přesune bránu Loxone do částečně otevřené polohy. Vyžaduje Miniserver 14.2.6.12 nebo novější."
+    },
+    "activate_presence": {
+      "name": "Aktivovat přítomnost",
+      "description": "Zapne na určitou dobu přítomnost detektoru přítomnosti Loxone.",
+      "fields": {
+        "duration": {
+          "name": "Doba trvání",
+          "description": "Jak dlouho zůstane přítomnost zapnutá."
+        }
+      }
+    },
+    "deactivate_presence": {
+      "name": "Deaktivovat přítomnost",
+      "description": "Vypne na určitou dobu přítomnost detektoru přítomnosti Loxone.",
+      "fields": {
+        "duration": {
+          "name": "Doba trvání",
+          "description": "Jak dlouho zůstane přítomnost vypnutá."
+        }
+      }
+    },
+    "set_presence_overrun_time": {
+      "name": "Nastavit dobu doběhu přítomnosti",
+      "description": "Nastaví, jak dlouho zůstane detektor přítomnosti Loxone zapnutý po poslední detekci. Odmítne se, pokud dobu určuje logika v Loxone Config.",
+      "fields": {
+        "duration": {
+          "name": "Doba doběhu",
+          "description": "Jak dlouho zůstane přítomnost zapnutá po poslední detekci."
+        }
+      }
+    },
+    "set_temporary_temperature": {
+      "name": "Nastavit dočasnou teplotu",
+      "description": "Udržuje inteligentní regulátor místnosti V2 po určitou dobu na pevné teplotě pomocí časovače manuálního ovládání Loxone. Po uplynutí doby vrátí Miniserver regulátor k jeho rozvrhu. Funguje pouze v automatickém provozním režimu.",
+      "fields": {
+        "temperature": {
+          "name": "Teplota",
+          "description": "Pevná cílová teplota po dobu přepsání."
+        },
+        "duration": {
+          "name": "Doba trvání",
+          "description": "Jak dlouho se teplota udržuje (nejméně jednu minutu, nejvýše 24 hodin). Výchozí hodnotou je volba integrace pro délku manuálního přepsání regulátoru místnosti v hodinách."
+        }
+      }
+    },
+    "set_temperature_mode": {
+      "name": "Nastavit teplotní režim",
+      "description": "Spustí komfort, eco nebo ochranu budovy inteligentního regulátoru místnosti V2 do zadaného času. Funguje pouze v automatickém provozním režimu.",
+      "fields": {
+        "mode": {
+          "name": "Režim",
+          "description": "Teplotní režim, který se má spustit."
+        },
+        "until": {
+          "name": "Do",
+          "description": "Kdy režim skončí. Miniserver se poté vrátí k rozvrhu."
+        }
+      }
+    },
+    "set_override_end": {
+      "name": "Změnit čas ukončení",
+      "description": "Nastaví běžícímu přepsání inteligentního regulátoru místnosti V2 nový čas ukončení.",
+      "fields": {
+        "until": {
+          "name": "Do",
+          "description": "Nový konec přepsání."
+        }
+      }
+    },
+    "set_fixed_setpoint": {
+      "name": "Nastavit pevnou žádanou hodnotu",
+      "description": "Udržuje inteligentní regulátor místnosti V2 na pevné teplotě do zadaného času, nebo bez času ukončení neomezeně (tím se přepne do manuálního provozního režimu).",
+      "fields": {
+        "temperature": {
+          "name": "Teplota",
+          "description": "Pevná cílová teplota."
+        },
+        "until": {
+          "name": "Do",
+          "description": "Kdy žádaná hodnota skončí. Pro neomezenou dobu ponechte prázdné."
+        }
+      }
+    },
+    "return_to_schedule": {
+      "name": "Vrátit se k rozvrhu",
+      "description": "Ukončí běžící přepsání inteligentního regulátoru místnosti V2 nebo opustí manuální provozní režim."
+    },
+    "set_schedule": {
+      "name": "Nastavit rozvrh",
+      "description": "Nahradí rozvrh vytápění a chlazení jednoho nebo více provozních režimů inteligentního regulátoru místnosti V2. Ostatní provozní režimy zůstanou beze změny.",
+      "fields": {
+        "days": {
+          "name": "Provozní režimy",
+          "description": "Seznam provozních režimů, každý se svým číslem (3 je pondělí, 9 je neděle) a všemi záznamy. Začátek a konec jsou minuty od půlnoci."
+        }
+      }
+    },
+    "set_schedule_modes": {
+      "name": "Nastavit provozní režimy rozvrhu",
+      "description": "Nastaví, pro které provozní režimy kromě dnů v týdnu má inteligentní regulátor místnosti V2 rozvrh a který má přednost. Vynechaný režim se odstraní i se záznamy.",
+      "fields": {
+        "modes": {
+          "name": "Provozní režimy",
+          "description": "Seznam čísel režimů, nejvyšší priorita první, bez dnů v týdnu."
+        }
+      }
+    },
+    "step_temperature": {
+      "name": "Změnit teplotu o krok",
+      "description": "Zvýší nebo sníží cílovou teplotu inteligentního regulátoru místnosti V2 o krok, jako tlačítka − a + v aplikaci Loxone.",
+      "fields": {
+        "step": {
+          "name": "Krok",
+          "description": "Kladná hodnota zvyšuje, záporná snižuje."
+        }
+      }
+    },
+    "set_temperature_setting": {
+      "name": "Nastavit uloženou teplotu",
+      "description": "Změní jednu z uložených teplot inteligentního regulátoru místnosti V2.",
+      "fields": {
+        "setting": {
+          "name": "Nastavení",
+          "description": "Která teplota se má změnit."
+        },
+        "value": {
+          "name": "Hodnota",
+          "description": "Nová hodnota. U nastavení eco jde o odchylku od komfortní teploty, nejméně 0,5."
+        }
+      }
+    },
+    "select_mood": {
+      "name": "Vybrat náladu",
+      "description": "Aktivuje jednu náladu ovladače osvětlení V2 a ostatní deaktivuje.",
+      "fields": {
+        "mood_id": {
+          "name": "Nálada",
+          "description": "ID nálady (viz atribut „moods“)."
+        }
+      }
+    },
+    "add_mood": {
+      "name": "Přidat náladu",
+      "description": "Přimíchá náladu k aktivním náladám ovladače osvětlení V2.",
+      "fields": {
+        "mood_id": {
+          "name": "Nálada",
+          "description": "ID nálady (viz atribut „moods“)."
+        }
+      }
+    },
+    "remove_mood": {
+      "name": "Odebrat náladu",
+      "description": "Odebere náladu z aktivních nálad; ostatní zůstanou.",
+      "fields": {
+        "mood_id": {
+          "name": "Nálada",
+          "description": "ID nálady (viz atribut „moods“)."
+        }
+      }
+    },
+    "create_mood": {
+      "name": "Vytvořit náladu",
+      "description": "Uloží aktuální výstupy okruhů jako novou náladu. Novou náladu poté najdete podle názvu.",
+      "fields": {
+        "name": {
+          "name": "Název",
+          "description": "Název nové nálady."
+        }
+      }
+    },
+    "save_mood": {
+      "name": "Uložit náladu",
+      "description": "Přepíše náladu aktuálními výstupy okruhů.",
+      "fields": {
+        "mood_id": {
+          "name": "Nálada",
+          "description": "ID nálady (viz atribut „moods“)."
+        }
+      }
+    },
+    "rename_mood": {
+      "name": "Přejmenovat náladu",
+      "description": "Přejmenuje náladu. Na Miniserveru zatím neověřeno.",
+      "fields": {
+        "mood_id": {
+          "name": "Nálada",
+          "description": "ID nálady (viz atribut „moods“)."
+        },
+        "name": {
+          "name": "Název",
+          "description": "Nový název."
+        }
+      }
+    },
+    "delete_mood": {
+      "name": "Smazat náladu",
+      "description": "Smaže náladu. Statické nálady smazat nelze.",
+      "fields": {
+        "mood_id": {
+          "name": "Nálada",
+          "description": "ID nálady (viz atribut „moods“)."
+        }
+      }
+    },
+    "move_mood": {
+      "name": "Přesunout náladu",
+      "description": "Přesune náladu na pozici v seznamu nálad.",
+      "fields": {
+        "mood_id": {
+          "name": "Nálada",
+          "description": "ID nálady (viz atribut „moods“)."
+        },
+        "position": {
+          "name": "Pozice",
+          "description": "Nová pozice, počítáno od 0."
+        }
+      }
+    },
+    "set_next_mood": {
+      "name": "Použít pro další náladu",
+      "description": "Nastaví, zda „další nálada“ prochází i touto náladou.",
+      "fields": {
+        "mood_id": {
+          "name": "Nálada",
+          "description": "ID nálady (viz atribut „moods“)."
+        },
+        "enabled": {
+          "name": "Povoleno",
+          "description": "Zda se nálada používá."
+        }
+      }
+    },
+    "set_presence_detection": {
+      "name": "Nastavit detekci přítomnosti",
+      "description": "Nastaví, zda ovladač osvětlení reaguje na své detektory přítomnosti a pohybu.",
+      "fields": {
+        "enabled": {
+          "name": "Povoleno",
+          "description": "Zda je detekce přítomnosti zapnutá."
+        }
+      }
+    },
+    "next_mood": {
+      "name": "Další nálada",
+      "description": "Přepne na další náladu. Na Miniserveru zatím neověřeno.",
+      "fields": {}
+    },
+    "previous_mood": {
+      "name": "Předchozí nálada",
+      "description": "Přepne na předchozí náladu. Na Miniserveru zatím neověřeno.",
+      "fields": {}
+    },
+    "rename_circuit": {
+      "name": "Přejmenovat světelný okruh",
+      "description": "Přejmenuje jeden světelný okruh ovladače osvětlení V2.",
+      "fields": {
+        "circuit": {
+          "name": "Okruh",
+          "description": "Klíč okruhu, například AI2 (viz atribut „circuits“)."
+        },
+        "name": {
+          "name": "Název",
+          "description": "Nový název."
+        }
+      }
+    },
+    "set_circuit": {
+      "name": "Nastavit světelný okruh",
+      "description": "Zapne nebo vypne okruh, nebo nastaví jas stmívače.",
+      "fields": {
+        "circuit": {
+          "name": "Okruh",
+          "description": "Klíč okruhu, například AI2."
+        },
+        "on": {
+          "name": "Zapnuto",
+          "description": "Zapnout nebo vypnout (stmívač lze takto pouze vypnout)."
+        },
+        "brightness": {
+          "name": "Jas",
+          "description": "Jas stmívače v procentech."
+        }
+      }
+    },
+    "set_master_brightness": {
+      "name": "Nastavit celkový jas",
+      "description": "Nastaví celkový jas ovladače osvětlení V2.",
+      "fields": {
+        "brightness": {
+          "name": "Jas",
+          "description": "Jas v procentech."
+        }
+      }
+    },
+    "set_color": {
+      "name": "Nastavit barvu",
+      "description": "Nastaví barvu (odstín a sytost) nebo odstín bílé (Kelvin) barevného okruhu nebo celkové barvy.",
+      "fields": {
+        "circuit": {
+          "name": "Okruh",
+          "description": "Klíč barevného okruhu, například AI14, nebo masterColor pro celkovou barvu."
+        },
+        "hue": {
+          "name": "Odstín",
+          "description": "Odstín ve stupních (0-360). Vyžaduje sytost."
+        },
+        "saturation": {
+          "name": "Sytost",
+          "description": "Sytost v procentech."
+        },
+        "color_temp_kelvin": {
+          "name": "Odstín bílé",
+          "description": "Odstín bílé v Kelvinech místo barvy."
+        },
+        "brightness": {
+          "name": "Jas",
+          "description": "Jas v procentech."
+        }
+      }
+    },
+    "start_daylight": {
+      "name": "Spustit řízení denního světla",
+      "description": "Odstín bílé bude sledovat denní světlo. Ukončíte ho nastavením barvy nebo odstínu bílé.",
+      "fields": {
+        "circuit": {
+          "name": "Okruh",
+          "description": "Klíč barevného okruhu, například AI14, nebo masterColor pro celkovou barvu."
+        },
+        "brightness": {
+          "name": "Jas",
+          "description": "Jas v procentech."
+        }
+      }
+    },
+    "set_daylight_config": {
+      "name": "Nastavit denní světlo",
+      "description": "Nastaví, kdy běží řízení denního světla, od východu do západu slunce nebo mezi dvěma časy, a jeho barevné teploty. Je nutný alespoň jeden údaj.",
+      "fields": {
+        "mode": {
+          "name": "Režim",
+          "description": "Od východu do západu slunce, nebo vlastní časy. Při vynechání zůstane hodnota zachována."
+        },
+        "from_minutes": {
+          "name": "Od",
+          "description": "Začátek v minutách od půlnoci. Při vynechání zůstane hodnota zachována."
+        },
+        "until_minutes": {
+          "name": "Do",
+          "description": "Konec v minutách od půlnoci. Při vynechání zůstane hodnota zachována."
+        },
+        "min_temp": {
+          "name": "Barevná teplota při východu a západu slunce",
+          "description": "1000 až 4000 K v krocích po 50. Při vynechání zůstane hodnota zachována. Pouze pokud atribut daylight_config obsahuje minTemp a maxTemp."
+        },
+        "max_temp": {
+          "name": "Barevná teplota v nejvyšším bodě",
+          "description": "4000 až 12000 K v krocích po 50, nejméně o 100 více než druhá hodnota. Při vynechání zůstane hodnota zachována."
+        }
+      }
+    },
+    "set_color_sequence": {
+      "name": "Nastavit střídání barev",
+      "description": "Barevný okruh nebo celková barva bude střídat barvy.",
+      "fields": {
+        "circuit": {
+          "name": "Okruh",
+          "description": "Klíč barevného okruhu, například AI14, nebo masterColor pro celkovou barvu."
+        },
+        "interval": {
+          "name": "Interval",
+          "description": "Počet sekund do další barvy (1-3600)."
+        },
+        "colors": {
+          "name": "Barvy",
+          "description": "Nejméně dvě barvy, například hsv(313,86,100) nebo temp(82,4586)."
+        }
+      }
+    },
+    "set_favorite_color": {
+      "name": "Uložit oblíbenou barvu",
+      "description": "Uloží barvu jako oblíbenou pro barevný okruh nebo celkovou barvu.",
+      "fields": {
+        "circuit": {
+          "name": "Okruh",
+          "description": "Klíč barevného okruhu, například AI14, nebo masterColor pro celkovou barvu."
+        },
+        "slot": {
+          "name": "Pozice",
+          "description": "Číslo pozice oblíbené barvy. Pozice nelze z Miniserveru načíst."
+        },
+        "color": {
+          "name": "Barva",
+          "description": "Barva, například hsv(313,86,100) nebo temp(82,4586)."
+        }
+      }
+    },
+    "remove_favorite_color": {
+      "name": "Odebrat oblíbenou barvu",
+      "description": "Odebere oblíbenou barvu barevného okruhu nebo celkové barvy.",
+      "fields": {
+        "circuit": {
+          "name": "Okruh",
+          "description": "Klíč barevného okruhu, například AI14, nebo masterColor pro celkovou barvu."
+        },
+        "slot": {
+          "name": "Pozice",
+          "description": "Číslo pozice oblíbené barvy. Pozice nelze z Miniserveru načíst."
+        }
+      }
+    },
+    "set_operating_mode": {
+      "name": "Nastavit provozní režim",
+      "description": "Nastaví provozní režim inteligentního regulátoru místnosti V2: automatické vytápění a chlazení, vytápění, chlazení nebo vypnuto.",
+      "fields": {
+        "mode": {
+          "name": "Režim",
+          "description": "Provozní režim."
+        }
+      }
+    },
+    "set_climate_controller_mode": {
+      "name": "Nastavit režim regulátoru vytápění a chlazení",
+      "description": "Nastaví provozní režim regulátoru vytápění a chlazení nebo regulátoru HVAC: automaticky, pouze vytápění, pouze chlazení nebo vypnuto.",
+      "fields": {
+        "mode": {
+          "name": "Režim",
+          "description": "Provozní režim."
+        }
+      }
+    },
+    "set_outdoor_temperature_limits": {
+      "name": "Nastavit limity venkovní teploty",
+      "description": "Nastaví venkovní teploty, při kterých regulátor vytápění a chlazení nebo regulátor HVAC přestane chladit nebo topit. Je nutná alespoň jedna z nich.",
+      "fields": {
+        "minimum_cooling": {
+          "name": "Minimum pro chlazení",
+          "description": "Pod touto venkovní teplotou se nechladí."
+        },
+        "maximum_heating": {
+          "name": "Maximum pro vytápění",
+          "description": "Nad touto venkovní teplotou se netopí."
+        }
+      }
+    },
+    "daytimer_start_override": {
+      "name": "Časovač: spustit dočasné nastavení",
+      "description": "Na určitou dobu přepíše výstup časovače Loxone.",
+      "fields": {
+        "value": {
+          "name": "Hodnota",
+          "description": "Výstupní hodnota během dočasného nastavení (0 nebo 1 u digitálního časovače)."
+        },
+        "duration": {
+          "name": "Doba trvání",
+          "description": "Jak dlouho dočasné nastavení trvá."
+        }
+      }
+    },
+    "daytimer_stop_override": {
+      "name": "Časovač: ukončit dočasné nastavení",
+      "description": "Ukončí běžící dočasné nastavení časovače Loxone."
+    },
+    "daytimer_activate": {
+      "name": "Časovač: aktivovat",
+      "description": "Potvrdí aktuální záznam časovače Loxone, který vyžaduje aktivaci. Jeho hodnota platí až poté."
+    },
+    "daytimer_set_schedule": {
+      "name": "Časovač: nastavit rozvrh",
+      "description": "Nahradí záznamy jednotlivých provozních režimů (dnů) časovače Loxone. Ostatní zůstanou beze změny.",
+      "fields": {
+        "days": {
+          "name": "Dny",
+          "description": "Seznam provozních režimů s jejich záznamy. Časy jsou minuty od půlnoci. Analogový časovač potřebuje hodnotu pro každý záznam, digitální žádnou nemá."
+        }
+      }
+    },
+    "alarm_clock_snooze": {
+      "name": "Budík: odložit",
+      "description": "Odloží zvonící budík Loxone."
+    },
+    "alarm_clock_dismiss": {
+      "name": "Budík: ukončit",
+      "description": "Ukončí aktuální buzení budíku Loxone."
+    },
+    "alarm_clock_set_entry": {
+      "name": "Budík: upravit čas buzení",
+      "description": "Změní existující čas buzení budíku Loxone. Co vynecháte, zůstane beze změny.",
+      "fields": {
+        "entry": {
+          "name": "Záznam",
+          "description": "ID času buzení, viz atribut entries."
+        },
+        "active": {
+          "name": "Aktivní",
+          "description": "Zda je čas buzení zapnutý."
+        },
+        "time": {
+          "name": "Čas",
+          "description": "Kdy zazvoní."
+        },
+        "name": {
+          "name": "Název",
+          "description": "Název času buzení."
+        },
+        "modes": {
+          "name": "Provozní režimy",
+          "description": "Seznam ID provozních režimů, při kterých zvoní, např. 3 pro pondělí. Ne pro časy buzení Touch Nightlight."
+        },
+        "daily": {
+          "name": "Denně",
+          "description": "Zvonit každý den místo jednou. Pouze pro časy buzení Touch Nightlight."
+        }
+      }
+    },
+    "alarm_clock_set_options": {
+      "name": "Budík: nastavit možnosti",
+      "description": "Změní doby trvání a zvuk buzení budíku Loxone.",
+      "fields": {
+        "ring_duration": {
+          "name": "Doba zvonění",
+          "description": "Jak dlouho zvoní, než se odloží."
+        },
+        "prepare_duration": {
+          "name": "Doba přípravy",
+          "description": "Jak dlouho před buzením začíná příprava."
+        },
+        "snooze_duration": {
+          "name": "Doba odložení",
+          "description": "Jak dlouho se odkládá, nejméně jednu minutu."
+        },
+        "wake_sound": {
+          "name": "Zvuk buzení",
+          "description": "Název zvuku, viz atribut wake_sounds."
+        },
+        "wake_volume": {
+          "name": "Hlasitost buzení",
+          "description": "Hlasitost zvuku buzení."
+        },
+        "wake_volume_rising": {
+          "name": "Stoupající hlasitost",
+          "description": "Začít potichu a postupně zesilovat."
         }
       }
     }
@@ -98,49 +3073,6 @@
             "description": "Při prvním připojení si integrace uložila veřejný klíč Miniserveru. Teď Miniserver ukazuje jiný klíč, a proto se integrace přestala připojovat:\n\n> {message}\n\nTo je v pořádku po výměně nebo resetu Miniserveru. Jinak se za Miniserver může vydávat jiné zařízení v síti.\n\nPotvrď jen tehdy, když víš, proč se klíč změnil: integrace pak starý klíč zapomene a uloží si ten, který Miniserver ukáže při příštím připojení."
           }
         }
-      }
-    }
-  },
-  "config": {
-    "step": {
-      "user": {
-        "data": {
-          "irc_setpoint_mode": "Regulátor místnosti: nastavit teplotu jako",
-          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách"
-        }
-      }
-    }
-  },
-  "options": {
-    "step": {
-      "init": {
-        "data": {
-          "irc_setpoint_mode": "Regulátor místnosti: nastavit teplotu jako",
-          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách"
-        },
-        "sections": {
-          "sensor_device_classes": {
-            "name": "Třídy zařízení pro senzory",
-            "description": "Pravidla pro senzory, které nejsou rozpoznány automaticky nebo podle vašich představ.",
-            "data": {
-              "sensor_device_class_keywords": "Vlastní klíčová slova"
-            },
-            "data_description": {
-              "sensor_device_class_keywords": "Jedno pravidlo na řádek nebo oddělené čárkou: klíčové_slovo=třída_zařízení, např. `vlhkost=humidity` nebo `tlak=pressure`. Senzor, jehož název nebo kategorie obsahuje klíčové slovo, dostane tuto třídu zařízení, pokud odpovídá jeho jednotka. Pouze pro jednu místnost: místnost/klíčové_slovo, např. `sklep/klima=humidity`. `*` zastupuje libovolný text."
-            }
-          }
-        }
-      }
-    },
-    "error": {
-      "invalid_sensor_keywords": "Neplatné pravidlo pro senzor. Použijte klíčové_slovo=třída_zařízení s třídou senzoru Home Assistant, např. vlhkost=humidity."
-    }
-  },
-  "selector": {
-    "irc_setpoint_mode": {
-      "options": {
-        "comfort_offset": "Úprava komfortní teploty (do konce komfortního období)",
-        "manual_override": "Ruční přepsání (pevná žádaná hodnota)"
       }
     }
   }

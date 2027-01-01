@@ -73,6 +73,8 @@ async def async_setup_entry(
 
 
 class LoxoneAlarm(LoxoneEntity, AlarmControlPanelEntity):
+    _attr_translation_key = "alarm"
+
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         # ``None`` until the Miniserver sends ``armed``: an armed alarm must not
