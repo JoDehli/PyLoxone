@@ -2368,6 +2368,16 @@
         }
       }
     },
+    "get_icon": {
+      "name": "Get icon",
+      "description": "Returns the picture of the icon that a control was given in Loxone Config. Only for entities with the attribute loxone_icon.",
+      "fields": {
+        "device": {
+          "name": "Entity",
+          "description": "Entity of the control."
+        }
+      }
+    },
     "get_control_history": {
       "name": "Get activity log",
       "description": "Returns the activity log the Miniserver keeps for a control: what happened, when and by whom. Entries can contain user names. Specify an entity or a UUID.",
