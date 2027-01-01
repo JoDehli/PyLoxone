@@ -50,7 +50,7 @@ from .coordinator import (LoxoneCoordinator, clear_stored_token,
 from .issues import (create_public_key_issue, create_remote_connect_issue,
                      delete_all_issues, delete_public_key_issue,
                      delete_remote_connect_issue, update_https_issues)
-from .helpers import is_placeholder_value_table
+from .helpers import history_max_entries, is_placeholder_value_table
 from .miniserver import get_miniserver_from_hass
 from .structure_cache import async_remove_structure_cache
 from pyloxone_api.exceptions import (LoxoneAuthEscalatedError,
@@ -1308,6 +1308,12 @@ class LoxoneEntity(Entity):
             self._attr_extra_state_attributes["room"] = kwargs["room"]
         if "cat" in kwargs and kwargs["cat"]:
             self._attr_extra_state_attributes["category"] = kwargs["cat"]
+        self._set_history_max_entries(kwargs.get("details"))
+
+    def _set_history_max_entries(self, details: dict | None) -> None:
+        """Say that the control has an activity log (``get_control_history``)."""
+        if maximum := history_max_entries(details):
+            self._attr_extra_state_attributes["history_max_entries"] = maximum
 
     async def async_added_to_hass(self):
         """Subscribe to device events."""

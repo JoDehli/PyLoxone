@@ -29,6 +29,8 @@ response_variable: log
 
 The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
 
+Not every control has a log. The entities of those that do have the attribute `history_max_entries`: the most entries the Miniserver keeps, not how many there are now.
+
 ## Values of an energy flow monitor
 
 The service `loxone.get_energy_flow` asks the Miniserver for values that the sensor of an energy flow monitor (`EFM`) does not have: totals per period, the storage level and the values of nodes inside groups. Specify the monitor with `device` or `uuid`.
