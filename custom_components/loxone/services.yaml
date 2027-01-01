@@ -119,6 +119,17 @@ get_control_notes:
         entity:
           integration: loxone
 
+get_icon:
+  fields:
+    device:
+      name: Entity
+      description: Entity whose icon you want
+      required: true
+      example: switch.living_room
+      selector:
+        entity:
+          integration: loxone
+
 sync_areas:
   description:
     Applies areas to the loxone entites based on the room from loxone. If area not exists entites will not be

@@ -2222,7 +2222,7 @@
   },
   "config": {
     "abort": {
-      "single_instance_allowed": "Already configured. Only a single configuration possible.",
+      "single_instance_allowed": "Already configured. Only one configuration is possible.",
       "already_configured": "This Miniserver is already configured.",
       "invalid_import": "The loxone: configuration in configuration.yaml could not be imported: username and password must be latin-1 compatible.",
       "reauth_successful": "The credentials were updated."
@@ -2234,12 +2234,12 @@
         "data": {
           "username": "User",
           "port": "Port",
-          "host": "Miniserver Ip",
+          "host": "Miniserver IP address",
           "password": "Password",
           "verify_ssl": "Verify the Miniserver TLS certificate",
-          "generate_scenes": "generate scenes",
+          "generate_scenes": "Generate scenes",
           "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
-          "generate_scenes_delay": "Delay for the scene generation if enabled",
+          "generate_scenes_delay": "Delay before the scenes are generated, if enabled",
           "irc_setpoint_mode": "Room controller: set temperature as",
           "irc_override_hours": "Room controller: manual override length in hours"
         },
@@ -2293,15 +2293,15 @@
         "data": {
           "username": "User",
           "port": "Port",
-          "host": "Miniserver Ip",
+          "host": "Miniserver IP address",
           "verify_ssl": "Verify the Miniserver TLS certificate",
           "generate_scenes": "Generate scenes",
           "generate_lightcontroller_subcontrols": "Enable LightControllerV2 subcontrols by default",
-          "generate_scenes_delay": "Delay for the scene generation if enabled",
+          "generate_scenes_delay": "Delay before the scenes are generated, if enabled",
           "irc_setpoint_mode": "Room controller: set temperature as",
           "irc_override_hours": "Room controller: manual override length in hours"
         },
-        "description": "PyLoxone edit settings:",
+        "description": "Edit the PyLoxone settings:",
         "title": "PyLoxone settings",
         "data_description": {
           "host": "Local IP address or host name of the Miniserver, `https://…` for TLS, or `connect.loxonecloud.com/` followed by the serial number for Loxone Remote Connect."
@@ -2388,11 +2388,21 @@
       "fields": {
         "uuid": {
           "name": "UUID",
-          "description": "Uuid of the control."
+          "description": "UUID of the control."
         },
         "device": {
           "name": "Entity",
           "description": "Entity of the control. Takes precedence over the UUID."
+        }
+      }
+    },
+    "get_icon": {
+      "name": "Get icon",
+      "description": "Returns the picture of the icon that a control was given in Loxone Config. Only for entities with the attribute loxone_icon.",
+      "fields": {
+        "device": {
+          "name": "Entity",
+          "description": "Entity of the control."
         }
       }
     },
@@ -2402,7 +2412,7 @@
       "fields": {
         "uuid": {
           "name": "UUID",
-          "description": "Uuid of the control."
+          "description": "UUID of the control."
         },
         "device": {
           "name": "Entity",
@@ -2433,8 +2443,8 @@
       }
     },
     "reload": {
-      "name": "Pyloxone Reload",
-      "description": "Reloads the Loxone integration by reconnecting to the Miniserver and refreshing all entities. This is useful after making configuration changes in Loxone Config or when connection issues occur. All current entity states will be re\\-synchronized from the Miniserver."
+      "name": "Reload PyLoxone",
+      "description": "Reloads the Loxone integration: it reconnects to the Miniserver and refreshes all entities. Useful after changes in Loxone Config or when there are connection problems. All entity states are read from the Miniserver again."
     },
     "refresh_token": {
       "name": "Refresh Miniserver token",
@@ -2447,74 +2457,74 @@
       }
     },
     "event_websocket_command": {
-      "name": "Send Websocket command",
-      "description": "Send websocket commands to the loxone server. You can send a command to the Miniserver using an entity or using a UUID. If you specify both, the command will be sent to the Entity. More info and commands can be found on the Loxone Website",
+      "name": "Send WebSocket command",
+      "description": "Sends a WebSocket command to the Miniserver, either to an entity or to a UUID. If you give both, the entity is used. The commands are described on the Loxone website.",
       "fields": {
         "uuid": {
           "name": "UUID",
-          "description": "Uuid for entity which you want to send a command."
+          "description": "UUID of the control you want to send a command to."
         },
         "device": {
           "name": "Entity",
-          "description": "Device which you want to send a command"
+          "description": "Entity you want to send a command to."
         },
         "value": {
           "name": "Command",
-          "description": "Command which you want to send"
+          "description": "Command you want to send."
         }
       }
     },
     "event_secured_websocket_command": {
-      "name": "Send secured websocket command",
-      "description": "Send websocket commands to the loxone server. You can send a command to the Miniserver using an entity or using a UUID. If you specify both, the command will be sent to the Entity. More info and commands can be found on the Loxone Website",
+      "name": "Send secured WebSocket command",
+      "description": "Sends a secured WebSocket command to the Miniserver, either to an entity or to a UUID. If you give both, the entity is used. The commands are described on the Loxone website.",
       "fields": {
         "uuid": {
           "name": "UUID",
-          "description": "Uuid for entity which you want to send a command."
+          "description": "UUID of the control you want to send a command to."
         },
         "device": {
           "name": "Entity",
-          "description": "Device which you want to send a command"
+          "description": "Entity you want to send a command to."
         },
         "value": {
           "name": "Command",
-          "description": "Command which you want to send"
+          "description": "Command you want to send."
         },
         "code": {
           "name": "Password",
-          "description": "Visual password for this entity."
+          "description": "Visualization password of this entity."
         }
       }
     },
     "sync_areas": {
       "name": "Sync areas",
-      "description": "Applies areas to the loxone entites based on the room from loxone. If area not exists entites will not be changed",
+      "description": "Assigns areas to the Loxone entities based on their room in Loxone. If an area does not exist, its entities are not changed.",
       "fields": {
         "create_areas": {
           "name": "Create areas",
-          "description": "Force to create areas when they not exist in HA"
+          "description": "Creates areas that do not exist in Home Assistant yet."
         }
       }
     },
     "enable_sun_automation": {
       "name": "Enable sun automation",
-      "description": "Enable Sun automation for Loxone Jalousie"
+      "description": "Turns on the sun automation of a Loxone blind."
     },
     "disable_sun_automation": {
       "name": "Disable sun automation",
-      "description": "Disable Sun automation for Loxone Jalousie"
+      "description": "Turns off the sun automation of a Loxone blind."
     },
     "quick_shade": {
       "name": "Quick shade",
-      "description": "Move Loxone Jalousie to shade position. Position is set by Loxone depends on multiple values."
+      "description": "Moves a Loxone blind to its shading position. Loxone chooses the position based on several values."
     },
     "window_slightly_open": {
-      "name": "Window slightly open",
-      "description": "Move a Loxone Window to its partially open (ventilation) position."
+      "name": "Open window slightly",
+      "description": "Moves a Loxone window to its partially open (ventilation) position."
     },
     "gate_partially_open": {
-      "name": "Gate partially open",
-      "description": "Move a Loxone Gate to its partially open position. Needs Miniserver 14.2.6.12 or newer."
+      "name": "Open gate partially",
+      "description": "Moves a Loxone gate to its partially open position. Needs Miniserver 14.2.6.12 or newer."
     },
     "activate_presence": {
       "name": "Activate presence",
@@ -2614,7 +2624,7 @@
     },
     "set_schedule_modes": {
       "name": "Set schedule operating modes",
-      "description": "Sets which operating modes beside the weekdays an Intelligent Room Controller V2 has a schedule for, and which goes first. A mode that is left out is removed with its entries.",
+      "description": "Sets which operating modes besides the weekdays an Intelligent Room Controller V2 has a schedule for, and which takes priority. A mode that is left out is removed with its entries.",
       "fields": {
         "modes": {
           "name": "Operating modes",
@@ -2652,7 +2662,7 @@
       "fields": {
         "mood_id": {
           "name": "Mood",
-          "description": "Id of the mood (see the attribute \"moods\")."
+          "description": "ID of the mood (see the attribute \"moods\")."
         }
       }
     },
@@ -2662,7 +2672,7 @@
       "fields": {
         "mood_id": {
           "name": "Mood",
-          "description": "Id of the mood (see the attribute \"moods\")."
+          "description": "ID of the mood (see the attribute \"moods\")."
         }
       }
     },
@@ -2672,7 +2682,7 @@
       "fields": {
         "mood_id": {
           "name": "Mood",
-          "description": "Id of the mood (see the attribute \"moods\")."
+          "description": "ID of the mood (see the attribute \"moods\")."
         }
       }
     },
@@ -2692,7 +2702,7 @@
       "fields": {
         "mood_id": {
           "name": "Mood",
-          "description": "Id of the mood (see the attribute \"moods\")."
+          "description": "ID of the mood (see the attribute \"moods\")."
         }
       }
     },
@@ -2702,7 +2712,7 @@
       "fields": {
         "mood_id": {
           "name": "Mood",
-          "description": "Id of the mood (see the attribute \"moods\")."
+          "description": "ID of the mood (see the attribute \"moods\")."
         },
         "name": {
           "name": "Name",
@@ -2716,7 +2726,7 @@
       "fields": {
         "mood_id": {
           "name": "Mood",
-          "description": "Id of the mood (see the attribute \"moods\")."
+          "description": "ID of the mood (see the attribute \"moods\")."
         }
       }
     },
@@ -2726,7 +2736,7 @@
       "fields": {
         "mood_id": {
           "name": "Mood",
-          "description": "Id of the mood (see the attribute \"moods\")."
+          "description": "ID of the mood (see the attribute \"moods\")."
         },
         "position": {
           "name": "Position",
@@ -2740,7 +2750,7 @@
       "fields": {
         "mood_id": {
           "name": "Mood",
-          "description": "Id of the mood (see the attribute \"moods\")."
+          "description": "ID of the mood (see the attribute \"moods\")."
         },
         "enabled": {
           "name": "Enabled",
@@ -2961,8 +2971,8 @@
       }
     },
     "daytimer_start_override": {
-      "name": "Daytimer start override",
-      "description": "Override the output of a Loxone Daytimer for a while.",
+      "name": "Daytimer: start override",
+      "description": "Overrides the output of a Loxone Daytimer for a while.",
       "fields": {
         "value": {
           "name": "Value",
@@ -2975,16 +2985,16 @@
       }
     },
     "daytimer_stop_override": {
-      "name": "Daytimer stop override",
-      "description": "Stop a running override of a Loxone Daytimer."
+      "name": "Daytimer: stop override",
+      "description": "Stops a running override of a Loxone Daytimer."
     },
     "daytimer_activate": {
-      "name": "Daytimer activate",
-      "description": "Confirm the current entry of a Loxone Daytimer that needs activation. Its value only applies after that."
+      "name": "Daytimer: activate",
+      "description": "Confirms the current entry of a Loxone Daytimer that needs activation. Its value only applies after that."
     },
     "daytimer_set_schedule": {
-      "name": "Daytimer set schedule",
-      "description": "Replace the entries of single operating modes (days) of a Loxone Daytimer. The others stay as they are.",
+      "name": "Daytimer: set schedule",
+      "description": "Replaces the entries of individual operating modes (days) of a Loxone Daytimer. The others stay as they are.",
       "fields": {
         "days": {
           "name": "Days",
@@ -2993,16 +3003,16 @@
       }
     },
     "alarm_clock_snooze": {
-      "name": "Alarm clock snooze",
-      "description": "Snooze the ringing alarm of a Loxone alarm clock."
+      "name": "Alarm clock: snooze",
+      "description": "Snoozes the ringing alarm of a Loxone alarm clock."
     },
     "alarm_clock_dismiss": {
-      "name": "Alarm clock dismiss",
-      "description": "Dismiss the current alarm of a Loxone alarm clock."
+      "name": "Alarm clock: dismiss",
+      "description": "Dismisses the current alarm of a Loxone alarm clock."
     },
     "alarm_clock_set_entry": {
-      "name": "Alarm clock set entry",
-      "description": "Change an existing alarm of a Loxone alarm clock. What you leave out stays as it is.",
+      "name": "Alarm clock: change alarm",
+      "description": "Changes an existing alarm of a Loxone alarm clock. What you leave out stays as it is.",
       "fields": {
         "entry": {
           "name": "Entry",
@@ -3031,15 +3041,15 @@
       }
     },
     "alarm_clock_set_options": {
-      "name": "Alarm clock set options",
-      "description": "Change the durations and the wake sound of a Loxone alarm clock.",
+      "name": "Alarm clock: set options",
+      "description": "Changes the durations and the wake sound of a Loxone alarm clock.",
       "fields": {
         "ring_duration": {
           "name": "Ring duration",
           "description": "How long it rings before it snoozes."
         },
         "prepare_duration": {
-          "name": "Prepare duration",
+          "name": "Preparation duration",
           "description": "How long before the alarm the preparation starts."
         },
         "snooze_duration": {
@@ -3056,7 +3066,7 @@
         },
         "wake_volume_rising": {
           "name": "Rising volume",
-          "description": "Start quietly and get louder."
+          "description": "Starts quietly and gets louder."
         }
       }
     }

@@ -131,8 +131,9 @@ outside the entries can't be changed.
 ## Alarm clock
 
 A Loxone alarm clock (`AlarmClock`) is one sensor with the time of the next
-alarm, or `unknown` if there is none. It follows Loxone's documentation and is
-not tested on a Miniserver yet. The attributes show:
+alarm, or `unknown` if there is none. It was tested on a Miniserver with firmware
+17.3.12.11, except for the wake sound and volume, `confirmation_needed` and a
+Touch Nightlight. The attributes show:
 
 - `enabled`, `ringing` and `confirmation_needed`
 - `next_entry` and `current_entry`: name of the next and the current alarm
