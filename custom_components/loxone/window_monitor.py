@@ -96,16 +96,16 @@ DOOR_ICONS: dict[str, str] = {
 # Control types that already become a cover with their own position state.
 COVER_CONTROL_TYPES = frozenset({"Jalousie", "Gate", "Window"})
 
-# Per-monitor counters: state key -> (entity name, enabled by default,
+# Per-monitor counters: state key -> (translation key, enabled by default,
 # diagnostic).  Open and tilted answer "what is open right now"; the rest
 # would add six entities per monitor, so they start disabled.
 COUNT_SENSOR_SPECS: dict[str, tuple[str, bool, bool]] = {
-    "numOpen": ("Open", True, False),
-    "numTilted": ("Tilted", True, False),
-    "numClosed": ("Closed", False, False),
-    "numLocked": ("Locked", False, False),
-    "numUnlocked": ("Unlocked", False, False),
-    "numOffline": ("Offline", False, True),
+    "numOpen": ("window_monitor_open", True, False),
+    "numTilted": ("window_monitor_tilted", True, False),
+    "numClosed": ("window_monitor_closed", False, False),
+    "numLocked": ("window_monitor_locked", False, False),
+    "numUnlocked": ("window_monitor_unlocked", False, False),
+    "numOffline": ("window_monitor_offline", False, True),
 }
 
 
@@ -353,10 +353,21 @@ def window_contacts(loxconfig: Any) -> list[WindowContact]:
 # --------------------------------------------------------------------------- #
 # Entities
 # --------------------------------------------------------------------------- #
-class _WindowContactEntity(LoxoneEntity):
-    """Reads one contact's value out of its monitor's ``windowStates``."""
+class _TranslatedNameEntity(LoxoneEntity):
+    """Named by Home Assistant: the translation of its key, below the device name."""
 
     _attr_has_entity_name = True
+
+    @property
+    def name(self) -> str | None:
+        # ``LoxoneEntity.name`` only knows a name from the structure file and
+        # raises without one, which its ``__init__`` relies on.
+        return super(LoxoneEntity, self).name
+
+
+class _WindowContactEntity(_TranslatedNameEntity):
+    """Reads one contact's value out of its monitor's ``windowStates``."""
+
     _unique_id_suffix = ""
 
     def __init__(self, contact: WindowContact, initial: list[int | None] | None = None) -> None:
@@ -425,18 +436,15 @@ class _WindowContactEntity(LoxoneEntity):
 class LoxoneWindowContactSensor(_WindowContactEntity, BinarySensorEntity):
     """The contact as an open/closed window (tilted counts as open)."""
 
+    _attr_translation_key = "window_contact"
     _unique_id_suffix = "window"
     _attr_device_class = BinarySensorDeviceClass.WINDOW
 
     def __init__(self, contact: WindowContact, initial: list[int | None] | None = None) -> None:
-        if contact.shared_device:
-            # The device already has a primary entity (the contact's own
-            # control); a second nameless one would collide with it.
-            self._attr_name = "Contact"
-        else:
-            # The device's main entity: it takes the device (contact) name.
-            # Must be set explicitly: ``LoxoneEntity.name`` reads
-            # ``_attr_name`` and raises when it was never assigned.
+        # The device's main entity takes the device (contact) name. A shared
+        # device already has one (the contact's own control), a second nameless
+        # one would collide with it: that one gets the translated name.
+        if not contact.shared_device:
             self._attr_name = None
         super().__init__(contact, initial)
 
@@ -482,26 +490,21 @@ class LoxoneWindowPositionSensor(_WindowContactEntity, SensorEntity):
     _attr_translation_key = "window_state"
     _attr_options = STATE_OPTIONS
 
-    def __init__(self, contact: WindowContact, initial: list[int | None] | None = None) -> None:
-        super().__init__(contact, initial)
-        self._attr_name = "State"
-
     @property
     def native_value(self) -> str | None:
         return window_state(self._value)
 
 
-class LoxoneWindowMonitorCountSensor(LoxoneEntity, SensorEntity):
+class LoxoneWindowMonitorCountSensor(_TranslatedNameEntity, SensorEntity):
     """One of a monitor's ``num*`` counters."""
 
-    _attr_has_entity_name = True
     _attr_state_class = SensorStateClass.MEASUREMENT
 
     def __init__(self, monitor: WindowMonitorControl, state_key: str) -> None:
-        name, enabled, diagnostic = COUNT_SENSOR_SPECS[state_key]
+        translation_key, enabled, diagnostic = COUNT_SENSOR_SPECS[state_key]
         super().__init__(uuidAction=monitor.states[state_key], room=monitor.room)
         self._state_uuid = monitor.states[state_key]
-        self._attr_name = name
+        self._attr_translation_key = translation_key
         self._attr_entity_registry_enabled_default = enabled
         if diagnostic:
             self._attr_entity_category = EntityCategory.DIAGNOSTIC

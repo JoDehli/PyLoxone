@@ -62,7 +62,9 @@ The overlap guard (`tests/test_controls_overlap.py`) and the package scan only s
 
 7. **Check the fixture and the baseline.** `tests/test_controls_baseline.py` records every entity the test structure creates. If the structure has no example of your type, add a minimal control to `tests/fixtures/LoxAPP3_harness.json`. Regenerate the baseline with `LOXONE_UPDATE_BASELINE=1` and check that the diff only adds lines. A migration of an existing type must leave the baseline unchanged.
 
-8. **Run the tests.** Use the project venv (`.venv-test`):
+8. **Translate the attributes.** Home Assistant looks up attribute names per platform and translation key. An entity with attributes of its own sets `_attr_translation_key`; without one it uses the key `control`, which only covers the common attributes. Add the key under `entity.<platform>.<key>.state_attributes` to `en.json`, `de.json` and `cs.json` in `custom_components/loxone/translations/`, with the common attributes (`uuid`, `platform`, `room`, …) repeated: there is no fallback between keys. Fixed values such as `pre_alarm` get a `state` section. `tests/test_entity_translations.py` checks the entities of the test structure, `tests/test_contracts.py` that all three languages have the same keys.
+
+9. **Run the tests.** Use the project venv (`.venv-test`):
 
     ```bash
     .venv-test/bin/python -m pytest tests -q

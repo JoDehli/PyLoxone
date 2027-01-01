@@ -1292,6 +1292,11 @@ class LoxoneEntity(Entity):
     @DynamicAttrs
     """
 
+    # Home Assistant translates attribute names per domain and translation key.
+    # This one covers the common attributes; an entity with attributes of its
+    # own sets its own key (see ``entity`` in translations/*.json).
+    _attr_translation_key = "control"
+
     # The ``jLocked`` state of the control ("Locking controls" in the
     # structure file). The Miniserver itself ignores commands to a locked
     # control, but answers them like any other.

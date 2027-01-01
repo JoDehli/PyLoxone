@@ -116,6 +116,7 @@ def manual_mode_is_on(states: dict, kinds: dict, master_uuid, master_position) -
 class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEntity):
     """Representation of a Light Controller V2."""
 
+    _attr_translation_key = "light_controller_v2"
     # Large and fast changing: no use for the recorder.
     _unrecorded_attributes = frozenset(
         {"moods", "active_moods", "favorite_moods", "additional_moods", "circuits",

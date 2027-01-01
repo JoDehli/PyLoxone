@@ -148,6 +148,8 @@ def _safety_reason(safety: int | None) -> str | None:
 class LoxoneGate(ControlEntity, CoverEntity):
     """Loxone Gate"""
 
+    _attr_translation_key = "gate"
+
     def __init__(self, control: dict, hass: HomeAssistant, partially_open: bool = False):
         super().__init__(control)
         self._can_open_partially = partially_open
@@ -315,6 +317,7 @@ def _window_type(raw: object) -> str | None:
 
 
 class LoxoneWindow(ControlEntity, CoverEntity):
+    _attr_translation_key = "window"
     # pylint: disable=no-self-use
     def __init__(self, control: dict, hass: HomeAssistant):
         super().__init__(control)
@@ -501,6 +504,7 @@ class LoxoneWindow(ControlEntity, CoverEntity):
 class LoxoneJalousie(ControlEntity, CoverEntity):
     """Loxone Jalousie"""
 
+    _attr_translation_key = "jalousie"
     # pylint: disable=no-self-use
     def __init__(self, control: dict, hass: HomeAssistant):
         super().__init__(control)

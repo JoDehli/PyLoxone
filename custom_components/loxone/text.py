@@ -60,6 +60,8 @@ async def async_setup_entry(
 class LoxoneText(ControlEntity, TextEntity):
     """Representation of a loxone text"""
 
+    _attr_translation_key = "text"
+
     def __init__(self, control: dict):
         super().__init__(control)
         self.states = control.get("states") or {}
