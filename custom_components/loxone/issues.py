@@ -14,6 +14,8 @@
 * ``remote_connect_denied``: Loxone Remote Connect refused to give out the
   Miniserver's address (``LoxoneRemoteConnectDeniedError``, e.g. remote
   access only permitted for the Loxone App and Loxone Config).
+* ``audio_provider_missing``: the option ``audio_provider`` is ``external``,
+  but no ``loxone_audio`` entry works (see ``audio_provider.py``).
 * ``loxone_device_status``: an active entry of the Miniserver's message
   center, created in ``sensor.py``. ``config_entry_id`` in its data names the
   Miniserver it belongs to.
@@ -33,6 +35,7 @@ ISSUE_PUBLIC_KEY_CHANGED = "public_key_changed"
 ISSUE_HTTPS_AVAILABLE = "https_available"
 ISSUE_CERTIFICATE_EXPIRED = "certificate_expired"
 ISSUE_REMOTE_CONNECT_DENIED = "remote_connect_denied"
+ISSUE_AUDIO_PROVIDER_MISSING = "audio_provider_missing"
 # Translation key of the repair issues created from message center entries.
 MESSAGE_CENTER_ISSUE_KEY = "loxone_device_status"
 
@@ -119,6 +122,22 @@ def delete_remote_connect_issue(hass: HomeAssistant, entry: ConfigEntry) -> None
     ir.async_delete_issue(hass, DOMAIN, issue_id(ISSUE_REMOTE_CONNECT_DENIED, entry))
 
 
+def create_audio_provider_issue(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    ir.async_create_issue(
+        hass,
+        DOMAIN,
+        issue_id(ISSUE_AUDIO_PROVIDER_MISSING, entry),
+        is_fixable=False,
+        severity=ir.IssueSeverity.WARNING,
+        translation_key=ISSUE_AUDIO_PROVIDER_MISSING,
+        translation_placeholders=_placeholders(entry),
+    )
+
+
+def delete_audio_provider_issue(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    ir.async_delete_issue(hass, DOMAIN, issue_id(ISSUE_AUDIO_PROVIDER_MISSING, entry))
+
+
 def message_center_issue_ids(
     hass: HomeAssistant, entry_id: str, *, include_unowned: bool = False
 ) -> set[str]:
@@ -143,6 +162,7 @@ def delete_all_issues(hass: HomeAssistant, entry: ConfigEntry) -> None:
         ISSUE_HTTPS_AVAILABLE,
         ISSUE_CERTIFICATE_EXPIRED,
         ISSUE_REMOTE_CONNECT_DENIED,
+        ISSUE_AUDIO_PROVIDER_MISSING,
     ):
         ir.async_delete_issue(hass, DOMAIN, issue_id(kind, entry))
     for id_ in message_center_issue_ids(hass, entry.entry_id):

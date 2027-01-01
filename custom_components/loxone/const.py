@@ -121,6 +121,15 @@ CONF_SENSOR_KEYWORDS = "sensor_device_class_keywords"
 SECTION_SENSOR_KEYWORDS = "sensor_device_classes"
 DEFAULT_SENSOR_KEYWORDS = ""
 
+# Who creates the AudioZoneV2 media players (see ``audio_provider.py``):
+# - builtin: PyLoxone (default).
+# - external: the separate ``loxone_audio`` integration.
+CONF_AUDIO_PROVIDER = "audio_provider"
+AUDIO_PROVIDER_BUILTIN = "builtin"
+AUDIO_PROVIDER_EXTERNAL = "external"
+DEFAULT_AUDIO_PROVIDER = AUDIO_PROVIDER_BUILTIN
+EXTERNAL_AUDIO_DOMAIN = "loxone_audio"
+
 STATE_ON = "on"
 STATE_OFF = "off"
 

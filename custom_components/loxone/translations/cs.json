@@ -2290,23 +2290,42 @@
   "options": {
     "step": {
       "init": {
-        "data": {
-          "username": "Uživatel",
-          "port": "Port",
-          "host": "IP adresa Miniserveru",
-          "verify_ssl": "Ověřit TLS certifikát Miniserveru",
-          "generate_scenes": "Vytvářet scény",
-          "generate_lightcontroller_subcontrols": "Ve výchozím stavu povolit podřízené prvky LightControllerV2",
-          "generate_scenes_delay": "Prodleva vytváření scén, je-li povoleno",
-          "irc_setpoint_mode": "Regulátor místnosti: nastavit teplotu jako",
-          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách"
-        },
         "description": "Úprava nastavení PyLoxone:",
         "title": "Nastavení PyLoxone",
-        "data_description": {
-          "host": "Místní IP adresa nebo název hostitele Miniserveru, `https://…` pro TLS, nebo `connect.loxonecloud.com/` následované sériovým číslem pro Loxone Remote Connect."
-        },
         "sections": {
+          "connection": {
+            "name": "Připojení",
+            "data": {
+              "username": "Uživatel",
+              "host": "IP adresa Miniserveru",
+              "port": "Port",
+              "verify_ssl": "Ověřit TLS certifikát Miniserveru"
+            },
+            "data_description": {
+              "host": "Místní IP adresa nebo název hostitele Miniserveru, `https://…` pro TLS, nebo `connect.loxonecloud.com/` následované sériovým číslem pro Loxone Remote Connect."
+            }
+          },
+          "lights": {
+            "name": "Světla a scény",
+            "data": {
+              "generate_scenes": "Vytvářet scény",
+              "generate_scenes_delay": "Prodleva vytváření scén, je-li povoleno",
+              "generate_lightcontroller_subcontrols": "Ve výchozím stavu povolit podřízené prvky LightControllerV2"
+            }
+          },
+          "room_controller": {
+            "name": "Regulátor místnosti",
+            "data": {
+              "irc_setpoint_mode": "Nastavit teplotu jako",
+              "irc_override_hours": "Délka ruční změny v hodinách"
+            }
+          },
+          "audio": {
+            "name": "Audio",
+            "data": {
+              "audio_provider": "Audio přehrávače (AudioZoneV2)"
+            }
+          },
           "sensor_device_classes": {
             "name": "Třídy zařízení pro senzory",
             "description": "Pravidla pro senzory, které nejsou rozpoznány automaticky nebo podle vašich představ.",
@@ -2364,6 +2383,12 @@
         "month": "Měsíc",
         "year": "Rok",
         "lifetime": "Celkem"
+      }
+    },
+    "audio_provider": {
+      "options": {
+        "builtin": "Vestavěné (PyLoxone)",
+        "external": "PyLoxone Audio (loxone_audio, samostatná integrace)"
       }
     }
   },
@@ -3102,6 +3127,10 @@
           }
         }
       }
+    },
+    "audio_provider_missing": {
+      "title": "PyLoxone Audio neběží ({title})",
+      "description": "Volba „Audio přehrávače (AudioZoneV2)“ předává audio přehrávače samostatné integraci PyLoxone Audio (`loxone_audio`), ta ale není nastavená nebo se ji nepodařilo načíst. Do té doby nejsou k dispozici žádné funkční audio přehrávače.\n\nNastavte nebo opravte PyLoxone Audio, nebo vraťte volbu na „Vestavěné (PyLoxone)“."
     }
   }
 }

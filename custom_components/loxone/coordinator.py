@@ -211,6 +211,9 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         # Last daytimer table (schedule) per state uuid. Entities added
         # after it arrived read it from here.
         self.daytimers: dict[str, dict] = {}
+        # The option ``audio_provider`` this setup uses, set by ``media_player.py``
+        # when its setup is done. See ``audio_provider.py``.
+        self.audio_provider: str | None = None
         # Files of the controls' icons, see ``loxone.get_icon``.
         self.icons = IconStore()
         # Last log of each presence detector and the Miniserver's time per state
