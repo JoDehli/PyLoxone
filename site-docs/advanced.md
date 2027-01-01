@@ -27,7 +27,35 @@ data:
 response_variable: log
 ```
 
-The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
+The log of a presence detector has only `ts` and `what`. The Miniserver sends its times as local time, without a time zone. If Home Assistant and the Miniserver are in different time zones, entries from before the last change to or from daylight saving time can be an hour off.
+
+If the control has no log, `entries` is empty. The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
+
+Not every control has a log. The entities of those that do have the attribute `history_max_entries`: the most entries the Miniserver keeps, not how many there are now.
+
+## Values of an energy flow monitor
+
+The service `loxone.get_energy_flow` asks the Miniserver for values that the sensor of an energy flow monitor (`EFM`) does not have: totals per period, the storage level and the values of nodes inside groups. Specify the monitor with `device` or `uuid`.
+
+- `period`: `actual` (default, the power now), `day`, `week`, `month`, `year` or `lifetime`.
+- `nodes`: the UUIDs of the nodes you want, from the `nodes` attribute of the sensor. By default the top-level nodes.
+
+```yaml
+action: loxone.get_energy_flow
+data:
+  device: sensor.energy_flow
+  period: day
+response_variable: flow
+```
+
+The answer has the `period`, the `unit`, the `values` of the whole monitor and the values per node UUID in `nodes`. Names and signs are those of the Miniserver, for example `Import` and `Export` in `values`, and `total`, `totalNeg` and `storage` (the storage level, not in `unit`) for a node.
+
+Two things seen on a real Miniserver (firmware 17.3.12.11):
+
+- The rest node has a live value in the sensor, but the Miniserver leaves it out of the answer, even if you ask only for that node.
+- Without a storage, `Discharge` is not 0 but the same as `Import`. Use `Charge` and `Discharge` only if the monitor has a storage.
+
+The request goes to the Miniserver over HTTP, separate from the normal connection. Ask only when you need the values. The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
 
 ## Note of a control
 
@@ -39,6 +67,23 @@ data:
   device: light.living_room
 response_variable: note
 ```
+
+## Icon of a control
+
+If a control has been given an icon of its own in Loxone Config, its entities have the attribute `loxone_icon` with the name of the file on the Miniserver, for example `IconsFilled/house.svg`. A "Status" block has the icon of its current state. Home Assistant itself does not show the icon; a dashboard card can use the attribute.
+
+The action `loxone.get_icon` returns the picture for such an entity:
+
+```yaml
+action: loxone.get_icon
+data:
+  device: switch.living_room
+response_variable: icon
+```
+
+The answer has the `content_type` (`image/svg+xml`, `image/png` or `image/jpeg`) and the file as `content`, in base64. PyLoxone loads each icon once and keeps it until the integration is reloaded. An uploaded SVG is passed on unchanged and could contain a script. A card can safely show it as an image or a CSS mask. A card that inserts the SVG into the page must clean it first, for example with [DOMPurify](https://github.com/cure53/DOMPurify), as the Loxone app does.
+
+The action fails with an error if the entity has no `loxone_icon`, or if the Miniserver is not connected or does not have the file.
 
 ## Moving a blind or window step by step
 
@@ -56,6 +101,18 @@ data:
 ```
 
 Use `start` and `stop` for a button that moves the cover only while it is held down. If `stop` is never sent, the cover keeps moving.
+
+## Presence on or off for a time
+
+`loxone.activate_presence` turns the presence of a `PresenceDetector` on for a `duration`, also while it is deactivated, and `loxone.deactivate_presence` turns it off, whatever the sensors detect. `loxone.set_presence_overrun_time` sets how long presence stays on after the last detection. It fails when that time is set by the logic in Loxone Config.
+
+```yaml
+action: loxone.deactivate_presence
+target:
+  entity_id: binary_sensor.living_room
+data:
+  duration: "01:30:00"
+```
 
 ## Automations for closed covers after a restart
 

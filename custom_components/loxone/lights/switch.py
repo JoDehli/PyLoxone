@@ -15,6 +15,7 @@ from ..helpers import get_or_create_device
 class LoxoneLightSwitch(ControlEntity, LightEntity):
     """Representation of a light switch."""
 
+    _attr_translation_key = "light_circuit"
     _attr_color_mode = ColorMode.ONOFF
     _attr_supported_color_modes = {ColorMode.ONOFF}
     _attr_is_on: bool | None = None

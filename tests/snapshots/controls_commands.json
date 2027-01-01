@@ -121,6 +121,11 @@
   },
   {
     "attributes": {
+      "alarm_causes": [
+        "smoke",
+        "water"
+      ],
+      "alarm_level": null,
       "category": "Security",
       "device_class": "smoke",
       "device_type": "smoke",
@@ -152,6 +157,7 @@
       "device_class": "presence",
       "device_type": "presence",
       "friendly_name": "Hallway Presence",
+      "overrun_time": null,
       "platform": "loxone",
       "room": "Hall",
       "state_uuid": "36333734-014d-9336-ffff-d303134632d3000077",
@@ -709,7 +715,7 @@
       "category": "Doors",
       "current_position": -4900.0,
       "current_position_loxone_style": 5000.0,
-      "current_shade_mode": " ",
+      "current_shade_mode": "shading_off",
       "device_class": "shutter",
       "device_type": "Jalousie",
       "friendly_name": "Living Jalousie",
@@ -786,7 +792,7 @@
       ],
       "current_position": -4900.0,
       "current_position_loxone_style": 5000.0,
-      "current_shade_mode": " ",
+      "current_shade_mode": "shading_off",
       "current_tilt_position": -4900.0,
       "device_class": "blind",
       "device_type": "Jalousie",
@@ -1042,7 +1048,7 @@
   },
   {
     "attributes": {
-      "brightness": 127.5,
+      "brightness": 126.21212121212122,
       "category": "Comfort",
       "color_mode": "brightness",
       "device_type": "Dimmer",
@@ -1094,7 +1100,7 @@
     "sent": [
       [
         "63746c3a-019f-9616-ffff-4616c6f6e652000159",
-        50,
+        50.5,
         null
       ]
     ],
@@ -1534,7 +1540,7 @@
   },
   {
     "attributes": {
-      "brightness": 127.5,
+      "brightness": 126.21212121212122,
       "color_mode": "brightness",
       "device_type": "LightControllerV2",
       "friendly_name": "Living Light Controller LCV2 Dimmer",
@@ -1585,7 +1591,7 @@
     "sent": [
       [
         "7375623a-018c-9766-ffff-e67204c69676000140",
-        50,
+        50.5,
         null
       ]
     ],
@@ -2011,39 +2017,39 @@
       "device_class": "enum",
       "friendly_name": "Bedroom Controller Override Reason",
       "options": [
-        "None",
-        "Presence",
-        "Window Open",
-        "Comfort Override",
-        "Eco Override",
-        "Eco+ Override",
-        "Prepare State Heat Up",
-        "Prepare State Cool Down",
-        "Overridden by source",
-        "Cooling Forbidden",
-        "Heating Forbidden",
-        "Manual",
-        "No Cooling Available",
-        "No Heating Available",
-        "Low request",
-        "Pause timer",
-        "Different mode",
-        "Load shedding",
-        "Locked",
-        "Device offline",
-        "Different mode than central",
-        "Air device inactive",
-        "Mode differs from AC central",
-        "Mode differs from AC unit",
-        "Heating blocked by outdoor temperature limit",
-        "Cooling blocked by outdoor temperature limit",
-        "Heating mode disabled",
-        "Cooling mode disabled",
-        "AC silent mode"
+        "none",
+        "presence",
+        "window_open",
+        "comfort_override",
+        "eco_override",
+        "eco_plus_override",
+        "prepare_heat_up",
+        "prepare_cool_down",
+        "overridden_by_source",
+        "cooling_forbidden",
+        "heating_forbidden",
+        "manual",
+        "no_cooling_available",
+        "no_heating_available",
+        "low_request",
+        "pause_timer",
+        "different_mode",
+        "load_shedding",
+        "locked",
+        "device_offline",
+        "different_mode_than_central",
+        "air_device_inactive",
+        "mode_differs_from_ac_central",
+        "mode_differs_from_ac_unit",
+        "heating_outdoor_temperature_limit",
+        "cooling_outdoor_temperature_limit",
+        "heating_mode_disabled",
+        "cooling_mode_disabled",
+        "ac_silent_mode"
       ]
     },
     "entity_id": "sensor.bedroom_bedroom_controller_override_reason",
-    "state": "None"
+    "state": "none"
   },
   {
     "attributes": {
@@ -2092,33 +2098,57 @@
   },
   {
     "attributes": {
-      "category": "Energy",
-      "connected_inputs": 1,
-      "cool_demand": 0,
-      "device_type": "ClimateController",
-      "friendly_name": "Climate Controller",
-      "heat_demand": 0,
+      "category": "Comfort",
+      "device_type": "InfoOnlyText",
+      "friendly_name": "Free Places",
       "platform": "loxone",
-      "room": "Garden",
-      "uuid": "63746c3a-0121-9696-ffff-1746520436f6000033"
+      "room": "Parlour",
+      "uuid": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6005"
     },
-    "entity_id": "sensor.garden_climate_controller",
-    "state": "Idle"
+    "entity_id": "sensor.free_places",
+    "state": "unknown"
   },
   {
     "attributes": {
       "category": "Energy",
       "connected_inputs": 1,
       "cool_demand": 0,
+      "device_class": "enum",
+      "device_type": "ClimateController",
+      "friendly_name": "Climate Controller",
+      "heat_demand": 0,
+      "options": [
+        "heating",
+        "cooling",
+        "idle"
+      ],
+      "platform": "loxone",
+      "room": "Garden",
+      "uuid": "63746c3a-0121-9696-ffff-1746520436f6000033"
+    },
+    "entity_id": "sensor.garden_climate_controller",
+    "state": "idle"
+  },
+  {
+    "attributes": {
+      "category": "Energy",
+      "connected_inputs": 1,
+      "cool_demand": 0,
+      "device_class": "enum",
       "device_type": "ClimateController",
       "friendly_name": "Climate Controller US",
       "heat_demand": 0,
+      "options": [
+        "heating",
+        "cooling",
+        "idle"
+      ],
       "platform": "loxone",
       "room": "Garden",
       "uuid": "5e1ec706-0001-4a7b-9c3d-1a2b3c4d5eb1"
     },
     "entity_id": "sensor.garden_climate_controller_us",
-    "state": "Idle"
+    "state": "idle"
   },
   {
     "attributes": {
@@ -2138,6 +2168,175 @@
   {
     "entity_id": "sensor.kitchen_kitchen_ventilation_humidity",
     "skipped": "unavailable after feeding"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "confirmation_needed": false,
+      "current_entry": null,
+      "device_class": "timestamp",
+      "device_type": "AlarmClock",
+      "enabled": true,
+      "entries": [
+        {
+          "active": true,
+          "id": "1",
+          "modes": [
+            3,
+            4
+          ],
+          "name": "Workday",
+          "time": "06:30:00"
+        }
+      ],
+      "friendly_name": "Bedroom Alarm",
+      "icon": "mdi:alarm",
+      "next_entry": "Workday",
+      "platform": "loxone",
+      "prepare_duration": 600.0,
+      "ring_duration": 300.0,
+      "ringing": false,
+      "ringing_until": null,
+      "room": "Parlour",
+      "snooze_duration": 360.0,
+      "snooze_until": null,
+      "supported_features": 2,
+      "uuid": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7001",
+      "wake_sound": "Bells",
+      "wake_sounds": [
+        "Birds",
+        "Bells"
+      ],
+      "wake_volume": 40,
+      "wake_volume_rising": true
+    },
+    "entity_id": "sensor.parlour_bedroom_alarm",
+    "state": "2026-12-24T06:00:00+00:00"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "co2_factor": null,
+      "device_class": "power",
+      "device_type": "EFM",
+      "friendly_name": "Energy Flow",
+      "grid_power": null,
+      "icon": "mdi:transmission-tower",
+      "locked": null,
+      "locked_reason": null,
+      "nodes": [
+        {
+          "control_uuid": null,
+          "icon": null,
+          "nodes": [],
+          "rest_name": null,
+          "show_rest": false,
+          "title": "Grid",
+          "type": "Grid",
+          "uuid": "5e1ec705-0020-4a7b-9c3d-1a2b3c4d5f20",
+          "value": null
+        },
+        {
+          "control_uuid": null,
+          "icon": null,
+          "nodes": [],
+          "rest_name": null,
+          "show_rest": false,
+          "title": "Solar",
+          "type": "Production",
+          "uuid": "5e1ec705-0021-4a7b-9c3d-1a2b3c4d5f21",
+          "value": null
+        },
+        {
+          "control_uuid": null,
+          "icon": null,
+          "nodes": [
+            {
+              "control_uuid": null,
+              "icon": null,
+              "nodes": [],
+              "rest_name": null,
+              "show_rest": false,
+              "title": "Kitchen",
+              "type": "Load",
+              "uuid": "5e1ec705-0023-4a7b-9c3d-1a2b3c4d5f23",
+              "value": null
+            }
+          ],
+          "rest_name": null,
+          "show_rest": false,
+          "title": "Ground floor",
+          "type": "Group",
+          "uuid": "5e1ec705-0022-4a7b-9c3d-1a2b3c4d5f22",
+          "value": null
+        }
+      ],
+      "platform": "loxone",
+      "power_unit": "kW",
+      "price_export": null,
+      "price_import": null,
+      "production_power": null,
+      "rest_name": null,
+      "room": "Parlour",
+      "show_rest": false,
+      "state_class": "measurement",
+      "storage_power": null,
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec705-0001-4a7b-9c3d-1a2b3c4d5f01"
+    },
+    "entity_id": "sensor.parlour_energy_flow",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
+      "analog": true,
+      "category": "Comfort",
+      "device_type": "Daytimer",
+      "friendly_name": "Heating Schedule",
+      "icon": "mdi:calendar-clock",
+      "mode": "Monday",
+      "mode_id": 3,
+      "needs_activation": null,
+      "override_active": false,
+      "override_until": null,
+      "platform": "loxone",
+      "reset_active": null,
+      "room": "Parlour",
+      "supported_features": 1,
+      "unit_of_measurement": "\u00b0C",
+      "uuid": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f01"
+    },
+    "entity_id": "sensor.parlour_heating_schedule",
+    "state": "1.0"
+  },
+  {
+    "attributes": {
+      "analog": false,
+      "category": "Comfort",
+      "device_class": "enum",
+      "device_type": "Daytimer",
+      "friendly_name": "Light Schedule",
+      "icon": "mdi:calendar-clock",
+      "mode": "Monday",
+      "mode_id": 3,
+      "needs_activation": null,
+      "options": [
+        "off",
+        "on"
+      ],
+      "override_active": false,
+      "override_until": null,
+      "platform": "loxone",
+      "reset_active": null,
+      "room": "Parlour",
+      "supported_features": 1,
+      "text_off": "Lights off",
+      "text_on": "Lights on",
+      "uuid": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f09",
+      "value_text": "Lights on"
+    },
+    "entity_id": "sensor.parlour_light_schedule",
+    "state": "on"
   },
   {
     "attributes": {

@@ -40,11 +40,14 @@ from homeassistant.util import dt as dt_util
 from homeassistant.const import Platform
 from .const import (CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID,
                     CONF_SENSOR_KEYWORDS, DOMAIN, EVENT, SENDDOMAIN,
+                    SUPPORT_ALARM_CLOCK, SUPPORT_DAYTIMER_OVERRIDE,
                     THROTTLE_KEEP_ALIVE_TIME)
 from .climate_controller import (ACTIONS as CLIMATE_CONTROLLER_ACTIONS,
                                  ClimateControllerMixin, async_handle_action)
 from .controls import SetupContext, build_control_entities
+from .controls.alarm_clock import ACTIONS as ALARM_CLOCK_ACTIONS
 from .controls.base import ControlEntity
+from .controls.daytimer import ACTIONS as DAYTIMER_ACTIONS
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
                       get_or_create_device, parse_loxone_state_code,
                       parse_sensor_keyword_rules, temperature_unit_from_format)
@@ -70,37 +73,38 @@ PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend(
 
 # IRoomControllerV2 overrideReason (structure file spec: overrideEntries.reason).
 # 21-28 are not in the spec yet; they follow the OverrideReason enum of the
-# Loxone web interface.
+# Loxone web interface. The names are the states; their texts are in
+# translations/*.json.
 OVERRIDE_REASONS = {
-    0: "None",
-    1: "Presence",
-    2: "Window Open",
-    3: "Comfort Override",
-    4: "Eco Override",
-    5: "Eco+ Override",
-    6: "Prepare State Heat Up",
-    7: "Prepare State Cool Down",
-    8: "Overridden by source",
-    9: "Cooling Forbidden",
-    10: "Heating Forbidden",
-    11: "Manual",
-    12: "No Cooling Available",
-    13: "No Heating Available",
-    14: "Low request",
-    15: "Pause timer",
-    16: "Different mode",
-    17: "Load shedding",
-    18: "Locked",
-    19: "Device offline",
-    20: "Different mode than central",
-    21: "Air device inactive",
-    22: "Mode differs from AC central",
-    23: "Mode differs from AC unit",
-    24: "Heating blocked by outdoor temperature limit",
-    25: "Cooling blocked by outdoor temperature limit",
-    26: "Heating mode disabled",
-    27: "Cooling mode disabled",
-    28: "AC silent mode",
+    0: "none",
+    1: "presence",
+    2: "window_open",
+    3: "comfort_override",
+    4: "eco_override",
+    5: "eco_plus_override",
+    6: "prepare_heat_up",
+    7: "prepare_cool_down",
+    8: "overridden_by_source",
+    9: "cooling_forbidden",
+    10: "heating_forbidden",
+    11: "manual",
+    12: "no_cooling_available",
+    13: "no_heating_available",
+    14: "low_request",
+    15: "pause_timer",
+    16: "different_mode",
+    17: "load_shedding",
+    18: "locked",
+    19: "device_offline",
+    20: "different_mode_than_central",
+    21: "air_device_inactive",
+    22: "mode_differs_from_ac_central",
+    23: "mode_differs_from_ac_unit",
+    24: "heating_outdoor_temperature_limit",
+    25: "cooling_outdoor_temperature_limit",
+    26: "heating_mode_disabled",
+    27: "cooling_mode_disabled",
+    28: "ac_silent_mode",
 }
 
 class LoxoneEntityDescription(SensorEntityDescription, frozen_or_thawed=True):
@@ -394,6 +398,12 @@ async def async_setup_entry(
         platform.async_register_entity_service(
             name, schema, partial(async_handle_action, method=method)
         )
+    # Only Daytimer sensors have the feature, so other sensors are left out.
+    for name, (schema, method) in DAYTIMER_ACTIONS.items():
+        platform.async_register_entity_service(name, schema, method, [SUPPORT_DAYTIMER_OVERRIDE])
+    # The same for alarm clocks.
+    for name, (schema, method) in ALARM_CLOCK_ACTIONS.items():
+        platform.async_register_entity_service(name, schema, method, [SUPPORT_ALARM_CLOCK])
 
 
 class LoxoneCustomSensor(LoxoneEntity, SensorEntity):
@@ -499,6 +509,8 @@ class LoxoneVersionSensor(LoxoneEntity, SensorEntity):
 
 class LoxoneTextSensor(LoxoneEntity, SensorEntity):
     """Representation of a Text Sensor."""
+
+    _attr_translation_key = "text"
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
@@ -738,7 +750,7 @@ class LoxoneMeterSensor(LoxoneSensor, SensorEntity):
             model=model,
         )
 
-class LoxoneRoomControllerTemperatureSensor(SensorEntity):
+class LoxoneRoomControllerTemperatureSensor(LoxoneEntity, SensorEntity):
     """Sensor for IRoomControllerV2 comfort temperature states."""
 
     _attr_device_class = SensorDeviceClass.TEMPERATURE
@@ -758,16 +770,11 @@ class LoxoneRoomControllerTemperatureSensor(SensorEntity):
         self._ms_temp_unit = ms_temp_unit
         self._attr_name = name
         self._uuid = uuid
+        self.uuidAction = uuid
         self._attr_unique_id = uuid
         self._attr_device_info = device_info
         self._attr_native_value = None
         self._parent_uuid = parent_uuid
-
-    async def async_added_to_hass(self):
-        """Subscribe to Loxone events."""
-        self.async_on_remove(
-            self.hass.bus.async_listen(EVENT, self.event_handler)
-        )
 
     @property
     def native_unit_of_measurement(self) -> str:
@@ -781,33 +788,29 @@ class LoxoneRoomControllerTemperatureSensor(SensorEntity):
             self._attr_native_value = e.data[self._uuid]
             self.async_schedule_update_ha_state()
 
-class LoxoneRoomControllerOverrideSensor(SensorEntity):
+class LoxoneRoomControllerOverrideSensor(LoxoneEntity, SensorEntity):
     """Sensor for IRoomControllerV2 override reason."""
 
+    _attr_translation_key = "override_reason"
     _attr_device_class = SensorDeviceClass.ENUM
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     def __init__(self, name: str, uuid: str, device_info: DeviceInfo, parent_uuid: str):
         self._attr_name = name
         self._uuid = uuid
+        self.uuidAction = uuid
         self._attr_unique_id = uuid
         self._attr_device_info = device_info
-        self._attr_native_value = "None"
+        self._attr_native_value = OVERRIDE_REASONS[0]
         self._attr_options = list(OVERRIDE_REASONS.values())
         self._parent_uuid = parent_uuid
-
-    async def async_added_to_hass(self):
-        """Subscribe to Loxone events."""
-        self.async_on_remove(
-            self.hass.bus.async_listen(EVENT, self.event_handler)
-        )
 
     async def event_handler(self, e):
         if self._uuid in e.data:
             # No clamping: reasons above 14 used to be reported as 14.
             reason_code = int(e.data[self._uuid])
-            self._attr_native_value = OVERRIDE_REASONS.get(reason_code, f"Unknown ({reason_code})")
-            if self._attr_native_value.startswith("Unknown") and self._attr_native_value not in self._attr_options:
+            self._attr_native_value = OVERRIDE_REASONS.get(reason_code, f"unknown_{reason_code}")
+            if self._attr_native_value not in self._attr_options:
                 self._attr_options.append(self._attr_native_value)
             self.async_schedule_update_ha_state()
 
@@ -845,6 +848,10 @@ class LoxoneClimateController(ClimateControllerMixin, LoxoneEntity, SensorEntity
     CLIMATE_EVENT for each linked room controller with the current demand
     (1 = heating, -1 = cooling, 0 = idle).
     """
+
+    _attr_translation_key = "climate_controller"
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = ["heating", "cooling", "idle"]
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
@@ -910,12 +917,12 @@ class LoxoneClimateController(ClimateControllerMixin, LoxoneEntity, SensorEntity
 
     @property
     def native_value(self):
-        """Return summary state."""
+        """Return summary state; the room counts are attributes."""
         if self._heat_demand > 0:
-            return f"Heating ({self._heat_demand})"
+            return "heating"
         if self._cool_demand > 0:
-            return f"Cooling ({self._cool_demand})"
-        return "Idle"
+            return "cooling"
+        return "idle"
 
     @property
     def extra_state_attributes(self):
@@ -1005,6 +1012,7 @@ class LoxoneNotificationsSensor(LoxoneEntity, SensorEntity):
             self.async_schedule_update_ha_state()
 
 class LoxoneMessageCenterSensor(LoxoneEntity, SensorEntity):
+    _attr_translation_key = "message_center"
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     def __init__(self, miniserver: miniserver.MiniServer, **kwargs):

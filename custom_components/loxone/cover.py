@@ -132,8 +132,23 @@ async def async_setup_entry(
     )
 
 
+def _safety_reason(safety: int | None) -> str | None:
+    """What ``safetyActive`` stands for.
+
+    The structure file does not explain the number. In the Loxone app bit 0 is
+    the stop shown as wind alarm and bit 1 an open door or window.
+    """
+    if not safety:
+        return None
+    if safety & 1:
+        return "wind"
+    return "door_window" if safety & 2 else None
+
+
 class LoxoneGate(ControlEntity, CoverEntity):
     """Loxone Gate"""
+
+    _attr_translation_key = "gate"
 
     def __init__(self, control: dict, hass: HomeAssistant, partially_open: bool = False):
         super().__init__(control)
@@ -302,6 +317,7 @@ def _window_type(raw: object) -> str | None:
 
 
 class LoxoneWindow(ControlEntity, CoverEntity):
+    _attr_translation_key = "window"
     # pylint: disable=no-self-use
     def __init__(self, control: dict, hass: HomeAssistant):
         super().__init__(control)
@@ -404,8 +420,9 @@ class LoxoneWindow(ControlEntity, CoverEntity):
             **self._attr_extra_state_attributes,
             "device_type": self.type,
             "target_position": self.target_position,
-            "locked": self._locked_reason is not None,
-            "locked_reason": self._locked_reason,
+            # Blocked by the input "WP" or locked as a control.
+            "locked": self._locked_reason is not None or bool(self._control_locked),
+            "locked_reason": self._locked_reason or self._control_lock_reason,
             "window_type": self._window_type,
         }
         return device_att
@@ -487,6 +504,7 @@ class LoxoneWindow(ControlEntity, CoverEntity):
 class LoxoneJalousie(ControlEntity, CoverEntity):
     """Loxone Jalousie"""
 
+    _attr_translation_key = "jalousie"
     # pylint: disable=no-self-use
     def __init__(self, control: dict, hass: HomeAssistant):
         super().__init__(control)
@@ -520,6 +538,12 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
         self._is_automatic = False
         self._auto_text = ""
         self._auto_state = 0
+        # Only automatic blinds have these states. None until a value arrives.
+        self._lock_states: dict[str, int | None] = {
+            name: None
+            for name in ("locked", "safetyActive", "autoAllowed", "deviceState")
+            if self.states.get(name)
+        }
 
         if "isAutomatic" in self.details:
             self._is_automatic = self.details["isAutomatic"]
@@ -541,7 +565,7 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
         )
 
         if (
-            self.current_cover_tilt_position is not None
+            self.states.get("shadePosition")
             and self.device_class == CoverDeviceClass.BLIND
         ):
             supported_features |= (
@@ -563,8 +587,10 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
         down_uuid = self.states.get("down")
         # targetPosition only exists for automatic-capable Jalousies:
         target_uuid = self.states.get("targetPosition")
+        lock_states = [name for name in self._lock_states if self.states[name] in e.data]
         if (
-            (position_uuid and position_uuid in e.data)
+            lock_states
+            or (position_uuid and position_uuid in e.data)
             or (shade_uuid and shade_uuid in e.data)
             or (up_uuid and up_uuid in e.data)
             or (down_uuid and down_uuid in e.data)
@@ -607,6 +633,9 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
 
             if self._auto_state_uuid in e.data:
                 self._auto_state = e.data[self._auto_state_uuid]
+
+            for name in lock_states:
+                self._lock_states[name] = int(float(e.data[self.states[name]]))
 
             self.schedule_update_ha_state()
 
@@ -692,9 +721,35 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
             and self.current_cover_position is not None
             and self.current_cover_position < 10
         ):
-            return "shading on"
+            return "shading_on"
         else:
-            return " "
+            return "shading_off"
+
+    def _lock_attributes(self) -> dict[str, Any]:
+        """Lock and safety shutdown, only what the blind has."""
+        attributes: dict[str, Any] = {}
+        own_lock = self._lock_states.get("locked")
+        safety = self._lock_states.get("safetyActive")
+        if "locked" in self._lock_states or "safetyActive" in self._lock_states:
+            # infoText tells what caused the own lock or the safety shutdown.
+            info = self._auto_text if own_lock or safety else None
+            if "locked" in self._lock_states:
+                attributes["locked"] = (
+                    True
+                    if own_lock or self._control_locked
+                    else None if own_lock is None else False
+                )
+            attributes["locked_reason"] = self._control_lock_reason or info or None
+        if "safetyActive" in self._lock_states:
+            attributes["safety_active"] = None if safety is None else bool(safety)
+            attributes["safety_reason"] = _safety_reason(safety)
+        if "autoAllowed" in self._lock_states:
+            allowed = self._lock_states["autoAllowed"]
+            attributes["automatic_allowed"] = None if allowed is None else bool(allowed)
+        # 0 = no device, 1 = offline, 2 = online
+        if (device := self._lock_states.get("deviceState")) in (1, 2):
+            attributes["device_online"] = device == 2
+        return attributes
 
     @property
     def extra_state_attributes(self):
@@ -708,6 +763,7 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
             "current_position": self.current_cover_position,
             "current_shade_mode": self.shade_postion_as_text,
             "current_position_loxone_style": round(self._position_loxone, 0),
+            **self._lock_attributes(),
         }
 
         if self._is_automatic:

@@ -61,6 +61,7 @@ async def async_setup_entry(
 class LoxoneButton(ControlEntity, ButtonEntity):
     """Representation of a Loxone pushbutton."""
 
+    _attr_translation_key = "button"
     __last_pressed_isoformat: str | None = None
     _attr_unique_id: str | None = None
 
@@ -99,7 +100,8 @@ class LoxoneButton(ControlEntity, ButtonEntity):
                 if new_state != self._attr_state:
                     self._attr_state = new_state
                     self._state_value = active
-                    self.__set_state(dt_util.utcnow().isoformat())
+                    if new_state:
+                        self.__set_state(dt_util.utcnow().isoformat())
                     request_update = True
         if request_update:
             self.async_schedule_update_ha_state()

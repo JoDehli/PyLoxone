@@ -284,26 +284,26 @@ def test_window_value_decoding(value, position, state):
 
 def test_contact_entities_have_a_name():
     """
-    Every contact entity must answer ``name`` without raising.
+    A contact with a device of its own takes the device name (``None``), one
+    that shares the device of its control the translated name.
 
-    ``LoxoneEntity.name`` returns ``_attr_name``; a contact that is not a
-    control of its own used to leave it unset, which raised AttributeError
-    and dropped the whole binary_sensor platform setup for that contact.
+    Home Assistant looks the translated name up on the platform, so the names
+    themselves are checked in ``test_entity_translations.py``.
     """
     contacts = window_contacts(json.loads(FIXTURE.read_text(encoding="utf-8")))
-    names = {}
+    own_name = {}
     for contact in contacts:
         window = LoxoneWindowContactSensor(contact)
         state = LoxoneWindowPositionSensor(contact)
         assert window.has_entity_name
         assert state.has_entity_name
-        names[contact.uuid] = (window.name, state.name)
-    assert names == {
-        FENSTER_BAD: (None, "State"),
-        OFFICE_WINDOW: (None, "State"),
-        MAIN_DOOR: ("Contact", "State"),
-        GARDEN_DOOR: (None, "State"),
-    }
+        assert window.translation_key == "window_contact"
+        assert state.translation_key == "window_state"
+        assert not hasattr(state, "_attr_name")
+        own_name[contact.uuid] = hasattr(window, "_attr_name")
+        if own_name[contact.uuid]:
+            assert window.name is None
+    assert own_name == {FENSTER_BAD: True, OFFICE_WINDOW: True, MAIN_DOOR: False, GARDEN_DOOR: True}
 
 
 @pytest.mark.parametrize(

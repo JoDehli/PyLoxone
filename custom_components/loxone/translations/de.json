@@ -1,13 +1,537 @@
 {
   "entity": {
+    "alarm_control_panel": {
+      "alarm": {
+        "state_attributes": {
+          "armed_at": {
+            "name": "Scharf ab"
+          },
+          "armed_delay": {
+            "name": "Verbleibende Scharfschaltverzögerung"
+          },
+          "armed_delay_total_delay": {
+            "name": "Gesamte Scharfschaltverzögerung"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "level": {
+            "name": "Alarmstufe"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "next_level_at": {
+            "name": "Nächste Stufe um"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_online": {
+        "name": "Online",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_ringing": {
+        "name": "Klingelt",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "load_manager": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "load_analog": {
+            "name": "Analoger Verbraucher"
+          },
+          "load_id": {
+            "name": "Verbraucher-ID"
+          },
+          "load_name": {
+            "name": "Verbraucher"
+          },
+          "load_power": {
+            "name": "Leistung des Verbrauchers"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_key": {
+            "name": "Loxone-Zustand"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "presence_detector": {
+        "state_attributes": {
+          "active_since": {
+            "name": "Aktiv seit"
+          },
+          "active_until": {
+            "name": "Aktiv bis"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "locked_until": {
+            "name": "Gesperrt bis"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "overrun_time": {
+            "name": "Nachlaufzeit"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "smoke_alarm": {
+        "state_attributes": {
+          "alarm_causes": {
+            "name": "Alarmursachen",
+            "state": {
+              "smoke": "Rauch",
+              "water": "Wasser",
+              "temperature": "Temperatur",
+              "arc_fault": "Störlichtbogen"
+            }
+          },
+          "alarm_level": {
+            "name": "Alarmstufe",
+            "state": {
+              "none": "Kein Alarm",
+              "pre_alarm": "Voralarm",
+              "main_alarm": "Hauptalarm"
+            }
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_contact": {
+        "name": "Kontakt",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "install_place": {
+            "name": "Einbauort"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "monitor": {
+            "name": "Fensterüberwachung"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "position": {
+            "name": "Stellung",
+            "state": {
+              "closed": "Geschlossen",
+              "tilted": "Gekippt",
+              "open": "Offen",
+              "locked": "Abgeschlossen",
+              "unlocked": "Aufgeschlossen"
+            }
+          },
+          "raw_state": {
+            "name": "Rohwert"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "button": {
+      "button": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "new_state": {
+            "name": "Neuer Zustand"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "state_value": {
+            "name": "Zustandswert"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_dismiss": {
+        "name": "Klingeln beenden",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_output": {
+        "name": "Ausgang",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_reply": {
+        "name": "Antwort {number} abspielen",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "message": {
+            "name": "Nachricht"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
     "climate": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "room_controller": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "curr_cool_temp_ix": {
+            "name": "Aktueller Kühltemperatur-Index"
+          },
+          "curr_heat_temp_ix": {
+            "name": "Aktueller Heiztemperatur-Index"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "mode": {
+            "name": "Modus"
+          },
+          "open_window": {
+            "name": "Fenster offen"
+          },
+          "override": {
+            "name": "Übersteuerung"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
       "room_controller_v2": {
         "state_attributes": {
+          "absent_max_offset": {
+            "name": "Abweichung Eco Kühlen"
+          },
+          "absent_min_offset": {
+            "name": "Abweichung Eco Heizen"
+          },
           "active_mode": {
             "name": "Aktiver Modus (Loxone)"
           },
           "active_state": {
             "name": "Aktiver Zustand"
+          },
+          "category": {
+            "name": "Kategorie"
           },
           "co2": {
             "name": "CO2"
@@ -15,34 +539,1169 @@
           "co2_target": {
             "name": "CO2-Ziel"
           },
+          "comfort_temperature": {
+            "name": "Komforttemperatur Heizen"
+          },
+          "comfort_temperature_cool": {
+            "name": "Komforttemperatur Kühlen"
+          },
+          "comfort_temperature_offset": {
+            "name": "Komfortanpassung"
+          },
           "current_mode": {
             "name": "Aktueller Modus"
           },
           "demand": {
             "name": "Bedarf"
           },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "effective_target_temperature": {
+            "name": "Wirksame Solltemperatur"
+          },
+          "excess_energy_temp_offset": {
+            "name": "Anpassung bei Überschussenergie"
+          },
+          "frost_protect_temperature": {
+            "name": "Frostschutztemperatur"
+          },
+          "heat_protect_temperature": {
+            "name": "Hitzeschutztemperatur"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
           "is_overridden": {
             "name": "Übersteuert"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
           },
           "op_mode": {
             "name": "Betriebsart"
           },
+          "open_window": {
+            "name": "Fenster offen"
+          },
           "operating_mode": {
             "name": "Betriebsart (Loxone)"
           },
+          "override_entries": {
+            "name": "Übersteuerungen"
+          },
           "override_until": {
             "name": "Übersteuert bis"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "prepare_state": {
+            "name": "Vorbereitung (Heizen/Kühlen)"
           },
           "preset_mode": {
             "state": {
               "schedule": "Zeitplan",
               "paused_door_window": "Pausiert (Tür/Fenster)"
             }
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "schedule": {
+            "name": "Zeitplan"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "cover": {
+      "gate": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "prevent_close": {
+            "name": "Schließen verhindert"
+          },
+          "prevent_open": {
+            "name": "Öffnen verhindert"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "jalousie": {
+        "state_attributes": {
+          "auto_state": {
+            "name": "Automatik",
+            "state": {
+              "off": "Aus",
+              "on": "Ein"
+            }
+          },
+          "automatic_allowed": {
+            "name": "Automatik erlaubt"
+          },
+          "automatic_text": {
+            "name": "Automatik-Information"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "current_position": {
+            "name": "Aktuelle Position"
+          },
+          "current_position_loxone_style": {
+            "name": "Aktuelle Position (Loxone)"
+          },
+          "current_shade_mode": {
+            "name": "Beschattungsmodus",
+            "state": {
+              "shading_on": "Beschattung aktiv",
+              "shading_off": "Keine Beschattung"
+            }
+          },
+          "device_online": {
+            "name": "Gerät online"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "is_sun_automation_enabled": {
+            "name": "Sonnenautomatisierung aktiviert",
+            "state": {
+              "off": "Aus",
+              "on": "Ein"
+            }
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "safety_active": {
+            "name": "Sicherheitsabschaltung aktiv"
+          },
+          "safety_reason": {
+            "name": "Grund der Sicherheitsabschaltung",
+            "state": {
+              "wind": "Windalarm",
+              "door_window": "Tür oder Fenster offen"
+            }
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "target_position": {
+            "name": "Zielposition"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "target_position": {
+            "name": "Zielposition"
+          },
+          "uuid": {
+            "name": "UUID"
+          },
+          "window_type": {
+            "name": "Fenstertyp",
+            "state": {
+              "tilt_top": "Kippt oben",
+              "tilt_bottom": "Kippt unten",
+              "tilt_left": "Öffnet links",
+              "tilt_right": "Öffnet rechts",
+              "sliding_left": "Schiebt nach links",
+              "sliding_right": "Schiebt nach rechts"
+            }
+          }
+        }
+      }
+    },
+    "fan": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "light": {
+      "central_light": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "members": {
+            "name": "Mitglieder"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "light_circuit": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "light_controller": {
+            "name": "Lichtsteuerung"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "light_controller_v2": {
+        "state_attributes": {
+          "active_moods": {
+            "name": "Aktive Stimmungen"
+          },
+          "additional_moods": {
+            "name": "Weitere Stimmungen"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "circuits": {
+            "name": "Lichtkreise"
+          },
+          "daylight_config": {
+            "name": "Tageslicht-Einstellungen"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "favorite_moods": {
+            "name": "Favorisierte Stimmungen"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "master_brightness": {
+            "name": "Master-Helligkeit"
+          },
+          "master_color": {
+            "name": "Master-Farbe"
+          },
+          "moods": {
+            "name": "Stimmungen"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "presence": {
+            "name": "Präsenz"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "selected_scene": {
+            "name": "Gewählte Stimmung"
+          },
+          "selected_scenes": {
+            "name": "Gewählte Stimmungen"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "subcontrols": {
+            "name": "Unterbausteine"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "media_player": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "number": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "select": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "wallbox_mode": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "mode_id": {
+            "name": "Modus-ID"
+          },
+          "modes": {
+            "name": "Modi"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
           }
         }
       }
     },
     "sensor": {
+      "alarm_clock": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "confirmation_needed": {
+            "name": "Bestätigung erforderlich"
+          },
+          "current_entry": {
+            "name": "Aktuelle Weckzeit"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "enabled": {
+            "name": "Aktiviert"
+          },
+          "entries": {
+            "name": "Weckzeiten"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "next_entry": {
+            "name": "Nächste Weckzeit"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "prepare_duration": {
+            "name": "Vorbereitungsdauer"
+          },
+          "ring_duration": {
+            "name": "Klingeldauer"
+          },
+          "ringing": {
+            "name": "Klingelt"
+          },
+          "ringing_until": {
+            "name": "Klingelt bis"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "snooze_duration": {
+            "name": "Schlummerdauer"
+          },
+          "snooze_until": {
+            "name": "Schlummert bis"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          },
+          "wake_sound": {
+            "name": "Weckton"
+          },
+          "wake_sounds": {
+            "name": "Verfügbare Wecktöne"
+          },
+          "wake_volume": {
+            "name": "Wecklautstärke"
+          },
+          "wake_volume_rising": {
+            "name": "Ansteigende Lautstärke"
+          }
+        }
+      },
+      "climate_controller": {
+        "state": {
+          "heating": "Heizen",
+          "cooling": "Kühlen",
+          "idle": "Inaktiv"
+        },
+        "state_attributes": {
+          "capabilities": {
+            "name": "Fähigkeiten"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "connected_inputs": {
+            "name": "Verbundene Eingänge"
+          },
+          "connected_parameters": {
+            "name": "Verbundene Parameter"
+          },
+          "controlled_by_logic": {
+            "name": "Durch Logik gesteuert",
+            "state": {
+              "operating_mode": "Betriebsart",
+              "threshold": "Schwellwert",
+              "minimum_outdoor_temperature_cooling": "Mindest-Außentemperatur Kühlen",
+              "maximum_outdoor_temperature_heating": "Höchst-Außentemperatur Heizen"
+            }
+          },
+          "cool_demand": {
+            "name": "Räume mit Kühlbedarf"
+          },
+          "cool_demand_percent": {
+            "name": "Kühlbedarf (%)"
+          },
+          "current_status": {
+            "name": "Aktueller Status (Code)"
+          },
+          "current_status_flags": {
+            "name": "Aktueller Status",
+            "state": {
+              "heating_stage_1": "Heizstufe 1",
+              "heating_stage_2": "Heizstufe 2",
+              "emergency_heating": "Notheizung",
+              "cooling_stage_1": "Kühlstufe 1",
+              "cooling_stage_2": "Kühlstufe 2",
+              "switching_to_cooling": "Wechsel zu Kühlen",
+              "switching_to_heating": "Wechsel zu Heizen",
+              "reversing_valve_delay": "Verzögerung des Umschaltventils",
+              "fan_overrun_delay": "Lüfternachlauf",
+              "minimum_off_time_delay": "Mindest-Ausschaltzeit",
+              "heating_outdoor_temperature_limit": "Außentemperaturgrenze Heizen",
+              "cooling_outdoor_temperature_limit": "Außentemperaturgrenze Kühlen",
+              "insufficient_cooling_demand": "Zu geringer Kühlbedarf",
+              "insufficient_heating_demand": "Zu geringer Heizbedarf"
+            }
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "emergency_heating": {
+            "name": "Notheizung"
+          },
+          "emergency_heating_timer_until": {
+            "name": "Notheizung bis",
+            "state": {
+              "unlimited": "Unbegrenzt"
+            }
+          },
+          "fan": {
+            "name": "Lüfter"
+          },
+          "fan_timer_until": {
+            "name": "Lüfter-Timer bis",
+            "state": {
+              "unlimited": "Unbegrenzt"
+            }
+          },
+          "heat_demand": {
+            "name": "Räume mit Heizbedarf"
+          },
+          "heat_demand_percent": {
+            "name": "Heizbedarf (%)"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "maximum_outdoor_temperature_heating": {
+            "name": "Höchst-Außentemperatur Heizen"
+          },
+          "minimum_outdoor_temperature_cooling": {
+            "name": "Mindest-Außentemperatur Kühlen"
+          },
+          "mode": {
+            "name": "Modus"
+          },
+          "mode_timer_until": {
+            "name": "Modus-Timer bis",
+            "state": {
+              "unlimited": "Unbegrenzt"
+            }
+          },
+          "operating_mode": {
+            "name": "Betriebsart",
+            "state": {
+              "off": "Aus",
+              "auto": "Automatik",
+              "heating": "Heizen",
+              "cooling": "Kühlen"
+            }
+          },
+          "outdoor_temperature": {
+            "name": "Außentemperatur"
+          },
+          "outdoor_temperature_mode": {
+            "name": "Art der Außentemperatur",
+            "state": {
+              "not_used": "Nicht verwendet",
+              "average_past_48h": "Durchschnitt der letzten 48 Stunden",
+              "expected_average_48h": "Erwarteter Durchschnitt der nächsten 48 Stunden",
+              "current": "Aktuell"
+            }
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "protection_temperature": {
+            "name": "Schutztemperatur"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "room_controllers": {
+            "name": "Raumregler"
+          },
+          "service_mode": {
+            "name": "Servicemodus",
+            "state": {
+              "off": "Aus",
+              "standby": "Standby",
+              "heating": "Heizen",
+              "cooling": "Kühlen",
+              "fan": "Lüfter"
+            }
+          },
+          "stage": {
+            "name": "Stufe"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "threshold": {
+            "name": "Schwellwert"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "daytimer": {
+        "state": {
+          "off": "Aus",
+          "on": "Ein"
+        },
+        "state_attributes": {
+          "analog": {
+            "name": "Analog"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "mode": {
+            "name": "Modus"
+          },
+          "mode_id": {
+            "name": "Modus-ID"
+          },
+          "needs_activation": {
+            "name": "Aktivierung benötigt"
+          },
+          "override_active": {
+            "name": "Timer aktiv"
+          },
+          "override_until": {
+            "name": "Timer bis"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "reset_active": {
+            "name": "Reset aktiv"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "schedule": {
+            "name": "Zeitplan"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "text_off": {
+            "name": "Text für Aus"
+          },
+          "text_on": {
+            "name": "Text für Ein"
+          },
+          "uuid": {
+            "name": "UUID"
+          },
+          "value_text": {
+            "name": "Wert als Text"
+          }
+        }
+      },
+      "energy_flow_monitor": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "co2_factor": {
+            "name": "CO2-Faktor"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "grid_power": {
+            "name": "Netzleistung"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "nodes": {
+            "name": "Knoten"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "power_unit": {
+            "name": "Leistungseinheit"
+          },
+          "price_export": {
+            "name": "Einspeisepreis"
+          },
+          "price_import": {
+            "name": "Bezugspreis"
+          },
+          "production_power": {
+            "name": "Erzeugungsleistung"
+          },
+          "rest_name": {
+            "name": "Name des Rests"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "show_rest": {
+            "name": "Rest anzeigen"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "storage_power": {
+            "name": "Speicherleistung"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_device_status": {
+        "name": "Gerätestatus",
+        "state": {
+          "unknown": "Unbekannt",
+          "online": "Online",
+          "rebooting": "Startet neu",
+          "initializing": "Wird initialisiert"
+        },
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_firmware": {
+        "name": "Firmware",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "load_manager": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_loads": {
+            "name": "Gesperrte Verbraucher"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_key": {
+            "name": "Loxone-Zustand"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "message_center": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "status": {
+            "name": "Status"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
       "override_reason": {
         "state": {
           "none": "Keine",
@@ -54,40 +1713,533 @@
           "prepare_heat_up": "Aufheizen vorbereiten",
           "prepare_cool_down": "Abkühlen vorbereiten",
           "overridden_by_source": "Von Quelle übersteuert",
-          "fixed": "Fester Sollwert"
+          "cooling_forbidden": "Kühlen nicht erlaubt",
+          "heating_forbidden": "Heizen nicht erlaubt",
+          "manual": "Manuell",
+          "no_cooling_available": "Kein Kühlen verfügbar",
+          "no_heating_available": "Kein Heizen verfügbar",
+          "low_request": "Zu geringer Bedarf",
+          "pause_timer": "Pausen-Timer",
+          "different_mode": "Anderer Modus",
+          "load_shedding": "Lastabwurf",
+          "locked": "Gesperrt",
+          "device_offline": "Gerät offline",
+          "different_mode_than_central": "Anderer Modus als die Zentrale",
+          "air_device_inactive": "Klimagerät inaktiv",
+          "mode_differs_from_ac_central": "Modus weicht von der Klimazentrale ab",
+          "mode_differs_from_ac_unit": "Modus weicht vom Klimagerät ab",
+          "heating_outdoor_temperature_limit": "Heizen durch Außentemperaturgrenze blockiert",
+          "cooling_outdoor_temperature_limit": "Kühlen durch Außentemperaturgrenze blockiert",
+          "heating_mode_disabled": "Heizmodus deaktiviert",
+          "cooling_mode_disabled": "Kühlmodus deaktiviert",
+          "ac_silent_mode": "Klimagerät im Ruhemodus"
+        },
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "text": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "color": {
+            "name": "Farbe"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "original_name": {
+            "name": "Ursprünglicher Name"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "scheme_position": {
+            "name": "Position im Schema"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "system_scheme": {
+            "name": "Anlagenschema"
+          },
+          "text": {
+            "name": "Vollständiger Text"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_closed": {
+        "name": "Geschlossen",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_locked": {
+        "name": "Abgeschlossen",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_offline": {
+        "name": "Offline",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_open": {
+        "name": "Offen",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_tilted": {
+        "name": "Gekippt",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "window_monitor_unlocked": {
+        "name": "Aufgeschlossen",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
         }
       },
       "window_state": {
+        "name": "Zustand",
         "state": {
           "closed": "Geschlossen",
           "tilted": "Gekippt",
           "open": "Offen",
           "locked": "Abgeschlossen",
           "unlocked": "Aufgeschlossen"
+        },
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "install_place": {
+            "name": "Einbauort"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "monitor": {
+            "name": "Fensterüberwachung"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "raw_state": {
+            "name": "Rohwert"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "switch": {
+      "control": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "intercom_mute": {
+        "name": "Türklingel stummschalten",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "timed_switch": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "delay": {
+            "name": "Restlaufzeit"
+          },
+          "delay_time_total": {
+            "name": "Gesamtlaufzeit"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      }
+    },
+    "text": {
+      "text": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "original_name": {
+            "name": "Ursprünglicher Name"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "scheme_position": {
+            "name": "Position im Schema"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "system_scheme": {
+            "name": "Anlagenschema"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
         }
       }
     }
   },
   "config": {
     "abort": {
-      "single_instance_allowed": "Bereits konfiguriert",
+      "single_instance_allowed": "Bereits konfiguriert. Es ist nur eine Konfiguration möglich.",
       "already_configured": "Dieser Miniserver ist bereits eingerichtet.",
       "invalid_import": "Die loxone:-Konfiguration aus configuration.yaml konnte nicht importiert werden: Benutzername und Passwort müssen latin-1-kompatibel sein.",
       "reauth_successful": "Die Zugangsdaten wurden aktualisiert."
     },
     "step": {
       "user": {
-        "title": "Loxone",
-        "description": "Loxone Konfiguration",
+        "title": "Loxone einrichten",
+        "description": "Verbindung zum Loxone Miniserver konfigurieren",
         "data": {
           "username": "Benutzer",
           "port": "Port",
-          "host": "Miniserver Ip",
-          "password": "Password",
+          "host": "IP-Adresse des Miniservers",
+          "password": "Passwort",
           "verify_ssl": "TLS-Zertifikat des Miniservers prüfen",
-          "generate_scenes": "Scenen generieren",
-          "generate_lightcontroller_subcontrols": "LightControllerV2-Subcontrols standardmäßig aktivieren",
-          "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
+          "generate_scenes": "Szenen erstellen",
+          "generate_lightcontroller_subcontrols": "Unterbausteine des LightControllerV2 standardmäßig aktivieren",
+          "generate_scenes_delay": "Verzögerung beim Erstellen der Szenen (wenn aktiviert)",
           "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
           "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden"
         },
@@ -138,13 +2290,14 @@
   "options": {
     "step": {
       "init": {
-        "title": "PyLoxone Einstellungen",
+        "description": "PyLoxone-Einstellungen bearbeiten:",
+        "title": "PyLoxone-Einstellungen",
         "sections": {
           "connection": {
             "name": "Verbindung",
             "data": {
               "username": "Benutzer",
-              "host": "Miniserver Ip",
+              "host": "IP-Adresse des Miniservers",
               "port": "Port",
               "verify_ssl": "TLS-Zertifikat des Miniservers prüfen"
             },
@@ -155,9 +2308,9 @@
           "lights": {
             "name": "Licht und Szenen",
             "data": {
-              "generate_scenes": "Scenen generieren",
-              "generate_scenes_delay": "Verzögerung beim erstellen der Scenen (wenn aktiviert)",
-              "generate_lightcontroller_subcontrols": "LightControllerV2-Subcontrols standardmäßig aktivieren"
+              "generate_scenes": "Szenen erstellen",
+              "generate_scenes_delay": "Verzögerung beim Erstellen der Szenen (wenn aktiviert)",
+              "generate_lightcontroller_subcontrols": "Unterbausteine des LightControllerV2 standardmäßig aktivieren"
             }
           },
           "room_controller": {
@@ -222,6 +2375,16 @@
         "off": "Aus"
       }
     },
+    "energy_flow_period": {
+      "options": {
+        "actual": "Jetzt",
+        "day": "Tag",
+        "week": "Woche",
+        "month": "Monat",
+        "year": "Jahr",
+        "lifetime": "Gesamt"
+      }
+    },
     "audio_provider": {
       "options": {
         "builtin": "Eingebaut (PyLoxone)",
@@ -258,6 +2421,16 @@
         }
       }
     },
+    "get_icon": {
+      "name": "Symbol abrufen",
+      "description": "Liefert das Bild des Symbols, das ein Baustein in Loxone Config bekommen hat. Nur für Entitäten mit dem Attribut loxone_icon.",
+      "fields": {
+        "device": {
+          "name": "Entität",
+          "description": "Entität des Bausteins."
+        }
+      }
+    },
     "get_control_history": {
       "name": "Aktivitätsprotokoll abrufen",
       "description": "Liefert das Aktivitätsprotokoll, das der Miniserver zu einem Baustein führt: was wann durch wen passiert ist. Die Einträge können Benutzernamen enthalten. Gib eine Entität oder eine UUID an.",
@@ -272,9 +2445,31 @@
         }
       }
     },
+    "get_energy_flow": {
+      "name": "Energiefluss abrufen",
+      "description": "Fragt den Miniserver nach den Werten eines Energieflussmonitors: die Leistung jetzt oder die Energie des laufenden Tages, der Woche, des Monats, des Jahres oder insgesamt. Gib eine Entität oder eine UUID an.",
+      "fields": {
+        "device": {
+          "name": "Entität",
+          "description": "Entität des Energieflussmonitors."
+        },
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID des Energieflussmonitors, statt einer Entität."
+        },
+        "period": {
+          "name": "Zeitraum",
+          "description": "Der gewünschte Zeitraum."
+        },
+        "nodes": {
+          "name": "Knoten",
+          "description": "UUIDs der gewünschten Knoten aus dem Attribut „nodes“. Standard sind die obersten Knoten."
+        }
+      }
+    },
     "reload": {
-      "name": "Pyloxone Reload",
-      "description": "Lädt die Loxone-Integration neu, indem eine erneute Verbindung zum Miniserver hergestellt und alle Entitäten aktualisiert werden. Dies ist nützlich nach Konfigurationsänderungen in Loxone Config oder bei Verbindungsproblemen. Alle aktuellen Entitätszustände werden vom Miniserver neu synchronisiert."
+      "name": "PyLoxone neu laden",
+      "description": "Lädt die Loxone-Integration neu: Sie verbindet sich erneut mit dem Miniserver und aktualisiert alle Entitäten. Nützlich nach Änderungen in Loxone Config oder bei Verbindungsproblemen. Alle Zustände werden neu vom Miniserver gelesen."
     },
     "refresh_token": {
       "name": "Miniserver-Token aktualisieren",
@@ -287,64 +2482,104 @@
       }
     },
     "event_websocket_command": {
-      "name": "Websocket Kommando an Server senden",
-      "description": "Sende Websocket-Befehle an den Loxone-Server. Du kannst einen Befehl an den Miniserver mithilfe einer Entität oder mithilfe einer UUID senden. Wenn du beides angibst, wird der Befehl an die Entität gesendet. Weitere Informationen und Befehle findest du auf der Loxone Webseite",
+      "name": "WebSocket-Befehl senden",
+      "description": "Sendet einen WebSocket-Befehl an den Miniserver, entweder an eine Entität oder an eine UUID. Ist beides angegeben, gilt die Entität. Die Befehle sind auf der Loxone-Webseite beschrieben.",
       "fields": {
         "uuid": {
           "name": "UUID",
-          "description": "UUID für die Entität, and die du einen Befehl senden möchtest."
+          "description": "UUID des Bausteins, an den der Befehl gesendet wird."
         },
         "device": {
-          "name": "Gerät",
-          "description": "Gerät, an den du einen Befehl senden möchtest."
+          "name": "Entität",
+          "description": "Entität, an die der Befehl gesendet wird."
         },
         "value": {
           "name": "Befehl",
-          "description": "Befehl, den du senden möchtest."
+          "description": "Befehl, der gesendet wird."
         }
       }
     },
     "event_secured_websocket_command": {
-      "name": "Websocket passwordgeschütztes Kommando an Server senden",
-      "description": "Sende Websocket-Befehle an den Loxone-Server. Du kannst einen Befehl an den Miniserver mithilfe einer Entität oder mithilfe einer UUID senden. Wenn du beides angibst, wird der Befehl an die Entität gesendet. Weitere Informationen und Befehle findest du auf der Loxone Webseite",
+      "name": "Passwortgeschützten WebSocket-Befehl senden",
+      "description": "Sendet einen passwortgeschützten WebSocket-Befehl an den Miniserver, entweder an eine Entität oder an eine UUID. Ist beides angegeben, gilt die Entität. Die Befehle sind auf der Loxone-Webseite beschrieben.",
       "fields": {
         "uuid": {
           "name": "UUID",
-          "description": "UUID für die Entität, and die du einen Befehl senden möchtest."
+          "description": "UUID des Bausteins, an den der Befehl gesendet wird."
         },
         "device": {
-          "name": "Gerät",
-          "description": "Gerät, an den du einen Befehl senden möchtest."
+          "name": "Entität",
+          "description": "Entität, an die der Befehl gesendet wird."
         },
         "value": {
           "name": "Befehl",
-          "description": "Befehl, den du senden möchtest."
+          "description": "Befehl, der gesendet wird."
         },
         "code": {
-          "name": "Password",
-          "description": "Visual Password für diese Entität."
+          "name": "Passwort",
+          "description": "Visualisierungspasswort dieser Entität."
+        }
+      }
+    },
+    "sync_areas": {
+      "name": "Bereiche synchronisieren",
+      "description": "Weist den Loxone-Entitäten Bereiche anhand ihres Raums in Loxone zu. Existiert ein Bereich nicht, bleiben die zugehörigen Entitäten unverändert.",
+      "fields": {
+        "create_areas": {
+          "name": "Bereiche anlegen",
+          "description": "Legt Bereiche an, die in Home Assistant noch nicht existieren."
         }
       }
     },
     "enable_sun_automation": {
       "name": "Sonnenautomatisierung aktivieren",
-      "description": "Sonnenautomatisierung für Loxone Jalousie aktivieren"
+      "description": "Schaltet die Sonnenautomatisierung einer Loxone-Jalousie ein."
     },
     "disable_sun_automation": {
       "name": "Sonnenautomatisierung deaktivieren",
-      "description": "Sonnenautomatisierung für Loxone Jalousie deaktivieren"
+      "description": "Schaltet die Sonnenautomatisierung einer Loxone-Jalousie aus."
     },
     "quick_shade": {
-      "name": "Beschattung ",
-      "description": "Loxone Jalousie in Schattenposition bringen. Position wird von Loxone abhängig von mehreren Werten festgelegt."
+      "name": "Beschattung",
+      "description": "Fährt eine Loxone-Jalousie in die Beschattungsposition. Loxone wählt die Position anhand mehrerer Werte."
     },
     "window_slightly_open": {
       "name": "Fenster leicht öffnen",
-      "description": "Loxone Fenster in die teilweise geöffnete (Lüftungs-)Position bringen."
+      "description": "Fährt ein Loxone-Fenster in die teilweise geöffnete Position (Lüftungsposition)."
     },
     "gate_partially_open": {
       "name": "Tor teilweise öffnen",
-      "description": "Loxone Tor in die teilweise geöffnete Position bringen. Benötigt Miniserver 14.2.6.12 oder neuer."
+      "description": "Fährt ein Loxone-Tor in die teilweise geöffnete Position. Benötigt Miniserver 14.2.6.12 oder neuer."
+    },
+    "activate_presence": {
+      "name": "Anwesenheit aktivieren",
+      "description": "Schaltet die Anwesenheit eines Loxone Präsenzmelders für eine bestimmte Zeit ein.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Anwesenheit eingeschaltet bleibt."
+        }
+      }
+    },
+    "deactivate_presence": {
+      "name": "Anwesenheit deaktivieren",
+      "description": "Schaltet die Anwesenheit eines Loxone Präsenzmelders für eine bestimmte Zeit aus.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Anwesenheit ausgeschaltet bleibt."
+        }
+      }
+    },
+    "set_presence_overrun_time": {
+      "name": "Nachlaufzeit der Anwesenheit festlegen",
+      "description": "Legt fest, wie lange ein Loxone Präsenzmelder nach der letzten Erkennung eingeschaltet bleibt. Wird abgelehnt, wenn die Zeit in Loxone Config durch die Logik vorgegeben ist.",
+      "fields": {
+        "duration": {
+          "name": "Nachlaufzeit",
+          "description": "Wie lange die Anwesenheit nach der letzten Erkennung eingeschaltet bleibt."
+        }
+      }
     },
     "set_temporary_temperature": {
       "name": "Temperatur vorübergehend festlegen",
@@ -651,12 +2886,12 @@
       }
     },
     "set_daylight_config": {
-      "name": "Tageslicht-Zeiten setzen",
-      "description": "Legt fest, wann die Tageslichtsteuerung läuft: von Sonnenaufgang bis Sonnenuntergang oder zwischen zwei Uhrzeiten.",
+      "name": "Tageslicht einstellen",
+      "description": "Legt fest, wann die Tageslichtsteuerung läuft, von Sonnenaufgang bis Sonnenuntergang oder zwischen zwei Uhrzeiten, und ihre Farbtemperaturen. Mindestens eine Angabe ist nötig.",
       "fields": {
         "mode": {
           "name": "Modus",
-          "description": "Sonnenauf- bis Sonnenuntergang oder eigene Zeiten."
+          "description": "Sonnenauf- bis Sonnenuntergang oder eigene Zeiten. Weggelassen bleibt der Wert."
         },
         "from_minutes": {
           "name": "Von",
@@ -665,6 +2900,14 @@
         "until_minutes": {
           "name": "Bis",
           "description": "Ende in Minuten seit Mitternacht. Weggelassen bleibt der Wert."
+        },
+        "min_temp": {
+          "name": "Farbtemperatur bei Sonnenauf- und -untergang",
+          "description": "1000 bis 4000 K in Schritten von 50. Weggelassen bleibt der Wert. Nur wenn das Attribut daylight_config minTemp und maxTemp enthält."
+        },
+        "max_temp": {
+          "name": "Farbtemperatur am Höchststand",
+          "description": "4000 bis 12000 K in Schritten von 50, mindestens 100 über dem anderen Wert. Weggelassen bleibt der Wert."
         }
       }
     },
@@ -749,6 +2992,106 @@
         "maximum_heating": {
           "name": "Maximum für Heizen",
           "description": "Über dieser Außentemperatur wird nicht geheizt."
+        }
+      }
+    },
+    "daytimer_start_override": {
+      "name": "Schaltuhr übersteuern",
+      "description": "Den Ausgang einer Loxone-Schaltuhr für eine bestimmte Zeit übersteuern.",
+      "fields": {
+        "value": {
+          "name": "Wert",
+          "description": "Ausgangswert während der Übersteuerung (0 oder 1 bei einer digitalen Schaltuhr)."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die Übersteuerung dauert."
+        }
+      }
+    },
+    "daytimer_stop_override": {
+      "name": "Übersteuerung der Schaltuhr beenden",
+      "description": "Eine laufende Übersteuerung einer Loxone-Schaltuhr beenden."
+    },
+    "daytimer_activate": {
+      "name": "Schaltuhr aktivieren",
+      "description": "Den aktuellen Eintrag einer Loxone-Schaltuhr bestätigen, der eine Aktivierung braucht. Erst danach gilt sein Wert."
+    },
+    "daytimer_set_schedule": {
+      "name": "Schaltzeiten der Schaltuhr setzen",
+      "description": "Die Einträge einzelner Betriebsmodi (Tage) einer Loxone-Schaltuhr ersetzen. Die übrigen bleiben unverändert.",
+      "fields": {
+        "days": {
+          "name": "Tage",
+          "description": "Liste der Betriebsmodi mit ihren Einträgen. Zeiten sind Minuten seit Mitternacht. Eine analoge Schaltuhr braucht pro Eintrag einen Wert, eine digitale hat keinen."
+        }
+      }
+    },
+    "alarm_clock_snooze": {
+      "name": "Wecker schlummern",
+      "description": "Den klingelnden Alarm eines Loxone-Weckers schlummern lassen."
+    },
+    "alarm_clock_dismiss": {
+      "name": "Wecker ausschalten",
+      "description": "Den aktuellen Alarm eines Loxone-Weckers beenden."
+    },
+    "alarm_clock_set_entry": {
+      "name": "Weckzeit ändern",
+      "description": "Eine vorhandene Weckzeit eines Loxone-Weckers ändern. Was nicht angegeben ist, bleibt unverändert.",
+      "fields": {
+        "entry": {
+          "name": "Weckzeit",
+          "description": "ID der Weckzeit, siehe Attribut entries."
+        },
+        "active": {
+          "name": "Aktiv",
+          "description": "Ob die Weckzeit eingeschaltet ist."
+        },
+        "time": {
+          "name": "Uhrzeit",
+          "description": "Wann der Wecker klingelt."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name der Weckzeit."
+        },
+        "modes": {
+          "name": "Betriebsmodi",
+          "description": "Liste der IDs der Betriebsmodi, in denen er klingelt, z. B. 3 für Montag. Nicht für Weckzeiten eines Touch Nightlight."
+        },
+        "daily": {
+          "name": "Täglich",
+          "description": "Jeden Tag statt einmal klingeln. Nur für Weckzeiten eines Touch Nightlight."
+        }
+      }
+    },
+    "alarm_clock_set_options": {
+      "name": "Wecker einstellen",
+      "description": "Dauern und Weckton eines Loxone-Weckers ändern.",
+      "fields": {
+        "ring_duration": {
+          "name": "Klingeldauer",
+          "description": "Wie lange er klingelt, bevor er schlummert."
+        },
+        "prepare_duration": {
+          "name": "Vorbereitungsdauer",
+          "description": "Wie lange vor der Weckzeit die Vorbereitung beginnt."
+        },
+        "snooze_duration": {
+          "name": "Schlummerdauer",
+          "description": "Wie lange er schlummert, mindestens eine Minute."
+        },
+        "wake_sound": {
+          "name": "Weckton",
+          "description": "Name des Tons, siehe Attribut wake_sounds."
+        },
+        "wake_volume": {
+          "name": "Lautstärke",
+          "description": "Lautstärke des Wecktons."
+        },
+        "wake_volume_rising": {
+          "name": "Ansteigende Lautstärke",
+          "description": "Leise beginnen und lauter werden."
         }
       }
     }

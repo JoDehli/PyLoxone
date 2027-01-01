@@ -67,7 +67,8 @@ def parse_control_lock(value) -> tuple[int, str]:
     Structure file v16, "Locking controls": a text state holding JSON
     ``{"locked": 0|1|2, "reason": "..."}`` (0 = not locked, 1 = by the
     visualisation, 2 = by logic); an empty string means not locked. A
-    plain number is accepted as the ``locked`` value. Anything unreadable
+    plain number is accepted as the ``locked`` value. ``locked`` 0 with a
+    reason counts as locked by logic, as in the Loxone app. Anything unreadable
     reads as not locked, so a parse problem never blocks a control.
     """
     if value is None or value == "":
@@ -85,7 +86,10 @@ def parse_control_lock(value) -> tuple[int, str]:
             except (TypeError, ValueError):
                 locked = 0
             reason = data.get("reason")
-            return (locked if locked in (0, 1, 2) else 0), (reason if isinstance(reason, str) else "")
+            reason = reason if isinstance(reason, str) else ""
+            if reason and data.get("locked") == 0:
+                locked = 2
+            return (locked if locked in (0, 1, 2) else 0), reason
         if isinstance(data, (int, float)):
             return parse_control_lock(data)
     return 0, ""
@@ -126,13 +130,33 @@ def hass_to_lox(level):
     return (level * 100.0) / 255.0
 
 
-def hass_to_lox_position(level):
-    """Convert a HASS light level (0-255) to a whole dimmer position (0-100).
+def dimmer_range(min_v, max_v) -> tuple[float, float]:
+    """The range of a dimmer's position, the way the Loxone app reads it.
 
-    Any level above 0 stays at least 1, because position 0 turns the dimmer off.
+    ``min`` and ``max`` are states of the control and default to 0 and 100
+    while unknown (an EIBDimmer has neither).
     """
-    position = round(hass_to_lox(level))
-    return max(1, position) if level > 0 else position
+    if not isinstance(min_v, (int, float)):
+        min_v = 0.0
+    if not isinstance(max_v, (int, float)) or max_v <= min_v:
+        max_v = 100.0
+    if max_v <= min_v:
+        min_v = 0.0
+    return min_v, max_v
+
+
+def hass_to_lox_position(level, min_v=0.0, max_v=100.0):
+    """Convert a HASS light level (0-255) to a dimmer position.
+
+    The level is taken as a whole percentage of the dimmer's range. Any level
+    above 0 stays at least 1 %, because position 0 turns the dimmer off.
+    """
+    if level <= 0:
+        return 0
+    min_v, max_v = dimmer_range(min_v, max_v)
+    percent = max(1, round(hass_to_lox(level)))
+    position = round(min_v + percent * (max_v - min_v) / 100, 3)
+    return int(position) if position == int(position) else position
 
 
 def lox_to_hass(lox_val):
@@ -148,16 +172,16 @@ def lox2lox_mapped(x, min_v, max_v):
     return x
 
 
-def lox2hass_mapped(x, max_v):
-    """Convert a dimmer position to a HASS light level, capped at max_v.
+def lox2hass_mapped(x, min_v=0.0, max_v=100.0):
+    """Convert a dimmer position to a HASS light level (0-255).
 
-    Only position 0 is off; the dimmer's min is its lowest "on" position.
+    ``min_v``..``max_v`` is 0-100 %, e.g. position 7 of 0-10 is 70 %. Only
+    position 0 is off; any other position is at least level 1.
     """
     if x <= 0:
         return 0
-    if x >= max_v:
-        return lox_to_hass(max_v)
-    return lox_to_hass(x)
+    min_v, max_v = dimmer_range(min_v, max_v)
+    return min(255.0, max(1.0, map_range(x, min_v, max_v, 0.0, 255.0)))
 
 
 # def to_hass_color_temp(temp: float):
@@ -304,6 +328,26 @@ def get_datetime_from_loxone(timestamp: float):
     timestamp /= 1000
     timestamp += LOXONE_EPOCH.timestamp()
     return dt_util.utc_from_timestamp(timestamp)
+
+
+# What the Loxone app takes as the maximum when ``hasHistory`` is ``true``.
+DEFAULT_HISTORY_MAX_ENTRIES = 20
+
+
+def history_max_entries(details: dict | None) -> int | None:
+    """The most entries the activity log of a control can have.
+
+    ``details.hasHistory`` is this maximum, not the number of entries, or
+    ``true``. ``None`` if it is missing or 0: the control has no log.
+    """
+    value = (details or {}).get("hasHistory")
+    if value is True:
+        return DEFAULT_HISTORY_MAX_ENTRIES
+    try:
+        maximum = int(value or 0)
+    except (TypeError, ValueError):
+        return None
+    return maximum if maximum > 0 else None
 
 
 # Device classes a keyword rule must not set: their state is not a number

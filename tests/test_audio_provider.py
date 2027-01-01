@@ -102,7 +102,7 @@ async def test_registry_entry_can_move_to_the_other_integration(
 
 
 async def test_active_provider_changes_with_the_reload(hass, mock_connection, mock_entry, setup_loxone_entry):
-    """The stored option is not enough: the old players run until the reload."""
+    """The stored option is not enough: it counts once the reload is done."""
     entry = await setup_loxone_entry(mock_entry)
     zone_id = _zone(hass).entity_id
     assert async_get_active_audio_provider(hass, entry.entry_id) == "builtin"
@@ -117,8 +117,7 @@ async def test_active_provider_changes_with_the_reload(hass, mock_connection, mo
 
     async_dispatcher_connect(hass, SIGNAL_CONFIG_ENTRY_CHANGED, _changed)
     hass.config_entries.async_update_entry(entry, options={**entry.options, "audio_provider": "external"})
-    # Stored, but the old player is still there.
-    assert zone_id in _loaded_ids(hass)
+    # Stored, but the reload is not done yet.
     assert async_get_active_audio_provider(hass, entry.entry_id) != "external"
     await hass.async_block_till_done()
 

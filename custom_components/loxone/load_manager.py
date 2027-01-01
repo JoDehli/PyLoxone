@@ -98,6 +98,7 @@ def get_loads(control: dict) -> list[dict]:
 class LoxoneLoadManagerEntity(ControlEntity):
     """Common base: one entity per aspect of a LoadManager control."""
 
+    _attr_translation_key = "load_manager"
     # Key into the control's ``states`` dict this entity follows
     _state_key: str = ""
     # Suffix that keeps the unique id different from the control's uuidAction

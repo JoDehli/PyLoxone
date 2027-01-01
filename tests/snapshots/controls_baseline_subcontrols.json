@@ -45,7 +45,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 39,
-      "translation_key": null,
+      "translation_key": "alarm",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -97,7 +97,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 39,
-      "translation_key": null,
+      "translation_key": "alarm",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -141,7 +141,7 @@
       "original_device_class": "presence",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -186,7 +186,7 @@
       "original_device_class": "battery_charging",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -231,7 +231,7 @@
       "original_device_class": "plug",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -275,7 +275,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -319,7 +319,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -369,7 +369,7 @@
       "original_device_class": "running",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -418,7 +418,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -454,7 +454,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": null
     },
     "state": null,
@@ -504,7 +504,7 @@
       "original_device_class": "running",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -553,7 +553,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -599,7 +599,7 @@
       "original_device_class": "problem",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -645,7 +645,7 @@
       "original_device_class": "window",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "window_contact",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -689,7 +689,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -701,6 +701,7 @@
       "device_class": "presence",
       "device_type": "presence",
       "friendly_name": "Hallway Presence",
+      "overrun_time": null,
       "platform": "loxone",
       "room": "Hall",
       "state_uuid": "36333734-014d-9336-ffff-d303134632d3000077",
@@ -734,7 +735,7 @@
       "original_device_class": "presence",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "presence_detector",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -742,6 +743,8 @@
   },
   {
     "attributes": {
+      "alarm_causes": null,
+      "alarm_level": null,
       "category": "Security",
       "device_class": "smoke",
       "device_type": "smoke",
@@ -779,7 +782,7 @@
       "original_device_class": "smoke",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "smoke_alarm",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -823,7 +826,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -869,7 +872,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "button",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -918,7 +921,7 @@
       "original_device_class": null,
       "original_icon": "mdi:gesture-tap-button",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "intercom_output",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -1066,7 +1069,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 385,
-      "translation_key": null,
+      "translation_key": "room_controller",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -1143,7 +1146,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 425,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "off",
@@ -1154,7 +1157,7 @@
       "category": "Doors",
       "current_position": null,
       "current_position_loxone_style": -1,
-      "current_shade_mode": " ",
+      "current_shade_mode": "shading_off",
       "device_class": "shutter",
       "device_type": "Jalousie",
       "friendly_name": "Living Jalousie",
@@ -1192,7 +1195,7 @@
       "original_device_class": "shutter",
       "original_icon": null,
       "supported_features": 15,
-      "translation_key": null,
+      "translation_key": "jalousie",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -1242,7 +1245,7 @@
       "original_device_class": "window",
       "original_icon": null,
       "supported_features": 4111,
-      "translation_key": null,
+      "translation_key": "window",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -1288,7 +1291,7 @@
       "original_device_class": "garage",
       "original_icon": null,
       "supported_features": 11,
-      "translation_key": null,
+      "translation_key": "gate",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -1299,17 +1302,21 @@
       "auto_state": "off",
       "automatic_text": "",
       "category": "Doors",
+      "closed_tilt_positions": [
+        0
+      ],
       "current_position": null,
       "current_position_loxone_style": -1,
-      "current_shade_mode": " ",
+      "current_shade_mode": "shading_off",
       "device_class": "blind",
       "device_type": "Jalousie",
       "friendly_name": "Terrace Jalousie",
       "is_closed": null,
       "is_sun_automation_enabled": "off",
+      "open_tilt_position": 100,
       "platform": "loxone",
       "room": "Parlour",
-      "supported_features": 1039,
+      "supported_features": 3263,
       "target_position": null,
       "uuid": "63746c3a-019b-9766-ffff-6a616c6f756e3000c0"
     },
@@ -1335,13 +1342,18 @@
     "entity_id": "cover.parlour_terrace_jalousie",
     "original_name": "Terrace Jalousie",
     "registry": {
-      "capabilities": null,
+      "capabilities": {
+        "closed_tilt_positions": [
+          0
+        ],
+        "open_tilt_position": 100
+      },
       "entity_category": "None",
       "has_entity_name": false,
       "original_device_class": "blind",
       "original_icon": null,
-      "supported_features": 1039,
-      "translation_key": null,
+      "supported_features": 3263,
+      "translation_key": "jalousie",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -1396,7 +1408,7 @@
       "original_device_class": null,
       "original_icon": "mdi:fan",
       "supported_features": 57,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "off",
@@ -1445,7 +1457,7 @@
       "original_device_class": null,
       "original_icon": "mdi:hubspot",
       "supported_features": 4,
-      "translation_key": null,
+      "translation_key": "light_controller_v2",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -1492,7 +1504,7 @@
       "original_device_class": null,
       "original_icon": "mdi:brightness-6",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "light_circuit",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -1539,7 +1551,7 @@
       "original_device_class": null,
       "original_icon": "mdi:brightness-4",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "light_circuit",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -1586,7 +1598,7 @@
       "original_device_class": null,
       "original_icon": "mdi:brightness-6",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "light_circuit",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -1632,7 +1644,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "light_circuit",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -1685,7 +1697,7 @@
       "original_device_class": null,
       "original_icon": "mdi:eyedropper-variant",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -1738,7 +1750,7 @@
       "original_device_class": null,
       "original_icon": "mdi:eyedropper-variant",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -1789,7 +1801,7 @@
       "original_device_class": null,
       "original_icon": "mdi:lightbulb",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -1833,7 +1845,7 @@
       "original_device_class": "speaker",
       "original_icon": null,
       "supported_features": 21557,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "off",
@@ -1886,7 +1898,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -1941,7 +1953,7 @@
       "original_device_class": "power",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": "kW"
     },
     "state": "unknown",
@@ -1994,7 +2006,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -2058,7 +2070,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "wallbox_mode",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -2116,7 +2128,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -2159,7 +2171,7 @@
       "original_device_class": "energy",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": "kWh"
     },
     "state": "unavailable",
@@ -2202,7 +2214,7 @@
       "original_device_class": "energy",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": "kWh"
     },
     "state": "unavailable",
@@ -2245,7 +2257,7 @@
       "original_device_class": "energy",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": "kWh"
     },
     "state": "unavailable",
@@ -2288,7 +2300,7 @@
       "original_device_class": "temperature",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": "\u00b0C"
     },
     "state": "unknown",
@@ -2299,35 +2311,35 @@
       "device_class": "enum",
       "friendly_name": "Bedroom Controller Override Reason",
       "options": [
-        "None",
-        "Presence",
-        "Window Open",
-        "Comfort Override",
-        "Eco Override",
-        "Eco+ Override",
-        "Prepare State Heat Up",
-        "Prepare State Cool Down",
-        "Overridden by source",
-        "Cooling Forbidden",
-        "Heating Forbidden",
-        "Manual",
-        "No Cooling Available",
-        "No Heating Available",
-        "Low request",
-        "Pause timer",
-        "Different mode",
-        "Load shedding",
-        "Locked",
-        "Device offline",
-        "Different mode than central",
-        "Air device inactive",
-        "Mode differs from AC central",
-        "Mode differs from AC unit",
-        "Heating blocked by outdoor temperature limit",
-        "Cooling blocked by outdoor temperature limit",
-        "Heating mode disabled",
-        "Cooling mode disabled",
-        "AC silent mode"
+        "none",
+        "presence",
+        "window_open",
+        "comfort_override",
+        "eco_override",
+        "eco_plus_override",
+        "prepare_heat_up",
+        "prepare_cool_down",
+        "overridden_by_source",
+        "cooling_forbidden",
+        "heating_forbidden",
+        "manual",
+        "no_cooling_available",
+        "no_heating_available",
+        "low_request",
+        "pause_timer",
+        "different_mode",
+        "load_shedding",
+        "locked",
+        "device_offline",
+        "different_mode_than_central",
+        "air_device_inactive",
+        "mode_differs_from_ac_central",
+        "mode_differs_from_ac_unit",
+        "heating_outdoor_temperature_limit",
+        "cooling_outdoor_temperature_limit",
+        "heating_mode_disabled",
+        "cooling_mode_disabled",
+        "ac_silent_mode"
       ]
     },
     "device": {
@@ -2354,35 +2366,35 @@
     "registry": {
       "capabilities": {
         "options": [
-          "None",
-          "Presence",
-          "Window Open",
-          "Comfort Override",
-          "Eco Override",
-          "Eco+ Override",
-          "Prepare State Heat Up",
-          "Prepare State Cool Down",
-          "Overridden by source",
-          "Cooling Forbidden",
-          "Heating Forbidden",
-          "Manual",
-          "No Cooling Available",
-          "No Heating Available",
-          "Low request",
-          "Pause timer",
-          "Different mode",
-          "Load shedding",
-          "Locked",
-          "Device offline",
-          "Different mode than central",
-          "Air device inactive",
-          "Mode differs from AC central",
-          "Mode differs from AC unit",
-          "Heating blocked by outdoor temperature limit",
-          "Cooling blocked by outdoor temperature limit",
-          "Heating mode disabled",
-          "Cooling mode disabled",
-          "AC silent mode"
+          "none",
+          "presence",
+          "window_open",
+          "comfort_override",
+          "eco_override",
+          "eco_plus_override",
+          "prepare_heat_up",
+          "prepare_cool_down",
+          "overridden_by_source",
+          "cooling_forbidden",
+          "heating_forbidden",
+          "manual",
+          "no_cooling_available",
+          "no_heating_available",
+          "low_request",
+          "pause_timer",
+          "different_mode",
+          "load_shedding",
+          "locked",
+          "device_offline",
+          "different_mode_than_central",
+          "air_device_inactive",
+          "mode_differs_from_ac_central",
+          "mode_differs_from_ac_unit",
+          "heating_outdoor_temperature_limit",
+          "cooling_outdoor_temperature_limit",
+          "heating_mode_disabled",
+          "cooling_mode_disabled",
+          "ac_silent_mode"
         ]
       },
       "entity_category": "diagnostic",
@@ -2390,10 +2402,10 @@
       "original_device_class": "enum",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "override_reason",
       "unit_of_measurement": null
     },
-    "state": "None",
+    "state": "none",
     "unique_id": "36333734-0135-9336-ffff-d303132362d3000053"
   },
   {
@@ -2433,7 +2445,7 @@
       "original_device_class": "humidity",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": "%"
     },
     "state": "unavailable",
@@ -2474,7 +2486,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "message_center",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -2524,7 +2536,7 @@
       "original_device_class": "power",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": "kW"
     },
     "state": "unknown",
@@ -2562,7 +2574,7 @@
       "original_device_class": "power",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": "kW"
     },
     "state": null,
@@ -2612,7 +2624,7 @@
       "original_device_class": "power",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": "kW"
     },
     "state": "unknown",
@@ -2662,7 +2674,7 @@
       "original_device_class": null,
       "original_icon": "mdi:power-plug-off",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -2712,7 +2724,7 @@
       "original_device_class": "power",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": "kW"
     },
     "state": "unknown",
@@ -2762,7 +2774,7 @@
       "original_device_class": "power",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": "kW"
     },
     "state": "unknown",
@@ -2812,7 +2824,7 @@
       "original_device_class": "power",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": "kW"
     },
     "state": "unknown",
@@ -2919,11 +2931,313 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "window_monitor_open",
       "unit_of_measurement": null
     },
     "state": "unknown",
     "unique_id": "5e1ec704-0007-4a7b-9c3d-1a2b3c4d5ea7"
+  },
+  {
+    "attributes": {
+      "analog": true,
+      "category": "Comfort",
+      "device_type": "Daytimer",
+      "friendly_name": "Heating Schedule",
+      "icon": "mdi:calendar-clock",
+      "mode": null,
+      "mode_id": null,
+      "needs_activation": null,
+      "override_active": null,
+      "override_until": null,
+      "platform": "loxone",
+      "reset_active": null,
+      "room": "Parlour",
+      "supported_features": 1,
+      "unit_of_measurement": "\u00b0C",
+      "uuid": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f01"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Daytimer",
+      "model_id": null,
+      "name": "Heating Schedule",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f01",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_heating_schedule",
+    "original_name": "Heating Schedule",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:calendar-clock",
+      "supported_features": 1,
+      "translation_key": "daytimer",
+      "unit_of_measurement": "\u00b0C"
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f01"
+  },
+  {
+    "attributes": {
+      "analog": false,
+      "category": "Comfort",
+      "device_class": "enum",
+      "device_type": "Daytimer",
+      "friendly_name": "Light Schedule",
+      "icon": "mdi:calendar-clock",
+      "mode": null,
+      "mode_id": null,
+      "needs_activation": null,
+      "options": [
+        "off",
+        "on"
+      ],
+      "override_active": null,
+      "override_until": null,
+      "platform": "loxone",
+      "reset_active": null,
+      "room": "Parlour",
+      "supported_features": 1,
+      "text_off": "Lights off",
+      "text_on": "Lights on",
+      "uuid": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f09"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Daytimer",
+      "model_id": null,
+      "name": "Light Schedule",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f09",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_light_schedule",
+    "original_name": "Light Schedule",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "off",
+          "on"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "enum",
+      "original_icon": "mdi:calendar-clock",
+      "supported_features": 1,
+      "translation_key": "daytimer",
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0010-4a7b-9c3d-1a2b3c4d5f09"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "InfoOnlyText",
+      "friendly_name": "Free Places",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6005"
+    },
+    "device": {},
+    "device_identifiers": [],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.free_places",
+    "original_name": "Free Places",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": "text",
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6005"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SystemScheme",
+      "model_id": null,
+      "name": "Parking Reservations",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6004",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_parking_reservations_3",
+    "original_name": "Parking Reservations 3",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": "text",
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6006"
+  },
+  {
+    "attributes": {},
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SystemScheme",
+      "model_id": null,
+      "name": "Parking Reservations",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6004",
+        "loxone"
+      ]
+    ],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_parking_reservations_4",
+    "original_name": "Parking Reservations 4",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": "text",
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6007"
+  },
+  {
+    "attributes": {},
+    "device": {},
+    "device_identifiers": [],
+    "disabled": true,
+    "domain": "sensor",
+    "entity_id": "sensor.infoonlytext_5e1ec704",
+    "original_name": "InfoOnlyText 5e1ec704",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": "text",
+      "unit_of_measurement": null
+    },
+    "state": null,
+    "unique_id": "5e1ec704-0020-4a7b-9c3d-1a2b3c4d6008"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "confirmation_needed": null,
+      "current_entry": null,
+      "device_class": "timestamp",
+      "device_type": "AlarmClock",
+      "enabled": null,
+      "entries": null,
+      "friendly_name": "Bedroom Alarm",
+      "icon": "mdi:alarm",
+      "next_entry": null,
+      "platform": "loxone",
+      "prepare_duration": null,
+      "ring_duration": null,
+      "ringing": null,
+      "ringing_until": null,
+      "room": "Parlour",
+      "snooze_duration": null,
+      "snooze_until": null,
+      "supported_features": 2,
+      "uuid": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7001",
+      "wake_sound": null,
+      "wake_sounds": [
+        "Birds",
+        "Bells"
+      ],
+      "wake_volume": null,
+      "wake_volume_rising": null
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "AlarmClock",
+      "model_id": null,
+      "name": "Bedroom Alarm",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_bedroom_alarm",
+    "original_name": "Bedroom Alarm",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "timestamp",
+      "original_icon": "mdi:alarm",
+      "supported_features": 2,
+      "translation_key": "alarm_clock",
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0030-4a7b-9c3d-1a2b3c4d7001"
   },
   {
     "attributes": {
@@ -2963,7 +3277,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "text",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -2971,12 +3285,125 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "co2_factor": null,
+      "device_class": "power",
+      "device_type": "EFM",
+      "friendly_name": "Energy Flow",
+      "grid_power": null,
+      "icon": "mdi:transmission-tower",
+      "locked": null,
+      "locked_reason": null,
+      "nodes": [
+        {
+          "control_uuid": null,
+          "icon": null,
+          "nodes": [],
+          "rest_name": null,
+          "show_rest": false,
+          "title": "Grid",
+          "type": "Grid",
+          "uuid": "5e1ec705-0020-4a7b-9c3d-1a2b3c4d5f20",
+          "value": null
+        },
+        {
+          "control_uuid": null,
+          "icon": null,
+          "nodes": [],
+          "rest_name": null,
+          "show_rest": false,
+          "title": "Solar",
+          "type": "Production",
+          "uuid": "5e1ec705-0021-4a7b-9c3d-1a2b3c4d5f21",
+          "value": null
+        },
+        {
+          "control_uuid": null,
+          "icon": null,
+          "nodes": [
+            {
+              "control_uuid": null,
+              "icon": null,
+              "nodes": [],
+              "rest_name": null,
+              "show_rest": false,
+              "title": "Kitchen",
+              "type": "Load",
+              "uuid": "5e1ec705-0023-4a7b-9c3d-1a2b3c4d5f23",
+              "value": null
+            }
+          ],
+          "rest_name": null,
+          "show_rest": false,
+          "title": "Ground floor",
+          "type": "Group",
+          "uuid": "5e1ec705-0022-4a7b-9c3d-1a2b3c4d5f22",
+          "value": null
+        }
+      ],
+      "platform": "loxone",
+      "power_unit": "kW",
+      "price_export": null,
+      "price_import": null,
+      "production_power": null,
+      "rest_name": null,
+      "room": "Parlour",
+      "show_rest": false,
+      "state_class": "measurement",
+      "storage_power": null,
+      "unit_of_measurement": "kW",
+      "uuid": "5e1ec705-0001-4a7b-9c3d-1a2b3c4d5f01"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "EFM",
+      "model_id": null,
+      "name": "Energy Flow",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec705-0001-4a7b-9c3d-1a2b3c4d5f01",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_energy_flow",
+    "original_name": "Energy Flow",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "power",
+      "original_icon": "mdi:transmission-tower",
+      "supported_features": 0,
+      "translation_key": "energy_flow_monitor",
+      "unit_of_measurement": "kW"
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec705-0001-4a7b-9c3d-1a2b3c4d5f01"
+  },
+  {
+    "attributes": {
       "category": "Energy",
       "connected_inputs": 1,
       "cool_demand": 0,
+      "device_class": "enum",
       "device_type": "ClimateController",
       "friendly_name": "Climate Controller US",
       "heat_demand": 0,
+      "options": [
+        "heating",
+        "cooling",
+        "idle"
+      ],
       "platform": "loxone",
       "room": "Garden",
       "uuid": "5e1ec706-0001-4a7b-9c3d-1a2b3c4d5eb1"
@@ -3003,16 +3430,22 @@
     "entity_id": "sensor.garden_climate_controller_us",
     "original_name": "Climate Controller US",
     "registry": {
-      "capabilities": null,
+      "capabilities": {
+        "options": [
+          "heating",
+          "cooling",
+          "idle"
+        ]
+      },
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": null,
+      "original_device_class": "enum",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "climate_controller",
       "unit_of_measurement": null
     },
-    "state": "Idle",
+    "state": "idle",
     "unique_id": "5e1ec706-0001-4a7b-9c3d-1a2b3c4d5eb1"
   },
   {
@@ -3052,7 +3485,7 @@
       "original_device_class": "temperature",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": "\u00b0C"
     },
     "state": "unavailable",
@@ -3095,7 +3528,7 @@
       "original_device_class": "energy",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": "kWh"
     },
     "state": "unavailable",
@@ -3123,7 +3556,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "text",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -3134,9 +3567,15 @@
       "category": "Energy",
       "connected_inputs": 1,
       "cool_demand": 0,
+      "device_class": "enum",
       "device_type": "ClimateController",
       "friendly_name": "Climate Controller",
       "heat_demand": 0,
+      "options": [
+        "heating",
+        "cooling",
+        "idle"
+      ],
       "platform": "loxone",
       "room": "Garden",
       "uuid": "63746c3a-0121-9696-ffff-1746520436f6000033"
@@ -3163,16 +3602,22 @@
     "entity_id": "sensor.garden_climate_controller",
     "original_name": "Climate Controller",
     "registry": {
-      "capabilities": null,
+      "capabilities": {
+        "options": [
+          "heating",
+          "cooling",
+          "idle"
+        ]
+      },
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": null,
+      "original_device_class": "enum",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "climate_controller",
       "unit_of_measurement": null
     },
-    "state": "Idle",
+    "state": "idle",
     "unique_id": "63746c3a-0121-9696-ffff-1746520436f6000033"
   },
   {
@@ -3196,7 +3641,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "text",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -3238,7 +3683,7 @@
       "original_device_class": "timestamp",
       "original_icon": "mdi:information-outline",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -3279,7 +3724,7 @@
       "original_device_class": null,
       "original_icon": "mdi:information-outline",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -3320,7 +3765,7 @@
       "original_device_class": null,
       "original_icon": "mdi:information-outline",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "7.1.0.28",
@@ -3364,7 +3809,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -3406,7 +3851,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "off",
@@ -3444,7 +3889,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -3482,7 +3927,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "timed_switch",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -3520,7 +3965,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -3573,7 +4018,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "text",
       "unit_of_measurement": null
     },
     "state": "unknown",

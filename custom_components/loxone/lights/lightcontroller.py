@@ -15,7 +15,7 @@ from .. import LoxoneEntity
 from ..const import SENDDOMAIN
 from ..light_actions import LightControllerActionsMixin
 from ..helpers import (get_or_create_device, hass_to_lox_position, lox2hass_mapped,
-                       lox_to_hass, parse_lox_json)
+                       parse_lox_json)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -44,8 +44,11 @@ DIMMER_TYPES = ("Dimmer", "EIBDimmer")
 
 
 # Per-subcontrol states the card shows (switch, dimmer and colour circuits and
-# the master). Switch: active; dimmer: position/min/max; colour: color/sequence.
-VALUE_STATE_KINDS = ("active", "position", "min", "max", "color", "sequence")
+# the master). Switch: active; dimmer: position/min/max; colour: color/sequence
+# and sequenceColorIdx (the running colour of the sequence, -1 if none runs).
+VALUE_STATE_KINDS = (
+    "active", "position", "min", "max", "color", "sequence", "sequenceColorIdx"
+)
 # Subcontrols that are not circuits but the master of the controller.
 MASTER_KEYS = ("masterValue", "masterColor")
 
@@ -113,6 +116,7 @@ def manual_mode_is_on(states: dict, kinds: dict, master_uuid, master_position) -
 class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEntity):
     """Representation of a Light Controller V2."""
 
+    _attr_translation_key = "light_controller_v2"
     # Large and fast changing: no use for the recorder.
     _unrecorded_attributes = frozenset(
         {"moods", "active_moods", "favorite_moods", "additional_moods", "circuits",
@@ -301,7 +305,9 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
                 SENDDOMAIN,
                 dict(
                     uuid=self._master_value_uuid,
-                    value=hass_to_lox_position(kwargs[ATTR_BRIGHTNESS]),
+                    value=hass_to_lox_position(
+                        kwargs[ATTR_BRIGHTNESS], self._master_min, self._master_max
+                    ),
                 ),
             )
         elif kwargs == {}:
@@ -390,21 +396,20 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
 
         if self._master_position_uuid and self._master_position_uuid in event.data:
             self._master_position_loxone = event.data[self._master_position_uuid]
-            if (
-                self._master_min is not None
-                and self._master_max is not None
-                and self._master_min != "unknown"
-                and self._master_max != "unknown"
-            ):
-                self._attr_brightness = lox2hass_mapped(
-                    event.data[self._master_position_uuid],
-                    self._master_max,
-                )
-            else:
-                self._attr_brightness = lox_to_hass(
-                    event.data[self._master_position_uuid]
-                )
             request_update = True
+
+        if (
+            self._master_position_loxone is not None
+            and {
+                self._master_position_uuid,
+                self._master_min_uuid,
+                self._master_max_uuid,
+            }
+            & event.data.keys()
+        ):
+            self._attr_brightness = lox2hass_mapped(
+                self._master_position_loxone, self._master_min, self._master_max
+            )
 
         # Per-circuit subcontrol states (Switch "active", Dimmer
         # "position") - they decide is_on in manual mode (#536). The
@@ -469,6 +474,12 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
                         value = parse_lox_json(value) if value else None
                     except (TypeError, ValueError):
                         continue
+                elif kind == "sequenceColorIdx":
+                    # The Miniserver sends every number as a float.
+                    try:
+                        value = int(value)
+                    except (TypeError, ValueError, OverflowError):
+                        continue
                 self._values.setdefault(key, {})[kind] = value
                 request_update = True
 
@@ -513,6 +524,8 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
         for kind in ("position", "min", "max", "color", "sequence"):
             if kind in values:
                 out[kind] = values[kind]
+        if "sequenceColorIdx" in values:
+            out["sequence_index"] = values["sequenceColorIdx"]
         return out
 
     @property

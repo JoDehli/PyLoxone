@@ -9,6 +9,7 @@ https://github.com/JoDehli/PyLoxone
 """
 
 import asyncio
+import base64
 import logging
 import re
 from functools import cached_property, partial
@@ -23,7 +24,8 @@ from homeassistant.const import (CONF_HOST, CONF_PASSWORD, CONF_PORT,
                                  EVENT_HOMEASSISTANT_STOP)
 from homeassistant.core import HomeAssistant, SupportsResponse
 from homeassistant.exceptions import (ConfigEntryAuthFailed, ConfigEntryError,
-                                      ConfigEntryNotReady, HomeAssistantError)
+                                      ConfigEntryNotReady, HomeAssistantError,
+                                      ServiceValidationError)
 from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import device_registry as dr
@@ -52,13 +54,16 @@ from .coordinator import (LoxoneCoordinator, clear_stored_token,
 from .issues import (create_public_key_issue, create_remote_connect_issue,
                      delete_all_issues, delete_public_key_issue,
                      delete_remote_connect_issue, update_https_issues)
-from .helpers import is_placeholder_value_table
+from .helpers import (history_max_entries, is_placeholder_value_table,
+                      parse_control_lock)
 from .miniserver import get_miniserver_from_hass
 from .structure_cache import async_remove_structure_cache
+from .tracker import (miniserver_time_uuid, miniserver_time_zone,
+                      parse_tracker_entries, tracker_state_uuid)
 from pyloxone_api.exceptions import (LoxoneAuthEscalatedError,
                                       LoxoneCommandError,
                                       LoxoneConnectionClosedOk,
-                                      LoxoneConnectionError,
+                                      LoxoneConnectionError, LoxoneException,
                                       LoxoneOutOfServiceException,
                                       LoxonePublicKeyMismatchError,
                                       LoxoneRemoteConnectDeniedError,
@@ -229,7 +234,7 @@ def _resolve_command_target(
 async def _async_handle_websocket_command(hass: HomeAssistant, call) -> None:
     """Handle websocket command services."""
     value = call.data.get(ATTR_VALUE, DEFAULT)
-    coordinator, entity_uuid = _resolve_command_target(hass, call)
+    coordinator, entity_uuid = _resolve_control(hass, call)
     await coordinator.api.send_websocket_command(entity_uuid, value)
 
 
@@ -239,7 +244,7 @@ async def _async_handle_secured_websocket_command(
     """Handle secured websocket command services."""
     value = call.data.get(ATTR_VALUE, DEFAULT)
     code = call.data.get(ATTR_CODE, DEFAULT)
-    coordinator, entity_uuid = _resolve_command_target(hass, call)
+    coordinator, entity_uuid = _resolve_control(hass, call)
     await coordinator.api.send_secured_websocket_command(entity_uuid, value, code)
 
 
@@ -256,19 +261,35 @@ def _resolve_control(hass: HomeAssistant, call) -> tuple[LoxoneCoordinator, str]
     return coordinator, uuid
 
 
-def _has_control_notes(structure_file: dict, uuid: str) -> bool:
-    controls = list((structure_file.get("controls") or {}).items())
+def _find_control(structure_file: dict | None, uuid: str) -> dict:
+    """The control or subcontrol with ``uuid``, empty if there is none."""
+    controls = list(((structure_file or {}).get("controls") or {}).items())
     while controls:
         key, control = controls.pop()
         if key == uuid:
-            return bool(control.get("hasControlNotes"))
+            return control
         controls.extend((control.get("subControls") or {}).items())
-    return False
+    return {}
 
 
 async def _async_handle_get_control_history(hass: HomeAssistant, call) -> dict:
-    """Return the activity log the Miniserver keeps for a control."""
+    """Return the activity log of a control, empty if it has none."""
     coordinator, uuid = _resolve_control(hass, call)
+    control = _find_control(coordinator.api.structure_file, uuid)
+    if tracker_uuid := tracker_state_uuid(control):
+        states = coordinator.presence_log_states
+        if tracker_uuid not in states:
+            raise HomeAssistantError(
+                f"The Miniserver has not sent the activity log of '{uuid}' yet"
+            )
+        time_zone = miniserver_time_zone(
+            states.get(miniserver_time_uuid(coordinator.api.structure_file))
+        )
+        return {"entries": parse_tracker_entries(states[tracker_uuid], time_zone)}
+    # Without ``hasHistory``, some controls answer with something else than a
+    # list and the request ends in a timeout.
+    if not (control.get("details") or {}).get("hasHistory"):
+        return {"entries": []}
     try:
         entries = await coordinator.api.get_control_history(uuid)
     except (
@@ -283,10 +304,30 @@ async def _async_handle_get_control_history(hass: HomeAssistant, call) -> dict:
     return {"entries": entries}
 
 
+async def _async_handle_get_energy_flow(hass: HomeAssistant, call) -> dict:
+    """Return the values of an energy flow monitor for a period."""
+    # Imported here: the module needs LoxoneEntity from this package.
+    from .energy_flow_monitor import async_get_energy_flow
+
+    if not (call.data.get("uuid") or call.data.get(ATTR_DEVICE)):
+        raise ServiceValidationError(
+            "Specify the energy flow monitor with 'device' or 'uuid'"
+        )
+    coordinator, uuid = _resolve_control(hass, call)
+    try:
+        return await async_get_energy_flow(
+            coordinator.api, uuid, call.data["period"], call.data.get("nodes")
+        )
+    except (LoxoneException, LoxoneConnectionError) as err:
+        raise HomeAssistantError(
+            f"Could not get the energy flow of '{uuid}': {err}"
+        ) from err
+
+
 async def _async_handle_get_control_notes(hass: HomeAssistant, call) -> dict:
     """Return the note ("help text") of a control, empty if it has none."""
     coordinator, uuid = _resolve_control(hass, call)
-    if not _has_control_notes(coordinator.api.structure_file or {}, uuid):
+    if not _find_control(coordinator.api.structure_file, uuid).get("hasControlNotes"):
         return {"notes": ""}
     try:
         notes = await coordinator.api.get_control_notes(uuid)
@@ -300,6 +341,28 @@ async def _async_handle_get_control_notes(hass: HomeAssistant, call) -> dict:
             f"Could not get the note of '{uuid}': {err}"
         ) from err
     return {"notes": notes}
+
+
+async def _async_handle_get_icon(hass: HomeAssistant, call) -> dict:
+    """Return the picture that an entity's ``loxone_icon`` names."""
+    coordinator, _ = _resolve_command_target(hass, call)
+    entity_id = call.data[ATTR_DEVICE]
+    state = hass.states.get(entity_id)
+    path = state.attributes.get("loxone_icon") if state else None
+    if not path:
+        raise ServiceValidationError(f"'{entity_id}' has no icon from Loxone")
+    try:
+        content_type, content = await coordinator.icons.async_get(
+            coordinator.api, path
+        )
+    except (LoxoneException, LoxoneConnectionError, ValueError) as err:
+        raise HomeAssistantError(
+            f"Could not get the icon of '{entity_id}': {err}"
+        ) from err
+    return {
+        "content_type": content_type,
+        "content": base64.b64encode(content).decode("ascii"),
+    }
 
 
 async def _async_sync_areas_with_loxone(hass: HomeAssistant, data={}) -> None:
@@ -393,6 +456,9 @@ async def async_remove_entry(hass, config_entry) -> None:
 
 async def async_unload_entry(hass, config_entry):
     """Completely unloads the Loxone integration and closes all connections."""
+    if not await hass.config_entries.async_unload_platforms(config_entry, LOXONE_PLATFORMS):
+        return False
+
     # Get the Miniserver instance from hass.data
     coordinator = None
     for co in getattr(hass.data.get(DOMAIN, {}), "values", lambda: [])():
@@ -435,11 +501,7 @@ async def async_unload_entry(hass, config_entry):
     # cover entity services belong to the platform (HA manages them).
     # Removing them would break every other loaded Miniserver.
 
-    # Unload
-    unload_ok = await hass.config_entries.async_unload_platforms(
-        config_entry, LOXONE_PLATFORMS
-    )
-    return unload_ok
+    return True
 
 
 async def async_setup(hass, config):
@@ -477,11 +539,36 @@ async def async_setup(hass, config):
             partial(_async_handle_get_control_history, hass),
             supports_response=SupportsResponse.ONLY,
         )
+    if not hass.services.has_service(DOMAIN, "get_energy_flow"):
+        hass.services.async_register(
+            DOMAIN,
+            "get_energy_flow",
+            partial(_async_handle_get_energy_flow, hass),
+            schema=vol.Schema(
+                {
+                    vol.Exclusive("uuid", "control"): cv.string,
+                    vol.Exclusive(ATTR_DEVICE, "control"): cv.entity_id,
+                    vol.Optional("period", default="actual"): vol.In(
+                        ("actual", "day", "week", "month", "year", "lifetime")
+                    ),
+                    vol.Optional("nodes"): vol.All(cv.ensure_list, [cv.string]),
+                }
+            ),
+            supports_response=SupportsResponse.ONLY,
+        )
     if not hass.services.has_service(DOMAIN, "get_control_notes"):
         hass.services.async_register(
             DOMAIN,
             "get_control_notes",
             partial(_async_handle_get_control_notes, hass),
+            supports_response=SupportsResponse.ONLY,
+        )
+    if not hass.services.has_service(DOMAIN, "get_icon"):
+        hass.services.async_register(
+            DOMAIN,
+            "get_icon",
+            partial(_async_handle_get_icon, hass),
+            schema=vol.Schema({vol.Required(ATTR_DEVICE): cv.entity_id}),
             supports_response=SupportsResponse.ONLY,
         )
 
@@ -939,6 +1026,7 @@ async def async_setup_entry(hass, config_entry):
             async_dispatcher_send(
                 hass, intercom_state_signal(config_entry.entry_id), intercom_states
             )
+        coordinator.update_presence_log_states(message)
         hass.bus.async_fire(EVENT, message)
 
     async def loxone_discovered(event):
@@ -1119,6 +1207,7 @@ async def async_setup_entry(hass, config_entry):
         if not coordinator.connection_available:
             # Never show Intercom values of a session that is gone.
             coordinator.intercom_state_values.clear()
+            coordinator.presence_log_states.clear()
         _LOGGER.debug("Loxone connection state: %s", state)
         # A reconnect re-reads the structure file, e.g. after the Miniserver
         # rebooted into a new firmware: let the device follow.
@@ -1242,6 +1331,18 @@ class LoxoneEntity(Entity):
     @DynamicAttrs
     """
 
+    # Home Assistant translates attribute names per domain and translation key.
+    # This one covers the common attributes; an entity with attributes of its
+    # own sets its own key (see ``entity`` in translations/*.json).
+    _attr_translation_key = "control"
+
+    # The ``jLocked`` state of the control ("Locking controls" in the
+    # structure file). The Miniserver itself ignores commands to a locked
+    # control, but answers them like any other.
+    _lock_uuid: str | None = None
+    _control_locked: bool | None = None
+    _control_lock_reason: str | None = None
+
     def __init__(self, **kwargs):
         for key in kwargs:
             if not hasattr(self, key):
@@ -1279,13 +1380,27 @@ class LoxoneEntity(Entity):
             self._attr_extra_state_attributes["room"] = kwargs["room"]
         if "cat" in kwargs and kwargs["cat"]:
             self._attr_extra_state_attributes["category"] = kwargs["cat"]
+        # Only if the control has been given an icon of its own.
+        loxone_icon = kwargs.get("defaultIcon")
+        if loxone_icon and isinstance(loxone_icon, str):
+            self._attr_extra_state_attributes["loxone_icon"] = loxone_icon
+        self._set_history_max_entries(kwargs.get("details"))
+
+    def _set_history_max_entries(self, details: dict | None) -> None:
+        """Say that the control has an activity log (``get_control_history``)."""
+        if maximum := history_max_entries(details):
+            self._attr_extra_state_attributes["history_max_entries"] = maximum
 
     async def async_added_to_hass(self):
         """Subscribe to device events."""
         # ``async_on_remove`` unsubscribes when the entity is removed
         # (unload / reload); otherwise every reload would leave one
         # stale ``event_handler`` per entity on the bus.
-        self.listener = self.hass.bus.async_listen(EVENT, self.event_handler)
+        self._lock_uuid = self._find_lock_uuid()
+        if self._lock_uuid:
+            # Unknown until the first value arrives.
+            self._set_lock_attributes(None, None)
+        self.listener = self.hass.bus.async_listen(EVENT, self._handle_event)
         self.async_on_remove(self.listener)
         # Rewrite the state when the connection goes up or down, so
         # ``available`` follows it without waiting for the next value.
@@ -1305,6 +1420,39 @@ class LoxoneEntity(Entity):
 
     async def event_handler(self, e):
         pass
+
+    async def _handle_event(self, e) -> None:
+        """Read the lock state, then let the entity handle its own states.
+
+        Here and not in ``event_handler``, which most entities override
+        without calling the base method.
+        """
+        lock_changed = bool(self._lock_uuid) and self._lock_uuid in e.data
+        if lock_changed:
+            locked, reason = parse_control_lock(e.data[self._lock_uuid])
+            self._set_lock_attributes(bool(locked), (reason or None) if locked else None)
+        await self.event_handler(e)
+        if lock_changed:
+            self.async_write_ha_state()
+
+    def _find_lock_uuid(self) -> str | None:
+        """The ``jLocked`` state, for the main entity of a control only."""
+        uuid = getattr(self, "uuidAction", None)
+        if not uuid or self.unique_id != uuid:
+            return None
+        states = getattr(self, "states", None)
+        if not isinstance(states, dict):
+            states = (getattr(self, "control", None) or {}).get("states")
+        return states.get("jLocked") if isinstance(states, dict) else None
+
+    def _set_lock_attributes(self, locked: bool | None, reason: str | None) -> None:
+        self._control_locked = locked
+        self._control_lock_reason = reason
+        self._attr_extra_state_attributes = {
+            **self._attr_extra_state_attributes,
+            "locked": locked,
+            "locked_reason": reason,
+        }
 
     def _connection_available(self) -> bool:
         """Return False while the Loxone connection is down.
