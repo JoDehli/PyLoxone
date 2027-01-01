@@ -111,10 +111,11 @@ async def test_start_mode_timer(controller):
 
 @pytest.mark.parametrize(("mode_after", "number"), [("auto", 1), ("heating", 2), ("off", 0)])
 async def test_stop_mode_timer(controller, mode_after, number):
-    """Never the 0/0/0 of the Loxone app, unless the mode afterwards is off."""
+    """The Miniserver ignores the modes of the stop command, so the mode is set after it."""
     ctrl = await controller()
     assert await ctrl.call("stop_climate_controller_mode_timer", mode_after=mode_after) == [
-        (ctrl.uuid, f"startmodetimer/{number}/0/{number}")
+        (ctrl.uuid, f"startmodetimer/{number}/0/{number}"),
+        (ctrl.uuid, f"setMode/{number}"),
     ]
 
 

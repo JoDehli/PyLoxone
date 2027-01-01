@@ -61,6 +61,13 @@ data:
   mode_after: auto                # when it has ended
 ```
 
+The Miniserver should change to `mode_after` itself, but not at once. In a test with
+firmware 17.3.12.11 and no heating demand, the Heating and Cooling Controller
+took about 10 seconds. The HVAC Controller still had the mode of the timer 80
+seconds after the end, also when the timer was started in the Loxone app. If you
+need the change at a certain time, use an automation that calls
+`loxone.set_climate_controller_mode`.
+
 ```yaml
 action: loxone.stop_climate_controller_mode_timer
 target:

@@ -126,7 +126,7 @@ def test_select_locked_false_for_locked_zero_json():
 
     asyncio.run(
         select.event_handler(
-            SimpleNamespace(data={"uuid-lock": '{"locked": 0, "reason": "Urlaub."}'})
+            SimpleNamespace(data={"uuid-lock": '{"locked": 0, "reason": ""}'})
         )
     )
 
@@ -214,6 +214,8 @@ def test_parse_control_lock_numbers():
 def test_parse_control_lock_json():
     assert parse_control_lock('{"locked": 1, "reason": "Manuell"}') == (1, "Manuell")
     assert parse_control_lock('{"locked": 0}') == (0, "")
+    # A reason without a lock: locked by logic, as in the Loxone app.
+    assert parse_control_lock('{"locked": 0, "reason": "Holiday"}') == (2, "Holiday")
     # Out-of-range and unreadable values read as not locked, never block.
     assert parse_control_lock('{"locked": 7}') == (0, "")
     assert parse_control_lock('{"locked": "x"}') == (0, "")

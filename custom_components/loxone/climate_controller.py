@@ -266,10 +266,12 @@ class ClimateControllerMixin:
     async def stop_mode_timer(self, mode_after: str) -> None:
         """End a running timer now and change to ``mode_after``."""
         self._require_mode_timer()
-        # An end of 0 stops the timer. The specification does not say if the first
-        # mode is still used then, so both are the mode that was asked for.
+        # An end of 0 stops the timer, but the Miniserver ignores the modes sent with
+        # it: the Heating and Cooling Controller changes to the one given at the
+        # start, the HVAC Controller keeps its mode. So set the mode afterwards.
         number = MODES[mode_after]
         await self._send_command(f"startmodetimer/{number}/0/{number}")
+        await self._send_command(f"setMode/{number}")
 
     async def set_outdoor_temperature_limits(self, **limits: float) -> None:
         """Outdoor temperatures below which not to cool, above which not to heat."""
