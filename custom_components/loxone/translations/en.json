@@ -692,7 +692,11 @@
             "name": "Current position (Loxone)"
           },
           "current_shade_mode": {
-            "name": "Shading mode"
+            "name": "Shading mode",
+            "state": {
+              "shading_on": "Shading on",
+              "shading_off": "Shading off"
+            }
           },
           "device_online": {
             "name": "Device online"
@@ -1240,6 +1244,11 @@
         }
       },
       "climate_controller": {
+        "state": {
+          "heating": "Heating",
+          "cooling": "Cooling",
+          "idle": "Idle"
+        },
         "state_attributes": {
           "capabilities": {
             "name": "Capabilities"
@@ -1697,14 +1706,33 @@
         "state": {
           "none": "None",
           "presence": "Presence",
-          "window_open": "Window Open",
-          "comfort_override": "Comfort Override",
-          "eco_override": "Eco Override",
-          "eco_plus_override": "Eco+ Override",
-          "prepare_heat_up": "Prepare State Heat Up",
-          "prepare_cool_down": "Prepare State Cool Down",
+          "window_open": "Window open",
+          "comfort_override": "Comfort override",
+          "eco_override": "Eco override",
+          "eco_plus_override": "Eco+ override",
+          "prepare_heat_up": "Preparing to heat up",
+          "prepare_cool_down": "Preparing to cool down",
           "overridden_by_source": "Overridden by source",
-          "fixed": "Fixed Setpoint"
+          "cooling_forbidden": "Cooling forbidden",
+          "heating_forbidden": "Heating forbidden",
+          "manual": "Manual",
+          "no_cooling_available": "No cooling available",
+          "no_heating_available": "No heating available",
+          "low_request": "Low request",
+          "pause_timer": "Pause timer",
+          "different_mode": "Different mode",
+          "load_shedding": "Load shedding",
+          "locked": "Locked",
+          "device_offline": "Device offline",
+          "different_mode_than_central": "Different mode than central",
+          "air_device_inactive": "Air device inactive",
+          "mode_differs_from_ac_central": "Mode differs from AC central",
+          "mode_differs_from_ac_unit": "Mode differs from AC unit",
+          "heating_outdoor_temperature_limit": "Heating blocked by outdoor temperature limit",
+          "cooling_outdoor_temperature_limit": "Cooling blocked by outdoor temperature limit",
+          "heating_mode_disabled": "Heating mode disabled",
+          "cooling_mode_disabled": "Cooling mode disabled",
+          "ac_silent_mode": "AC silent mode"
         },
         "state_attributes": {
           "category": {

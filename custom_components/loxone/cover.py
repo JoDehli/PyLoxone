@@ -721,9 +721,9 @@ class LoxoneJalousie(ControlEntity, CoverEntity):
             and self.current_cover_position is not None
             and self.current_cover_position < 10
         ):
-            return "shading on"
+            return "shading_on"
         else:
-            return " "
+            return "shading_off"
 
     def _lock_attributes(self) -> dict[str, Any]:
         """Lock and safety shutdown, only what the blind has."""

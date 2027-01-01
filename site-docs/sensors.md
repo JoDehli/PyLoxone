@@ -206,3 +206,46 @@ source or weather integration, so the room entity does not duplicate them.
 The diagnostics do not change the standard climate state, its commands
 or target/range semantics. See the [Loxone structure-file specification](https://www.loxone.com/enen/wp-content/uploads/sites/3/2026/04/1700_Structure-File.pdf)
 (pp. 73–76).
+
+## States for automations
+
+Home Assistant shows these states in your language. In automations, templates and the developer tools they have fixed names. Up to version 0.18.0 they were English texts; an automation that compares with an old value has to be changed.
+
+**Override Reason** of the Intelligent Room Controller V2:
+
+| Old state | New state |
+|---|---|
+| `None` | `none` |
+| `Presence` | `presence` |
+| `Window Open` | `window_open` |
+| `Comfort Override` | `comfort_override` |
+| `Eco Override` | `eco_override` |
+| `Eco+ Override` | `eco_plus_override` |
+| `Prepare State Heat Up` | `prepare_heat_up` |
+| `Prepare State Cool Down` | `prepare_cool_down` |
+| `Overridden by source` | `overridden_by_source` |
+| `Cooling Forbidden` | `cooling_forbidden` |
+| `Heating Forbidden` | `heating_forbidden` |
+| `Manual` | `manual` |
+| `No Cooling Available` | `no_cooling_available` |
+| `No Heating Available` | `no_heating_available` |
+| `Low request` | `low_request` |
+| `Pause timer` | `pause_timer` |
+| `Different mode` | `different_mode` |
+| `Load shedding` | `load_shedding` |
+| `Locked` | `locked` |
+| `Device offline` | `device_offline` |
+| `Different mode than central` | `different_mode_than_central` |
+| `Air device inactive` | `air_device_inactive` |
+| `Mode differs from AC central` | `mode_differs_from_ac_central` |
+| `Mode differs from AC unit` | `mode_differs_from_ac_unit` |
+| `Heating blocked by outdoor temperature limit` | `heating_outdoor_temperature_limit` |
+| `Cooling blocked by outdoor temperature limit` | `cooling_outdoor_temperature_limit` |
+| `Heating mode disabled` | `heating_mode_disabled` |
+| `Cooling mode disabled` | `cooling_mode_disabled` |
+| `AC silent mode` | `ac_silent_mode` |
+| `Unknown (29)` | `unknown_29` (any number that is not in the list) |
+
+**ClimateController, HVAC Controller:** `Heating (3)` is now `heating`, `Cooling (2)` is `cooling` and `Idle` is `idle`. The number of rooms is in the attributes `heat_demand` and `cool_demand`.
+
+**Jalousie**, attribute `current_shade_mode`: `shading on` is now `shading_on`, and the blank value is `shading_off`.
