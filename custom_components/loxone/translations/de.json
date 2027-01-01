@@ -334,6 +334,16 @@
         }
       }
     },
+    "sync_areas": {
+      "name": "Bereiche synchronisieren",
+      "description": "Weist den Loxone-Entitäten Bereiche anhand ihres Raums in Loxone zu. Existiert ein Bereich nicht, bleiben die zugehörigen Entitäten unverändert.",
+      "fields": {
+        "create_areas": {
+          "name": "Bereiche anlegen",
+          "description": "Legt Bereiche an, die in Home Assistant noch nicht existieren."
+        }
+      }
+    },
     "enable_sun_automation": {
       "name": "Sonnenautomatisierung aktivieren",
       "description": "Sonnenautomatisierung für Loxone Jalousie aktivieren"

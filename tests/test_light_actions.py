@@ -15,6 +15,7 @@ from homeassistant.exceptions import ServiceValidationError
 from test_light_commands import _controller
 
 from custom_components.loxone.light_actions import ACTIONS, async_handle_action
+from custom_components.loxone.lights.lightcontroller import LoxoneLightControllerV2
 
 COMPONENT = Path(__file__).parent.parent / "custom_components" / "loxone"
 UUID = "lc-uuid"
@@ -573,6 +574,54 @@ def test_attributes_from_the_states():
         "tw_max": 6500,
         "color": "temp(51,3691)",
     }
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [(-1.0, -1), (0.0, 0), (2.0, 2), ("1", 1)],
+)
+def test_sequence_index_of_circuits_and_master_color(value, expected):
+    def picker(name, key):
+        return {
+            "name": name,
+            "type": "ColorPickerV2",
+            "uuidAction": f"{UUID}/{key}",
+            "details": {"pickerType": "Rgb"},
+            "states": {
+                "color": f"{key}-color",
+                "sequence": f"{key}-seq",
+                "sequenceColorIdx": f"{key}-idx",
+            },
+        }
+
+    controller = LoxoneLightControllerV2(
+        uuidAction=UUID,
+        name="Light",
+        states={},
+        room="", cat="", details={},
+        async_add_devices=lambda *args, **kwargs: None,
+        subControls={
+            f"{UUID}/AI14": picker("RGB", "AI14"),
+            f"{UUID}/masterColor": picker("Master", "masterColor"),
+        },
+    )
+    controller.async_schedule_update_ha_state = lambda *_: None
+
+    def attributes():
+        attrs = controller.extra_state_attributes
+        return attrs["circuits"][0], attrs["master_color"]
+
+    # Nothing received yet: no claim that a sequence runs or not.
+    assert all("sequence_index" not in values for values in attributes())
+
+    for key in ("AI14", "masterColor"):
+        asyncio.run(controller.event_handler(SimpleNamespace(data={f"{key}-idx": value})))
+    assert [values["sequence_index"] for values in attributes()] == [expected, expected]
+    assert all(type(values["sequence_index"]) is int for values in attributes())
+
+    # A value that is no number leaves the last one.
+    asyncio.run(controller.event_handler(SimpleNamespace(data={"AI14-idx": ""})))
+    assert attributes()[0]["sequence_index"] == expected
 
 
 # --- manual mood with colour circuits ----------------------------------------

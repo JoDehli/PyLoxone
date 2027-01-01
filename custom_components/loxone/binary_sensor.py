@@ -28,6 +28,7 @@ from .controls import SetupContext, build_control_entities
 from .controls.base import ControlEntity
 from .helpers import get_datetime_from_loxone, get_or_create_device
 from .miniserver import get_miniserver_from_hass
+from .tracker import tracker_max_entries
 
 _LOGGER = logging.getLogger(__name__)
 NEW_SENSOR = "binairy_sensors"
@@ -236,6 +237,8 @@ class LoxonePresenceSensor(LoxoneDigitalSensor):
 
     def __init__(self, control: dict):
         super().__init__(control)
+        # Its log is a sub-control, so it has no ``hasHistory`` of its own.
+        self._set_history_max_entries({"hasHistory": tracker_max_entries(control)})
         self._times: dict[str, str | None] = {}
         self._locked: bool | None = None
         self._locked_reason: str | None = None

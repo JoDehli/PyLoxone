@@ -27,7 +27,11 @@ data:
 response_variable: log
 ```
 
-The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
+The log of a presence detector has only `ts` and `what`. The Miniserver sends its times as local time, without a time zone. If Home Assistant and the Miniserver are in different time zones, entries from before the last change to or from daylight saving time can be an hour off.
+
+If the control has no log, `entries` is empty. The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
+
+Not every control has a log. The entities of those that do have the attribute `history_max_entries`: the most entries the Miniserver keeps, not how many there are now.
 
 ## Values of an energy flow monitor
 
@@ -63,6 +67,10 @@ data:
   device: light.living_room
 response_variable: note
 ```
+
+## Icon of a control
+
+If a control has been given an icon of its own in Loxone Config, its entities have the attribute `loxone_icon` with the name of the file on the Miniserver, for example `IconsFilled/house.svg`. A "Status" block has the icon of its current state. Home Assistant itself does not show the icon; a dashboard card can use the attribute.
 
 ## Moving a blind or window step by step
 

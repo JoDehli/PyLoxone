@@ -88,9 +88,12 @@ class ControlEntity(LoxoneEntity):
             name=f"{name} {suffix}" if suffix else name,
             room=control.get("room", ""),
             cat=control.get("cat", ""),
+            defaultIcon=control.get("defaultIcon"),
         )
         self.control = control
         self.type = control.get("type", "")
+        # ``details`` is a property here, so it is not among the arguments above.
+        self._set_history_max_entries(self.details)
         self._attr_unique_id = control["uuidAction"] if key is None else f"{control['uuidAction']}-{key}"
         if icon:
             self._attr_icon = icon
