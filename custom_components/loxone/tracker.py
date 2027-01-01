@@ -18,14 +18,25 @@ from homeassistant.util import dt as dt_util
 _LINE_BREAK = "\x14"
 
 
+def _tracker(control: dict) -> dict:
+    """The sub-control with the log of a presence detector, or nothing."""
+    if control.get("type") == "PresenceDetector":
+        for sub in (control.get("subControls") or {}).values():
+            if sub.get("type") == "Tracker":
+                return sub
+    return {}
+
+
 def tracker_state_uuid(control: dict) -> str | None:
     """The uuid of the state with the log of a presence detector."""
-    if control.get("type") != "PresenceDetector":
+    return (_tracker(control).get("states") or {}).get("entries")
+
+
+def tracker_max_entries(control: dict) -> int | None:
+    """The most entries the log of a presence detector can have."""
+    if not tracker_state_uuid(control):
         return None
-    for sub in (control.get("subControls") or {}).values():
-        if sub.get("type") == "Tracker":
-            return (sub.get("states") or {}).get("entries")
-    return None
+    return (_tracker(control).get("details") or {}).get("maxEntries")
 
 
 def miniserver_time_uuid(structure_file: dict | None) -> str | None:

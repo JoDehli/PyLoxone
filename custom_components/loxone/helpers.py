@@ -330,6 +330,26 @@ def get_datetime_from_loxone(timestamp: float):
     return dt_util.utc_from_timestamp(timestamp)
 
 
+# What the Loxone app takes as the maximum when ``hasHistory`` is ``true``.
+DEFAULT_HISTORY_MAX_ENTRIES = 20
+
+
+def history_max_entries(details: dict | None) -> int | None:
+    """The most entries the activity log of a control can have.
+
+    ``details.hasHistory`` is this maximum, not the number of entries, or
+    ``true``. ``None`` if it is missing or 0: the control has no log.
+    """
+    value = (details or {}).get("hasHistory")
+    if value is True:
+        return DEFAULT_HISTORY_MAX_ENTRIES
+    try:
+        maximum = int(value or 0)
+    except (TypeError, ValueError):
+        return None
+    return maximum if maximum > 0 else None
+
+
 # Device classes a keyword rule must not set: their state is not a number
 # with a unit, so a Loxone analog value can never fit them.
 _NON_NUMERIC_DEVICE_CLASSES = frozenset({"date", "enum", "timestamp"})
