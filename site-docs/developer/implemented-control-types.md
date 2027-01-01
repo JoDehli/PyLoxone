@@ -22,7 +22,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `Jalousie` | `controls/covers.py` → `cover.py` | implemented | `up/pulse`, `down/pulse`, `up`/`UpOff` and `down`/`DownOff` are used by the action `loxone.step_cover`. Commands `manualPosBlind`, `setAdjustingEndPos`, `endPosAdjustment` not used. States `locked` and `safetyActive` are not exposed |
+| `Jalousie` | `controls/covers.py` → `cover.py` | implemented | `up/pulse`, `down/pulse`, `up`/`UpOff` and `down`/`DownOff` are used by the action `loxone.step_cover`. Commands `manualPosBlind`, `setAdjustingEndPos`, `endPosAdjustment` not used. States `locked`, `safetyActive` (bit 0 wind alarm, bit 1 open door or window, as in the Loxone app), `autoAllowed`, `infoText` and `deviceState` are read as attributes |
 | `Window` | `controls/covers.py` → `cover.py` | implemented | `open/on`, `open/off`, `close/on` and `close/off` are used by the action `loxone.step_cover`. `slightlyOpen/` is exposed as the service `loxone.window_slightly_open`; `lockedReason` and the window type are read as attributes |
 | `Gate` | `controls/covers.py` → `cover.py` | implemented | `preventOpen` / `preventClose` are the attributes `prevent_open` / `prevent_close`. `partiallyOpen` (spelled as in the Loxone web interface, `PartiallyOpen` in the structure file) is used by the action `loxone.gate_partially_open`; the command was checked on a Miniserver from a closed gate. Commands `forceOpen`, `forceClose`, `getState` not used |
 | `WindowMonitor` | `controls/window_monitor.py` → `binary_sensor.py`, `sensor.py` | implemented | |
@@ -32,12 +32,12 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `Switch` | `controls/basic.py` → `switch.py` | implemented | States `lockedOn`, `jLocked` not used |
+| `Switch` | `controls/basic.py` → `switch.py` | implemented | State `lockedOn` not used |
 | `TimedSwitch` | `controls/basic.py` → `switch.py` | implemented | `turn_on` sends `pulse`, but nothing when a comfort switch (`isStairwayLs` false) is already on, because `pulse` would turn it off; the permanent `on` command is missing |
 | `Pushbutton` | `controls/basic.py` → `button.py` | implemented | Only `pulse`; `on` / `off` missing |
-| `Slider` | `controls/basic.py` → `number.py` | implemented | States `error`, `jLocked` not used |
-| `ValueSelector` | `controls/basic.py` → `number.py` | implemented | States `increaseOnly`, `jLocked` not used |
-| `TextInput` | `controls/basic.py` → `sensor.py`, `text.py` | implemented | `jLocked` and limits not used |
+| `Slider` | `controls/basic.py` → `number.py` | implemented | State `error` not used |
+| `ValueSelector` | `controls/basic.py` → `number.py` | implemented | State `increaseOnly` not used |
+| `TextInput` | `controls/basic.py` → `sensor.py`, `text.py` | implemented | Limits not used |
 | `Radio` | `controls/radio.py` → `select.py` | implemented | `jLocked` is decoded and a locked block rejects selections. Commands `next` / `prev` missing |
 | `UpDownDigital`, `LeftRightDigital` | – | missing | "UpDownLeftRight digital" in the structure file |
 | `UpDownAnalog`, `LeftRightAnalog` | – | missing | "UpDownLeftRight analog" in the structure file |

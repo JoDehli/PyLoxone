@@ -3250,6 +3250,8 @@
       "friendly_name": "Energy Flow",
       "grid_power": null,
       "icon": "mdi:transmission-tower",
+      "locked": null,
+      "locked_reason": null,
       "nodes": [
         {
           "control_uuid": null,

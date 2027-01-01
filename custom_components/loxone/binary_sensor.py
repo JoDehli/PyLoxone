@@ -274,10 +274,12 @@ class LoxonePresenceSensor(LoxoneDigitalSensor):
             if state in self.states
         }
         if "locked" in self.states:
-            attributes["locked"] = self._locked
+            attributes["locked"] = True if self._control_locked else self._locked
         if "infoText" in self.states:
             # The Miniserver sends a text without a lock, too ("Off / Lock").
-            attributes["locked_reason"] = self._locked_reason if self._locked else None
+            attributes["locked_reason"] = self._control_lock_reason or (
+                self._locked_reason if self._locked else None
+            )
         if "time" in self.states:
             attributes["overrun_time"] = self._overrun_time
         return attributes
