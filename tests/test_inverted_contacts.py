@@ -6,8 +6,8 @@ import pytest
 from homeassistant.const import STATE_OFF, STATE_ON
 from homeassistant.helpers import entity_registry as er
 
-from custom_components.loxone.const import (CONF_INVERTED_CONTACTS,
-                                            SECTION_SENSOR_KEYWORDS)
+from custom_components.loxone.config_flow import SECTION_CONTACTS
+from custom_components.loxone.const import CONF_INVERTED_CONTACTS
 from custom_components.loxone.helpers import digital_input_choices
 
 
@@ -41,15 +41,13 @@ def contacts(loxapp3, monkeypatch):
         monkeypatch.setitem(loxapp3["controls"], uuid, control)
 
 
-def _input(**extra):
-    return {
-        "username": "u", "host": "192.0.2.1", "port": 80, "verify_ssl": True, "generate_scenes": False,
-        "generate_lightcontroller_subcontrols": False, SECTION_SENSOR_KEYWORDS: {}, **extra,
-    }
+def _input(form, **contacts):
+    """Every section untouched, except the one of the contacts."""
+    return {**{str(name): {} for name in form["data_schema"].schema}, SECTION_CONTACTS: contacts}
 
 
 def _offered(form):
-    return {o["value"] for o in form["data_schema"].schema[CONF_INVERTED_CONTACTS].config["options"]}
+    return {o["value"] for o in form["data_schema"].schema[SECTION_CONTACTS].schema.schema[CONF_INVERTED_CONTACTS].config["options"]}
 
 
 async def test_only_the_chosen_contacts_are_inverted(
@@ -72,7 +70,7 @@ async def test_only_the_chosen_contacts_are_inverted(
     flow = hass.config_entries.options
     form = await flow.async_init(mock_entry.entry_id)
     assert {"c-window", "c-door", "c-plain"} <= _offered(form) and "c-switch" not in _offered(form)
-    await flow.async_configure(form["flow_id"], _input(**{CONF_INVERTED_CONTACTS: ["c-window"]}))
+    await flow.async_configure(form["flow_id"], _input(form, **{CONF_INVERTED_CONTACTS: ["c-window"]}))
     await hass.async_block_till_done()
     assert mock_entry.options[CONF_INVERTED_CONTACTS] == ["c-window"]
     assert await states(1.0) == [STATE_OFF, STATE_ON]
@@ -80,7 +78,7 @@ async def test_only_the_chosen_contacts_are_inverted(
 
     # Cleared again. The frontend may leave out an emptied field.
     form = await flow.async_init(mock_entry.entry_id)
-    await flow.async_configure(form["flow_id"], _input())
+    await flow.async_configure(form["flow_id"], _input(form))
     await hass.async_block_till_done()
     assert not mock_entry.options.get(CONF_INVERTED_CONTACTS)
     assert await states(1.0) == [STATE_ON, STATE_ON]
@@ -95,5 +93,5 @@ async def test_the_choice_survives_without_a_connection(hass, mock_entry):
     flow = hass.config_entries.options
     form = await flow.async_init(mock_entry.entry_id)
     assert _offered(form) == {"c-gone"}
-    await flow.async_configure(form["flow_id"], _input(**{CONF_INVERTED_CONTACTS: ["c-gone"]}))
+    await flow.async_configure(form["flow_id"], _input(form, **{CONF_INVERTED_CONTACTS: ["c-gone"]}))
     assert mock_entry.options[CONF_INVERTED_CONTACTS] == ["c-gone"]

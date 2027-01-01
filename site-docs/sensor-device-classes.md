@@ -26,7 +26,7 @@ Sensors (InfoOnlyAnalog, Meter) are automatically classified based on their unit
 ## Own keywords
 
 1. Open **Settings → Devices & Services → PyLoxone → Configure**.
-2. Scroll down to **Sensor device classes** and enter your rules in **Own keywords**, one per line or separated by commas:
+2. Open the group **Sensor device classes** and enter your rules in **Own keywords**, one per line or separated by commas:
 
     ```text
     raumklima=humidity

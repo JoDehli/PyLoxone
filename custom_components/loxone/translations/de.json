@@ -2290,25 +2290,51 @@
   "options": {
     "step": {
       "init": {
-        "data": {
-          "username": "Benutzer",
-          "port": "Port",
-          "host": "IP-Adresse des Miniservers",
-          "verify_ssl": "TLS-Zertifikat des Miniservers prüfen",
-          "generate_scenes": "Szenen erstellen",
-          "generate_lightcontroller_subcontrols": "Unterbausteine des LightControllerV2 standardmäßig aktivieren",
-          "generate_scenes_delay": "Verzögerung beim Erstellen der Szenen (wenn aktiviert)",
-          "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
-          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden",
-          "inverted_contacts": "Kontakte, bei denen 1 „geschlossen“ bedeutet"
-        },
         "description": "PyLoxone-Einstellungen bearbeiten:",
         "title": "PyLoxone-Einstellungen",
-        "data_description": {
-          "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect.",
-          "inverted_contacts": "Tür- und Fensterkontakte, die Home Assistant falsch herum anzeigt. Ihr Zustand wird umgedreht. Prüfe vorher Vorlagen und Automationen, die das schon ausgleichen. Ob ein Kontakt als Fenster oder Tür angezeigt wird, stellst du in den Einstellungen der Entität unter „Anzeigen als“ ein."
-        },
         "sections": {
+          "connection": {
+            "name": "Verbindung",
+            "data": {
+              "username": "Benutzer",
+              "host": "IP-Adresse des Miniservers",
+              "port": "Port",
+              "verify_ssl": "TLS-Zertifikat des Miniservers prüfen"
+            },
+            "data_description": {
+              "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect."
+            }
+          },
+          "lights": {
+            "name": "Licht und Szenen",
+            "data": {
+              "generate_scenes": "Szenen erstellen",
+              "generate_scenes_delay": "Verzögerung beim Erstellen der Szenen (wenn aktiviert)",
+              "generate_lightcontroller_subcontrols": "Unterbausteine des LightControllerV2 standardmäßig aktivieren"
+            }
+          },
+          "room_controller": {
+            "name": "Raumregler",
+            "data": {
+              "irc_setpoint_mode": "Temperatur setzen als",
+              "irc_override_hours": "Dauer der manuellen Übersteuerung in Stunden"
+            }
+          },
+          "audio": {
+            "name": "Audio",
+            "data": {
+              "audio_provider": "Audio-Player (AudioZoneV2)"
+            }
+          },
+          "contacts": {
+            "name": "Kontakte",
+            "data": {
+              "inverted_contacts": "Kontakte, bei denen 1 „geschlossen“ bedeutet"
+            },
+            "data_description": {
+              "inverted_contacts": "Tür- und Fensterkontakte, die Home Assistant falsch herum anzeigt. Ihr Zustand wird umgedreht. Prüfe vorher Vorlagen und Automationen, die das schon ausgleichen. Ob ein Kontakt als Fenster oder Tür angezeigt wird, stellst du in den Einstellungen der Entität unter „Anzeigen als“ ein."
+            }
+          },
           "sensor_device_classes": {
             "name": "Geräteklassen für Sensoren",
             "description": "Regeln für Sensoren, die nicht automatisch oder nicht wie gewünscht erkannt werden.",
@@ -2366,6 +2392,12 @@
         "month": "Monat",
         "year": "Jahr",
         "lifetime": "Gesamt"
+      }
+    },
+    "audio_provider": {
+      "options": {
+        "builtin": "Eingebaut (PyLoxone)",
+        "external": "PyLoxone Audio (loxone_audio, eigene Integration)"
       }
     }
   },
@@ -3104,6 +3136,10 @@
           }
         }
       }
+    },
+    "audio_provider_missing": {
+      "title": "PyLoxone Audio läuft nicht ({title})",
+      "description": "Die Option „Audio-Player (AudioZoneV2)“ übergibt die Audio-Player an die eigene Integration PyLoxone Audio (`loxone_audio`). Diese ist aber nicht eingerichtet oder konnte nicht geladen werden. Bis dahin gibt es keine funktionierenden Audio-Player.\n\nRichte PyLoxone Audio ein oder behebe den Fehler dort, oder stelle die Option auf „Eingebaut (PyLoxone)“ zurück."
     }
   }
 }

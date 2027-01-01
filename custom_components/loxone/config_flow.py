@@ -38,10 +38,14 @@ from pyloxone_api.exceptions import (LoxoneConnectionClosedOk,
                                      LoxoneTwoStepError,
                                      LoxoneUnauthorisedError)
 
-from .const import (CONF_INVERTED_CONTACTS, CONF_IRC_OVERRIDE_HOURS, CONF_IRC_SETPOINT_MODE,
+from .const import (AUDIO_PROVIDER_BUILTIN, AUDIO_PROVIDER_EXTERNAL,
+                    CONF_AUDIO_PROVIDER, CONF_INVERTED_CONTACTS,
+                    CONF_IRC_OVERRIDE_HOURS,
+                    CONF_IRC_SETPOINT_MODE,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
                     CONF_OTP, CONF_SCENE_GEN_DELAY, CONF_SENSOR_KEYWORDS,
-                    CONF_VERIFY_SSL, DEFAULT_DELAY_SCENE, DEFAULT_IP,
+                    CONF_VERIFY_SSL, DEFAULT_AUDIO_PROVIDER,
+                    DEFAULT_DELAY_SCENE, DEFAULT_IP,
                     DEFAULT_IRC_OVERRIDE_HOURS, DEFAULT_IRC_SETPOINT_MODE,
                     DEFAULT_PORT, DEFAULT_SENSOR_KEYWORDS,
                     DEFAULT_VERIFY_SSL, DOMAIN,
@@ -81,15 +85,11 @@ async def validate_loxone_setup(
         user_input[CONF_SCENE_GEN_DELAY] = int(user_input[CONF_SCENE_GEN_DELAY])
     if CONF_IRC_OVERRIDE_HOURS in user_input:
         user_input[CONF_IRC_OVERRIDE_HOURS] = float(user_input[CONF_IRC_OVERRIDE_HOURS])
-    if SECTION_SENSOR_KEYWORDS in user_input:
-        fields = user_input[SECTION_SENSOR_KEYWORDS]
+    if CONF_SENSOR_KEYWORDS in user_input:
         try:
-            parse_sensor_keyword_rules(fields.get(CONF_SENSOR_KEYWORDS))
+            parse_sensor_keyword_rules(user_input[CONF_SENSOR_KEYWORDS])
         except ValueError as err:
             raise SchemaFlowError("invalid_sensor_keywords") from err
-        # The section is only for the form, the options stay flat.
-        del user_input[SECTION_SENSOR_KEYWORDS]
-        user_input.update(fields)
 
     return user_input
 
@@ -133,43 +133,13 @@ DATA_SCHEMA_SETUP = vol.Schema(
     }
 )
 
-DATA_SCHEMA_OPTIONS = vol.Schema(
-    {
-        # No password here: it is only entered at setup or reauth and is
-        # not kept once a token exists.
-        vol.Required(CONF_USERNAME, default=""): TextSelector(
-            TextSelectorConfig(type=TextSelectorType.TEXT)
-        ),
-        vol.Required(CONF_HOST, default=DEFAULT_IP): TextSelector(
-            TextSelectorConfig(type=TextSelectorType.TEXT)
-        ),
-        vol.Required(CONF_PORT, default=DEFAULT_PORT): NumberSelector(
-            NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=1, max=65535)
-        ),
-        vol.Required(CONF_VERIFY_SSL, default=DEFAULT_VERIFY_SSL): BooleanSelector(),
-        vol.Required(CONF_SCENE_GEN, default=True): BooleanSelector(),
-        vol.Optional(CONF_SCENE_GEN_DELAY, default=DEFAULT_DELAY_SCENE): NumberSelector(
-            NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=3)
-        ),
-        vol.Required(
-            CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, default=False
-        ): BooleanSelector(),
-        vol.Optional(
-            CONF_IRC_SETPOINT_MODE, default=DEFAULT_IRC_SETPOINT_MODE
-        ): SelectSelector(
-            SelectSelectorConfig(
-                options=[IRC_SETPOINT_COMFORT_OFFSET, IRC_SETPOINT_MANUAL_OVERRIDE],
-                mode=SelectSelectorMode.DROPDOWN,
-                translation_key=CONF_IRC_SETPOINT_MODE,
-            )
-        ),
-        vol.Optional(
-            CONF_IRC_OVERRIDE_HOURS, default=DEFAULT_IRC_OVERRIDE_HOURS
-        ): NumberSelector(
-            NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=0.5, max=168, step=0.5)
-        ),
-    }
-)
+# The groups of the options form. Only the form is grouped: the values are
+# stored flat in the entry options (see ``validate_loxone_options``).
+SECTION_CONNECTION = "connection"
+SECTION_LIGHTS = "lights"
+SECTION_ROOM_CONTROLLER = "room_controller"
+SECTION_AUDIO = "audio"
+SECTION_CONTACTS = "contacts"
 
 
 def _inverted_contacts_selector(handler: SchemaCommonFlowHandler) -> SelectSelector:
@@ -191,25 +161,106 @@ def _inverted_contacts_selector(handler: SchemaCommonFlowHandler) -> SelectSelec
 
 
 async def options_schema(handler: SchemaCommonFlowHandler) -> vol.Schema:
-    """The options form, with the sensor keywords in a section of their own.
+    """Return the options form: sections with the stored values.
 
-    The stored value is filled in here: Home Assistant before 2025.4 does not
-    do that inside a section, and saving would then clear the rules.
+    Only the connection section is open at first.
     """
-    keywords = vol.Optional(
-        CONF_SENSOR_KEYWORDS,
-        default=DEFAULT_SENSOR_KEYWORDS,
-        description={
-            "suggested_value": handler.options.get(CONF_SENSOR_KEYWORDS, DEFAULT_SENSOR_KEYWORDS)
+
+    def key(marker: type[vol.Marker], name: str, default: Any) -> vol.Marker:
+        # The stored value is the default, so that a field the user did not
+        # touch keeps it. Home Assistant fills in suggested values from
+        # nested options only, and ours are flat.
+        return marker(name, default=handler.options.get(name, default))
+
+    sections = {
+        # No password here: it is only entered at setup or reauth and is
+        # not kept once a token exists.
+        SECTION_CONNECTION: {
+            key(vol.Required, CONF_USERNAME, ""): TextSelector(
+                TextSelectorConfig(type=TextSelectorType.TEXT)
+            ),
+            key(vol.Required, CONF_HOST, DEFAULT_IP): TextSelector(
+                TextSelectorConfig(type=TextSelectorType.TEXT)
+            ),
+            key(vol.Required, CONF_PORT, DEFAULT_PORT): NumberSelector(
+                NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=1, max=65535)
+            ),
+            key(vol.Required, CONF_VERIFY_SSL, DEFAULT_VERIFY_SSL): BooleanSelector(),
         },
-    )
-    text = TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT, multiline=True))
-    return DATA_SCHEMA_OPTIONS.extend(
+        SECTION_LIGHTS: {
+            key(vol.Required, CONF_SCENE_GEN, True): BooleanSelector(),
+            key(vol.Optional, CONF_SCENE_GEN_DELAY, DEFAULT_DELAY_SCENE): NumberSelector(
+                NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=3)
+            ),
+            key(
+                vol.Required, CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, False
+            ): BooleanSelector(),
+        },
+        SECTION_ROOM_CONTROLLER: {
+            key(
+                vol.Optional, CONF_IRC_SETPOINT_MODE, DEFAULT_IRC_SETPOINT_MODE
+            ): SelectSelector(
+                SelectSelectorConfig(
+                    options=[IRC_SETPOINT_COMFORT_OFFSET, IRC_SETPOINT_MANUAL_OVERRIDE],
+                    mode=SelectSelectorMode.DROPDOWN,
+                    translation_key=CONF_IRC_SETPOINT_MODE,
+                )
+            ),
+            key(
+                vol.Optional, CONF_IRC_OVERRIDE_HOURS, DEFAULT_IRC_OVERRIDE_HOURS
+            ): NumberSelector(
+                NumberSelectorConfig(
+                    mode=NumberSelectorMode.BOX, min=0.5, max=168, step=0.5
+                )
+            ),
+        },
+        SECTION_AUDIO: {
+            key(vol.Optional, CONF_AUDIO_PROVIDER, DEFAULT_AUDIO_PROVIDER): SelectSelector(
+                SelectSelectorConfig(
+                    options=[AUDIO_PROVIDER_BUILTIN, AUDIO_PROVIDER_EXTERNAL],
+                    mode=SelectSelectorMode.DROPDOWN,
+                    translation_key=CONF_AUDIO_PROVIDER,
+                )
+            ),
+        },
+        SECTION_CONTACTS: {
+            # Suggested instead of default, for the same reason as the keywords.
+            vol.Optional(
+                CONF_INVERTED_CONTACTS,
+                default=[],
+                description={"suggested_value": handler.options.get(CONF_INVERTED_CONTACTS, [])},
+            ): _inverted_contacts_selector(handler),
+        },
+        SECTION_SENSOR_KEYWORDS: {
+            # Suggested instead of default: an emptied field is left out, and
+            # the stored value as default would bring the rules back.
+            vol.Optional(
+                CONF_SENSOR_KEYWORDS,
+                default=DEFAULT_SENSOR_KEYWORDS,
+                description={
+                    "suggested_value": handler.options.get(
+                        CONF_SENSOR_KEYWORDS, DEFAULT_SENSOR_KEYWORDS
+                    )
+                },
+            ): TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT, multiline=True)),
+        },
+    }
+    return vol.Schema(
         {
-            vol.Optional(CONF_INVERTED_CONTACTS, default=[]): _inverted_contacts_selector(handler),
-            vol.Required(SECTION_SENSOR_KEYWORDS): section(vol.Schema({keywords: text})),
+            vol.Required(name): section(
+                vol.Schema(fields), {"collapsed": name != SECTION_CONNECTION}
+            )
+            for name, fields in sections.items()
         }
     )
+
+
+async def validate_loxone_options(
+    handler: SchemaCommonFlowHandler, user_input: dict[str, Any]
+) -> dict[str, Any]:
+    """Validate the options form and take the values out of its sections."""
+    flat = {name: value for fields in user_input.values() for name, value in fields.items()}
+    return await validate_loxone_setup(handler, flat)
 
 
 DATA_SCHEMA_REAUTH = vol.Schema(
@@ -309,7 +360,7 @@ class _CapturingTokenStore:
 OPTIONS_FLOW = {
     "init": SchemaFlowFormStep(
         schema=options_schema,
-        validate_user_input=validate_loxone_setup,
+        validate_user_input=validate_loxone_options,
     ),
 }
 

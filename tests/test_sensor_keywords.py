@@ -239,8 +239,11 @@ def test_setup_ignores_invalid_option():
 
 def _options_input(keywords):
     return {
-        "username": "u", "host": "192.0.2.1", "port": 80, "verify_ssl": True, "generate_scenes": False,
-        "generate_lightcontroller_subcontrols": False,
+        "connection": {"username": "u", "host": "192.0.2.1", "port": 80, "verify_ssl": True},
+        "lights": {"generate_scenes": False, "generate_lightcontroller_subcontrols": False},
+        "room_controller": {},
+        "audio": {},
+        "contacts": {},
         SECTION_SENSOR_KEYWORDS: {} if keywords is None else {CONF_SENSOR_KEYWORDS: keywords},
     }
 

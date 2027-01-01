@@ -11,7 +11,7 @@ The device class of a sensor is detected from its unit, name and Loxone category
 In Home Assistant, `on` of a door or window means open. Some contacts send 1 when they are closed, so they are shown the wrong way round. To correct them:
 
 1. Open **Settings → Devices & Services → PyLoxone → Configure**.
-2. Choose them in **Contacts where 1 means closed**. The list has every digital input (`InfoOnlyDigital`) with its room and the text Loxone shows for 1.
+2. Open the group **Contacts** and choose them in **Contacts where 1 means closed**. The list has every digital input (`InfoOnlyDigital`) with its room and the text Loxone shows for 1.
 
 Only the chosen contacts are inverted. If a template or an automation already corrects one of them, change that first. To show a contact as a window or door, open the settings of the entity and change **Show as**.
 

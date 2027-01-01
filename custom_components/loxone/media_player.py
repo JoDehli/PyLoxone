@@ -19,6 +19,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from . import LoxoneEntity
+from .audio_provider import async_set_active_audio_provider
 from .const import DEFAULT_AUDIO_ZONE_V2_PLAY_STATE, SENDDOMAIN
 from homeassistant.const import Platform
 from .controls import SetupContext, build_control_entities
@@ -106,6 +107,9 @@ async def async_setup_entry(
         )
     )
     async_add_entities(entities)
+    # Last, so that a failed setup does not count. No ``await`` above: the option
+    # is the one the controls were built with.
+    async_set_active_audio_provider(hass, config_entry)
 
 
 class LoxoneAudioZoneV2(LoxoneEntity, MediaPlayerEntity):
