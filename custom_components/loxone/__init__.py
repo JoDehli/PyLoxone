@@ -254,19 +254,25 @@ def _resolve_control(hass: HomeAssistant, call) -> tuple[LoxoneCoordinator, str]
     return coordinator, uuid
 
 
-def _has_control_notes(structure_file: dict, uuid: str) -> bool:
-    controls = list((structure_file.get("controls") or {}).items())
+def _find_control(structure_file: dict | None, uuid: str) -> dict:
+    """The control or subcontrol with ``uuid``, empty if there is none."""
+    controls = list(((structure_file or {}).get("controls") or {}).items())
     while controls:
         key, control = controls.pop()
         if key == uuid:
-            return bool(control.get("hasControlNotes"))
+            return control
         controls.extend((control.get("subControls") or {}).items())
-    return False
+    return {}
 
 
 async def _async_handle_get_control_history(hass: HomeAssistant, call) -> dict:
-    """Return the activity log the Miniserver keeps for a control."""
+    """Return the activity log of a control, empty if it has none."""
     coordinator, uuid = _resolve_control(hass, call)
+    # Without ``hasHistory``, some controls answer with something else than a
+    # list and the request ends in a timeout.
+    control = _find_control(coordinator.api.structure_file, uuid)
+    if not (control.get("details") or {}).get("hasHistory"):
+        return {"entries": []}
     try:
         entries = await coordinator.api.get_control_history(uuid)
     except (
@@ -304,7 +310,7 @@ async def _async_handle_get_energy_flow(hass: HomeAssistant, call) -> dict:
 async def _async_handle_get_control_notes(hass: HomeAssistant, call) -> dict:
     """Return the note ("help text") of a control, empty if it has none."""
     coordinator, uuid = _resolve_control(hass, call)
-    if not _has_control_notes(coordinator.api.structure_file or {}, uuid):
+    if not _find_control(coordinator.api.structure_file, uuid).get("hasControlNotes"):
         return {"notes": ""}
     try:
         notes = await coordinator.api.get_control_notes(uuid)

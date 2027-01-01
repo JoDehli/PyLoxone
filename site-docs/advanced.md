@@ -27,7 +27,7 @@ data:
 response_variable: log
 ```
 
-The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
+If the control has no log, `entries` is empty. The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
 
 ## Values of an energy flow monitor
 
