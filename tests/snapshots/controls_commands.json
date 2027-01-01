@@ -715,7 +715,7 @@
       "category": "Doors",
       "current_position": -4900.0,
       "current_position_loxone_style": 5000.0,
-      "current_shade_mode": " ",
+      "current_shade_mode": "shading_off",
       "device_class": "shutter",
       "device_type": "Jalousie",
       "friendly_name": "Living Jalousie",
@@ -792,7 +792,7 @@
       ],
       "current_position": -4900.0,
       "current_position_loxone_style": 5000.0,
-      "current_shade_mode": " ",
+      "current_shade_mode": "shading_off",
       "current_tilt_position": -4900.0,
       "device_class": "blind",
       "device_type": "Jalousie",
@@ -2017,39 +2017,39 @@
       "device_class": "enum",
       "friendly_name": "Bedroom Controller Override Reason",
       "options": [
-        "None",
-        "Presence",
-        "Window Open",
-        "Comfort Override",
-        "Eco Override",
-        "Eco+ Override",
-        "Prepare State Heat Up",
-        "Prepare State Cool Down",
-        "Overridden by source",
-        "Cooling Forbidden",
-        "Heating Forbidden",
-        "Manual",
-        "No Cooling Available",
-        "No Heating Available",
-        "Low request",
-        "Pause timer",
-        "Different mode",
-        "Load shedding",
-        "Locked",
-        "Device offline",
-        "Different mode than central",
-        "Air device inactive",
-        "Mode differs from AC central",
-        "Mode differs from AC unit",
-        "Heating blocked by outdoor temperature limit",
-        "Cooling blocked by outdoor temperature limit",
-        "Heating mode disabled",
-        "Cooling mode disabled",
-        "AC silent mode"
+        "none",
+        "presence",
+        "window_open",
+        "comfort_override",
+        "eco_override",
+        "eco_plus_override",
+        "prepare_heat_up",
+        "prepare_cool_down",
+        "overridden_by_source",
+        "cooling_forbidden",
+        "heating_forbidden",
+        "manual",
+        "no_cooling_available",
+        "no_heating_available",
+        "low_request",
+        "pause_timer",
+        "different_mode",
+        "load_shedding",
+        "locked",
+        "device_offline",
+        "different_mode_than_central",
+        "air_device_inactive",
+        "mode_differs_from_ac_central",
+        "mode_differs_from_ac_unit",
+        "heating_outdoor_temperature_limit",
+        "cooling_outdoor_temperature_limit",
+        "heating_mode_disabled",
+        "cooling_mode_disabled",
+        "ac_silent_mode"
       ]
     },
     "entity_id": "sensor.bedroom_bedroom_controller_override_reason",
-    "state": "None"
+    "state": "none"
   },
   {
     "attributes": {
@@ -2113,30 +2113,42 @@
       "category": "Energy",
       "connected_inputs": 1,
       "cool_demand": 0,
+      "device_class": "enum",
       "device_type": "ClimateController",
       "friendly_name": "Climate Controller",
       "heat_demand": 0,
+      "options": [
+        "heating",
+        "cooling",
+        "idle"
+      ],
       "platform": "loxone",
       "room": "Garden",
       "uuid": "63746c3a-0121-9696-ffff-1746520436f6000033"
     },
     "entity_id": "sensor.garden_climate_controller",
-    "state": "Idle"
+    "state": "idle"
   },
   {
     "attributes": {
       "category": "Energy",
       "connected_inputs": 1,
       "cool_demand": 0,
+      "device_class": "enum",
       "device_type": "ClimateController",
       "friendly_name": "Climate Controller US",
       "heat_demand": 0,
+      "options": [
+        "heating",
+        "cooling",
+        "idle"
+      ],
       "platform": "loxone",
       "room": "Garden",
       "uuid": "5e1ec706-0001-4a7b-9c3d-1a2b3c4d5eb1"
     },
     "entity_id": "sensor.garden_climate_controller_us",
-    "state": "Idle"
+    "state": "idle"
   },
   {
     "attributes": {

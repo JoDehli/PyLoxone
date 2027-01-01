@@ -692,7 +692,11 @@
             "name": "Aktuální poloha (Loxone)"
           },
           "current_shade_mode": {
-            "name": "Režim stínění"
+            "name": "Režim stínění",
+            "state": {
+              "shading_on": "Stínění zapnuto",
+              "shading_off": "Stínění vypnuto"
+            }
           },
           "device_online": {
             "name": "Zařízení online"
@@ -1240,6 +1244,11 @@
         }
       },
       "climate_controller": {
+        "state": {
+          "heating": "Vytápění",
+          "cooling": "Chlazení",
+          "idle": "Nečinný"
+        },
         "state_attributes": {
           "capabilities": {
             "name": "Možnosti"
@@ -1704,7 +1713,26 @@
           "prepare_heat_up": "Příprava vytápění",
           "prepare_cool_down": "Příprava chlazení",
           "overridden_by_source": "Řízeno nadřazeným zdrojem",
-          "fixed": "Pevná žádaná hodnota"
+          "cooling_forbidden": "Chlazení zakázáno",
+          "heating_forbidden": "Vytápění zakázáno",
+          "manual": "Manuálně",
+          "no_cooling_available": "Chlazení není k dispozici",
+          "no_heating_available": "Vytápění není k dispozici",
+          "low_request": "Nízký požadavek",
+          "pause_timer": "Časovač pozastavení",
+          "different_mode": "Jiný režim",
+          "load_shedding": "Odlehčování zátěže",
+          "locked": "Zamčeno",
+          "device_offline": "Zařízení offline",
+          "different_mode_than_central": "Jiný režim než centrála",
+          "air_device_inactive": "Klimatizační jednotka neaktivní",
+          "mode_differs_from_ac_central": "Režim se liší od centrály klimatizace",
+          "mode_differs_from_ac_unit": "Režim se liší od klimatizační jednotky",
+          "heating_outdoor_temperature_limit": "Vytápění blokováno limitem venkovní teploty",
+          "cooling_outdoor_temperature_limit": "Chlazení blokováno limitem venkovní teploty",
+          "heating_mode_disabled": "Režim vytápění vypnut",
+          "cooling_mode_disabled": "Režim chlazení vypnut",
+          "ac_silent_mode": "Tichý režim klimatizace"
         },
         "state_attributes": {
           "category": {

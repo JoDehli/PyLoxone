@@ -37,6 +37,12 @@ async def test_every_attribute_has_a_translated_name(hass, mock_connection, mock
         }
     assert missing == set()
 
+    # The states of an enum sensor; the options of a select are names from Loxone.
+    for domain, entity in entities:
+        if domain == "sensor" and entity.device_class == "enum":
+            states = ENTITY_TEXTS[domain][entity.translation_key].get("state", {})
+            assert set(entity.options) <= states.keys(), type(entity).__name__
+
 
 @pytest.mark.parametrize(
     ("language", "names"),
