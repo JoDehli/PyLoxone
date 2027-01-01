@@ -17,7 +17,7 @@ from __future__ import annotations
 import asyncio
 import json
 import math
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import Any
 
 import voluptuous as vol
@@ -28,7 +28,7 @@ from homeassistant.util import dt as dt_util
 
 from .const import EVENT, SENDDOMAIN
 from .helpers import parse_loxone_state_code
-from .irc_actions import LOXONE_EPOCH
+from .irc_actions import LOXONE_EPOCH, UNTIL, _until_seconds
 
 # Named as in ``loxone.set_operating_mode`` of the room controller.
 MODES = {"off": 0, "auto": 1, "heating": 2, "cooling": 3}
@@ -75,6 +75,20 @@ ACTIONS: dict[str, tuple[Any, str]] = {
         cv.make_entity_service_schema({vol.Required("mode"): vol.In(list(MODES))}),
         "set_controller_mode",
     ),
+    "start_climate_controller_mode_timer": (
+        cv.make_entity_service_schema(
+            {
+                vol.Required("mode"): vol.In(list(MODES)),
+                vol.Required("until"): UNTIL,
+                vol.Required("mode_after"): vol.In(list(MODES)),
+            }
+        ),
+        "start_mode_timer",
+    ),
+    "stop_climate_controller_mode_timer": (
+        cv.make_entity_service_schema({vol.Required("mode_after"): vol.In(list(MODES))}),
+        "stop_mode_timer",
+    ),
     "set_outdoor_temperature_limits": (
         vol.All(
             cv.make_entity_service_schema({vol.Optional(field): _TEMPERATURE for field in _LIMITS}),
@@ -83,7 +97,7 @@ ACTIONS: dict[str, tuple[Any, str]] = {
         "set_outdoor_temperature_limits",
     ),
 }
-_FIELDS = ("mode", *_LIMITS)
+_FIELDS = ("mode", "until", "mode_after", *_LIMITS)
 
 
 def _number(value: Any) -> float | None:
@@ -211,6 +225,10 @@ class ClimateControllerMixin:
                 f"{attribute} of {self.entity_id} is set by logic in Loxone Config"
             )
 
+    def _require_mode_timer(self) -> None:
+        self._require("modeTimerUntil", "mode_timer_until")
+        self._require("mode", "operating_mode")
+
     async def _send_command(self, value: str) -> None:
         """Send a command and wait for the answer, as the Miniserver may refuse it."""
         reply: asyncio.Future[Any] = asyncio.get_running_loop().create_future()
@@ -237,6 +255,21 @@ class ClimateControllerMixin:
         """Off, automatic, heating only or cooling only."""
         self._require("mode", "operating_mode")
         await self._send_command(f"setMode/{MODES[mode]}")
+
+    async def start_mode_timer(self, mode: str, until: datetime, mode_after: str) -> None:
+        """``mode`` until the given time, then ``mode_after``."""
+        self._require_mode_timer()
+        await self._send_command(
+            f"startmodetimer/{MODES[mode]}/{_until_seconds(until)}/{MODES[mode_after]}"
+        )
+
+    async def stop_mode_timer(self, mode_after: str) -> None:
+        """End a running timer now and change to ``mode_after``."""
+        self._require_mode_timer()
+        # An end of 0 stops the timer. The specification does not say if the first
+        # mode is still used then, so both are the mode that was asked for.
+        number = MODES[mode_after]
+        await self._send_command(f"startmodetimer/{number}/0/{number}")
 
     async def set_outdoor_temperature_limits(self, **limits: float) -> None:
         """Outdoor temperatures below which not to cool, above which not to heat."""

@@ -38,7 +38,7 @@ reports it:
 | `capabilities`, `connected_inputs`, `connected_parameters` | Loxone's bitmasks, unchanged |
 | `controlled_by_logic` | Values set by logic in Loxone Config, which an action cannot change. |
 
-Two actions change the controller:
+These actions change the controller:
 
 ```yaml
 action: loxone.set_climate_controller_mode
@@ -46,6 +46,27 @@ target:
   entity_id: sensor.hvac_controller
 data:
   mode: heating   # off, auto, heating or cooling
+```
+
+To change the mode for a limited time, start a mode timer. The attribute
+`mode_timer_until` shows its end:
+
+```yaml
+action: loxone.start_climate_controller_mode_timer
+target:
+  entity_id: sensor.hvac_controller
+data:
+  mode: "off"                     # while the timer runs
+  until: "2027-01-09 14:00:00"
+  mode_after: auto                # when it has ended
+```
+
+```yaml
+action: loxone.stop_climate_controller_mode_timer
+target:
+  entity_id: sensor.hvac_controller
+data:
+  mode_after: auto                # the mode from now on
 ```
 
 ```yaml

@@ -724,6 +724,58 @@ set_climate_controller_mode:
             - cooling
             - "off"
 
+start_climate_controller_mode_timer:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    mode:
+      required: true
+      example: "off"
+      selector:
+        select:
+          translation_key: irc_operating_mode
+          options:
+            - auto
+            - heating
+            - cooling
+            - "off"
+    until:
+      required: true
+      example: "2027-01-09 14:00:00"
+      selector:
+        datetime:
+    mode_after:
+      required: true
+      example: auto
+      selector:
+        select:
+          translation_key: irc_operating_mode
+          options:
+            - auto
+            - heating
+            - cooling
+            - "off"
+
+stop_climate_controller_mode_timer:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    mode_after:
+      required: true
+      example: auto
+      selector:
+        select:
+          translation_key: irc_operating_mode
+          options:
+            - auto
+            - heating
+            - cooling
+            - "off"
+
 set_outdoor_temperature_limits:
   target:
     entity:
