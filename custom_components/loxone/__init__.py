@@ -1308,6 +1308,10 @@ class LoxoneEntity(Entity):
             self._attr_extra_state_attributes["room"] = kwargs["room"]
         if "cat" in kwargs and kwargs["cat"]:
             self._attr_extra_state_attributes["category"] = kwargs["cat"]
+        # Only if the control has been given an icon of its own.
+        loxone_icon = kwargs.get("defaultIcon")
+        if loxone_icon and isinstance(loxone_icon, str):
+            self._attr_extra_state_attributes["loxone_icon"] = loxone_icon
 
     async def async_added_to_hass(self):
         """Subscribe to device events."""
