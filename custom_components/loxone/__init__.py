@@ -9,6 +9,7 @@ https://github.com/JoDehli/PyLoxone
 """
 
 import asyncio
+import base64
 import logging
 import re
 from functools import cached_property, partial
@@ -320,6 +321,28 @@ async def _async_handle_get_control_notes(hass: HomeAssistant, call) -> dict:
     return {"notes": notes}
 
 
+async def _async_handle_get_icon(hass: HomeAssistant, call) -> dict:
+    """Return the picture that an entity's ``loxone_icon`` names."""
+    coordinator, _ = _resolve_command_target(hass, call)
+    entity_id = call.data[ATTR_DEVICE]
+    state = hass.states.get(entity_id)
+    path = state.attributes.get("loxone_icon") if state else None
+    if not path:
+        raise ServiceValidationError(f"'{entity_id}' has no icon from Loxone")
+    try:
+        content_type, content = await coordinator.icons.async_get(
+            coordinator.api, path
+        )
+    except (LoxoneException, LoxoneConnectionError, ValueError) as err:
+        raise HomeAssistantError(
+            f"Could not get the icon of '{entity_id}': {err}"
+        ) from err
+    return {
+        "content_type": content_type,
+        "content": base64.b64encode(content).decode("ascii"),
+    }
+
+
 async def _async_sync_areas_with_loxone(hass: HomeAssistant, data={}) -> None:
     create_areas = data.get(ATTR_AREA_CREATE, DEFAULT)
     if create_areas not in [True, False]:
@@ -516,6 +539,14 @@ async def async_setup(hass, config):
             DOMAIN,
             "get_control_notes",
             partial(_async_handle_get_control_notes, hass),
+            supports_response=SupportsResponse.ONLY,
+        )
+    if not hass.services.has_service(DOMAIN, "get_icon"):
+        hass.services.async_register(
+            DOMAIN,
+            "get_icon",
+            partial(_async_handle_get_icon, hass),
+            schema=vol.Schema({vol.Required(ATTR_DEVICE): cv.entity_id}),
             supports_response=SupportsResponse.ONLY,
         )
 

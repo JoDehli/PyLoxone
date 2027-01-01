@@ -12,6 +12,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .const import CONF_VERIFY_SSL, DEFAULT_VERIFY_SSL
+from .icons import IconStore
 from .intercom.device import intercom_state_uuids
 from .miniserver import MiniServer
 from .structure_cache import FileStructureCache, structure_cache_path
@@ -209,6 +210,8 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         # Last daytimer table (schedule) per state uuid. Entities added
         # after it arrived read it from here.
         self.daytimers: dict[str, dict] = {}
+        # Files of the controls' icons, see ``loxone.get_icon``.
+        self.icons = IconStore()
 
     async def async_config_entry_first_refresh(self) -> None:
         _LOGGER.debug("async_config_entry_first_refresh")
