@@ -72,6 +72,19 @@ response_variable: note
 
 If a control has been given an icon of its own in Loxone Config, its entities have the attribute `loxone_icon` with the name of the file on the Miniserver, for example `IconsFilled/house.svg`. A "Status" block has the icon of its current state. Home Assistant itself does not show the icon; a dashboard card can use the attribute.
 
+The action `loxone.get_icon` returns the picture for such an entity:
+
+```yaml
+action: loxone.get_icon
+data:
+  device: switch.living_room
+response_variable: icon
+```
+
+The answer has the `content_type` (`image/svg+xml`, `image/png` or `image/jpeg`) and the file as `content`, in base64. PyLoxone loads each icon once and keeps it until the integration is reloaded. An uploaded SVG is passed on unchanged and could contain a script. A card can safely show it as an image or a CSS mask. A card that inserts the SVG into the page must clean it first, for example with [DOMPurify](https://github.com/cure53/DOMPurify), as the Loxone app does.
+
+The action fails with an error if the entity has no `loxone_icon`, or if the Miniserver is not connected or does not have the file.
+
 ## Moving a blind or window step by step
 
 The action `loxone.step_cover` works like the "up" and "down" buttons in Loxone. It exists for Jalousie and Window covers; a Gate is rejected with an error.

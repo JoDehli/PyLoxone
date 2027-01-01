@@ -2368,6 +2368,16 @@
         }
       }
     },
+    "get_icon": {
+      "name": "Načíst ikonu",
+      "description": "Vrátí obrázek ikony, kterou má prvek nastavenou v Loxone Config. Jen pro entity s atributem loxone_icon.",
+      "fields": {
+        "device": {
+          "name": "Entita",
+          "description": "Entita prvku."
+        }
+      }
+    },
     "get_control_history": {
       "name": "Načíst protokol aktivit",
       "description": "Vrátí protokol aktivit, který Miniserver vede k prvku: co se stalo, kdy a kdo to způsobil. Záznamy mohou obsahovat jména uživatelů. Zadejte entitu nebo UUID.",
