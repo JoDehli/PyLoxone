@@ -38,7 +38,7 @@ from pyloxone_api.exceptions import (LoxoneConnectionClosedOk,
                                      LoxoneTwoStepError,
                                      LoxoneUnauthorisedError)
 
-from .const import (CONF_IRC_OVERRIDE_HOURS, CONF_IRC_SETPOINT_MODE,
+from .const import (CONF_INVERTED_CONTACTS, CONF_IRC_OVERRIDE_HOURS, CONF_IRC_SETPOINT_MODE,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
                     CONF_OTP, CONF_SCENE_GEN_DELAY, CONF_SENSOR_KEYWORDS,
                     CONF_VERIFY_SSL, DEFAULT_DELAY_SCENE, DEFAULT_IP,
@@ -48,7 +48,7 @@ from .const import (CONF_IRC_OVERRIDE_HOURS, CONF_IRC_SETPOINT_MODE,
                     IRC_SETPOINT_COMFORT_OFFSET, IRC_SETPOINT_MANUAL_OVERRIDE,
                     SECTION_SENSOR_KEYWORDS)
 from .coordinator import CLIENT_INFO, cleared_token_data, is_user_blocked
-from .helpers import parse_sensor_keyword_rules
+from .helpers import digital_input_choices, parse_sensor_keyword_rules
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -172,6 +172,24 @@ DATA_SCHEMA_OPTIONS = vol.Schema(
 )
 
 
+def _inverted_contacts_selector(handler: SchemaCommonFlowHandler) -> SelectSelector:
+    """All digital inputs of the Miniserver, to choose those to turn round."""
+    entry = handler.parent_handler.config_entry
+    coordinator = handler.parent_handler.hass.data.get(DOMAIN, {}).get(entry.entry_id)
+    config = coordinator.miniserver.lox_config.json if coordinator else None
+    choices = dict(digital_input_choices(config or {}))
+    # Keep what is stored: the Miniserver may be offline, or the control gone.
+    for uuid in handler.options.get(CONF_INVERTED_CONTACTS) or ():
+        choices.setdefault(uuid, uuid)
+    return SelectSelector(
+        SelectSelectorConfig(
+            options=[{"value": uuid, "label": label} for uuid, label in choices.items()],
+            multiple=True,
+            mode=SelectSelectorMode.DROPDOWN,
+        )
+    )
+
+
 async def options_schema(handler: SchemaCommonFlowHandler) -> vol.Schema:
     """The options form, with the sensor keywords in a section of their own.
 
@@ -187,7 +205,10 @@ async def options_schema(handler: SchemaCommonFlowHandler) -> vol.Schema:
     )
     text = TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT, multiline=True))
     return DATA_SCHEMA_OPTIONS.extend(
-        {vol.Required(SECTION_SENSOR_KEYWORDS): section(vol.Schema({keywords: text}))}
+        {
+            vol.Optional(CONF_INVERTED_CONTACTS, default=[]): _inverted_contacts_selector(handler),
+            vol.Required(SECTION_SENSOR_KEYWORDS): section(vol.Schema({keywords: text})),
+        }
     )
 
 

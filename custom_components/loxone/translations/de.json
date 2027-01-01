@@ -2299,12 +2299,14 @@
           "generate_lightcontroller_subcontrols": "Unterbausteine des LightControllerV2 standardmäßig aktivieren",
           "generate_scenes_delay": "Verzögerung beim Erstellen der Szenen (wenn aktiviert)",
           "irc_setpoint_mode": "Raumregler: Temperatur setzen als",
-          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden"
+          "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden",
+          "inverted_contacts": "Kontakte, bei denen 1 „geschlossen“ bedeutet"
         },
         "description": "PyLoxone-Einstellungen bearbeiten:",
         "title": "PyLoxone-Einstellungen",
         "data_description": {
-          "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect."
+          "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect.",
+          "inverted_contacts": "Tür- und Fensterkontakte, die Home Assistant falsch herum anzeigt. Ihr Zustand wird umgedreht. Prüfe vorher Vorlagen und Automationen, die das schon ausgleichen. Ob ein Kontakt als Fenster oder Tür angezeigt wird, stellst du in den Einstellungen der Entität unter „Anzeigen als“ ein."
         },
         "sections": {
           "sensor_device_classes": {

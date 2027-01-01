@@ -350,6 +350,26 @@ def history_max_entries(details: dict | None) -> int | None:
     return maximum if maximum > 0 else None
 
 
+def digital_input_choices(lox_config: dict) -> list[tuple[str, str]]:
+    """Uuid and label of every ``InfoOnlyDigital``, sorted by label.
+
+    The label has the room and Loxone's own text for 1, as only that tells a
+    user which way round the input is: ``Window (Bath): 1 = Closed``.
+    """
+    choices = []
+    for control in (lox_config.get("controls") or {}).values():
+        if control.get("type") != "InfoOnlyDigital" or not control.get("uuidAction"):
+            continue
+        label = str(control.get("name", ""))
+        if room := get_room_name_from_room_uuid(lox_config, control.get("room")):
+            label += f" ({room})"
+        text = (control.get("details") or {}).get("text")
+        if isinstance(text, dict) and text.get("on"):
+            label += f": 1 = {text['on']}"
+        choices.append((control["uuidAction"], label))
+    return sorted(choices, key=lambda choice: choice[1].casefold())
+
+
 # Device classes a keyword rule must not set: their state is not a number
 # with a unit, so a Loxone analog value can never fit them.
 _NON_NUMERIC_DEVICE_CLASSES = frozenset({"date", "enum", "timestamp"})

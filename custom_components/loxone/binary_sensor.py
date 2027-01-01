@@ -24,6 +24,7 @@ from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
 from homeassistant.const import Platform
 from . import LoxoneEntity
+from .const import CONF_INVERTED_CONTACTS
 from .controls import SetupContext, build_control_entities
 from .controls.base import ControlEntity
 from .helpers import get_datetime_from_loxone, get_or_create_device
@@ -105,6 +106,10 @@ async def async_setup_entry(
             SetupContext(hass, config_entry, miniserver, loxconfig, async_add_entities),
         )
     )
+    inverted = set(config_entry.options.get(CONF_INVERTED_CONTACTS) or ())
+    for entity in entities:
+        if isinstance(entity, LoxoneDigitalSensor) and entity.unique_id in inverted:
+            entity.inverted = True
     async_add_entities(entities)
 
     platform = entity_platform.async_get_current_platform()
@@ -126,6 +131,9 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
     _attr_is_on: bool | None = None
     _attr_state: None = None
     _attr_available = False
+    # Set for the contacts the user chose in the options: their 1 means "closed",
+    # while ``on`` of a Home Assistant door or window means open.
+    inverted = False
 
     def __init__(self, control: dict):
         super().__init__(control)
@@ -204,6 +212,8 @@ class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
                 on = value.strip().lower() != "off"
             else:
                 on = False
+            if self.inverted:
+                on = not on
             self._state = self._on_state if on else self._off_state
             if not self._attr_available:
                 self._attr_available = True

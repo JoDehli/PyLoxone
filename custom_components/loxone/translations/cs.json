@@ -2299,12 +2299,14 @@
           "generate_lightcontroller_subcontrols": "Ve výchozím stavu povolit podřízené prvky LightControllerV2",
           "generate_scenes_delay": "Prodleva vytváření scén, je-li povoleno",
           "irc_setpoint_mode": "Regulátor místnosti: nastavit teplotu jako",
-          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách"
+          "irc_override_hours": "Regulátor místnosti: délka ruční změny v hodinách",
+          "inverted_contacts": "Kontakty, u kterých 1 znamená zavřeno"
         },
         "description": "Úprava nastavení PyLoxone:",
         "title": "Nastavení PyLoxone",
         "data_description": {
-          "host": "Místní IP adresa nebo název hostitele Miniserveru, `https://…` pro TLS, nebo `connect.loxonecloud.com/` následované sériovým číslem pro Loxone Remote Connect."
+          "host": "Místní IP adresa nebo název hostitele Miniserveru, `https://…` pro TLS, nebo `connect.loxonecloud.com/` následované sériovým číslem pro Loxone Remote Connect.",
+          "inverted_contacts": "Dveřní a okenní kontakty, které Home Assistant zobrazuje obráceně. Jejich stav se obrátí. Nejprve zkontrolujte šablony a automatizace, které to už opravují. Zda se kontakt zobrazí jako okno nebo dveře, nastavíte v nastavení entity pod „Zobrazit jako“."
         },
         "sections": {
           "sensor_device_classes": {
