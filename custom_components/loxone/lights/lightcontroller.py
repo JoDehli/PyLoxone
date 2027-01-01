@@ -44,8 +44,11 @@ DIMMER_TYPES = ("Dimmer", "EIBDimmer")
 
 
 # Per-subcontrol states the card shows (switch, dimmer and colour circuits and
-# the master). Switch: active; dimmer: position/min/max; colour: color/sequence.
-VALUE_STATE_KINDS = ("active", "position", "min", "max", "color", "sequence")
+# the master). Switch: active; dimmer: position/min/max; colour: color/sequence
+# and sequenceColorIdx (the running colour of the sequence, -1 if none runs).
+VALUE_STATE_KINDS = (
+    "active", "position", "min", "max", "color", "sequence", "sequenceColorIdx"
+)
 # Subcontrols that are not circuits but the master of the controller.
 MASTER_KEYS = ("masterValue", "masterColor")
 
@@ -470,6 +473,12 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
                         value = parse_lox_json(value) if value else None
                     except (TypeError, ValueError):
                         continue
+                elif kind == "sequenceColorIdx":
+                    # The Miniserver sends every number as a float.
+                    try:
+                        value = int(value)
+                    except (TypeError, ValueError, OverflowError):
+                        continue
                 self._values.setdefault(key, {})[kind] = value
                 request_update = True
 
@@ -514,6 +523,8 @@ class LoxoneLightControllerV2(LightControllerActionsMixin, LoxoneEntity, LightEn
         for kind in ("position", "min", "max", "color", "sequence"):
             if kind in values:
                 out[kind] = values[kind]
+        if "sequenceColorIdx" in values:
+            out["sequence_index"] = values["sequenceColorIdx"]
         return out
 
     @property
