@@ -29,7 +29,7 @@ If your control is missing or only partly supported, please open a [feature requ
 
 | Block in Loxone Config | Control type | Home Assistant | Status | Notes |
 |---|---|---|---|---|
-| Blinds, Automatic blinds, Roof Window Shading | `Jalousie` | `cover` | ✅ Supported | Can also be moved step by step with the `loxone.step_cover` action. Sun automation and shading are available as actions. Missing: position and slats in one command, and whether the blind is locked or in its safety position. |
+| Blinds, Automatic blinds, Roof Window Shading | `Jalousie` | `cover` | ✅ Supported | Can also be moved step by step with the `loxone.step_cover` action. Sun automation and shading are available as actions. Automatic blinds show in their attributes whether they are locked (`locked`, `locked_reason`), in the safety shutdown (`safety_active`, `safety_reason`: `wind` or `door_window`), allowed to use the automatic (`automatic_allowed`) and online (`device_online`). Missing: position and slats in one command. |
 | Window | `Window` | `cover` | ✅ Supported | Includes the partially open (ventilation) position as the `loxone.window_slightly_open` service. Can also be moved step by step with the `loxone.step_cover` action. |
 | Gate | `Gate` | `cover` | ✅ Supported | The attributes `prevent_open` and `prevent_close` show whether opening or closing is blocked in Loxone. The action `loxone.gate_partially_open` moves the gate to its partially open position (Miniserver 14.2.6.12 or newer). |
 | Window and Door Monitor | `WindowMonitor` | `binary_sensor`, `sensor` | ✅ Supported | |
@@ -153,7 +153,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Notes and activity log of a control | actions | ✅ Supported | See [Activity log](advanced.md#activity-log-of-a-control) and [Note of a control](advanced.md#note-of-a-control). |
 | Rooms | areas | 🟡 Partial | Rooms can be taken over as areas. Room groups are not used. |
 | Notifications | `sensor` | 🟡 Partial | One sensor with the unprocessed data of the last notification. |
-| Lock state of a control | attributes | 🟡 Partial | Only used for a few controls, such as `Radio`, `Window` and `IntercomV2`. |
+| Lock state of a control | attributes | ✅ Supported | `locked` and `locked_reason` on the main entity of every control that can be locked. The Miniserver ignores commands to a locked control without an error, so check `locked` in an automation. Locking and unlocking is not supported. |
 | Changes in Loxone Config | – | 🟡 Partial | New, removed or renamed controls appear after a reload of the integration or a restart of Home Assistant. |
 | Locking and unlocking controls | – | ❌ Not supported | Loxone requires a user with admin rights for this. |
 | Weather, now and forecast | – | ❌ Not supported | Needs Loxone's weather service. |
