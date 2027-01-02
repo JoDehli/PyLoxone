@@ -2418,12 +2418,10 @@
             }
           },
           "contacts": {
-            "name": "Contacts",
+            "name": "Door and window contacts",
+            "description": "Select door, window, or garage-door contacts that send 1 when closed. Home Assistant will report selected contacts as open when they send 0. To display a contact as a door, window, or garage door, use “Show as” in its entity settings.",
             "data": {
-              "inverted_contacts": "Contacts where 1 means closed"
-            },
-            "data_description": {
-              "inverted_contacts": "Door and window contacts that Home Assistant shows the wrong way round. Their state is inverted. First check templates and automations that already correct it. To show a contact as a window or door, change \"Show as\" in the settings of the entity."
+              "inverted_contacts": "Invert Open/Closed state"
             }
           },
           "sensor_device_classes": {

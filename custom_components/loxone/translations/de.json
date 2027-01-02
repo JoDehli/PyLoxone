@@ -2418,12 +2418,10 @@
             }
           },
           "contacts": {
-            "name": "Kontakte",
+            "name": "Tür- und Fensterkontakte",
+            "description": "Wähle Tür-, Fenster- oder Garagentorkontakte aus, die im geschlossenen Zustand eine 1 senden. Home Assistant zeigt die ausgewählten Kontakte als offen an, wenn sie eine 0 senden. Unter „Anzeigen als“ in den Entitätseinstellungen kannst du Tür, Fenster oder Garagentor auswählen.",
             "data": {
-              "inverted_contacts": "Kontakte, bei denen 1 „geschlossen“ bedeutet"
-            },
-            "data_description": {
-              "inverted_contacts": "Tür- und Fensterkontakte, die Home Assistant falsch herum anzeigt. Ihr Zustand wird umgedreht. Prüfe vorher Vorlagen und Automationen, die das schon ausgleichen. Ob ein Kontakt als Fenster oder Tür angezeigt wird, stellst du in den Einstellungen der Entität unter „Anzeigen als“ ein."
+              "inverted_contacts": "Offen-/Geschlossen-Zustand umkehren"
             }
           },
           "sensor_device_classes": {

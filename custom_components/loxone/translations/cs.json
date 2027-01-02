@@ -2418,12 +2418,10 @@
             }
           },
           "contacts": {
-            "name": "Kontakty",
+            "name": "Dveřní a okenní kontakty",
+            "description": "Vyberte kontakty dveří, oken nebo garážových vrat, které při zavření posílají hodnotu 1. Home Assistant zobrazí vybrané kontakty jako otevřené, když pošlou hodnotu 0. Typ kontaktu nastavíte v nastavení entity v poli „Zobrazit jako“.",
             "data": {
-              "inverted_contacts": "Kontakty, u kterých 1 znamená zavřeno"
-            },
-            "data_description": {
-              "inverted_contacts": "Dveřní a okenní kontakty, které Home Assistant zobrazuje obráceně. Jejich stav se obrátí. Nejprve zkontrolujte šablony a automatizace, které to už opravují. Zda se kontakt zobrazí jako okno nebo dveře, nastavíte v nastavení entity pod „Zobrazit jako“."
+              "inverted_contacts": "Obrátit stav Otevřeno/Zavřeno"
             }
           },
           "sensor_device_classes": {
