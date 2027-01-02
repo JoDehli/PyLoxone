@@ -1016,3 +1016,26 @@ alarm_clock_set_options:
       example: true
       selector:
         boolean:
+
+start_ventilation_timer:
+  target:
+    entity:
+      integration: loxone
+      domain: fan
+  fields:
+    duration:
+      required: true
+      example: "00:30:00"
+      selector:
+        duration:
+    percentage:
+      example: 60
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+    preset_mode:
+      example: "Exhaust"
+      selector:
+        text:

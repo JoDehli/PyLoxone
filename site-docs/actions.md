@@ -88,6 +88,14 @@ data:
   until: "2027-01-09 22:00:00"
 ```
 
+## Ventilation
+
+For the `fan` entity of a `Ventilation`, see [Ventilation](advanced.md#ventilation). Not tested on a real Miniserver yet.
+
+| Action | What it does | Fields |
+|---|---|---|
+| `loxone.start_ventilation_timer` | Sets speed and mode for a time of your choice | **`duration`**, `percentage`, `preset_mode` |
+
 ## Heating and cooling of the house
 
 For the `sensor` entity of a `ClimateControllerUS`, see [Heating diagnostics](sensors.md#heating-diagnostics).

@@ -6,14 +6,19 @@
 from __future__ import annotations
 
 import logging
+from datetime import timedelta
 from typing import Any
 
+import voluptuous as vol
 from homeassistant.components.fan import FanEntity, FanEntityFeature
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import config_validation as cv, entity_platform
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
+from homeassistant.util import dt as dt_util
 
 from . import LoxoneEntity
 from .const import SENDDOMAIN
@@ -34,6 +39,24 @@ PRESET_AUTO = "Auto"
 VENTILATION_AUTO_COMMAND = "setTimer/0"
 
 VENTILATION_SET_TIMER_INTERVAL = 3600
+
+# Values of ``ventReason``. 1 to 3 are named as in the Loxone app; the structure
+# file calls 1 "increased ventilation" and 2 and 3 "reserved".
+VENTILATION_REASONS = {
+    0: "basic",
+    1: "humidity",
+    2: "temperature",
+    3: "air_quality",
+    4: "stopped",
+    5: "window_open",
+    6: "turbo",
+    7: "manual",
+    8: "exhaust",
+    9: "fall_asleep",
+    10: "frost_protection",
+}
+# The Loxone app does not let the user start a timer in these cases.
+REASONS_WITHOUT_TIMER = ("stopped", "frost_protection")
 
 
 def _state_uuid(states: dict, name: str) -> str | None:
@@ -83,6 +106,17 @@ def ventilation_mode_id(mode: object) -> int | None:
         return None
 
 
+def ventilation_timer_end(until: object) -> str | None:
+    """``overwriteUntil`` (Unix time) in local time, ``None`` without a timer."""
+    try:
+        seconds = float(until)
+        if seconds <= 0:
+            return None
+        return dt_util.as_local(dt_util.utc_from_timestamp(seconds)).isoformat()
+    except (TypeError, ValueError, OverflowError, OSError):
+        return None
+
+
 async def async_setup_platform(
     hass: HomeAssistant,
     config: ConfigType,
@@ -111,6 +145,17 @@ async def async_setup_entry(
         )
     )
     async_add_entities(entities)
+
+    entity_platform.async_get_current_platform().async_register_entity_service(
+        "start_ventilation_timer",
+        {
+            # An interval of 0 would stop the timer.
+            vol.Required("duration"): vol.All(cv.time_period, vol.Range(min=timedelta(seconds=1))),
+            vol.Optional("percentage"): vol.All(vol.Coerce(int), vol.Range(min=0, max=100)),
+            vol.Optional("preset_mode"): cv.string,
+        },
+        "async_start_timer",
+    )
 
 
 class LoxoneVentilation(LoxoneEntity, FanEntity):
@@ -142,10 +187,23 @@ class LoxoneVentilation(LoxoneEntity, FanEntity):
 
         Implemented by platform classes.
         """
-        return {
+        attributes = {
             **self._attr_extra_state_attributes,
             "device_type": self.type,
         }
+        # Only what the control has, ``None`` until the first value arrives.
+        if _state_uuid(self._stateAttribUuids, "ventReason"):
+            attributes["ventilation_reason"] = self._reason
+        if _state_uuid(self._stateAttribUuids, "overwriteUntil"):
+            attributes["timer_until"] = ventilation_timer_end(self.get_state_value("overwriteUntil"))
+        if _state_uuid(self._stateAttribUuids, "stoppedBy"):
+            attributes["stopped_by"] = self.get_state_value("stoppedBy") or None
+        return attributes
+
+    @property
+    def _reason(self) -> str | None:
+        """Why the ventilation runs as it does, ``None`` if it is not known."""
+        return VENTILATION_REASONS.get(ventilation_mode_id(self.get_state_value("ventReason")))
 
     @property
     def supported_features(self):
@@ -221,8 +279,10 @@ class LoxoneVentilation(LoxoneEntity, FanEntity):
             return self._stateAttribValues[uuid]
         return None
 
-    def _start_timer(self, percentage: int, mode: int | None = None) -> None:
-        """Set speed and mode for an hour; without a mode keep the current one."""
+    def _start_timer(
+        self, percentage: int, mode: int | None = None, interval: int = VENTILATION_SET_TIMER_INTERVAL
+    ) -> None:
+        """Set speed and mode, by default for an hour; without a mode keep the current one."""
         if mode is None:
             mode = ventilation_mode_id(self.get_state_value("mode"))
         if mode is None:
@@ -235,7 +295,7 @@ class LoxoneVentilation(LoxoneEntity, FanEntity):
             SENDDOMAIN,
             dict(
                 uuid=self.uuidAction,
-                value=ventilation_set_timer_command(VENTILATION_SET_TIMER_INTERVAL, clamped, mode),
+                value=ventilation_set_timer_command(interval, clamped, mode),
             ),
         )
 
@@ -251,6 +311,29 @@ class LoxoneVentilation(LoxoneEntity, FanEntity):
             self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=VENTILATION_AUTO_COMMAND))
         else:
             self._start_timer(percentage)
+
+    async def async_start_timer(
+        self, duration: timedelta, percentage: int | None = None, preset_mode: str | None = None
+    ) -> None:
+        """Set speed and mode for the given time; what is not given stays as it is."""
+        if self._reason in REASONS_WITHOUT_TIMER:
+            raise ServiceValidationError(
+                f"{self.entity_id} cannot start a timer now, the ventilation is off: {self._reason}"
+            )
+        if preset_mode is None:
+            mode = ventilation_mode_id(self.get_state_value("mode"))
+            if mode is None:
+                raise ServiceValidationError(f"The mode of {self.entity_id} is not known yet, give a preset_mode")
+        elif preset_mode in self._modes:
+            mode = self._modes[preset_mode]
+        else:
+            raise ServiceValidationError(
+                f"{preset_mode} is not a mode of {self.entity_id}, it has: {', '.join(self._modes)}"
+            )
+        if percentage is None:
+            # As for a preset: a stopped fan starts with the normal speed.
+            percentage = self.percentage or DEFAULT_FAN_SPEED_HOME
+        self._start_timer(percentage, mode, int(duration.total_seconds()))
 
     def set_percentage(self, percentage: int) -> None:
         """Set the speed percentage of the fan."""
