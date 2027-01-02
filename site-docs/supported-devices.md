@@ -33,7 +33,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Window | `Window` | `cover` | ✅ Supported | Includes the partially open (ventilation) position as the `loxone.window_slightly_open` service. Can also be moved step by step with the `loxone.step_cover` action. |
 | Gate | `Gate` | `cover` | ✅ Supported | The attributes `prevent_open` and `prevent_close` show whether opening or closing is blocked in Loxone. The action `loxone.gate_partially_open` moves the gate to its partially open position (Miniserver 14.2.6.12 or newer). |
 | Window and Door Monitor | `WindowMonitor` | `binary_sensor`, `sensor` | ✅ Supported | |
-| Central objects for blinds, windows and gates | `CentralJalousie`, `CentralWindow`, `CentralGate` | – | ❌ Not supported | |
+| Central objects for blinds, windows and gates | `CentralJalousie`, `CentralWindow`, `CentralGate` | `cover` | 🟡 Partial | One cover that opens, closes and stops all members. It is closed if all members are closed; its position is their average. The attribute `members` lists the members and their position. For blinds, the actions for shading and sun automation work on all members. Members that need a visualization password are not supported. Not tested on a real Miniserver yet. |
 
 ## Switches and inputs
 
