@@ -48,7 +48,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
 | `InfoOnlyAnalog` | `controls/basic.py` → `sensor.py` | implemented | State `error` not used. The JSON sometimes uses the type name `analog` |
-| `InfoOnlyDigital` | `controls/basic.py` → `binary_sensor.py` | implemented | `text` / `image` / `color` not used. The JSON sometimes uses the type name `digital`. Reports `unknown` until the first event |
+| `InfoOnlyDigital` | `controls/basic.py` → `binary_sensor.py` | implemented | `text` / `image` / `color` not used. The JSON sometimes uses the type name `digital`. Reports `unknown` until the first event. The option `inverted_contacts` (uuids) inverts contacts whose 1 means closed; `text.on` is only shown in that list |
 | `InfoOnlyText` | `controls/basic.py` → `sensor.py` | implemented | `details.format` ignored; no 255-character cap. `InfoOnlyText` and `TextState` controls without a letter or digit in their name are named after the `SystemScheme` that references them (`controls/scheme_cells.py`) and start disabled |
 | `TextState` | `controls/basic.py` → `sensor.py` | implemented | Read-only. State capped at 255 characters, full text in the `text` attribute. `textAndIcon` is treated as plain text and not yet verified against a live event |
 | `Meter` | `controls/meters.py` → `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |

@@ -2417,6 +2417,15 @@
               "audio_provider": "Audio-Player (AudioZoneV2)"
             }
           },
+          "contacts": {
+            "name": "Kontakte",
+            "data": {
+              "inverted_contacts": "Kontakte, bei denen 1 „geschlossen“ bedeutet"
+            },
+            "data_description": {
+              "inverted_contacts": "Tür- und Fensterkontakte, die Home Assistant falsch herum anzeigt. Ihr Zustand wird umgedreht. Prüfe vorher Vorlagen und Automationen, die das schon ausgleichen. Ob ein Kontakt als Fenster oder Tür angezeigt wird, stellst du in den Einstellungen der Entität unter „Anzeigen als“ ein."
+            }
+          },
           "sensor_device_classes": {
             "name": "Geräteklassen für Sensoren",
             "description": "Regeln für Sensoren, die nicht automatisch oder nicht wie gewünscht erkannt werden.",

@@ -243,6 +243,7 @@ def _options_input(keywords):
         "lights": {"generate_scenes": False, "generate_lightcontroller_subcontrols": False},
         "room_controller": {},
         "audio": {},
+        "contacts": {},
         SECTION_SENSOR_KEYWORDS: {} if keywords is None else {CONF_SENSOR_KEYWORDS: keywords},
     }
 

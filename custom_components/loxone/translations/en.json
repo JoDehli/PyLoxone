@@ -2417,6 +2417,15 @@
               "audio_provider": "Audio players (AudioZoneV2)"
             }
           },
+          "contacts": {
+            "name": "Contacts",
+            "data": {
+              "inverted_contacts": "Contacts where 1 means closed"
+            },
+            "data_description": {
+              "inverted_contacts": "Door and window contacts that Home Assistant shows the wrong way round. Their state is inverted. First check templates and automations that already correct it. To show a contact as a window or door, change \"Show as\" in the settings of the entity."
+            }
+          },
           "sensor_device_classes": {
             "name": "Sensor device classes",
             "description": "Rules for sensors that are not recognized automatically, or not as you want.",

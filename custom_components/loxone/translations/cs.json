@@ -2417,6 +2417,15 @@
               "audio_provider": "Audio přehrávače (AudioZoneV2)"
             }
           },
+          "contacts": {
+            "name": "Kontakty",
+            "data": {
+              "inverted_contacts": "Kontakty, u kterých 1 znamená zavřeno"
+            },
+            "data_description": {
+              "inverted_contacts": "Dveřní a okenní kontakty, které Home Assistant zobrazuje obráceně. Jejich stav se obrátí. Nejprve zkontrolujte šablony a automatizace, které to už opravují. Zda se kontakt zobrazí jako okno nebo dveře, nastavíte v nastavení entity pod „Zobrazit jako“."
+            }
+          },
           "sensor_device_classes": {
             "name": "Třídy zařízení pro senzory",
             "description": "Pravidla pro senzory, které nejsou rozpoznány automaticky nebo podle vašich představ.",

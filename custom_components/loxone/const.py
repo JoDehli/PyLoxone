@@ -115,6 +115,8 @@ DEFAULT_IRC_SETPOINT_MODE = IRC_SETPOINT_COMFORT_OFFSET
 # for the override to start, so the minimum is half an hour.
 CONF_IRC_OVERRIDE_HOURS = "irc_override_hours"
 DEFAULT_IRC_OVERRIDE_HOURS = 4
+# Uuids of the InfoOnlyDigital controls whose 1 means "closed", see binary_sensor.py.
+CONF_INVERTED_CONTACTS = "inverted_contacts"
 # User keyword rules for sensor device classes, e.g. "feuchte=humidity".
 CONF_SENSOR_KEYWORDS = "sensor_device_class_keywords"
 # Section of the options form around it; not part of the stored options.

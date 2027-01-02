@@ -48,6 +48,7 @@ async def _set_option(hass, entry, value):
             "lights": {},
             "room_controller": {},
             "audio": {"audio_provider": value},
+            "contacts": {},
             "sensor_device_classes": {},
         },
     )
