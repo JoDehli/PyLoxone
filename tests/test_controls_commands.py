@@ -63,6 +63,7 @@ TYPE_VALUES = {
     "WindowMonitor": {"windowStates": "2", "numOpen": 1},
     "Daytimer": {"modeList": '0:mode=0;name="Holiday",3:mode=3;name="Monday"', "mode": 3, "override": 0},
     "Hourcounter": {"overdue": 0, "maintenanceInterval": 360000, "remaining": 1800, "overdueSince": 0},
+    "SpotPriceOptimizer": {"currentPriceCategory": 2, "demand": 3, "period": 12, "cycleFrom": 0, "cycleUntil": 0},
     "AlarmClock": {
         "isEnabled": 1, "isAlarmActive": 0, "confirmationNeeded": 0, "currentEntry": -1, "nextEntry": 1,
         "nextEntryTime": 567324000, "ringingTime": 0, "snoozeTime": 0,

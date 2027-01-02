@@ -92,7 +92,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Fronius` | – | missing | |
 | `PowerUnit` | – | missing | |
 | `PVProductionForecast` | – | missing | |
-| `SpotPriceOptimizer` | – | missing | |
+| `SpotPriceOptimizer` | `controls/spot_price_optimizer.py` → `sensor` | partial | One sensor (`current`); the other states and the details are attributes. `start` and `cancel` are the actions `loxone.start_price_cycle` and `loxone.cancel_price_cycle`; `getForecasts` and `getCheapestForecasts` are `loxone.get_price_forecast` (over HTTP, registered in `__init__.py`). `currentPriceCategory` is not in the structure file, its values 1 to 4 are those of the Loxone app. Not used: `getNextDayCheckTime` and the states `veryLow`, `low`, `high` and `veryHigh`, which are not in the structure file either. Not tested on a Miniserver: the times, the price level, and hours with decimals in `start` |
 
 ## Security and access
 

@@ -142,9 +142,9 @@ For the `binary_sensor` entity of a `SmokeAlarm`, see [Fire and water alarm](adv
 
 These actions send no password, so they do not work if the block needs a visualization password. Use `loxone.event_secured_websocket_command` instead.
 
-## Schedule, alarm clock and maintenance counter
+## Schedule, alarm clock, maintenance counter and spot price
 
-For the `sensor` entity of a `Daytimer`, see [Schedule (Daytimer)](sensors.md#schedule-daytimer), or of an `AlarmClock`, see [Alarm clock](sensors.md#alarm-clock), or of an `Hourcounter`, see [Maintenance counter](sensors.md#maintenance-counter).
+For the `sensor` entity of a `Daytimer`, see [Schedule (Daytimer)](sensors.md#schedule-daytimer), of an `AlarmClock`, see [Alarm clock](sensors.md#alarm-clock), of an `Hourcounter`, see [Maintenance counter](sensors.md#maintenance-counter), or of a `SpotPriceOptimizer`, see [Spot price optimizer](sensors.md#spot-price-optimizer).
 
 | Action | What it does | Fields |
 |---|---|---|
@@ -156,6 +156,8 @@ For the `sensor` entity of a `Daytimer`, see [Schedule (Daytimer)](sensors.md#sc
 | `loxone.alarm_clock_set_entry` | Changes an existing alarm | **`entry`**, `active`, `time`, `name`, `modes`, `daily` |
 | `loxone.alarm_clock_set_options` | Changes the durations and the wake sound | `ring_duration`, `prepare_duration`, `snooze_duration`, `wake_sound`, `wake_volume`, `wake_volume_rising` |
 | `loxone.reset_maintenance_counter` | Marks the maintenance as done and starts its interval again | – |
+| `loxone.start_price_cycle` | Turns the output on in the cheapest hours of a period | `demand`, `period` |
+| `loxone.cancel_price_cycle` | Stops this automation | – |
 
 ## Information about a control
 
@@ -167,6 +169,7 @@ These actions return data, so they need a `response_variable` in a script or aut
 | `loxone.get_control_notes` | The [note](advanced.md#note-of-a-control) entered in Loxone | – |
 | `loxone.get_icon` | The [icon](advanced.md#icon-of-a-control) given in Loxone Config | – |
 | `loxone.get_energy_flow` | The [values of an energy flow monitor](advanced.md#values-of-an-energy-flow-monitor) | `period`, `nodes` |
+| `loxone.get_price_forecast` | The [prices to come](sensors.md#spot-price-optimizer) of a spot price optimizer | `demand`, `period` |
 
 ## Commands, areas and maintenance
 

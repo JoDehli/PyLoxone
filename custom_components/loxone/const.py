@@ -101,6 +101,10 @@ SUPPORT_ALARM_CLOCK = 2
 SERVICE_RESET_MAINTENANCE_COUNTER = "reset_maintenance_counter"
 # Sensor feature bit: only maintenance counters get this service.
 SUPPORT_HOURCOUNTER = 4
+SERVICE_START_PRICE_CYCLE = "start_price_cycle"
+SERVICE_CANCEL_PRICE_CYCLE = "cancel_price_cycle"
+# Sensor feature bit: only spot price optimizers get these services.
+SUPPORT_SPOT_PRICE = 8
 
 CONF_HVAC_AUTO_MODE = "hvac_auto_mode"
 

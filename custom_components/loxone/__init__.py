@@ -326,6 +326,29 @@ async def _async_handle_get_energy_flow(hass: HomeAssistant, call) -> dict:
         ) from err
 
 
+async def _async_handle_get_price_forecast(hass: HomeAssistant, call) -> dict:
+    """Return the prices a spot price optimizer knows."""
+    # Imported here: the module needs LoxoneEntity from this package.
+    from .controls.spot_price_optimizer import async_get_price_forecast
+
+    if not (call.data.get("uuid") or call.data.get(ATTR_DEVICE)):
+        raise ServiceValidationError(
+            "Specify the spot price optimizer with 'device' or 'uuid'"
+        )
+    coordinator, uuid = _resolve_control(hass, call)
+    try:
+        return await async_get_price_forecast(
+            coordinator.api,
+            _find_control(coordinator.api.structure_file, uuid),
+            call.data.get("demand"),
+            call.data.get("period"),
+        )
+    except (LoxoneException, LoxoneConnectionError) as err:
+        raise HomeAssistantError(
+            f"Could not get the prices of '{uuid}': {err}"
+        ) from err
+
+
 async def _async_handle_get_control_notes(hass: HomeAssistant, call) -> dict:
     """Return the note ("help text") of a control, empty if it has none."""
     coordinator, uuid = _resolve_control(hass, call)
@@ -555,6 +578,22 @@ async def async_setup(hass, config):
                         ("actual", "day", "week", "month", "year", "lifetime")
                     ),
                     vol.Optional("nodes"): vol.All(cv.ensure_list, [cv.string]),
+                }
+            ),
+            supports_response=SupportsResponse.ONLY,
+        )
+    if not hass.services.has_service(DOMAIN, "get_price_forecast"):
+        hours = vol.All(vol.Coerce(float), vol.Range(min=0, min_included=False))
+        hass.services.async_register(
+            DOMAIN,
+            "get_price_forecast",
+            partial(_async_handle_get_price_forecast, hass),
+            schema=vol.Schema(
+                {
+                    vol.Exclusive("uuid", "control"): cv.string,
+                    vol.Exclusive(ATTR_DEVICE, "control"): cv.entity_id,
+                    vol.Optional("demand"): hours,
+                    vol.Optional("period"): hours,
                 }
             ),
             supports_response=SupportsResponse.ONLY,

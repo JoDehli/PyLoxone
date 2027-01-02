@@ -1627,6 +1627,41 @@
         "active": "5e1ec704-0040-4a7b-9c3d-1a2b3c4d8008",
         "overdueSince": "5e1ec704-0040-4a7b-9c3d-1a2b3c4d8009"
       }
+    },
+    "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9001": {
+      "name": "Spot Price",
+      "type": "SpotPriceOptimizer",
+      "uuidAction": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9001",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {
+        "jLockable": true,
+        "format": "%.3f\u20ac/kWh",
+        "demandByLogic": false,
+        "periodByLogic": false,
+        "minRuntimeByLogic": false,
+        "hasAutomation": true
+      },
+      "states": {
+        "jLocked": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9002",
+        "active": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9003",
+        "current": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9004",
+        "veryHigh": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9005",
+        "high": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9006",
+        "low": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9007",
+        "veryLow": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9008",
+        "demand": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9009",
+        "period": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9010",
+        "minRuntime": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9011",
+        "manualMax": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9012",
+        "forecastsTimestamp": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9013",
+        "cycleFrom": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9014",
+        "cycleUntil": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9015",
+        "currentPriceCategory": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9016"
+      }
     }
   }
 }

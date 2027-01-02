@@ -2290,6 +2290,88 @@
             "name": "UUID"
           }
         }
+      },
+      "spot_price_optimizer": {
+        "state_attributes": {
+          "active": {
+            "name": "Output on"
+          },
+          "category": {
+            "name": "Category"
+          },
+          "cycle_from": {
+            "name": "Automation from"
+          },
+          "cycle_running": {
+            "name": "Automation running"
+          },
+          "cycle_until": {
+            "name": "Automation until"
+          },
+          "demand": {
+            "name": "Demand (hours)"
+          },
+          "demand_by_logic": {
+            "name": "Demand set by logic"
+          },
+          "device_type": {
+            "name": "Device type"
+          },
+          "forecast_timestamp": {
+            "name": "Time stamp of the prices"
+          },
+          "has_automation": {
+            "name": "Automation available"
+          },
+          "history_max_entries": {
+            "name": "Maximum history entries"
+          },
+          "locked": {
+            "name": "Locked"
+          },
+          "locked_reason": {
+            "name": "Lock reason"
+          },
+          "loxone_icon": {
+            "name": "Loxone icon"
+          },
+          "maximum_price": {
+            "name": "Maximum price"
+          },
+          "minimum_runtime": {
+            "name": "Minimum runtime (hours)"
+          },
+          "minimum_runtime_by_logic": {
+            "name": "Minimum runtime set by logic"
+          },
+          "period": {
+            "name": "Period (hours)"
+          },
+          "period_by_logic": {
+            "name": "Period set by logic"
+          },
+          "platform": {
+            "name": "Platform"
+          },
+          "price_level": {
+            "name": "Price level",
+            "state": {
+              "very_low": "Very low",
+              "low": "Low",
+              "high": "High",
+              "very_high": "Very high"
+            }
+          },
+          "room": {
+            "name": "Room"
+          },
+          "state_uuid": {
+            "name": "State UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
       }
     },
     "switch": {
@@ -2685,6 +2767,28 @@
         "nodes": {
           "name": "Nodes",
           "description": "UUIDs of the nodes you want, from the \"nodes\" attribute. By default the top-level nodes."
+        }
+      }
+    },
+    "get_price_forecast": {
+      "name": "Get price forecast",
+      "description": "Asks the Miniserver for the prices a spot price optimizer knows, or only for the cheapest ones. Specify an entity or a UUID.",
+      "fields": {
+        "device": {
+          "name": "Entity",
+          "description": "Entity of the spot price optimizer."
+        },
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID of the spot price optimizer, instead of an entity."
+        },
+        "demand": {
+          "name": "Demand",
+          "description": "Only the cheapest prices: how many hours you need. Give the period too."
+        },
+        "period": {
+          "name": "Period",
+          "description": "Only the cheapest prices: within how many hours from now. Give the demand too."
         }
       }
     },
@@ -3321,6 +3425,24 @@
     "reset_maintenance_counter": {
       "name": "Maintenance counter: maintenance done",
       "description": "Starts the maintenance interval of a Loxone maintenance counter again. The total operating time stays as it is."
+    },
+    "start_price_cycle": {
+      "name": "Spot price: start automation",
+      "description": "Turns the output of a Loxone spot price optimizer on in the cheapest hours of a period.",
+      "fields": {
+        "demand": {
+          "name": "Demand",
+          "description": "Hours the output is on. By default the value set in Loxone."
+        },
+        "period": {
+          "name": "Period",
+          "description": "Hours from now in which the cheapest ones are chosen. By default the value set in Loxone."
+        }
+      }
+    },
+    "cancel_price_cycle": {
+      "name": "Spot price: stop automation",
+      "description": "Stops the running automation of a Loxone spot price optimizer."
     },
     "alarm_clock_dismiss": {
       "name": "Alarm clock: dismiss",
