@@ -9,7 +9,7 @@ Thanks for helping! Please read this page before you open a pull request. The ba
 - **The full controls**, the way you know them from Loxone, are cards in [PyLoxone Cards](https://github.com/kristoffer-tungland/pyloxone-cards). It replaces [PyLoxone UI](https://github.com/JoDehli/PyLoxone-Ui), which gets no new cards.
 - **Extra entities are the exception.** They can make sense for a value that needs its own history or statistics, disabled by default. Please ask first.
 
-Audio (Audioserver, now playing, browsing) is moving to a separate integration, see [#589](https://github.com/JoDehli/PyLoxone/pull/589).
+Audio (Audioserver, now playing, browsing) is a separate integration, [PyLoxone Audio](https://github.com/davehocking/PyLoxone-Audio) by [@davehocking](https://github.com/davehocking).
 
 ## Before you start
 
