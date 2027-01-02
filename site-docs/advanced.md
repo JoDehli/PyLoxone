@@ -114,6 +114,27 @@ data:
   duration: "01:30:00"
 ```
 
+## Rooms as areas and floors
+
+The action `loxone.sync_areas` assigns the Loxone devices and entities to the areas that have the same name as their room in Loxone. An area that is already assigned stays.
+
+```yaml
+action: loxone.sync_areas
+data:
+  create_areas: true         # create missing areas
+  assign_floors: true        # put the areas on floors
+  overwrite_existing: false  # also change floors that are already set
+```
+
+All fields are optional and off by default.
+
+With `assign_floors`, the room groups in Loxone become floors. This needs Miniserver firmware 17.1 or newer. Create the floors in Home Assistant first, with the **same names** as the room groups:
+
+- A room group without a floor of that name is skipped, for example a staircase. No floor is created.
+- If room groups are nested, the closest group that has a floor counts.
+- A floor that is already set stays. To take over a room that you moved to another group in Loxone, run the action again with `overwrite_existing: true`. This also replaces floors you chose yourself, but only where a matching floor was found. It changes only floors, not the areas of devices and entities.
+- If several rooms have the same name but not the same floor, also on different Miniservers, their area is left unchanged.
+
 ## Changes in Loxone
 
 When you save in Loxone Config or change something with the Loxone app, the Miniserver closes the connection. The integration connects again, notices the change and reloads itself. The entities of this Miniserver are `unavailable` until that is done. Changes that do not matter here, such as favourites, do not cause a reload. Blinds are `unknown` for a moment after a reload, see also [the note on closed covers](#automations-for-closed-covers-after-a-restart).

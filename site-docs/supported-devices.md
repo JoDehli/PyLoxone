@@ -151,7 +151,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Message Center / System Status | `sensor`, repairs | ✅ Supported | See [Message Center and repairs](message-center.md) and the [blueprints](blueprints.md). |
 | Miniserver firmware | `update` | ✅ Supported | Notification only, no install; disabled by default. See [Miniserver firmware update](setup.md#miniserver-firmware-update). |
 | Notes and activity log of a control | actions | ✅ Supported | See [Activity log](advanced.md#activity-log-of-a-control) and [Note of a control](advanced.md#note-of-a-control). |
-| Rooms | areas | 🟡 Partial | Rooms can be taken over as areas. Room groups are not used. |
+| Rooms and room groups | areas, floors | ✅ Supported | Taken over with the action `loxone.sync_areas`. See [Rooms as areas and floors](advanced.md#rooms-as-areas-and-floors). |
 | Notifications | `sensor` | 🟡 Partial | One sensor with the unprocessed data of the last notification. |
 | Lock state of a control | attributes | ✅ Supported | `locked` and `locked_reason` on the main entity of every control that can be locked. The Miniserver ignores commands to a locked control without an error, so check `locked` in an automation. Locking and unlocking is not supported. |
 | Changes in Loxone Config or the Loxone app | – | ✅ Supported | New, renamed and moved controls are taken over automatically. Devices of removed controls are listed as a repair issue. See [Changes in Loxone](advanced.md#changes-in-loxone). |
