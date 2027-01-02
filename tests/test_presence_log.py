@@ -1,4 +1,4 @@
-"""The activity log of a presence detector, from its ``Tracker`` sub-control."""
+"""The activity log of presence detectors and alarms, from their ``Tracker`` sub-control."""
 
 from __future__ import annotations
 
@@ -12,7 +12,8 @@ from homeassistant.util import dt as dt_util
 from custom_components.loxone import _async_handle_get_control_history
 from custom_components.loxone.const import DOMAIN
 from custom_components.loxone.coordinator import LoxoneCoordinator
-from custom_components.loxone.tracker import (miniserver_time_zone,
+from custom_components.loxone.tracker import (alarm_triggers, miniserver_time_zone,
+                                              parse_alarm_start,
                                               parse_tracker_entries,
                                               presence_log_state_uuids)
 
@@ -44,6 +45,8 @@ STRUCTURE = {
         "presence": {"type": "PresenceDetector", "subControls": {"presence/tracker": _tracker("u-entries")}},
         "old-presence": {"type": "PresenceDetector", "details": {}},
         "alarm": {"type": "Alarm", "subControls": {"alarm/sensors": _tracker("u-alarm")}},
+        "smoke": {"type": "SmokeAlarm", "subControls": {"smoke/sensors": _tracker("u-smoke")}},
+        "code-touch": {"type": "NfcCodeTouch", "subControls": {"code-touch/log": _tracker("u-code-touch")}},
         "fan": {
             "type": "Ventilation",
             "subControls": {
@@ -66,7 +69,7 @@ def _setup():
     coordinator = LoxoneCoordinator.__new__(LoxoneCoordinator)
     history = AsyncMock()
     coordinator.api = SimpleNamespace(get_control_history=history, structure_file=STRUCTURE)
-    coordinator._control_uuids = frozenset({"presence", "old-presence", "alarm", "fan", "fan/presence"})
+    coordinator._control_uuids = frozenset({"presence", "old-presence", "alarm", "smoke", "code-touch", "fan", "fan/presence"})
     coordinator._presence_log_uuids = presence_log_state_uuids(STRUCTURE)
     coordinator.presence_log_states = {}
     return SimpleNamespace(data={DOMAIN: {"a": coordinator}}), coordinator, history
@@ -103,15 +106,15 @@ def test_what_is_not_an_entry_is_left_out(raw):
     assert parse_tracker_entries(raw, VIENNA) == []
 
 
-def test_only_trackers_of_presence_detectors():
-    assert presence_log_state_uuids(STRUCTURE) == {"u-entries", "u-nested", "u-time"}
+def test_only_trackers_of_presence_detectors_and_alarms():
+    assert presence_log_state_uuids(STRUCTURE) == {"u-entries", "u-alarm", "u-smoke", "u-nested", "u-time"}
     assert presence_log_state_uuids(None) == frozenset()
 
 
-@pytest.mark.parametrize(("uuid", "state"), [("presence", "u-entries"), ("fan/presence", "u-nested")])
+@pytest.mark.parametrize(("uuid", "state"), [("presence", "u-entries"), ("fan/presence", "u-nested"), ("alarm", "u-alarm"), ("smoke", "u-smoke")])
 async def test_action_returns_the_log_without_a_request(uuid, state):
     hass, coordinator, history = _setup()
-    coordinator.update_presence_log_states({state: RAW, "u-alarm": RAW, "u-other": 1.0})
+    coordinator.update_presence_log_states({state: RAW, "u-code-touch": RAW, "u-other": 1.0})
     assert await _log(hass, uuid) == EXPECTED
     assert set(coordinator.presence_log_states) == {state}
     history.assert_not_awaited()
@@ -151,3 +154,21 @@ async def test_presence_detector_without_tracker_has_no_log():
     hass, _, history = _setup()
     assert await _log(hass, "old-presence") == []
     history.assert_not_awaited()
+
+
+ALARM_LOG = "2026-01-15 07:00:00 Old|2026-01-15 07:30:10.5 Door|2026-01-15 07:31:00 Window|2026-01-15 07:32:00 Cellar"
+
+
+@pytest.mark.parametrize(
+    ("started", "triggers"),
+    [
+        ("2026-01-15 07:30:10", ["Window", "Cellar"]),
+        ("2026-01-15 07:32:00", ["Cellar"]),
+        ("2026-01-15 08:00:00", []),
+        ("", []),
+        (0.0, []),
+        (None, []),
+    ],
+)
+def test_triggers_since_the_start_of_the_alarm(started, triggers):
+    assert alarm_triggers(ALARM_LOG, parse_alarm_start(started)) == triggers

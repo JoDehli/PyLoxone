@@ -1,6 +1,7 @@
 [
   {
     "attributes": {
+      "alarm_level": null,
       "armed_at": 0,
       "armed_delay": 0.0,
       "armed_delay_total_delay": 0.0,
@@ -11,6 +12,7 @@
       "device_type": "Alarm",
       "friendly_name": "Entrance Alarm",
       "level": 0.0,
+      "motion_detection": null,
       "next_level_at": 0,
       "platform": "loxone",
       "room": "Hall",
@@ -53,6 +55,7 @@
   },
   {
     "attributes": {
+      "alarm_level": null,
       "armed_at": 0,
       "armed_delay": 0.0,
       "armed_delay_total_delay": 0.0,
@@ -62,6 +65,7 @@
       "code_format": null,
       "device_type": "Alarm",
       "friendly_name": "Home Alarm",
+      "history_max_entries": 40,
       "level": 0.0,
       "next_level_at": 0,
       "platform": "loxone",

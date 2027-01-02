@@ -3,6 +3,21 @@
     "alarm_control_panel": {
       "alarm": {
         "state_attributes": {
+          "alarm_level": {
+            "name": "Current alarm level",
+            "state": {
+              "none": "No alarm",
+              "silent": "Silent",
+              "acoustic": "Acoustic",
+              "optical": "Optical",
+              "internal": "Internal",
+              "external": "External",
+              "remote": "Remote"
+            }
+          },
+          "alarm_started": {
+            "name": "Alarm started"
+          },
           "armed_at": {
             "name": "Armed at"
           },
@@ -33,6 +48,24 @@
           "loxone_icon": {
             "name": "Loxone icon"
           },
+          "motion_detection": {
+            "name": "Motion detection"
+          },
+          "motion_detection_available": {
+            "name": "Motion detection available"
+          },
+          "next_alarm_level": {
+            "name": "Next alarm level",
+            "state": {
+              "none": "No further level",
+              "silent": "Silent",
+              "acoustic": "Acoustic",
+              "optical": "Optical",
+              "internal": "Internal",
+              "external": "External",
+              "remote": "Remote"
+            }
+          },
           "next_level_at": {
             "name": "Next level at"
           },
@@ -44,6 +77,9 @@
           },
           "state_uuid": {
             "name": "State UUID"
+          },
+          "triggered_by": {
+            "name": "Triggered by"
           },
           "uuid": {
             "name": "UUID"
@@ -2578,6 +2614,44 @@
         "duration": {
           "name": "Overrun time",
           "description": "How long presence stays on after the last detection."
+        }
+      }
+    },
+    "alarm_acknowledge": {
+      "name": "Alarm: acknowledge",
+      "description": "Acknowledges the alarm of a Loxone burglar alarm.",
+      "fields": {
+        "code": {
+          "name": "Code",
+          "description": "Visualization password of the alarm. Only needed if it is protected by one."
+        }
+      }
+    },
+    "alarm_arm_now": {
+      "name": "Alarm: arm now",
+      "description": "Arms a Loxone burglar alarm at once, without the delay set in Loxone.",
+      "fields": {
+        "motion_detection": {
+          "name": "Motion detection",
+          "description": "Whether the alarm also reacts to motion. On by default."
+        },
+        "code": {
+          "name": "Code",
+          "description": "Visualization password of the alarm. Only needed if it is protected by one."
+        }
+      }
+    },
+    "alarm_set_motion_detection": {
+      "name": "Alarm: set motion detection",
+      "description": "Switches the motion detection of a Loxone burglar alarm on or off, without arming or disarming it.",
+      "fields": {
+        "enabled": {
+          "name": "Enabled",
+          "description": "Whether the alarm reacts to motion."
+        },
+        "code": {
+          "name": "Code",
+          "description": "Visualization password of the alarm. Only needed if it is protected by one."
         }
       }
     },

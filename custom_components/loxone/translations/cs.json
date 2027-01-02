@@ -3,6 +3,21 @@
     "alarm_control_panel": {
       "alarm": {
         "state_attributes": {
+          "alarm_level": {
+            "name": "Aktuální stupeň alarmu",
+            "state": {
+              "none": "Žádný alarm",
+              "silent": "Tichý",
+              "acoustic": "Akustický",
+              "optical": "Optický",
+              "internal": "Interní",
+              "external": "Externí",
+              "remote": "Vzdálený"
+            }
+          },
+          "alarm_started": {
+            "name": "Začátek alarmu"
+          },
           "armed_at": {
             "name": "Zajištěno od"
           },
@@ -33,6 +48,24 @@
           "loxone_icon": {
             "name": "Ikona Loxone"
           },
+          "motion_detection": {
+            "name": "Detekce pohybu"
+          },
+          "motion_detection_available": {
+            "name": "Detekce pohybu k dispozici"
+          },
+          "next_alarm_level": {
+            "name": "Další stupeň alarmu",
+            "state": {
+              "none": "Žádný další stupeň",
+              "silent": "Tichý",
+              "acoustic": "Akustický",
+              "optical": "Optický",
+              "internal": "Interní",
+              "external": "Externí",
+              "remote": "Vzdálený"
+            }
+          },
           "next_level_at": {
             "name": "Další stupeň v"
           },
@@ -44,6 +77,9 @@
           },
           "state_uuid": {
             "name": "UUID stavu"
+          },
+          "triggered_by": {
+            "name": "Příčina spuštění"
           },
           "uuid": {
             "name": "UUID"
@@ -2578,6 +2614,44 @@
         "duration": {
           "name": "Doba doběhu",
           "description": "Jak dlouho zůstane přítomnost zapnutá po poslední detekci."
+        }
+      }
+    },
+    "alarm_acknowledge": {
+      "name": "Alarm: potvrdit",
+      "description": "Potvrdí alarm zabezpečovacího systému Loxone.",
+      "fields": {
+        "code": {
+          "name": "Kód",
+          "description": "Vizualizační heslo alarmu. Potřebné pouze tehdy, je-li jím alarm chráněn."
+        }
+      }
+    },
+    "alarm_arm_now": {
+      "name": "Alarm: zajistit ihned",
+      "description": "Zajistí zabezpečovací systém Loxone ihned, bez zpoždění nastaveného v Loxone.",
+      "fields": {
+        "motion_detection": {
+          "name": "Detekce pohybu",
+          "description": "Zda alarm reaguje i na pohyb. Ve výchozím stavu zapnuto."
+        },
+        "code": {
+          "name": "Kód",
+          "description": "Vizualizační heslo alarmu. Potřebné pouze tehdy, je-li jím alarm chráněn."
+        }
+      }
+    },
+    "alarm_set_motion_detection": {
+      "name": "Alarm: nastavit detekci pohybu",
+      "description": "Zapne nebo vypne detekci pohybu zabezpečovacího systému Loxone, aniž by ho zajistil nebo odjistil.",
+      "fields": {
+        "enabled": {
+          "name": "Povoleno",
+          "description": "Zda alarm reaguje na pohyb."
+        },
+        "code": {
+          "name": "Kód",
+          "description": "Vizualizační heslo alarmu. Potřebné pouze tehdy, je-li jím alarm chráněn."
         }
       }
     },

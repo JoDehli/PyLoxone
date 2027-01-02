@@ -3,6 +3,21 @@
     "alarm_control_panel": {
       "alarm": {
         "state_attributes": {
+          "alarm_level": {
+            "name": "Aktuelle Alarmstufe",
+            "state": {
+              "none": "Kein Alarm",
+              "silent": "Still",
+              "acoustic": "Akustisch",
+              "optical": "Optisch",
+              "internal": "Intern",
+              "external": "Extern",
+              "remote": "Remote"
+            }
+          },
+          "alarm_started": {
+            "name": "Alarmbeginn"
+          },
           "armed_at": {
             "name": "Scharf ab"
           },
@@ -33,6 +48,24 @@
           "loxone_icon": {
             "name": "Loxone-Symbol"
           },
+          "motion_detection": {
+            "name": "Bewegungserkennung"
+          },
+          "motion_detection_available": {
+            "name": "Bewegungserkennung verfügbar"
+          },
+          "next_alarm_level": {
+            "name": "Nächste Alarmstufe",
+            "state": {
+              "none": "Keine weitere Stufe",
+              "silent": "Still",
+              "acoustic": "Akustisch",
+              "optical": "Optisch",
+              "internal": "Intern",
+              "external": "Extern",
+              "remote": "Remote"
+            }
+          },
           "next_level_at": {
             "name": "Nächste Stufe um"
           },
@@ -44,6 +77,9 @@
           },
           "state_uuid": {
             "name": "Zustands-UUID"
+          },
+          "triggered_by": {
+            "name": "Ausgelöst durch"
           },
           "uuid": {
             "name": "UUID"
@@ -2578,6 +2614,44 @@
         "duration": {
           "name": "Nachlaufzeit",
           "description": "Wie lange die Anwesenheit nach der letzten Erkennung eingeschaltet bleibt."
+        }
+      }
+    },
+    "alarm_acknowledge": {
+      "name": "Alarmanlage: Alarm quittieren",
+      "description": "Quittiert den Alarm einer Loxone Alarmanlage.",
+      "fields": {
+        "code": {
+          "name": "Code",
+          "description": "Visualisierungspasswort der Alarmanlage. Nur nötig, wenn du den Baustein damit geschützt hast."
+        }
+      }
+    },
+    "alarm_arm_now": {
+      "name": "Alarmanlage: sofort scharf schalten",
+      "description": "Schaltet eine Loxone Alarmanlage sofort scharf, ohne die in Loxone eingestellte Verzögerung.",
+      "fields": {
+        "motion_detection": {
+          "name": "Bewegungserkennung",
+          "description": "Ob die Alarmanlage auch auf Bewegung reagiert. Standardmäßig eingeschaltet."
+        },
+        "code": {
+          "name": "Code",
+          "description": "Visualisierungspasswort der Alarmanlage. Nur nötig, wenn du den Baustein damit geschützt hast."
+        }
+      }
+    },
+    "alarm_set_motion_detection": {
+      "name": "Alarmanlage: Bewegungserkennung schalten",
+      "description": "Schaltet die Bewegungserkennung einer Loxone Alarmanlage ein oder aus, ohne die Anlage scharf oder unscharf zu schalten.",
+      "fields": {
+        "enabled": {
+          "name": "Aktiv",
+          "description": "Ob die Alarmanlage auf Bewegung reagiert."
+        },
+        "code": {
+          "name": "Code",
+          "description": "Visualisierungspasswort der Alarmanlage. Nur nötig, wenn du den Baustein damit geschützt hast."
         }
       }
     },

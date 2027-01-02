@@ -264,6 +264,52 @@ set_presence_overrun_time:
       selector:
         duration:
 
+alarm_acknowledge:
+  target:
+    entity:
+      integration: loxone
+      domain: alarm_control_panel
+  fields:
+    code:
+      example: "1234"
+      selector:
+        text:
+          type: password
+
+alarm_arm_now:
+  target:
+    entity:
+      integration: loxone
+      domain: alarm_control_panel
+  fields:
+    motion_detection:
+      default: true
+      example: true
+      selector:
+        boolean:
+    code:
+      example: "1234"
+      selector:
+        text:
+          type: password
+
+alarm_set_motion_detection:
+  target:
+    entity:
+      integration: loxone
+      domain: alarm_control_panel
+  fields:
+    enabled:
+      required: true
+      example: true
+      selector:
+        boolean:
+    code:
+      example: "1234"
+      selector:
+        text:
+          type: password
+
 set_temporary_temperature:
   target:
     entity:

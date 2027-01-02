@@ -55,7 +55,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | `activeSince`, `locked`, `infoText` and `time` are the attributes `active_since`, `locked`, `locked_reason` and `overrun_time`; `activeUntil` and `lockedUntil`, which the spec does not name, are `active_until` and `locked_until`. `presence/{value}`, `deactivate/{value}` and `time/{value}` are the actions `loxone.activate_presence`, `loxone.deactivate_presence` and `loxone.set_presence_overrun_time`; the spec names no unit, they send seconds. The state `entries` of the `Tracker` sub-control is the activity log, which `loxone.get_control_history` returns (`tracker.py`). Command `{value}` is not used |
 | `CentralPresence` | – | missing | The structure file lists the type, but no commands |
 | `StatusMonitor` | – | missing | |
-| `Tracker` | – | missing | Also a subcontrol of other types. Only that of a `PresenceDetector` is read, for its activity log |
+| `Tracker` | – | missing | Also a subcontrol of other types. Only those of a `PresenceDetector`, an `Alarm` and a `SmokeAlarm` are read, for their activity logs |
 
 ## Climate and ventilation
 
@@ -98,7 +98,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 
 | Control type | File | Status | Open gaps |
 |---|---|---|---|
-| `Alarm` | `controls/alarm_media.py` → `alarm_control_panel.py` | partial | Arm home/night → `delayedon/0`, arm away/vacation → `delayedon/1` (Loxone has no separate night or vacation mode, so the state shows as armed home/away). Commands `on/{number}` (without delay), `quit` and `dismv/{number}` missing; the triggered sensors (subcontrol `Tracker`) are not read |
+| `Alarm` | `controls/alarm_media.py` → `alarm_control_panel.py` | partial | Arm home/night → `delayedon/0`, arm away/vacation → `delayedon/1` (Loxone has no separate night or vacation mode, so the state shows as armed home/away). `quit`, `on/{number}` and `dismv/{number}` are the actions `loxone.alarm_acknowledge`, `loxone.alarm_arm_now` and `loxone.alarm_set_motion_detection`. `level`, `nextLevel`, `startTime` and `disabledMove` are the attributes `alarm_level`, `next_alarm_level`, `alarm_started` and `motion_detection`, the detail `presenceConnected` is `motion_detection_available`. An armed alarm with `level` 0 and `nextLevel` above 0 is `pending`. The state `entries` of the `Tracker` sub-control is the activity log, which `loxone.get_control_history` returns (`tracker.py`); its last two entries since `startTime` are `triggered_by`. Not tested on a Miniserver: these actions, attributes and `pending` |
 | `SmokeAlarm` | `controls/basic.py` → `binary_sensor.py` | partial | Alarm state from `level`, always with the device class smoke. `level` and `alarmCause` are the attributes `alarm_level` and `alarm_causes`. States `nextLevel`, `nextLevelDelay`, `nextLevelDelayTotal`, `acousticAlarm`, `testAlarm`, `startTime`, `timeServiceMode` and `areAlarmSignalsOff` not used. Commands `mute`, `confirm`, `servicemode/{number}`, `startDrill` missing |
 | `AlarmChain` | – | missing | |
 | `AalEmergency` | – | missing | |
