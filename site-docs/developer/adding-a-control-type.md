@@ -8,7 +8,7 @@ Every control type of the Loxone structure that the integration supports is regi
 
 A control-type module can set `identity` on a `ControlDef`. Controls that return the same identity create their entities once, and a `None` skips the control. Use it when several structure entries share one device (IntercomV2 does this for duplicated entries).
 
-The overlap guard (`tests/test_controls_overlap.py`) and the package scan only see `get_all(...)` calls. A lookup of the same type elsewhere is not caught, so check it in review.
+The overlap guard (`tests/test_controls_overlap.py`) only sees `get_all(...)` calls. A lookup of the same type elsewhere is not caught, so check it in review.
 
 1. **Describe the control.** In a module under `controls/` (or a new one) add:
 
@@ -52,7 +52,7 @@ The overlap guard (`tests/test_controls_overlap.py`) and the package scan only s
 
 4. **Keep unique IDs stable.** The main entity uses `{uuidAction}`. Other entities of the control use `{uuidAction}-{key}`. Changing an ID orphans the entity in users' registries. The rules are in [Unique IDs](unique-ids.md).
 
-5. **Remove the legacy loop.** If the type was handled by a `get_all(loxconfig, ...)` loop in a platform module, delete that loop in the same change. The overlap test (`tests/test_controls_overlap.py`) fails while both exist.
+5. **Remove the legacy loop.** If the type was handled by a `get_all(loxconfig, ...)` loop in a platform module, delete that loop in the same change. The overlap test (`tests/test_controls_overlap.py`) fails as long as the loop exists.
 
 6. **Update the docs in the same change.** Add the type to:
     - `site-docs/developer/implemented-control-types.md` (the File column lists the registry module first),
@@ -67,7 +67,9 @@ The overlap guard (`tests/test_controls_overlap.py`) and the package scan only s
 9. **Run the tests.** Use the project venv (`.venv-test`):
 
     ```bash
-    .venv-test/bin/python -m pytest tests -q
+    .venv-test/bin/python -m pytest tests -q -n 3 --dist loadfile
     ```
+
+    `-n 3 --dist loadfile` runs the test files in three parallel processes, as in CI. Leave it out to debug a single test.
 
     The duplicate-entity test fails if Home Assistant drops an entity because another one has the same unique ID.

@@ -105,7 +105,6 @@ async def test_digital_attribute_has_no_values(daytimers):
 async def test_name_of_a_mode_the_block_does_not_use(
     hass, loxapp3, mock_connection, mock_entry, setup_loxone_entry, monkeypatch
 ):
-    # The structure is shared by all tests.
     monkeypatch.setitem(loxapp3, "operatingModes", {"3": "Mon", "8": "Holiday"})
     await setup_loxone_entry(mock_entry)
     control = next(c for c in loxapp3["controls"].values() if c["type"] == "Daytimer")

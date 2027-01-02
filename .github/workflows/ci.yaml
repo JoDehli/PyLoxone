@@ -28,7 +28,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt -r requirements-dev.txt
       - name: Run tests
-        run: pytest -q
+        run: pytest -q -n 3 --dist loadfile
 
   # Advisory for now: the tree is not yet `ruff format` clean and the
   # `ruff check` backlog is large. Once scripts/lint has been run over the

@@ -25,13 +25,10 @@ NEW_UUID = "1a2b3c4d-0001-0002-ffff0123456789ab"
 
 @pytest.fixture
 def structure(loxapp3):
-    """The structure file of the Miniserver, restored after the test."""
-    saved = copy.deepcopy(loxapp3)
+    """The structure file of the Miniserver."""
     loxapp3["lastModified"] = OLD
     loxapp3["globalStates"]["modifications"] = MODIFICATIONS
-    yield loxapp3
-    loxapp3.clear()
-    loxapp3.update(saved)
+    return loxapp3
 
 
 @pytest.fixture

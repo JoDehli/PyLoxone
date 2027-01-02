@@ -35,9 +35,12 @@ FIXTURES_DIR = Path(__file__).resolve().parent / "fixtures"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture
 def loxapp3() -> dict:
-    """The synthetic structure file (the shape of ``api.structure_file``)."""
+    """The synthetic structure file (the shape of ``api.structure_file``).
+
+    Read anew for every test, so a test may change it.
+    """
     return json.loads((FIXTURES_DIR / "LoxAPP3_harness.json").read_text())
 
 
@@ -94,7 +97,7 @@ def mock_connection(hass, loxapp3, enable_custom_integrations, offline_firmware_
 
     async def _fake_open(self, session=None, *, connect_websocket=True):
         # A copy per connection: platform setup mutates the structure it is
-        # given, and the session-scoped fixture must stay pristine between tests.
+        # given, and a later connection must get the unchanged one.
         self.structure_file = copy.deepcopy(loxapp3)
         self.miniserver_version = loxapp3.get("softwareVersion")
         self.connection = Mock()
