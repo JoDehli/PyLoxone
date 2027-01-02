@@ -20,11 +20,11 @@ He really helped me a lot to with the new token based authentication. Thanks Paw
 #### This release works for the version 2025.2.4 and newer!!
 
 > [!IMPORTANT]
-> **New: [PyLoxone UI](https://github.com/JoDehli/PyLoxone-Ui)** – dashboard cards that feel like Loxone. Many special Loxone controls cannot be mapped one to one to Home Assistant; PyLoxone UI offers them as cards, without cluttering Home Assistant with extra entities.
+> **New: [PyLoxone Cards](https://github.com/kristoffer-tungland/pyloxone-cards)** by [@kristoffer-tungland](https://github.com/kristoffer-tungland) – dashboard cards that feel like Loxone. Many special Loxone controls cannot be mapped one to one to Home Assistant; PyLoxone Cards offers them as cards, without cluttering Home Assistant with extra entities. Try them in the [live demo](https://kristoffer-tungland.github.io/pyloxone-cards/), without installing anything.
 >
-> There are cards for the **room controller** (`IRoomControllerV2`), the **light controller** (`LightControllerV2`), the **central lighting** (`CentralLightController`), **blinds, windows and gates** (`Jalousie`, `Window`, `Gate`), the **HVAC controller** (`ClimateControllerUS`), the **schedule** (`Daytimer`) and the **energy flow monitor** (`EFM`). Install them separately from the marketplace (HACS), type **Dashboard**. The newest cards need PyLoxone 0.18.0, see the [requirements](https://github.com/JoDehli/PyLoxone-Ui#requirements).
+> There are cards for the **room controller** (`IRoomControllerV2`), the **light controller** (`LightControllerV2`), the **central lighting** (`CentralLightController`), **blinds, windows and gates** (`Jalousie`, `Window`, `Gate`), the **HVAC controller** (`ClimateControllerUS`), the **schedule** (`Daytimer`), the **energy flow monitor** (`EFM`) and more. Install them separately from the marketplace (HACS), type **Dashboard**, see the [installation](https://github.com/kristoffer-tungland/pyloxone-cards#installation). Some features need PyLoxone 0.18.0.
 >
-> **What comes next:** [Loxone Cards](https://kristoffer-tungland.github.io/loxone-cards/) by [@kristoffer-tungland](https://github.com/kristoffer-tungland) will replace PyLoxone UI over time. PyLoxone UI keeps working, and its features will move to Loxone Cards step by step. See the [discussion](https://github.com/JoDehli/PyLoxone/discussions/645).
+> **Using [PyLoxone UI](https://github.com/JoDehli/PyLoxone-Ui)?** PyLoxone Cards replaces it. PyLoxone UI gets no new features and will be discontinued soon, so please switch to PyLoxone Cards. See the [discussion](https://github.com/JoDehli/PyLoxone/discussions/645).
 
 ## Quick start
 

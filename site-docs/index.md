@@ -1,34 +1,36 @@
 # PyLoxone
 
-## ✨ New: PyLoxone UI
+## ✨ New: PyLoxone Cards
 
-**Dashboard cards that feel like Loxone.** Many special Loxone controls cannot be mapped one to one to Home Assistant. [PyLoxone UI](https://github.com/JoDehli/PyLoxone-Ui) offers them as cards, the way you know them from Loxone, without cluttering Home Assistant with extra entities.
+**Dashboard cards that feel like Loxone.** Many special Loxone controls cannot be mapped one to one to Home Assistant. [PyLoxone Cards](https://github.com/kristoffer-tungland/pyloxone-cards) by [@kristoffer-tungland](https://github.com/kristoffer-tungland) offers them as cards, the way you know them from Loxone, without cluttering Home Assistant with extra entities.
 
 <p>
-  <img src="https://raw.githubusercontent.com/JoDehli/PyLoxone-Ui/main/images/room-controller.png" alt="Room controller card" width="230" align="top">
-  <img src="https://raw.githubusercontent.com/JoDehli/PyLoxone-Ui/main/images/light-controller.png" alt="Light controller card" width="230" align="top">
-  <img src="https://raw.githubusercontent.com/JoDehli/PyLoxone-Ui/main/images/central-light.png" alt="Central light card" width="230" align="top">
-  <img src="https://raw.githubusercontent.com/JoDehli/PyLoxone-Ui/main/images/blind.png" alt="Blind and window card" width="230" align="top">
+  <img src="https://raw.githubusercontent.com/kristoffer-tungland/pyloxone-cards/main/docs/images/light-controller-full.png" alt="Light controller card" width="230" align="top">
+  <img src="https://raw.githubusercontent.com/kristoffer-tungland/pyloxone-cards/main/docs/images/hvac-dark.png" alt="HVAC controller card" width="230" align="top">
+  <img src="https://raw.githubusercontent.com/kristoffer-tungland/pyloxone-cards/main/docs/images/room-controller-view-dark.png" alt="Room controller card" width="480" align="top">
+  <img src="https://raw.githubusercontent.com/kristoffer-tungland/pyloxone-cards/main/docs/images/blinds-dark.png" alt="Blinds card" width="480" align="top">
 </p>
 
 | Card | For the Loxone control |
 |---|---|
 | Room controller | `IRoomControllerV2`: operating and temperature mode, setpoint, temperatures, history |
 | Light controller | `LightControllerV2`: moods, brightness and colour, light circuits, daylight, presence detection |
-| Central light | `CentralLightController`: all on and off, each light controller on or off |
-| Blind, window and gate | `Jalousie`, `Window` and `Gate`: move, position, slats, shade, sun position automation, partial opening of a gate |
+| Light overview | `CentralLightController`, or a light group: all on and off, a row per room |
+| Blinds and gate | `Jalousie`, `Window` and `Gate` |
 | HVAC controller | `ClimateControllerUS`: mode, outdoor temperature limits, heating and cooling demand of the rooms |
 | Schedule | `Daytimer`: current entry, timer, weekly schedule |
-| Energy flow | `EFM`: power now and energy per day, week, month and year, prices |
+| Energy flow | `EFM`: grid, solar, battery and consumers |
+
+There are more cards, for example for presence, media players and the load manager.
 
 <p>
-  <a class="md-button md-button--primary" href="https://github.com/JoDehli/PyLoxone-Ui">Get PyLoxone UI</a>
-  <a class="md-button" href="https://github.com/JoDehli/PyLoxone-Ui#installation">Installation</a>
+  <a class="md-button md-button--primary" href="https://kristoffer-tungland.github.io/pyloxone-cards/">Try the live demo</a>
+  <a class="md-button" href="https://github.com/kristoffer-tungland/pyloxone-cards#installation">Installation</a>
 </p>
 
-PyLoxone UI is installed separately from the marketplace (HACS), type **Dashboard**. The newest cards need PyLoxone 0.18.0, see the [requirements](https://github.com/JoDehli/PyLoxone-Ui#requirements).
+PyLoxone Cards is installed separately from the marketplace (HACS), type **Dashboard**. Some features need PyLoxone 0.18.0.
 
-**What comes next:** [Loxone Cards](https://kristoffer-tungland.github.io/loxone-cards/) by [@kristoffer-tungland](https://github.com/kristoffer-tungland) will replace PyLoxone UI over time. PyLoxone UI keeps working, and its features will move to Loxone Cards step by step. See the [discussion](https://github.com/JoDehli/PyLoxone/discussions/645).
+**Using [PyLoxone UI](https://github.com/JoDehli/PyLoxone-Ui)?** PyLoxone Cards replaces it. PyLoxone UI gets no new features and will be discontinued soon, so please switch to PyLoxone Cards. See the [discussion](https://github.com/JoDehli/PyLoxone/discussions/645).
 
 ## About PyLoxone
 
