@@ -141,6 +141,6 @@ These actions have no target.
 |---|---|---|
 | `loxone.event_websocket_command` | Sends a command to a control, see [Websocket direct command service](advanced.md#websocket-direct-command-service) | `device` or `uuid`, `value` |
 | `loxone.event_secured_websocket_command` | The same for a control with a visualization password | `device` or `uuid`, `value`, `code` |
-| `loxone.sync_areas` | Assigns the Loxone devices and entities to the areas named like their room in Loxone. Areas that are already assigned stay. | `create_areas` |
+| `loxone.sync_areas` | Assigns the Loxone devices and entities to the areas named like their room in Loxone, and the areas to floors, see [Rooms as areas and floors](advanced.md#rooms-as-areas-and-floors) | `create_areas`, `assign_floors`, `overwrite_existing` |
 | `loxone.reload` | Reloads the integration and reads all states again | – |
 | `loxone.refresh_token` | Renews the login token of a Miniserver now. This normally happens by itself, see [Token storage](setup.md#token-storage). | **`config_entry_id`** |
