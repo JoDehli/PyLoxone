@@ -2981,6 +2981,34 @@
         }
       }
     },
+    "start_climate_controller_mode_timer": {
+      "name": "Spustit časovač režimu regulátoru vytápění a chlazení",
+      "description": "Nastaví provozní režim regulátoru vytápění a chlazení nebo regulátoru HVAC do zadaného času.",
+      "fields": {
+        "mode": {
+          "name": "Režim",
+          "description": "Provozní režim, dokud časovač běží."
+        },
+        "until": {
+          "name": "Do",
+          "description": "Kdy časovač skončí."
+        },
+        "mode_after": {
+          "name": "Následný režim",
+          "description": "Provozní režim po skončení časovače."
+        }
+      }
+    },
+    "stop_climate_controller_mode_timer": {
+      "name": "Zastavit časovač režimu regulátoru vytápění a chlazení",
+      "description": "Ukončí běžící časovač režimu regulátoru vytápění a chlazení nebo regulátoru HVAC.",
+      "fields": {
+        "mode_after": {
+          "name": "Následný režim",
+          "description": "Provozní režim po zastavení časovače."
+        }
+      }
+    },
     "set_outdoor_temperature_limits": {
       "name": "Nastavit limity venkovní teploty",
       "description": "Nastaví venkovní teploty, při kterých regulátor vytápění a chlazení nebo regulátor HVAC přestane chladit nebo topit. Je nutná alespoň jedna z nich.",

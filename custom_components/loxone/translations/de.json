@@ -2981,6 +2981,34 @@
         }
       }
     },
+    "start_climate_controller_mode_timer": {
+      "name": "Betriebsart-Timer der Heiz- und Kühlsteuerung starten",
+      "description": "Setzt die Betriebsart einer Heiz- und Kühlsteuerung oder eines HVAC Controllers bis zur angegebenen Zeit.",
+      "fields": {
+        "mode": {
+          "name": "Betriebsart",
+          "description": "Betriebsart, solange der Timer läuft."
+        },
+        "until": {
+          "name": "Bis",
+          "description": "Wann der Timer endet."
+        },
+        "mode_after": {
+          "name": "Betriebsart danach",
+          "description": "Betriebsart, wenn der Timer abgelaufen ist."
+        }
+      }
+    },
+    "stop_climate_controller_mode_timer": {
+      "name": "Betriebsart-Timer der Heiz- und Kühlsteuerung stoppen",
+      "description": "Beendet den laufenden Betriebsart-Timer einer Heiz- und Kühlsteuerung oder eines HVAC Controllers.",
+      "fields": {
+        "mode_after": {
+          "name": "Betriebsart danach",
+          "description": "Betriebsart, sobald der Timer gestoppt ist."
+        }
+      }
+    },
     "set_outdoor_temperature_limits": {
       "name": "Außentemperatur-Grenzen setzen",
       "description": "Setzt die Außentemperaturen, ab denen eine Heiz- und Kühlsteuerung oder ein HVAC Controller nicht mehr kühlt oder heizt. Mindestens eine Angabe ist nötig.",

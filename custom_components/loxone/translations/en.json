@@ -2981,6 +2981,34 @@
         }
       }
     },
+    "start_climate_controller_mode_timer": {
+      "name": "Start heating and cooling controller mode timer",
+      "description": "Sets the operating mode of a Heating and Cooling Controller or HVAC Controller until the given time.",
+      "fields": {
+        "mode": {
+          "name": "Mode",
+          "description": "Operating mode while the timer runs."
+        },
+        "until": {
+          "name": "Until",
+          "description": "When the timer ends."
+        },
+        "mode_after": {
+          "name": "Mode afterwards",
+          "description": "Operating mode when the timer has ended."
+        }
+      }
+    },
+    "stop_climate_controller_mode_timer": {
+      "name": "Stop heating and cooling controller mode timer",
+      "description": "Ends the running mode timer of a Heating and Cooling Controller or HVAC Controller.",
+      "fields": {
+        "mode_after": {
+          "name": "Mode afterwards",
+          "description": "Operating mode once the timer is stopped."
+        }
+      }
+    },
     "set_outdoor_temperature_limits": {
       "name": "Set outdoor temperature limits",
       "description": "Sets the outdoor temperatures at which a Heating and Cooling Controller or HVAC Controller stops cooling or heating. At least one of them is needed.",
