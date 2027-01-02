@@ -136,6 +136,7 @@
       "friendly_name": "Bathroom Smoke",
       "platform": "loxone",
       "room": "Bathroom",
+      "signals_off": null,
       "state_uuid": "36333734-0154-9336-ffff-d303135322d3000084",
       "uuid": "63746c3a-0152-9746-ffff-26f6f6d20536000082"
     },

@@ -305,6 +305,39 @@
           },
           "uuid": {
             "name": "UUID"
+          },
+          "acoustic_alarm": {
+            "name": "Acoustic alarm"
+          },
+          "alarm_started": {
+            "name": "Alarm started"
+          },
+          "next_alarm_level": {
+            "name": "Next alarm level",
+            "state": {
+              "none": "No further level",
+              "silent": "Silent",
+              "acoustic": "Acoustic",
+              "optical": "Optical",
+              "internal": "Internal",
+              "external": "External",
+              "remote": "Remote"
+            }
+          },
+          "service_mode": {
+            "name": "Service mode"
+          },
+          "service_mode_until": {
+            "name": "Service mode until"
+          },
+          "signals_off": {
+            "name": "Alarm signals off"
+          },
+          "test_alarm": {
+            "name": "Test alarm"
+          },
+          "triggered_by": {
+            "name": "Triggered by"
           }
         }
       },
@@ -3196,6 +3229,32 @@
           "description": "Starts quietly and gets louder."
         }
       }
+    },
+    "smoke_alarm_acknowledge": {
+      "name": "Fire/water alarm: acknowledge",
+      "description": "Acknowledges the alarm of a Loxone fire/water alarm. Also ends a test alarm."
+    },
+    "smoke_alarm_mute": {
+      "name": "Fire/water alarm: mute",
+      "description": "Mutes the siren of a Loxone fire/water alarm."
+    },
+    "smoke_alarm_start_service_mode": {
+      "name": "Fire/water alarm: start service mode",
+      "description": "Starts the service mode of a Loxone fire/water alarm for a period. Until it ends, the block may not warn of a real danger.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "How long the service mode lasts, from 1 minute to 23 hours and 59 minutes."
+        }
+      }
+    },
+    "smoke_alarm_stop_service_mode": {
+      "name": "Fire/water alarm: stop service mode",
+      "description": "Ends the service mode of a Loxone fire/water alarm."
+    },
+    "smoke_alarm_start_test": {
+      "name": "Fire/water alarm: start test alarm",
+      "description": "Warning: can set off the real sirens and everything else connected to the alarm, possibly also automations in Home Assistant. Starts a test alarm of a Loxone fire/water alarm. Automations can check the attribute test_alarm. To end the test alarm, acknowledge it. Needs Miniserver 10.3 or newer."
     }
   },
   "issues": {
