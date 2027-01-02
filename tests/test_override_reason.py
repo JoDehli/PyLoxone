@@ -20,19 +20,19 @@ def _reason(code: int) -> str:
 @pytest.mark.parametrize(
     ("code", "expected"),
     [
-        (2, "Window Open"),
-        (9, "Cooling Forbidden"),  # was "Unknown (9)"
-        (14, "Low request"),  # was "Fixed"
-        (15, "Pause timer"),  # was clamped to 14
-        (20, "Different mode than central"),  # was clamped to 14
-        (24, "Heating blocked by outdoor temperature limit"),
-        (25, "Cooling blocked by outdoor temperature limit"),  # was "Unknown (25)"
-        (28, "AC silent mode"),
+        (2, "window_open"),
+        (9, "cooling_forbidden"),
+        (14, "low_request"),  # was "Fixed"
+        (15, "pause_timer"),  # was clamped to 14
+        (20, "different_mode_than_central"),  # was clamped to 14
+        (24, "heating_outdoor_temperature_limit"),
+        (25, "cooling_outdoor_temperature_limit"),
+        (28, "ac_silent_mode"),
     ],
 )
-def test_override_reason_labels(code, expected):
+def test_override_reason_states(code, expected):
     assert _reason(code) == expected
 
 
-def test_unknown_override_reason_is_kept_as_is():
-    assert _reason(99) == "Unknown (99)"
+def test_unknown_override_reason_keeps_its_number():
+    assert _reason(99) == "unknown_99"

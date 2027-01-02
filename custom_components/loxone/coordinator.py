@@ -12,9 +12,11 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .const import CONF_VERIFY_SSL, DEFAULT_VERIFY_SSL
+from .icons import IconStore
 from .intercom.device import intercom_state_uuids
 from .miniserver import MiniServer
 from .structure_cache import FileStructureCache, structure_cache_path
+from .tracker import presence_log_state_uuids
 from pyloxone_api.connection import LoxoneConnection, LoxoneException
 
 _LOGGER = logging.getLogger(__name__)
@@ -209,6 +211,16 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         # Last daytimer table (schedule) per state uuid. Entities added
         # after it arrived read it from here.
         self.daytimers: dict[str, dict] = {}
+        # The option ``audio_provider`` this setup uses, set by ``media_player.py``
+        # when its setup is done. See ``audio_provider.py``.
+        self.audio_provider: str | None = None
+        # Files of the controls' icons, see ``loxone.get_icon``.
+        self.icons = IconStore()
+        # Last log of each presence detector and the Miniserver's time per state
+        # uuid, as sent. Read by ``get_control_history``. Cleared when the
+        # connection goes down; all states are sent again after it.
+        self.presence_log_states: dict[str, object] = {}
+        self._presence_log_uuids: frozenset[str] = frozenset()
 
     async def async_config_entry_first_refresh(self) -> None:
         _LOGGER.debug("async_config_entry_first_refresh")
@@ -261,6 +273,8 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         self._control_uuids = _collect_control_uuids(self.api.structure_file)
         self._intercom_state_uuids = intercom_state_uuids(self.api.structure_file)
         self.intercom_state_values.clear()
+        self._presence_log_uuids = presence_log_state_uuids(self.api.structure_file)
+        self.presence_log_states.clear()
 
         return None
 
@@ -288,6 +302,7 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         # #466: the state uuids may have changed with the new structure
         # file (e.g. after a firmware update); keep forwarding the right ones.
         self._intercom_state_uuids = intercom_state_uuids(structure_file)
+        self._presence_log_uuids = presence_log_state_uuids(structure_file)
         return True
 
     def update_intercom_states(self, message) -> dict:
@@ -301,6 +316,13 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         }
         self.intercom_state_values.update(states)
         return states
+
+    def update_presence_log_states(self, message) -> None:
+        """Cache the states for presence logs contained in ``message``."""
+        if not self._presence_log_uuids or not isinstance(message, dict):
+            return
+        for uuid in self._presence_log_uuids & message.keys():
+            self.presence_log_states[uuid] = message[uuid]
 
     def update_daytimers(self, message: dict) -> dict[str, dict]:
         """Cache and return the daytimer tables contained in ``message``."""

@@ -63,6 +63,7 @@ async def async_setup_entry(
 class LoxoneTimedSwitch(ControlEntity, SwitchEntity):
     """Representation of a loxone switch"""
 
+    _attr_translation_key = "timed_switch"
     _attr_available = False
     _attr_is_on: bool | None = None
     _attr_state: None = None
@@ -174,7 +175,7 @@ class LoxoneSwitch(ControlEntity, SwitchEntity):
         super().__init__(control, model=model)
         self.states = control.get("states") or {}
         self._attr_state = STATE_UNKNOWN
-        self._attr_is_on = STATE_UNKNOWN
+        self._attr_is_on = None
 
         """Initialize the Loxone switch."""
         self._icon = None
@@ -201,7 +202,7 @@ class LoxoneSwitch(ControlEntity, SwitchEntity):
 
     def turn_off(self, **kwargs):
         """Turn the device off."""
-        if self._attr_is_on:
+        if self._attr_is_on is None or self._attr_is_on:
             self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="Off"))
             self._attr_is_on = False
             self.schedule_update_ha_state()
@@ -225,6 +226,7 @@ class LoxoneSwitch(ControlEntity, SwitchEntity):
         Implemented by platform classes.
         """
         return {
+            **self._attr_extra_state_attributes,
             "uuid": self.uuidAction,
             "state_uuid": self.states.get("active", None),
             "room": self.room,
@@ -254,6 +256,7 @@ class LoxoneIntercomSubControl(LoxoneSwitch):
         Implemented by platform classes.
         """
         return {
+            **self._attr_extra_state_attributes,
             "uuid": self.uuidAction,
             "state_uuid": self.states.get("active"),
             "room": self.room,

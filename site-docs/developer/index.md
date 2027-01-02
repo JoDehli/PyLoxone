@@ -39,6 +39,18 @@ After each test, `tests/ha_entity_check.py` checks the entities the test created
 
 The test virtualenv is created on first use. It is separate from `.venv` on purpose: the test requirements pin a specific Home Assistant version.
 
+## Audio players from another integration
+
+With the option [Audio players](../setup.md#audio-players) set to PyLoxone Audio, that integration can take over the registry entries of the `AudioZoneV2` players. The option is stored before the entry reloads, so the stored value does not show whether the old players are gone. Ask for the active one:
+
+```python
+from custom_components.loxone.audio_provider import async_get_active_audio_provider
+
+async_get_active_audio_provider(hass, entry_id)  # "builtin", "external" or None
+```
+
+`None` means that the entry is not completely set up, for example during the reload, or that the setup of its `media_player` platform failed. Home Assistant marks the entry as loaded in that case too. To wait for a change, listen to Home Assistant's `SIGNAL_CONFIG_ENTRY_CHANGED` and ask again. Move the registry entries only when the result is `external`.
+
 ## Working on the documentation
 
 ```bash

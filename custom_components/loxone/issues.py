@@ -14,6 +14,10 @@
 * ``remote_connect_denied``: Loxone Remote Connect refused to give out the
   Miniserver's address (``LoxoneRemoteConnectDeniedError``, e.g. remote
   access only permitted for the Loxone App and Loxone Config).
+* ``audio_provider_missing``: the option ``audio_provider`` is ``external``,
+  but no ``loxone_audio`` entry works (see ``audio_provider.py``).
+* ``removed_controls``: devices whose control is no longer in the structure
+  file (see ``structure_changes.py``).
 * ``loxone_device_status``: an active entry of the Miniserver's message
   center, created in ``sensor.py``. ``config_entry_id`` in its data names the
   Miniserver it belongs to.
@@ -33,6 +37,10 @@ ISSUE_PUBLIC_KEY_CHANGED = "public_key_changed"
 ISSUE_HTTPS_AVAILABLE = "https_available"
 ISSUE_CERTIFICATE_EXPIRED = "certificate_expired"
 ISSUE_REMOTE_CONNECT_DENIED = "remote_connect_denied"
+ISSUE_AUDIO_PROVIDER_MISSING = "audio_provider_missing"
+ISSUE_REMOVED_CONTROLS = "removed_controls"
+# Devices named in the issue ``removed_controls``.
+REMOVED_CONTROLS_MAX = 20
 # Translation key of the repair issues created from message center entries.
 MESSAGE_CENTER_ISSUE_KEY = "loxone_device_status"
 
@@ -119,6 +127,42 @@ def delete_remote_connect_issue(hass: HomeAssistant, entry: ConfigEntry) -> None
     ir.async_delete_issue(hass, DOMAIN, issue_id(ISSUE_REMOTE_CONNECT_DENIED, entry))
 
 
+def create_audio_provider_issue(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    ir.async_create_issue(
+        hass,
+        DOMAIN,
+        issue_id(ISSUE_AUDIO_PROVIDER_MISSING, entry),
+        is_fixable=False,
+        severity=ir.IssueSeverity.WARNING,
+        translation_key=ISSUE_AUDIO_PROVIDER_MISSING,
+        translation_placeholders=_placeholders(entry),
+    )
+
+
+def delete_audio_provider_issue(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    ir.async_delete_issue(hass, DOMAIN, issue_id(ISSUE_AUDIO_PROVIDER_MISSING, entry))
+
+
+def update_removed_controls_issue(hass: HomeAssistant, entry: ConfigEntry, names: list[str]) -> None:
+    """List the devices whose control is gone, or clear the issue."""
+    id_ = issue_id(ISSUE_REMOVED_CONTROLS, entry)
+    if not names:
+        ir.async_delete_issue(hass, DOMAIN, id_)
+        return
+    lines = [f"- {name}" for name in names[:REMOVED_CONTROLS_MAX]]
+    if len(names) > REMOVED_CONTROLS_MAX:
+        lines.append(f"- … (+{len(names) - REMOVED_CONTROLS_MAX})")
+    ir.async_create_issue(
+        hass,
+        DOMAIN,
+        id_,
+        is_fixable=False,
+        severity=ir.IssueSeverity.WARNING,
+        translation_key=ISSUE_REMOVED_CONTROLS,
+        translation_placeholders=_placeholders(entry, devices="\n".join(lines)),
+    )
+
+
 def message_center_issue_ids(
     hass: HomeAssistant, entry_id: str, *, include_unowned: bool = False
 ) -> set[str]:
@@ -143,6 +187,8 @@ def delete_all_issues(hass: HomeAssistant, entry: ConfigEntry) -> None:
         ISSUE_HTTPS_AVAILABLE,
         ISSUE_CERTIFICATE_EXPIRED,
         ISSUE_REMOTE_CONNECT_DENIED,
+        ISSUE_AUDIO_PROVIDER_MISSING,
+        ISSUE_REMOVED_CONTROLS,
     ):
         ir.async_delete_issue(hass, DOMAIN, issue_id(kind, entry))
     for id_ in message_center_issue_ids(hass, entry.entry_id):

@@ -27,7 +27,11 @@ data:
 response_variable: log
 ```
 
-The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
+The log of a presence detector, a burglar alarm or a fire/water alarm has only `ts` and `what`. The Miniserver sends its times as local time, without a time zone. If Home Assistant and the Miniserver are in different time zones, entries from before the last change to or from daylight saving time can be an hour off.
+
+If the control has no log, `entries` is empty. The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
+
+Not every control has a log. The entities of those that do have the attribute `history_max_entries`: the most entries the Miniserver keeps, not how many there are now.
 
 ## Values of an energy flow monitor
 
@@ -64,6 +68,23 @@ data:
 response_variable: note
 ```
 
+## Icon of a control
+
+If a control has been given an icon of its own in Loxone Config, its entities have the attribute `loxone_icon` with the name of the file on the Miniserver, for example `IconsFilled/house.svg`. A "Status" block has the icon of its current state. Home Assistant itself does not show the icon; a dashboard card can use the attribute.
+
+The action `loxone.get_icon` returns the picture for such an entity:
+
+```yaml
+action: loxone.get_icon
+data:
+  device: switch.living_room
+response_variable: icon
+```
+
+The answer has the `content_type` (`image/svg+xml`, `image/png` or `image/jpeg`) and the file as `content`, in base64. PyLoxone loads each icon once and keeps it until the integration is reloaded. An uploaded SVG is passed on unchanged and could contain a script. A card can safely show it as an image or a CSS mask. A card that inserts the SVG into the page must clean it first, for example with [DOMPurify](https://github.com/cure53/DOMPurify), as the Loxone app does.
+
+The action fails with an error if the entity has no `loxone_icon`, or if the Miniserver is not connected or does not have the file.
+
 ## Moving a blind or window step by step
 
 The action `loxone.step_cover` works like the "up" and "down" buttons in Loxone. It exists for Jalousie and Window covers; a Gate is rejected with an error.
@@ -92,6 +113,96 @@ target:
 data:
   duration: "01:30:00"
 ```
+
+## Ventilation
+
+The functions in this section are not tested on a real Miniserver yet.
+
+In Home Assistant, a speed or preset of a `Ventilation` applies for one hour. `loxone.start_ventilation_timer` sets them for a time of your choice. Without `percentage` the current speed stays, or 30% if the fan is off; `percentage: 0` switches the ventilation off for this time. Without `preset_mode` the current mode stays. The preset `Auto` ends the timer early.
+
+```yaml
+action: loxone.start_ventilation_timer
+target:
+  entity_id: fan.ventilation
+data:
+  duration: "00:30:00"
+  percentage: 80
+```
+
+The action fails while the ventilation is stopped by the logic in Loxone or by frost protection. The Loxone app does not start a timer then either.
+
+An attribute is missing if the Miniserver does not have the value:
+
+- `ventilation_reason`: why the ventilation runs as it does: `basic`, `humidity`, `temperature`, `air_quality`, `stopped`, `window_open`, `turbo`, `manual` (a timer runs), `exhaust`, `fall_asleep` or `frost_protection`
+- `timer_until`: when the timer ends, empty without a timer
+- `stopped_by`: the name of the logic that stopped the ventilation, otherwise empty
+
+## Burglar alarm
+
+The functions in this section are not tested on a real Miniserver yet.
+
+`loxone.alarm_acknowledge` acknowledges the alarm of an `Alarm`. `loxone.alarm_arm_now` arms it at once, without the delay set in Loxone; with `motion_detection: false` it does not react to motion. `loxone.alarm_set_motion_detection` switches motion detection on or off (`enabled`) without arming or disarming. If the alarm is protected by a visualization password, give it as `code` or set a default code in the options of the entity.
+
+```yaml
+action: loxone.alarm_arm_now
+target:
+  entity_id: alarm_control_panel.home
+data:
+  motion_detection: false
+```
+
+The state is `pending` when an armed alarm was triggered but its first alarm level has not started yet, and `triggered` from the first level on.
+
+The entity has these attributes, as far as the control has the values:
+
+- `alarm_level` and `next_alarm_level`: `none`, `silent`, `acoustic`, `optical`, `internal`, `external` or `remote`
+- `alarm_started`: when the alarm started. The Miniserver sends its local time; it is read in the time zone of Home Assistant.
+- `triggered_by`: the last two triggers since the alarm started, oldest first. `loxone.get_control_history` returns the [whole log](#activity-log-of-a-control).
+- `motion_detection`: whether motion detection is on
+- `motion_detection_available`: whether a presence detector is connected to the alarm in Loxone
+
+## Fire and water alarm
+
+The `binary_sensor` of a `SmokeAlarm` has [actions](actions.md#fire-and-water-alarm) to acknowledge and mute an alarm, for the service mode and for a test alarm. The actions and the attributes below are not yet checked on a real Miniserver.
+
+!!! warning
+    `loxone.smoke_alarm_start_test` can set off the real sirens and everything else connected to the alarm. It is not known yet whether the binary sensor turns on during a test alarm, so your automations in Home Assistant may run, too. They can check the attribute `test_alarm`. To end the test alarm, use `loxone.smoke_alarm_acknowledge`.
+
+```yaml
+action: loxone.smoke_alarm_start_service_mode
+target:
+  entity_id: binary_sensor.fire_alarm
+data:
+  duration: "01:30:00"
+```
+
+A service mode without end is deliberately not offered, because it could be forgotten. If the block needs a visualization password, these actions do not work, as they send no password. Use `loxone.event_secured_websocket_command` instead.
+
+An attribute is missing if the Miniserver does not have the value:
+
+| Attribute | Meaning |
+|---|---|
+| `next_alarm_level` | `none`, `silent`, `acoustic`, `optical`, `internal`, `external` or `remote` |
+| `alarm_started` | When the alarm started, empty without an alarm. Read in the time zone of Home Assistant. |
+| `triggered_by` | The last two entries of the log since the alarm started, oldest first. `loxone.get_control_history` returns the whole log. |
+| `acoustic_alarm`, `test_alarm` | Whether the acoustic alarm or a test alarm is active |
+| `signals_off` | Whether the alarm signals are off because the alarm was acknowledged |
+| `service_mode` | Whether the service mode is active |
+| `service_mode_until` | When the service mode ends, empty if it is off or has no end. Calculated from the remaining time, so it can be a few seconds off. |
+
+## Changes in Loxone
+
+When you save in Loxone Config or change something with the Loxone app, the Miniserver closes the connection. The integration connects again, notices the change and reloads itself. The entities of this Miniserver are `unavailable` until that is done. Changes that do not matter here, such as favourites, do not cause a reload. Blinds are `unknown` for a moment after a reload, see also [the note on closed covers](#automations-for-closed-covers-after-a-restart).
+
+| Change in Loxone | In Home Assistant |
+|---|---|
+| New control | Appears with its device. |
+| Control renamed | The device and its entities get the new name. Names you gave yourself and the entity IDs stay. |
+| Control moved to another room | The device moves to the area of the new room, if it was still in the area of the old one. An area you chose yourself stays. |
+| Room renamed | The attribute `room` changes, the area keeps its name. |
+| Control removed | Its entities are `unavailable`. A repair issue under **Settings → System → Repairs** lists the devices, so you can delete them. Nothing is deleted automatically: a control is also missing if the Loxone user may no longer see it. |
+
+A move to another room is only noticed while Home Assistant is running.
 
 ## Automations for closed covers after a restart
 

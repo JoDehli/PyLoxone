@@ -6,7 +6,7 @@
 from __future__ import annotations
 
 import logging
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import Any
 
 import voluptuous as vol
@@ -21,6 +21,7 @@ from homeassistant.helpers import config_validation as cv, entity_platform
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
+from homeassistant.util import dt as dt_util
 
 from homeassistant.const import Platform
 from . import LoxoneEntity
@@ -28,6 +29,8 @@ from .controls import SetupContext, build_control_entities
 from .controls.base import ControlEntity
 from .helpers import get_datetime_from_loxone, get_or_create_device
 from .miniserver import get_miniserver_from_hass
+from .tracker import (alarm_triggers, parse_alarm_start, tracker_max_entries,
+                      tracker_state_uuid)
 
 _LOGGER = logging.getLogger(__name__)
 NEW_SENSOR = "binairy_sensors"
@@ -53,6 +56,40 @@ async def _async_presence_action(entity: Any, call) -> None:
 SMOKE_ALARM_LEVELS = {0: "none", 1: "pre_alarm", 2: "main_alarm"}
 # Bits of ``alarmCause``; several can be set at once.
 SMOKE_ALARM_CAUSES = {0x01: "smoke", 0x02: "water", 0x04: "temperature", 0x08: "arc_fault"}
+SMOKE_ALARM_NEXT_LEVELS = {
+    0: "none",
+    1: "silent",
+    2: "acoustic",
+    3: "optical",
+    4: "internal",
+    5: "external",
+    6: "remote",
+}
+# ``timeServiceMode`` of a service mode without end.
+SMOKE_ALARM_ENDLESS_SERVICE_MODE = 99999
+# The Miniserver sends the remaining time. An end that moves by less than this
+# is the same end, so that a countdown does not change the state every time.
+SERVICE_MODE_TOLERANCE = timedelta(seconds=5)
+# The limits of the Loxone app. ``servicemode/1`` would be a service mode
+# without end, which is not offered: it could be forgotten.
+MIN_SERVICE_MODE_DURATION = timedelta(minutes=1)
+MAX_SERVICE_MODE_DURATION = timedelta(hours=23, minutes=59)
+SMOKE_ALARM_COMMANDS = {
+    "smoke_alarm_acknowledge": "confirm",
+    "smoke_alarm_mute": "mute",
+    "smoke_alarm_stop_service_mode": "servicemode/0",
+    "smoke_alarm_start_test": "startDrill",
+}
+
+
+async def _async_smoke_alarm_action(entity: Any, call) -> None:
+    """Handler of the smoke alarm actions, see ``_async_presence_action``."""
+    if not isinstance(entity, LoxoneSmokeAlarm):
+        raise ServiceValidationError(f"{entity.entity_id} is not a Loxone fire/water alarm")
+    if call.service == "smoke_alarm_start_service_mode":
+        entity.send(f"servicemode/{int(call.data['duration'].total_seconds())}")
+    else:
+        entity.send(SMOKE_ALARM_COMMANDS[call.service])
 
 
 async def async_setup_platform(
@@ -117,6 +154,18 @@ async def async_setup_entry(
             },
             _async_presence_action,
         )
+    for action in SMOKE_ALARM_COMMANDS:
+        platform.async_register_entity_service(action, None, _async_smoke_alarm_action)
+    platform.async_register_entity_service(
+        "smoke_alarm_start_service_mode",
+        {
+            vol.Required("duration"): vol.All(
+                cv.time_period,
+                vol.Range(min=MIN_SERVICE_MODE_DURATION, max=MAX_SERVICE_MODE_DURATION),
+            )
+        },
+        _async_smoke_alarm_action,
+    )
 
 
 class LoxoneDigitalSensor(ControlEntity, BinarySensorEntity):
@@ -228,6 +277,7 @@ class LoxonePresenceSensor(LoxoneDigitalSensor):
     are times like ``activeSince``.
     """
 
+    _attr_translation_key = "presence_detector"
     _TIMES = {
         "activeSince": "active_since",
         "activeUntil": "active_until",
@@ -236,6 +286,10 @@ class LoxonePresenceSensor(LoxoneDigitalSensor):
 
     def __init__(self, control: dict):
         super().__init__(control)
+        # Its log is a sub-control, so it has no ``hasHistory`` of its own.
+        # The factory changes the type, but the log is found by the original one.
+        original = {**control, "type": "PresenceDetector"}
+        self._set_history_max_entries({"hasHistory": tracker_max_entries(original)})
         self._times: dict[str, str | None] = {}
         self._locked: bool | None = None
         self._locked_reason: str | None = None
@@ -274,10 +328,12 @@ class LoxonePresenceSensor(LoxoneDigitalSensor):
             if state in self.states
         }
         if "locked" in self.states:
-            attributes["locked"] = self._locked
+            attributes["locked"] = True if self._control_locked else self._locked
         if "infoText" in self.states:
             # The Miniserver sends a text without a lock, too ("Off / Lock").
-            attributes["locked_reason"] = self._locked_reason if self._locked else None
+            attributes["locked_reason"] = self._control_lock_reason or (
+                self._locked_reason if self._locked else None
+            )
         if "time" in self.states:
             attributes["overrun_time"] = self._overrun_time
         return attributes
@@ -314,33 +370,89 @@ def _whole_number(value: Any) -> int | None:
 
 
 class LoxoneSmokeAlarm(LoxoneDigitalSensor):
-    """Fire/water alarm with its level and causes as attributes.
+    """Fire/water alarm with its other states as attributes, and its commands.
 
     An attribute is left out when the control does not have the state, and is
     ``None`` until the first value arrives or when the value is not known.
     """
 
+    _attr_translation_key = "smoke_alarm"
+    _FLAGS = {
+        "acousticAlarm": "acoustic_alarm",
+        "testAlarm": "test_alarm",
+        "areAlarmSignalsOff": "signals_off",
+    }
+    _STATES = ("level", "alarmCause", "nextLevel", "startTime", "timeServiceMode", *_FLAGS)
+
     def __init__(self, control: dict) -> None:
         super().__init__(control)
-        self._level_uuid = self.states.get("level")
-        self._cause_uuid = self.states.get("alarmCause")
-        if self._level_uuid:
-            self._attr_extra_state_attributes["alarm_level"] = None
-        if self._cause_uuid:
-            self._attr_extra_state_attributes["alarm_causes"] = None
+        # The factory changes the type, but the log is found by the original one.
+        original = {**control, "type": "SmokeAlarm"}
+        self._set_history_max_entries({"hasHistory": tracker_max_entries(original)})
+        self._uuids: dict[str, str] = {
+            state: uuid for state in self._STATES if (uuid := self.states.get(state))
+        }
+        if uuid := tracker_state_uuid(original):
+            self._uuids["entries"] = uuid
+        # The last raw value of each state.
+        self._values: dict[str, Any] = {}
+        self._service_mode_until: datetime | None = None
 
     async def event_handler(self, e: Any) -> None:
-        """Update the attributes first, so they are written with the state."""
-        if self._level_uuid and self._level_uuid in e.data:
-            level = _whole_number(e.data[self._level_uuid])
-            self._attr_extra_state_attributes["alarm_level"] = SMOKE_ALARM_LEVELS.get(level)
-        if self._cause_uuid and self._cause_uuid in e.data:
-            mask = _whole_number(e.data[self._cause_uuid])
-            self._attr_extra_state_attributes["alarm_causes"] = (
+        received = {state: e.data[uuid] for state, uuid in self._uuids.items() if uuid in e.data}
+        self._values.update(received)
+        if "timeServiceMode" in received:
+            self._update_service_mode_until()
+        # Last, so that one message gives one state with all its values.
+        await super().event_handler(e)
+        if received and self._state_uuid not in e.data:
+            self.async_schedule_update_ha_state()
+
+    def _update_service_mode_until(self) -> None:
+        """The end of the service mode, ``None`` if it is off or has no end."""
+        seconds = _whole_number(self._values["timeServiceMode"])
+        if seconds is None or seconds <= 0 or seconds == SMOKE_ALARM_ENDLESS_SERVICE_MODE:
+            self._service_mode_until = None
+            return
+        until = dt_util.now().replace(microsecond=0) + timedelta(seconds=seconds)
+        before = self._service_mode_until
+        if before is None or abs(until - before) > SERVICE_MODE_TOLERANCE:
+            self._service_mode_until = until
+
+    def _extra_attributes(self) -> dict[str, Any]:
+        """Only what the control has: older Miniservers miss some states."""
+        numbers = {state: _whole_number(self._values.get(state)) for state in self._uuids}
+        attributes: dict[str, Any] = {}
+        if "level" in numbers:
+            attributes["alarm_level"] = SMOKE_ALARM_LEVELS.get(numbers["level"])
+        if "alarmCause" in numbers:
+            mask = numbers["alarmCause"]
+            attributes["alarm_causes"] = (
                 None if mask is None else [name for bit, name in SMOKE_ALARM_CAUSES.items() if mask & bit]
             )
-            self.async_schedule_update_ha_state()
-        await super().event_handler(e)
+        if "nextLevel" in numbers:
+            attributes["next_alarm_level"] = SMOKE_ALARM_NEXT_LEVELS.get(numbers["nextLevel"])
+        for state, name in self._FLAGS.items():
+            if state in numbers:
+                value = numbers[state]
+                attributes[name] = None if value is None else bool(value)
+        if "timeServiceMode" in numbers:
+            seconds = numbers["timeServiceMode"]
+            attributes["service_mode"] = None if seconds is None else seconds > 0
+            until = self._service_mode_until
+            attributes["service_mode_until"] = until.isoformat() if until else None
+        if "startTime" in self._uuids:
+            started = parse_alarm_start(self._values.get("startTime"))
+            attributes["alarm_started"] = (
+                started.replace(tzinfo=dt_util.get_default_time_zone()).isoformat() if started else None
+            )
+            if "entries" in self._uuids:
+                # Computed here, as the two states can arrive in any order.
+                unknown = "startTime" not in self._values or (started and "entries" not in self._values)
+                attributes["triggered_by"] = (
+                    None if unknown else alarm_triggers(self._values.get("entries"), started)
+                )
+        return attributes
 
 
 class LoxoneCustomBinarySensor(LoxoneEntity, BinarySensorEntity):

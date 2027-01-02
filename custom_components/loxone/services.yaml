@@ -119,6 +119,17 @@ get_control_notes:
         entity:
           integration: loxone
 
+get_icon:
+  fields:
+    device:
+      name: Entity
+      description: Entity whose icon you want
+      required: true
+      example: switch.living_room
+      selector:
+        entity:
+          integration: loxone
+
 sync_areas:
   description:
     Applies areas to the loxone entites based on the room from loxone. If area not exists entites will not be
@@ -252,6 +263,93 @@ set_presence_overrun_time:
       example: "00:15:00"
       selector:
         duration:
+
+alarm_acknowledge:
+  target:
+    entity:
+      integration: loxone
+      domain: alarm_control_panel
+  fields:
+    code:
+      example: "1234"
+      selector:
+        text:
+          type: password
+
+alarm_arm_now:
+  target:
+    entity:
+      integration: loxone
+      domain: alarm_control_panel
+  fields:
+    motion_detection:
+      default: true
+      example: true
+      selector:
+        boolean:
+    code:
+      example: "1234"
+      selector:
+        text:
+          type: password
+
+alarm_set_motion_detection:
+  target:
+    entity:
+      integration: loxone
+      domain: alarm_control_panel
+  fields:
+    enabled:
+      required: true
+      example: true
+      selector:
+        boolean:
+    code:
+      example: "1234"
+      selector:
+        text:
+          type: password
+
+smoke_alarm_acknowledge:
+  target:
+    entity:
+      integration: loxone
+      domain: binary_sensor
+      device_class: smoke
+
+smoke_alarm_mute:
+  target:
+    entity:
+      integration: loxone
+      domain: binary_sensor
+      device_class: smoke
+
+smoke_alarm_start_service_mode:
+  target:
+    entity:
+      integration: loxone
+      domain: binary_sensor
+      device_class: smoke
+  fields:
+    duration:
+      required: true
+      example: "01:30:00"
+      selector:
+        duration:
+
+smoke_alarm_stop_service_mode:
+  target:
+    entity:
+      integration: loxone
+      domain: binary_sensor
+      device_class: smoke
+
+smoke_alarm_start_test:
+  target:
+    entity:
+      integration: loxone
+      domain: binary_sensor
+      device_class: smoke
 
 set_temporary_temperature:
   target:
@@ -625,7 +723,6 @@ set_daylight_config:
       domain: light
   fields:
     mode:
-      required: true
       selector:
         select: {options: [sun, custom]}
     from_minutes:
@@ -634,6 +731,12 @@ set_daylight_config:
     until_minutes:
       selector:
         number: {min: 0, max: 1439, mode: box}
+    min_temp:
+      selector:
+        number: {min: 1000, max: 4000, step: 50, unit_of_measurement: K, mode: box}
+    max_temp:
+      selector:
+        number: {min: 4000, max: 12000, step: 50, unit_of_measurement: K, mode: box}
 
 set_color_sequence:
   target:
@@ -713,6 +816,58 @@ set_climate_controller_mode:
       domain: sensor
   fields:
     mode:
+      required: true
+      example: auto
+      selector:
+        select:
+          translation_key: irc_operating_mode
+          options:
+            - auto
+            - heating
+            - cooling
+            - "off"
+
+start_climate_controller_mode_timer:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    mode:
+      required: true
+      example: "off"
+      selector:
+        select:
+          translation_key: irc_operating_mode
+          options:
+            - auto
+            - heating
+            - cooling
+            - "off"
+    until:
+      required: true
+      example: "2027-01-09 14:00:00"
+      selector:
+        datetime:
+    mode_after:
+      required: true
+      example: auto
+      selector:
+        select:
+          translation_key: irc_operating_mode
+          options:
+            - auto
+            - heating
+            - cooling
+            - "off"
+
+stop_climate_controller_mode_timer:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    mode_after:
       required: true
       example: auto
       selector:
@@ -861,3 +1016,26 @@ alarm_clock_set_options:
       example: true
       selector:
         boolean:
+
+start_ventilation_timer:
+  target:
+    entity:
+      integration: loxone
+      domain: fan
+  fields:
+    duration:
+      required: true
+      example: "00:30:00"
+      selector:
+        duration:
+    percentage:
+      example: 60
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+    preset_mode:
+      example: "Exhaust"
+      selector:
+        text:

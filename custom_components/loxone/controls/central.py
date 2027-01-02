@@ -91,6 +91,7 @@ def members(loxconfig: dict, control: dict) -> list[Member]:
 class CentralLight(ControlEntity, LightEntity):
     """All lights of a central lighting block."""
 
+    _attr_translation_key = "central_light"
     _attr_color_mode = ColorMode.ONOFF
     _attr_supported_color_modes = {ColorMode.ONOFF}
     _attr_icon = "mdi:lightbulb-group"

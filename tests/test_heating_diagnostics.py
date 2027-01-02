@@ -42,7 +42,7 @@ def test_hvac_diagnostics_preserve_linked_room_counts():
         )
         write_state.assert_called_once_with()
         hass.bus.async_fire.assert_called_once_with(CLIMATE_EVENT, {"uuid": "room", "value": 1})
-        assert controller.native_value == "Heating (1)"
+        assert controller.native_value == "heating"
         assert controller.extra_state_attributes["heat_demand"] == 1
         assert controller.extra_state_attributes["stage"] == 1.0
         assert controller.extra_state_attributes["current_status"] == 257.0
@@ -189,7 +189,7 @@ async def test_heating_diagnostics_reach_ha_state_machine(  # noqa: PLR0913
     mock_connection.feed(room["states"]["prepareState"], 0.0)
     await hass.async_block_till_done()
     state = hass.states.get(source_id)
-    assert state.state == "Heating (1)"
+    assert state.state == "heating"
     assert state.attributes["heat_demand"] == 1
     assert state.attributes["stage"] == 1.0
     assert state.attributes["current_status"] == 257.0

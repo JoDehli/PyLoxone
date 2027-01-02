@@ -77,6 +77,7 @@ def _number(value: Any) -> float | None:
 class LoxoneDaytimerSensor(StoreScheduleMixin, ControlEntity, SensorEntity):
     """The daytimer's output value with mode and override as attributes."""
 
+    _attr_translation_key = "daytimer"
     _attr_supported_features = SUPPORT_DAYTIMER_OVERRIDE
     # Rarely changes and can be long: no need to keep it with every state.
     _unrecorded_attributes = frozenset({"schedule"})

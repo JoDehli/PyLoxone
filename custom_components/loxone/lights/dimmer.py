@@ -15,6 +15,7 @@ from ..helpers import get_or_create_device, hass_to_lox_position, lox2hass_mappe
 class LoxoneDimmer(ControlEntity, LightEntity):
     """Representation of a Loxone Dimmer."""
 
+    _attr_translation_key = "light_circuit"
     _attr_color_mode = ColorMode.BRIGHTNESS
     _attr_supported_color_modes = {ColorMode.BRIGHTNESS}
     _attr_available = False

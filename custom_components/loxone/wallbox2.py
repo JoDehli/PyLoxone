@@ -191,6 +191,7 @@ class LoxoneWallbox2Switch(LoxoneWallbox2Entity, SwitchEntity):
 class LoxoneWallbox2Select(LoxoneWallbox2Entity, SelectEntity):
     """Charging mode (``mode`` state, ``setmode/<id>``)."""
 
+    _attr_translation_key = "wallbox_mode"
     _state_key = "mode"
     _suffix = "mode"
     _label = "Charging mode"

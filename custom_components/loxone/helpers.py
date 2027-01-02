@@ -67,7 +67,8 @@ def parse_control_lock(value) -> tuple[int, str]:
     Structure file v16, "Locking controls": a text state holding JSON
     ``{"locked": 0|1|2, "reason": "..."}`` (0 = not locked, 1 = by the
     visualisation, 2 = by logic); an empty string means not locked. A
-    plain number is accepted as the ``locked`` value. Anything unreadable
+    plain number is accepted as the ``locked`` value. ``locked`` 0 with a
+    reason counts as locked by logic, as in the Loxone app. Anything unreadable
     reads as not locked, so a parse problem never blocks a control.
     """
     if value is None or value == "":
@@ -85,7 +86,10 @@ def parse_control_lock(value) -> tuple[int, str]:
             except (TypeError, ValueError):
                 locked = 0
             reason = data.get("reason")
-            return (locked if locked in (0, 1, 2) else 0), (reason if isinstance(reason, str) else "")
+            reason = reason if isinstance(reason, str) else ""
+            if reason and data.get("locked") == 0:
+                locked = 2
+            return (locked if locked in (0, 1, 2) else 0), reason
         if isinstance(data, (int, float)):
             return parse_control_lock(data)
     return 0, ""
@@ -95,6 +99,11 @@ device_registry = {}
 
 def get_device(device_uuid, default = None):
     return device_registry.get(device_uuid, default)
+
+def forget_devices(device_uuids):
+    """Drop cached devices, so that the next setup uses their current names."""
+    for device_uuid in device_uuids:
+        device_registry.pop(device_uuid, None)
 
 def get_or_create_device(device_uuid, device_name, device_type, device_room):
     if device_uuid not in device_registry:
@@ -324,6 +333,26 @@ def get_datetime_from_loxone(timestamp: float):
     timestamp /= 1000
     timestamp += LOXONE_EPOCH.timestamp()
     return dt_util.utc_from_timestamp(timestamp)
+
+
+# What the Loxone app takes as the maximum when ``hasHistory`` is ``true``.
+DEFAULT_HISTORY_MAX_ENTRIES = 20
+
+
+def history_max_entries(details: dict | None) -> int | None:
+    """The most entries the activity log of a control can have.
+
+    ``details.hasHistory`` is this maximum, not the number of entries, or
+    ``true``. ``None`` if it is missing or 0: the control has no log.
+    """
+    value = (details or {}).get("hasHistory")
+    if value is True:
+        return DEFAULT_HISTORY_MAX_ENTRIES
+    try:
+        maximum = int(value or 0)
+    except (TypeError, ValueError):
+        return None
+    return maximum if maximum > 0 else None
 
 
 # Device classes a keyword rule must not set: their state is not a number

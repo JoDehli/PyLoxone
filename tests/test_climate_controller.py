@@ -4,6 +4,7 @@ Details and values are those of a Miniserver 17.3.12.11 with both blocks.
 """
 
 import json
+from datetime import datetime, timedelta, timezone
 
 import pytest
 import voluptuous as vol
@@ -96,6 +97,47 @@ async def test_mode_numbers(controller, ctype, type_):
         ]
 
 
+async def test_start_mode_timer(controller):
+    ctrl = await controller()
+    until = datetime(2100, 1, 1, 14, tzinfo=timezone(timedelta(hours=1)))
+    seconds = int((until - datetime(2009, 1, 1, tzinfo=timezone.utc)).total_seconds())
+    assert await ctrl.call(
+        "start_climate_controller_mode_timer", mode="off", until=until.isoformat(), mode_after="auto"
+    ) == [(ctrl.uuid, f"startmodetimer/0/{seconds}/1")]
+    # The end that was sent is the one the attribute shows.
+    attrs = await ctrl.feed(modeTimerUntil=float(seconds))
+    assert datetime.fromisoformat(attrs["mode_timer_until"]) == until
+
+
+@pytest.mark.parametrize(("mode_after", "number"), [("auto", 1), ("heating", 2), ("off", 0)])
+async def test_stop_mode_timer(controller, mode_after, number):
+    """The Miniserver ignores the modes of the stop command, so the mode is set after it."""
+    ctrl = await controller()
+    assert await ctrl.call("stop_climate_controller_mode_timer", mode_after=mode_after) == [
+        (ctrl.uuid, f"startmodetimer/{number}/0/{number}"),
+        (ctrl.uuid, f"setMode/{number}"),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("action", "data"),
+    [
+        ("start_climate_controller_mode_timer", {"mode": "off", "until": "2100-01-01 00:00:00"}),
+        ("start_climate_controller_mode_timer", {"mode": "off", "mode_after": "auto"}),
+        ("start_climate_controller_mode_timer",
+         {"mode": "off", "until": "2020-01-01 00:00:00", "mode_after": "auto"}),
+        ("start_climate_controller_mode_timer", {"mode": "off", "until": -1, "mode_after": "auto"}),
+        ("stop_climate_controller_mode_timer", {}),
+    ],
+)
+async def test_invalid_mode_timer(controller, action, data):
+    """The mode afterwards is always needed, and the end must be in the future."""
+    ctrl = await controller()
+    with pytest.raises(vol.Invalid):
+        await ctrl.call(action, **data)
+    assert ctrl.sent == []
+
+
 async def test_mode_never_set_has_no_name(controller):
     """The Heating and Cooling Controller reports -1 until a mode is set."""
     attrs = await (await controller(HEATING_COOLING)).feed(mode=-1.0)
@@ -183,6 +225,9 @@ async def test_cooling_limit_below_protection_temperature_sends_nothing(controll
     ("details", "attribute", "action", "data"),
     [
         ({"connectedInputs": 1}, "operating_mode", "set_climate_controller_mode", {"mode": "off"}),
+        ({"connectedInputs": 1}, "operating_mode", "start_climate_controller_mode_timer",
+         {"mode": "off", "until": "2100-01-01 00:00:00", "mode_after": "auto"}),
+        ({"connectedInputs": 1}, "operating_mode", "stop_climate_controller_mode_timer", {"mode_after": "auto"}),
         ({"connectedParameters": 32}, "minimum_outdoor_temperature_cooling",
          "set_outdoor_temperature_limits", {"maximum_heating": 20, "minimum_cooling": 15}),
         ({"connectedParameters": 64}, "maximum_outdoor_temperature_heating",
@@ -208,6 +253,8 @@ async def test_older_controller_without_the_states_is_refused(controller):
         await ctrl.call("set_climate_controller_mode", mode="auto")
     with pytest.raises(ServiceValidationError, match="does not report"):
         await ctrl.call("set_outdoor_temperature_limits", maximum_heating=20)
+    with pytest.raises(ServiceValidationError, match="does not report"):
+        await ctrl.call("stop_climate_controller_mode_timer", mode_after="auto")
 
 
 async def test_other_sensors_are_refused(hass, controller):

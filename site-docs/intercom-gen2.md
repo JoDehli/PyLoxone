@@ -27,7 +27,8 @@ control is locked in Loxone, its switch and buttons are unavailable.
 For a ringing notification, trigger on the Ringing sensor changing from `off` to
 `on`. Repeated presses while it is still ringing are not separate events.
 
-Not supported yet: the camera with two-way audio, Intercoms of a trust member
-and custom `IntercomV2` devices. This part was written without access to an
-Intercom Gen 2; the output buttons in particular are untested on hardware.
+Not supported: the camera with two-way audio, Intercoms of a trust member and
+custom `IntercomV2` devices. This part was written without access to an Intercom
+Gen 2. A user tested ringing, mute, the voice replies and a door release on real
+hardware (firmware 17.3.11.5).
 Based on the work of jpulik in [#542](https://github.com/JoDehli/PyLoxone/pull/542).
