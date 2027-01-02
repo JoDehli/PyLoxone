@@ -299,7 +299,9 @@ class LoxoneAlarm(AlarmCommands, LoxoneEntity, AlarmControlPanelEntity):
 
     async def async_set_motion_detection(self, enabled: bool, code: str | None = None) -> None:
         """Switch motion detection on or off, without arming or disarming."""
-        self._send(f"dismv/{int(enabled)}", code)
+        # 1 disables it, as in the Loxone app and on a real Miniserver. The
+        # structure file describes it the other way round.
+        self._send(f"dismv/{int(not enabled)}", code)
 
     async def async_alarm_disarm(self, code=None):
         """Send disarm command."""
