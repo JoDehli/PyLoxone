@@ -108,6 +108,18 @@ For the `binary_sensor` entity of a `PresenceDetector`, see [Presence on or off 
 | `loxone.activate_presence`, `loxone.deactivate_presence` | Turns presence on or off for a while | **`duration`** |
 | `loxone.set_presence_overrun_time` | Sets how long presence stays on after the last detection | **`duration`** |
 
+## Burglar alarm
+
+For the `alarm_control_panel` entity of an `Alarm`, see [Burglar alarm](advanced.md#burglar-alarm). Not tested on a real Miniserver yet.
+
+| Action | What it does | Fields |
+|---|---|---|
+| `loxone.alarm_acknowledge` | Acknowledges the alarm | `code` |
+| `loxone.alarm_arm_now` | Arms at once, without the delay set in Loxone. `motion_detection` is on by default. | `motion_detection`, `code` |
+| `loxone.alarm_set_motion_detection` | Switches motion detection on or off, without arming or disarming | **`enabled`**, `code` |
+
+An alarm that is protected by a visualization password needs it as `code`, unless a default code is set in the options of the entity.
+
 ## Fire and water alarm
 
 For the `binary_sensor` entity of a `SmokeAlarm`, see [Fire and water alarm](advanced.md#fire-and-water-alarm). These actions are not yet checked on a real Miniserver.

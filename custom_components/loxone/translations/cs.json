@@ -3,6 +3,21 @@
     "alarm_control_panel": {
       "alarm": {
         "state_attributes": {
+          "alarm_level": {
+            "name": "Aktuální stupeň alarmu",
+            "state": {
+              "none": "Žádný alarm",
+              "silent": "Tichý",
+              "acoustic": "Akustický",
+              "optical": "Optický",
+              "internal": "Interní",
+              "external": "Externí",
+              "remote": "Vzdálený"
+            }
+          },
+          "alarm_started": {
+            "name": "Začátek alarmu"
+          },
           "armed_at": {
             "name": "Zajištěno od"
           },
@@ -33,6 +48,24 @@
           "loxone_icon": {
             "name": "Ikona Loxone"
           },
+          "motion_detection": {
+            "name": "Detekce pohybu"
+          },
+          "motion_detection_available": {
+            "name": "Detekce pohybu k dispozici"
+          },
+          "next_alarm_level": {
+            "name": "Další stupeň alarmu",
+            "state": {
+              "none": "Žádný další stupeň",
+              "silent": "Tichý",
+              "acoustic": "Akustický",
+              "optical": "Optický",
+              "internal": "Interní",
+              "external": "Externí",
+              "remote": "Vzdálený"
+            }
+          },
           "next_level_at": {
             "name": "Další stupeň v"
           },
@@ -44,6 +77,9 @@
           },
           "state_uuid": {
             "name": "UUID stavu"
+          },
+          "triggered_by": {
+            "name": "Příčina spuštění"
           },
           "uuid": {
             "name": "UUID"
@@ -223,9 +259,6 @@
       },
       "smoke_alarm": {
         "state_attributes": {
-          "acoustic_alarm": {
-            "name": "Akustický alarm"
-          },
           "alarm_causes": {
             "name": "Příčiny alarmu",
             "state": {
@@ -242,9 +275,6 @@
               "pre_alarm": "Předběžný alarm",
               "main_alarm": "Hlavní alarm"
             }
-          },
-          "alarm_started": {
-            "name": "Začátek alarmu"
           },
           "category": {
             "name": "Kategorie"
@@ -264,6 +294,24 @@
           "loxone_icon": {
             "name": "Ikona Loxone"
           },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          },
+          "acoustic_alarm": {
+            "name": "Akustický alarm"
+          },
+          "alarm_started": {
+            "name": "Začátek alarmu"
+          },
           "next_alarm_level": {
             "name": "Další stupeň alarmu",
             "state": {
@@ -276,12 +324,6 @@
               "remote": "Vzdálený"
             }
           },
-          "platform": {
-            "name": "Platforma"
-          },
-          "room": {
-            "name": "Místnost"
-          },
           "service_mode": {
             "name": "Servisní režim"
           },
@@ -291,17 +333,11 @@
           "signals_off": {
             "name": "Signály alarmu vypnuty"
           },
-          "state_uuid": {
-            "name": "UUID stavu"
-          },
           "test_alarm": {
             "name": "Zkušební alarm"
           },
           "triggered_by": {
             "name": "Spouštěče alarmu"
-          },
-          "uuid": {
-            "name": "UUID"
           }
         }
       },
@@ -2614,31 +2650,43 @@
         }
       }
     },
-    "smoke_alarm_acknowledge": {
-      "name": "Požární/vodní alarm: potvrdit",
-      "description": "Potvrdí alarm požárního/vodního alarmu Loxone. Ukončí také zkušební alarm."
-    },
-    "smoke_alarm_mute": {
-      "name": "Požární/vodní alarm: ztlumit",
-      "description": "Ztlumí sirénu požárního/vodního alarmu Loxone."
-    },
-    "smoke_alarm_start_service_mode": {
-      "name": "Požární/vodní alarm: spustit servisní režim",
-      "description": "Spustí na určitou dobu servisní režim požárního/vodního alarmu Loxone. Dokud neskončí, blok nemusí varovat před skutečným nebezpečím.",
+    "alarm_acknowledge": {
+      "name": "Alarm: potvrdit",
+      "description": "Potvrdí alarm zabezpečovacího systému Loxone.",
       "fields": {
-        "duration": {
-          "name": "Doba trvání",
-          "description": "Jak dlouho servisní režim trvá, od 1 minuty do 23 hodin a 59 minut."
+        "code": {
+          "name": "Kód",
+          "description": "Vizualizační heslo alarmu. Potřebné pouze tehdy, je-li jím alarm chráněn."
         }
       }
     },
-    "smoke_alarm_stop_service_mode": {
-      "name": "Požární/vodní alarm: ukončit servisní režim",
-      "description": "Ukončí servisní režim požárního/vodního alarmu Loxone."
+    "alarm_arm_now": {
+      "name": "Alarm: zajistit ihned",
+      "description": "Zajistí zabezpečovací systém Loxone ihned, bez zpoždění nastaveného v Loxone.",
+      "fields": {
+        "motion_detection": {
+          "name": "Detekce pohybu",
+          "description": "Zda alarm reaguje i na pohyb. Ve výchozím stavu zapnuto."
+        },
+        "code": {
+          "name": "Kód",
+          "description": "Vizualizační heslo alarmu. Potřebné pouze tehdy, je-li jím alarm chráněn."
+        }
+      }
     },
-    "smoke_alarm_start_test": {
-      "name": "Požární/vodní alarm: spustit zkušební alarm",
-      "description": "Varování: může spustit skutečné sirény a vše ostatní připojené k alarmu, případně i automatizace v Home Assistant. Spustí zkušební alarm požárního/vodního alarmu Loxone. Automatizace mohou kontrolovat atribut test_alarm. Zkušební alarm ukončíte jeho potvrzením. Vyžaduje Miniserver 10.3 nebo novější."
+    "alarm_set_motion_detection": {
+      "name": "Alarm: nastavit detekci pohybu",
+      "description": "Zapne nebo vypne detekci pohybu zabezpečovacího systému Loxone, aniž by ho zajistil nebo odjistil.",
+      "fields": {
+        "enabled": {
+          "name": "Povoleno",
+          "description": "Zda alarm reaguje na pohyb."
+        },
+        "code": {
+          "name": "Kód",
+          "description": "Vizualizační heslo alarmu. Potřebné pouze tehdy, je-li jím alarm chráněn."
+        }
+      }
     },
     "set_temporary_temperature": {
       "name": "Nastavit dočasnou teplotu",
@@ -3181,6 +3229,32 @@
           "description": "Začít potichu a postupně zesilovat."
         }
       }
+    },
+    "smoke_alarm_acknowledge": {
+      "name": "Požární/vodní alarm: potvrdit",
+      "description": "Potvrdí alarm požárního/vodního alarmu Loxone. Ukončí také zkušební alarm."
+    },
+    "smoke_alarm_mute": {
+      "name": "Požární/vodní alarm: ztlumit",
+      "description": "Ztlumí sirénu požárního/vodního alarmu Loxone."
+    },
+    "smoke_alarm_start_service_mode": {
+      "name": "Požární/vodní alarm: spustit servisní režim",
+      "description": "Spustí na určitou dobu servisní režim požárního/vodního alarmu Loxone. Dokud neskončí, blok nemusí varovat před skutečným nebezpečím.",
+      "fields": {
+        "duration": {
+          "name": "Doba trvání",
+          "description": "Jak dlouho servisní režim trvá, od 1 minuty do 23 hodin a 59 minut."
+        }
+      }
+    },
+    "smoke_alarm_stop_service_mode": {
+      "name": "Požární/vodní alarm: ukončit servisní režim",
+      "description": "Ukončí servisní režim požárního/vodního alarmu Loxone."
+    },
+    "smoke_alarm_start_test": {
+      "name": "Požární/vodní alarm: spustit zkušební alarm",
+      "description": "Varování: může spustit skutečné sirény a vše ostatní připojené k alarmu, případně i automatizace v Home Assistant. Spustí zkušební alarm požárního/vodního alarmu Loxone. Automatizace mohou kontrolovat atribut test_alarm. Zkušební alarm ukončíte jeho potvrzením. Vyžaduje Miniserver 10.3 nebo novější."
     }
   },
   "issues": {

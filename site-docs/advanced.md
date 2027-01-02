@@ -27,7 +27,7 @@ data:
 response_variable: log
 ```
 
-The log of a presence detector has only `ts` and `what`. The Miniserver sends its times as local time, without a time zone. If Home Assistant and the Miniserver are in different time zones, entries from before the last change to or from daylight saving time can be an hour off.
+The log of a presence detector, a burglar alarm or a fire/water alarm has only `ts` and `what`. The Miniserver sends its times as local time, without a time zone. If Home Assistant and the Miniserver are in different time zones, entries from before the last change to or from daylight saving time can be an hour off.
 
 If the control has no log, `entries` is empty. The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.
 
@@ -113,6 +113,30 @@ target:
 data:
   duration: "01:30:00"
 ```
+
+## Burglar alarm
+
+The functions in this section are not tested on a real Miniserver yet.
+
+`loxone.alarm_acknowledge` acknowledges the alarm of an `Alarm`. `loxone.alarm_arm_now` arms it at once, without the delay set in Loxone; with `motion_detection: false` it does not react to motion. `loxone.alarm_set_motion_detection` switches motion detection on or off (`enabled`) without arming or disarming. If the alarm is protected by a visualization password, give it as `code` or set a default code in the options of the entity.
+
+```yaml
+action: loxone.alarm_arm_now
+target:
+  entity_id: alarm_control_panel.home
+data:
+  motion_detection: false
+```
+
+The state is `pending` when an armed alarm was triggered but its first alarm level has not started yet, and `triggered` from the first level on.
+
+The entity has these attributes, as far as the control has the values:
+
+- `alarm_level` and `next_alarm_level`: `none`, `silent`, `acoustic`, `optical`, `internal`, `external` or `remote`
+- `alarm_started`: when the alarm started. The Miniserver sends its local time; it is read in the time zone of Home Assistant.
+- `triggered_by`: the last two triggers since the alarm started, oldest first. `loxone.get_control_history` returns the [whole log](#activity-log-of-a-control).
+- `motion_detection`: whether motion detection is on
+- `motion_detection_available`: whether a presence detector is connected to the alarm in Loxone
 
 ## Fire and water alarm
 
