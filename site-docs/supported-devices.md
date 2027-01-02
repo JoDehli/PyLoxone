@@ -48,7 +48,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Radio buttons | `Radio` | `select` | ✅ Supported | A locked radio block rejects selections. "All off" is only offered if it has a name in Loxone Config. |
 | Virtual input (up-down or left-right buttons), digital | `UpDownDigital`, `LeftRightDigital` | `button` | ✅ Supported | Two buttons, each sends a pulse. To hold an output on, send `UpOn` and `UpOff` (up or right) or `DownOn` and `DownOff` (down or left) with the [websocket command action](advanced.md#websocket-direct-command-service). Not tested on a real Miniserver yet. |
 | Virtual input (up-down or left-right buttons), analog | `UpDownAnalog`, `LeftRightAnalog` | `number` | ✅ Supported | Not tested on a real Miniserver yet. |
-| Sequential Controller | `Sequential` | – | ❌ Not supported | |
+| Sequential Controller | `Sequential` | `select` | ✅ Supported | The options are the sequences and "Off", which stops the running one. Not tested on a real Miniserver yet. |
 
 ## Sensors
 

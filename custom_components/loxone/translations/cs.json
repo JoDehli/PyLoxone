@@ -1427,6 +1427,43 @@
           }
         }
       },
+      "sequential": {
+        "state": {
+          "off": "Vypnuto"
+        },
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
       "wallbox_mode": {
         "state_attributes": {
           "category": {

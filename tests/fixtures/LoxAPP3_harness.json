@@ -1712,6 +1712,33 @@
         "value": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da021",
         "error": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da022"
       }
+    },
+    "5e1ec704-0070-4a7b-9c3d-1a2b3c4db001": {
+      "name": "Garden Watering",
+      "type": "Sequential",
+      "uuidAction": "5e1ec704-0070-4a7b-9c3d-1a2b3c4db001",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {
+        "jLockable": true,
+        "sequences": [
+          {
+            "id": 4,
+            "name": "Lawn"
+          },
+          {
+            "id": 8,
+            "name": "Flower Beds"
+          }
+        ]
+      },
+      "states": {
+        "jLocked": "5e1ec704-0070-4a7b-9c3d-1a2b3c4db002",
+        "activeSequence": "5e1ec704-0070-4a7b-9c3d-1a2b3c4db003"
+      }
     }
   }
 }
