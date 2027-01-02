@@ -106,7 +106,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Block in Loxone Config | Control type | Home Assistant | Status | Notes |
 |---|---|---|---|---|
 | Burglar alarm | `Alarm` | `alarm_control_panel` | 🟡 Partial | Arm night works like arm home, arm vacation like arm away; the state then shows as armed home or armed away (see [Known limitations](known-limitations.md)). Arming always uses the delay set in Loxone. Missing: acknowledging an alarm, arming without delay, switching motion detection on its own, and the sensors that triggered. |
-| Fire/water alarm | `SmokeAlarm` | `binary_sensor` | 🟡 Partial | Read-only: on while an alarm is active, always shown as smoke. The `alarm_level` attribute is `none`, `pre_alarm` or `main_alarm`; `alarm_causes` lists what triggered the alarm: `smoke`, `water`, `temperature`, `arc_fault`. Missing: muting, acknowledging, service mode and test alarm. |
+| Fire/water alarm | `SmokeAlarm` | `binary_sensor` | 🟡 Partial | On while an alarm is active, always shown as smoke. The `alarm_level` attribute is `none`, `pre_alarm` or `main_alarm`; `alarm_causes` lists what triggered the alarm: `smoke`, `water`, `temperature`, `arc_fault`. Further attributes show the next alarm level, when the alarm started and what triggered it, the acoustic alarm, the test alarm, whether the alarm signals are off, and the service mode. Can be [acknowledged, muted, tested and put into service mode](advanced.md#fire-and-water-alarm); these actions and the further attributes are not yet checked on a real Miniserver. |
 | Alarm Sequence | `AlarmChain` | – | ❌ Not supported | |
 | Emergency Alarm | `AalEmergency` | – | ❌ Not supported | |
 | AAL Smart Alarm | `AalSmartAlarm` | – | ❌ Not supported | |

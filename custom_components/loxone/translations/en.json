@@ -223,6 +223,9 @@
       },
       "smoke_alarm": {
         "state_attributes": {
+          "acoustic_alarm": {
+            "name": "Acoustic alarm"
+          },
           "alarm_causes": {
             "name": "Alarm causes",
             "state": {
@@ -239,6 +242,9 @@
               "pre_alarm": "Pre-alarm",
               "main_alarm": "Main alarm"
             }
+          },
+          "alarm_started": {
+            "name": "Alarm started"
           },
           "category": {
             "name": "Category"
@@ -258,14 +264,41 @@
           "loxone_icon": {
             "name": "Loxone icon"
           },
+          "next_alarm_level": {
+            "name": "Next alarm level",
+            "state": {
+              "none": "No further level",
+              "silent": "Silent",
+              "acoustic": "Acoustic",
+              "optical": "Optical",
+              "internal": "Internal",
+              "external": "External",
+              "remote": "Remote"
+            }
+          },
           "platform": {
             "name": "Platform"
           },
           "room": {
             "name": "Room"
           },
+          "service_mode": {
+            "name": "Service mode"
+          },
+          "service_mode_until": {
+            "name": "Service mode until"
+          },
+          "signals_off": {
+            "name": "Alarm signals off"
+          },
           "state_uuid": {
             "name": "State UUID"
+          },
+          "test_alarm": {
+            "name": "Test alarm"
+          },
+          "triggered_by": {
+            "name": "Triggered by"
           },
           "uuid": {
             "name": "UUID"
@@ -2580,6 +2613,32 @@
           "description": "How long presence stays on after the last detection."
         }
       }
+    },
+    "smoke_alarm_acknowledge": {
+      "name": "Fire/water alarm: acknowledge",
+      "description": "Acknowledges the alarm of a Loxone fire/water alarm. Also ends a test alarm."
+    },
+    "smoke_alarm_mute": {
+      "name": "Fire/water alarm: mute",
+      "description": "Mutes the siren of a Loxone fire/water alarm."
+    },
+    "smoke_alarm_start_service_mode": {
+      "name": "Fire/water alarm: start service mode",
+      "description": "Starts the service mode of a Loxone fire/water alarm for a period. Until it ends, the block may not warn of a real danger.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "How long the service mode lasts, from 1 minute to 23 hours and 59 minutes."
+        }
+      }
+    },
+    "smoke_alarm_stop_service_mode": {
+      "name": "Fire/water alarm: stop service mode",
+      "description": "Ends the service mode of a Loxone fire/water alarm."
+    },
+    "smoke_alarm_start_test": {
+      "name": "Fire/water alarm: start test alarm",
+      "description": "Warning: can set off the real sirens and everything else connected to the alarm, possibly also automations in Home Assistant. Starts a test alarm of a Loxone fire/water alarm. Automations can check the attribute test_alarm. To end the test alarm, acknowledge it. Needs Miniserver 10.3 or newer."
     },
     "set_temporary_temperature": {
       "name": "Set temporary temperature",

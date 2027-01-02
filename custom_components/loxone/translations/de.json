@@ -223,6 +223,9 @@
       },
       "smoke_alarm": {
         "state_attributes": {
+          "acoustic_alarm": {
+            "name": "Akustischer Alarm"
+          },
           "alarm_causes": {
             "name": "Alarmursachen",
             "state": {
@@ -239,6 +242,9 @@
               "pre_alarm": "Voralarm",
               "main_alarm": "Hauptalarm"
             }
+          },
+          "alarm_started": {
+            "name": "Alarmbeginn"
           },
           "category": {
             "name": "Kategorie"
@@ -258,14 +264,41 @@
           "loxone_icon": {
             "name": "Loxone-Symbol"
           },
+          "next_alarm_level": {
+            "name": "Nächste Alarmstufe",
+            "state": {
+              "none": "Keine weitere Stufe",
+              "silent": "Still",
+              "acoustic": "Akustisch",
+              "optical": "Optisch",
+              "internal": "Intern",
+              "external": "Extern",
+              "remote": "Remote"
+            }
+          },
           "platform": {
             "name": "Plattform"
           },
           "room": {
             "name": "Raum"
           },
+          "service_mode": {
+            "name": "Servicemodus"
+          },
+          "service_mode_until": {
+            "name": "Servicemodus bis"
+          },
+          "signals_off": {
+            "name": "Alarmsignale aus"
+          },
           "state_uuid": {
             "name": "Zustands-UUID"
+          },
+          "test_alarm": {
+            "name": "Testalarm"
+          },
+          "triggered_by": {
+            "name": "Ausgelöst durch"
           },
           "uuid": {
             "name": "UUID"
@@ -2580,6 +2613,32 @@
           "description": "Wie lange die Anwesenheit nach der letzten Erkennung eingeschaltet bleibt."
         }
       }
+    },
+    "smoke_alarm_acknowledge": {
+      "name": "Brand- und Wassermeldezentrale: Alarm quittieren",
+      "description": "Quittiert den Alarm einer Loxone Brand- und Wassermeldezentrale. Beendet auch einen Testalarm."
+    },
+    "smoke_alarm_mute": {
+      "name": "Brand- und Wassermeldezentrale: stummschalten",
+      "description": "Schaltet die Sirene einer Loxone Brand- und Wassermeldezentrale stumm."
+    },
+    "smoke_alarm_start_service_mode": {
+      "name": "Brand- und Wassermeldezentrale: Servicemodus starten",
+      "description": "Startet den Servicemodus einer Loxone Brand- und Wassermeldezentrale für eine bestimmte Zeit. Bis er endet, warnt dich der Baustein möglicherweise nicht vor einer echten Gefahr.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange der Servicemodus dauert, von 1 Minute bis 23 Stunden und 59 Minuten."
+        }
+      }
+    },
+    "smoke_alarm_stop_service_mode": {
+      "name": "Brand- und Wassermeldezentrale: Servicemodus beenden",
+      "description": "Beendet den Servicemodus einer Loxone Brand- und Wassermeldezentrale."
+    },
+    "smoke_alarm_start_test": {
+      "name": "Brand- und Wassermeldezentrale: Testalarm starten",
+      "description": "Achtung: Kann die echten Sirenen und alles andere auslösen, was am Alarm hängt, möglicherweise auch Automationen in Home Assistant. Startet einen Testalarm einer Loxone Brand- und Wassermeldezentrale. In Automationen kannst du das Attribut test_alarm prüfen. Um den Testalarm zu beenden, quittiere ihn. Benötigt Miniserver 10.3 oder neuer."
     },
     "set_temporary_temperature": {
       "name": "Temperatur vorübergehend festlegen",

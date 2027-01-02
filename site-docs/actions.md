@@ -108,6 +108,18 @@ For the `binary_sensor` entity of a `PresenceDetector`, see [Presence on or off 
 | `loxone.activate_presence`, `loxone.deactivate_presence` | Turns presence on or off for a while | **`duration`** |
 | `loxone.set_presence_overrun_time` | Sets how long presence stays on after the last detection | **`duration`** |
 
+## Fire and water alarm
+
+For the `binary_sensor` entity of a `SmokeAlarm`, see [Fire and water alarm](advanced.md#fire-and-water-alarm). These actions are not yet checked on a real Miniserver.
+
+| Action | What it does | Fields |
+|---|---|---|
+| `loxone.smoke_alarm_acknowledge` | Acknowledges the alarm. Also ends a test alarm. | – |
+| `loxone.smoke_alarm_mute` | Mutes the siren | – |
+| `loxone.smoke_alarm_start_service_mode` | Starts the service mode for 1 minute to 23 hours and 59 minutes | **`duration`** |
+| `loxone.smoke_alarm_stop_service_mode` | Ends the service mode | – |
+| `loxone.smoke_alarm_start_test` | Starts a test alarm. **Warning:** this can set off the real sirens and your automations. Needs Miniserver 10.3 or newer. | – |
+
 ## Schedule and alarm clock
 
 For the `sensor` entity of a `Daytimer`, see [Schedule (Daytimer)](sensors.md#schedule-daytimer), or of an `AlarmClock`, see [Alarm clock](sensors.md#alarm-clock).

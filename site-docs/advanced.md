@@ -114,6 +114,35 @@ data:
   duration: "01:30:00"
 ```
 
+## Fire and water alarm
+
+The `binary_sensor` of a `SmokeAlarm` has [actions](actions.md#fire-and-water-alarm) to acknowledge and mute an alarm, for the service mode and for a test alarm. The actions and the attributes below are not yet checked on a real Miniserver.
+
+!!! warning
+    `loxone.smoke_alarm_start_test` can set off the real sirens and everything else connected to the alarm. It is not known yet whether the binary sensor turns on during a test alarm, so your automations in Home Assistant may run, too. They can check the attribute `test_alarm`. To end the test alarm, use `loxone.smoke_alarm_acknowledge`.
+
+```yaml
+action: loxone.smoke_alarm_start_service_mode
+target:
+  entity_id: binary_sensor.fire_alarm
+data:
+  duration: "01:30:00"
+```
+
+A service mode without end is deliberately not offered, because it could be forgotten. If the block needs a visualization password, these actions do not work, as they send no password. Use `loxone.event_secured_websocket_command` instead.
+
+An attribute is missing if the Miniserver does not have the value:
+
+| Attribute | Meaning |
+|---|---|
+| `next_alarm_level` | `none`, `silent`, `acoustic`, `optical`, `internal`, `external` or `remote` |
+| `alarm_started` | When the alarm started, empty without an alarm. Read in the time zone of Home Assistant. |
+| `triggered_by` | The last two entries of the log since the alarm started, oldest first. `loxone.get_control_history` returns the whole log. |
+| `acoustic_alarm`, `test_alarm` | Whether the acoustic alarm or a test alarm is active |
+| `signals_off` | Whether the alarm signals are off because the alarm was acknowledged |
+| `service_mode` | Whether the service mode is active |
+| `service_mode_until` | When the service mode ends, empty if it is off or has no end. Calculated from the remaining time, so it can be a few seconds off. |
+
 ## Changes in Loxone
 
 When you save in Loxone Config or change something with the Loxone app, the Miniserver closes the connection. The integration connects again, notices the change and reloads itself. The entities of this Miniserver are `unavailable` until that is done. Changes that do not matter here, such as favourites, do not cause a reload. Blinds are `unknown` for a moment after a reload, see also [the note on closed covers](#automations-for-closed-covers-after-a-restart).
