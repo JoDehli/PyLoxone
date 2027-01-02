@@ -2667,13 +2667,19 @@
       "uuid": "7375623a-0167-9696-ffff-0496e7465726000103"
     },
     "entity_id": "switch.main_intercom_micro",
-    "state": "on"
+    "state": "unknown"
   },
   {
     "data": {},
     "entity_id": "switch.main_intercom_micro",
     "error": null,
-    "sent": [],
+    "sent": [
+      [
+        "7375623a-0167-9696-ffff-0496e7465726000103",
+        "on",
+        null
+      ]
+    ],
     "service": "turn_on"
   },
   {
