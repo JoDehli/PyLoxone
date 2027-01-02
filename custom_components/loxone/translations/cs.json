@@ -2491,6 +2491,13 @@
               "audio_provider": "Audio přehrávače (AudioZoneV2)"
             }
           },
+          "contacts": {
+            "name": "Dveřní a okenní kontakty",
+            "description": "Vyberte kontakty dveří, oken nebo garážových vrat, které při zavření posílají hodnotu 1. Home Assistant zobrazí vybrané kontakty jako otevřené, když pošlou hodnotu 0. Typ kontaktu nastavíte v nastavení entity v poli „Zobrazit jako“.",
+            "data": {
+              "inverted_contacts": "Obrátit stav Otevřeno/Zavřeno"
+            }
+          },
           "sensor_device_classes": {
             "name": "Třídy zařízení pro senzory",
             "description": "Pravidla pro senzory, které nejsou rozpoznány automaticky nebo podle vašich představ.",

@@ -20,6 +20,7 @@ STORED = {
     "irc_setpoint_mode": "manual_override",
     "irc_override_hours": 2.5,
     "audio_provider": "external",
+    "inverted_contacts": ["some-uuid"],
     "sensor_device_class_keywords": "keller/raumklima=humidity",
 }
 
@@ -45,7 +46,7 @@ async def test_form_shows_the_stored_values_in_sections(hass, mock_entry, enable
     hass.config_entries.async_update_entry(mock_entry, options=STORED)
     result = await _open_form(hass, mock_entry)
     fields = _fields(result)
-    assert list(fields) == ["connection", "lights", "room_controller", "audio", "sensor_device_classes"]
+    assert list(fields) == ["connection", "lights", "room_controller", "audio", "contacts", "sensor_device_classes"]
     assert {key: value for group in fields.values() for key, value in group.items()} == STORED
     collapsed = {str(name): group.options["collapsed"] for name, group in result["data_schema"].schema.items()}
     assert collapsed == {
@@ -53,6 +54,7 @@ async def test_form_shows_the_stored_values_in_sections(hass, mock_entry, enable
         "lights": True,
         "room_controller": True,
         "audio": True,
+        "contacts": True,
         "sensor_device_classes": True,
     }
 

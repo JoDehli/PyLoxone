@@ -2491,6 +2491,13 @@
               "audio_provider": "Audio-Player (AudioZoneV2)"
             }
           },
+          "contacts": {
+            "name": "Tür- und Fensterkontakte",
+            "description": "Wähle Tür-, Fenster- oder Garagentorkontakte aus, die im geschlossenen Zustand eine 1 senden. Home Assistant zeigt die ausgewählten Kontakte als offen an, wenn sie eine 0 senden. Unter „Anzeigen als“ in den Entitätseinstellungen kannst du Tür, Fenster oder Garagentor auswählen.",
+            "data": {
+              "inverted_contacts": "Offen-/Geschlossen-Zustand umkehren"
+            }
+          },
           "sensor_device_classes": {
             "name": "Geräteklassen für Sensoren",
             "description": "Regeln für Sensoren, die nicht automatisch oder nicht wie gewünscht erkannt werden.",

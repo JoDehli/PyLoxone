@@ -2491,6 +2491,13 @@
               "audio_provider": "Audio players (AudioZoneV2)"
             }
           },
+          "contacts": {
+            "name": "Door and window contacts",
+            "description": "Select door, window, or garage-door contacts that send 1 when closed. Home Assistant will report selected contacts as open when they send 0. To display a contact as a door, window, or garage door, use “Show as” in its entity settings.",
+            "data": {
+              "inverted_contacts": "Invert Open/Closed state"
+            }
+          },
           "sensor_device_classes": {
             "name": "Sensor device classes",
             "description": "Rules for sensors that are not recognized automatically, or not as you want.",

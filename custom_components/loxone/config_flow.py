@@ -39,7 +39,8 @@ from pyloxone_api.exceptions import (LoxoneConnectionClosedOk,
                                      LoxoneUnauthorisedError)
 
 from .const import (AUDIO_PROVIDER_BUILTIN, AUDIO_PROVIDER_EXTERNAL,
-                    CONF_AUDIO_PROVIDER, CONF_IRC_OVERRIDE_HOURS,
+                    CONF_AUDIO_PROVIDER, CONF_INVERTED_CONTACTS,
+                    CONF_IRC_OVERRIDE_HOURS,
                     CONF_IRC_SETPOINT_MODE,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
                     CONF_OTP, CONF_SCENE_GEN_DELAY, CONF_SENSOR_KEYWORDS,
@@ -51,7 +52,7 @@ from .const import (AUDIO_PROVIDER_BUILTIN, AUDIO_PROVIDER_EXTERNAL,
                     IRC_SETPOINT_COMFORT_OFFSET, IRC_SETPOINT_MANUAL_OVERRIDE,
                     SECTION_SENSOR_KEYWORDS)
 from .coordinator import CLIENT_INFO, cleared_token_data, is_user_blocked
-from .helpers import parse_sensor_keyword_rules
+from .helpers import digital_input_choices, parse_sensor_keyword_rules
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -138,6 +139,25 @@ SECTION_CONNECTION = "connection"
 SECTION_LIGHTS = "lights"
 SECTION_ROOM_CONTROLLER = "room_controller"
 SECTION_AUDIO = "audio"
+SECTION_CONTACTS = "contacts"
+
+
+def _inverted_contacts_selector(handler: SchemaCommonFlowHandler) -> SelectSelector:
+    """All digital inputs of the Miniserver, to choose those to turn round."""
+    entry = handler.parent_handler.config_entry
+    coordinator = handler.parent_handler.hass.data.get(DOMAIN, {}).get(entry.entry_id)
+    config = coordinator.miniserver.lox_config.json if coordinator else None
+    choices = dict(digital_input_choices(config or {}))
+    # Keep what is stored: the Miniserver may be offline, or the control gone.
+    for uuid in handler.options.get(CONF_INVERTED_CONTACTS) or ():
+        choices.setdefault(uuid, uuid)
+    return SelectSelector(
+        SelectSelectorConfig(
+            options=[{"value": uuid, "label": label} for uuid, label in choices.items()],
+            multiple=True,
+            mode=SelectSelectorMode.DROPDOWN,
+        )
+    )
 
 
 async def options_schema(handler: SchemaCommonFlowHandler) -> vol.Schema:
@@ -202,6 +222,14 @@ async def options_schema(handler: SchemaCommonFlowHandler) -> vol.Schema:
                     translation_key=CONF_AUDIO_PROVIDER,
                 )
             ),
+        },
+        SECTION_CONTACTS: {
+            # Suggested instead of default, for the same reason as the keywords.
+            vol.Optional(
+                CONF_INVERTED_CONTACTS,
+                default=[],
+                description={"suggested_value": handler.options.get(CONF_INVERTED_CONTACTS, [])},
+            ): _inverted_contacts_selector(handler),
         },
         SECTION_SENSOR_KEYWORDS: {
             # Suggested instead of default: an emptied field is left out, and
