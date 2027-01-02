@@ -2124,6 +2124,71 @@
   {
     "attributes": {
       "category": "Comfort",
+      "device_type": "Sequential",
+      "friendly_name": "Garden Watering",
+      "icon": "mdi:playlist-play",
+      "locked": null,
+      "locked_reason": null,
+      "options": [
+        "off",
+        "Lawn",
+        "Flower Beds"
+      ],
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "5e1ec704-0070-4a7b-9c3d-1a2b3c4db001"
+    },
+    "entity_id": "select.parlour_garden_watering",
+    "state": "Lawn"
+  },
+  {
+    "data": {
+      "option": "off"
+    },
+    "entity_id": "select.parlour_garden_watering",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec704-0070-4a7b-9c3d-1a2b3c4db001",
+        "triggerSequence/0",
+        null
+      ]
+    ],
+    "service": "select_option"
+  },
+  {
+    "data": {
+      "option": "Lawn"
+    },
+    "entity_id": "select.parlour_garden_watering",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec704-0070-4a7b-9c3d-1a2b3c4db001",
+        "triggerSequence/4",
+        null
+      ]
+    ],
+    "service": "select_option"
+  },
+  {
+    "data": {
+      "option": "Flower Beds"
+    },
+    "entity_id": "select.parlour_garden_watering",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec704-0070-4a7b-9c3d-1a2b3c4db001",
+        "triggerSequence/8",
+        null
+      ]
+    ],
+    "service": "select_option"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "device_type": "Wallbox2",
       "friendly_name": "Wallbox Charging mode",
       "mode_id": 3,

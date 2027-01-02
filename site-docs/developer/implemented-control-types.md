@@ -41,7 +41,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Radio` | `controls/radio.py` → `select.py` | implemented | `jLocked` is decoded and a locked block rejects selections. Commands `next` / `prev` missing |
 | `UpDownDigital`, `LeftRightDigital` | `controls/up_down.py` → `button` | implemented | "UpDownLeftRight digital" in the structure file. Two buttons, `PulseUp` (up or right) and `PulseDown` (down or left). The commands to hold an output, `UpOn` / `UpOff` and `DownOn` / `DownOff`, are not used. Not tested on a Miniserver |
 | `UpDownAnalog`, `LeftRightAnalog` | `controls/basic.py` → `number.py` | implemented | "UpDownLeftRight analog" in the structure file. State `error` not used. Not tested on a Miniserver |
-| `Sequential` | – | missing | |
+| `Sequential` | `controls/sequential.py` → `select` | implemented | One select (`activeSequence`, `triggerSequence/{id}`); the option `off` is id 0. A locked block rejects selections. Not tested on a Miniserver |
 
 ## Sensors
 

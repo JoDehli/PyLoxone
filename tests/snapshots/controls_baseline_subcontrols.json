@@ -2368,6 +2368,63 @@
   {
     "attributes": {
       "category": "Comfort",
+      "device_type": "Sequential",
+      "friendly_name": "Garden Watering",
+      "icon": "mdi:playlist-play",
+      "locked": null,
+      "locked_reason": null,
+      "options": [
+        "off",
+        "Lawn",
+        "Flower Beds"
+      ],
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "5e1ec704-0070-4a7b-9c3d-1a2b3c4db001"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Sequential",
+      "model_id": null,
+      "name": "Garden Watering",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0070-4a7b-9c3d-1a2b3c4db001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "select",
+    "entity_id": "select.parlour_garden_watering",
+    "original_name": "Garden Watering",
+    "registry": {
+      "capabilities": {
+        "options": [
+          "off",
+          "Lawn",
+          "Flower Beds"
+        ]
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:playlist-play",
+      "supported_features": 0,
+      "translation_key": "sequential",
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0070-4a7b-9c3d-1a2b3c4db001"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "device_type": "Radio",
       "friendly_name": "Ventilation Radio",
       "locked": null,
