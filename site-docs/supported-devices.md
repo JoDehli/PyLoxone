@@ -110,7 +110,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Alarm Sequence | `AlarmChain` | – | ❌ Not supported | |
 | Emergency Alarm | `AalEmergency` | – | ❌ Not supported | |
 | AAL Smart Alarm | `AalSmartAlarm` | – | ❌ Not supported | |
-| Central object for burglar alarms | `CentralAlarm` | – | ❌ Not supported | |
+| Central object for burglar alarms | `CentralAlarm` | `alarm_control_panel` | 🟡 Partial | One alarm panel that arms (away) and disarms all members, see [Burglar alarm](advanced.md#burglar-alarm). The attribute `members` lists the members and their state. Missing: arming without motion detection, which the central object does not offer. Not tested on a real Miniserver yet. |
 | NFC Code Touch | `NfcCodeTouch` | – | ❌ Not supported | |
 | Paketsafe | `MailBox` | – | ❌ Not supported | |
 

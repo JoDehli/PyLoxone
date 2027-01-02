@@ -161,6 +161,10 @@ The entity has these attributes, as far as the control has the values:
 - `motion_detection`: whether motion detection is on
 - `motion_detection_available`: whether a presence detector is connected to the alarm in Loxone
 
+The central object for burglar alarms (`CentralAlarm`) is one alarm panel for all its members. It can arm (away) and disarm; `loxone.alarm_acknowledge` and `loxone.alarm_arm_now` also work on all members. It cannot arm without motion detection or switch it, use the single alarms for that. If one member needs a visualization password, give it as `code`.
+
+It is `triggered`, `pending` or `arming` as soon as one member is, and `disarmed` only if all members are. If only some members are armed, it is `armed_custom_bypass`. The attribute `members` lists the members and their state.
+
 ## Fire and water alarm
 
 The `binary_sensor` of a `SmokeAlarm` has [actions](actions.md#fire-and-water-alarm) to acknowledge and mute an alarm, for the service mode and for a test alarm. The actions and the attributes below are not yet checked on a real Miniserver.

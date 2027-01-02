@@ -22,6 +22,7 @@ from . import LoxoneEntity
 from .const import SECUREDSENDDOMAIN, SENDDOMAIN
 from homeassistant.const import Platform
 from .controls import SetupContext, build_control_entities
+from .controls.base import ControlEntity
 from .helpers import get_or_create_device
 from .miniserver import get_miniserver_from_hass
 from .tracker import alarm_triggers, parse_alarm_start, tracker_max_entries, tracker_state_uuid
@@ -60,6 +61,27 @@ def alarm_arm_value(arm_state: AlarmControlPanelState) -> str:
     if arm_state in (AlarmControlPanelState.ARMED_AWAY, AlarmControlPanelState.ARMED_VACATION):
         return "delayedon/1"
     raise ValueError(f"{arm_state} is not an arm state")
+
+
+def alarm_panel_state(
+    *, armed: Any, disabled_move: Any, level: Any, next_level: Any, armed_delay: Any, armed_at: Any
+) -> AlarmControlPanelState | None:
+    """The state of one alarm, ``None`` until the Miniserver has sent ``armed``."""
+    if level >= 1.0:
+        return AlarmControlPanelState.TRIGGERED
+    # Triggered, but the delay of the first alarm level still runs.
+    if armed and next_level > 0:
+        return AlarmControlPanelState.PENDING
+    # ``armedAt`` can stay set after arming; as in the Loxone app, ``armed`` wins.
+    if not armed and (armed_delay or armed_at):
+        return AlarmControlPanelState.ARMING
+    if armed is None:
+        return None
+    if armed and disabled_move:
+        return AlarmControlPanelState.ARMED_HOME
+    if armed:
+        return AlarmControlPanelState.ARMED_AWAY
+    return AlarmControlPanelState.DISARMED
 
 
 async def async_setup_platform(
@@ -104,7 +126,26 @@ async def async_setup_entry(
     )
 
 
-class LoxoneAlarm(LoxoneEntity, AlarmControlPanelEntity):
+class AlarmCommands:
+    """Sends the commands of an alarm, ``isSecured`` with the visualisation password."""
+
+    def _send(self, value: str, code: str | None = None) -> None:
+        """Send a command, with the visualisation password if the alarm needs it."""
+        if self.isSecured:
+            code = self.code_or_default_code(code)
+            if not code:
+                raise ServiceValidationError(
+                    f"{self.entity_id} is protected by a visualization password, give it as the code"
+                )
+            self.hass.bus.async_fire(
+                SECUREDSENDDOMAIN, dict(uuid=self.uuidAction, value=value, code=code)
+            )
+        else:
+            self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=value))
+        self.async_schedule_update_ha_state()
+
+
+class LoxoneAlarm(AlarmCommands, LoxoneEntity, AlarmControlPanelEntity):
     _attr_translation_key = "alarm"
 
     def __init__(self, **kwargs):
@@ -248,21 +289,6 @@ class LoxoneAlarm(LoxoneEntity, AlarmControlPanelEntity):
     def level(self):
         return self._level
 
-    def _send(self, value: str, code: str | None = None) -> None:
-        """Send a command, with the visualisation password if the alarm needs it."""
-        if self.isSecured:
-            code = self.code_or_default_code(code)
-            if not code:
-                raise ServiceValidationError(
-                    f"{self.entity_id} is protected by a visualization password, give it as the code"
-                )
-            self.hass.bus.async_fire(
-                SECUREDSENDDOMAIN, dict(uuid=self.uuidAction, value=value, code=code)
-            )
-        else:
-            self.hass.bus.async_fire(SENDDOMAIN, dict(uuid=self.uuidAction, value=value))
-        self.async_schedule_update_ha_state()
-
     async def async_acknowledge(self, code: str | None = None) -> None:
         """Acknowledge the alarm."""
         self._send("quit", code)
@@ -302,21 +328,14 @@ class LoxoneAlarm(LoxoneEntity, AlarmControlPanelEntity):
     @property
     def alarm_state(self) -> AlarmControlPanelState | None:
         """Return the state of the device."""
-        if self._level >= 1.0:
-            return AlarmControlPanelState.TRIGGERED
-        # Triggered, but the delay of the first alarm level still runs.
-        if self._state and self._next_level > 0:
-            return AlarmControlPanelState.PENDING
-        # ``armedAt`` can stay set after arming; as in the Loxone app, ``armed`` wins.
-        if not self._state and (self._armed_delay or self._armed_at):
-            return AlarmControlPanelState.ARMING
-        if self._state is None:
-            return None
-        if self._state and self._disabled_move:
-            return AlarmControlPanelState.ARMED_HOME
-        if self._state:
-            return AlarmControlPanelState.ARMED_AWAY
-        return AlarmControlPanelState.DISARMED
+        return alarm_panel_state(
+            armed=self._state,
+            disabled_move=self._disabled_move,
+            level=self._level,
+            next_level=self._next_level,
+            armed_delay=self._armed_delay,
+            armed_at=self._armed_at,
+        )
 
     @property
     def extra_state_attributes(self):
@@ -330,3 +349,117 @@ class LoxoneAlarm(LoxoneEntity, AlarmControlPanelEntity):
             "armed_delay": self._armed_delay,
             "armed_delay_total_delay": self._armed_delay_total_delay,
         }
+
+
+class AlarmMember:
+    """One alarm of a central object and what has been heard of it."""
+
+    _STATES = {
+        "armed": "armed",
+        "disabledMove": "disabled_move",
+        "level": "level",
+        "nextLevel": "next_level",
+        "armedDelay": "armed_delay",
+        "armedAt": "armed_at",
+    }
+
+    def __init__(self, loxconfig: dict, uuid: str | None) -> None:
+        control = (loxconfig.get("controls", {}).get(uuid) if isinstance(uuid, str) else None) or {}
+        states = control.get("states") or {}
+        self.uuid = uuid
+        self.name = control.get("name", uuid)
+        self.is_secured = bool(control.get("isSecured"))
+        # Without it, for example if the user may not see the alarm, nothing is known.
+        self.is_tracked = bool(states.get("armed"))
+        self._names = {states[state]: name for state, name in self._STATES.items() if states.get(state)}
+        self._values: dict[str, Any] = {name: 0 for name in self._STATES.values()} | {"armed": None}
+
+    def receive(self, data: dict) -> None:
+        for uuid, name in self._names.items():
+            if uuid in data:
+                self._values[name] = data[uuid]
+
+    @property
+    def state(self) -> AlarmControlPanelState | None:
+        return alarm_panel_state(**self._values)
+
+
+class LoxoneCentralAlarm(AlarmCommands, ControlEntity, AlarmControlPanelEntity):
+    """All burglar alarms of a central object.
+
+    The central object only knows arming with motion detection, so there is no
+    "arm home".
+    """
+
+    _attr_translation_key = "central_alarm"
+    _attr_supported_features = AlarmControlPanelEntityFeature.ARM_AWAY
+
+    def __init__(self, control: dict, members: list[AlarmMember], ids: list[str]) -> None:
+        super().__init__(control)
+        self.members = members
+        self._selected = ",".join(ids)
+        # The password of a secured member has to be sent to the central object.
+        self.isSecured = bool(control.get("isSecured")) or any(member.is_secured for member in members)
+        self._attr_code_arm_required = self.isSecured
+        self._attr_code_format = CodeFormat.TEXT if self.isSecured else None
+
+    def _send(self, value: str, code: str | None = None) -> None:
+        super()._send(f"selectedcontrols/{self._selected}/{value}", code)
+
+    @property
+    def alarm_state(self) -> AlarmControlPanelState | None:
+        """The most urgent state of the members.
+
+        If only some are armed it is ``armed_custom_bypass``: neither
+        "disarmed" nor "armed" would be true.
+        """
+        states = {member.state for member in self.members if member.is_tracked}
+        for state in (
+            AlarmControlPanelState.TRIGGERED,
+            AlarmControlPanelState.PENDING,
+            AlarmControlPanelState.ARMING,
+        ):
+            if state in states:
+                return state
+        if not states or None in states:
+            return None
+        if len(states) == 1:
+            return states.pop()
+        if AlarmControlPanelState.DISARMED in states:
+            return AlarmControlPanelState.ARMED_CUSTOM_BYPASS
+        # All are armed, some of them without motion detection.
+        return AlarmControlPanelState.ARMED_HOME
+
+    async def event_handler(self, event) -> None:
+        before = [member.state for member in self.members]
+        for member in self.members:
+            member.receive(event.data)
+        if before != [member.state for member in self.members]:
+            self.async_schedule_update_ha_state()
+
+    async def async_alarm_arm_away(self, code: str | None = None) -> None:
+        self._send("delayedon", code)
+
+    async def async_alarm_disarm(self, code: str | None = None) -> None:
+        self._send("off", code)
+
+    async def async_acknowledge(self, code: str | None = None) -> None:
+        """Acknowledge the alarms."""
+        self._send("quit", code)
+
+    async def async_arm_now(self, motion_detection: bool, code: str | None = None) -> None:
+        """Arm without the delay set in Loxone."""
+        if not motion_detection:
+            self._refuse_motion_detection()
+        self._send("on", code)
+
+    async def async_set_motion_detection(self, enabled: bool, code: str | None = None) -> None:
+        self._refuse_motion_detection()
+
+    def _refuse_motion_detection(self) -> None:
+        raise ServiceValidationError(
+            f"{self.entity_id} is a central object and cannot change the motion detection, use the single alarms"
+        )
+
+    def _extra_attributes(self) -> dict[str, Any]:
+        return {"members": [{"uuid": m.uuid, "name": m.name, "state": m.state} for m in self.members]}
