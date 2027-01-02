@@ -114,6 +114,29 @@ data:
   duration: "01:30:00"
 ```
 
+## Ventilation
+
+The functions in this section are not tested on a real Miniserver yet.
+
+In Home Assistant, a speed or preset of a `Ventilation` applies for one hour. `loxone.start_ventilation_timer` sets them for a time of your choice. Without `percentage` the current speed stays, or 30% if the fan is off; `percentage: 0` switches the ventilation off for this time. Without `preset_mode` the current mode stays. The preset `Auto` ends the timer early.
+
+```yaml
+action: loxone.start_ventilation_timer
+target:
+  entity_id: fan.ventilation
+data:
+  duration: "00:30:00"
+  percentage: 80
+```
+
+The action fails while the ventilation is stopped by the logic in Loxone or by frost protection. The Loxone app does not start a timer then either.
+
+An attribute is missing if the Miniserver does not have the value:
+
+- `ventilation_reason`: why the ventilation runs as it does: `basic`, `humidity`, `temperature`, `air_quality`, `stopped`, `window_open`, `turbo`, `manual` (a timer runs), `exhaust`, `fall_asleep` or `frost_protection`
+- `timer_until`: when the timer ends, empty without a timer
+- `stopped_by`: the name of the logic that stopped the ventilation, otherwise empty
+
 ## Burglar alarm
 
 The functions in this section are not tested on a real Miniserver yet.

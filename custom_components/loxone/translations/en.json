@@ -898,8 +898,30 @@
           "state_uuid": {
             "name": "State UUID"
           },
+          "stopped_by": {
+            "name": "Stopped by"
+          },
+          "timer_until": {
+            "name": "Timer until"
+          },
           "uuid": {
             "name": "UUID"
+          },
+          "ventilation_reason": {
+            "name": "Ventilation reason",
+            "state": {
+              "basic": "Basic ventilation",
+              "humidity": "High humidity",
+              "temperature": "Temperature",
+              "air_quality": "Poor air quality",
+              "stopped": "Stopped",
+              "window_open": "Window open",
+              "turbo": "Turbo",
+              "manual": "Manual timer",
+              "exhaust": "Exhaust",
+              "fall_asleep": "Fall-asleep mode",
+              "frost_protection": "Frost protection"
+            }
           }
         }
       }
@@ -3255,6 +3277,24 @@
     "smoke_alarm_start_test": {
       "name": "Fire/water alarm: start test alarm",
       "description": "Warning: can set off the real sirens and everything else connected to the alarm, possibly also automations in Home Assistant. Starts a test alarm of a Loxone fire/water alarm. Automations can check the attribute test_alarm. To end the test alarm, acknowledge it. Needs Miniserver 10.3 or newer."
+    },
+    "start_ventilation_timer": {
+      "name": "Start ventilation timer",
+      "description": "Sets speed and mode of a Loxone ventilation for a time of your choice. Afterwards it returns to automatic mode. To end the timer early, select the preset Auto.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "How long the timer runs."
+        },
+        "percentage": {
+          "name": "Speed",
+          "description": "Speed in percent, 0 switches the ventilation off for this time. Without it the current speed stays, or 30% if the ventilation is off."
+        },
+        "preset_mode": {
+          "name": "Mode",
+          "description": "Name of a mode of the ventilation, as in the list of presets, but not Auto. Without it the current mode stays."
+        }
+      }
     }
   },
   "issues": {

@@ -898,8 +898,30 @@
           "state_uuid": {
             "name": "Zustands-UUID"
           },
+          "stopped_by": {
+            "name": "Gestoppt durch"
+          },
+          "timer_until": {
+            "name": "Timer bis"
+          },
           "uuid": {
             "name": "UUID"
+          },
+          "ventilation_reason": {
+            "name": "Lüftungsgrund",
+            "state": {
+              "basic": "Grundlüftung",
+              "humidity": "Hohe Luftfeuchte",
+              "temperature": "Temperatur",
+              "air_quality": "Schlechte Luftqualität",
+              "stopped": "Gestoppt",
+              "window_open": "Fenster offen",
+              "turbo": "Turbo",
+              "manual": "Manueller Timer",
+              "exhaust": "Abluft",
+              "fall_asleep": "Einschlafmodus",
+              "frost_protection": "Frostschutz"
+            }
           }
         }
       }
@@ -3255,6 +3277,24 @@
     "smoke_alarm_start_test": {
       "name": "Brand- und Wassermeldezentrale: Testalarm starten",
       "description": "Achtung: Kann die echten Sirenen und alles andere auslösen, was am Alarm hängt, möglicherweise auch Automationen in Home Assistant. Startet einen Testalarm einer Loxone Brand- und Wassermeldezentrale. In Automationen kannst du das Attribut test_alarm prüfen. Um den Testalarm zu beenden, quittiere ihn. Benötigt Miniserver 10.3 oder neuer."
+    },
+    "start_ventilation_timer": {
+      "name": "Lüftungstimer starten",
+      "description": "Stellt Stufe und Modus einer Loxone-Lüftung für eine frei wählbare Zeit ein. Danach kehrt sie in den Automatikbetrieb zurück. Um den Timer vorher zu beenden, wähle die Voreinstellung Auto.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange der Timer läuft."
+        },
+        "percentage": {
+          "name": "Stufe",
+          "description": "Stufe in Prozent, 0 schaltet die Lüftung für diese Zeit aus. Ohne Angabe bleibt die aktuelle Stufe, oder 30 %, wenn die Lüftung aus ist."
+        },
+        "preset_mode": {
+          "name": "Modus",
+          "description": "Name eines Modus der Lüftung wie in der Liste der Voreinstellungen, aber nicht Auto. Ohne Angabe bleibt der aktuelle Modus."
+        }
+      }
     }
   },
   "issues": {

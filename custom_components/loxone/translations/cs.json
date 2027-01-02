@@ -898,8 +898,30 @@
           "state_uuid": {
             "name": "UUID stavu"
           },
+          "stopped_by": {
+            "name": "Zastaveno kým"
+          },
+          "timer_until": {
+            "name": "Časovač do"
+          },
           "uuid": {
             "name": "UUID"
+          },
+          "ventilation_reason": {
+            "name": "Důvod větrání",
+            "state": {
+              "basic": "Základní větrání",
+              "humidity": "Vysoká vlhkost",
+              "temperature": "Teplota",
+              "air_quality": "Špatná kvalita vzduchu",
+              "stopped": "Zastaveno",
+              "window_open": "Otevřené okno",
+              "turbo": "Turbo",
+              "manual": "Ruční časovač",
+              "exhaust": "Odvod vzduchu",
+              "fall_asleep": "Režim usínání",
+              "frost_protection": "Ochrana proti mrazu"
+            }
           }
         }
       }
@@ -3255,6 +3277,24 @@
     "smoke_alarm_start_test": {
       "name": "Požární/vodní alarm: spustit zkušební alarm",
       "description": "Varování: může spustit skutečné sirény a vše ostatní připojené k alarmu, případně i automatizace v Home Assistant. Spustí zkušební alarm požárního/vodního alarmu Loxone. Automatizace mohou kontrolovat atribut test_alarm. Zkušební alarm ukončíte jeho potvrzením. Vyžaduje Miniserver 10.3 nebo novější."
+    },
+    "start_ventilation_timer": {
+      "name": "Spustit časovač větrání",
+      "description": "Nastaví rychlost a režim větrání Loxone na zvolenou dobu. Poté se vrátí do automatického režimu. Chcete-li časovač ukončit dříve, vyberte předvolbu Auto.",
+      "fields": {
+        "duration": {
+          "name": "Doba trvání",
+          "description": "Jak dlouho časovač běží."
+        },
+        "percentage": {
+          "name": "Rychlost",
+          "description": "Rychlost v procentech, 0 větrání na tuto dobu vypne. Bez zadání zůstane aktuální rychlost, nebo 30 %, pokud je větrání vypnuté."
+        },
+        "preset_mode": {
+          "name": "Režim",
+          "description": "Název režimu větrání jako v seznamu předvoleb, ale ne Auto. Bez zadání zůstane aktuální režim."
+        }
+      }
     }
   },
   "issues": {
