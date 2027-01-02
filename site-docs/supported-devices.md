@@ -131,7 +131,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Schedule | `Daytimer` | `sensor` | 🟡 Partial | The sensor shows the output, with the mode and the end of a running override as attributes. [Actions](sensors.md#schedule-daytimer) override the output, confirm an entry that needs activation or change the schedule. Operating modes cannot be added or removed. |
 | Alarm clock | `AlarmClock` | `sensor` | 🟡 Partial | The sensor shows the next alarm, with all alarms and settings as attributes. [Actions](sensors.md#alarm-clock) snooze, dismiss, change an alarm or the settings. Missing: adding and deleting alarms, and the display and buzzer of a Touch Nightlight. Not tested: wake sound and volume, and a Touch Nightlight. |
 | Pulse At | `PulseAt` | – | ❌ Not supported | |
-| Maintenance counter | `Hourcounter` | – | ❌ Not supported | |
+| Maintenance counter | `Hourcounter` | `sensor` | 🟡 Partial | The sensor shows the total operating time, with the maintenance as attributes. An [action](sensors.md#maintenance-counter) marks the maintenance as done. Missing: resetting the total operating time and the last activation. Not tested on a real Miniserver yet. |
 
 ## Other devices
 

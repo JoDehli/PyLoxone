@@ -219,6 +219,30 @@ data:
 
 It fails for a setting that is set by the logic in Loxone Config.
 
+## Maintenance counter
+
+The `Hourcounter` sensor shows the total operating time. Its attributes show the maintenance:
+
+| Attribute | Meaning |
+|---|---|
+| `active` | Whether the counter is running |
+| `maintenance_due` | Whether the maintenance is due |
+| `maintenance_interval` | Operating time between two maintenances, in seconds; 0 if none is set in Loxone |
+| `maintenance_remaining` | Operating time until the next maintenance, in seconds |
+| `maintenance_overdue` | How long the maintenance has been overdue, in seconds |
+
+While the counter runs, the sensor is updated once a minute.
+
+After the maintenance, start the interval again. The total operating time stays as it is:
+
+```yaml
+action: loxone.reset_maintenance_counter
+target:
+  entity_id: sensor.pump_maintenance
+```
+
+Not tested on a real Miniserver yet.
+
 ## Room controller diagnostics
 
 The `IRoomControllerV2` climate entity includes additional read-only

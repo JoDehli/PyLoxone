@@ -142,9 +142,9 @@ For the `binary_sensor` entity of a `SmokeAlarm`, see [Fire and water alarm](adv
 
 These actions send no password, so they do not work if the block needs a visualization password. Use `loxone.event_secured_websocket_command` instead.
 
-## Schedule and alarm clock
+## Schedule, alarm clock and maintenance counter
 
-For the `sensor` entity of a `Daytimer`, see [Schedule (Daytimer)](sensors.md#schedule-daytimer), or of an `AlarmClock`, see [Alarm clock](sensors.md#alarm-clock).
+For the `sensor` entity of a `Daytimer`, see [Schedule (Daytimer)](sensors.md#schedule-daytimer), or of an `AlarmClock`, see [Alarm clock](sensors.md#alarm-clock), or of an `Hourcounter`, see [Maintenance counter](sensors.md#maintenance-counter).
 
 | Action | What it does | Fields |
 |---|---|---|
@@ -155,6 +155,7 @@ For the `sensor` entity of a `Daytimer`, see [Schedule (Daytimer)](sensors.md#sc
 | `loxone.alarm_clock_snooze`, `loxone.alarm_clock_dismiss` | Snoozes the ringing alarm, or dismisses the current one | – |
 | `loxone.alarm_clock_set_entry` | Changes an existing alarm | **`entry`**, `active`, `time`, `name`, `modes`, `daily` |
 | `loxone.alarm_clock_set_options` | Changes the durations and the wake sound | `ring_duration`, `prepare_duration`, `snooze_duration`, `wake_sound`, `wake_volume`, `wake_volume_rising` |
+| `loxone.reset_maintenance_counter` | Marks the maintenance as done and starts its interval again | – |
 
 ## Information about a control
 

@@ -1744,6 +1744,55 @@
           }
         }
       },
+      "hourcounter": {
+        "state_attributes": {
+          "active": {
+            "name": "V provozu"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "maintenance_due": {
+            "name": "Údržba nutná"
+          },
+          "maintenance_interval": {
+            "name": "Interval údržby"
+          },
+          "maintenance_overdue": {
+            "name": "Údržba po termínu o"
+          },
+          "maintenance_remaining": {
+            "name": "Čas do údržby"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
       "intercom_device_status": {
         "name": "Stav zařízení",
         "state": {
@@ -3268,6 +3317,10 @@
     "alarm_clock_snooze": {
       "name": "Budík: odložit",
       "description": "Odloží zvonící budík Loxone."
+    },
+    "reset_maintenance_counter": {
+      "name": "Počítadlo údržby: údržba provedena",
+      "description": "Znovu spustí interval údržby počítadla údržby Loxone. Celková doba provozu zůstane zachována."
     },
     "alarm_clock_dismiss": {
       "name": "Budík: ukončit",

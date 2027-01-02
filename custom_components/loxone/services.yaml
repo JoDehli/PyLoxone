@@ -945,6 +945,12 @@ alarm_clock_snooze:
       integration: loxone
       domain: sensor
 
+reset_maintenance_counter:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+
 alarm_clock_dismiss:
   target:
     entity:

@@ -1744,6 +1744,55 @@
           }
         }
       },
+      "hourcounter": {
+        "state_attributes": {
+          "active": {
+            "name": "Running"
+          },
+          "category": {
+            "name": "Category"
+          },
+          "device_type": {
+            "name": "Device type"
+          },
+          "history_max_entries": {
+            "name": "Maximum history entries"
+          },
+          "locked": {
+            "name": "Locked"
+          },
+          "locked_reason": {
+            "name": "Lock reason"
+          },
+          "loxone_icon": {
+            "name": "Loxone icon"
+          },
+          "maintenance_due": {
+            "name": "Maintenance due"
+          },
+          "maintenance_interval": {
+            "name": "Maintenance interval"
+          },
+          "maintenance_overdue": {
+            "name": "Maintenance overdue for"
+          },
+          "maintenance_remaining": {
+            "name": "Time until maintenance"
+          },
+          "platform": {
+            "name": "Platform"
+          },
+          "room": {
+            "name": "Room"
+          },
+          "state_uuid": {
+            "name": "State UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
       "intercom_device_status": {
         "name": "Device status",
         "state": {
@@ -3268,6 +3317,10 @@
     "alarm_clock_snooze": {
       "name": "Alarm clock: snooze",
       "description": "Snoozes the ringing alarm of a Loxone alarm clock."
+    },
+    "reset_maintenance_counter": {
+      "name": "Maintenance counter: maintenance done",
+      "description": "Starts the maintenance interval of a Loxone maintenance counter again. The total operating time stays as it is."
     },
     "alarm_clock_dismiss": {
       "name": "Alarm clock: dismiss",
