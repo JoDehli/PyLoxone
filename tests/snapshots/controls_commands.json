@@ -2449,6 +2449,28 @@
   },
   {
     "attributes": {
+      "active": true,
+      "category": "Comfort",
+      "device_class": "duration",
+      "device_type": "Hourcounter",
+      "friendly_name": "Pump Maintenance",
+      "icon": "mdi:wrench-clock",
+      "maintenance_due": false,
+      "maintenance_interval": 360000,
+      "maintenance_overdue": 0,
+      "maintenance_remaining": 1800,
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_class": "total_increasing",
+      "supported_features": 4,
+      "unit_of_measurement": "h",
+      "uuid": "5e1ec704-0040-4a7b-9c3d-1a2b3c4d8001"
+    },
+    "entity_id": "sensor.parlour_pump_maintenance",
+    "state": "0.000277777777777778"
+  },
+  {
+    "attributes": {
       "device_type": "WindowMonitor",
       "friendly_name": "Second Window Monitor Open",
       "platform": "loxone",

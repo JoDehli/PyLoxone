@@ -1744,6 +1744,55 @@
           }
         }
       },
+      "hourcounter": {
+        "state_attributes": {
+          "active": {
+            "name": "Läuft"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "maintenance_due": {
+            "name": "Wartung fällig"
+          },
+          "maintenance_interval": {
+            "name": "Wartungsintervall"
+          },
+          "maintenance_overdue": {
+            "name": "Wartung überfällig seit"
+          },
+          "maintenance_remaining": {
+            "name": "Zeit bis zur Wartung"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
       "intercom_device_status": {
         "name": "Gerätestatus",
         "state": {
@@ -3268,6 +3317,10 @@
     "alarm_clock_snooze": {
       "name": "Wecker schlummern",
       "description": "Den klingelnden Alarm eines Loxone-Weckers schlummern lassen."
+    },
+    "reset_maintenance_counter": {
+      "name": "Wartungszähler: Wartung erledigt",
+      "description": "Das Wartungsintervall eines Loxone-Wartungszählers neu starten. Die gesamte Betriebszeit bleibt erhalten."
     },
     "alarm_clock_dismiss": {
       "name": "Wecker ausschalten",

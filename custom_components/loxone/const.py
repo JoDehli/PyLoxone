@@ -98,6 +98,9 @@ SERVICE_ALARM_CLOCK_SET_ENTRY = "alarm_clock_set_entry"
 SERVICE_ALARM_CLOCK_SET_OPTIONS = "alarm_clock_set_options"
 # Sensor feature bit: only alarm clocks get these services.
 SUPPORT_ALARM_CLOCK = 2
+SERVICE_RESET_MAINTENANCE_COUNTER = "reset_maintenance_counter"
+# Sensor feature bit: only maintenance counters get this service.
+SUPPORT_HOURCOUNTER = 4
 
 CONF_HVAC_AUTO_MODE = "hvac_auto_mode"
 

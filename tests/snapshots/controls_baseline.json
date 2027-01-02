@@ -3204,6 +3204,61 @@
   },
   {
     "attributes": {
+      "active": null,
+      "category": "Comfort",
+      "device_class": "duration",
+      "device_type": "Hourcounter",
+      "friendly_name": "Pump Maintenance",
+      "icon": "mdi:wrench-clock",
+      "maintenance_due": null,
+      "maintenance_interval": null,
+      "maintenance_overdue": null,
+      "maintenance_remaining": null,
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_class": "total_increasing",
+      "supported_features": 4,
+      "unit_of_measurement": "h",
+      "uuid": "5e1ec704-0040-4a7b-9c3d-1a2b3c4d8001"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "Hourcounter",
+      "model_id": null,
+      "name": "Pump Maintenance",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0040-4a7b-9c3d-1a2b3c4d8001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_pump_maintenance",
+    "original_name": "Pump Maintenance",
+    "registry": {
+      "capabilities": {
+        "state_class": "total_increasing"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": "duration",
+      "original_icon": "mdi:wrench-clock",
+      "supported_features": 4,
+      "translation_key": "hourcounter",
+      "unit_of_measurement": "h"
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0040-4a7b-9c3d-1a2b3c4d8001"
+  },
+  {
+    "attributes": {
       "category": "Comfort",
       "device_type": "TextState",
       "friendly_name": "Status Text",
