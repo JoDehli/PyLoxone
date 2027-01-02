@@ -310,6 +310,47 @@ alarm_set_motion_detection:
         text:
           type: password
 
+set_wallbox_mode:
+  target:
+    entity:
+      integration: loxone
+      domain: switch
+  fields:
+    mode:
+      required: true
+      example: "Eco"
+      selector:
+        text:
+
+set_wallbox_limit:
+  target:
+    entity:
+      integration: loxone
+      domain: switch
+  fields:
+    limit:
+      required: true
+      example: 7.4
+      selector:
+        number:
+          min: 0
+          max: 50
+          step: 0.1
+          mode: box
+          unit_of_measurement: kW
+
+set_wallbox_unplug_mode:
+  target:
+    entity:
+      integration: loxone
+      domain: switch
+  fields:
+    mode:
+      required: true
+      example: "Eco"
+      selector:
+        text:
+
 smoke_alarm_acknowledge:
   target:
     entity:

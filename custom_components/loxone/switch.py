@@ -13,10 +13,13 @@ import json
 import logging
 from typing import Any
 
+import voluptuous as vol
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import STATE_UNKNOWN, EntityCategory
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import config_validation as cv, entity_platform
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
@@ -27,8 +30,20 @@ from .controls import SetupContext, build_control_entities
 from .controls.base import ControlEntity
 from .helpers import (get_or_create_device)
 from .miniserver import get_miniserver_from_hass
+from .wallbox2 import LoxoneWallbox2Switch
 
 _LOGGER = logging.getLogger(__name__)
+
+
+async def _async_wallbox_action(entity: SwitchEntity, call: ServiceCall) -> None:
+    if not isinstance(entity, LoxoneWallbox2Switch):
+        raise ServiceValidationError(f"{entity.entity_id} is not a Loxone wallbox")
+    if call.service == "set_wallbox_mode":
+        await entity.async_set_mode(call.data["mode"])
+    elif call.service == "set_wallbox_limit":
+        await entity.async_set_limit(call.data["limit"])
+    else:
+        await entity.async_set_unplug_mode(call.data["mode"])
 
 
 async def async_setup_platform(
@@ -58,6 +73,14 @@ async def async_setup_entry(
         )
     )
     async_add_entities(entities)
+
+    platform = entity_platform.async_get_current_platform()
+    for action, schema in (
+        ("set_wallbox_mode", {vol.Required("mode"): cv.string}),
+        ("set_wallbox_limit", {vol.Required("limit"): vol.All(vol.Coerce(float), vol.Range(min=0))}),
+        ("set_wallbox_unplug_mode", {vol.Required("mode"): cv.string}),
+    ):
+        platform.async_register_entity_service(action, schema, _async_wallbox_action)
 
 
 class LoxoneTimedSwitch(ControlEntity, SwitchEntity):

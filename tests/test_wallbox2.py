@@ -282,7 +282,8 @@ def test_select_takes_mode_names_from_modes_state():
 
     names = [{"id": 1, "name": "Solar"}, {"id": 2, "name": "Fast"}]
     asyncio.run(select.event_handler(SimpleNamespace(data={"s-modes": json.dumps(names)})))
-    assert select.options == ["Solar", "Fast", "Manual"]
+    # "Eco" is only in the structure file; the state does not remove it.
+    assert select.options == ["Solar", "Fast", "Eco", "Manual"]
 
     asyncio.run(select.event_handler(_event(mode=2)))
     assert select.current_option == "Fast"

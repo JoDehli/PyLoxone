@@ -312,6 +312,7 @@
       "friendly_name": "Wallbox Charging",
       "platform": "loxone",
       "room": "Parlour",
+      "state_key": "active",
       "state_uuid": "5e1ec702-0004-4a7b-9c3d-1a2b3c4d5e74",
       "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
     },
@@ -325,6 +326,7 @@
       "friendly_name": "Wallbox Load shedding",
       "platform": "loxone",
       "room": "Parlour",
+      "state_key": "loadshed",
       "state_uuid": "5e1ec702-0005-4a7b-9c3d-1a2b3c4d5e75",
       "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
     },
@@ -338,6 +340,7 @@
       "friendly_name": "Wallbox Phase switching",
       "platform": "loxone",
       "room": "Parlour",
+      "state_key": "phaseSwitching",
       "state_uuid": "5e1ec702-0006-4a7b-9c3d-1a2b3c4d5e76",
       "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
     },
@@ -352,6 +355,7 @@
       "friendly_name": "Wallbox Vehicle connected",
       "platform": "loxone",
       "room": "Parlour",
+      "state_key": "connected",
       "state_uuid": "5e1ec702-0003-4a7b-9c3d-1a2b3c4d5e73",
       "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
     },
@@ -1803,6 +1807,7 @@
       "mode": "box",
       "platform": "loxone",
       "room": "Parlour",
+      "state_key": "limit",
       "state_uuid": "5e1ec702-0008-4a7b-9c3d-1a2b3c4d5e78",
       "step": 0.1,
       "unit_of_measurement": "kW",
@@ -1941,6 +1946,7 @@
       ],
       "platform": "loxone",
       "room": "Parlour",
+      "state_key": "mode",
       "state_uuid": "5e1ec702-0007-4a7b-9c3d-1a2b3c4d5e77",
       "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
     },
@@ -2762,12 +2768,29 @@
   {
     "attributes": {
       "category": "Comfort",
+      "charging": true,
       "device_type": "Wallbox2",
       "friendly_name": "Wallbox Charging allowed",
+      "limit": 7.5,
+      "load_shedding": "none",
+      "managed": false,
+      "max_limit": 11.0,
+      "min_limit": 1.4,
+      "mode": "Eco",
+      "mode_id": 3,
+      "modes": {
+        "1": "Mode 1",
+        "2": "Mode 2",
+        "3": "Eco",
+        "99": "Manual"
+      },
+      "phase_switching": true,
       "platform": "loxone",
       "room": "Parlour",
+      "state_key": "enabled",
       "state_uuid": "5e1ec702-0002-4a7b-9c3d-1a2b3c4d5e72",
-      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71"
+      "uuid": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71",
+      "vehicle_connected": true
     },
     "entity_id": "switch.parlour_wallbox_charging_allowed",
     "state": "on"
