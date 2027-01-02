@@ -118,7 +118,7 @@ For the `binary_sensor` entity of a `PresenceDetector`, see [Presence on or off 
 
 ## Burglar alarm
 
-For the `alarm_control_panel` entity of an `Alarm`, see [Burglar alarm](advanced.md#burglar-alarm). Not tested on a real Miniserver yet.
+For the `alarm_control_panel` entity of an `Alarm`, see [Burglar alarm](advanced.md#burglar-alarm). Acknowledging and arming at once also work on the central object (`CentralAlarm`). Not tested on a real Miniserver yet.
 
 | Action | What it does | Fields |
 |---|---|---|

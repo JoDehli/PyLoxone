@@ -14,6 +14,8 @@ the state is derived from the ``activeMoods`` of the member light controllers.
 CentralJalousie, CentralWindow and CentralGate work the same way. Each is one
 cover entity that opens, closes and stops all members; its position is the
 average of theirs.
+
+CentralAlarm is one alarm panel, see ``LoxoneCentralAlarm``.
 """
 
 from __future__ import annotations
@@ -318,7 +320,22 @@ def _central_cover(control: dict, ctx: SetupContext) -> list[CentralCover]:
     return [cls(control, member_list, ids, *arguments)]
 
 
+def _central_alarm(control: dict, ctx: SetupContext) -> list:
+    from ..alarm_control_panel import AlarmMember, LoxoneCentralAlarm
+
+    ids = member_ids(control)
+    if not ids:
+        return []
+    member_list = [
+        AlarmMember(ctx.loxconfig, member.get("uuid"))
+        for member in control["details"]["controls"]
+        if isinstance(member, dict)
+    ]
+    return [LoxoneCentralAlarm(control, member_list, ids)]
+
+
 CONTROLS = (
+    ControlDef(types=("CentralAlarm",), platform=Platform.ALARM_CONTROL_PANEL, factory=_central_alarm),
     ControlDef(types=tuple(CENTRAL_COVERS), platform=Platform.COVER, factory=_central_cover),
     ControlDef(
         types=(CENTRAL_LIGHT_CONTROLLER,),

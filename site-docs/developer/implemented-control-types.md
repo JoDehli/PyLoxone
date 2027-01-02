@@ -103,7 +103,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `AlarmChain` | – | missing | |
 | `AalEmergency` | – | missing | |
 | `AalSmartAlarm` | – | missing | |
-| `CentralAlarm` | – | missing | Same `selectedcontrols/{ids}/{command}` scheme as `CentralLightController` |
+| `CentralAlarm` | `controls/central.py` → `alarm_control_panel.py` | partial | One alarm panel, same `selectedcontrols/{ids}/{command}` scheme as `CentralLightController`: `delayedon`, `off`, and `on` and `quit` with the existing actions. If the block or a member is secured, the command is sent with the visualization password. The state comes from the members |
 | `NfcCodeTouch` | – | missing | |
 | `MailBox` | – | missing | |
 
