@@ -64,6 +64,7 @@ TYPE_VALUES = {
     "Daytimer": {"modeList": '0:mode=0;name="Holiday",3:mode=3;name="Monday"', "mode": 3, "override": 0},
     "Hourcounter": {"overdue": 0, "maintenanceInterval": 360000, "remaining": 1800, "overdueSince": 0},
     "Sequential": {"activeSequence": 4},
+    "StatusMonitor": {"numState0": 2, "numState1": 1, "numState2": 1, "numDef": 0, "inputStates": "0,2,0,1"},
     "SpotPriceOptimizer": {"currentPriceCategory": 2, "demand": 3, "period": 12, "cycleFrom": 0, "cycleUntil": 0},
     "AlarmClock": {
         "isEnabled": 1, "isAlarmActive": 0, "confirmationNeeded": 0, "currentEntry": -1, "nextEntry": 1,

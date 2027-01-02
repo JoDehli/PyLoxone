@@ -1739,6 +1739,81 @@
         "jLocked": "5e1ec704-0070-4a7b-9c3d-1a2b3c4db002",
         "activeSequence": "5e1ec704-0070-4a7b-9c3d-1a2b3c4db003"
       }
+    },
+    "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc001": {
+      "name": "Window Overview",
+      "type": "StatusMonitor",
+      "uuidAction": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc001",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {
+        "inputs": [
+          {
+            "uuid": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc002",
+            "name": "Window",
+            "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+            "installPlace": "North"
+          },
+          {
+            "uuid": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc003",
+            "name": "Terrace Door",
+            "room": "726f6f6d-0103-9697-ffff-368656e726f6000003",
+            "installPlace": ""
+          },
+          {
+            "uuid": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc004",
+            "name": "Cellar Monitor",
+            "room": "",
+            "installPlace": ""
+          },
+          {
+            "uuid": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc005",
+            "name": "Skylight",
+            "room": "726f6f6d-0104-9656-ffff-26f6f6d726f6000004",
+            "installPlace": ""
+          }
+        ],
+        "status": {
+          "status0": {
+            "name": "Closed",
+            "prio": 2,
+            "id": 0,
+            "color": "#69C350",
+            "uuid": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc010"
+          },
+          "status1": {
+            "name": "Tilted",
+            "prio": 1,
+            "id": 1,
+            "color": "#F7A600",
+            "uuid": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc011"
+          },
+          "status2": {
+            "name": "Open",
+            "prio": 0,
+            "id": 2,
+            "color": "#E73246",
+            "uuid": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc012"
+          }
+        }
+      },
+      "states": {
+        "numState0": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc020",
+        "numState1": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc021",
+        "numState2": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc022",
+        "numState3": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc023",
+        "numState4": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc024",
+        "numState5": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc025",
+        "numState6": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc026",
+        "numState7": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc027",
+        "numState8": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc028",
+        "numState9": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc029",
+        "numDef": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc030",
+        "inputStates": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc031"
+      }
     }
   }
 }

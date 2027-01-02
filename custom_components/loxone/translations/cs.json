@@ -2549,6 +2549,52 @@
             "name": "UUID"
           }
         }
+      },
+      "status_monitor": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "counts": {
+            "name": "Počet podle stavu"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "inputs": {
+            "name": "Vstupy"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "summary": {
+            "name": "Souhrn"
+          },
+          "undefined_count": {
+            "name": "Vstupy bez stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
       }
     },
     "switch": {

@@ -61,7 +61,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Utility meter | `Meter` | `sensor` | ✅ Supported | Current value, total, returned total and storage level, as far as the meter has them. Missing: Loxone's own values per day, week, month and year, and resetting the meter. |
 | Presence detector | `PresenceDetector` | `binary_sensor` | ✅ Supported | The attributes show since and until when presence is active, whether the detector is locked, why and until when, and the overrun time in seconds. Can be [turned on or off for a time](advanced.md#presence-on-or-off-for-a-time). |
 | Central object for presence | `CentralPresence` | – | ❌ Not supported | |
-| Status Monitor | `StatusMonitor` | – | ❌ Not supported | |
+| Status Monitor | `StatusMonitor` | `sensor` | ✅ Supported | The sensor shows the most important current status, with the number of inputs per status and all inputs [as attributes](sensors.md#status-monitor). Not tested on a real Miniserver yet. |
 | Tracker | `Tracker` | – | ❌ Not supported | |
 
 ## Climate and ventilation
