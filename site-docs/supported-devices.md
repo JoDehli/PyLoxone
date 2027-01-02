@@ -99,7 +99,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Energy Monitor | `Fronius` | – | ❌ Not supported | |
 | Power Supply & Backup | `PowerUnit` | – | ❌ Not supported | |
 | PV Production Forecast | `PVProductionForecast` | – | ❌ Not supported | |
-| Spot Price Optimizer | `SpotPriceOptimizer` | – | ❌ Not supported | |
+| Spot Price Optimizer | `SpotPriceOptimizer` | `sensor` | 🟡 Partial | The sensor shows the current price, with the price level and the automation as attributes. [Actions](sensors.md#spot-price-optimizer) start and stop the automation and return the prices to come. Not tested on a real Miniserver yet. |
 
 ## Security and access
 

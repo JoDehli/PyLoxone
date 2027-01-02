@@ -243,6 +243,48 @@ target:
 
 Not tested on a real Miniserver yet.
 
+## Spot price optimizer
+
+The `SpotPriceOptimizer` sensor shows the current price, in the unit set in Loxone. An automation turns the output of the block on in the cheapest hours of a period, for example in 3 of the next 12 hours. The attributes are:
+
+| Attribute | Meaning |
+|---|---|
+| `active` | Whether the output is on now |
+| `price_level` | `very_low`, `low`, `high` or `very_high`; empty if it is not known |
+| `cycle_running` | Whether the automation runs |
+| `cycle_from`, `cycle_until` | Since when and until when it runs |
+| `demand`, `period`, `minimum_runtime` | How many hours the output is on, in which period, and for how long at a time at least, in hours |
+| `maximum_price` | A price above it always counts as very high |
+| `demand_by_logic`, `period_by_logic`, `minimum_runtime_by_logic` | Whether the logic in Loxone Config sets the value |
+| `has_automation` | Whether something is connected to the output O in Loxone Config. Without it, the automation cannot be started. |
+| `forecast_timestamp` | Changes when there are new prices |
+
+Start the automation. Without `demand` or `period`, the value set in Loxone is used. The demand must be less than the period, and a value that the logic sets cannot be given:
+
+```yaml
+action: loxone.start_price_cycle
+target:
+  entity_id: sensor.spot_price
+data:
+  demand: 3
+  period: 12
+```
+
+`loxone.cancel_price_cycle` stops it.
+
+The prices to come are not attributes. The action `loxone.get_price_forecast` asks the Miniserver for them:
+
+```yaml
+action: loxone.get_price_forecast
+data:
+  device: sensor.spot_price
+response_variable: forecast
+```
+
+The answer has the `unit` and the list `prices`, each with `start`, `end`, `price`, and `planned` if the automation will turn the output on then. With `demand` and `period`, the answer has only the cheapest prices; this needs Loxone Config 16.1.11.5 or newer.
+
+Not tested on a real Miniserver yet.
+
 ## Room controller diagnostics
 
 The `IRoomControllerV2` climate entity includes additional read-only

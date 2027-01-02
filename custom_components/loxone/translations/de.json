@@ -2290,6 +2290,88 @@
             "name": "UUID"
           }
         }
+      },
+      "spot_price_optimizer": {
+        "state_attributes": {
+          "active": {
+            "name": "Ausgang an"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "cycle_from": {
+            "name": "Automatik von"
+          },
+          "cycle_running": {
+            "name": "Automatik läuft"
+          },
+          "cycle_until": {
+            "name": "Automatik bis"
+          },
+          "demand": {
+            "name": "Bedarf (Stunden)"
+          },
+          "demand_by_logic": {
+            "name": "Bedarf durch Logik gesetzt"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "forecast_timestamp": {
+            "name": "Zeitstempel der Preise"
+          },
+          "has_automation": {
+            "name": "Automatik verfügbar"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "maximum_price": {
+            "name": "Höchstpreis"
+          },
+          "minimum_runtime": {
+            "name": "Mindestlaufzeit (Stunden)"
+          },
+          "minimum_runtime_by_logic": {
+            "name": "Mindestlaufzeit durch Logik gesetzt"
+          },
+          "period": {
+            "name": "Zeitspanne (Stunden)"
+          },
+          "period_by_logic": {
+            "name": "Zeitspanne durch Logik gesetzt"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "price_level": {
+            "name": "Preisstufe",
+            "state": {
+              "very_low": "Sehr niedrig",
+              "low": "Niedrig",
+              "high": "Hoch",
+              "very_high": "Sehr hoch"
+            }
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
       }
     },
     "switch": {
@@ -2685,6 +2767,28 @@
         "nodes": {
           "name": "Knoten",
           "description": "UUIDs der gewünschten Knoten aus dem Attribut „nodes“. Standard sind die obersten Knoten."
+        }
+      }
+    },
+    "get_price_forecast": {
+      "name": "Preisvorhersage abrufen",
+      "description": "Fragt den Miniserver nach den Preisen, die ein Spotpreis-Optimierer kennt, oder nur nach den günstigsten. Gib eine Entität oder eine UUID an.",
+      "fields": {
+        "device": {
+          "name": "Entität",
+          "description": "Entität des Spotpreis-Optimierers."
+        },
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID des Spotpreis-Optimierers, statt einer Entität."
+        },
+        "demand": {
+          "name": "Bedarf",
+          "description": "Nur die günstigsten Preise: wie viele Stunden du brauchst. Gib auch die Zeitspanne an."
+        },
+        "period": {
+          "name": "Zeitspanne",
+          "description": "Nur die günstigsten Preise: innerhalb wie vieler Stunden ab jetzt. Gib auch den Bedarf an."
         }
       }
     },
@@ -3321,6 +3425,24 @@
     "reset_maintenance_counter": {
       "name": "Wartungszähler: Wartung erledigt",
       "description": "Das Wartungsintervall eines Loxone-Wartungszählers neu starten. Die gesamte Betriebszeit bleibt erhalten."
+    },
+    "start_price_cycle": {
+      "name": "Spotpreis: Automatik starten",
+      "description": "Schaltet den Ausgang eines Loxone Spotpreis-Optimierers in den günstigsten Stunden einer Zeitspanne ein.",
+      "fields": {
+        "demand": {
+          "name": "Bedarf",
+          "description": "Stunden, die der Ausgang an ist. Ohne Angabe gilt der Wert aus Loxone."
+        },
+        "period": {
+          "name": "Zeitspanne",
+          "description": "Stunden ab jetzt, aus denen die günstigsten gewählt werden. Ohne Angabe gilt der Wert aus Loxone."
+        }
+      }
+    },
+    "cancel_price_cycle": {
+      "name": "Spotpreis: Automatik stoppen",
+      "description": "Stoppt die laufende Automatik eines Loxone Spotpreis-Optimierers."
     },
     "alarm_clock_dismiss": {
       "name": "Wecker ausschalten",

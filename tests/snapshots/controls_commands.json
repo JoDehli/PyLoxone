@@ -2484,6 +2484,38 @@
   },
   {
     "attributes": {
+      "active": true,
+      "category": "Comfort",
+      "cycle_from": null,
+      "cycle_running": false,
+      "cycle_until": null,
+      "demand": 3.0,
+      "demand_by_logic": false,
+      "device_type": "SpotPriceOptimizer",
+      "forecast_timestamp": null,
+      "friendly_name": "Spot Price",
+      "has_automation": true,
+      "icon": "mdi:cash-clock",
+      "locked": null,
+      "locked_reason": null,
+      "maximum_price": null,
+      "minimum_runtime": null,
+      "minimum_runtime_by_logic": false,
+      "period": 12.0,
+      "period_by_logic": false,
+      "platform": "loxone",
+      "price_level": "low",
+      "room": "Parlour",
+      "state_class": "measurement",
+      "supported_features": 8,
+      "unit_of_measurement": "\u20ac/kWh",
+      "uuid": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9001"
+    },
+    "entity_id": "sensor.parlour_spot_price",
+    "state": "unknown"
+  },
+  {
+    "attributes": {
       "category": "Comfort",
       "device_type": "TextState",
       "friendly_name": "Status Text",

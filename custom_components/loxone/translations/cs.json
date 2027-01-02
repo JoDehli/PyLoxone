@@ -2290,6 +2290,88 @@
             "name": "UUID"
           }
         }
+      },
+      "spot_price_optimizer": {
+        "state_attributes": {
+          "active": {
+            "name": "Výstup zapnutý"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "cycle_from": {
+            "name": "Automatika od"
+          },
+          "cycle_running": {
+            "name": "Automatika běží"
+          },
+          "cycle_until": {
+            "name": "Automatika do"
+          },
+          "demand": {
+            "name": "Spotřeba (hodiny)"
+          },
+          "demand_by_logic": {
+            "name": "Spotřeba nastavena logikou"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "forecast_timestamp": {
+            "name": "Časové razítko cen"
+          },
+          "has_automation": {
+            "name": "Automatika k dispozici"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "maximum_price": {
+            "name": "Maximální cena"
+          },
+          "minimum_runtime": {
+            "name": "Minimální doba běhu (hodiny)"
+          },
+          "minimum_runtime_by_logic": {
+            "name": "Minimální doba běhu nastavena logikou"
+          },
+          "period": {
+            "name": "Časové období (hodiny)"
+          },
+          "period_by_logic": {
+            "name": "Časové období nastaveno logikou"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "price_level": {
+            "name": "Cenová úroveň",
+            "state": {
+              "very_low": "Velmi nízká",
+              "low": "Nízká",
+              "high": "Vysoká",
+              "very_high": "Velmi vysoká"
+            }
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
       }
     },
     "switch": {
@@ -2685,6 +2767,28 @@
         "nodes": {
           "name": "Uzly",
           "description": "UUID požadovaných uzlů z atributu „nodes“. Ve výchozím stavu uzly nejvyšší úrovně."
+        }
+      }
+    },
+    "get_price_forecast": {
+      "name": "Získat předpověď cen",
+      "description": "Zeptá se Miniserveru na ceny, které zná optimalizátor spotových cen, nebo jen na nejlevnější. Zadejte entitu nebo UUID.",
+      "fields": {
+        "device": {
+          "name": "Entita",
+          "description": "Entita optimalizátoru spotových cen."
+        },
+        "uuid": {
+          "name": "UUID",
+          "description": "UUID optimalizátoru spotových cen, místo entity."
+        },
+        "demand": {
+          "name": "Spotřeba",
+          "description": "Jen nejlevnější ceny: kolik hodin potřebujete. Zadejte i časové období."
+        },
+        "period": {
+          "name": "Časové období",
+          "description": "Jen nejlevnější ceny: během kolika hodin od teď. Zadejte i spotřebu."
         }
       }
     },
@@ -3321,6 +3425,24 @@
     "reset_maintenance_counter": {
       "name": "Počítadlo údržby: údržba provedena",
       "description": "Znovu spustí interval údržby počítadla údržby Loxone. Celková doba provozu zůstane zachována."
+    },
+    "start_price_cycle": {
+      "name": "Spotová cena: spustit automatiku",
+      "description": "Zapne výstup optimalizátoru spotových cen Loxone v nejlevnějších hodinách časového období.",
+      "fields": {
+        "demand": {
+          "name": "Spotřeba",
+          "description": "Počet hodin, kdy je výstup zapnutý. Bez zadání platí hodnota z Loxone."
+        },
+        "period": {
+          "name": "Časové období",
+          "description": "Počet hodin od teď, ze kterých se vyberou nejlevnější. Bez zadání platí hodnota z Loxone."
+        }
+      }
+    },
+    "cancel_price_cycle": {
+      "name": "Spotová cena: zastavit automatiku",
+      "description": "Zastaví běžící automatiku optimalizátoru spotových cen Loxone."
     },
     "alarm_clock_dismiss": {
       "name": "Budík: ukončit",

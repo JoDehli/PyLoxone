@@ -3259,6 +3259,71 @@
   },
   {
     "attributes": {
+      "active": null,
+      "category": "Comfort",
+      "cycle_from": null,
+      "cycle_running": null,
+      "cycle_until": null,
+      "demand": null,
+      "demand_by_logic": false,
+      "device_type": "SpotPriceOptimizer",
+      "forecast_timestamp": null,
+      "friendly_name": "Spot Price",
+      "has_automation": true,
+      "icon": "mdi:cash-clock",
+      "locked": null,
+      "locked_reason": null,
+      "maximum_price": null,
+      "minimum_runtime": null,
+      "minimum_runtime_by_logic": false,
+      "period": null,
+      "period_by_logic": false,
+      "platform": "loxone",
+      "price_level": null,
+      "room": "Parlour",
+      "state_class": "measurement",
+      "supported_features": 8,
+      "unit_of_measurement": "\u20ac/kWh",
+      "uuid": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9001"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "SpotPriceOptimizer",
+      "model_id": null,
+      "name": "Spot Price",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_spot_price",
+    "original_name": "Spot Price",
+    "registry": {
+      "capabilities": {
+        "state_class": "measurement"
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:cash-clock",
+      "supported_features": 8,
+      "translation_key": "spot_price_optimizer",
+      "unit_of_measurement": "\u20ac/kWh"
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9001"
+  },
+  {
+    "attributes": {
       "category": "Comfort",
       "device_type": "TextState",
       "friendly_name": "Status Text",

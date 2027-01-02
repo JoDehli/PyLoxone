@@ -103,6 +103,37 @@ get_energy_flow:
       selector:
         object:
 
+get_price_forecast:
+  fields:
+    device:
+      example: sensor.spot_price
+      selector:
+        entity:
+          integration: loxone
+          domain: sensor
+    uuid:
+      example: 0f1e0b31-0178-7f77-ffff402fb0c34b9e
+      selector:
+        text:
+    demand:
+      example: 3
+      selector:
+        number:
+          min: 0
+          max: 168
+          step: any
+          mode: box
+          unit_of_measurement: h
+    period:
+      example: 12
+      selector:
+        number:
+          min: 0
+          max: 168
+          step: any
+          mode: box
+          unit_of_measurement: h
+
 get_control_notes:
   fields:
     uuid:
@@ -946,6 +977,37 @@ alarm_clock_snooze:
       domain: sensor
 
 reset_maintenance_counter:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+
+start_price_cycle:
+  target:
+    entity:
+      integration: loxone
+      domain: sensor
+  fields:
+    demand:
+      example: 3
+      selector:
+        number:
+          min: 0
+          max: 168
+          step: any
+          mode: box
+          unit_of_measurement: h
+    period:
+      example: 12
+      selector:
+        number:
+          min: 0
+          max: 168
+          step: any
+          mode: box
+          unit_of_measurement: h
+
+cancel_price_cycle:
   target:
     entity:
       integration: loxone
