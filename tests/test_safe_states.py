@@ -13,8 +13,7 @@ import asyncio
 from types import SimpleNamespace
 
 from custom_components.loxone.binary_sensor import LoxoneDigitalSensor
-from homeassistant.const import STATE_OFF, STATE_ON
-from collections import OrderedDict
+from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNKNOWN
 from custom_components.loxone.button import LoxoneButton
 from custom_components.loxone.cover import LoxoneGate, LoxoneJalousie, LoxoneWindow
 from custom_components.loxone.select import LoxoneSelect
@@ -97,7 +96,9 @@ def test_smoke_sensor_without_state_ignores_events():
     on events either."""
     sensor = _digital_sensor(type="smoke")
 
-    sensor.event_handler(SimpleNamespace(data={"uuid-something": 1}))
+    asyncio.run(sensor.event_handler(SimpleNamespace(data={"uuid-something": 1})))
+
+    assert sensor.is_on is None
 
 
 def test_presence_sensor_without_active_state():
@@ -188,41 +189,25 @@ def test_text_sensor_event_without_text_state():
 
     # the event must be ignored, and the (base-class) attributes built
     # lazily must not crash either:
-    sensor.event_handler(SimpleNamespace(data={"uuid-other": "hello"}))
+    asyncio.run(sensor.event_handler(SimpleNamespace(data={"uuid-other": "hello"})))
 
     assert sensor.extra_state_attributes is not None
+    assert sensor.native_value == STATE_UNKNOWN
 
 
 def test_light_controller_event_without_mood_states():
-    controller = LoxoneLightControllerV2.__new__(LoxoneLightControllerV2)
-    controller._attr_extra_state_attributes = {}
-    controller.states = {}
-    controller._active_moods = []
-    controller._moodlist = []
-    controller._additional_moodlist = []
-    controller._attr_available = False
-    controller._attr_is_on = None
-    controller._attr_brightness = None
-    controller._master_value = None
-    controller._master_value_uuid = None
-    controller._master_position_uuid = None
-    controller._master_min_uuid = None
-    controller._master_max_uuid = None
-    controller._master_min = None
-    controller._master_max = None
-    controller._circuit_state_uuids = {}
-    controller._circuit_states = {}
-    controller.subcontrols = {}
-    controller._sub_controls = OrderedDict({})
-    controller.type = "LightControllerV2"
+    controller = LoxoneLightControllerV2(
+        uuidAction="uuid-action", name="Light", states={}, room="", cat="", details={},
+        async_add_devices=lambda *args, **kwargs: None, subControls={},
+    )
     controller.async_schedule_update_ha_state = lambda: None
 
     # moodList property like in the "moods" service path:
     assert controller.mood_list_uuid is None
 
-    controller.event_handler(SimpleNamespace(data={"uuid-other": 1.0}))
-    attrs = controller.extra_state_attributes
+    asyncio.run(controller.event_handler(SimpleNamespace(data={"uuid-other": 1.0})))
 
+    assert controller.extra_state_attributes is not None
     assert controller._active_moods == []
 
 
