@@ -39,8 +39,8 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `ValueSelector` | `controls/basic.py` → `number.py` | implemented | State `increaseOnly` not used |
 | `TextInput` | `controls/basic.py` → `sensor.py`, `text.py` | implemented | Limits not used |
 | `Radio` | `controls/radio.py` → `select.py` | implemented | `jLocked` is decoded and a locked block rejects selections. Commands `next` / `prev` missing |
-| `UpDownDigital`, `LeftRightDigital` | – | missing | "UpDownLeftRight digital" in the structure file |
-| `UpDownAnalog`, `LeftRightAnalog` | – | missing | "UpDownLeftRight analog" in the structure file |
+| `UpDownDigital`, `LeftRightDigital` | `controls/up_down.py` → `button` | implemented | "UpDownLeftRight digital" in the structure file. Two buttons, `PulseUp` (up or right) and `PulseDown` (down or left). The commands to hold an output, `UpOn` / `UpOff` and `DownOn` / `DownOff`, are not used. Not tested on a Miniserver |
+| `UpDownAnalog`, `LeftRightAnalog` | `controls/basic.py` → `number.py` | implemented | "UpDownLeftRight analog" in the structure file. State `error` not used. Not tested on a Miniserver |
 | `Sequential` | – | missing | |
 
 ## Sensors

@@ -474,6 +474,146 @@
           }
         }
       },
+      "button_down": {
+        "name": "Runter",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "button_left": {
+        "name": "Links",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "button_right": {
+        "name": "Rechts",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
+      "button_up": {
+        "name": "Hoch",
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
+      },
       "intercom_dismiss": {
         "name": "Klingeln beenden",
         "state_attributes": {

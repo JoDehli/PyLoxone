@@ -388,6 +388,110 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownDigital",
+      "friendly_name": "Stairwell Down",
+      "icon": "mdi:arrow-down-bold",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01c2-96d7-ffff-f5726172626c000192"
+    },
+    "entity_id": "button.hall_stairwell_down",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.hall_stairwell_down",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "PulseDown",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownDigital",
+      "friendly_name": "Stairwell Up",
+      "icon": "mdi:arrow-up-bold",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01c2-96d7-ffff-f5726172626c000192"
+    },
+    "entity_id": "button.hall_stairwell_up",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.hall_stairwell_up",
+    "error": null,
+    "sent": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "PulseUp",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "LeftRightDigital",
+      "friendly_name": "Hall Direction Left",
+      "icon": "mdi:arrow-left-bold",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da001"
+    },
+    "entity_id": "button.parlour_hall_direction_left",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_hall_direction_left",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec704-0060-4a7b-9c3d-1a2b3c4da001",
+        "PulseDown",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "LeftRightDigital",
+      "friendly_name": "Hall Direction Right",
+      "icon": "mdi:arrow-right-bold",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da001"
+    },
+    "entity_id": "button.parlour_hall_direction_right",
+    "state": "unknown"
+  },
+  {
+    "data": {},
+    "entity_id": "button.parlour_hall_direction_right",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec704-0060-4a7b-9c3d-1a2b3c4da001",
+        "PulseUp",
+        null
+      ]
+    ],
+    "service": "press"
+  },
+  {
+    "attributes": {
       "active_mode": null,
       "active_state": "ActiveState(mode=<ActiveMode.OFF: 4>, value=0)",
       "category": "Comfort",
@@ -1740,6 +1844,102 @@
       [
         "63746c3a-016a-9696-ffff-8746e6573732000106",
         "100.0",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "LeftRightAnalog",
+      "friendly_name": "Shift Temperature",
+      "max": 30,
+      "min": 5,
+      "mode": "auto",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da021",
+      "step": 0.5,
+      "unit_of_measurement": "\u00b0C",
+      "uuid": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da020"
+    },
+    "entity_id": "number.parlour_shift_temperature",
+    "state": "1"
+  },
+  {
+    "data": {
+      "value": 5
+    },
+    "entity_id": "number.parlour_shift_temperature",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec704-0060-4a7b-9c3d-1a2b3c4da020",
+        "5.0",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 30
+    },
+    "entity_id": "number.parlour_shift_temperature",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec704-0060-4a7b-9c3d-1a2b3c4da020",
+        "30.0",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownAnalog",
+      "friendly_name": "Target Temperature",
+      "max": 30,
+      "min": 5,
+      "mode": "auto",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da011",
+      "step": 0.5,
+      "unit_of_measurement": "\u00b0C",
+      "uuid": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da010"
+    },
+    "entity_id": "number.parlour_target_temperature",
+    "state": "1"
+  },
+  {
+    "data": {
+      "value": 5
+    },
+    "entity_id": "number.parlour_target_temperature",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec704-0060-4a7b-9c3d-1a2b3c4da010",
+        "5.0",
+        null
+      ]
+    ],
+    "service": "set_value"
+  },
+  {
+    "data": {
+      "value": 30
+    },
+    "entity_id": "number.parlour_target_temperature",
+    "error": null,
+    "sent": [
+      [
+        "5e1ec704-0060-4a7b-9c3d-1a2b3c4da010",
+        "30.0",
         null
       ]
     ],
