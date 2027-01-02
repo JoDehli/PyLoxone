@@ -7,6 +7,7 @@ import pytest
 from custom_components.loxone import LoxoneEntity
 from custom_components.loxone.binary_sensor import LoxonePresenceSensor
 from custom_components.loxone.controls.base import ControlEntity
+from custom_components.loxone.controls.basic import _presence
 from custom_components.loxone.helpers import history_max_entries
 from custom_components.loxone.switch import LoxoneIntercomSubControl, LoxoneSwitch
 
@@ -63,6 +64,9 @@ def test_attribute_of_an_entity_made_from_keywords():
 def test_attribute_of_a_presence_detector(sub_controls, expected):
     """Its log is the ``Tracker`` sub-control; it has no ``hasHistory``."""
     control = _control({}) | {"type": "PresenceDetector", "subControls": sub_controls}
-    attributes = LoxonePresenceSensor(control).extra_state_attributes
+    # Through the factory, which changes the type of the control.
+    (entity,) = _presence(control, None)
+    assert isinstance(entity, LoxonePresenceSensor)
+    attributes = entity.extra_state_attributes
     assert attributes.get("history_max_entries") == expected
     assert ("history_max_entries" in attributes) == (expected is not None)
