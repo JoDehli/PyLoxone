@@ -37,8 +37,8 @@ from homeassistant.helpers.entity import Entity
 from homeassistant.setup import async_setup_component
 
 from .audio_provider import async_watch_audio_provider
-from .const import (ATTR_AREA_CREATE, ATTR_CODE, ATTR_DEVICE,
-                    ATTR_UUID, ATTR_VALUE, CONF_AUDIO_PROVIDER,
+from .const import (ATTR_AREA_CREATE, ATTR_ASSIGN_FLOORS, ATTR_CODE,
+                    ATTR_DEVICE, ATTR_OVERWRITE_EXISTING, ATTR_UUID, ATTR_VALUE, CONF_AUDIO_PROVIDER,
                     CONF_IRC_OVERRIDE_HOURS,
                     CONF_IRC_SETPOINT_MODE,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
@@ -57,6 +57,7 @@ from .issues import (create_public_key_issue, create_remote_connect_issue,
 from .helpers import (forget_devices, history_max_entries, is_placeholder_value_table,
                       parse_control_lock)
 from .miniserver import get_miniserver_from_hass
+from .room_floors import assign_floors
 from .structure_cache import async_remove_structure_cache
 from .structure_changes import (StructureWatcher, apply_structure, device_keys,
                                 forget_structure, take_snapshot)
@@ -393,6 +394,20 @@ async def _async_sync_areas_with_loxone(hass: HomeAssistant, data={}) -> None:
             er_registry.async_update_entity(entry.entity_id, area_id=area.id)
         elif (device := dr_registry.async_get(entry.device_id)) and device.area_id is None:
             dr_registry.async_update_device(device.id, area_id=area.id)
+
+    # After the loop: areas it has just created get their floor too.
+    if data.get(ATTR_ASSIGN_FLOORS) is True:
+        assign_floors(
+            hass,
+            [
+                coordinator.api.structure_file
+                for coordinator in hass.data.get(DOMAIN, {}).values()
+                if isinstance(coordinator, LoxoneCoordinator)
+                and coordinator.api
+                and coordinator.api.structure_file
+            ],
+            overwrite=data.get(ATTR_OVERWRITE_EXISTING) is True,
+        )
 
 
 async def _async_handle_sync_areas_with_loxone(hass: HomeAssistant, call) -> None:

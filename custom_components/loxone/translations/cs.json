@@ -2528,6 +2528,14 @@
         "create_areas": {
           "name": "Vytvořit oblasti",
           "description": "Vytvoří oblasti, které v Home Assistantu ještě neexistují."
+        },
+        "assign_floors": {
+          "name": "Přiřadit podlaží",
+          "description": "Přiřadí oblasti k podlažím, která mají stejný název jako skupiny místností v Loxone. Podlaží se nevytvářejí."
+        },
+        "overwrite_existing": {
+          "name": "Přepsat stávající podlaží",
+          "description": "Změní podlaží i u oblastí, které už nějaké mají. Pouze společně s „Přiřadit podlaží“."
         }
       }
     },

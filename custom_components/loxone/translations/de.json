@@ -2528,6 +2528,14 @@
         "create_areas": {
           "name": "Bereiche anlegen",
           "description": "Legt Bereiche an, die in Home Assistant noch nicht existieren."
+        },
+        "assign_floors": {
+          "name": "Etagen zuweisen",
+          "description": "Weist die Bereiche den Etagen zu, die so heißen wie die Raumgruppen in Loxone. Etagen werden nicht angelegt."
+        },
+        "overwrite_existing": {
+          "name": "Vorhandene Etagen überschreiben",
+          "description": "Ändert auch die Etage von Bereichen, die schon eine haben. Nur zusammen mit „Etagen zuweisen“."
         }
       }
     },

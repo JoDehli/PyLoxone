@@ -54,6 +54,8 @@ ATTR_CODE = "code"
 ATTR_COMMAND = "command"
 ATTR_DEVICE = "device"
 ATTR_AREA_CREATE = "create_areas"
+ATTR_ASSIGN_FLOORS = "assign_floors"
+ATTR_OVERWRITE_EXISTING = "overwrite_existing"
 DOMAIN_DEVICES = "devices"
 CLIMATE_EVENT = "loxone_climate"
 # hass.data key: last demand per room controller uuid, shared by the

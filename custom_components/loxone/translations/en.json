@@ -2528,6 +2528,14 @@
         "create_areas": {
           "name": "Create areas",
           "description": "Creates areas that do not exist in Home Assistant yet."
+        },
+        "assign_floors": {
+          "name": "Assign floors",
+          "description": "Assigns the areas to the floors that have the same name as the room groups in Loxone. Floors are not created."
+        },
+        "overwrite_existing": {
+          "name": "Overwrite existing floors",
+          "description": "Also changes the floor of areas that already have one. Only together with \"Assign floors\"."
         }
       }
     },
