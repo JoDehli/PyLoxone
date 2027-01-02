@@ -2355,6 +2355,9 @@
           "charging_power": {
             "name": "Nabíjecí výkon"
           },
+          "currency": {
+            "name": "Měna"
+          },
           "device_type": {
             "name": "Typ zařízení"
           },
@@ -2483,6 +2486,9 @@
           },
           "unplug_mode_id": {
             "name": "ID režimu po odpojení"
+          },
+          "unplug_modes": {
+            "name": "Režimy po odpojení"
           },
           "uuid": {
             "name": "UUID"

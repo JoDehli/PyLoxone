@@ -2355,6 +2355,9 @@
           "charging_power": {
             "name": "Ladeleistung"
           },
+          "currency": {
+            "name": "Währung"
+          },
           "device_type": {
             "name": "Gerätetyp"
           },
@@ -2483,6 +2486,9 @@
           },
           "unplug_mode_id": {
             "name": "ID des Modus nach dem Trennen"
+          },
+          "unplug_modes": {
+            "name": "Modi nach dem Trennen"
           },
           "uuid": {
             "name": "UUID"

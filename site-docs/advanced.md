@@ -159,7 +159,7 @@ The switch *Charging allowed* has these attributes. One is missing if the Minise
 |---|---|
 | `vehicle_connected`, `charging`, `phase_switching` | The same as the binary sensors |
 | `mode`, `mode_id`, `modes` | Current charging mode, and the names of all modes by ID |
-| `limit`, `min_limit`, `max_limit` | Current limit and the range the wallbox allows, in kW |
+| `limit`, `min_limit`, `max_limit` | Limit in force and the range the wallbox allows, in kW. While charging is not allowed, `limit` is 0, not the limit that was set. |
 | `charging_power`, `meter_reading` | Current power and meter reading, in `power_unit` and `energy_unit` |
 | `session_connected_at`, `session_disconnected_at` | When the vehicle was connected and disconnected |
 | `session_started_at` | When charging was last enabled |
@@ -167,7 +167,9 @@ The switch *Charging allowed* has these attributes. One is missing if the Minise
 | `session_user` | ID of the Loxone user |
 | `session_approved_by`, `session_vehicle`, `session_requested_energy`, `state_of_charge` | External service that approved the session, ID of the vehicle, requested energy and charge of the battery. Only if the Miniserver sends them. |
 | `price_per_kwh`, `price_per_hour` | Prices, empty if there is none |
+| `currency` | Currency of the prices and the cost, as set in Loxone |
 | `unplug_mode`, `unplug_mode_id` | Mode after unplugging; ID `0` without a name keeps the current mode |
+| `unplug_modes` | The modes that `loxone.set_wallbox_unplug_mode` accepts, by ID; `0` is always possible too |
 | `load_shedding` | `none`, `paused` or `reduced` |
 | `temporary_limitation` | Limit set by the grid operator: `none`, `blocked`, `reduced`, `increased` or `start_delayed` |
 | `limited_by` | What a Wallbox Manager limits the power by: `eco`, `line_protection`, `parent_line_protection`, `max_total_power` |

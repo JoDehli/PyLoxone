@@ -145,6 +145,12 @@ def _number(value) -> float | None:
     return number if math.isfinite(number) else None
 
 
+def _limit(value) -> float | None:
+    """The Miniserver sends 4.159999999999999 for 4.16."""
+    number = _number(value)
+    return None if number is None else round(number, 2)
+
+
 def _whole_number(value) -> int | None:
     number = _number(value)
     return int(number) if number is not None and number.is_integer() else None
@@ -311,7 +317,7 @@ class LoxoneWallbox2Switch(LoxoneWallbox2Entity, SwitchEntity):
         "connected": ("vehicle_connected", _truthy),
         "active": ("charging", _truthy),
         "phaseSwitching": ("phase_switching", _truthy),
-        "limit": ("limit", _number),
+        "limit": ("limit", _limit),
         "actual": ("charging_power", _number),
         "total": ("meter_reading", _number),
         "pricePerkWh": ("price_per_kwh", _price),
@@ -348,9 +354,10 @@ class LoxoneWallbox2Switch(LoxoneWallbox2Entity, SwitchEntity):
         "session_disconnected_at": INPUT_VEHICLE_CONNECTED,
     }
 
-    def __init__(self, control: dict):
+    def __init__(self, control: dict, currency: str | None = None):
         super().__init__(control)
         self._attr_is_on = None
+        self._currency = currency
         # Raw values by state key
         self._values: dict[str, Any] = {}
         self._connected_inputs = _whole_number(self.details.get("connectedInputs"))
@@ -418,7 +425,9 @@ class LoxoneWallbox2Switch(LoxoneWallbox2Entity, SwitchEntity):
         if "modeUnplug" in self.states:
             mode_id = _whole_number(self._values.get("modeUnplug"))
             attributes["unplug_mode_id"] = mode_id
-            attributes["unplug_mode"] = self._unplug_modes().get(mode_id)
+            modes = self._unplug_modes()
+            attributes["unplug_mode"] = modes.get(mode_id)
+            attributes["unplug_modes"] = {str(key): name for key, name in modes.items()}
 
         attributes = {
             name: value
@@ -429,6 +438,8 @@ class LoxoneWallbox2Switch(LoxoneWallbox2Entity, SwitchEntity):
             attributes["power_unit"] = clean_unit(self.details.get("actualFormat") or "") or UnitOfPower.KILO_WATT
         if attributes.keys() & {"meter_reading", "session_energy"}:
             attributes["energy_unit"] = clean_unit(self.details.get("totalFormat") or "") or UnitOfEnergy.KILO_WATT_HOUR
+        if self._currency and attributes.keys() & {"price_per_kwh", "price_per_hour", "session_price"}:
+            attributes["currency"] = self._currency
         if self._connected_inputs is not None:
             attributes["allowed_by_logic"] = self._has_input(INPUT_ALLOW_CHARGING)
         attributes["managed"] = bool(self.details.get("manager"))
@@ -639,11 +650,11 @@ def _build(factory, control: dict) -> list:
         return []
 
 
-def switches_for(control: dict) -> list[LoxoneWallbox2Switch]:
+def switches_for(control: dict, currency: str | None = None) -> list[LoxoneWallbox2Switch]:
     """The charging-allowed switch of one Wallbox2 (the control is already resolved)."""
     if "enabled" not in (control.get("states") or {}):
         return []
-    return _build(lambda c: [LoxoneWallbox2Switch(c)], control)
+    return _build(lambda c: [LoxoneWallbox2Switch(c, currency)], control)
 
 
 def selects_for(control: dict) -> list[LoxoneWallbox2Select]:

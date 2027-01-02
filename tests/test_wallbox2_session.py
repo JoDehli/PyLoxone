@@ -21,6 +21,7 @@ from custom_components.loxone.wallbox2 import (
     LoxoneWallbox2Switch,
     merge_modes,
     parse_modes,
+    switches_for,
 )
 
 UUID = "63746c3a-0300-96d6-ffff-0416c61726d30001c1"
@@ -77,6 +78,7 @@ def loxapp3(loxapp3) -> dict:
         "details": DETAILS,
         "states": STATES,
     }
+    structure["msInfo"]["currency"] = "CHF"
     return structure
 
 
@@ -280,7 +282,31 @@ def test_the_structure_file_is_not_changed():
     assert before == DETAILS
 
 
+async def test_limit_is_rounded(push):
+    assert (await push(limit=4.159999999999999))["limit"] == 4.16
+    # What the Miniserver sends while charging is not allowed.
+    assert (await push(enabled=0.0, limit=0.0))["limit"] == 0
+
+
+async def test_currency(push):
+    assert (await push(pricePerkWh=0.3))["currency"] == "CHF"
+
+
+def test_no_currency_without_a_price_or_a_currency():
+    control = {"name": "W", "type": "Wallbox2", "uuidAction": UUID, "details": DETAILS}
+    [switch] = switches_for({**control, "states": {"enabled": "w-enabled"}}, "CHF")
+    assert "currency" not in switch.extra_state_attributes
+    for currency in (None, ""):
+        [switch] = switches_for({**control, "states": STATES}, currency)
+        assert "currency" not in switch.extra_state_attributes
+
+
 # --- Mode after unplugging -------------------------------------------------
+
+
+async def test_unplug_modes(push):
+    # Without the mode that has no name, and without the manual one.
+    assert (await push(modeUnplug=0.0))["unplug_modes"] == {"1": "Eco", "3": "Fast"}
 
 
 async def test_unplug_mode(push):
