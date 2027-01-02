@@ -1,0 +1,1784 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Home Assistant integration for the Loxone Miniserver">
+      
+      
+      
+        <link rel="canonical" href="https://jodehli.github.io/PyLoxone/advanced/">
+      
+      
+        <link rel="prev" href="../blueprints/">
+      
+      
+        <link rel="next" href="../developer/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Advanced usage - PyLoxone</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#advanced-usage-and-examples" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="PyLoxone" class="md-header__button md-logo" aria-label="PyLoxone" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 3.5l9 8"/><path d="M5.5 10v10.5h13V10"/><path d="M15.5 9.2c-3-1.2-6.2 0-5.6 2.6.6 2.6 5.4 1.6 4.8 4.6-.4 2-2.6 2.4-4.6 1.4"/><path d="M16.5 9.2h1.2m0 0 .7-.6m-.7.6.7.6" stroke-width="1.1"/></g><circle cx="15.7" cy="9.3" r="1" fill="currentColor"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyLoxone
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Advanced usage
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/JoDehli/PyLoxone" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    JoDehli/PyLoxone
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="PyLoxone" class="md-nav__button md-logo" aria-label="PyLoxone" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 3.5l9 8"/><path d="M5.5 10v10.5h13V10"/><path d="M15.5 9.2c-3-1.2-6.2 0-5.6 2.6.6 2.6 5.4 1.6 4.8 4.6-.4 2-2.6 2.4-4.6 1.4"/><path d="M16.5 9.2h1.2m0 0 .7-.6m-.7.6.7.6" stroke-width="1.1"/></g><circle cx="15.7" cy="9.3" r="1" fill="currentColor"/></svg>
+
+    </a>
+    PyLoxone
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/JoDehli/PyLoxone" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    JoDehli/PyLoxone
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../supported-devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supported devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sensors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensor-device-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sensor device classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../message-center/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Message Center and repairs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intercom-gen2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intercom Gen 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../blueprints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blueprints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced usage
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#websocket-direct-command-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Websocket direct command service
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activity-log-of-a-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activity log of a control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#values-of-an-energy-flow-monitor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Values of an energy flow monitor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#note-of-a-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Note of a control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#icon-of-a-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Icon of a control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#moving-a-blind-or-window-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving a blind or window step by step
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#presence-on-or-off-for-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Presence on or off for a time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ventilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ventilation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#burglar-alarm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Burglar alarm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fire-and-water-alarm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fire and water alarm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes-in-loxone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes in Loxone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#automations-for-closed-covers-after-a-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automations for closed covers after a restart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#some-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Some examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Some examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#using-a-textinput-to-control-a-blocks-api-connector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using a TextInput to control a block's API Connector
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-a-slider-to-send-data-from-home-assistant-to-the-loxone-miniserver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using a Slider to send data from Home Assistant to the Loxone Miniserver
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced-usage-what-to-do-if-your-device-is-not-supported" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced usage: what to do if your device is not supported
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Advanced usage: what to do if your device is not supported">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-1-with-a-roomcomforttemperature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 1 with a RoomComfortTemperature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-2-with-a-updownanalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 2 with a UpDownAnalog
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-do-you-get-the-uuid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do you get the uuid?
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/devcontainer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev container
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/pyloxone-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pyloxone-api
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/connection-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connection flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/implemented-control-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implemented control types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/adding-a-control-type/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a control type
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/unique-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unique IDs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#websocket-direct-command-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Websocket direct command service
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activity-log-of-a-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activity log of a control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#values-of-an-energy-flow-monitor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Values of an energy flow monitor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#note-of-a-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Note of a control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#icon-of-a-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Icon of a control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#moving-a-blind-or-window-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving a blind or window step by step
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#presence-on-or-off-for-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Presence on or off for a time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ventilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ventilation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#burglar-alarm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Burglar alarm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fire-and-water-alarm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fire and water alarm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes-in-loxone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes in Loxone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#automations-for-closed-covers-after-a-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automations for closed covers after a restart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#some-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Some examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Some examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#using-a-textinput-to-control-a-blocks-api-connector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using a TextInput to control a block's API Connector
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-a-slider-to-send-data-from-home-assistant-to-the-loxone-miniserver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using a Slider to send data from Home Assistant to the Loxone Miniserver
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced-usage-what-to-do-if-your-device-is-not-supported" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced usage: what to do if your device is not supported
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Advanced usage: what to do if your device is not supported">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-1-with-a-roomcomforttemperature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 1 with a RoomComfortTemperature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-2-with-a-updownanalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 2 with a UpDownAnalog
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-do-you-get-the-uuid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do you get the uuid?
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="advanced-usage-and-examples">Advanced usage and examples<a class="headerlink" href="#advanced-usage-and-examples" title="Permanent link">&para;</a></h1>
+<p>Ways to go beyond the supported entities: send websocket commands, use virtual inputs and build your own sensors.</p>
+<h2 id="websocket-direct-command-service">Websocket direct command service<a class="headerlink" href="#websocket-direct-command-service" title="Permanent link">&para;</a></h2>
+<p>If you want to send data directly to Loxone inputs or blocks that are not (yet) supported, you can use this service to send a command:</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p p-Indicator">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="s">"uuid"</span><span class="p p-Indicator">:</span><span class="s">"0f1e0b31-0179-7f77-ffff403fb0c34b9e"</span><span class="p p-Indicator">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="s">"value"</span><span class="p p-Indicator">:</span><span class="s">"pulse"</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p p-Indicator">}</span>
+</code></pre></div>
+You can choose to send the commands using the UUID or the entity-name. See Developer Tools -&gt; Services for more details.
+Websocket direct commands enable you to, for example, send data captured by devices integrated in Home Assistant immediately to the miniserver using a VI on the miniserver.</p>
+<h2 id="activity-log-of-a-control">Activity log of a control<a class="headerlink" href="#activity-log-of-a-control" title="Permanent link">&para;</a></h2>
+<p>The service <code>loxone.get_control_history</code> returns the activity log the Miniserver keeps for a control: what happened and when. Specify the control with an entity (<code>device</code>) or with its UUID (<code>uuid</code>). If you give both, the entity is used. For an entity that stands for one aspect of a control, such as the charging mode of a wallbox, the log of the whole control is returned.</p>
+<p>The service answers with a list called <code>entries</code>. Each entry has a Unix timestamp (<code>ts</code>), a text (<code>what</code>) in the language of the Miniserver, and further details as the Miniserver sends them. Entries can contain user names. Use a <code>response_variable</code> to read the answer:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.get_control_history</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">climate.living_room</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nt">response_variable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">log</span>
+</code></pre></div>
+<p>The log of a presence detector, a burglar alarm or a fire/water alarm has only <code>ts</code> and <code>what</code>. The Miniserver sends its times as local time, without a time zone. If Home Assistant and the Miniserver are in different time zones, entries from before the last change to or from daylight saving time can be an hour off.</p>
+<p>If the control has no log, <code>entries</code> is empty. The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.</p>
+<p>Not every control has a log. The entities of those that do have the attribute <code>history_max_entries</code>: the most entries the Miniserver keeps, not how many there are now.</p>
+<h2 id="values-of-an-energy-flow-monitor">Values of an energy flow monitor<a class="headerlink" href="#values-of-an-energy-flow-monitor" title="Permanent link">&para;</a></h2>
+<p>The service <code>loxone.get_energy_flow</code> asks the Miniserver for values that the sensor of an energy flow monitor (<code>EFM</code>) does not have: totals per period, the storage level and the values of nodes inside groups. Specify the monitor with <code>device</code> or <code>uuid</code>.</p>
+<ul>
+<li><code>period</code>: <code>actual</code> (default, the power now), <code>day</code>, <code>week</code>, <code>month</code>, <code>year</code> or <code>lifetime</code>.</li>
+<li><code>nodes</code>: the UUIDs of the nodes you want, from the <code>nodes</code> attribute of the sensor. By default the top-level nodes.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.get_energy_flow</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sensor.energy_flow</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">period</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">day</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nt">response_variable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">flow</span>
+</code></pre></div>
+<p>The answer has the <code>period</code>, the <code>unit</code>, the <code>values</code> of the whole monitor and the values per node UUID in <code>nodes</code>. Names and signs are those of the Miniserver, for example <code>Import</code> and <code>Export</code> in <code>values</code>, and <code>total</code>, <code>totalNeg</code> and <code>storage</code> (the storage level, not in <code>unit</code>) for a node.</p>
+<p>Two things seen on a real Miniserver (firmware 17.3.12.11):</p>
+<ul>
+<li>The rest node has a live value in the sensor, but the Miniserver leaves it out of the answer, even if you ask only for that node.</li>
+<li>Without a storage, <code>Discharge</code> is not 0 but the same as <code>Import</code>. Use <code>Charge</code> and <code>Discharge</code> only if the monitor has a storage.</li>
+</ul>
+<p>The request goes to the Miniserver over HTTP, separate from the normal connection. Ask only when you need the values. The service fails with an error if the Miniserver is not connected, does not answer, or rejects the request.</p>
+<h2 id="note-of-a-control">Note of a control<a class="headerlink" href="#note-of-a-control" title="Permanent link">&para;</a></h2>
+<p>The service <code>loxone.get_control_notes</code> returns the note (help text) entered for a control in Loxone. Specify the control with <code>device</code> or <code>uuid</code>, as for the activity log. The answer is <code>notes</code>, which is empty if the control has none.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.get_control_notes</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">light.living_room</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nt">response_variable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">note</span>
+</code></pre></div>
+<h2 id="icon-of-a-control">Icon of a control<a class="headerlink" href="#icon-of-a-control" title="Permanent link">&para;</a></h2>
+<p>If a control has been given an icon of its own in Loxone Config, its entities have the attribute <code>loxone_icon</code> with the name of the file on the Miniserver, for example <code>IconsFilled/house.svg</code>. A "Status" block has the icon of its current state. Home Assistant itself does not show the icon; a dashboard card can use the attribute.</p>
+<p>The action <code>loxone.get_icon</code> returns the picture for such an entity:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.get_icon</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">switch.living_room</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nt">response_variable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">icon</span>
+</code></pre></div>
+<p>The answer has the <code>content_type</code> (<code>image/svg+xml</code>, <code>image/png</code> or <code>image/jpeg</code>) and the file as <code>content</code>, in base64. PyLoxone loads each icon once and keeps it until the integration is reloaded. An uploaded SVG is passed on unchanged and could contain a script. A card can safely show it as an image or a CSS mask. A card that inserts the SVG into the page must clean it first, for example with <a href="https://github.com/cure53/DOMPurify">DOMPurify</a>, as the Loxone app does.</p>
+<p>The action fails with an error if the entity has no <code>loxone_icon</code>, or if the Miniserver is not connected or does not have the file.</p>
+<h2 id="moving-a-blind-or-window-step-by-step">Moving a blind or window step by step<a class="headerlink" href="#moving-a-blind-or-window-step-by-step" title="Permanent link">&para;</a></h2>
+<p>The action <code>loxone.step_cover</code> works like the "up" and "down" buttons in Loxone. It exists for Jalousie and Window covers; a Gate is rejected with an error.</p>
+<ul>
+<li><code>direction</code>: <code>open</code> or <code>close</code>.</li>
+<li><code>action</code>: <code>pulse</code> (default) is a tap and moves a short step. While the cover is moving, a tap stops it. <code>start</code> moves the cover until <code>stop</code> is sent with the same direction.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.step_cover</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cover.office_door</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="nt">direction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">close</span>
+</code></pre></div>
+<p>Use <code>start</code> and <code>stop</code> for a button that moves the cover only while it is held down. If <code>stop</code> is never sent, the cover keeps moving.</p>
+<h2 id="presence-on-or-off-for-a-time">Presence on or off for a time<a class="headerlink" href="#presence-on-or-off-for-a-time" title="Permanent link">&para;</a></h2>
+<p><code>loxone.activate_presence</code> turns the presence of a <code>PresenceDetector</code> on for a <code>duration</code>, also while it is deactivated, and <code>loxone.deactivate_presence</code> turns it off, whatever the sensors detect. <code>loxone.set_presence_overrun_time</code> sets how long presence stays on after the last detection. It fails when that time is set by the logic in Loxone Config.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.deactivate_presence</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">binary_sensor.living_room</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="nt">duration</span><span class="p">:</span><span class="w"> </span><span class="s">"01:30:00"</span>
+</code></pre></div>
+<h2 id="ventilation">Ventilation<a class="headerlink" href="#ventilation" title="Permanent link">&para;</a></h2>
+<p>The functions in this section are not tested on a real Miniserver yet.</p>
+<p>In Home Assistant, a speed or preset of a <code>Ventilation</code> applies for one hour. <code>loxone.start_ventilation_timer</code> sets them for a time of your choice. Without <code>percentage</code> the current speed stays, or 30% if the fan is off; <code>percentage: 0</code> switches the ventilation off for this time. Without <code>preset_mode</code> the current mode stays. The preset <code>Auto</code> ends the timer early.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.start_ventilation_timer</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fan.ventilation</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">  </span><span class="nt">duration</span><span class="p">:</span><span class="w"> </span><span class="s">"00:30:00"</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">  </span><span class="nt">percentage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+</code></pre></div>
+<p>The action fails while the ventilation is stopped by the logic in Loxone or by frost protection. The Loxone app does not start a timer then either.</p>
+<p>An attribute is missing if the Miniserver does not have the value:</p>
+<ul>
+<li><code>ventilation_reason</code>: why the ventilation runs as it does: <code>basic</code>, <code>humidity</code>, <code>temperature</code>, <code>air_quality</code>, <code>stopped</code>, <code>window_open</code>, <code>turbo</code>, <code>manual</code> (a timer runs), <code>exhaust</code>, <code>fall_asleep</code> or <code>frost_protection</code></li>
+<li><code>timer_until</code>: when the timer ends, empty without a timer</li>
+<li><code>stopped_by</code>: the name of the logic that stopped the ventilation, otherwise empty</li>
+</ul>
+<h2 id="burglar-alarm">Burglar alarm<a class="headerlink" href="#burglar-alarm" title="Permanent link">&para;</a></h2>
+<p>The functions in this section are not tested on a real Miniserver yet.</p>
+<p><code>loxone.alarm_acknowledge</code> acknowledges the alarm of an <code>Alarm</code>. <code>loxone.alarm_arm_now</code> arms it at once, without the delay set in Loxone; with <code>motion_detection: false</code> it does not react to motion. <code>loxone.alarm_set_motion_detection</code> switches motion detection on or off (<code>enabled</code>) without arming or disarming. If the alarm is protected by a visualization password, give it as <code>code</code> or set a default code in the options of the entity.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.alarm_arm_now</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">alarm_control_panel.home</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">  </span><span class="nt">motion_detection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</code></pre></div>
+<p>The state is <code>pending</code> when an armed alarm was triggered but its first alarm level has not started yet, and <code>triggered</code> from the first level on.</p>
+<p>The entity has these attributes, as far as the control has the values:</p>
+<ul>
+<li><code>alarm_level</code> and <code>next_alarm_level</code>: <code>none</code>, <code>silent</code>, <code>acoustic</code>, <code>optical</code>, <code>internal</code>, <code>external</code> or <code>remote</code></li>
+<li><code>alarm_started</code>: when the alarm started. The Miniserver sends its local time; it is read in the time zone of Home Assistant.</li>
+<li><code>triggered_by</code>: the last two triggers since the alarm started, oldest first. <code>loxone.get_control_history</code> returns the <a href="#activity-log-of-a-control">whole log</a>.</li>
+<li><code>motion_detection</code>: whether motion detection is on</li>
+<li><code>motion_detection_available</code>: whether a presence detector is connected to the alarm in Loxone</li>
+</ul>
+<p>The central object for burglar alarms (<code>CentralAlarm</code>) is one alarm panel for all its members. It can arm (away) and disarm; <code>loxone.alarm_acknowledge</code> and <code>loxone.alarm_arm_now</code> also work on all members. It cannot arm without motion detection or switch it, use the single alarms for that. If one member needs a visualization password, give it as <code>code</code>.</p>
+<p>It is <code>triggered</code>, <code>pending</code> or <code>arming</code> as soon as one member is, and <code>disarmed</code> only if all members are. If only some members are armed, it is <code>armed_custom_bypass</code>. The attribute <code>members</code> lists the members and their state.</p>
+<h2 id="fire-and-water-alarm">Fire and water alarm<a class="headerlink" href="#fire-and-water-alarm" title="Permanent link">&para;</a></h2>
+<p>The <code>binary_sensor</code> of a <code>SmokeAlarm</code> has <a href="../actions/#fire-and-water-alarm">actions</a> to acknowledge and mute an alarm, for the service mode and for a test alarm. The actions and the attributes below are not yet checked on a real Miniserver.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code>loxone.smoke_alarm_start_test</code> can set off the real sirens and everything else connected to the alarm. It is not known yet whether the binary sensor turns on during a test alarm, so your automations in Home Assistant may run, too. They can check the attribute <code>test_alarm</code>. To end the test alarm, use <code>loxone.smoke_alarm_acknowledge</code>.</p>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.smoke_alarm_start_service_mode</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">binary_sensor.fire_alarm</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">  </span><span class="nt">duration</span><span class="p">:</span><span class="w"> </span><span class="s">"01:30:00"</span>
+</code></pre></div>
+<p>A service mode without end is deliberately not offered, because it could be forgotten. If the block needs a visualization password, these actions do not work, as they send no password. Use <code>loxone.event_secured_websocket_command</code> instead.</p>
+<p>An attribute is missing if the Miniserver does not have the value:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>next_alarm_level</code></td>
+<td><code>none</code>, <code>silent</code>, <code>acoustic</code>, <code>optical</code>, <code>internal</code>, <code>external</code> or <code>remote</code></td>
+</tr>
+<tr>
+<td><code>alarm_started</code></td>
+<td>When the alarm started, empty without an alarm. Read in the time zone of Home Assistant.</td>
+</tr>
+<tr>
+<td><code>triggered_by</code></td>
+<td>The last two entries of the log since the alarm started, oldest first. <code>loxone.get_control_history</code> returns the whole log.</td>
+</tr>
+<tr>
+<td><code>acoustic_alarm</code>, <code>test_alarm</code></td>
+<td>Whether the acoustic alarm or a test alarm is active</td>
+</tr>
+<tr>
+<td><code>signals_off</code></td>
+<td>Whether the alarm signals are off because the alarm was acknowledged</td>
+</tr>
+<tr>
+<td><code>service_mode</code></td>
+<td>Whether the service mode is active</td>
+</tr>
+<tr>
+<td><code>service_mode_until</code></td>
+<td>When the service mode ends, empty if it is off or has no end. Calculated from the remaining time, so it can be a few seconds off.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="changes-in-loxone">Changes in Loxone<a class="headerlink" href="#changes-in-loxone" title="Permanent link">&para;</a></h2>
+<p>When you save in Loxone Config or change something with the Loxone app, the Miniserver closes the connection. The integration connects again, notices the change and reloads itself. The entities of this Miniserver are <code>unavailable</code> until that is done. Changes that do not matter here, such as favourites, do not cause a reload. Blinds are <code>unknown</code> for a moment after a reload, see also <a href="#automations-for-closed-covers-after-a-restart">the note on closed covers</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Change in Loxone</th>
+<th>In Home Assistant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New control</td>
+<td>Appears with its device.</td>
+</tr>
+<tr>
+<td>Control renamed</td>
+<td>The device and its entities get the new name. Names you gave yourself and the entity IDs stay.</td>
+</tr>
+<tr>
+<td>Control moved to another room</td>
+<td>The device moves to the area of the new room, if it was still in the area of the old one. An area you chose yourself stays.</td>
+</tr>
+<tr>
+<td>Room renamed</td>
+<td>The attribute <code>room</code> changes, the area keeps its name.</td>
+</tr>
+<tr>
+<td>Control removed</td>
+<td>Its entities are <code>unavailable</code>. A repair issue under <strong>Settings → System → Repairs</strong> lists the devices, so you can delete them. Nothing is deleted automatically: a control is also missing if the Loxone user may no longer see it.</td>
+</tr>
+</tbody>
+</table>
+<p>A move to another room is only noticed while Home Assistant is running.</p>
+<h2 id="automations-for-closed-covers-after-a-restart">Automations for closed covers after a restart<a class="headerlink" href="#automations-for-closed-covers-after-a-restart" title="Permanent link">&para;</a></h2>
+<p>After a start of Home Assistant or a reload of the integration, blinds, gates and windows are <code>unknown</code> until the Miniserver sends the first position. A cover that is closed then changes from <code>unknown</code> to <code>closed</code>, which also fires a trigger with only <code>to: closed</code>. Exclude <code>unknown</code> and <code>unavailable</code> if the automation should only run when the cover really closes:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">triggers</span><span class="p">:</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">trigger</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">state</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cover.garden_gate</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="nt">not_from</span><span class="p">:</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unknown</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unavailable</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">    </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">closed</span>
+</code></pre></div>
+<h2 id="some-examples">Some examples<a class="headerlink" href="#some-examples" title="Permanent link">&para;</a></h2>
+<h3 id="using-a-textinput-to-control-a-blocks-api-connector">Using a TextInput to control a block's API Connector<a class="headerlink" href="#using-a-textinput-to-control-a-blocks-api-connector" title="Permanent link">&para;</a></h3>
+<p>The TextInput Virtual Input in the Miniserver enables some neat advanced applications.<br />
+The Audioserver for example, has limited API-support. If you want to switch presets from Home Assistant, this is not possible using the traditional Audio Player API interface.</p>
+<p>A neat way around this, is by adressing the Audio Player block's API Connector using a VTI (Virtual Text Input). This enables all of the block's functionality in Home Assistant.</p>
+<p>First, create a VTI and connect it to the block's API Connector.</p>
+<p><img alt="Virtual text input in the Loxone configuration" src="../assets/vti.png" /></p>
+<p>Second, send anything you want to this VTI from Home Assistant. In this use case, we want the Audio Player to switch to preset 4:</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>service: loxone.event_websocket_command
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>data:
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  value: SET(Ap;Fav;4)
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>  device: text.ingang_vti1
+</code></pre></div>
+You can even directly address the Audio Player's TTS engine.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>service: loxone.event_websocket_command
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>data:
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>  device: text.ingang_vti1
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>  value: SET(AP;TTS;Woop-woop, that's the sound of da police)
+</code></pre></div></p>
+<h3 id="using-a-slider-to-send-data-from-home-assistant-to-the-loxone-miniserver">Using a Slider to send data from Home Assistant to the Loxone Miniserver<a class="headerlink" href="#using-a-slider-to-send-data-from-home-assistant-to-the-loxone-miniserver" title="Permanent link">&para;</a></h3>
+<p>The Miniserver connects to/interfaces with a wide range of third party devices and services. However, support is quite limited in comparison to Home Assistant.<br />
+If you take the DSMR P1 digital meter interface for example. This (serial) interface is supported on a wide range of platforms, but not on the Miniserver.<br />
+A workaround could be creating a VI on the Miniserver and configuring it as a Slider. This VI will then appear in this integration as a Number entity to which you can send any numerical value.<br />
+Any change in the sensor value in Home Assistant should trigger an automation that sets the new value to the entity in the Loxone integration.</p>
+<h2 id="advanced-usage-what-to-do-if-your-device-is-not-supported">Advanced usage: what to do if your device is not supported<a class="headerlink" href="#advanced-usage-what-to-do-if-your-device-is-not-supported" title="Permanent link">&para;</a></h2>
+<p>You can integrate nearly every Loxone Entity in your Home Assistant system by adding a custom sensor to your yaml file. </p>
+<h3 id="example-1-with-a-roomcomforttemperature">Example 1 with a RoomComfortTemperature<a class="headerlink" href="#example-1-with-a-roomcomforttemperature" title="Permanent link">&para;</a></h3>
+<p>Here is a example of a sensor which is displaying the comfort temperature of a room controller v2:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">sensor</span><span class="p">:</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RoomComfortTemperature</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="nt">platform</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="nt">uuidAction</span><span class="p">:</span><span class="w"> </span><span class="s">"15beed5b-01ab-d81d-ffff2b06d5b9c660"</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">    </span><span class="nt">unit_of_measurement</span><span class="p">:</span><span class="w"> </span><span class="s">"°C"</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">    </span><span class="nt">device_class</span><span class="p">:</span><span class="w"> </span><span class="s">"temperature"</span><span class="w">    </span><span class="c1"># Use device classes from homeassitant for example temperature, humidity, voltage   </span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">    </span><span class="nt">state_class</span><span class="p">:</span><span class="w"> </span><span class="s">"total"</span><span class="w">           </span><span class="c1"># measurement, total or total_increasing see https://developers.home-assistant.io/docs/core/entity/sensor/#long-term-statistics</span>
+</code></pre></div>
+In this example a sensor with the name roomcomforttemperature (sensor.roomcomforttemperature) is created. The sensor is listening to all events from the loxone system with the specified uuid (<a href="#how-do-you-get-the-uuid">How do you get the uuid?</a>).</p>
+<p>You can also send any websocket to a loxone entity for example to increase and decrease the temperature of a room controller v2. Here is a script that raises and lowers the temperature in 0.5 °C steps:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nt">script</span><span class="p">:</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="nt">tempup</span><span class="p">:</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TempUp</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">single</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="nt">sequence</span><span class="p">:</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">data_template</span><span class="p">:</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">        </span><span class="nt">uuid</span><span class="p">:</span><span class="w"> </span><span class="s">"15beed5b-01ab-d81f-ffff403fb0c34b9e"</span><span class="w"> </span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"setComfortTemperature/{{</span><span class="nv"> </span><span class="s">states('sensor.roomcomforttemperature')|float+0.5}}"</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">      </span><span class="nt">service</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.event_websocket_command</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">  </span><span class="nt">tempdown</span><span class="p">:</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TempDown</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="w">    </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">single</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="w">    </span><span class="nt">sequence</span><span class="p">:</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">data_template</span><span class="p">:</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a><span class="w">        </span><span class="nt">uuid</span><span class="p">:</span><span class="w"> </span><span class="s">"15beed5b-01ab-d81f-ffff403fb0c34b9e"</span>
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"setComfortTemperature/{{</span><span class="nv"> </span><span class="s">states('sensor.roomcomforttemperature')|float-0.5}}"</span>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="w">      </span><span class="nt">service</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.event_websocket_command</span>
+</code></pre></div>
+<h3 id="example-2-with-a-updownanalog">Example 2 with a UpDownAnalog<a class="headerlink" href="#example-2-with-a-updownanalog" title="Permanent link">&para;</a></h3>
+<p>PyLoxone creates a <code>number</code> entity for this control, so you usually do not need this. The example shows how to do the same by hand.</p>
+<ul>
+<li>First get the uuidAction as described above for example. Let's assume your uuidAction for the UpDownAnalog is 152ecfaa-03ac-f715-ffff403fb0c34b9e.</li>
+<li>Create a Sensor do display the current value of the UpDownAnalog like this:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nt">sensor</span><span class="p">:</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Up</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">Down</span><span class="nv"> </span><span class="s">Sensor"</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="nt">platform</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="nt">uuidAction</span><span class="p">:</span><span class="w"> </span><span class="s">"152ecfaa-03ac-f715-ffff403fb0c34b9e"</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="nt">unit_of_measurement</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
+</code></pre></div></li>
+<li>Create a script for incrementing up and down like this:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nt">down</span><span class="p">:</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Down</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">single</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">  </span><span class="nt">sequence</span><span class="p">:</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">data_template</span><span class="p">:</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">      </span><span class="nt">uuid</span><span class="p">:</span><span class="w"> </span><span class="s">"152ecfaa-03ac-f715-ffff403fb0c34b9e"</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="w">      </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"{{</span><span class="nv"> </span><span class="s">states('sensor.up_and_down_sensor')|float-1}}"</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="w">    </span><span class="nt">service</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.event_websocket_command</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="nt">up</span><span class="p">:</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="w">  </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Up</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a><span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">single</span>
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="w">  </span><span class="nt">sequence</span><span class="p">:</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">data_template</span><span class="p">:</span>
+<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a><span class="w">      </span><span class="nt">uuid</span><span class="p">:</span><span class="w"> </span><span class="s">"152ecfaa-03ac-f715-ffff403fb0c34b9e"</span>
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a><span class="w">      </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"{{</span><span class="nv"> </span><span class="s">states('sensor.up_and_down_sensor')|float+1}}"</span>
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a><span class="w">    </span><span class="nt">service</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.event_websocket_command</span>
+</code></pre></div></li>
+</ul>
+<p>The commands for each entity can be found in the structure file. You can download it from the <a href="https://www.loxone.com/dede/kb/api/">Loxone Homepage</a>.</p>
+<h2 id="how-do-you-get-the-uuid">How do you get the uuid?<a class="headerlink" href="#how-do-you-get-the-uuid" title="Permanent link">&para;</a></h2>
+<p>If you need the UUID of an entity to use it in a service call or to manually add it to Home Assistant, you can get it from your Loxone setup by visit the following site with your prefered browser:</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>http://{ip-address-of-your-loxone}:{port}/data/LoxAPP3.json
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>{ip-address-of-your-loxone} --&gt; replace with the ip of your loxone 
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>{port} --&gt; replace with your port (default: 80)
+</code></pre></div>
+After entering your username and password you will see your LoxApp3.json. You can paste it in your prefered JSON editor/viewer (eg. https://jsonformatter.org/). 
+In this file you can find all your uuid ids for all your devices.  </p>
+<p>Here is a example of a Room Controller V2: 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="w">        </span><span class="nt">"15beed5b-01ab-d81f-ffff403fb0c34b9e"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Intelligente Raumregelung"</span><span class="p">,</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"IRoomControllerV2"</span><span class="p">,</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="w">            </span><span class="nt">"uuidAction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d81f-ffff403fb0c34b9e"</span><span class="p">,</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">            </span><span class="nt">"room"</span><span class="p">:</span><span class="w"> </span><span class="s2">"13efd3e5-019d-8ad2-ffff403fb0c34b9e"</span><span class="p">,</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">            </span><span class="nt">"cat"</span><span class="p">:</span><span class="w"> </span><span class="s2">"152c22de-0338-94b5-ffff403fb0c34b9e"</span><span class="p">,</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">            </span><span class="nt">"defaultRating"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="w">            </span><span class="nt">"isFavorite"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="w">            </span><span class="nt">"isSecured"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="w">            </span><span class="nt">"details"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="w">                </span><span class="nt">"timerModes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a><span class="w">                    </span><span class="p">{</span>
+<a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a><span class="w">                        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Anwesend"</span><span class="p">,</span>
+<a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a><span class="w">                        </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Komfortbetrieb"</span><span class="p">,</span>
+<a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a><span class="w">                        </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a><span class="w">                    </span><span class="p">},</span>
+<a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a><span class="w">                    </span><span class="p">{</span>
+<a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a><span class="w">                        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Abwesend"</span><span class="p">,</span>
+<a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a><span class="w">                        </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sparbetrieb"</span><span class="p">,</span>
+<a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a><span class="w">                        </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a><span class="w">                    </span><span class="p">},</span>
+<a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a><span class="w">                    </span><span class="p">{</span>
+<a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a><span class="w">                        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Aus"</span><span class="p">,</span>
+<a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a><span class="w">                        </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Geb\u00e4udeschutz"</span><span class="p">,</span>
+<a id="__codelineno-18-25" name="__codelineno-18-25" href="#__codelineno-18-25"></a><span class="w">                        </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
+<a id="__codelineno-18-26" name="__codelineno-18-26" href="#__codelineno-18-26"></a><span class="w">                    </span><span class="p">}</span>
+<a id="__codelineno-18-27" name="__codelineno-18-27" href="#__codelineno-18-27"></a><span class="w">                </span><span class="p">],</span>
+<a id="__codelineno-18-28" name="__codelineno-18-28" href="#__codelineno-18-28"></a><span class="w">                </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"%.1f\u00b0"</span><span class="p">,</span>
+<a id="__codelineno-18-29" name="__codelineno-18-29" href="#__codelineno-18-29"></a><span class="w">                </span><span class="nt">"connectedInputs"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<a id="__codelineno-18-30" name="__codelineno-18-30" href="#__codelineno-18-30"></a><span class="w">            </span><span class="p">},</span>
+<a id="__codelineno-18-31" name="__codelineno-18-31" href="#__codelineno-18-31"></a><span class="w">            </span><span class="nt">"states"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-32" name="__codelineno-18-32" href="#__codelineno-18-32"></a><span class="w">                </span><span class="nt">"tempActual"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d7f7-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-33" name="__codelineno-18-33" href="#__codelineno-18-33"></a><span class="w">                </span><span class="nt">"tempTarget"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d81d-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-34" name="__codelineno-18-34" href="#__codelineno-18-34"></a><span class="w">                </span><span class="nt">"comfortTemperature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d7ff-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-35" name="__codelineno-18-35" href="#__codelineno-18-35"></a><span class="w">                </span><span class="nt">"comfortTolerance"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d800-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-36" name="__codelineno-18-36" href="#__codelineno-18-36"></a><span class="w">                </span><span class="nt">"absentMinOffset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d801-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-37" name="__codelineno-18-37" href="#__codelineno-18-37"></a><span class="w">                </span><span class="nt">"absentMaxOffset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d802-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-38" name="__codelineno-18-38" href="#__codelineno-18-38"></a><span class="w">                </span><span class="nt">"frostProtectTemperature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d803-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-39" name="__codelineno-18-39" href="#__codelineno-18-39"></a><span class="w">                </span><span class="nt">"heatProtectTemperature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d804-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-40" name="__codelineno-18-40" href="#__codelineno-18-40"></a><span class="w">                </span><span class="nt">"activeMode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d7f1-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-41" name="__codelineno-18-41" href="#__codelineno-18-41"></a><span class="w">                </span><span class="nt">"comfortTemperatureOffset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d7ec-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-42" name="__codelineno-18-42" href="#__codelineno-18-42"></a><span class="w">                </span><span class="nt">"overrideEntries"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d7ed-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-43" name="__codelineno-18-43" href="#__codelineno-18-43"></a><span class="w">                </span><span class="nt">"prepareState"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d7ee-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-44" name="__codelineno-18-44" href="#__codelineno-18-44"></a><span class="w">                </span><span class="nt">"useOutdoor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d7ef-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-45" name="__codelineno-18-45" href="#__codelineno-18-45"></a><span class="w">                </span><span class="nt">"operatingMode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d7f2-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-46" name="__codelineno-18-46" href="#__codelineno-18-46"></a><span class="w">                </span><span class="nt">"overrideReason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d7f4-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-47" name="__codelineno-18-47" href="#__codelineno-18-47"></a><span class="w">                </span><span class="nt">"openWindow"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d7f8-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-48" name="__codelineno-18-48" href="#__codelineno-18-48"></a><span class="w">                </span><span class="nt">"modeList"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d7f3-ffff2b06d5b9c660"</span>
+<a id="__codelineno-18-49" name="__codelineno-18-49" href="#__codelineno-18-49"></a><span class="w">            </span><span class="p">},</span>
+<a id="__codelineno-18-50" name="__codelineno-18-50" href="#__codelineno-18-50"></a><span class="w">            </span><span class="nt">"subControls"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-51" name="__codelineno-18-51" href="#__codelineno-18-51"></a><span class="w">                </span><span class="nt">"15beed5b-01ab-d7eb-ffff2b06d5b9c660"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-52" name="__codelineno-18-52" href="#__codelineno-18-52"></a><span class="w">                    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Heating and Cooling"</span><span class="p">,</span>
+<a id="__codelineno-18-53" name="__codelineno-18-53" href="#__codelineno-18-53"></a><span class="w">                    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"IRCV2Daytimer"</span><span class="p">,</span>
+<a id="__codelineno-18-54" name="__codelineno-18-54" href="#__codelineno-18-54"></a><span class="w">                    </span><span class="nt">"uuidAction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d7eb-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-55" name="__codelineno-18-55" href="#__codelineno-18-55"></a><span class="w">                    </span><span class="nt">"defaultRating"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-18-56" name="__codelineno-18-56" href="#__codelineno-18-56"></a><span class="w">                    </span><span class="nt">"isFavorite"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-18-57" name="__codelineno-18-57" href="#__codelineno-18-57"></a><span class="w">                    </span><span class="nt">"isSecured"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-18-58" name="__codelineno-18-58" href="#__codelineno-18-58"></a><span class="w">                    </span><span class="nt">"details"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-59" name="__codelineno-18-59" href="#__codelineno-18-59"></a><span class="w">                        </span><span class="nt">"analog"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-18-60" name="__codelineno-18-60" href="#__codelineno-18-60"></a><span class="w">                        </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"%.1f\u00b0"</span>
+<a id="__codelineno-18-61" name="__codelineno-18-61" href="#__codelineno-18-61"></a><span class="w">                    </span><span class="p">},</span>
+<a id="__codelineno-18-62" name="__codelineno-18-62" href="#__codelineno-18-62"></a><span class="w">                    </span><span class="nt">"states"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-63" name="__codelineno-18-63" href="#__codelineno-18-63"></a><span class="w">                        </span><span class="nt">"entriesAndDefaultValue"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d7eb-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-64" name="__codelineno-18-64" href="#__codelineno-18-64"></a><span class="w">                        </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d81e-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-65" name="__codelineno-18-65" href="#__codelineno-18-65"></a><span class="w">                        </span><span class="nt">"modeList"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d7f3-ffff2b06d5b9c660"</span><span class="p">,</span>
+<a id="__codelineno-18-66" name="__codelineno-18-66" href="#__codelineno-18-66"></a><span class="w">                        </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15beed5b-01ab-d7f1-ffff2b06d5b9c660"</span>
+<a id="__codelineno-18-67" name="__codelineno-18-67" href="#__codelineno-18-67"></a><span class="w">                    </span><span class="p">}</span>
+<a id="__codelineno-18-68" name="__codelineno-18-68" href="#__codelineno-18-68"></a><span class="w">                </span><span class="p">}</span>
+<a id="__codelineno-18-69" name="__codelineno-18-69" href="#__codelineno-18-69"></a><span class="w">            </span><span class="p">}</span>
+<a id="__codelineno-18-70" name="__codelineno-18-70" href="#__codelineno-18-70"></a><span class="w">        </span><span class="p">},</span>
+</code></pre></div></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

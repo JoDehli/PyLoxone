@@ -1,0 +1,1812 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Home Assistant integration for the Loxone Miniserver">
+      
+      
+      
+        <link rel="canonical" href="https://jodehli.github.io/PyLoxone/actions/">
+      
+      
+        <link rel="prev" href="../sensors/">
+      
+      
+        <link rel="next" href="../sensor-device-classes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Actions - PyLoxone</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#actions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="PyLoxone" class="md-header__button md-logo" aria-label="PyLoxone" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 3.5l9 8"/><path d="M5.5 10v10.5h13V10"/><path d="M15.5 9.2c-3-1.2-6.2 0-5.6 2.6.6 2.6 5.4 1.6 4.8 4.6-.4 2-2.6 2.4-4.6 1.4"/><path d="M16.5 9.2h1.2m0 0 .7-.6m-.7.6.7.6" stroke-width="1.1"/></g><circle cx="15.7" cy="9.3" r="1" fill="currentColor"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyLoxone
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Actions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/JoDehli/PyLoxone" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    JoDehli/PyLoxone
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="PyLoxone" class="md-nav__button md-logo" aria-label="PyLoxone" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 3.5l9 8"/><path d="M5.5 10v10.5h13V10"/><path d="M15.5 9.2c-3-1.2-6.2 0-5.6 2.6.6 2.6 5.4 1.6 4.8 4.6-.4 2-2.6 2.4-4.6 1.4"/><path d="M16.5 9.2h1.2m0 0 .7-.6m-.7.6.7.6" stroke-width="1.1"/></g><circle cx="15.7" cy="9.3" r="1" fill="currentColor"/></svg>
+
+    </a>
+    PyLoxone
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/JoDehli/PyLoxone" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    JoDehli/PyLoxone
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../supported-devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supported devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sensors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#lighting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lighting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lighting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#moods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moods
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#circuits-and-brightness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Circuits and brightness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#colours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Colours
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#blinds-windows-and-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blinds, windows and gates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#room-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Room controller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ventilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ventilation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heating-and-cooling-of-the-house" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heating and cooling of the house
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#presence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Presence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#burglar-alarm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Burglar alarm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fire-and-water-alarm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fire and water alarm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schedule-alarm-clock-maintenance-counter-and-spot-price" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schedule, alarm clock, maintenance counter and spot price
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#information-about-a-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Information about a control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands-areas-and-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands, areas and maintenance
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensor-device-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sensor device classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../message-center/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Message Center and repairs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intercom-gen2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intercom Gen 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../blueprints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blueprints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/devcontainer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev container
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/pyloxone-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pyloxone-api
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/connection-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connection flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/implemented-control-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implemented control types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/adding-a-control-type/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a control type
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/unique-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unique IDs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#lighting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lighting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lighting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#moods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moods
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#circuits-and-brightness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Circuits and brightness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#colours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Colours
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#blinds-windows-and-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blinds, windows and gates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#room-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Room controller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ventilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ventilation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heating-and-cooling-of-the-house" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heating and cooling of the house
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#presence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Presence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#burglar-alarm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Burglar alarm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fire-and-water-alarm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fire and water alarm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schedule-alarm-clock-maintenance-counter-and-spot-price" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schedule, alarm clock, maintenance counter and spot price
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#information-about-a-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Information about a control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands-areas-and-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands, areas and maintenance
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="actions">Actions<a class="headerlink" href="#actions" title="Permanent link">&para;</a></h1>
+<p>All actions of the integration, by topic. You find them in Home Assistant under <strong>Settings → Developer tools → Actions</strong>, with a form for the fields, and you can use them in automations, scripts and dashboards.</p>
+<p>Fields in <strong>bold</strong> are required. If nothing else is stated, choose the entity as the target:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.select_mood</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">light.living_room</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">mood_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">777</span>
+</code></pre></div>
+<h2 id="lighting">Lighting<a class="headerlink" href="#lighting" title="Permanent link">&para;</a></h2>
+<p>For the <code>light</code> entity of a <code>LightControllerV2</code>. The IDs of the moods are in the attribute <code>moods</code>, the keys of the circuits (such as <code>AI2</code>) in the attribute <code>circuits</code>. The actions for colours also take <code>masterColor</code> as the circuit, for the master colour.</p>
+<h3 id="moods">Moods<a class="headerlink" href="#moods" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loxone.select_mood</code></td>
+<td>Activates one mood and deactivates the others</td>
+<td><strong><code>mood_id</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.add_mood</code></td>
+<td>Mixes a mood into the active ones</td>
+<td><strong><code>mood_id</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.remove_mood</code></td>
+<td>Takes a mood out of the active ones, the others stay</td>
+<td><strong><code>mood_id</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.next_mood</code>, <code>loxone.previous_mood</code></td>
+<td>Changes to the next or previous mood. Not yet checked on a Miniserver.</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>loxone.set_next_mood</code></td>
+<td>Sets whether "next mood" steps through this mood</td>
+<td><strong><code>mood_id</code></strong>, <strong><code>enabled</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.create_mood</code></td>
+<td>Saves the light as it is now as a new mood</td>
+<td><strong><code>name</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.save_mood</code></td>
+<td>Overwrites a mood with the light as it is now</td>
+<td><strong><code>mood_id</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.rename_mood</code></td>
+<td>Renames a mood. Not yet checked on a Miniserver.</td>
+<td><strong><code>mood_id</code></strong>, <strong><code>name</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.move_mood</code></td>
+<td>Moves a mood to another position in the list, counted from 0</td>
+<td><strong><code>mood_id</code></strong>, <strong><code>position</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.delete_mood</code></td>
+<td>Deletes a mood. Static moods cannot be deleted.</td>
+<td><strong><code>mood_id</code></strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="circuits-and-brightness">Circuits and brightness<a class="headerlink" href="#circuits-and-brightness" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loxone.set_master_brightness</code></td>
+<td>Sets the master brightness in percent</td>
+<td><strong><code>brightness</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.set_circuit</code></td>
+<td>Switches a circuit on or off, or sets the brightness of a dimmer in percent. A dimmer can only be switched off with <code>on</code>.</td>
+<td><strong><code>circuit</code></strong>, <code>on</code>, <code>brightness</code></td>
+</tr>
+<tr>
+<td><code>loxone.rename_circuit</code></td>
+<td>Renames a circuit</td>
+<td><strong><code>circuit</code></strong>, <strong><code>name</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.set_presence_detection</code></td>
+<td>Sets whether the light controller reacts to its presence and motion detectors</td>
+<td><strong><code>enabled</code></strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="colours">Colours<a class="headerlink" href="#colours" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loxone.set_color</code></td>
+<td>Sets a colour (hue and saturation) or a white tone (Kelvin)</td>
+<td><strong><code>circuit</code></strong>, <code>hue</code>, <code>saturation</code>, <code>color_temp_kelvin</code>, <code>brightness</code></td>
+</tr>
+<tr>
+<td><code>loxone.set_color_sequence</code></td>
+<td>Cycles through at least two colours such as <code>hsv(313,86,100)</code> or <code>temp(82,4586)</code>, with <code>interval</code> seconds between them</td>
+<td><strong><code>circuit</code></strong>, <strong><code>interval</code></strong>, <strong><code>colors</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.start_daylight</code></td>
+<td>Lets the white tone follow the daylight. To stop it, set a colour or white tone.</td>
+<td><strong><code>circuit</code></strong>, <code>brightness</code></td>
+</tr>
+<tr>
+<td><code>loxone.set_daylight_config</code></td>
+<td>Sets when the daylight control runs (<code>sun</code> or <code>custom</code>) and its colour temperatures. At least one field is needed.</td>
+<td><code>mode</code>, <code>from_minutes</code>, <code>until_minutes</code>, <code>min_temp</code>, <code>max_temp</code></td>
+</tr>
+<tr>
+<td><code>loxone.set_favorite_color</code></td>
+<td>Stores a colour as a favourite. The favourites cannot be read from the Miniserver.</td>
+<td><strong><code>circuit</code></strong>, <strong><code>slot</code></strong>, <strong><code>color</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.remove_favorite_color</code></td>
+<td>Removes a favourite</td>
+<td><strong><code>circuit</code></strong>, <strong><code>slot</code></strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="blinds-windows-and-gates">Blinds, windows and gates<a class="headerlink" href="#blinds-windows-and-gates" title="Permanent link">&para;</a></h2>
+<p>For <code>cover</code> entities. The sun automation and shading actions also work on the central object for blinds, for all its members.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loxone.enable_sun_automation</code>, <code>loxone.disable_sun_automation</code></td>
+<td>Turns the sun automation of a blind on or off</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>loxone.quick_shade</code></td>
+<td>Moves a blind to its shading position, which Loxone chooses</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>loxone.step_cover</code></td>
+<td>Moves a blind or window a short step, see <a href="../advanced/#moving-a-blind-or-window-step-by-step">Moving a blind or window step by step</a></td>
+<td><strong><code>direction</code></strong>, <code>action</code></td>
+</tr>
+<tr>
+<td><code>loxone.window_slightly_open</code></td>
+<td>Moves a window to its partially open (ventilation) position</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>loxone.gate_partially_open</code></td>
+<td>Moves a gate to its partially open position. Needs Miniserver 14.2.6.12 or newer.</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h2 id="room-controller">Room controller<a class="headerlink" href="#room-controller" title="Permanent link">&para;</a></h2>
+<p>For the <code>climate</code> entity of an <code>IRoomControllerV2</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loxone.set_operating_mode</code></td>
+<td>Sets the operating mode: <code>auto</code>, <code>heating</code>, <code>cooling</code> or <code>off</code></td>
+<td><strong><code>mode</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.set_temperature_mode</code></td>
+<td>Starts <code>comfort</code>, <code>eco</code> or <code>building_protection</code> until the given time. Only in an automatic operating mode.</td>
+<td><strong><code>mode</code></strong>, <strong><code>until</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.set_temporary_temperature</code></td>
+<td>Holds a temperature for a while, see <a href="../setup/#temporary-temperature-for-a-chosen-time">Temporary temperature for a chosen time</a></td>
+<td><strong><code>temperature</code></strong>, <code>duration</code></td>
+</tr>
+<tr>
+<td><code>loxone.set_fixed_setpoint</code></td>
+<td>Holds a temperature until the given time. Without <code>until</code> it is unlimited and switches to the manual operating mode.</td>
+<td><strong><code>temperature</code></strong>, <code>until</code></td>
+</tr>
+<tr>
+<td><code>loxone.step_temperature</code></td>
+<td>Raises or lowers the target temperature by a step, for example <code>0.5</code> or <code>-0.5</code></td>
+<td><strong><code>step</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.set_override_end</code></td>
+<td>Gives the running override a new end</td>
+<td><strong><code>until</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.return_to_schedule</code></td>
+<td>Ends the running override, or leaves the manual operating mode</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>loxone.set_temperature_setting</code></td>
+<td>Changes a stored temperature: <code>comfort_heating</code>, <code>comfort_cooling</code>, <code>eco_heating_offset</code>, <code>eco_cooling_offset</code>, <code>frost_protection</code> or <code>heat_protection</code>. For the eco settings, <code>value</code> is the offset from the comfort temperature, at least 0.5.</td>
+<td><strong><code>setting</code></strong>, <strong><code>value</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.set_schedule</code>, <code>loxone.set_schedule_modes</code></td>
+<td>Changes the schedule, see <a href="../setup/#heating-and-cooling-schedule">Heating and cooling schedule</a></td>
+<td><strong><code>days</code></strong> or <strong><code>modes</code></strong></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.set_temperature_mode</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">climate.kitchen</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">comfort</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">until</span><span class="p">:</span><span class="w"> </span><span class="s">"2027-01-09</span><span class="nv"> </span><span class="s">22:00:00"</span>
+</code></pre></div>
+<h2 id="ventilation">Ventilation<a class="headerlink" href="#ventilation" title="Permanent link">&para;</a></h2>
+<p>For the <code>fan</code> entity of a <code>Ventilation</code>, see <a href="../advanced/#ventilation">Ventilation</a>. Not tested on a real Miniserver yet.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loxone.start_ventilation_timer</code></td>
+<td>Sets speed and mode for a time of your choice</td>
+<td><strong><code>duration</code></strong>, <code>percentage</code>, <code>preset_mode</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="heating-and-cooling-of-the-house">Heating and cooling of the house<a class="headerlink" href="#heating-and-cooling-of-the-house" title="Permanent link">&para;</a></h2>
+<p>For the <code>sensor</code> entity of a <code>ClimateControllerUS</code>, see <a href="../sensors/#heating-diagnostics">Heating diagnostics</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loxone.set_climate_controller_mode</code></td>
+<td>Sets the operating mode: <code>auto</code>, <code>heating</code>, <code>cooling</code> or <code>off</code></td>
+<td><strong><code>mode</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.start_climate_controller_mode_timer</code></td>
+<td>Sets the operating mode until the given time</td>
+<td><strong><code>mode</code></strong>, <strong><code>until</code></strong>, <strong><code>mode_after</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.stop_climate_controller_mode_timer</code></td>
+<td>Ends the mode timer</td>
+<td><strong><code>mode_after</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.set_outdoor_temperature_limits</code></td>
+<td>Sets the outdoor temperatures at which cooling or heating stops. At least one field is needed.</td>
+<td><code>minimum_cooling</code>, <code>maximum_heating</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="presence">Presence<a class="headerlink" href="#presence" title="Permanent link">&para;</a></h2>
+<p>For the <code>binary_sensor</code> entity of a <code>PresenceDetector</code>, see <a href="../advanced/#presence-on-or-off-for-a-time">Presence on or off for a time</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loxone.activate_presence</code>, <code>loxone.deactivate_presence</code></td>
+<td>Turns presence on or off for a while</td>
+<td><strong><code>duration</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.set_presence_overrun_time</code></td>
+<td>Sets how long presence stays on after the last detection</td>
+<td><strong><code>duration</code></strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="burglar-alarm">Burglar alarm<a class="headerlink" href="#burglar-alarm" title="Permanent link">&para;</a></h2>
+<p>For the <code>alarm_control_panel</code> entity of an <code>Alarm</code>, see <a href="../advanced/#burglar-alarm">Burglar alarm</a>. Acknowledging and arming at once also work on the central object (<code>CentralAlarm</code>). Not tested on a real Miniserver yet: acknowledging and the central object.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loxone.alarm_acknowledge</code></td>
+<td>Acknowledges the alarm</td>
+<td><code>code</code></td>
+</tr>
+<tr>
+<td><code>loxone.alarm_arm_now</code></td>
+<td>Arms at once, without the delay set in Loxone. <code>motion_detection</code> is on by default.</td>
+<td><code>motion_detection</code>, <code>code</code></td>
+</tr>
+<tr>
+<td><code>loxone.alarm_set_motion_detection</code></td>
+<td>Switches motion detection on or off, without arming or disarming</td>
+<td><strong><code>enabled</code></strong>, <code>code</code></td>
+</tr>
+</tbody>
+</table>
+<p>An alarm that is protected by a visualization password needs it as <code>code</code>, unless a default code is set in the options of the entity.</p>
+<h2 id="fire-and-water-alarm">Fire and water alarm<a class="headerlink" href="#fire-and-water-alarm" title="Permanent link">&para;</a></h2>
+<p>For the <code>binary_sensor</code> entity of a <code>SmokeAlarm</code>, see <a href="../advanced/#fire-and-water-alarm">Fire and water alarm</a>. These actions are not yet checked on a real Miniserver.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loxone.smoke_alarm_acknowledge</code></td>
+<td>Acknowledges the alarm. Also ends a test alarm.</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>loxone.smoke_alarm_mute</code></td>
+<td>Mutes the siren</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>loxone.smoke_alarm_start_service_mode</code></td>
+<td>Starts the service mode for 1 minute to 23 hours and 59 minutes</td>
+<td><strong><code>duration</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.smoke_alarm_stop_service_mode</code></td>
+<td>Ends the service mode</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>loxone.smoke_alarm_start_test</code></td>
+<td>Starts a test alarm. <strong>Warning:</strong> this can set off the real sirens and your automations. Needs Miniserver 10.3 or newer.</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>These actions send no password, so they do not work if the block needs a visualization password. Use <code>loxone.event_secured_websocket_command</code> instead.</p>
+<h2 id="schedule-alarm-clock-maintenance-counter-and-spot-price">Schedule, alarm clock, maintenance counter and spot price<a class="headerlink" href="#schedule-alarm-clock-maintenance-counter-and-spot-price" title="Permanent link">&para;</a></h2>
+<p>For the <code>sensor</code> entity of a <code>Daytimer</code>, see <a href="../sensors/#schedule-daytimer">Schedule (Daytimer)</a>, of an <code>AlarmClock</code>, see <a href="../sensors/#alarm-clock">Alarm clock</a>, of an <code>Hourcounter</code>, see <a href="../sensors/#maintenance-counter">Maintenance counter</a>, or of a <code>SpotPriceOptimizer</code>, see <a href="../sensors/#spot-price-optimizer">Spot price optimizer</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loxone.daytimer_start_override</code></td>
+<td>Overrides the output for a while</td>
+<td><strong><code>value</code></strong>, <strong><code>duration</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.daytimer_stop_override</code></td>
+<td>Stops the override</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>loxone.daytimer_activate</code></td>
+<td>Confirms the current entry, if it needs activation</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>loxone.daytimer_set_schedule</code></td>
+<td>Replaces the entries of the operating modes you give</td>
+<td><strong><code>days</code></strong></td>
+</tr>
+<tr>
+<td><code>loxone.alarm_clock_snooze</code>, <code>loxone.alarm_clock_dismiss</code></td>
+<td>Snoozes the ringing alarm, or dismisses the current one</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>loxone.alarm_clock_set_entry</code></td>
+<td>Changes an existing alarm</td>
+<td><strong><code>entry</code></strong>, <code>active</code>, <code>time</code>, <code>name</code>, <code>modes</code>, <code>daily</code></td>
+</tr>
+<tr>
+<td><code>loxone.alarm_clock_set_options</code></td>
+<td>Changes the durations and the wake sound</td>
+<td><code>ring_duration</code>, <code>prepare_duration</code>, <code>snooze_duration</code>, <code>wake_sound</code>, <code>wake_volume</code>, <code>wake_volume_rising</code></td>
+</tr>
+<tr>
+<td><code>loxone.reset_maintenance_counter</code></td>
+<td>Marks the maintenance as done and starts its interval again</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>loxone.start_price_cycle</code></td>
+<td>Turns the output on in the cheapest hours of a period</td>
+<td><code>demand</code>, <code>period</code></td>
+</tr>
+<tr>
+<td><code>loxone.cancel_price_cycle</code></td>
+<td>Stops this automation</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h2 id="information-about-a-control">Information about a control<a class="headerlink" href="#information-about-a-control" title="Permanent link">&para;</a></h2>
+<p>These actions return data, so they need a <code>response_variable</code> in a script or automation. They have no target. Give the entity as <code>device</code>; all except <code>loxone.get_icon</code> also take a <code>uuid</code> instead.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it returns</th>
+<th>Further fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loxone.get_control_history</code></td>
+<td>The <a href="../advanced/#activity-log-of-a-control">activity log</a></td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>loxone.get_control_notes</code></td>
+<td>The <a href="../advanced/#note-of-a-control">note</a> entered in Loxone</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>loxone.get_icon</code></td>
+<td>The <a href="../advanced/#icon-of-a-control">icon</a> given in Loxone Config</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>loxone.get_energy_flow</code></td>
+<td>The <a href="../advanced/#values-of-an-energy-flow-monitor">values of an energy flow monitor</a></td>
+<td><code>period</code>, <code>nodes</code></td>
+</tr>
+<tr>
+<td><code>loxone.get_price_forecast</code></td>
+<td>The <a href="../sensors/#spot-price-optimizer">prices to come</a> of a spot price optimizer</td>
+<td><code>demand</code>, <code>period</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="commands-areas-and-maintenance">Commands, areas and maintenance<a class="headerlink" href="#commands-areas-and-maintenance" title="Permanent link">&para;</a></h2>
+<p>These actions have no target.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loxone.event_websocket_command</code></td>
+<td>Sends a command to a control, see <a href="../advanced/#websocket-direct-command-service">Websocket direct command service</a></td>
+<td><code>device</code> or <code>uuid</code>, <code>value</code></td>
+</tr>
+<tr>
+<td><code>loxone.event_secured_websocket_command</code></td>
+<td>The same for a control with a visualization password</td>
+<td><code>device</code> or <code>uuid</code>, <code>value</code>, <code>code</code></td>
+</tr>
+<tr>
+<td><code>loxone.sync_areas</code></td>
+<td>Assigns the Loxone devices and entities to the areas named like their room in Loxone. Areas that are already assigned stay.</td>
+<td><code>create_areas</code></td>
+</tr>
+<tr>
+<td><code>loxone.reload</code></td>
+<td>Reloads the integration and reads all states again</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>loxone.refresh_token</code></td>
+<td>Renews the login token of a Miniserver now. This normally happens by itself, see <a href="../setup/#token-storage">Token storage</a>.</td>
+<td><strong><code>config_entry_id</code></strong></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1689 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Home Assistant integration for the Loxone Miniserver">
+      
+      
+      
+        <link rel="canonical" href="https://jodehli.github.io/PyLoxone/sensors/">
+      
+      
+        <link rel="prev" href="../setup/">
+      
+      
+        <link rel="next" href="../actions/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Sensors - PyLoxone</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sensors" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="PyLoxone" class="md-header__button md-logo" aria-label="PyLoxone" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 3.5l9 8"/><path d="M5.5 10v10.5h13V10"/><path d="M15.5 9.2c-3-1.2-6.2 0-5.6 2.6.6 2.6 5.4 1.6 4.8 4.6-.4 2-2.6 2.4-4.6 1.4"/><path d="M16.5 9.2h1.2m0 0 .7-.6m-.7.6.7.6" stroke-width="1.1"/></g><circle cx="15.7" cy="9.3" r="1" fill="currentColor"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PyLoxone
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sensors
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/JoDehli/PyLoxone" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    JoDehli/PyLoxone
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="PyLoxone" class="md-nav__button md-logo" aria-label="PyLoxone" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 3.5l9 8"/><path d="M5.5 10v10.5h13V10"/><path d="M15.5 9.2c-3-1.2-6.2 0-5.6 2.6.6 2.6 5.4 1.6 4.8 4.6-.4 2-2.6 2.4-4.6 1.4"/><path d="M16.5 9.2h1.2m0 0 .7-.6m-.7.6.7.6" stroke-width="1.1"/></g><circle cx="15.7" cy="9.3" r="1" fill="currentColor"/></svg>
+
+    </a>
+    PyLoxone
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/JoDehli/PyLoxone" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    JoDehli/PyLoxone
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../supported-devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supported devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sensors
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sensors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#device-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Device classes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#door-and-window-contacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Door and window contacts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heating-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heating diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schedule-daytimer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schedule (Daytimer)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alarm-clock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alarm clock
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status-monitor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status monitor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maintenance-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maintenance counter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spot-price-optimizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spot price optimizer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#room-controller-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Room controller diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#states-for-automations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        States for automations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensor-device-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sensor device classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../message-center/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Message Center and repairs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intercom-gen2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intercom Gen 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../blueprints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blueprints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/devcontainer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev container
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/pyloxone-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pyloxone-api
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/connection-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connection flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/implemented-control-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implemented control types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/adding-a-control-type/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a control type
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developer/unique-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unique IDs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#device-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Device classes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#door-and-window-contacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Door and window contacts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heating-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heating diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schedule-daytimer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schedule (Daytimer)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alarm-clock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alarm clock
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#status-monitor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status monitor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maintenance-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maintenance counter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spot-price-optimizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spot price optimizer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#room-controller-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Room controller diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#states-for-automations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        States for automations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="sensors">Sensors<a class="headerlink" href="#sensors" title="Permanent link">&para;</a></h1>
+<p>What the sensors of the integration show, beyond their plain value.</p>
+<h2 id="device-classes">Device classes<a class="headerlink" href="#device-classes" title="Permanent link">&para;</a></h2>
+<p>The device class of a sensor is detected from its unit, name and Loxone category. You can add your own keywords for sensors that are not recognized, see <a href="../sensor-device-classes/">Sensor device classes</a>.</p>
+<h2 id="door-and-window-contacts">Door and window contacts<a class="headerlink" href="#door-and-window-contacts" title="Permanent link">&para;</a></h2>
+<p>In Home Assistant, <code>on</code> of a door or window means open. Some contacts send 1 when they are closed, so they are shown the wrong way round. To correct them:</p>
+<ol>
+<li>Open <strong>Settings → Devices &amp; Services → PyLoxone → Configure</strong>.</li>
+<li>Open <strong>Door and window contacts</strong>. Under <strong>Invert Open/Closed state</strong>, select the contacts that send 1 when closed. The list shows every digital input (<code>InfoOnlyDigital</code>) with its room and the Loxone label for 1.</li>
+</ol>
+<p>Only the chosen contacts are inverted. If a template or an automation already corrects one of them, change that first. To show a contact as a door, window, or garage door, open the entity settings and change <strong>Show as</strong>.</p>
+<h2 id="heating-diagnostics">Heating diagnostics<a class="headerlink" href="#heating-diagnostics" title="Permanent link">&para;</a></h2>
+<p>PyLoxone supports heating diagnostics on both <code>ClimateController</code> and
+<code>ClimateControllerUS</code> when the Miniserver reports the corresponding native
+states: <code>stage</code>, <code>currentStatus</code>, <code>demandHeat</code>, <code>demandCool</code>, and <code>threshold</code>.
+Availability depends on the controller and firmware. Loxone's V17 structure
+file lists these states under <code>ClimateControllerUS</code>.</p>
+<p>The HVAC summary sensor exposes <code>stage</code> (0 off, 1 first stage, 2 second
+stage) and <code>current_status</code> (the native status bitmask) as independent values.
+<code>current_status_flags</code> decodes the status bitmask using the documented flag
+names, such as <code>heating_stage_1</code> and <code>insufficient_heating_demand</code>. A zero
+status yields an empty list. Unknown bits remain available in the raw
+<code>current_status</code>. The <code>heat_demand</code> and <code>cool_demand</code> attributes count linked
+rooms requesting heat or cooling.</p>
+<p>The summary sensor also has these attributes, each only when the Miniserver
+reports it:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>operating_mode</code>, <code>mode</code></td>
+<td><code>off</code>, <code>auto</code>, <code>heating</code> or <code>cooling</code>, and Loxone's number for it (0 to 3). A Heating and Cooling Controller reports -1 until a mode is set for the first time; <code>operating_mode</code> is then empty.</td>
+</tr>
+<tr>
+<td><code>heat_demand_percent</code>, <code>cool_demand_percent</code>, <code>threshold</code></td>
+<td>Demand of all linked rooms and switch-on threshold in percent, the same values as the diagnostic sensors below</td>
+</tr>
+<tr>
+<td><code>outdoor_temperature</code>, <code>outdoor_temperature_mode</code></td>
+<td>Outdoor temperature, and which one the controller uses: <code>not_used</code>, <code>average_past_48h</code>, <code>expected_average_48h</code> or <code>current</code></td>
+</tr>
+<tr>
+<td><code>minimum_outdoor_temperature_cooling</code>, <code>maximum_outdoor_temperature_heating</code></td>
+<td>Limits of the <strong>outdoor</strong> temperature: no cooling below the first, no heating above the second</td>
+</tr>
+<tr>
+<td><code>protection_temperature</code></td>
+<td>Lowest value allowed for the cooling limit (HVAC Controller only)</td>
+</tr>
+<tr>
+<td><code>room_controllers</code></td>
+<td>Linked room controllers with <code>uuid</code>, <code>name</code> and <code>demand</code> (1 heating, -1 cooling, 0 none)</td>
+</tr>
+<tr>
+<td><code>service_mode</code>, <code>fan</code>, <code>emergency_heating</code></td>
+<td>Read-only</td>
+</tr>
+<tr>
+<td><code>mode_timer_until</code>, <code>fan_timer_until</code>, <code>emergency_heating_timer_until</code></td>
+<td>End of a running timer, or <code>unlimited</code></td>
+</tr>
+<tr>
+<td><code>capabilities</code>, <code>connected_inputs</code>, <code>connected_parameters</code></td>
+<td>Loxone's bitmasks, unchanged</td>
+</tr>
+<tr>
+<td><code>controlled_by_logic</code></td>
+<td>Values set by logic in Loxone Config, which an action cannot change.</td>
+</tr>
+</tbody>
+</table>
+<p>These actions change the controller:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.set_climate_controller_mode</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sensor.hvac_controller</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">heating</span><span class="w">   </span><span class="c1"># off, auto, heating or cooling</span>
+</code></pre></div>
+<p>To change the mode for a limited time, start a mode timer. The attribute
+<code>mode_timer_until</code> shows its end:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.start_climate_controller_mode_timer</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sensor.hvac_controller</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="s">"off"</span><span class="w">                     </span><span class="c1"># while the timer runs</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">until</span><span class="p">:</span><span class="w"> </span><span class="s">"2027-01-09</span><span class="nv"> </span><span class="s">14:00:00"</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="nt">mode_after</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auto</span><span class="w">                </span><span class="c1"># when it has ended</span>
+</code></pre></div>
+<p>The Miniserver should change to <code>mode_after</code> itself, but not at once. In a test with
+firmware 17.3.12.11 and no heating demand, the Heating and Cooling Controller
+took about 10 seconds. The HVAC Controller still had the mode of the timer 80
+seconds after the end, also when the timer was started in the Loxone app. Another
+HVAC Controller with a heating demand changed within a second. If you need the
+change at a certain time, use an automation that calls
+<code>loxone.set_climate_controller_mode</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.stop_climate_controller_mode_timer</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sensor.hvac_controller</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nt">mode_after</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auto</span><span class="w">                </span><span class="c1"># the mode from now on</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.set_outdoor_temperature_limits</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sensor.hvac_controller</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nt">data</span><span class="p">:</span><span class="w">   </span><span class="c1"># one or both</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="nt">minimum_cooling</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span><span class="nt">maximum_heating</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">18</span>
+</code></pre></div>
+<p>The <strong>Heating demand</strong>, <strong>Cooling demand</strong>, and <strong>Switch-on threshold</strong>
+diagnostic sensors are read-only percentages and disabled
+by default. Enable them from the HVAC device's entity list in Home Assistant.
+The two demand sensors support Home Assistant long-term statistics. The
+threshold is a setting and has regular state history when Recorder includes
+the sensor.</p>
+<p>The <code>IRoomControllerV2</code> climate entity exposes <code>prepare_state</code> (-1 cooling
+down, 0 idle, 1 heating up). Diagnostic attributes appear when their native
+values are available. See the <a href="https://www.loxone.com/enen/wp-content/uploads/sites/3/2026/04/1700_Structure-File.pdf">Loxone structure file specification</a>
+for the status flags and controller state definitions.</p>
+<h2 id="schedule-daytimer">Schedule (Daytimer)<a class="headerlink" href="#schedule-daytimer" title="Permanent link">&para;</a></h2>
+<p>A Loxone Schedule block (<code>Daytimer</code>) is one sensor with its current output:
+a number, or <code>on</code> / <code>off</code> for a digital one. The attributes show the operating
+mode (<code>mode</code>, <code>mode_id</code>), a running override and its end (<code>override_active</code>,
+<code>override_until</code>) and whether an entry waits for its activation
+(<code>needs_activation</code>). A digital schedule also has the texts from Loxone Config
+(<code>text_on</code>, <code>text_off</code>) and the one that applies now (<code>value_text</code>).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.daytimer_start_override</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sensor.heating_schedule</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">21.5</span><span class="w">            </span><span class="c1"># 0 or 1 for a digital schedule</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">duration</span><span class="p">:</span><span class="w"> </span><span class="s">"01:30:00"</span>
+</code></pre></div>
+<p>A new override replaces the running one. <code>loxone.daytimer_stop_override</code> ends it early.
+<code>loxone.daytimer_activate</code> confirms an entry that needs activation: its value
+only applies after that.</p>
+<p>The attribute <code>schedule</code> has the operating modes and their entries, as for a
+<a href="../setup/">room controller</a>. It is not stored in the history. A digital
+schedule is on during its entries, so they have no <code>value</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">schedule</span><span class="p">:</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">active_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">modes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">3</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">Monday</span><span class="p p-Indicator">},</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">4</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">Tuesday</span><span class="p p-Indicator">}]</span><span class="w">   </span><span class="c1"># and so on</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="nt">other_modes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">Holiday</span><span class="p p-Indicator">}]</span><span class="w">   </span><span class="c1"># not used by this schedule</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># outside the entries; empty for a digital schedule</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="nt">entries</span><span class="p">:</span><span class="w">                </span><span class="c1"># from and to are minutes since midnight</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="nv">3</span><span class="p p-Indicator">,</span><span class="nt"> from</span><span class="p">:</span><span class="w"> </span><span class="nv">360</span><span class="p p-Indicator">,</span><span class="nt"> to</span><span class="p">:</span><span class="w"> </span><span class="nv">1320</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">21.5</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="nv">4</span><span class="p p-Indicator">,</span><span class="nt"> from</span><span class="p">:</span><span class="w"> </span><span class="nv">360</span><span class="p p-Indicator">,</span><span class="nt"> to</span><span class="p">:</span><span class="w"> </span><span class="nv">1320</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">21.5</span><span class="p p-Indicator">,</span><span class="nt"> need_activate</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<p><code>loxone.daytimer_set_schedule</code> replaces all entries of the operating modes you
+give and leaves the others as they are. An empty list of entries clears an
+operating mode:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.daytimer_set_schedule</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sensor.heating_schedule</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="nt">days</span><span class="p">:</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">      </span><span class="nt">entries</span><span class="p">:</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="nv">360</span><span class="p p-Indicator">,</span><span class="nt"> to</span><span class="p">:</span><span class="w"> </span><span class="nv">1320</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">21.5</span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># no value for a digital schedule</span>
+</code></pre></div>
+<p>Entries of one operating mode must not overlap. If the current entry needs
+activation, the Miniserver may ask for it again after a change. The action ends
+when the Miniserver reports the new schedule, and fails if it refuses it or does not
+answer within 10 seconds. The Loxone user may need the right to change
+operating times. Operating modes can't be added or removed, and the value
+outside the entries can't be changed.</p>
+<h2 id="alarm-clock">Alarm clock<a class="headerlink" href="#alarm-clock" title="Permanent link">&para;</a></h2>
+<p>A Loxone alarm clock (<code>AlarmClock</code>) is one sensor with the time of the next
+alarm, or <code>unknown</code> if there is none. It was tested on a Miniserver with firmware
+17.3.12.11, except for the wake sound and volume, <code>confirmation_needed</code> and a
+Touch Nightlight. The attributes show:</p>
+<ul>
+<li><code>enabled</code>, <code>ringing</code> and <code>confirmation_needed</code></li>
+<li><code>next_entry</code> and <code>current_entry</code>: name of the next and the current alarm</li>
+<li><code>ringing_until</code> and <code>snooze_until</code>: when the ringing or the snoozing ends</li>
+<li><code>ring_duration</code>, <code>prepare_duration</code> and <code>snooze_duration</code> in seconds</li>
+<li><code>wake_sound</code>, <code>wake_volume</code>, <code>wake_volume_rising</code> and the available <code>wake_sounds</code></li>
+<li><code>entries</code>: all alarms. An alarm rings on its operating modes (<code>modes</code>, 3 is
+  Monday), an alarm of a Touch Nightlight has <code>daily</code> instead. <code>entries</code> and
+  <code>wake_sounds</code> are not stored in the history.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">entries</span><span class="p">:</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">Workday</span><span class="p p-Indicator">,</span><span class="nt"> active</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt"> time</span><span class="p">:</span><span class="w"> </span><span class="s">"06:30:00"</span><span class="p p-Indicator">,</span><span class="nt"> modes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">4</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">5</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">7</span><span class="p p-Indicator">]}</span>
+</code></pre></div>
+<p><code>loxone.alarm_clock_snooze</code> and <code>loxone.alarm_clock_dismiss</code> act on the current
+alarm. <code>loxone.alarm_clock_set_entry</code> changes an existing alarm; what you leave
+out stays as it is:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.alarm_clock_set_entry</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sensor.bedroom_alarm</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">  </span><span class="nt">entry</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">  </span><span class="nt">active</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">  </span><span class="nt">time</span><span class="p">:</span><span class="w"> </span><span class="s">"07:00:00"</span><span class="w">   </span><span class="c1"># also: name, modes, daily</span>
+</code></pre></div>
+<p>The action ends when the Miniserver reports the change, and fails if it refuses
+it or does not answer within 10 seconds. Names can't contain <code>/</code> or <code>?</code>, as in
+the Loxone app. Alarms can't be added or deleted.</p>
+<p><code>loxone.alarm_clock_set_options</code> changes the durations and the wake sound:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.alarm_clock_set_options</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sensor.bedroom_alarm</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">  </span><span class="nt">snooze_duration</span><span class="p">:</span><span class="w"> </span><span class="s">"00:05:00"</span><span class="w">   </span><span class="c1"># at least one minute</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">  </span><span class="nt">wake_sound</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Birds</span><span class="w">             </span><span class="c1"># one of wake_sounds</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">  </span><span class="nt">wake_volume</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">40</span>
+</code></pre></div>
+<p>It fails for a setting that is set by the logic in Loxone Config.</p>
+<h2 id="status-monitor">Status monitor<a class="headerlink" href="#status-monitor" title="Permanent link">&para;</a></h2>
+<p>A <code>StatusMonitor</code> block watches several inputs and gives each of them a status, for example "Open" or "Closed". The sensor shows the most important status that an input has now, by the priority set in Loxone Config. The attributes are:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>summary</code></td>
+<td>The text of the Loxone app, for example <code>2 Open, 1 Tilted</code></td>
+</tr>
+<tr>
+<td><code>counts</code></td>
+<td>Number of inputs per status</td>
+</tr>
+<tr>
+<td><code>inputs</code></td>
+<td>All inputs with <code>name</code>, <code>room</code>, <code>install_place</code> and <code>status</code>; not kept in the history</td>
+</tr>
+<tr>
+<td><code>undefined_count</code></td>
+<td>Number of inputs without a matching status</td>
+</tr>
+</tbody>
+</table>
+<p>The sensor is <code>unknown</code> if no input has a status with a name. The <code>status</code> of an input is <code>unconfigured</code> if the input is itself a status monitor that is not configured.</p>
+<p>For example, the names of all open windows as a template:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p p-Indicator">{{</span><span class="w"> </span><span class="nv">state_attr('sensor.window_overview'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'inputs'</span><span class="nv">)</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">   </span><span class="nv">| selectattr('status'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'eq'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'Open'</span><span class="nv">) | map(attribute='name') | join('</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">')</span><span class="nv"> </span><span class="s">}}</span>
+</code></pre></div>
+<p>Not tested on a real Miniserver yet.</p>
+<h2 id="maintenance-counter">Maintenance counter<a class="headerlink" href="#maintenance-counter" title="Permanent link">&para;</a></h2>
+<p>The <code>Hourcounter</code> sensor shows the total operating time. Its attributes show the maintenance:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>active</code></td>
+<td>Whether the counter is running</td>
+</tr>
+<tr>
+<td><code>maintenance_due</code></td>
+<td>Whether the maintenance is due</td>
+</tr>
+<tr>
+<td><code>maintenance_interval</code></td>
+<td>Operating time between two maintenances, in seconds; 0 if none is set in Loxone</td>
+</tr>
+<tr>
+<td><code>maintenance_remaining</code></td>
+<td>Operating time until the next maintenance, in seconds</td>
+</tr>
+<tr>
+<td><code>maintenance_overdue</code></td>
+<td>How long the maintenance has been overdue, in seconds</td>
+</tr>
+</tbody>
+</table>
+<p>While the counter runs, the sensor is updated once a minute.</p>
+<p>After the maintenance, start the interval again. The total operating time stays as it is:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.reset_maintenance_counter</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sensor.pump_maintenance</span>
+</code></pre></div>
+<p>Not tested on a real Miniserver yet.</p>
+<h2 id="spot-price-optimizer">Spot price optimizer<a class="headerlink" href="#spot-price-optimizer" title="Permanent link">&para;</a></h2>
+<p>The <code>SpotPriceOptimizer</code> sensor shows the current price, in the unit set in Loxone. An automation turns the output of the block on in the cheapest hours of a period, for example in 3 of the next 12 hours. The attributes are:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>active</code></td>
+<td>Whether the output is on now</td>
+</tr>
+<tr>
+<td><code>price_level</code></td>
+<td><code>very_low</code>, <code>low</code>, <code>high</code> or <code>very_high</code>; empty if it is not known</td>
+</tr>
+<tr>
+<td><code>cycle_running</code></td>
+<td>Whether the automation runs</td>
+</tr>
+<tr>
+<td><code>cycle_from</code>, <code>cycle_until</code></td>
+<td>Since when and until when it runs</td>
+</tr>
+<tr>
+<td><code>demand</code>, <code>period</code>, <code>minimum_runtime</code></td>
+<td>How many hours the output is on, in which period, and for how long at a time at least, in hours</td>
+</tr>
+<tr>
+<td><code>maximum_price</code></td>
+<td>A price above it always counts as very high</td>
+</tr>
+<tr>
+<td><code>demand_by_logic</code>, <code>period_by_logic</code>, <code>minimum_runtime_by_logic</code></td>
+<td>Whether the logic in Loxone Config sets the value</td>
+</tr>
+<tr>
+<td><code>has_automation</code></td>
+<td>Whether something is connected to the output O in Loxone Config. Without it, the automation cannot be started.</td>
+</tr>
+<tr>
+<td><code>forecast_timestamp</code></td>
+<td>Changes when there are new prices</td>
+</tr>
+</tbody>
+</table>
+<p>Start the automation. Without <code>demand</code> or <code>period</code>, the value set in Loxone is used. The demand must be less than the period, and a value that the logic sets cannot be given:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.start_price_cycle</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nt">target</span><span class="p">:</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sensor.spot_price</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span><span class="nt">demand</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">  </span><span class="nt">period</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12</span>
+</code></pre></div>
+<p><code>loxone.cancel_price_cycle</code> stops it.</p>
+<p>The prices to come are not attributes. The action <code>loxone.get_price_forecast</code> asks the Miniserver for them:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loxone.get_price_forecast</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nt">data</span><span class="p">:</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">  </span><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sensor.spot_price</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="nt">response_variable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">forecast</span>
+</code></pre></div>
+<p>The answer has the <code>unit</code> and the list <code>prices</code>, each with <code>start</code>, <code>end</code>, <code>price</code>, and <code>planned</code> if the automation will turn the output on then. With <code>demand</code> and <code>period</code>, the answer has only the cheapest prices; this needs Loxone Config 16.1.11.5 or newer.</p>
+<p>Not tested on a real Miniserver yet.</p>
+<h2 id="room-controller-diagnostics">Room controller diagnostics<a class="headerlink" href="#room-controller-diagnostics" title="Permanent link">&para;</a></h2>
+<p>The <code>IRoomControllerV2</code> climate entity includes additional read-only
+diagnostics when reported by the Miniserver:</p>
+<ul>
+<li><code>effective_target_temperature</code>: the target the Miniserver currently
+  controls to (<code>tempTarget</code>), also when Home Assistant shows a target range.</li>
+<li><code>comfort_temperature_offset</code>: temporary change of the comfort temperature.
+  The Miniserver resets it when the next scheduled comfort window ends.</li>
+<li><code>excess_energy_temp_offset</code>: shift of the planned target requested by the
+  heating or cooling source.</li>
+<li><code>open_window</code>: reported window state.</li>
+<li><code>override_entries</code>: current override entries, including reason, level,
+  severity, source and timer flag when provided. Start and end are UTC
+  ISO timestamps; zero timestamps are null. An empty list means no
+  entries; an unavailable or unreadable list is omitted. It is not stored
+  in the history. <code>override_until</code> keeps its local-time representation.</li>
+</ul>
+<p>The existing <code>absent_min_offset</code> and <code>absent_max_offset</code> are the economy
+temperature offsets. Outdoor temperature readings are available from the
+source or weather integration, so the room entity does not duplicate them.</p>
+<p>The diagnostics do not change the standard climate state, its commands
+or target/range semantics. See the <a href="https://www.loxone.com/enen/wp-content/uploads/sites/3/2026/04/1700_Structure-File.pdf">Loxone structure-file specification</a>
+(pp. 73–76).</p>
+<h2 id="states-for-automations">States for automations<a class="headerlink" href="#states-for-automations" title="Permanent link">&para;</a></h2>
+<p>Home Assistant shows these states in your language. In automations, templates and the developer tools they have fixed names. Up to version 0.18.0 they were English texts; an automation that compares with an old value has to be changed.</p>
+<p><strong>Override Reason</strong> of the Intelligent Room Controller V2:</p>
+<table>
+<thead>
+<tr>
+<th>Old state</th>
+<th>New state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>None</code></td>
+<td><code>none</code></td>
+</tr>
+<tr>
+<td><code>Presence</code></td>
+<td><code>presence</code></td>
+</tr>
+<tr>
+<td><code>Window Open</code></td>
+<td><code>window_open</code></td>
+</tr>
+<tr>
+<td><code>Comfort Override</code></td>
+<td><code>comfort_override</code></td>
+</tr>
+<tr>
+<td><code>Eco Override</code></td>
+<td><code>eco_override</code></td>
+</tr>
+<tr>
+<td><code>Eco+ Override</code></td>
+<td><code>eco_plus_override</code></td>
+</tr>
+<tr>
+<td><code>Prepare State Heat Up</code></td>
+<td><code>prepare_heat_up</code></td>
+</tr>
+<tr>
+<td><code>Prepare State Cool Down</code></td>
+<td><code>prepare_cool_down</code></td>
+</tr>
+<tr>
+<td><code>Overridden by source</code></td>
+<td><code>overridden_by_source</code></td>
+</tr>
+<tr>
+<td><code>Cooling Forbidden</code></td>
+<td><code>cooling_forbidden</code></td>
+</tr>
+<tr>
+<td><code>Heating Forbidden</code></td>
+<td><code>heating_forbidden</code></td>
+</tr>
+<tr>
+<td><code>Manual</code></td>
+<td><code>manual</code></td>
+</tr>
+<tr>
+<td><code>No Cooling Available</code></td>
+<td><code>no_cooling_available</code></td>
+</tr>
+<tr>
+<td><code>No Heating Available</code></td>
+<td><code>no_heating_available</code></td>
+</tr>
+<tr>
+<td><code>Low request</code></td>
+<td><code>low_request</code></td>
+</tr>
+<tr>
+<td><code>Pause timer</code></td>
+<td><code>pause_timer</code></td>
+</tr>
+<tr>
+<td><code>Different mode</code></td>
+<td><code>different_mode</code></td>
+</tr>
+<tr>
+<td><code>Load shedding</code></td>
+<td><code>load_shedding</code></td>
+</tr>
+<tr>
+<td><code>Locked</code></td>
+<td><code>locked</code></td>
+</tr>
+<tr>
+<td><code>Device offline</code></td>
+<td><code>device_offline</code></td>
+</tr>
+<tr>
+<td><code>Different mode than central</code></td>
+<td><code>different_mode_than_central</code></td>
+</tr>
+<tr>
+<td><code>Air device inactive</code></td>
+<td><code>air_device_inactive</code></td>
+</tr>
+<tr>
+<td><code>Mode differs from AC central</code></td>
+<td><code>mode_differs_from_ac_central</code></td>
+</tr>
+<tr>
+<td><code>Mode differs from AC unit</code></td>
+<td><code>mode_differs_from_ac_unit</code></td>
+</tr>
+<tr>
+<td><code>Heating blocked by outdoor temperature limit</code></td>
+<td><code>heating_outdoor_temperature_limit</code></td>
+</tr>
+<tr>
+<td><code>Cooling blocked by outdoor temperature limit</code></td>
+<td><code>cooling_outdoor_temperature_limit</code></td>
+</tr>
+<tr>
+<td><code>Heating mode disabled</code></td>
+<td><code>heating_mode_disabled</code></td>
+</tr>
+<tr>
+<td><code>Cooling mode disabled</code></td>
+<td><code>cooling_mode_disabled</code></td>
+</tr>
+<tr>
+<td><code>AC silent mode</code></td>
+<td><code>ac_silent_mode</code></td>
+</tr>
+<tr>
+<td><code>Unknown (29)</code></td>
+<td><code>unknown_29</code> (any number that is not in the list)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ClimateController, HVAC Controller:</strong> <code>Heating (3)</code> is now <code>heating</code>, <code>Cooling (2)</code> is <code>cooling</code> and <code>Idle</code> is <code>idle</code>. The number of rooms is in the attributes <code>heat_demand</code> and <code>cool_demand</code>.</p>
+<p><strong>Jalousie</strong>, attribute <code>current_shade_mode</code>: <code>shading on</code> is now <code>shading_on</code>, and the blank value is <code>shading_off</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
