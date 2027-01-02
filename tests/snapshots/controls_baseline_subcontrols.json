@@ -839,6 +839,94 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "device_type": "LeftRightDigital",
+      "friendly_name": "Hall Direction Left",
+      "icon": "mdi:arrow-left-bold",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da001"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LeftRightDigital",
+      "model_id": null,
+      "name": "Hall Direction",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0060-4a7b-9c3d-1a2b3c4da001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_hall_direction_left",
+    "original_name": "Left",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:arrow-left-bold",
+      "supported_features": 0,
+      "translation_key": "button_left",
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da001-left"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "LeftRightDigital",
+      "friendly_name": "Hall Direction Right",
+      "icon": "mdi:arrow-right-bold",
+      "platform": "loxone",
+      "room": "Parlour",
+      "uuid": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da001"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LeftRightDigital",
+      "model_id": null,
+      "name": "Hall Direction",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0060-4a7b-9c3d-1a2b3c4da001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.parlour_hall_direction_right",
+    "original_name": "Right",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:arrow-right-bold",
+      "supported_features": 0,
+      "translation_key": "button_right",
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da001-right"
+  },
+  {
+    "attributes": {
       "category": "Security",
       "device_type": "Pushbutton",
       "friendly_name": "Introduce Pushbutton",
@@ -882,6 +970,94 @@
     },
     "state": "unknown",
     "unique_id": "63746c3a-0161-9747-ffff-f64756365205000097"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownDigital",
+      "friendly_name": "Stairwell Down",
+      "icon": "mdi:arrow-down-bold",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01c2-96d7-ffff-f5726172626c000192"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "UpDownDigital",
+      "model_id": null,
+      "name": "Stairwell",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.hall_stairwell_down",
+    "original_name": "Down",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:arrow-down-bold",
+      "supported_features": 0,
+      "translation_key": "button_down",
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01c2-96d7-ffff-f5726172626c000192-down"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownDigital",
+      "friendly_name": "Stairwell Up",
+      "icon": "mdi:arrow-up-bold",
+      "platform": "loxone",
+      "room": "Hall",
+      "uuid": "63746c3a-01c2-96d7-ffff-f5726172626c000192"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "UpDownDigital",
+      "model_id": null,
+      "name": "Stairwell",
+      "suggested_area": "Hall",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "63746c3a-01c2-96d7-ffff-f5726172626c000192",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "button",
+    "entity_id": "button.hall_stairwell_up",
+    "original_name": "Up",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": "mdi:arrow-up-bold",
+      "supported_features": 0,
+      "translation_key": "button_up",
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "63746c3a-01c2-96d7-ffff-f5726172626c000192-up"
   },
   {
     "attributes": {
@@ -1963,6 +2139,114 @@
     },
     "state": "unknown",
     "unique_id": "5e1ec702-0001-4a7b-9c3d-1a2b3c4d5e71-manual-limit"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "UpDownAnalog",
+      "friendly_name": "Target Temperature",
+      "max": 30,
+      "min": 5,
+      "mode": "auto",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da011",
+      "step": 0.5,
+      "unit_of_measurement": "\u00b0C",
+      "uuid": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da010"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "UpDownAnalog",
+      "model_id": null,
+      "name": "Target Temperature",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0060-4a7b-9c3d-1a2b3c4da010",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.parlour_target_temperature",
+    "original_name": "Target Temperature",
+    "registry": {
+      "capabilities": {
+        "max": 30,
+        "min": 5,
+        "mode": "auto",
+        "step": 0.5
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": "control",
+      "unit_of_measurement": "\u00b0C"
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da010"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
+      "device_type": "LeftRightAnalog",
+      "friendly_name": "Shift Temperature",
+      "max": 30,
+      "min": 5,
+      "mode": "auto",
+      "platform": "loxone",
+      "room": "Parlour",
+      "state_uuid": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da021",
+      "step": 0.5,
+      "unit_of_measurement": "\u00b0C",
+      "uuid": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da020"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "LeftRightAnalog",
+      "model_id": null,
+      "name": "Shift Temperature",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0060-4a7b-9c3d-1a2b3c4da020",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "number",
+    "entity_id": "number.parlour_shift_temperature",
+    "original_name": "Shift Temperature",
+    "registry": {
+      "capabilities": {
+        "max": 30,
+        "min": 5,
+        "mode": "auto",
+        "step": 0.5
+      },
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": null,
+      "supported_features": 0,
+      "translation_key": "control",
+      "unit_of_measurement": "\u00b0C"
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da020"
   },
   {
     "attributes": {

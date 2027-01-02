@@ -1662,6 +1662,56 @@
         "cycleUntil": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9015",
         "currentPriceCategory": "5e1ec704-0050-4a7b-9c3d-1a2b3c4d9016"
       }
+    },
+    "5e1ec704-0060-4a7b-9c3d-1a2b3c4da001": {
+      "name": "Hall Direction",
+      "type": "LeftRightDigital",
+      "uuidAction": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da001",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false
+    },
+    "5e1ec704-0060-4a7b-9c3d-1a2b3c4da010": {
+      "name": "Target Temperature",
+      "type": "UpDownAnalog",
+      "uuidAction": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da010",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {
+        "format": "%.1f\u00b0C",
+        "min": 5,
+        "max": 30,
+        "step": 0.5
+      },
+      "states": {
+        "value": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da011",
+        "error": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da012"
+      }
+    },
+    "5e1ec704-0060-4a7b-9c3d-1a2b3c4da020": {
+      "name": "Shift Temperature",
+      "type": "LeftRightAnalog",
+      "uuidAction": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da020",
+      "room": "726f6f6d-0101-9617-ffff-c6f7572726f6000001",
+      "cat": "6361743a-0108-96d6-ffff-f72746361743000008",
+      "defaultRating": 0,
+      "isFavorite": false,
+      "isSecured": false,
+      "details": {
+        "format": "%.1f\u00b0C",
+        "min": 5,
+        "max": 30,
+        "step": 0.5
+      },
+      "states": {
+        "value": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da021",
+        "error": "5e1ec704-0060-4a7b-9c3d-1a2b3c4da022"
+      }
     }
   }
 }

@@ -298,6 +298,8 @@ script:
 
 ### Example 2 with a UpDownAnalog
 
+PyLoxone creates a `number` entity for this control, so you usually do not need this. The example shows how to do the same by hand.
+
 - First get the uuidAction as described above for example. Let's assume your uuidAction for the UpDownAnalog is 152ecfaa-03ac-f715-ffff403fb0c34b9e.
 - Create a Sensor do display the current value of the UpDownAnalog like this:
 ```yaml

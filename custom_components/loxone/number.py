@@ -66,9 +66,10 @@ class LoxoneNumber(ControlEntity, NumberEntity):
         self._state = STATE_UNKNOWN
         self._icon = None
         self._assumed = False
-        # A Slider carries min, max and step in its details. A ValueSelector (the
-        # Up-Down Buttons block) publishes them as states instead, so they start
-        # from placeholders and follow the state events.
+        # A Slider and the analog up-down and left-right inputs carry min, max and
+        # step in their details. A ValueSelector (the Up-Down Buttons block)
+        # publishes them as states instead, so they start from placeholders and
+        # follow the state events.
         details = self.details
         self._native_max_value = details.get("max", 100)
         self._native_min_value = details.get("min", 0)
