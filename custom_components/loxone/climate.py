@@ -1179,10 +1179,8 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
     def preset_modes(self):
         """Return a list of available preset modes."""
         modes = [mode["name"] for mode in self._modeList]
-        # Hide "Schedule" when not in auto mode and not overriden
-        is_auto = self.operating_mode in (OperatingMode.AUTO_HEAT_COOL, OperatingMode.AUTO_HEAT, OperatingMode.AUTO_COOL, OperatingMode.MANUAL_HEAT_COOL)
-        if not is_auto or (not self.is_overridden and is_auto):
-            modes = [m for m in modes if m != PRESET_SCHEDULE]
+        # "Schedule" is always listed, like in the Loxone app. Listing it only
+        # during an override changes the capabilities with every override (#704).
         # Include the paused indicator when window is open
         if self.get_state_value("openWindow"):
             modes.append(PRESET_PAUSED_WINDOW)
@@ -1196,7 +1194,13 @@ class LoxoneRoomControllerV2(RoomControllerActionsMixin, LoxoneEntity, ClimateEn
             (mode["id"] for mode in self._modeList if mode["name"] == preset_mode), None
         )
         if mode_id is not None:
-            if mode_id == "stop" and self.is_overridden and self.operating_mode:
+            # Like the Loxone app: in a manual mode, ending the override would
+            # not bring the controller back to its schedule.
+            if (
+                mode_id == "stop"
+                and self.is_overridden
+                and self.operating_mode in AUTO_OPERATING_MODES
+            ):
                 self.hass.bus.fire(
                     SENDDOMAIN, dict(uuid=self.uuidAction, value="stopOverride")
                 )
