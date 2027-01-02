@@ -45,7 +45,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 39,
-      "translation_key": null,
+      "translation_key": "alarm",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -97,7 +97,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 39,
-      "translation_key": null,
+      "translation_key": "alarm",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -141,7 +141,7 @@
       "original_device_class": "presence",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -186,7 +186,7 @@
       "original_device_class": "battery_charging",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -231,7 +231,7 @@
       "original_device_class": "plug",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -275,7 +275,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -319,7 +319,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -369,7 +369,7 @@
       "original_device_class": "running",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -418,7 +418,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -454,7 +454,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": null
     },
     "state": null,
@@ -504,7 +504,7 @@
       "original_device_class": "running",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -553,7 +553,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -599,7 +599,7 @@
       "original_device_class": "problem",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -645,7 +645,7 @@
       "original_device_class": "window",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "window_contact",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -689,7 +689,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -735,7 +735,7 @@
       "original_device_class": "presence",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "presence_detector",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -782,7 +782,7 @@
       "original_device_class": "smoke",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "smoke_alarm",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -826,7 +826,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -872,7 +872,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "button",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -921,7 +921,7 @@
       "original_device_class": null,
       "original_icon": "mdi:gesture-tap-button",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "intercom_output",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -1069,7 +1069,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 385,
-      "translation_key": null,
+      "translation_key": "room_controller",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -1146,7 +1146,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 425,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "off",
@@ -1157,7 +1157,7 @@
       "category": "Doors",
       "current_position": null,
       "current_position_loxone_style": -1,
-      "current_shade_mode": " ",
+      "current_shade_mode": "shading_off",
       "device_class": "shutter",
       "device_type": "Jalousie",
       "friendly_name": "Living Jalousie",
@@ -1195,7 +1195,7 @@
       "original_device_class": "shutter",
       "original_icon": null,
       "supported_features": 15,
-      "translation_key": null,
+      "translation_key": "jalousie",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -1245,7 +1245,7 @@
       "original_device_class": "window",
       "original_icon": null,
       "supported_features": 4111,
-      "translation_key": null,
+      "translation_key": "window",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -1291,7 +1291,7 @@
       "original_device_class": "garage",
       "original_icon": null,
       "supported_features": 11,
-      "translation_key": null,
+      "translation_key": "gate",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -1307,7 +1307,7 @@
       ],
       "current_position": null,
       "current_position_loxone_style": -1,
-      "current_shade_mode": " ",
+      "current_shade_mode": "shading_off",
       "device_class": "blind",
       "device_type": "Jalousie",
       "friendly_name": "Terrace Jalousie",
@@ -1353,7 +1353,7 @@
       "original_device_class": "blind",
       "original_icon": null,
       "supported_features": 3263,
-      "translation_key": null,
+      "translation_key": "jalousie",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -1408,7 +1408,7 @@
       "original_device_class": null,
       "original_icon": "mdi:fan",
       "supported_features": 57,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "off",
@@ -1457,7 +1457,7 @@
       "original_device_class": null,
       "original_icon": "mdi:hubspot",
       "supported_features": 4,
-      "translation_key": null,
+      "translation_key": "light_controller_v2",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -1504,7 +1504,7 @@
       "original_device_class": null,
       "original_icon": "mdi:brightness-6",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "light_circuit",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -1551,7 +1551,7 @@
       "original_device_class": null,
       "original_icon": "mdi:brightness-4",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "light_circuit",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -1598,7 +1598,7 @@
       "original_device_class": null,
       "original_icon": "mdi:brightness-6",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "light_circuit",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -1644,7 +1644,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "light_circuit",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -1697,7 +1697,7 @@
       "original_device_class": null,
       "original_icon": "mdi:eyedropper-variant",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -1750,7 +1750,7 @@
       "original_device_class": null,
       "original_icon": "mdi:eyedropper-variant",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -1801,7 +1801,7 @@
       "original_device_class": null,
       "original_icon": "mdi:lightbulb",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -1845,7 +1845,7 @@
       "original_device_class": "speaker",
       "original_icon": null,
       "supported_features": 21557,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "off",
@@ -1898,7 +1898,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -1953,7 +1953,7 @@
       "original_device_class": "power",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": "kW"
     },
     "state": "unknown",
@@ -2006,7 +2006,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -2070,7 +2070,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "wallbox_mode",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -2128,7 +2128,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -2171,7 +2171,7 @@
       "original_device_class": "energy",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": "kWh"
     },
     "state": "unavailable",
@@ -2214,7 +2214,7 @@
       "original_device_class": "energy",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": "kWh"
     },
     "state": "unavailable",
@@ -2257,7 +2257,7 @@
       "original_device_class": "energy",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": "kWh"
     },
     "state": "unavailable",
@@ -2300,7 +2300,7 @@
       "original_device_class": "temperature",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": "\u00b0C"
     },
     "state": "unknown",
@@ -2311,35 +2311,35 @@
       "device_class": "enum",
       "friendly_name": "Bedroom Controller Override Reason",
       "options": [
-        "None",
-        "Presence",
-        "Window Open",
-        "Comfort Override",
-        "Eco Override",
-        "Eco+ Override",
-        "Prepare State Heat Up",
-        "Prepare State Cool Down",
-        "Overridden by source",
-        "Cooling Forbidden",
-        "Heating Forbidden",
-        "Manual",
-        "No Cooling Available",
-        "No Heating Available",
-        "Low request",
-        "Pause timer",
-        "Different mode",
-        "Load shedding",
-        "Locked",
-        "Device offline",
-        "Different mode than central",
-        "Air device inactive",
-        "Mode differs from AC central",
-        "Mode differs from AC unit",
-        "Heating blocked by outdoor temperature limit",
-        "Cooling blocked by outdoor temperature limit",
-        "Heating mode disabled",
-        "Cooling mode disabled",
-        "AC silent mode"
+        "none",
+        "presence",
+        "window_open",
+        "comfort_override",
+        "eco_override",
+        "eco_plus_override",
+        "prepare_heat_up",
+        "prepare_cool_down",
+        "overridden_by_source",
+        "cooling_forbidden",
+        "heating_forbidden",
+        "manual",
+        "no_cooling_available",
+        "no_heating_available",
+        "low_request",
+        "pause_timer",
+        "different_mode",
+        "load_shedding",
+        "locked",
+        "device_offline",
+        "different_mode_than_central",
+        "air_device_inactive",
+        "mode_differs_from_ac_central",
+        "mode_differs_from_ac_unit",
+        "heating_outdoor_temperature_limit",
+        "cooling_outdoor_temperature_limit",
+        "heating_mode_disabled",
+        "cooling_mode_disabled",
+        "ac_silent_mode"
       ]
     },
     "device": {
@@ -2366,35 +2366,35 @@
     "registry": {
       "capabilities": {
         "options": [
-          "None",
-          "Presence",
-          "Window Open",
-          "Comfort Override",
-          "Eco Override",
-          "Eco+ Override",
-          "Prepare State Heat Up",
-          "Prepare State Cool Down",
-          "Overridden by source",
-          "Cooling Forbidden",
-          "Heating Forbidden",
-          "Manual",
-          "No Cooling Available",
-          "No Heating Available",
-          "Low request",
-          "Pause timer",
-          "Different mode",
-          "Load shedding",
-          "Locked",
-          "Device offline",
-          "Different mode than central",
-          "Air device inactive",
-          "Mode differs from AC central",
-          "Mode differs from AC unit",
-          "Heating blocked by outdoor temperature limit",
-          "Cooling blocked by outdoor temperature limit",
-          "Heating mode disabled",
-          "Cooling mode disabled",
-          "AC silent mode"
+          "none",
+          "presence",
+          "window_open",
+          "comfort_override",
+          "eco_override",
+          "eco_plus_override",
+          "prepare_heat_up",
+          "prepare_cool_down",
+          "overridden_by_source",
+          "cooling_forbidden",
+          "heating_forbidden",
+          "manual",
+          "no_cooling_available",
+          "no_heating_available",
+          "low_request",
+          "pause_timer",
+          "different_mode",
+          "load_shedding",
+          "locked",
+          "device_offline",
+          "different_mode_than_central",
+          "air_device_inactive",
+          "mode_differs_from_ac_central",
+          "mode_differs_from_ac_unit",
+          "heating_outdoor_temperature_limit",
+          "cooling_outdoor_temperature_limit",
+          "heating_mode_disabled",
+          "cooling_mode_disabled",
+          "ac_silent_mode"
         ]
       },
       "entity_category": "diagnostic",
@@ -2402,10 +2402,10 @@
       "original_device_class": "enum",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "override_reason",
       "unit_of_measurement": null
     },
-    "state": "None",
+    "state": "none",
     "unique_id": "36333734-0135-9336-ffff-d303132362d3000053"
   },
   {
@@ -2445,7 +2445,7 @@
       "original_device_class": "humidity",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": "%"
     },
     "state": "unavailable",
@@ -2486,7 +2486,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "message_center",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -2536,7 +2536,7 @@
       "original_device_class": "power",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": "kW"
     },
     "state": "unknown",
@@ -2574,7 +2574,7 @@
       "original_device_class": "power",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": "kW"
     },
     "state": null,
@@ -2624,7 +2624,7 @@
       "original_device_class": "power",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": "kW"
     },
     "state": "unknown",
@@ -2674,7 +2674,7 @@
       "original_device_class": null,
       "original_icon": "mdi:power-plug-off",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -2724,7 +2724,7 @@
       "original_device_class": "power",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": "kW"
     },
     "state": "unknown",
@@ -2774,7 +2774,7 @@
       "original_device_class": "power",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": "kW"
     },
     "state": "unknown",
@@ -2824,7 +2824,7 @@
       "original_device_class": "power",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "load_manager",
       "unit_of_measurement": "kW"
     },
     "state": "unknown",
@@ -2931,7 +2931,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "window_monitor_open",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -2984,7 +2984,7 @@
       "original_device_class": null,
       "original_icon": "mdi:calendar-clock",
       "supported_features": 1,
-      "translation_key": null,
+      "translation_key": "daytimer",
       "unit_of_measurement": "\u00b0C"
     },
     "state": "unknown",
@@ -3048,7 +3048,7 @@
       "original_device_class": "enum",
       "original_icon": "mdi:calendar-clock",
       "supported_features": 1,
-      "translation_key": null,
+      "translation_key": "daytimer",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -3076,7 +3076,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "text",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -3112,7 +3112,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "text",
       "unit_of_measurement": null
     },
     "state": null,
@@ -3148,7 +3148,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "text",
       "unit_of_measurement": null
     },
     "state": null,
@@ -3169,7 +3169,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "text",
       "unit_of_measurement": null
     },
     "state": null,
@@ -3233,7 +3233,7 @@
       "original_device_class": "timestamp",
       "original_icon": "mdi:alarm",
       "supported_features": 2,
-      "translation_key": null,
+      "translation_key": "alarm_clock",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -3277,7 +3277,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "text",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -3384,7 +3384,7 @@
       "original_device_class": "power",
       "original_icon": "mdi:transmission-tower",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "energy_flow_monitor",
       "unit_of_measurement": "kW"
     },
     "state": "unknown",
@@ -3395,9 +3395,15 @@
       "category": "Energy",
       "connected_inputs": 1,
       "cool_demand": 0,
+      "device_class": "enum",
       "device_type": "ClimateController",
       "friendly_name": "Climate Controller US",
       "heat_demand": 0,
+      "options": [
+        "heating",
+        "cooling",
+        "idle"
+      ],
       "platform": "loxone",
       "room": "Garden",
       "uuid": "5e1ec706-0001-4a7b-9c3d-1a2b3c4d5eb1"
@@ -3424,16 +3430,22 @@
     "entity_id": "sensor.garden_climate_controller_us",
     "original_name": "Climate Controller US",
     "registry": {
-      "capabilities": null,
+      "capabilities": {
+        "options": [
+          "heating",
+          "cooling",
+          "idle"
+        ]
+      },
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": null,
+      "original_device_class": "enum",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "climate_controller",
       "unit_of_measurement": null
     },
-    "state": "Idle",
+    "state": "idle",
     "unique_id": "5e1ec706-0001-4a7b-9c3d-1a2b3c4d5eb1"
   },
   {
@@ -3473,7 +3485,7 @@
       "original_device_class": "temperature",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": "\u00b0C"
     },
     "state": "unavailable",
@@ -3516,7 +3528,7 @@
       "original_device_class": "energy",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": "kWh"
     },
     "state": "unavailable",
@@ -3544,7 +3556,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "text",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -3555,9 +3567,15 @@
       "category": "Energy",
       "connected_inputs": 1,
       "cool_demand": 0,
+      "device_class": "enum",
       "device_type": "ClimateController",
       "friendly_name": "Climate Controller",
       "heat_demand": 0,
+      "options": [
+        "heating",
+        "cooling",
+        "idle"
+      ],
       "platform": "loxone",
       "room": "Garden",
       "uuid": "63746c3a-0121-9696-ffff-1746520436f6000033"
@@ -3584,16 +3602,22 @@
     "entity_id": "sensor.garden_climate_controller",
     "original_name": "Climate Controller",
     "registry": {
-      "capabilities": null,
+      "capabilities": {
+        "options": [
+          "heating",
+          "cooling",
+          "idle"
+        ]
+      },
       "entity_category": "None",
       "has_entity_name": false,
-      "original_device_class": null,
+      "original_device_class": "enum",
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "climate_controller",
       "unit_of_measurement": null
     },
-    "state": "Idle",
+    "state": "idle",
     "unique_id": "63746c3a-0121-9696-ffff-1746520436f6000033"
   },
   {
@@ -3617,7 +3641,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "text",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -3659,7 +3683,7 @@
       "original_device_class": "timestamp",
       "original_icon": "mdi:information-outline",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -3700,7 +3724,7 @@
       "original_device_class": null,
       "original_icon": "mdi:information-outline",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -3741,7 +3765,7 @@
       "original_device_class": null,
       "original_icon": "mdi:information-outline",
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "7.1.0.28",
@@ -3785,7 +3809,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unknown",
@@ -3827,7 +3851,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "off",
@@ -3865,7 +3889,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -3903,7 +3927,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "timed_switch",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -3941,7 +3965,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "control",
       "unit_of_measurement": null
     },
     "state": "unavailable",
@@ -3994,7 +4018,7 @@
       "original_device_class": null,
       "original_icon": null,
       "supported_features": 0,
-      "translation_key": null,
+      "translation_key": "text",
       "unit_of_measurement": null
     },
     "state": "unknown",

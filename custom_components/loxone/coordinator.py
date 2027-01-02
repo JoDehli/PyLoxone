@@ -12,6 +12,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .const import CONF_VERIFY_SSL, DEFAULT_VERIFY_SSL
+from .icons import IconStore
 from .intercom.device import intercom_state_uuids
 from .miniserver import MiniServer
 from .structure_cache import FileStructureCache, structure_cache_path
@@ -210,6 +211,11 @@ class LoxoneCoordinator(DataUpdateCoordinator):
         # Last daytimer table (schedule) per state uuid. Entities added
         # after it arrived read it from here.
         self.daytimers: dict[str, dict] = {}
+        # The option ``audio_provider`` this setup uses, set by ``media_player.py``
+        # when its setup is done. See ``audio_provider.py``.
+        self.audio_provider: str | None = None
+        # Files of the controls' icons, see ``loxone.get_icon``.
+        self.icons = IconStore()
         # Last log of each presence detector and the Miniserver's time per state
         # uuid, as sent. Read by ``get_control_history``. Cleared when the
         # connection goes down; all states are sent again after it.

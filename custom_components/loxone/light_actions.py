@@ -32,6 +32,8 @@ set_color                             ``AI14/hsv(313,86,100)`` /
                                       the master colour is ``masterColor/...``
 start_daylight                        ``AI14/daylight(82)`` (to stop it, set a colour)
 set_daylight_config                   ``setdaylightconfig/{"mode":0,"from":487,"until":987}``
+                                      and, separately, the colour temperatures:
+                                      ``setdaylightconfig/{"minTemp":2700,"maxTemp":6500}``
 set_color_sequence                    ``masterColor/setSequence/30/hsv(..)/hsv(..)``
                                       (seconds first; checked on the master colour only)
 set_favorite_color                    ``masterColor/setFav/14/hsv(302,56,100)``
@@ -69,6 +71,12 @@ _COLOR_RE = re.compile(r"^(hsv\(\d{1,3},\d{1,3},\d{1,3}\)|temp\(\d{1,3},\d{4,5}\
 MIN_SEQUENCE_INTERVAL = 1
 MAX_SEQUENCE_INTERVAL = 3600
 MAX_SEQUENCE_COLORS = 20
+# Daylight colour temperatures in Kelvin, with the limits of the Loxone app:
+# the warm one at sunrise and sunset, and the cold one at the peak of the day.
+MIN_DAYLIGHT_TEMP = (1000, 4000)
+MAX_DAYLIGHT_TEMP = (4000, 12000)
+DAYLIGHT_TEMP_STEP = 50
+DAYLIGHT_TEMP_DISTANCE = 100
 MASTER_COLOR = "masterColor"
 
 _BAD_NAME = re.compile(r"[/\x00-\x1f\x7f]")
@@ -97,6 +105,18 @@ def _color(value: Any) -> str:
 
 MOOD_ID = {vol.Required("mood_id"): vol.All(vol.Coerce(int), vol.Range(min=0))}
 PERCENT = vol.All(vol.Coerce(float), vol.Range(min=0, max=100))
+
+
+def _daylight_temp(limits: tuple[int, int]) -> vol.All:
+    """A colour temperature within ``limits``, in the steps of the Loxone app."""
+
+    def step(value: int) -> int:
+        if value % DAYLIGHT_TEMP_STEP:
+            raise vol.Invalid(f"The colour temperature goes in steps of {DAYLIGHT_TEMP_STEP} K")
+        return value
+
+    return vol.All(vol.Coerce(int), vol.Range(min=limits[0], max=limits[1]), step)
+
 
 # name -> (schema, method of LoxoneLightControllerV2)
 ACTIONS: dict[str, tuple[dict, str]] = {
@@ -153,9 +173,11 @@ ACTIONS: dict[str, tuple[dict, str]] = {
     ),
     "set_daylight_config": (
         {
-            vol.Required("mode"): vol.In(["sun", "custom"]),
+            vol.Optional("mode"): vol.In(["sun", "custom"]),
             vol.Optional("from_minutes"): vol.All(vol.Coerce(int), vol.Range(min=0, max=1439)),
             vol.Optional("until_minutes"): vol.All(vol.Coerce(int), vol.Range(min=0, max=1439)),
+            vol.Optional("min_temp"): _daylight_temp(MIN_DAYLIGHT_TEMP),
+            vol.Optional("max_temp"): _daylight_temp(MAX_DAYLIGHT_TEMP),
         },
         "set_daylight_config",
     ),
@@ -417,20 +439,62 @@ class LightControllerActionsMixin:
         self.schedule_update_ha_state()
 
     def set_daylight_config(
-        self, mode: str, from_minutes: int | None = None, until_minutes: int | None = None
+        self,
+        mode: str | None = None,
+        from_minutes: int | None = None,
+        until_minutes: int | None = None,
+        min_temp: int | None = None,
+        max_temp: int | None = None,
     ) -> None:
-        """Daylight times: ``sun`` follows sunrise and sunset, ``custom`` uses
-        the given minutes since midnight. Times left out keep their value."""
+        """Times and colour temperatures of the daylight.
+
+        ``sun`` follows sunrise and sunset, ``custom`` uses the given minutes
+        since midnight. What is left out keeps its value. Like the Loxone app,
+        the times and the temperatures are sent in a command each, and only
+        the ones that were given.
+        """
         config = self._daylight_config if isinstance(self._daylight_config, dict) else {}
-        start = from_minutes if from_minutes is not None else config.get("from")
-        end = until_minutes if until_minutes is not None else config.get("until")
+        commands = []
+        if any(value is not None for value in (mode, from_minutes, until_minutes)):
+            commands.append(self._daylight_times(config, mode, from_minutes, until_minutes))
+        if min_temp is not None or max_temp is not None:
+            commands.append(self._daylight_temps(config, min_temp, max_temp))
+        if not commands:
+            raise ServiceValidationError("Give at least one of the daylight settings")
+        for value in commands:
+            self._send_command(
+                "setdaylightconfig/" + json.dumps(value, separators=(",", ":"))
+            )
+        self.schedule_update_ha_state()
+
+    @staticmethod
+    def _daylight_times(
+        config: dict, mode: str | None, start: int | None, end: int | None
+    ) -> dict:
+        mode_id = config.get("mode") if mode is None else (0 if mode == "sun" else 1)
+        start = config.get("from") if start is None else start
+        end = config.get("until") if end is None else end
+        if mode_id is None:
+            raise ServiceValidationError("The mode is not known yet, give it too")
         if start is None or end is None:
             raise ServiceValidationError("The times are not known yet, give both")
-        value = {"mode": 0 if mode == "sun" else 1, "from": int(start), "until": int(end)}
-        self._send_command(
-            "setdaylightconfig/" + json.dumps(value, separators=(",", ":"))
-        )
-        self.schedule_update_ha_state()
+        return {"mode": int(mode_id), "from": int(start), "until": int(end)}
+
+    def _daylight_temps(
+        self, config: dict, min_temp: int | None, max_temp: int | None
+    ) -> dict:
+        # Firmware without the temperatures does not have the two keys.
+        if config.get("minTemp") is None or config.get("maxTemp") is None:
+            raise ServiceValidationError(
+                f"{self.entity_id} has no colour temperatures for the daylight"
+            )
+        low = int(config["minTemp"] if min_temp is None else min_temp)
+        high = int(config["maxTemp"] if max_temp is None else max_temp)
+        if high - low < DAYLIGHT_TEMP_DISTANCE:
+            raise ServiceValidationError(
+                f"max_temp must be at least {DAYLIGHT_TEMP_DISTANCE} K above min_temp"
+            )
+        return {"minTemp": low, "maxTemp": high}
 
     def set_color_sequence(self, circuit: str, interval: int, colors: list[str]) -> None:
         """Colour changer: cycle through ``colors``, ``interval`` seconds each.

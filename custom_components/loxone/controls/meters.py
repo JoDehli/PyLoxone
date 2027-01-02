@@ -42,6 +42,7 @@ def _meter(control: dict, ctx: SetupContext) -> list:
                 "type": "analog",
                 "room": sensor.get("room", ""),
                 "cat": sensor.get("cat", ""),
+                "defaultIcon": sensor.get("defaultIcon"),
                 "name": f"{sensor['name']} {name_suffix}",
                 "details": {"format": sensor.get("details", {}).get(
                     format_key, sensor.get("details", {}).get("totalFormat"))

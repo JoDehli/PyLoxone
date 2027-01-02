@@ -88,6 +88,7 @@ class ControlEntity(LoxoneEntity):
             name=f"{name} {suffix}" if suffix else name,
             room=control.get("room", ""),
             cat=control.get("cat", ""),
+            defaultIcon=control.get("defaultIcon"),
         )
         self.control = control
         self.type = control.get("type", "")

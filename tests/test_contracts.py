@@ -86,9 +86,25 @@ def test_manifest_version_is_semver():
     assert re.fullmatch(r"\d+\.\d+\.\d+", _manifest()["version"])
 
 
-@pytest.mark.xfail(strict=True, reason="de.json lacks services.sync_areas")
-def test_de_translations_cover_en():
-    assert _missing_keys(_translation("en"), _translation("de")) == []
+def _texts(tree: dict, path: str = "") -> dict[str, str]:
+    texts = {}
+    for key, value in tree.items():
+        here = f"{path}.{key}" if path else key
+        texts.update(_texts(value, here) if isinstance(value, dict) else {here: value})
+    return texts
+
+
+@pytest.mark.parametrize("lang", ["de", "cs"])
+def test_translations_match_en(lang):
+    """The same keys as en.json, with the same placeholders."""
+    reference, other = _texts(_translation("en")), _texts(_translation(lang))
+    assert other.keys() == reference.keys()
+    wrong = [
+        key
+        for key, text in reference.items()
+        if sorted(re.findall(r"{\w+}", text)) != sorted(re.findall(r"{\w+}", other[key]))
+    ]
+    assert wrong == []
 
 
 def test_services_yaml_keys_have_en_translations():

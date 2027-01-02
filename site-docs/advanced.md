@@ -68,6 +68,23 @@ data:
 response_variable: note
 ```
 
+## Icon of a control
+
+If a control has been given an icon of its own in Loxone Config, its entities have the attribute `loxone_icon` with the name of the file on the Miniserver, for example `IconsFilled/house.svg`. A "Status" block has the icon of its current state. Home Assistant itself does not show the icon; a dashboard card can use the attribute.
+
+The action `loxone.get_icon` returns the picture for such an entity:
+
+```yaml
+action: loxone.get_icon
+data:
+  device: switch.living_room
+response_variable: icon
+```
+
+The answer has the `content_type` (`image/svg+xml`, `image/png` or `image/jpeg`) and the file as `content`, in base64. PyLoxone loads each icon once and keeps it until the integration is reloaded. An uploaded SVG is passed on unchanged and could contain a script. A card can safely show it as an image or a CSS mask. A card that inserts the SVG into the page must clean it first, for example with [DOMPurify](https://github.com/cure53/DOMPurify), as the Loxone app does.
+
+The action fails with an error if the entity has no `loxone_icon`, or if the Miniserver is not connected or does not have the file.
+
 ## Moving a blind or window step by step
 
 The action `loxone.step_cover` works like the "up" and "down" buttons in Loxone. It exists for Jalousie and Window covers; a Gate is rejected with an error.
@@ -96,6 +113,20 @@ target:
 data:
   duration: "01:30:00"
 ```
+
+## Changes in Loxone
+
+When you save in Loxone Config or change something with the Loxone app, the Miniserver closes the connection. The integration connects again, notices the change and reloads itself. The entities of this Miniserver are `unavailable` until that is done. Changes that do not matter here, such as favourites, do not cause a reload. Blinds are `unknown` for a moment after a reload, see also [the note on closed covers](#automations-for-closed-covers-after-a-restart).
+
+| Change in Loxone | In Home Assistant |
+|---|---|
+| New control | Appears with its device. |
+| Control renamed | The device and its entities get the new name. Names you gave yourself and the entity IDs stay. |
+| Control moved to another room | The device moves to the area of the new room, if it was still in the area of the old one. An area you chose yourself stays. |
+| Room renamed | The attribute `room` changes, the area keeps its name. |
+| Control removed | Its entities are `unavailable`. A repair issue under **Settings → System → Repairs** lists the devices, so you can delete them. Nothing is deleted automatically: a control is also missing if the Loxone user may no longer see it. |
+
+A move to another room is only noticed while Home Assistant is running.
 
 ## Automations for closed covers after a restart
 

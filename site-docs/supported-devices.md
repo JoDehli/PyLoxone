@@ -18,7 +18,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Block in Loxone Config | Control type | Home Assistant | Status | Notes |
 |---|---|---|---|---|
 | Lighting Controller | `LightControllerV2` | `light`, `switch` | 🟡 Partial | Moods are exposed as light effects. An exact mood name takes precedence over a comma-separated list of moods. Supports master brightness (also for a controller with a single dimmer circuit, where Loxone adds no master). Moods can also be created, renamed, sorted and deleted with actions such as `loxone.create_mood`. Sub-controls (dimmers, color pickers, switches) are created but **disabled by default**. Presence detection can be switched with the `loxone.set_presence_detection` action; the attribute `presence` holds the current bits (value 2: switched on). Missing: reading the favorite colors. |
-| Color circuit of a Lighting Controller | `ColorPickerV2` | `light` | 🟡 Partial | HSV and color temperature work as a sub-control. Color sequences, daylight and favorite colors can be set with actions on the light controller (`loxone.set_color_sequence`, `loxone.start_daylight`, `loxone.set_favorite_color`). Missing: reading the favorite colors. |
+| Color circuit of a Lighting Controller | `ColorPickerV2` | `light` | 🟡 Partial | HSV and color temperature work as a sub-control. Color sequences, daylight and favorite colors can be set with actions on the light controller (`loxone.set_color_sequence`, `loxone.start_daylight`, `loxone.set_favorite_color`). `loxone.set_daylight_config` sets the times of the daylight for the whole controller and, where the attribute `daylight_config` has `minTemp` and `maxTemp`, its color temperatures. In the attributes `circuits` and `master_color` of the light controller, `sequence_index` is 0 or higher while a color sequence runs. Missing: reading the favorite colors. |
 | Dimmer | `Dimmer`, `EIBDimmer` | `light` | ✅ Supported | Brightness follows the dimmer's min/max range, as in the Loxone app (position 7 of 0–10 is 70 %). The same applies to the master brightness of a light controller. |
 | Central object for lighting | `CentralLightController` | `light` | 🟡 Partial | One light that switches all member controllers, on if any of them is on. The attribute `members` lists the members and their state. Missing: setting moods for all members. |
 | Lighting controller, Hotel lighting controller (older generation) | `LightController` | – | ❌ Not supported | |
@@ -118,9 +118,9 @@ If your control is missing or only partly supported, please open a [feature requ
 
 | Block in Loxone Config | Control type | Home Assistant | Status | Notes |
 |---|---|---|---|---|
-| Music Server Zone Gen. 2 | `AudioZoneV2` | `media_player` | 🟡 Partial | Play, pause, next, previous and volume. Text-to-speech, favorites and presence are missing. |
+| Music Server Zone Gen. 2 | `AudioZoneV2` | `media_player` | 🟡 Partial | Play, pause, next, previous and volume. Text-to-speech, favorites and presence are missing. The players can be left to a separate integration with the option [Audio players](setup.md#audio-players). |
 | Door Controller | `Intercom` | `switch` | 🟡 Partial | Sub-controls appear as switches. Missing: the doorbell, answering, the camera and the last visitors. |
-| Intercom (Gen. 2) | `IntercomV2` | `binary_sensor`, `switch`, `button`, `sensor` | 🟡 Partial | Experimental. Ringing, bell mute, dismiss, outputs, voice replies and diagnostics. No camera or two-way audio yet. Secured Intercoms and outputs get no entities. Output buttons are untested on hardware. See [Intercom Gen 2](intercom-gen2.md). |
+| Intercom (Gen. 2) | `IntercomV2` | `binary_sensor`, `switch`, `button`, `sensor` | 🟡 Partial | Experimental. Ringing, bell mute, dismiss, outputs, voice replies and diagnostics. No camera or two-way audio. Secured Intercoms and outputs get no switch or button. See [Intercom Gen 2](intercom-gen2.md). |
 | Music Server Zone | `AudioZone` | – | ❌ Not supported | |
 | Central object for audio zones | `CentralAudioZone` | – | ❌ Not supported | |
 
@@ -129,7 +129,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Block in Loxone Config | Control type | Home Assistant | Status | Notes |
 |---|---|---|---|---|
 | Schedule | `Daytimer` | `sensor` | 🟡 Partial | The sensor shows the output, with the mode and the end of a running override as attributes. [Actions](sensors.md#schedule-daytimer) override the output, confirm an entry that needs activation or change the schedule. Operating modes cannot be added or removed. |
-| Alarm clock | `AlarmClock` | `sensor` | 🟡 Partial | The sensor shows the next alarm, with all alarms and settings as attributes. [Actions](sensors.md#alarm-clock) snooze, dismiss, change an alarm or the settings. Missing: adding and deleting alarms, and the display and buzzer of a Touch Nightlight. Not tested on a Miniserver yet. |
+| Alarm clock | `AlarmClock` | `sensor` | 🟡 Partial | The sensor shows the next alarm, with all alarms and settings as attributes. [Actions](sensors.md#alarm-clock) snooze, dismiss, change an alarm or the settings. Missing: adding and deleting alarms, and the display and buzzer of a Touch Nightlight. Not tested: wake sound and volume, and a Touch Nightlight. |
 | Pulse At | `PulseAt` | – | ❌ Not supported | |
 | Maintenance counter | `Hourcounter` | – | ❌ Not supported | |
 
@@ -154,7 +154,7 @@ If your control is missing or only partly supported, please open a [feature requ
 | Rooms | areas | 🟡 Partial | Rooms can be taken over as areas. Room groups are not used. |
 | Notifications | `sensor` | 🟡 Partial | One sensor with the unprocessed data of the last notification. |
 | Lock state of a control | attributes | ✅ Supported | `locked` and `locked_reason` on the main entity of every control that can be locked. The Miniserver ignores commands to a locked control without an error, so check `locked` in an automation. Locking and unlocking is not supported. |
-| Changes in Loxone Config | – | 🟡 Partial | New, removed or renamed controls appear after a reload of the integration or a restart of Home Assistant. |
+| Changes in Loxone Config or the Loxone app | – | ✅ Supported | New, renamed and moved controls are taken over automatically. Devices of removed controls are listed as a repair issue. See [Changes in Loxone](advanced.md#changes-in-loxone). |
 | Locking and unlocking controls | – | ❌ Not supported | Loxone requires a user with admin rights for this. |
 | Weather, now and forecast | – | ❌ Not supported | Needs Loxone's weather service. |
 | Statistics stored on the Miniserver | – | ❌ Not supported | Home Assistant records its own statistics from the sensors. |

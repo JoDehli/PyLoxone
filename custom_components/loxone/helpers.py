@@ -100,6 +100,11 @@ device_registry = {}
 def get_device(device_uuid, default = None):
     return device_registry.get(device_uuid, default)
 
+def forget_devices(device_uuids):
+    """Drop cached devices, so that the next setup uses their current names."""
+    for device_uuid in device_uuids:
+        device_registry.pop(device_uuid, None)
+
 def get_or_create_device(device_uuid, device_name, device_type, device_room):
     if device_uuid not in device_registry:
         device_registry[device_uuid] = {

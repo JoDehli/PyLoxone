@@ -61,6 +61,7 @@ async def async_setup_entry(
 class LoxoneButton(ControlEntity, ButtonEntity):
     """Representation of a Loxone pushbutton."""
 
+    _attr_translation_key = "button"
     __last_pressed_isoformat: str | None = None
     _attr_unique_id: str | None = None
 

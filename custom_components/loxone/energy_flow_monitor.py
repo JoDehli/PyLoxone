@@ -69,6 +69,7 @@ def _number(value: Any) -> float | None:
 class LoxoneEnergyFlowMonitor(ControlEntity, SensorEntity):
     """Grid power, with the rest of the energy flow as attributes."""
 
+    _attr_translation_key = "energy_flow_monitor"
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_icon = "mdi:transmission-tower"
     # They change every few seconds and are only needed live.

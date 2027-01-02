@@ -159,6 +159,7 @@ def put_command(entry: dict[str, Any]) -> str:
 class LoxoneAlarmClockSensor(StoreScheduleMixin, ControlEntity, SensorEntity):
     """The next alarm, with the entries and settings as attributes."""
 
+    _attr_translation_key = "alarm_clock"
     _attr_device_class = SensorDeviceClass.TIMESTAMP
     _attr_supported_features = SUPPORT_ALARM_CLOCK
     # Rarely change and can be long: no need to keep them with every state.

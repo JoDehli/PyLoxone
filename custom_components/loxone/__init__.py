@@ -9,6 +9,7 @@ https://github.com/JoDehli/PyLoxone
 """
 
 import asyncio
+import base64
 import logging
 import re
 from functools import cached_property, partial
@@ -35,12 +36,15 @@ from homeassistant.helpers.dispatcher import (async_dispatcher_connect,
 from homeassistant.helpers.entity import Entity
 from homeassistant.setup import async_setup_component
 
+from .audio_provider import async_watch_audio_provider
 from .const import (ATTR_AREA_CREATE, ATTR_CODE, ATTR_DEVICE,
-                    ATTR_UUID, ATTR_VALUE, CONF_IRC_OVERRIDE_HOURS,
+                    ATTR_UUID, ATTR_VALUE, CONF_AUDIO_PROVIDER,
+                    CONF_IRC_OVERRIDE_HOURS,
                     CONF_IRC_SETPOINT_MODE,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
                     CONF_SCENE_GEN_DELAY, CONF_VERIFY_SSL, DEFAULT,
-                    DEFAULT_DELAY_SCENE, DEFAULT_IRC_OVERRIDE_HOURS,
+                    DEFAULT_AUDIO_PROVIDER, DEFAULT_DELAY_SCENE,
+                    DEFAULT_IRC_OVERRIDE_HOURS,
                     DEFAULT_IRC_SETPOINT_MODE, DEFAULT_PORT, DEFAULT_VERIFY_SSL,
                     DOMAIN, EVENT, LOXONE_PLATFORMS,
                     SECUREDSENDDOMAIN, SENDDOMAIN, SERVICE_REFRESH_TOKEN, cfmt)
@@ -50,10 +54,12 @@ from .coordinator import (LoxoneCoordinator, clear_stored_token,
 from .issues import (create_public_key_issue, create_remote_connect_issue,
                      delete_all_issues, delete_public_key_issue,
                      delete_remote_connect_issue, update_https_issues)
-from .helpers import (history_max_entries, is_placeholder_value_table,
+from .helpers import (forget_devices, history_max_entries, is_placeholder_value_table,
                       parse_control_lock)
 from .miniserver import get_miniserver_from_hass
 from .structure_cache import async_remove_structure_cache
+from .structure_changes import (StructureWatcher, apply_structure, device_keys,
+                                forget_structure, take_snapshot)
 from .tracker import (miniserver_time_uuid, miniserver_time_zone,
                       parse_tracker_entries, tracker_state_uuid)
 from pyloxone_api.exceptions import (LoxoneAuthEscalatedError,
@@ -339,6 +345,28 @@ async def _async_handle_get_control_notes(hass: HomeAssistant, call) -> dict:
     return {"notes": notes}
 
 
+async def _async_handle_get_icon(hass: HomeAssistant, call) -> dict:
+    """Return the picture that an entity's ``loxone_icon`` names."""
+    coordinator, _ = _resolve_command_target(hass, call)
+    entity_id = call.data[ATTR_DEVICE]
+    state = hass.states.get(entity_id)
+    path = state.attributes.get("loxone_icon") if state else None
+    if not path:
+        raise ServiceValidationError(f"'{entity_id}' has no icon from Loxone")
+    try:
+        content_type, content = await coordinator.icons.async_get(
+            coordinator.api, path
+        )
+    except (LoxoneException, LoxoneConnectionError, ValueError) as err:
+        raise HomeAssistantError(
+            f"Could not get the icon of '{entity_id}': {err}"
+        ) from err
+    return {
+        "content_type": content_type,
+        "content": base64.b64encode(content).decode("ascii"),
+    }
+
+
 async def _async_sync_areas_with_loxone(hass: HomeAssistant, data={}) -> None:
     create_areas = data.get(ATTR_AREA_CREATE, DEFAULT)
     if create_areas not in [True, False]:
@@ -404,6 +432,7 @@ async def async_remove_entry(hass, config_entry) -> None:
         await async_remove_structure_cache(hass, config_entry.entry_id)
     except Exception as err:  # noqa: BLE001 - cleanup must not block the removal
         _LOGGER.warning("Removing the cached structure file failed: %s", err)
+    forget_structure(hass, config_entry.entry_id)
     coordinator = None
     for co in getattr(hass.data.get(DOMAIN, {}), "values", lambda: [])():
         if (
@@ -537,6 +566,14 @@ async def async_setup(hass, config):
             partial(_async_handle_get_control_notes, hass),
             supports_response=SupportsResponse.ONLY,
         )
+    if not hass.services.has_service(DOMAIN, "get_icon"):
+        hass.services.async_register(
+            DOMAIN,
+            "get_icon",
+            partial(_async_handle_get_icon, hass),
+            schema=vol.Schema({vol.Required(ATTR_DEVICE): cv.entity_id}),
+            supports_response=SupportsResponse.ONLY,
+        )
 
     if DOMAIN in config:
         hass.async_create_task(
@@ -603,6 +640,9 @@ async def async_set_options(hass, config_entry):
         ),
         CONF_IRC_OVERRIDE_HOURS: options_in.pop(
             CONF_IRC_OVERRIDE_HOURS, DEFAULT_IRC_OVERRIDE_HOURS
+        ),
+        CONF_AUDIO_PROVIDER: options_in.pop(
+            CONF_AUDIO_PROVIDER, DEFAULT_AUDIO_PROVIDER
         ),
     }
     hass.config_entries.async_update_entry(
@@ -806,12 +846,34 @@ async def async_setup_entry(hass, config_entry):
     migrate_config_entry(hass, config_entry, [d.key for d in intercom_devices(coordinator, config_entry)])
     move_ventilation_sensors(hass, config_entry, coordinator.miniserver.lox_config.json)
 
+    # Before the platforms: they change the structure file while reading it.
+    structure = coordinator.miniserver.lox_config.json
+    snapshot = await hass.async_add_executor_job(take_snapshot, structure)
+    # The names may have changed since the last setup.
+    forget_devices(
+        {
+            key
+            for device in dr.async_entries_for_config_entry(dr.async_get(hass), config_entry.entry_id)
+            for key in device_keys(device)
+        }
+    )
+
     # Config-entry platforms only. The extra ``async_load_platform``
     # per platform (with the ConfigEntry passed as ``hass_config``) ran
     # every ``async_setup_platform`` a second time with an empty config,
     # where they do nothing; YAML-defined custom sensors are loaded by
     # HA from YAML independently of this.
     await hass.config_entries.async_forward_entry_setups(config_entry, LOXONE_PLATFORMS)
+    apply_structure(hass, config_entry, snapshot)
+
+    def _structure_unchanged() -> None:
+        """The new structure file needs no reload: the entities are back."""
+        coordinator.connection_available = True
+        async_dispatcher_send(hass, connection_state_signal(config_entry.entry_id))
+
+    structure_watcher = StructureWatcher(
+        hass, config_entry, structure, snapshot, on_unchanged=_structure_unchanged
+    )
 
     async def _reload_after_delay(delay: float) -> None:
         await coordinator.api.close()
@@ -990,6 +1052,7 @@ async def async_setup_entry(hass, config_entry):
                 hass, intercom_state_signal(config_entry.entry_id), intercom_states
             )
         coordinator.update_presence_log_states(message)
+        structure_watcher.message(message)
         hass.bus.async_fire(EVENT, message)
 
     async def loxone_discovered(event):
@@ -1177,7 +1240,14 @@ async def async_setup_entry(hass, config_entry):
         if state == "connected" and coordinator.refresh_miniserver():
             _update_miniserver_device()
         if state == "connected":
+            if structure_watcher.connected(coordinator.api.structure_file):
+                # Either the entry is reloaded at once, or
+                # ``_structure_unchanged`` follows. Showing the entities in
+                # between would make them unavailable twice.
+                coordinator.connection_available = False
             update_https_issues(hass, config_entry, coordinator.api)
+        else:
+            structure_watcher.disconnected()
         # Every loaded LoxoneEntity of this entry rewrites its state (see
         # ``LoxoneEntity.async_added_to_hass``). Previously one
         # ``async_update_entity`` task was created per registry entry -
@@ -1275,6 +1345,8 @@ async def async_setup_entry(hass, config_entry):
         hass.bus.async_listen(SECUREDSENDDOMAIN, loxone_send),
     ]
 
+    async_watch_audio_provider(hass, config_entry)
+
     await start_event()
 
     return True
@@ -1291,6 +1363,11 @@ class LoxoneEntity(Entity):
     """
     @DynamicAttrs
     """
+
+    # Home Assistant translates attribute names per domain and translation key.
+    # This one covers the common attributes; an entity with attributes of its
+    # own sets its own key (see ``entity`` in translations/*.json).
+    _attr_translation_key = "control"
 
     # The ``jLocked`` state of the control ("Locking controls" in the
     # structure file). The Miniserver itself ignores commands to a locked
@@ -1336,6 +1413,10 @@ class LoxoneEntity(Entity):
             self._attr_extra_state_attributes["room"] = kwargs["room"]
         if "cat" in kwargs and kwargs["cat"]:
             self._attr_extra_state_attributes["category"] = kwargs["cat"]
+        # Only if the control has been given an icon of its own.
+        loxone_icon = kwargs.get("defaultIcon")
+        if loxone_icon and isinstance(loxone_icon, str):
+            self._attr_extra_state_attributes["loxone_icon"] = loxone_icon
         self._set_history_max_entries(kwargs.get("details"))
 
     def _set_history_max_entries(self, details: dict | None) -> None:

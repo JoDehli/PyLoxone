@@ -83,13 +83,15 @@ class IntercomEntity(Entity):
     _attr_should_poll = False
     _attr_has_entity_name = True
 
-    def __init__(self, device, key, name, state_key=None):
+    def __init__(self, device, key, state_key=None, name=None):
         super().__init__()
         self.device = device
         self._state_key = state_key
         self._values = {}
         self._attr_unique_id = f"{device.key}-{key}"
-        self._attr_name = name
+        if name is not None:
+            # A name from Loxone; otherwise the translated one applies.
+            self._attr_name = name
         self._attr_extra_state_attributes = {
             "uuid": device.action_uuid,
             "platform": DOMAIN,
@@ -156,10 +158,11 @@ class IntercomEntity(Entity):
 class IntercomRinging(IntercomEntity, BinarySensorEntity):
     """The bell's ringing state (spec: ``bell``, 1 = ringing)."""
 
+    _attr_translation_key = "intercom_ringing"
     _attr_icon = "mdi:bell-ring"
 
     def __init__(self, device):
-        super().__init__(device, "ringing", "Ringing", "bell")
+        super().__init__(device, "ringing", "bell")
 
     @property
     def is_on(self):
@@ -173,11 +176,12 @@ class IntercomRinging(IntercomEntity, BinarySensorEntity):
 class IntercomOnline(IntercomEntity, BinarySensorEntity):
     """On while the Intercom reports ``deviceState`` 1 (ok)."""
 
+    _attr_translation_key = "intercom_online"
     _attr_device_class = BinarySensorDeviceClass.CONNECTIVITY
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     def __init__(self, device):
-        super().__init__(device, "online", "Online", "deviceState")
+        super().__init__(device, "online", "deviceState")
 
     @property
     def is_on(self):
@@ -192,12 +196,13 @@ class IntercomOnline(IntercomEntity, BinarySensorEntity):
 class IntercomDeviceStatus(IntercomEntity, SensorEntity):
     """The ``deviceState`` as unknown / online / rebooting / initializing."""
 
+    _attr_translation_key = "intercom_device_status"
     _attr_device_class = SensorDeviceClass.ENUM
     _attr_options = list(DEVICE_STATES.values())
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     def __init__(self, device):
-        super().__init__(device, "device_state", "Device status", "deviceState")
+        super().__init__(device, "device_state", "deviceState")
 
     @property
     def native_value(self):
@@ -207,12 +212,13 @@ class IntercomDeviceStatus(IntercomEntity, SensorEntity):
 class IntercomFirmware(IntercomEntity, SensorEntity):
     """The Intercom's firmware version; disabled by default."""
 
+    _attr_translation_key = "intercom_firmware"
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_entity_registry_enabled_default = False
     _attr_icon = "mdi:chip"
 
     def __init__(self, device):
-        super().__init__(device, "firmware", "Firmware", "version")
+        super().__init__(device, "firmware", "version")
 
     @property
     def native_value(self):
@@ -258,10 +264,11 @@ class IntercomActor(IntercomEntity):
 class IntercomMute(IntercomActor, SwitchEntity):
     """Mute the bell (``mute/1`` / ``mute/0``); the state follows ``muted``."""
 
+    _attr_translation_key = "intercom_mute"
     _attr_icon = "mdi:bell-off"
 
     def __init__(self, device):
-        super().__init__(device, "mute", "Mute doorbell", "muted")
+        super().__init__(device, "mute", "muted")
 
     @property
     def is_on(self):
@@ -281,10 +288,11 @@ class IntercomMute(IntercomActor, SwitchEntity):
 class IntercomActionButton(IntercomActor, ButtonEntity):
     """A button that sends one command to the Intercom or one of its outputs."""
 
+    _attr_translation_key = "intercom_output"
     _attr_icon = "mdi:gesture-tap-button"
 
-    def __init__(self, device, key, name, command, target=None):
-        super().__init__(device, key, name)
+    def __init__(self, device, key, command, target=None, name=None):
+        super().__init__(device, key, name=name)
         self._command_value = command
         self._target = target
 
@@ -295,10 +303,12 @@ class IntercomActionButton(IntercomActor, ButtonEntity):
 class IntercomReply(IntercomActionButton):
     """Play the voice reply of one slot (``playTts/{idx}``)."""
 
+    _attr_translation_key = "intercom_reply"
     _attr_icon = "mdi:account-voice"
 
     def __init__(self, device, index):
-        super().__init__(device, f"reply_{index}", f"Play reply {index + 1}", f"playTts/{index}")
+        super().__init__(device, f"reply_{index}", f"playTts/{index}")
+        self._attr_translation_placeholders = {"number": str(index + 1)}
         self._index = index
         self._state_key = "answers"
 
@@ -371,7 +381,8 @@ def device_buttons(hass, device, async_add_entities):
     created = set()
     for device in devices:
         if device.states.get("bell"):
-            button = IntercomActionButton(device, "dismiss", "Dismiss ringing", "answer")
+            button = IntercomActionButton(device, "dismiss", "answer")
+            button._attr_translation_key = "intercom_dismiss"
             button._attr_icon = "mdi:bell-cancel"
             entities.append(button)
         sub_controls = device.control.get("subControls")
@@ -385,7 +396,7 @@ def device_buttons(hass, device, async_add_entities):
             if not isinstance(uuid, str) or not uuid or (device.key, uuid) in created:
                 continue
             created.add((device.key, uuid))
-            entities.append(IntercomActionButton(device, f"{uuid}-output", sub.get("name") or "Output", "pulse", uuid))
+            entities.append(IntercomActionButton(device, f"{uuid}-output", "pulse", uuid, sub.get("name") or None))
 
     def new_replies(states):
         replies = []
