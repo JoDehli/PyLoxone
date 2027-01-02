@@ -3666,6 +3666,83 @@
   {
     "attributes": {
       "category": "Comfort",
+      "counts": {
+        "Closed": null,
+        "Open": null,
+        "Tilted": null
+      },
+      "device_type": "StatusMonitor",
+      "friendly_name": "Window Overview",
+      "icon": "mdi:list-status",
+      "inputs": [
+        {
+          "install_place": "North",
+          "name": "Window",
+          "room": "Parlour",
+          "status": null
+        },
+        {
+          "install_place": null,
+          "name": "Terrace Door",
+          "room": "Kitchen",
+          "status": null
+        },
+        {
+          "install_place": null,
+          "name": "Cellar Monitor",
+          "room": null,
+          "status": null
+        },
+        {
+          "install_place": null,
+          "name": "Skylight",
+          "room": "Bedroom",
+          "status": null
+        }
+      ],
+      "platform": "loxone",
+      "room": "Parlour",
+      "summary": null,
+      "undefined_count": null,
+      "uuid": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc001"
+    },
+    "device": {
+      "entry_type": "None",
+      "hw_version": null,
+      "manufacturer": "Loxone",
+      "model": "StatusMonitor",
+      "model_id": null,
+      "name": "Window Overview",
+      "suggested_area": "Parlour",
+      "sw_version": null,
+      "via_device": null
+    },
+    "device_identifiers": [
+      [
+        "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc001",
+        "loxone"
+      ]
+    ],
+    "disabled": false,
+    "domain": "sensor",
+    "entity_id": "sensor.parlour_window_overview",
+    "original_name": "Window Overview",
+    "registry": {
+      "capabilities": null,
+      "entity_category": "None",
+      "has_entity_name": false,
+      "original_device_class": null,
+      "original_icon": "mdi:list-status",
+      "supported_features": 0,
+      "translation_key": "status_monitor",
+      "unit_of_measurement": null
+    },
+    "state": "unknown",
+    "unique_id": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc001"
+  },
+  {
+    "attributes": {
+      "category": "Comfort",
       "device_type": "TextState",
       "friendly_name": "Status Text",
       "platform": "loxone",

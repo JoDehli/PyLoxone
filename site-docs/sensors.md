@@ -219,6 +219,28 @@ data:
 
 It fails for a setting that is set by the logic in Loxone Config.
 
+## Status monitor
+
+A `StatusMonitor` block watches several inputs and gives each of them a status, for example "Open" or "Closed". The sensor shows the most important status that an input has now, by the priority set in Loxone Config. The attributes are:
+
+| Attribute | Meaning |
+|---|---|
+| `summary` | The text of the Loxone app, for example `2 Open, 1 Tilted` |
+| `counts` | Number of inputs per status |
+| `inputs` | All inputs with `name`, `room`, `install_place` and `status`; not kept in the history |
+| `undefined_count` | Number of inputs without a matching status |
+
+The sensor is `unknown` if no input has a status with a name. The `status` of an input is `unconfigured` if the input is itself a status monitor that is not configured.
+
+For example, the names of all open windows as a template:
+
+```yaml
+{{ state_attr('sensor.window_overview', 'inputs')
+   | selectattr('status', 'eq', 'Open') | map(attribute='name') | join(', ') }}
+```
+
+Not tested on a real Miniserver yet.
+
 ## Maintenance counter
 
 The `Hourcounter` sensor shows the total operating time. Its attributes show the maintenance:

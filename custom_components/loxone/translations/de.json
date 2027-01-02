@@ -2549,6 +2549,52 @@
             "name": "UUID"
           }
         }
+      },
+      "status_monitor": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "counts": {
+            "name": "Anzahl pro Status"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "inputs": {
+            "name": "Eingänge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "summary": {
+            "name": "Zusammenfassung"
+          },
+          "undefined_count": {
+            "name": "Eingänge ohne Status"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
       }
     },
     "switch": {

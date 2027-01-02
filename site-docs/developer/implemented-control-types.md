@@ -54,7 +54,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Meter` | `controls/meters.py` → `sensor.py` | implemented | `totalDay` / `totalWeek` / …, `displayType`, `powerName`, `storageMax` and the `reset` command missing |
 | `PresenceDetector` | `controls/basic.py` → `binary_sensor.py` | implemented | `activeSince`, `locked`, `infoText` and `time` are the attributes `active_since`, `locked`, `locked_reason` and `overrun_time`; `activeUntil` and `lockedUntil`, which the spec does not name, are `active_until` and `locked_until`. `presence/{value}`, `deactivate/{value}` and `time/{value}` are the actions `loxone.activate_presence`, `loxone.deactivate_presence` and `loxone.set_presence_overrun_time`; the spec names no unit, they send seconds. The state `entries` of the `Tracker` sub-control is the activity log, which `loxone.get_control_history` returns (`tracker.py`). Command `{value}` is not used |
 | `CentralPresence` | – | missing | The structure file lists the type, but no commands |
-| `StatusMonitor` | – | missing | |
+| `StatusMonitor` | `controls/status_monitor.py` → `sensor` | implemented | Read-only. One sensor: the status with the lowest `prio` that an input has; `numState{id}`, `numDef` and `inputStates` are attributes. `color` is not used. For a status monitor as input, the app shows the text of that one; here it is the status that `inputStates` has. Not tested on a Miniserver |
 | `Tracker` | – | missing | Also a subcontrol of other types. Only those of a `PresenceDetector`, an `Alarm` and a `SmokeAlarm` are read, for their activity logs |
 
 ## Climate and ventilation

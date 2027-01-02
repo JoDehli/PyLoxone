@@ -2832,6 +2832,52 @@
   },
   {
     "attributes": {
+      "category": "Comfort",
+      "counts": {
+        "Closed": 2,
+        "Open": 1,
+        "Tilted": 1
+      },
+      "device_type": "StatusMonitor",
+      "friendly_name": "Window Overview",
+      "icon": "mdi:list-status",
+      "inputs": [
+        {
+          "install_place": "North",
+          "name": "Window",
+          "room": "Parlour",
+          "status": "Closed"
+        },
+        {
+          "install_place": null,
+          "name": "Terrace Door",
+          "room": "Kitchen",
+          "status": "Open"
+        },
+        {
+          "install_place": null,
+          "name": "Cellar Monitor",
+          "room": null,
+          "status": "Closed"
+        },
+        {
+          "install_place": null,
+          "name": "Skylight",
+          "room": "Bedroom",
+          "status": "Tilted"
+        }
+      ],
+      "platform": "loxone",
+      "room": "Parlour",
+      "summary": "1 Open, 1 Tilted, 2 Closed",
+      "undefined_count": 0,
+      "uuid": "5e1ec704-0080-4a7b-9c3d-1a2b3c4dc001"
+    },
+    "entity_id": "sensor.parlour_window_overview",
+    "state": "Open"
+  },
+  {
+    "attributes": {
       "device_class": "timestamp",
       "friendly_name": "PyLoxone Test Miniserver Loxone Last Keep Alive Message",
       "icon": "mdi:information-outline",
