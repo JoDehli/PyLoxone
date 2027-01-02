@@ -287,7 +287,9 @@ class LoxonePresenceSensor(LoxoneDigitalSensor):
     def __init__(self, control: dict):
         super().__init__(control)
         # Its log is a sub-control, so it has no ``hasHistory`` of its own.
-        self._set_history_max_entries({"hasHistory": tracker_max_entries(control)})
+        # The factory changes the type, but the log is found by the original one.
+        original = {**control, "type": "PresenceDetector"}
+        self._set_history_max_entries({"hasHistory": tracker_max_entries(original)})
         self._times: dict[str, str | None] = {}
         self._locked: bool | None = None
         self._locked_reason: str | None = None
