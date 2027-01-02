@@ -1,10 +1,10 @@
 # SPDX-FileCopyrightText: 2017-2026 Joachim Dehli and PyLoxone contributors
 # SPDX-License-Identifier: Apache-2.0
 
-"""The activity log of a presence detector.
+"""The activity log of a presence detector or an alarm.
 
-A ``PresenceDetector`` has no ``hasHistory``. Its log is the state ``entries``
-of its ``Tracker`` sub-control, which the Miniserver sends without a request.
+These controls have no ``hasHistory``. Their log is the state ``entries`` of
+their ``Tracker`` sub-control, which the Miniserver sends without a request.
 """
 
 from __future__ import annotations
@@ -17,10 +17,16 @@ from homeassistant.util import dt as dt_util
 # A line break inside the text of an entry.
 _LINE_BREAK = "\x14"
 
+# Controls with their log in a ``Tracker`` sub-control.
+_TRACKER_TYPES = frozenset({"Alarm", "PresenceDetector", "SmokeAlarm"})
+
+# The Loxone app shows the last two triggers of an alarm.
+_MAX_TRIGGERS = 2
+
 
 def _tracker(control: dict) -> dict:
-    """The sub-control with the log of a presence detector, or nothing."""
-    if control.get("type") == "PresenceDetector":
+    """The sub-control with the log of a control, or nothing."""
+    if control.get("type") in _TRACKER_TYPES:
         for sub in (control.get("subControls") or {}).values():
             if sub.get("type") == "Tracker":
                 return sub
@@ -28,12 +34,12 @@ def _tracker(control: dict) -> dict:
 
 
 def tracker_state_uuid(control: dict) -> str | None:
-    """The uuid of the state with the log of a presence detector."""
+    """The uuid of the state with the log of a control."""
     return (_tracker(control).get("states") or {}).get("entries")
 
 
 def tracker_max_entries(control: dict) -> int | None:
-    """The most entries the log of a presence detector can have."""
+    """The most entries the log of a control can have."""
     if not tracker_state_uuid(control):
         return None
     return (_tracker(control).get("details") or {}).get("maxEntries")
@@ -45,7 +51,7 @@ def miniserver_time_uuid(structure_file: dict | None) -> str | None:
 
 
 def presence_log_state_uuids(structure_file: dict | None) -> frozenset[str]:
-    """The uuids of the states needed to read the logs of presence detectors."""
+    """The uuids of the states needed to read the logs in the sub-controls."""
     uuids: set[str] = set()
     controls = list(((structure_file or {}).get("controls") or {}).values())
     while controls:
@@ -95,3 +101,28 @@ def parse_tracker_entries(raw: Any, time_zone: tzinfo) -> list[dict[str, Any]]:
     # By the full time: entries of one second keep their order.
     entries.sort(key=lambda item: item[0])
     return [{"ts": int(when.timestamp()), "what": text} for when, text in entries]
+
+
+def parse_alarm_start(raw: Any) -> datetime | None:
+    """The state ``startTime`` of an alarm, local to the Miniserver.
+
+    The Miniserver sends a text like ``2026-01-15 07:30:10``, which is empty
+    without an alarm.
+    """
+    try:
+        return datetime.fromisoformat(raw.strip()).replace(tzinfo=None)
+    except (AttributeError, ValueError):
+        return None
+
+
+def alarm_triggers(raw_entries: Any, started: datetime | None) -> list[str]:
+    """What triggered the alarm since ``started``: the last two, oldest first.
+
+    Both times are local to the Miniserver, so no time zone is needed.
+    """
+    if started is None:
+        return []
+    zone = dt_util.UTC
+    since = int(started.replace(tzinfo=zone).timestamp())
+    entries = parse_tracker_entries(raw_entries, zone)
+    return [entry["what"] for entry in entries if entry["ts"] >= since][-_MAX_TRIGGERS:]
