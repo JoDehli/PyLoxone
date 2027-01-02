@@ -175,7 +175,7 @@ class LoxoneSwitch(ControlEntity, SwitchEntity):
         super().__init__(control, model=model)
         self.states = control.get("states") or {}
         self._attr_state = STATE_UNKNOWN
-        self._attr_is_on = STATE_UNKNOWN
+        self._attr_is_on = None
 
         """Initialize the Loxone switch."""
         self._icon = None
@@ -202,7 +202,7 @@ class LoxoneSwitch(ControlEntity, SwitchEntity):
 
     def turn_off(self, **kwargs):
         """Turn the device off."""
-        if self._attr_is_on:
+        if self._attr_is_on is None or self._attr_is_on:
             self.hass.bus.fire(SENDDOMAIN, dict(uuid=self.uuidAction, value="Off"))
             self._attr_is_on = False
             self.schedule_update_ha_state()
