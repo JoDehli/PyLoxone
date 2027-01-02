@@ -80,7 +80,6 @@
         "title": "Loxone",
         "description": "Loxone Konfiguration",
         "data": {
-          "automatic_opening_contacts": "Loxone-Beschriftungen für Offen und Geschlossen automatisch auswerten",
           "username": "Benutzer",
           "port": "Port",
           "host": "Miniserver Ip",
@@ -93,7 +92,6 @@
           "irc_override_hours": "Raumregler: Dauer der manuellen Übersteuerung in Stunden"
         },
         "data_description": {
-          "automatic_opening_contacts": "Erkennt Tür- und Fensterkontakte anhand des Namens und eines vollständigen Beschriftungspaars für Offen und Geschlossen. Nach Änderungen in Loxone die Konfiguration auf den Miniserver laden und diesen Integrationseintrag neu laden.",
           "host": "Lokale IP-Adresse oder Hostname des Miniservers, `https://…` für TLS oder `connect.loxonecloud.com/` gefolgt von der Seriennummer für Loxone Remote Connect."
         }
       },
@@ -161,19 +159,17 @@
             "name": "Geräteklassen für Sensoren",
             "description": "Regeln für Sensoren, die nicht automatisch oder nicht wie gewünscht erkannt werden.",
             "data": {
-              "automatic_opening_contacts": "Loxone-Beschriftungen für Offen und Geschlossen automatisch auswerten",
               "sensor_device_class_keywords": "Eigene Schlüsselwörter"
             },
             "data_description": {
-              "automatic_opening_contacts": "Prüfe vor dem Aktivieren in einer bestehenden Installation, ob Vorlagen oder Automatisierungen den Kontaktzustand bereits umkehren. Eigene Schlüsselwörter können einzelne Kontakte auch bei deaktivierter Automatik zuordnen.",
-              "sensor_device_class_keywords": "Eine Regel pro Zeile oder durch Komma getrennt: Schlüsselwort=Geräteklasse, z. B. `feuchte=humidity` oder `druck=pressure`. Regeln prüfen Name oder Kategorie. Analoge Sensoren benötigen eine passende Einheit. Für Öffnungskontakte sind door, window, garage_door und opening verfügbar. Nur für einen Raum: Raum/Schlüsselwort, z. B. `keller/raumklima=humidity`. `*` steht für beliebigen Text."
+              "sensor_device_class_keywords": "Eine Regel pro Zeile oder durch Komma getrennt: Schlüsselwort=Geräteklasse, z. B. `feuchte=humidity` oder `druck=pressure`. Ein Sensor, dessen Name oder Kategorie das Schlüsselwort enthält, bekommt diese Geräteklasse, wenn seine Einheit passt. Nur für einen Raum: Raum/Schlüsselwort, z. B. `keller/raumklima=humidity`. `*` steht für beliebigen Text."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_sensor_keywords": "Ungültige Sensor-Regel. Format: Schlüsselwort=Geräteklasse, z. B. feuchte=humidity für einen analogen Sensor oder kontakt=window für einen Öffnungskontakt."
+      "invalid_sensor_keywords": "Ungültige Sensor-Regel. Format: Schlüsselwort=Geräteklasse mit einer Home-Assistant-Sensor-Geräteklasse, z. B. feuchte=humidity."
     }
   },
   "selector": {

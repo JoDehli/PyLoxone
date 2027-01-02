@@ -36,14 +36,13 @@ from homeassistant.helpers.entity import Entity
 from homeassistant.setup import async_setup_component
 
 from .const import (ATTR_AREA_CREATE, ATTR_CODE, ATTR_DEVICE,
-                    ATTR_UUID, ATTR_VALUE, CONF_AUTO_OPENING_CONTACTS,
-                    CONF_IRC_OVERRIDE_HOURS,
+                    ATTR_UUID, ATTR_VALUE, CONF_IRC_OVERRIDE_HOURS,
                     CONF_IRC_SETPOINT_MODE,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
-                    CONF_SCENE_GEN_DELAY, CONF_VERIFY_SSL, CONFIG_ENTRY_VERSION, DEFAULT,
+                    CONF_SCENE_GEN_DELAY, CONF_VERIFY_SSL, DEFAULT,
                     DEFAULT_DELAY_SCENE, DEFAULT_IRC_OVERRIDE_HOURS,
                     DEFAULT_IRC_SETPOINT_MODE, DEFAULT_PORT, DEFAULT_VERIFY_SSL,
-                    DOMAIN, EVENT, LOXONE_PLATFORMS, OPENING_CONTACTS_MINOR_VERSION,
+                    DOMAIN, EVENT, LOXONE_PLATFORMS,
                     SECUREDSENDDOMAIN, SENDDOMAIN, SERVICE_REFRESH_TOKEN, cfmt)
 from .coordinator import (LoxoneCoordinator, clear_stored_token,
                           is_user_blocked, is_user_disabled,
@@ -532,9 +531,7 @@ async def async_setup(hass, config):
 async def async_migrate_entry(hass, config_entry):
     """Migrate a config entry using Home Assistant's supported update API."""
     old_version = config_entry.version
-    old_minor_version = config_entry.minor_version
     version = old_version
-    minor_version = old_minor_version
     options = dict(config_entry.options)
 
     if version == 1:
@@ -562,15 +559,9 @@ async def async_migrate_entry(hass, config_entry):
         version = 5
         _LOGGER.info("Migration to version %s successful", 5)
 
-    if version == CONFIG_ENTRY_VERSION and (
-        version != old_version or minor_version < OPENING_CONTACTS_MINOR_VERSION
-    ):
-        options.setdefault(CONF_AUTO_OPENING_CONTACTS, False)
-        minor_version = OPENING_CONTACTS_MINOR_VERSION
-
-    if (version, minor_version) != (old_version, old_minor_version):
+    if version != old_version:
         hass.config_entries.async_update_entry(
-            config_entry, options=options, version=version, minor_version=minor_version
+            config_entry, options=options, version=version
         )
     return True
 

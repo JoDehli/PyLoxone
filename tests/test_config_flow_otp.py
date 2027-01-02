@@ -362,15 +362,9 @@ def _assert_token_only_entry(result):
 
 
 class TestSetup:
-    @pytest.mark.parametrize("opening_contacts", [None, False])
-    async def test_without_two_step(self, hass, enable_custom_integrations, opening_contacts):
+    async def test_without_two_step(self, hass, enable_custom_integrations):
         flow_id = await _start_setup(hass)
-        user_input = dict(_SETUP_INPUT)
-        if opening_contacts is not None:
-            user_input["automatic_opening_contacts"] = opening_contacts
-        result = await _submit(hass, flow_id, user_input)
-        _assert_token_only_entry(result)
-        assert result["options"]["automatic_opening_contacts"] is (opening_contacts is None)
+        _assert_token_only_entry(await _submit(hass, flow_id, _SETUP_INPUT))
 
     async def test_code_is_asked_without_a_reauth(
         self, hass, enable_custom_integrations

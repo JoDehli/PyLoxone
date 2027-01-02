@@ -38,15 +38,15 @@ from pyloxone_api.exceptions import (LoxoneConnectionClosedOk,
                                      LoxoneTwoStepError,
                                      LoxoneUnauthorisedError)
 
-from .const import (CONF_AUTO_OPENING_CONTACTS, CONF_IRC_OVERRIDE_HOURS, CONF_IRC_SETPOINT_MODE,
+from .const import (CONF_IRC_OVERRIDE_HOURS, CONF_IRC_SETPOINT_MODE,
                     CONF_LIGHTCONTROLLER_SUBCONTROLS_GEN, CONF_SCENE_GEN,
                     CONF_OTP, CONF_SCENE_GEN_DELAY, CONF_SENSOR_KEYWORDS,
-                    CONF_VERIFY_SSL, CONFIG_ENTRY_VERSION, DEFAULT_DELAY_SCENE, DEFAULT_IP,
+                    CONF_VERIFY_SSL, DEFAULT_DELAY_SCENE, DEFAULT_IP,
                     DEFAULT_IRC_OVERRIDE_HOURS, DEFAULT_IRC_SETPOINT_MODE,
                     DEFAULT_PORT, DEFAULT_SENSOR_KEYWORDS,
                     DEFAULT_VERIFY_SSL, DOMAIN,
                     IRC_SETPOINT_COMFORT_OFFSET, IRC_SETPOINT_MANUAL_OVERRIDE,
-                    OPENING_CONTACTS_MINOR_VERSION, SECTION_SENSOR_KEYWORDS)
+                    SECTION_SENSOR_KEYWORDS)
 from .coordinator import CLIENT_INFO, cleared_token_data, is_user_blocked
 from .helpers import parse_sensor_keyword_rules
 
@@ -109,7 +109,6 @@ DATA_SCHEMA_SETUP = vol.Schema(
             NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=1, max=65535)
         ),
         vol.Required(CONF_VERIFY_SSL, default=DEFAULT_VERIFY_SSL): BooleanSelector(),
-        vol.Optional(CONF_AUTO_OPENING_CONTACTS, default=True): BooleanSelector(),
         vol.Required(CONF_SCENE_GEN, default=True): BooleanSelector(),
         vol.Optional(CONF_SCENE_GEN_DELAY, default=DEFAULT_DELAY_SCENE): NumberSelector(
             NumberSelectorConfig(mode=NumberSelectorMode.BOX, min=3)
@@ -186,17 +185,9 @@ async def options_schema(handler: SchemaCommonFlowHandler) -> vol.Schema:
             "suggested_value": handler.options.get(CONF_SENSOR_KEYWORDS, DEFAULT_SENSOR_KEYWORDS)
         },
     )
-    automatic_contacts = vol.Optional(
-        CONF_AUTO_OPENING_CONTACTS,
-        default=handler.options.get(CONF_AUTO_OPENING_CONTACTS, False),
-    )
     text = TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT, multiline=True))
     return DATA_SCHEMA_OPTIONS.extend(
-        {
-            vol.Required(SECTION_SENSOR_KEYWORDS): section(
-                vol.Schema({automatic_contacts: BooleanSelector(), keywords: text})
-            )
-        }
+        {vol.Required(SECTION_SENSOR_KEYWORDS): section(vol.Schema({keywords: text}))}
     )
 
 
@@ -305,8 +296,7 @@ OPTIONS_FLOW = {
 class LoxoneFlowHandler(SchemaConfigFlowHandler, domain=DOMAIN):
     """Handle Loxone config flow."""
 
-    VERSION = CONFIG_ENTRY_VERSION
-    MINOR_VERSION = OPENING_CONTACTS_MINOR_VERSION
+    VERSION = 5
     # The user steps log in and can branch to the code step, which a schema
     # flow cannot express, so they are written out below.
     config_flow: dict[str, SchemaFlowFormStep] = {}
@@ -465,7 +455,6 @@ class LoxoneFlowHandler(SchemaConfigFlowHandler, domain=DOMAIN):
         if self._endpoint_configured(options):
             return self.async_abort(reason="already_configured")
         options.pop(CONF_PASSWORD, None)
-        options.setdefault(CONF_AUTO_OPENING_CONTACTS, True)
         # Not the schema flow's ``async_create_entry``: it cannot set ``data``.
         return super(SchemaConfigFlowHandler, self).async_create_entry(
             title=self.async_config_entry_title(options),
@@ -529,5 +518,4 @@ class LoxoneFlowHandler(SchemaConfigFlowHandler, domain=DOMAIN):
             )
         except SchemaFlowError:
             return self.async_abort(reason="invalid_import")
-        options.setdefault(CONF_AUTO_OPENING_CONTACTS, True)
         return self.async_create_entry(options)

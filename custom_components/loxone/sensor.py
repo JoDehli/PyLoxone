@@ -40,8 +40,7 @@ from homeassistant.util import dt as dt_util
 from homeassistant.const import Platform
 from .const import (CLIMATE_DEMAND_KEY, CLIMATE_EVENT, CONF_ACTIONID,
                     CONF_SENSOR_KEYWORDS, DOMAIN, EVENT, SENDDOMAIN,
-                    OPENING_CONTACT_DEVICE_CLASSES, SUPPORT_ALARM_CLOCK,
-                    SUPPORT_DAYTIMER_OVERRIDE,
+                    SUPPORT_ALARM_CLOCK, SUPPORT_DAYTIMER_OVERRIDE,
                     THROTTLE_KEEP_ALIVE_TIME)
 from .climate_controller import (ACTIONS as CLIMATE_CONTROLLER_ACTIONS,
                                  ClimateControllerMixin, async_handle_action)
@@ -50,9 +49,8 @@ from .controls.alarm_clock import ACTIONS as ALARM_CLOCK_ACTIONS
 from .controls.base import ControlEntity
 from .controls.daytimer import ACTIONS as DAYTIMER_ACTIONS
 from .helpers import (clean_unit, get_datetime_from_loxone, get_device,
-                      get_or_create_device, keyword_in, parse_loxone_state_code,
-                      parse_sensor_keyword_rules, room_keyword_matches,
-                      temperature_unit_from_format)
+                      get_or_create_device, parse_loxone_state_code,
+                      parse_sensor_keyword_rules, temperature_unit_from_format)
 from .issues import MESSAGE_CENTER_ISSUE_KEY, message_center_issue_ids
 from .miniserver import get_miniserver_from_hass
 from custom_components.loxone import LoxoneEntity, miniserver
@@ -230,8 +228,6 @@ def build_custom_descriptions(
     """
     descriptions = []
     for keyword, device_class_str in rules:
-        if device_class_str in OPENING_CONTACT_DEVICE_CLASSES:
-            continue
         device_class = SensorDeviceClass(device_class_str)
         units = DEVICE_CLASS_UNITS.get(device_class)
         if not units:
@@ -247,6 +243,33 @@ def build_custom_descriptions(
             )
         )
     return tuple(descriptions)
+
+
+def _wildcard(text: str) -> str:
+    """Regular expression for ``text``, where only ``*`` is special."""
+    return ".*".join(re.escape(part) for part in re.split(r"\*+", text))
+
+
+def _keyword_in(keyword: str, text: str) -> bool:
+    """Whether ``keyword`` is anywhere in ``text``."""
+    if "*" not in keyword:
+        return keyword in text
+    return re.search(_wildcard(keyword), text) is not None
+
+
+def _room_rule_matches(rule: str, room: str, name: str, category: str) -> bool:
+    """Whether ``room/keyword`` applies; the room must be the whole room name.
+
+    Every slash is tried, as a room or a sensor can have one in its name.
+    """
+    parts = rule.split("/")
+    for i in range(1, len(parts)):
+        keyword = "/".join(parts[i:]).strip()
+        if re.fullmatch(_wildcard("/".join(parts[:i]).strip()), room) and (
+            _keyword_in(keyword, name) or _keyword_in(keyword, category)
+        ):
+            return True
+    return False
 
 
 def match_sensor_description(
@@ -272,11 +295,11 @@ def match_sensor_description(
             continue
         if not desc.category_keywords and not desc.name_keywords:
             return desc
-        cat_match = any(keyword_in(kw, cat_lower) for kw in desc.category_keywords)
-        name_match = any(keyword_in(kw, name_lower) for kw in desc.name_keywords)
+        cat_match = any(_keyword_in(kw, cat_lower) for kw in desc.category_keywords)
+        name_match = any(_keyword_in(kw, name_lower) for kw in desc.name_keywords)
         if cat_match or name_match:
             return desc
-        if any(room_keyword_matches(kw, room_lower, name_lower, cat_lower) for kw in desc.name_keywords):
+        if any(_room_rule_matches(kw, room_lower, name_lower, cat_lower) for kw in desc.name_keywords):
             return desc
     return None
 
