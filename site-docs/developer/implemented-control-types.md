@@ -26,7 +26,7 @@ Types marked `controls/…` are registered in the `controls/` package (see [Addi
 | `Window` | `controls/covers.py` → `cover.py` | implemented | `open/on`, `open/off`, `close/on` and `close/off` are used by the action `loxone.step_cover`. `slightlyOpen/` is exposed as the service `loxone.window_slightly_open`; `lockedReason` and the window type are read as attributes |
 | `Gate` | `controls/covers.py` → `cover.py` | implemented | `preventOpen` / `preventClose` are the attributes `prevent_open` / `prevent_close`. `partiallyOpen` (spelled as in the Loxone web interface, `PartiallyOpen` in the structure file) is used by the action `loxone.gate_partially_open`; the command was checked on a Miniserver from a closed gate. Commands `forceOpen`, `forceClose`, `getState` not used |
 | `WindowMonitor` | `controls/window_monitor.py` → `binary_sensor.py`, `sensor.py` | implemented | |
-| `CentralJalousie`, `CentralWindow`, `CentralGate` | – | missing | Same `selectedcontrols/{ids}/{command}` scheme as `CentralLightController` |
+| `CentralJalousie`, `CentralWindow`, `CentralGate` | `controls/central.py` → `cover` | partial | One cover entity each, same `selectedcontrols/{ids}/{command}` scheme as `CentralLightController`: `FullUp`/`FullDown`, `fullopen`/`fullclose`, `open`/`close`, and `stop`. For `CentralJalousie` also `shade`, `auto` and `NoAuto` with the existing blind actions. Position and movement come from the members. Not used: `safetyActive` of `CentralJalousie` (in the Loxone app, not in the structure file), and `moveToPosition`, `slightlyOpen`, `toggle`, `protection` and the `open/[on/off]`, `close/[on/off]` commands of `CentralWindow` |
 
 ## Switches and inputs
 

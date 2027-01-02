@@ -53,7 +53,7 @@ For the `light` entity of a `LightControllerV2`. The IDs of the moods are in the
 
 ## Blinds, windows and gates
 
-For `cover` entities.
+For `cover` entities. The sun automation and shading actions also work on the central object for blinds, for all its members.
 
 | Action | What it does | Fields |
 |---|---|---|
