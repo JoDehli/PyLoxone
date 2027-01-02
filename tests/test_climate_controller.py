@@ -30,7 +30,6 @@ def controller(hass, loxapp3, monkeypatch, mock_connection, mock_entry, setup_lo
 
     async def _setup(ctype=HVAC, type_="ClimateControllerUS", states=STATES, **details):
         control = next(c for c in loxapp3["controls"].values() if c["type"] == type_)
-        # The structure is shared by all tests, so every change is undone.
         monkeypatch.setitem(control, "states", {state: f"hvac-{state}" for state in states})
         details = {
             "type": 0, "ctype": ctype, "capabilities": 51,

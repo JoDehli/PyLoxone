@@ -18,6 +18,7 @@ def test_registry_has_types_to_check():
 
 
 @pytest.mark.parametrize("doc", [IMPLEMENTED, SUPPORTED], ids=["developer", "user"])
-@pytest.mark.parametrize("control_type", REGISTERED_TYPES)
-def test_registered_type_is_documented(doc, control_type):
-    assert f"`{control_type}`" in doc.read_text(encoding="utf-8"), f"{control_type} missing in {doc.name}"
+def test_registered_types_are_documented(doc):
+    text = doc.read_text(encoding="utf-8")
+    missing = [control_type for control_type in REGISTERED_TYPES if f"`{control_type}`" not in text]
+    assert not missing, f"missing in {doc.name}: {missing}"
