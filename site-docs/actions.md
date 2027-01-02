@@ -132,6 +132,8 @@ For the `binary_sensor` entity of a `SmokeAlarm`, see [Fire and water alarm](adv
 | `loxone.smoke_alarm_stop_service_mode` | Ends the service mode | – |
 | `loxone.smoke_alarm_start_test` | Starts a test alarm. **Warning:** this can set off the real sirens and your automations. Needs Miniserver 10.3 or newer. | – |
 
+These actions send no password, so they do not work if the block needs a visualization password. Use `loxone.event_secured_websocket_command` instead.
+
 ## Schedule and alarm clock
 
 For the `sensor` entity of a `Daytimer`, see [Schedule (Daytimer)](sensors.md#schedule-daytimer), or of an `AlarmClock`, see [Alarm clock](sensors.md#alarm-clock).
