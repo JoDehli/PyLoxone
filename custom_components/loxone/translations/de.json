@@ -431,6 +431,43 @@
             "name": "UUID"
           }
         }
+      },
+      "wallbox": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_key": {
+            "name": "Loxone-Zustand"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
       }
     },
     "button": {
@@ -1390,6 +1427,43 @@
             "name": "UUID"
           }
         }
+      },
+      "wallbox": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "state_key": {
+            "name": "Loxone-Zustand"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
       }
     },
     "select": {
@@ -1495,6 +1569,9 @@
           },
           "room": {
             "name": "Raum"
+          },
+          "state_key": {
+            "name": "Loxone-Zustand"
           },
           "state_uuid": {
             "name": "Zustands-UUID"
@@ -2691,6 +2768,163 @@
             "name": "UUID"
           }
         }
+      },
+      "wallbox": {
+        "state_attributes": {
+          "allowed_by_logic": {
+            "name": "Laden wird in Loxone durch die Logik erlaubt"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "charging": {
+            "name": "Lädt"
+          },
+          "charging_power": {
+            "name": "Ladeleistung"
+          },
+          "currency": {
+            "name": "Währung"
+          },
+          "device_type": {
+            "name": "Gerätetyp"
+          },
+          "energy_unit": {
+            "name": "Einheit der Energie"
+          },
+          "history_max_entries": {
+            "name": "Maximale Verlaufseinträge"
+          },
+          "limit": {
+            "name": "Limit"
+          },
+          "limited_by": {
+            "name": "Begrenzt durch"
+          },
+          "load_shedding": {
+            "name": "Lastabwurf",
+            "state": {
+              "none": "Keiner",
+              "paused": "Laden pausiert",
+              "reduced": "Ladeleistung reduziert"
+            }
+          },
+          "locked": {
+            "name": "Gesperrt"
+          },
+          "locked_reason": {
+            "name": "Sperrgrund"
+          },
+          "loxone_icon": {
+            "name": "Loxone-Symbol"
+          },
+          "managed": {
+            "name": "Von einem Wallbox Manager verwaltet"
+          },
+          "max_limit": {
+            "name": "Höchstes Limit"
+          },
+          "meter_reading": {
+            "name": "Zählerstand"
+          },
+          "min_limit": {
+            "name": "Niedrigstes Limit"
+          },
+          "mode": {
+            "name": "Lademodus"
+          },
+          "mode_id": {
+            "name": "Modus-ID"
+          },
+          "modes": {
+            "name": "Modi"
+          },
+          "phase_switching": {
+            "name": "Phasenumschaltung"
+          },
+          "platform": {
+            "name": "Plattform"
+          },
+          "power_unit": {
+            "name": "Einheit der Leistung"
+          },
+          "price_per_hour": {
+            "name": "Preis pro Stunde"
+          },
+          "price_per_kwh": {
+            "name": "Preis pro kWh"
+          },
+          "priority": {
+            "name": "Priorität"
+          },
+          "room": {
+            "name": "Raum"
+          },
+          "session_approved_by": {
+            "name": "Freigegeben durch"
+          },
+          "session_connected_at": {
+            "name": "Verbunden seit"
+          },
+          "session_disconnected_at": {
+            "name": "Getrennt um"
+          },
+          "session_energy": {
+            "name": "Geladene Energie"
+          },
+          "session_power": {
+            "name": "Leistung der Ladesitzung"
+          },
+          "session_price": {
+            "name": "Ladekosten"
+          },
+          "session_requested_energy": {
+            "name": "Gewünschte Energie"
+          },
+          "session_started_at": {
+            "name": "Laden zuletzt freigegeben um"
+          },
+          "session_user": {
+            "name": "Benutzer-ID"
+          },
+          "session_vehicle": {
+            "name": "Fahrzeug-ID"
+          },
+          "state_key": {
+            "name": "Loxone-Zustand"
+          },
+          "state_of_charge": {
+            "name": "Ladestand"
+          },
+          "state_uuid": {
+            "name": "Zustands-UUID"
+          },
+          "temporary_limitation": {
+            "name": "Vorübergehende Begrenzung",
+            "state": {
+              "none": "Keine",
+              "blocked": "Laden pausiert",
+              "reduced": "Ladeleistung reduziert",
+              "increased": "Ladeleistung erhöht",
+              "start_delayed": "Ladestart verzögert"
+            }
+          },
+          "unplug_mode": {
+            "name": "Modus nach dem Trennen"
+          },
+          "unplug_mode_id": {
+            "name": "ID des Modus nach dem Trennen"
+          },
+          "unplug_modes": {
+            "name": "Modi nach dem Trennen"
+          },
+          "uuid": {
+            "name": "UUID"
+          },
+          "vehicle_connected": {
+            "name": "Fahrzeug verbunden"
+          }
+        }
       }
     },
     "text": {
@@ -3728,6 +3962,36 @@
         "wake_volume_rising": {
           "name": "Ansteigende Lautstärke",
           "description": "Leise beginnen und lauter werden."
+        }
+      }
+    },
+    "set_wallbox_mode": {
+      "name": "Wallbox: Lademodus festlegen",
+      "description": "Legt den Lademodus einer Loxone Wallbox fest.",
+      "fields": {
+        "mode": {
+          "name": "Modus",
+          "description": "Name oder ID eines Lademodus."
+        }
+      }
+    },
+    "set_wallbox_limit": {
+      "name": "Wallbox: manuelles Limit festlegen",
+      "description": "Legt das Ladelimit einer Loxone Wallbox fest und wechselt in den manuellen Modus.",
+      "fields": {
+        "limit": {
+          "name": "Limit",
+          "description": "Ladeleistung in kW, innerhalb des Bereichs, den die Wallbox erlaubt."
+        }
+      }
+    },
+    "set_wallbox_unplug_mode": {
+      "name": "Wallbox: Modus nach dem Trennen festlegen",
+      "description": "Legt fest, in welchen Lademodus eine Loxone Wallbox wechselt, wenn das Fahrzeug getrennt wird.",
+      "fields": {
+        "mode": {
+          "name": "Modus",
+          "description": "Name oder ID eines Lademodus, oder 0, um den aktiven Modus beizubehalten. Der manuelle Modus ist nicht möglich."
         }
       }
     },

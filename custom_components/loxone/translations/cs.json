@@ -431,6 +431,43 @@
             "name": "UUID"
           }
         }
+      },
+      "wallbox": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_key": {
+            "name": "Stav Loxone"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
       }
     },
     "button": {
@@ -1390,6 +1427,43 @@
             "name": "UUID"
           }
         }
+      },
+      "wallbox": {
+        "state_attributes": {
+          "category": {
+            "name": "Kategorie"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "state_key": {
+            "name": "Stav Loxone"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
       }
     },
     "select": {
@@ -1495,6 +1569,9 @@
           },
           "room": {
             "name": "Místnost"
+          },
+          "state_key": {
+            "name": "Stav Loxone"
           },
           "state_uuid": {
             "name": "UUID stavu"
@@ -2691,6 +2768,163 @@
             "name": "UUID"
           }
         }
+      },
+      "wallbox": {
+        "state_attributes": {
+          "allowed_by_logic": {
+            "name": "Nabíjení povoluje logika v Loxone"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "charging": {
+            "name": "Nabíjí se"
+          },
+          "charging_power": {
+            "name": "Nabíjecí výkon"
+          },
+          "currency": {
+            "name": "Měna"
+          },
+          "device_type": {
+            "name": "Typ zařízení"
+          },
+          "energy_unit": {
+            "name": "Jednotka energie"
+          },
+          "history_max_entries": {
+            "name": "Maximální počet záznamů historie"
+          },
+          "limit": {
+            "name": "Limit"
+          },
+          "limited_by": {
+            "name": "Omezeno"
+          },
+          "load_shedding": {
+            "name": "Odlehčení zátěže",
+            "state": {
+              "none": "Žádné",
+              "paused": "Nabíjení pozastaveno",
+              "reduced": "Nabíjecí výkon snížen"
+            }
+          },
+          "locked": {
+            "name": "Zamčeno"
+          },
+          "locked_reason": {
+            "name": "Důvod uzamčení"
+          },
+          "loxone_icon": {
+            "name": "Ikona Loxone"
+          },
+          "managed": {
+            "name": "Spravováno pomocí Wallbox Manager"
+          },
+          "max_limit": {
+            "name": "Nejvyšší limit"
+          },
+          "meter_reading": {
+            "name": "Stav měřiče"
+          },
+          "min_limit": {
+            "name": "Nejnižší limit"
+          },
+          "mode": {
+            "name": "Režim nabíjení"
+          },
+          "mode_id": {
+            "name": "ID režimu"
+          },
+          "modes": {
+            "name": "Režimy"
+          },
+          "phase_switching": {
+            "name": "Přepínání fází"
+          },
+          "platform": {
+            "name": "Platforma"
+          },
+          "power_unit": {
+            "name": "Jednotka výkonu"
+          },
+          "price_per_hour": {
+            "name": "Cena za hodinu"
+          },
+          "price_per_kwh": {
+            "name": "Cena za kWh"
+          },
+          "priority": {
+            "name": "Priorita"
+          },
+          "room": {
+            "name": "Místnost"
+          },
+          "session_approved_by": {
+            "name": "Schválil"
+          },
+          "session_connected_at": {
+            "name": "Připojeno od"
+          },
+          "session_disconnected_at": {
+            "name": "Odpojeno v"
+          },
+          "session_energy": {
+            "name": "Nabitá energie"
+          },
+          "session_power": {
+            "name": "Výkon nabíjení v relaci"
+          },
+          "session_price": {
+            "name": "Cena nabíjení"
+          },
+          "session_requested_energy": {
+            "name": "Požadovaná energie"
+          },
+          "session_started_at": {
+            "name": "Nabíjení naposledy povoleno v"
+          },
+          "session_user": {
+            "name": "ID uživatele"
+          },
+          "session_vehicle": {
+            "name": "ID vozidla"
+          },
+          "state_key": {
+            "name": "Stav Loxone"
+          },
+          "state_of_charge": {
+            "name": "Stav nabití"
+          },
+          "state_uuid": {
+            "name": "UUID stavu"
+          },
+          "temporary_limitation": {
+            "name": "Dočasné omezení",
+            "state": {
+              "none": "Žádné",
+              "blocked": "Nabíjení pozastaveno",
+              "reduced": "Nabíjecí výkon snížen",
+              "increased": "Nabíjecí výkon zvýšen",
+              "start_delayed": "Začátek nabíjení odložen"
+            }
+          },
+          "unplug_mode": {
+            "name": "Režim po odpojení"
+          },
+          "unplug_mode_id": {
+            "name": "ID režimu po odpojení"
+          },
+          "unplug_modes": {
+            "name": "Režimy po odpojení"
+          },
+          "uuid": {
+            "name": "UUID"
+          },
+          "vehicle_connected": {
+            "name": "Vozidlo připojeno"
+          }
+        }
       }
     },
     "text": {
@@ -3728,6 +3962,36 @@
         "wake_volume_rising": {
           "name": "Stoupající hlasitost",
           "description": "Začít potichu a postupně zesilovat."
+        }
+      }
+    },
+    "set_wallbox_mode": {
+      "name": "Wallbox: nastavit režim nabíjení",
+      "description": "Nastaví režim nabíjení wallboxu Loxone.",
+      "fields": {
+        "mode": {
+          "name": "Režim",
+          "description": "Název nebo ID režimu nabíjení."
+        }
+      }
+    },
+    "set_wallbox_limit": {
+      "name": "Wallbox: nastavit ruční limit",
+      "description": "Nastaví limit nabíjení wallboxu Loxone a přepne na ruční režim.",
+      "fields": {
+        "limit": {
+          "name": "Limit",
+          "description": "Nabíjecí výkon v kW v rozsahu, který wallbox povoluje."
+        }
+      }
+    },
+    "set_wallbox_unplug_mode": {
+      "name": "Wallbox: nastavit režim po odpojení",
+      "description": "Nastaví režim nabíjení, na který wallbox Loxone přejde po odpojení vozidla.",
+      "fields": {
+        "mode": {
+          "name": "Režim",
+          "description": "Název nebo ID režimu nabíjení, nebo 0 pro zachování aktuálního režimu. Ruční režim není možný."
         }
       }
     },

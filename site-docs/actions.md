@@ -116,6 +116,16 @@ For the `binary_sensor` entity of a `PresenceDetector`, see [Presence on or off 
 | `loxone.activate_presence`, `loxone.deactivate_presence` | Turns presence on or off for a while | **`duration`** |
 | `loxone.set_presence_overrun_time` | Sets how long presence stays on after the last detection | **`duration`** |
 
+## Wallbox
+
+For the `switch` entity of a `Wallbox2`, see [Wallbox](advanced.md#wallbox). Not tested on a real Miniserver yet.
+
+| Action | What it does | Fields |
+|---|---|---|
+| `loxone.set_wallbox_mode` | Sets the charging mode | **`mode`** |
+| `loxone.set_wallbox_limit` | Sets the charging limit in kW and changes to the manual mode | **`limit`** |
+| `loxone.set_wallbox_unplug_mode` | Sets the charging mode for when the vehicle is unplugged | **`mode`** |
+
 ## Burglar alarm
 
 For the `alarm_control_panel` entity of an `Alarm`, see [Burglar alarm](advanced.md#burglar-alarm). Acknowledging and arming at once also work on the central object (`CentralAlarm`). Not tested on a real Miniserver yet: acknowledging and the central object.

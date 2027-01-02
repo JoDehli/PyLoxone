@@ -431,6 +431,43 @@
             "name": "UUID"
           }
         }
+      },
+      "wallbox": {
+        "state_attributes": {
+          "category": {
+            "name": "Category"
+          },
+          "device_type": {
+            "name": "Device type"
+          },
+          "history_max_entries": {
+            "name": "Maximum history entries"
+          },
+          "locked": {
+            "name": "Locked"
+          },
+          "locked_reason": {
+            "name": "Lock reason"
+          },
+          "loxone_icon": {
+            "name": "Loxone icon"
+          },
+          "platform": {
+            "name": "Platform"
+          },
+          "room": {
+            "name": "Room"
+          },
+          "state_key": {
+            "name": "Loxone state"
+          },
+          "state_uuid": {
+            "name": "State UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
       }
     },
     "button": {
@@ -1390,6 +1427,43 @@
             "name": "UUID"
           }
         }
+      },
+      "wallbox": {
+        "state_attributes": {
+          "category": {
+            "name": "Category"
+          },
+          "device_type": {
+            "name": "Device type"
+          },
+          "history_max_entries": {
+            "name": "Maximum history entries"
+          },
+          "locked": {
+            "name": "Locked"
+          },
+          "locked_reason": {
+            "name": "Lock reason"
+          },
+          "loxone_icon": {
+            "name": "Loxone icon"
+          },
+          "platform": {
+            "name": "Platform"
+          },
+          "room": {
+            "name": "Room"
+          },
+          "state_key": {
+            "name": "Loxone state"
+          },
+          "state_uuid": {
+            "name": "State UUID"
+          },
+          "uuid": {
+            "name": "UUID"
+          }
+        }
       }
     },
     "select": {
@@ -1495,6 +1569,9 @@
           },
           "room": {
             "name": "Room"
+          },
+          "state_key": {
+            "name": "Loxone state"
           },
           "state_uuid": {
             "name": "State UUID"
@@ -2691,6 +2768,163 @@
             "name": "UUID"
           }
         }
+      },
+      "wallbox": {
+        "state_attributes": {
+          "allowed_by_logic": {
+            "name": "Charging allowed by the logic in Loxone"
+          },
+          "category": {
+            "name": "Category"
+          },
+          "charging": {
+            "name": "Charging"
+          },
+          "charging_power": {
+            "name": "Charging power"
+          },
+          "currency": {
+            "name": "Currency"
+          },
+          "device_type": {
+            "name": "Device type"
+          },
+          "energy_unit": {
+            "name": "Energy unit"
+          },
+          "history_max_entries": {
+            "name": "Maximum history entries"
+          },
+          "limit": {
+            "name": "Limit"
+          },
+          "limited_by": {
+            "name": "Limited by"
+          },
+          "load_shedding": {
+            "name": "Load shedding",
+            "state": {
+              "none": "None",
+              "paused": "Charging paused",
+              "reduced": "Charging power reduced"
+            }
+          },
+          "locked": {
+            "name": "Locked"
+          },
+          "locked_reason": {
+            "name": "Lock reason"
+          },
+          "loxone_icon": {
+            "name": "Loxone icon"
+          },
+          "managed": {
+            "name": "Managed by a Wallbox Manager"
+          },
+          "max_limit": {
+            "name": "Highest limit"
+          },
+          "meter_reading": {
+            "name": "Meter reading"
+          },
+          "min_limit": {
+            "name": "Lowest limit"
+          },
+          "mode": {
+            "name": "Charging mode"
+          },
+          "mode_id": {
+            "name": "Mode ID"
+          },
+          "modes": {
+            "name": "Modes"
+          },
+          "phase_switching": {
+            "name": "Phase switching"
+          },
+          "platform": {
+            "name": "Platform"
+          },
+          "power_unit": {
+            "name": "Power unit"
+          },
+          "price_per_hour": {
+            "name": "Price per hour"
+          },
+          "price_per_kwh": {
+            "name": "Price per kWh"
+          },
+          "priority": {
+            "name": "Priority"
+          },
+          "room": {
+            "name": "Room"
+          },
+          "session_approved_by": {
+            "name": "Approved by"
+          },
+          "session_connected_at": {
+            "name": "Connected since"
+          },
+          "session_disconnected_at": {
+            "name": "Disconnected at"
+          },
+          "session_energy": {
+            "name": "Charged energy"
+          },
+          "session_power": {
+            "name": "Session power"
+          },
+          "session_price": {
+            "name": "Charging cost"
+          },
+          "session_requested_energy": {
+            "name": "Requested energy"
+          },
+          "session_started_at": {
+            "name": "Charging last enabled at"
+          },
+          "session_user": {
+            "name": "User ID"
+          },
+          "session_vehicle": {
+            "name": "Vehicle ID"
+          },
+          "state_key": {
+            "name": "Loxone state"
+          },
+          "state_of_charge": {
+            "name": "State of charge"
+          },
+          "state_uuid": {
+            "name": "State UUID"
+          },
+          "temporary_limitation": {
+            "name": "Temporary limitation",
+            "state": {
+              "none": "None",
+              "blocked": "Charging paused",
+              "reduced": "Charging power reduced",
+              "increased": "Charging power increased",
+              "start_delayed": "Charging start delayed"
+            }
+          },
+          "unplug_mode": {
+            "name": "Mode after unplugging"
+          },
+          "unplug_mode_id": {
+            "name": "ID of the mode after unplugging"
+          },
+          "unplug_modes": {
+            "name": "Modes after unplugging"
+          },
+          "uuid": {
+            "name": "UUID"
+          },
+          "vehicle_connected": {
+            "name": "Vehicle connected"
+          }
+        }
       }
     },
     "text": {
@@ -3728,6 +3962,36 @@
         "wake_volume_rising": {
           "name": "Rising volume",
           "description": "Starts quietly and gets louder."
+        }
+      }
+    },
+    "set_wallbox_mode": {
+      "name": "Wallbox: set charging mode",
+      "description": "Sets the charging mode of a Loxone wallbox.",
+      "fields": {
+        "mode": {
+          "name": "Mode",
+          "description": "Name or ID of a charging mode."
+        }
+      }
+    },
+    "set_wallbox_limit": {
+      "name": "Wallbox: set manual limit",
+      "description": "Sets the charging limit of a Loxone wallbox and changes to the manual mode.",
+      "fields": {
+        "limit": {
+          "name": "Limit",
+          "description": "Charging power in kW, within the range the wallbox allows."
+        }
+      }
+    },
+    "set_wallbox_unplug_mode": {
+      "name": "Wallbox: set mode after unplugging",
+      "description": "Sets the charging mode a Loxone wallbox changes to when the vehicle is unplugged.",
+      "fields": {
+        "mode": {
+          "name": "Mode",
+          "description": "Name or ID of a charging mode, or 0 to keep the current mode. The manual mode is not possible."
         }
       }
     },

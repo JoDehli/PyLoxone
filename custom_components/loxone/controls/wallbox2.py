@@ -17,7 +17,7 @@ from .base import ControlDef, SetupContext
 def _switch(control: dict, ctx: SetupContext) -> list:
     from ..wallbox2 import switches_for
 
-    return switches_for(control)
+    return switches_for(control, (ctx.loxconfig.get("msInfo") or {}).get("currency"))
 
 
 def _select(control: dict, ctx: SetupContext) -> list:

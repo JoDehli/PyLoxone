@@ -137,6 +137,61 @@ An attribute is missing if the Miniserver does not have the value:
 - `timer_until`: when the timer ends, empty without a timer
 - `stopped_by`: the name of the logic that stopped the ventilation, otherwise empty
 
+## Wallbox
+
+The functions in this section are not tested on a real Miniserver yet.
+
+The switch *Charging allowed* of a `Wallbox2` is enough to show and control the whole wallbox, for example in a card. Its actions do the same as the entities *Charging mode* and *Manual limit*, and its attributes include what the other entities show.
+
+`loxone.set_wallbox_mode` sets the charging mode; `mode` is its name or ID. `loxone.set_wallbox_limit` sets the charging limit in kW (`limit`) and changes to the manual mode. It refuses a value outside the range the wallbox allows. `loxone.set_wallbox_unplug_mode` sets the charging mode the wallbox changes to when the vehicle is unplugged. `mode` is the name or ID of a charging mode that has a name in Loxone, or `0` to keep the current mode. The manual mode is not possible.
+
+```yaml
+action: loxone.set_wallbox_unplug_mode
+target:
+  entity_id: switch.wallbox_charging_allowed
+data:
+  mode: "Eco"
+```
+
+The switch *Charging allowed* has these attributes. One is missing if the Miniserver does not have the value, or if the input it needs is not connected in Loxone:
+
+| Attribute | Meaning |
+|---|---|
+| `vehicle_connected`, `charging`, `phase_switching` | The same as the binary sensors |
+| `mode`, `mode_id`, `modes` | Current charging mode, and the names of all modes by ID |
+| `limit`, `min_limit`, `max_limit` | Limit in force and the range the wallbox allows, in kW. While charging is not allowed, `limit` is 0, not the limit that was set. |
+| `charging_power`, `meter_reading` | Current power and meter reading, in `power_unit` and `energy_unit` |
+| `session_connected_at`, `session_disconnected_at` | When the vehicle was connected and disconnected |
+| `session_started_at` | When charging was last enabled |
+| `session_energy`, `session_power`, `session_price` | Charged energy, power and cost of this session |
+| `session_user` | ID of the Loxone user |
+| `session_approved_by`, `session_vehicle`, `session_requested_energy`, `state_of_charge` | External service that approved the session, ID of the vehicle, requested energy and charge of the battery. Only if the Miniserver sends them. |
+| `price_per_kwh`, `price_per_hour` | Prices, empty if there is none |
+| `currency` | Currency of the prices and the cost, as set in Loxone |
+| `unplug_mode`, `unplug_mode_id` | Mode after unplugging; ID `0` without a name keeps the current mode |
+| `unplug_modes` | The modes that `loxone.set_wallbox_unplug_mode` accepts, by ID; `0` is always possible too |
+| `load_shedding` | `none`, `paused` or `reduced` |
+| `temporary_limitation` | Limit set by the grid operator: `none`, `blocked`, `reduced`, `increased` or `start_delayed` |
+| `limited_by` | What a Wallbox Manager limits the power by: `eco`, `line_protection`, `parent_line_protection`, `max_total_power` |
+| `priority`, `managed` | Whether the wallbox has priority, and whether a Wallbox Manager controls it |
+| `allowed_by_logic` | Whether the input *Allow charging* is connected in Loxone. The logic may then override the switch. |
+
+All entities of a wallbox have the attribute `state_key`, the name of the Loxone state they show.
+
+The power, the meter reading and the energy, power and cost of the session are not in the history of Home Assistant, because they change all the time. For a history or the energy dashboard, create a template sensor:
+
+```yaml
+template:
+  - sensor:
+      - name: Wallbox energy
+        unique_id: wallbox_energy
+        device_class: energy
+        state_class: total_increasing
+        unit_of_measurement: kWh
+        state: "{{ state_attr('switch.wallbox_charging_allowed', 'meter_reading') }}"
+        availability: "{{ state_attr('switch.wallbox_charging_allowed', 'meter_reading') is not none }}"
+```
+
 ## Burglar alarm
 
 The functions in this section are not tested on a real Miniserver yet.
