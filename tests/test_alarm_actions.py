@@ -87,8 +87,8 @@ COMMANDS = [
     ("alarm_arm_now", {}, "on/1"),
     ("alarm_arm_now", {"motion_detection": True}, "on/1"),
     ("alarm_arm_now", {"motion_detection": False}, "on/0"),
-    ("alarm_set_motion_detection", {"enabled": True}, "dismv/1"),
-    ("alarm_set_motion_detection", {"enabled": False}, "dismv/0"),
+    ("alarm_set_motion_detection", {"enabled": True}, "dismv/0"),
+    ("alarm_set_motion_detection", {"enabled": False}, "dismv/1"),
 ]
 
 
