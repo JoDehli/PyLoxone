@@ -77,7 +77,7 @@ Manual operating modes and heat/cool ranges are not affected by these options. V
 
 ### Temporary temperature for a chosen time
 
-The service `loxone.set_temporary_temperature` holds an `IRoomControllerV2` at a fixed temperature for a duration you choose, for automations and scripts. It starts the same Loxone manual override timer (`override/3/{until}/{temp}`), whatever the option above is set to. When the time is up, the Miniserver itself returns the room controller to the mode its schedule asks for, so this also works if Home Assistant restarts in between. A new call while an override runs replaces it; the **Schedule** preset ends it early.
+The service `loxone.set_temporary_temperature` holds an `IRoomControllerV2` at a fixed temperature for a duration you choose, for automations and scripts. It starts the same Loxone manual override timer (`override/3/{until}/{temp}`), whatever the option above is set to. When the time is up, the Miniserver itself returns the room controller to the mode its schedule asks for, so this also works if Home Assistant restarts in between. A new call while an override runs replaces it; the **Schedule** preset ends it early. Without an override, or in a manual mode, this preset switches the room controller to automatic (heating and cooling), like *On schedule* in the Loxone app.
 
 ```yaml
 action: loxone.set_temporary_temperature

@@ -64,6 +64,47 @@ def test_irc_v2_schedule_preset_while_overridden_stops_override():
     assert sent == ["stopOverride"]
 
 
+@pytest.mark.parametrize("override_reason", [0, 3])
+@pytest.mark.parametrize(
+    "operating_mode",
+    [
+        OperatingMode.MANUAL_HEAT_COOL,
+        OperatingMode.MANUAL_HEAT,
+        OperatingMode.MANUAL_COOL,
+    ],
+)
+def test_irc_v2_schedule_preset_in_manual_mode_switches_to_automatic(
+    operating_mode, override_reason
+):
+    """Like the Loxone app: stopOverride would leave the controller manual."""
+    sent: list = []
+    rc = _room_controller_v2(
+        sent, operating_mode, ActiveMode.COMFORT, overrideReason=override_reason
+    )
+    rc._modeList = [{"id": "stop", "name": PRESET_SCHEDULE}]
+
+    rc.set_preset_mode(PRESET_SCHEDULE)
+
+    assert sent == ["setOperatingMode/0"]
+
+
+@pytest.mark.parametrize("operating_mode", list(OperatingMode))
+def test_irc_v2_preset_list_does_not_change_with_an_override(operating_mode):
+    """Issue #704: every short override changed the capabilities of the entity."""
+    lists = []
+    for override_reason in (0, 3, 0):
+        rc = _room_controller_v2(
+            [], operating_mode, ActiveMode.COMFORT, overrideReason=override_reason
+        )
+        rc._modeList = [
+            {"id": 1, "name": "Comfort"},
+            {"id": "stop", "name": PRESET_SCHEDULE},
+        ]
+        lists.append(rc.preset_modes)
+
+    assert lists == [["Comfort", PRESET_SCHEDULE]] * 3
+
+
 @pytest.mark.parametrize(
     ("states", "requested", "command"),
     [
